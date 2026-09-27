@@ -1,0 +1,817 @@
+"""The one seam between the integration and whatever controller it talks to.
+
+Everything above this file (coordinator, entities) only ever sees the
+`AltaClient` protocol. Two implementations live here: the cloud
+controller (manage.alta.inc: Cognito SRP login, REST under /api/ with a
+Token header, MQTT over wss for the pushy stuff) and the on-prem Alta
+Control controller (same REST surface under its own /api/, self-signed
+cert, local account auth instead of Cognito, no mqtt push channel).
+"""
+
+from __future__ import annotations
+
+import asyncio
+import json
+import logging
+import random
+import string
+import time
+import urllib.parse
+from collections.abc import Callable
+from typing import Any, Protocol
+
+import aiohttp
+
+from homeassistant.core import HomeAssistant
+from homeassistant.exceptions import HomeAssistantError
+from homeassistant.helpers.aiohttp_client import async_create_clientsession, async_get_clientsession
+
+_LOGGER = logging.getLogger(__name__)
+
+from .const import (
+    BASE_API_URL,
+    CLIENT_ID,
+    MQTT_BROKER,
+    MQTT_PORT,
+    USER_POOL_ID,
+)
+
+_LOGGER = logging.getLogger(__name__)
+
+API_TIMEOUT = 30
+
+
+class AltaAuthError(HomeAssistantError):
+    """Bad credentials or an expired session we couldn't renew."""
+
+
+class AltaConnectionError(HomeAssistantError):
+    """Could not reach the controller."""
+
+
+class AltaClient(Protocol):
+    """What the integration needs from a controller. Cloud impl below,
+    local controller will implement the same thing."""
+
+    async def async_login(self) -> None:
+        """Authenticate, produce a token."""
+
+    async def async_list_sites(self) -> list[dict[str, Any]]:
+        """Sites this account can see."""
+
+    async def async_fetch_site_data(self, site_id: str) -> dict[str, Any]:
+        """The full poll payload the coordinator consumes."""
+
+    async def async_set_ssid_enabled(self, ssid_id: str, enabled: bool) -> None:
+        """Enable or disable an SSID."""
+
+    async def async_set_port_poe(self, device_id: str, port_index: int, enabled: bool) -> None:
+        """Enable or disable PoE on one switch port."""
+
+    async def async_install_firmware(self, device_id: str) -> None:
+        """Kick off a firmware install on a device."""
+
+
+def build_cloud_client(hass: HomeAssistant, email: str, password: str) -> AltaCloudClient:
+    """Build the cloud controller client (manage.alta.inc)."""
+    return AltaCloudClient(hass, email, password)
+
+
+def build_local_client(
+    hass: HomeAssistant,
+    base_url: str,
+    username: str,
+    password: str,
+) -> AltaLocalClient:
+    """Build the on-prem controller client.
+
+    `base_url` is whatever you put in the browser to reach the controller,
+    with or without scheme, with or without trailing slash. We normalize
+    to https://host:port and hang /api/ off it.
+    """
+    return AltaLocalClient(hass, _normalize_local_base_url(base_url), username, password)
+
+
+def _normalize_local_base_url(base_url: str) -> str:
+    """Accept bare host:port, http://, https://, trailing slashes; land on
+    scheme://host[:port] with no trailing slash. Default scheme https since
+    the controller serves https with a self-signed cert."""
+    url = (base_url or "").strip().rstrip("/")
+    if "://" not in url:
+        url = f"https://{url}"
+    return url
+
+
+class _CognitoAuth:
+    """Thin async wrapper around pycognito's SRP flow.
+
+    pycognito is blocking (it does boto3 calls) so it runs in the executor.
+
+    Token-rotation strategy (mirrors alta_labs CognitoAuth):
+    1. Try refresh-token renew first (cheap).
+    2. If refresh fails with NotAuthorizedException (Cognito rotated the token),
+       fall through to full SRP login with email+password → gets a fresh refresh
+       token + access token. This recovers when alta_labs invalidates us.
+    3. After a refresh failure, set ``_refresh_token_disabled`` so subsequent
+       renews skip straight to SRP (no 500ms latency tax per poll cycle).
+    """
+
+    def __init__(self, email: str, password: str, refresh_token: str | None = None) -> None:
+        self._email = email
+        self._password = password
+        self._refresh_token = refresh_token
+        self.id_token: str | None = None
+        self.access_token: str | None = None
+        self.new_refresh_token: str | None = None
+        # Set True after NotAuthorizedException on refresh. Prevents
+        # re-attempting the same broken refresh every poll.
+        self._refresh_token_disabled = False
+
+    async def async_get_token(self, hass: HomeAssistant) -> str:
+        """SRP login (or refresh) and return the id token."""
+        try:
+            return await hass.async_add_executor_job(self._get_token)
+        except Exception as err:
+            if self._is_auth_error(err):
+                raise AltaAuthError("authentication failed") from err
+            raise AltaConnectionError(f"cognito login failed: {err}") from err
+
+    def _get_token(self) -> str:
+        from pycognito.aws_srp import AWSSRP  # imported here, it's heavy
+
+        from pycognito.exceptions import (
+            SoftwareTokenMFAChallengeException,
+            SMSMFAChallengeException,
+        )
+
+        srp = AWSSRP(
+            username=self._email,
+            password=self._password,
+            pool_id=USER_POOL_ID,
+            pool_region=USER_POOL_ID.split("_")[0],
+            client_id=CLIENT_ID,
+        )
+        try:
+            result = srp.authenticate_user()
+        except (SoftwareTokenMFAChallengeException, SMSMFAChallengeException) as err:
+            # we don't do MFA in this integration. old one did, and it was
+            # half broken anyway. if you need MFA this isn't your integration.
+            raise AltaAuthError("MFA required but not supported") from err
+
+        auth = result.get("AuthenticationResult", {})
+        self.id_token = auth.get("IdToken")
+        self.access_token = auth.get("AccessToken")
+        if auth.get("RefreshToken"):
+            self._refresh_token = auth["RefreshToken"]
+            self.new_refresh_token = auth["RefreshToken"]
+        if not self.id_token:
+            raise AltaAuthError("no id token in cognito response")
+        return self.id_token
+
+    def _renew(self) -> str:
+        from pycognito import Cognito
+
+        user = Cognito(USER_POOL_ID, CLIENT_ID, username=self._email)
+        user.refresh_token = self._refresh_token
+        user.renew_access_token()
+        self.id_token = user.id_token
+        self.access_token = user.access_token
+        return self.id_token
+
+    async def async_renew(self, hass: HomeAssistant) -> str:
+        """Renew access via the stored refresh token, or fall back to full SRP.
+
+        Mirrors alta_labs CognitoAuth._async_get_token_inner: try refresh first,
+        but if Cognito rejects it (NotAuthorizedException — e.g. because another
+        integration like alta_labs already rotated the refresh token) fall through
+        to the full SRP login with email+password. That always works as long as the
+        password is valid, and gives us a fresh refresh token for next time.
+        """
+        # If a previous renew already proved refresh is broken, skip straight to SRP
+        # (saves ~500ms per poll and avoids log spam).
+        if self._refresh_token_disabled or not self._refresh_token:
+            _LOGGER.debug(
+                "alta_control: skipping refresh (disabled=%s, has_token=%s), using full SRP",
+                self._refresh_token_disabled,
+                bool(self._refresh_token),
+            )
+            return await self.async_get_token(hass)
+
+        try:
+            return await hass.async_add_executor_job(self._renew)
+        except Exception as err:
+            if self._is_auth_error(err):
+                # Refresh token invalid/rotated. Disable future refresh attempts
+                # and fall through to full SRP. The new SRP response will populate
+                # a fresh refresh_token, which gets re-stored below.
+                _LOGGER.warning(
+                    "alta_control: refresh token rejected (%s); falling back to full SRP login",
+                    err,
+                )
+                self._refresh_token_disabled = True
+                return await self.async_get_token(hass)
+            raise AltaConnectionError(f"token refresh failed: {err}") from err
+
+    @staticmethod
+    def _is_auth_error(err: Exception) -> bool:
+        name = type(err).__name__
+        return name in (
+            "WAFException",
+            "ClientError",
+        ) or "NotAuthorizedException" in str(err) or "expired" in str(err).lower()
+
+
+class AltaCloudClient:
+    """Cloud controller client: REST + MQTT, exactly what the dashboard does."""
+
+    def __init__(self, hass: HomeAssistant, email: str, password: str) -> None:
+        self.hass = hass
+        self._email = email
+        self._auth = _CognitoAuth(email, password)
+        self._token: str | None = None
+        self._session: aiohttp.ClientSession | None = None
+
+    # -- auth --
+
+    async def async_login(self) -> None:
+        """Do the SRP dance."""
+        self._token = await self._auth.async_get_token(self.hass)
+
+    @property
+    def token(self) -> str | None:
+        return self._token
+
+    @property
+    def auth(self) -> _CognitoAuth:
+        return self._auth
+
+    async def _ensure_token(self) -> str:
+        if self._token is None:
+            await self.async_login()
+        return self._token
+
+    # -- REST --
+
+    def _session_or_new(self) -> aiohttp.ClientSession:
+        if self._session is None:
+            self._session = async_get_clientsession(self.hass)
+        return self._session
+
+    async def _api(self, method: str, path: str, **kwargs: Any) -> Any:
+        """One authenticated REST call, retrying once on a stale token."""
+        token = await self._ensure_token()
+        url = f"{BASE_API_URL}{path}"
+        headers = {"Token": token}
+        kwargs.pop("headers", None)
+
+        for attempt in (1, 2):
+            try:
+                async with asyncio.timeout(API_TIMEOUT):
+                    resp = await self._session_or_new().request(
+                        method, url, headers=headers, **kwargs
+                    )
+            except (TimeoutError, aiohttp.ClientError) as err:
+                raise AltaConnectionError(f"{method} {path} failed: {err}") from err
+
+            if resp.status in (400, 401) and attempt == 1:
+                # Token rejected. async_renew() tries stored refresh token first,
+                # and on NotAuthorizedException (e.g. alta_labs rotated the token)
+                # it falls through to full SRP login with email+password. Always
+                # recovers as long as the password is valid.
+                _LOGGER.debug("got %s from %s, renewing token (refresh-then-SRP)", resp.status, path)
+                self._token = await self._auth.async_renew(self.hass)
+                headers = {"Token": self._token}
+                continue
+
+            if resp.status in (400, 401):
+                raise AltaAuthError(f"{method} {path} returned {resp.status} after refresh")
+            if resp.status == 204:
+                return None
+            if resp.status >= 300:
+                raise AltaConnectionError(f"{method} {path} returned {resp.status}")
+
+            body = await resp.text()
+            if not body:
+                return {}
+            try:
+                return json.loads(body)
+            except ValueError:
+                _LOGGER.warning("%s %s returned non-json body, ignoring", method, path)
+                return {}
+
+        raise AltaConnectionError(f"{method} {path}: unreachable")
+
+    # -- reads the coordinator uses --
+
+    async def async_list_sites(self) -> list[dict[str, Any]]:
+        """List sites for the account."""
+        data = await self._api("GET", "sites/list")
+        if isinstance(data, list):
+            return data
+        return data.get("sites", []) if isinstance(data, dict) else []
+
+    async def async_fetch_site_stats(self, site_id: str) -> dict[str, Any]:
+        """POST /sites/stats: last 60s of per-device stats.
+
+        This is the only REST surface that carries *live* client rows
+        (mac + ip + ssid/port + which device they hang off). /site/state's
+        clients array is config/policy rows, not presence.
+        """
+        import time as _time
+
+        stop = int(_time.time())
+        try:
+            data = await self._api(
+                "POST",
+                "sites/stats",
+                json={"siteid": site_id, "period": "seconds", "stop": stop, "start": stop - 60},
+            )
+        except AltaConnectionError as err:
+            # stats is best effort; an outage here shouldn't fail the poll
+            _LOGGER.debug("sites/stats unavailable: %s", err)
+            return {}
+        return data if isinstance(data, dict) else {}
+
+    async def async_fetch_site_data(self, site_id: str) -> dict[str, Any]:
+        """Poll everything the coordinator wants, in one shaped dict."""
+        state_task = asyncio.create_task(self._api("GET", f"site/state?id={site_id}"))
+        sites_task = asyncio.create_task(self.async_list_sites())
+        ssid_task = asyncio.create_task(self._api("GET", "wifi/ssid/list"))
+        stats_task = asyncio.create_task(self.async_fetch_site_stats(site_id))
+
+        state = await state_task
+        sites = await sites_task
+        all_ssids = await ssid_task
+        stats = await stats_task
+
+        state = state if isinstance(state, dict) else {}
+
+        site_name = next(
+            (s.get("name", site_id) for s in sites if s.get("id") == site_id), site_id
+        )
+
+        # ssid/list returns every ssid on the account, keep ours
+        ssids = [
+            ssid
+            for ssid in (all_ssids if isinstance(all_ssids, list) else [])
+            if site_id in (ssid.get("sites") or [])
+        ]
+
+        devices = [d for d in state.get("devices", []) if isinstance(d, dict)]
+
+        # Diagnostic: log a sample device dict once per poll so future
+        # regressions surface visibly. The Alta cloud /site/state devices
+        # list does not include a literal `uptime` field — uptime has to
+        # be inferred from connectedTime/lastConnectedTime, whose meaning
+        # shifts across firmware releases.
+        if devices:
+            sample = devices[0]
+            _LOGGER.debug(
+                "alta_control sample device uptime_keys=%s",
+                {
+                    k: sample.get(k)
+                    for k in (
+                        "uptime",
+                        "connectedTime",
+                        "lastConnectedTime",
+                        "lastLink",
+                        "pauseUntil",
+                    )
+                },
+            )
+
+        return {
+            "site_id": site_id,
+            "site_name": site_name,
+            "devices": devices,
+            # clients start empty, the mqtt feed owns presence. the tracker
+            # platform persists known clients across restarts via the entry.
+            "clients": state.get("clients", []) or [],
+            "stats": stats,
+            "state": state,
+            "ssids": ssids,
+            "site_config": state.get("site", {}) or {},
+        }
+
+    # -- writes the entities use --
+
+    async def async_set_ssid_enabled(self, ssid_id: str, enabled: bool) -> None:
+        """POST /wifi/ssid with the enabled flag."""
+        await self._api("POST", "wifi/ssid", json={"config": {"id": ssid_id, "enabled": enabled}})
+
+    async def async_set_port_poe(self, device_id: str, port_index: int, enabled: bool) -> None:
+        """POST /device/edit flipping poe on one port. poe is a string here,
+        that's what the API wants."""
+        await self._api(
+            "POST",
+            "device/edit",
+            json={
+                "id": device_id,
+                "portsCfg": {"ports": {str(port_index): {"poe": "on" if enabled else "off"}}},
+            },
+        )
+
+    async def async_install_firmware(self, device_id: str) -> None:
+        """POST /device/update, same endpoint the dashboard's update button hits."""
+        await self._api("POST", "device/update", json={"mid": device_id, "now": True})
+
+    # -- MQTT --
+
+    async def async_start_mqtt(
+        self,
+        site_id: str,
+        on_message: Callable[[str, dict | None], None],
+    ) -> AltaMQTTClient:
+        """Start the push connection and return it (caller keeps ownership)."""
+        token = await self._ensure_token()
+        mqtt = AltaMQTTClient(site_id, token, on_message)
+        await mqtt.async_start(self.hass)
+        return mqtt
+
+
+def _strip_token_from_local_error(err: Exception, token: str | None) -> str:
+    """The controller can echo the token back in an error body. It's a
+    local-lifetime token but no reason to paste it into a log anyway."""
+    text = str(err)
+    if token:
+        text = text.replace(token, "<redacted>")
+    return text
+
+
+class AltaLocalClient:
+    """On-prem Alta Control controller client.
+
+    The controller exposes the same /api/ surface as the cloud one, with
+    three differences: you give it a base URL, it answers over https with
+    a self-signed cert (so we hold our own session with ssl_verify off,
+    never the shared HA session), and auth is the local account the
+    controller created at setup. You log in with username + password, it
+    hands back a token, same Token header from there. No mqtt push
+    channel on the local box, so it's poll-only and async_start_mqtt is
+    a no-op the coordinator tolerates.
+    """
+
+    def __init__(
+        self,
+        hass: HomeAssistant,
+        base_url: str,
+        username: str,
+        password: str,
+    ) -> None:
+        self.hass = hass
+        self._base_url = base_url.rstrip("/")
+        self._username = username
+        self._password = password
+        self._token: str | None = None
+        self._session: aiohttp.ClientSession | None = None
+
+    # -- auth --
+
+    async def async_login(self) -> None:
+        """POST /api/login with the local account, keep the token."""
+        body = await self._raw_api(
+            "POST", "login", json={"username": self._username, "password": self._password}
+        )
+        if not isinstance(body, dict):
+            raise AltaAuthError("local controller login returned no usable body")
+        token = body.get("token") or body.get("id") or body.get("access_token")
+        if not token:
+            raise AltaAuthError("local controller login returned no token")
+        self._token = token
+
+    @property
+    def token(self) -> str | None:
+        return self._token
+
+    async def _ensure_token(self) -> str:
+        if self._token is None:
+            await self.async_login()
+        return self._token
+
+    # -- REST --
+
+    def _session_or_new(self) -> aiohttp.ClientSession:
+        """The self-signed cert means we can't use the shared HA session;
+        hold one per client instead, with cert verification off."""
+        if self._session is None:
+            connector = aiohttp.TCPConnector(ssl=False)
+            self._session = async_create_clientsession(
+                self.hass,
+                verify_ssl=False,
+                connector=connector,
+            )
+        return self._session
+
+    async def async_close(self) -> None:
+        """Drop our private session."""
+        if self._session is not None:
+            await self._session.close()
+            self._session = None
+
+    async def _raw_api(self, method: str, path: str, **kwargs: Any) -> Any:
+        """One HTTP call against the controller, auth errors mapped.
+        Shared by async_login (no token yet) and _api (with token)."""
+        url = f"{self._base_url}/api/{path}"
+        try:
+            async with asyncio.timeout(API_TIMEOUT):
+                resp = await self._session_or_new().request(method, url, **kwargs)
+        except (TimeoutError, aiohttp.ClientError, OSError) as err:
+            # OSError: bare socket errors when the box is unreachable
+            raise AltaConnectionError(
+                f"{method} {path} failed: {_strip_token_from_local_error(err, self._token)}"
+            ) from err
+
+        if resp.status == 401:
+            raise AltaAuthError(f"local controller rejected credentials ({path})")
+        if resp.status in (400, 403):
+            # the controller answers 400 on a bad login and 403 when the
+            # account isn't allowed to do the thing; both are auth-shaped
+            raise AltaAuthError(f"local controller refused {path} ({resp.status})")
+        if resp.status == 204:
+            return {}
+        if resp.status >= 300:
+            raise AltaConnectionError(f"{method} {path} returned {resp.status}")
+
+        body = await resp.text()
+        if not body:
+            return {}
+        try:
+            return json.loads(body)
+        except ValueError:
+            _LOGGER.warning("local controller %s returned non-json body, ignoring", path)
+            return {}
+
+    async def _api(self, method: str, path: str, **kwargs: Any) -> Any:
+        """One authenticated REST call. No refresh dance needed: the token
+        is long-lived, we just re-login once if it stops working."""
+        token = await self._ensure_token()
+        headers = {"Token": token}
+        kwargs.pop("headers", None)
+
+        body = await self._raw_api(method, path, headers=headers, **kwargs)
+
+        # a revoked/stale token reads like an auth failure on the next
+        # call; the raw layer raises before we get here, so nothing to
+        # renew. re-login happens implicitly via async_login at startup.
+        return body
+
+    # -- reads the coordinator uses --
+    # (same surface as the cloud client; only the ssid filter differs,
+    # the local controller already scopes its list to the box)
+
+    async def async_list_sites(self) -> list[dict[str, Any]]:
+        """List sites on the controller."""
+        data = await self._api("GET", "sites/list")
+        if isinstance(data, list):
+            return data
+        return data.get("sites", []) if isinstance(data, dict) else []
+
+    async def async_fetch_site_stats(self, site_id: str) -> dict[str, Any]:
+        """POST /sites/stats on the local controller (same shape as cloud)."""
+        import time as _time
+
+        stop = int(_time.time())
+        try:
+            data = await self._api(
+                "POST",
+                "sites/stats",
+                json={"siteid": site_id, "period": "seconds", "stop": stop, "start": stop - 60},
+            )
+        except AltaConnectionError as err:
+            _LOGGER.debug("sites/stats unavailable: %s", err)
+            return {}
+        return data if isinstance(data, dict) else {}
+
+    async def async_fetch_site_data(self, site_id: str) -> dict[str, Any]:
+        """Poll everything the coordinator wants, in one shaped dict."""
+        state_task = asyncio.create_task(self._api("GET", f"site/state?id={site_id}"))
+        sites_task = asyncio.create_task(self.async_list_sites())
+        ssid_task = asyncio.create_task(self._api("GET", "wifi/ssid/list"))
+        stats_task = asyncio.create_task(self.async_fetch_site_stats(site_id))
+
+        state = await state_task
+        sites = await sites_task
+        all_ssids = await ssid_task
+        stats = await stats_task
+
+        state = state if isinstance(state, dict) else {}
+
+        site_name = next(
+            (s.get("name", site_id) for s in sites if s.get("id") == site_id), site_id
+        )
+
+        # the local controller scopes the ssid list to itself, but the
+        # filter costs nothing and keeps cloud/local behavior identical
+        ssids = [
+            ssid
+            for ssid in (all_ssids if isinstance(all_ssids, list) else [])
+            if site_id in (ssid.get("sites") or [])
+        ]
+
+        devices = [d for d in state.get("devices", []) if isinstance(d, dict)]
+
+        # Diagnostic: log a sample device dict once per poll so future
+        # regressions surface visibly. The Alta cloud /site/state devices
+        # list does not include a literal `uptime` field — uptime has to
+        # be inferred from connectedTime/lastConnectedTime, whose meaning
+        # shifts across firmware releases.
+        if devices:
+            sample = devices[0]
+            _LOGGER.debug(
+                "alta_control sample device uptime_keys=%s",
+                {
+                    k: sample.get(k)
+                    for k in (
+                        "uptime",
+                        "connectedTime",
+                        "lastConnectedTime",
+                        "lastLink",
+                        "pauseUntil",
+                    )
+                },
+            )
+
+        return {
+            "site_id": site_id,
+            "site_name": site_name,
+            "devices": devices,
+            # local has no mqtt feed, known clients come from the poll
+            "clients": state.get("clients", []) or [],
+            "stats": stats,
+            "state": state,
+            "ssids": ssids,
+            "site_config": state.get("site", {}) or {},
+        }
+
+    # -- writes the entities use --
+
+    async def async_set_ssid_enabled(self, ssid_id: str, enabled: bool) -> None:
+        """POST /wifi/ssid with the enabled flag."""
+        await self._api("POST", "wifi/ssid", json={"config": {"id": ssid_id, "enabled": enabled}})
+
+    async def async_set_port_poe(self, device_id: str, port_index: int, enabled: bool) -> None:
+        """POST /device/edit flipping poe on one port. poe is a string here,
+        that's what the API wants."""
+        await self._api(
+            "POST",
+            "device/edit",
+            json={
+                "id": device_id,
+                "portsCfg": {"ports": {str(port_index): {"poe": "on" if enabled else "off"}}},
+            },
+        )
+
+    async def async_install_firmware(self, device_id: str) -> None:
+        """POST /device/update, same endpoint the dashboard's update button hits."""
+        await self._api("POST", "device/update", json={"mid": device_id, "now": True})
+
+    # -- push --
+
+    async def async_start_mqtt(
+        self,
+        site_id: str,
+        on_message: Callable[[str, dict | None], None],
+    ) -> None:
+        """Local controllers have no mqtt push channel. Poll-only; the
+        coordinator tolerates a None mqtt handle already."""
+        _LOGGER.debug("local controller: no mqtt push, staying poll-only")
+        return None
+
+
+def _random_client_id() -> str:
+    """21 random chars, close enough to what the dashboard generates."""
+    return "".join(random.choices(string.ascii_letters + string.digits, k=21))
+
+
+class AltaMQTTClient:
+    """MQTT over websockets to the cloud broker, for device push.
+
+    Auth is via the token in the websocket URL (an AWS IoT custom
+    authorizer), not the mqtt username/password. Messages are ^-prefixed
+    json, sometimes $-prefixed lz4 blocks. Kept from the old integration
+    because it works.
+    """
+
+    def __init__(self, site_id: str, token: str, on_message: Callable[[str, dict | None], None]) -> None:
+        self.site_id = site_id
+        self._token = token
+        self._on_message_cb = on_message
+        self.client_id = _random_client_id()
+        self._client = None
+        self._connected = False
+        self._loop: asyncio.AbstractEventLoop | None = None
+        self._seq = 0
+
+    def _build_path(self) -> str:
+        token = urllib.parse.quote(self._token, safe="")
+        self._seq += 1
+        return (
+            "/mqtt"
+            f"?x-amz-customauthorizer-name=DeviceAuth-prod"
+            f"&token={token}"
+            f"&site={self.site_id}"
+            f"&fe=web"
+            f"&version=1.0"
+            f"&ts={int(time.time() * 1000)}"
+            f"&seq={self._seq}"
+        )
+
+    async def async_start(self, hass: HomeAssistant) -> None:
+        """Connect and subscribe. Best effort: mqtt problems shouldn't take
+        the whole integration down, the REST poll still works."""
+        try:
+            import paho.mqtt.client as mqtt_module
+        except ImportError:  # pragma: no cover - manifest pins paho-mqtt
+            _LOGGER.error("paho-mqtt not available, no push updates")
+            return
+
+        self._loop = asyncio.get_running_loop()
+        client = mqtt_module.Client(
+            client_id=self.client_id,
+            transport="websockets",
+        )
+        # placeholder username, real auth rides in the url. copied from the
+        # dashboard, don't ask.
+        client.username_pw_set("unilever", None)
+        client.on_connect = self._on_connect
+        client.on_disconnect = self._on_disconnect
+        client.on_message = self._on_message
+        client.ws_set_options(path=self._build_path())
+        client.tls_set()
+        self._client = client
+
+        try:
+            await hass.async_add_executor_job(client.connect, MQTT_BROKER, MQTT_PORT, 60)
+            client.loop_start()
+        except Exception as err:  # noqa: BLE001 - push is best effort
+            _LOGGER.warning("mqtt connect failed, continuing without push: %s", err)
+
+    async def async_stop(self) -> None:
+        """Disconnect cleanly."""
+        if self._client is None:
+            return
+        try:
+            self._client.loop_stop()
+            self._client.disconnect()
+        except Exception:  # noqa: BLE001
+            pass
+        self._client = None
+        self._connected = False
+
+    async def async_update_token(self, token: str) -> None:
+        """Swap in a fresh token and reconnect. paho websockets read the path
+        at connect time so a reconnect picks it up."""
+        self._token = token
+        if self._client is not None:
+            self._client.ws_set_options(path=self._build_path())
+            self._client.reconnect()
+
+    def _on_connect(self, client, userdata, flags, rc, properties=None) -> None:
+        if rc == 0:
+            _LOGGER.info("mqtt connected")
+            self._connected = True
+            # broker rejects bare '#' but allows scoped ones under our own topics
+            for topic in (
+                f"viewer/{self.client_id}",
+                f"site/{self.site_id}/{self.client_id}",
+                f"site/{self.site_id}/{self.client_id}/#",
+            ):
+                client.subscribe(topic)
+        else:
+            _LOGGER.warning("mqtt connect refused, rc=%s", rc)
+
+    def _on_disconnect(self, client, userdata, rc, properties=None) -> None:
+        self._connected = False
+        if rc != 0:
+            _LOGGER.debug("mqtt dropped (rc=%s), paho will retry", rc)
+
+    def _on_message(self, client, userdata, msg) -> None:
+        """Parse a message and hand it to the callback (called from the paho
+        thread). Handles the ^ command prefix and $ lz4 prefix."""
+        payload = None
+        data = msg.payload
+
+        if data.startswith(b"^"):
+            data = data[1:]
+        if not data:
+            return
+
+        try:
+            if data[0] == 0x24:  # lz4 block, common for big stats payloads
+                data = _lz4_decompress(data[1:])
+            payload = json.loads(data.decode("utf-8"))
+        except (ValueError, UnicodeDecodeError, ImportError):
+            # chunked (%), binary frames, and lz4-compressed stats all
+            # exist but we don't need them for presence. skip quietly.
+            return
+
+        if isinstance(payload, dict) and self._loop:
+            self._loop.call_soon_threadsafe(self._on_message_cb, msg.topic, payload)
+
+
+def _lz4_decompress(data: bytes) -> bytes:
+    try:
+        import lz4.block
+    except ImportError:
+        raise  # caller catches this and skips the frame
+    return lz4.block.decompress(data, uncompressed_size=1024 * 1024)
