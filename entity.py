@@ -21,15 +21,23 @@ if TYPE_CHECKING:
 
 
 def site_device_info(coordinator: "AltaCoordinator") -> DeviceInfo:
-    """The site-level 'controller' device.
+    """The site-level 'Site Manager' controller device.
 
     Identifier uses the site id so it can be looked up as a via_device.
+    Every network device (AP/switch/router) parents to this device, and it
+    carries the site-scope diagnostic sensors (content filter, SSIDs,
+    VLANs, VPN clients — Ticket 7).
     """
+    from .const import CONF_CONTROLLER_TYPE, CONTROLLER_LOCAL
+
+    ctype = (coordinator.entry.data or {}).get(CONF_CONTROLLER_TYPE) if coordinator.entry else None
+    model = "Site Manager" if ctype == CONTROLLER_LOCAL else "Cloud Controller"
     return DeviceInfo(
         identifiers={(DOMAIN, coordinator.site_id)},
-        name=f"{coordinator.data.get('site_name', 'Alta')} Site",
+        name=coordinator.data.get("site_name", "Alta"),
         manufacturer=MANUFACTURER,
-        model="Cloud Controller",
+        model=model,
+        configuration_url=f"https://manage.alta.inc/site/{coordinator.site_id}",
     )
 
 
@@ -58,6 +66,24 @@ def network_device_info(coordinator: "AltaCoordinator", device: dict) -> DeviceI
     return info
 
 
+def client_display_name(client: dict) -> str:
+    """Client name, best available, never a bare MAC while an IP exists.
+
+    Resolution order (Ticket 2): hostname (DNS name) first, then friendly
+    name, then IPv4/IP address, and only as a last resort the MAC.
+    """
+    for key in ("hostname", "name"):
+        val = client.get(key)
+        if val:
+            return str(val)
+    for key in ("ip", "ip_address", "ipv4"):
+        val = client.get(key)
+        if val:
+            return str(val)
+    mac = normalize_mac(client.get("id") or client.get("mac")) or client.get("id") or "unknown"
+    return mac
+
+
 def client_device_info(coordinator: "AltaCoordinator", client: dict) -> DeviceInfo:
     """A known client gets its own device card, nested under its parent
     ap/switch if known, else the site.
@@ -67,7 +93,7 @@ def client_device_info(coordinator: "AltaCoordinator", client: dict) -> DeviceIn
     info = DeviceInfo(
         identifiers={(DOMAIN, mac)},
         connections={("mac", mac)},
-        name=client.get("name") or client.get("hostname") or mac,
+        name=client_display_name(client),
         manufacturer=None,
     )
     if via:
@@ -118,6 +144,24 @@ def get_port(device: dict, port_index: int) -> dict:
     """Port config blob for a switch port (0-based index -> portsCfg)."""
     ports = (device.get("portsCfg") or {}).get("ports") or {}
     return ports.get(str(port_index)) or {}
+
+
+def port_draws_poe(coordinator: "AltaCoordinator", device: dict, port_index: int) -> bool:
+    """Is any live client attached to this switch port right now?
+
+    A port only consumes PoE energy when a powered device hangs off it, so
+    clients attached here (port_ + parent=this switch) are the signal.
+    Used to gate PoE control availability (Ticket 4): no client on the port
+    today => no energy being drawn => don't offer a meaningless toggle.
+    """
+    device_mac = normalize_mac(device.get("id")) or device.get("id")
+    for client in coordinator.data.get("clients", []) or []:
+        if client.get("_port") != port_index:
+            continue
+        parent = normalize_mac(client.get("_parent_device_id")) or client.get("_parent_device_id")
+        if parent == device_mac and not client.get("_disconnected"):
+            return True
+    return False
 
 
 def find_client(

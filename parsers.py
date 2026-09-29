@@ -53,24 +53,46 @@ def extract_clients_from_stats(
             return
         parent = normalize_mac(blob_id) or blob_id
         current = clients.get(mac)
-        # prefer the row that carries an ip (wired rows on the router
-        # usually have it, switch rows may not)
-        if current is None or (entry.get("ip") and not current.get("ip")):
-            merged = dict(current) if current else {}
+        is_wired = not wireless
+        # The physical link is the authoritative signal, not IP presence:
+        # a dual-homed client (e.g. MacBookPro with wifi up under a
+        # hard-wired NIC) appears in BOTH wired[] and vaps[].stas[].
+        # Once seen wired, keep wired — a wired sighting always upgrades,
+        # a wireless sighting never downgrades.
+        should_note = current is None or (
+            is_wired and not current.get("wired")
+        ) or (
+            not is_wired
+            and not current.get("wired")
+            and bool(entry.get("ip"))
+            and not current.get("ip")
+        )
+        if should_note:
+            prev = current or {}
+            merged = dict(prev)
             merged.update(
                 {
                     "id": mac,
-                    "name": entry.get("name") or (current or {}).get("name"),
-                    "ip": entry.get("ip") or (current or {}).get("ip"),
+                    "name": entry.get("name") or prev.get("name"),
+                    "ip": entry.get("ip") or prev.get("ip"),
                     "wired": not wireless,
                     "_parent_device_id": parent,
-                    "_port": entry.get("p") if not wireless else None,
-                    "_sig": entry.get("sig") if wireless else None,
+                    "_port": entry.get("p") if not wireless else prev.get("_port"),
+                    "_sig": entry.get("sig") if wireless else prev.get("_sig"),
                     "_disconnected": False,
                 }
             )
+            # a losing row that still carries an ip (e.g. the wifi side of a
+            # dual-homed box) fills the gap for the winning wired one
+            for k in ("ip", "sig"):
+                v = entry.get(k)
+                if v and not merged.get(k):
+                    merged[k] = v
             merged = {k: v for k, v in merged.items() if v is not None}
             clients[mac] = merged
+        elif current is not None and entry.get("ip") and not current.get("ip"):
+            # wired status already locked in; just borrow the ip
+            current["ip"] = entry["ip"]
 
     for mid, blob in stats.items():
         if not isinstance(blob, dict):

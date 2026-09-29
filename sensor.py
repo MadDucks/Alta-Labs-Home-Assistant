@@ -172,6 +172,10 @@ DEVICE_SENSORS = [
 class AltaClientSensorDescription(AltaSensorDescription):
     """Sensor on a known-client device."""
 
+    # Optional coordinator-aware value_fn (for resolving the parent network
+    # device of a client, e.g. "Connected via"). Falls back to value_fn.
+    value_fn_coord: Callable[[Any, dict], Any] = None  # type: ignore[assignment]
+
 
 def _client_connection(client: dict) -> str:
     return "away" if client.get("_disconnected") else "online"
@@ -184,6 +188,26 @@ def _client_connection_type(client: dict) -> str | None:
     if wired is False:
         return "wireless"
     return None
+
+
+def _connected_via(coordinator, client: dict) -> str | None:
+    """Which network box + port a client connects through.
+
+    Wired clients carry _parent_device_id (the switch/AP mac) and _port.
+    Resolves the parent's friendly name from the coordinator device list and
+    formats "Name (port N)" for wired, "Name WiFi" for wireless.
+    """
+    from .entity import find_device
+
+    parent_mac = client.get("_parent_device_id")
+    if not parent_mac:
+        return None
+    parent = find_device(coordinator, parent_mac)
+    parent_name = (parent or {}).get("name") or parent_mac
+    port = client.get("_port")
+    if port is not None:
+        return f"{parent_name} (port {port})"
+    return f"{parent_name} WiFi"
 
 
 def _last_seen(client: dict) -> datetime | None:
@@ -223,6 +247,13 @@ CLIENT_SENSORS = [
         name="IP address",
         value_fn=lambda client: client.get("ip"),
         icon="mdi:ip-network",
+        entity_category=EntityCategory.DIAGNOSTIC,
+    ),
+    AltaClientSensorDescription(
+        key="connected_via",
+        name="Connected via",
+        value_fn_coord=_connected_via,
+        icon="mdi:lan-connect",
         entity_category=EntityCategory.DIAGNOSTIC,
     ),
 ]
@@ -285,7 +316,12 @@ class AltaClientSensor(AltaEntity, SensorEntity):
         client = self.client
         if client is None:
             return None
-        return self.entity_description.value_fn(client)
+        desc = self.entity_description
+        if desc.value_fn_coord is not None:
+            return desc.value_fn_coord(self.coordinator, client)
+        if desc.value_fn is not None:
+            return desc.value_fn(client)
+        return None
 
     @property
     def available(self) -> bool:
@@ -312,6 +348,110 @@ class AltaSiteClientsSensor(AltaEntity, SensorEntity):
         return sum(1 for c in clients if not c.get("_disconnected"))
 
 
+class AltaSiteConfigSensor(AltaEntity, SensorEntity):
+    """Site-manager aggregate data (Ticket 7).
+
+    Reads site-scoped collections from the coordinator payload and renders
+    them as a human summary: VLANs available, SSIDs available, connected
+    VPN devices, and content-filter state.
+    """
+
+    _attr_has_entity_name = True
+
+    CONFIG_KEYS = {"vlans", "ssids", "vpns"}
+    _DISPLAY = {
+        "vlans": ("Available VLANs", "VLANs", "mdi:set-split"),
+        "ssids": ("Available SSIDs", "SSIDs", "mdi:wifi"),
+        "vpns": ("Connected VPN Devices", "VPN devices", "mdi:vpn"),
+    }
+
+    def __init__(self, coordinator, config_key: str) -> None:
+        super().__init__(coordinator)
+        self._config_key = config_key
+        display, unit, icon = self._DISPLAY[config_key]
+        self._attr_unique_id = f"site-{config_key}"
+        self._attr_name = display
+        self._attr_native_unit_of_measurement = None
+        self._attr_icon = icon
+
+    @property
+    def _source(self):
+        """Where we look for the collection: top-level ssids vs site_config."""
+        if self._config_key == "ssids":
+            return self.coordinator.data.get("ssids", [])
+        return (self.coordinator.data.get("site_config") or {}).get(self._config_key, [])
+
+    @property
+    def native_value(self):
+        raw = self._source
+        if not isinstance(raw, list):
+            raw = []
+        return len([i for i in raw if i])
+
+    @property
+    def extra_state_attributes(self):
+        raw = self._source
+        if not isinstance(raw, list):
+            return {}
+        names = []
+        for item in raw:
+            if not item:
+                continue
+            if isinstance(item, dict):
+                name = item.get("name") or item.get("ssid") or item.get("id")
+                if name:
+                    names.append(name)
+            else:
+                names.append(str(item))
+        return {"items": sorted(set(names))}
+
+
+class AltaContentFilterSensor(AltaEntity, SensorEntity):
+    """Site-wide content-filter state (Ticket 7). Reads filter_settings."""
+
+    _attr_has_entity_name = True
+    _attr_name = "Content Filter"
+    _attr_icon = "mdi:shield-search"
+
+    def __init__(self, coordinator) -> None:
+        super().__init__(coordinator)
+        self._attr_unique_id = "site-content-filter"
+
+    @property
+    def native_value(self):
+        fd = self.coordinator.data.get("filter_settings") or {}
+        domains = str(fd.get("domains", "") or "").strip()
+        apps = (fd.get("blockedApps") or {}).get("list") if isinstance(fd.get("blockedApps"), dict) else None
+        has_domains = bool(domains)
+        has_apps = bool(apps)
+        has_wired = bool(fd.get("blockWired", False))
+        if not (has_domains or has_apps or has_wired):
+            return "Disabled"
+        parts = []
+        if has_domains:
+            parts.append("Domains")
+        if has_apps:
+            parts.append("Apps")
+        if has_wired:
+            parts.append("Wired")
+        return ", ".join(parts)
+
+    @property
+    def extra_state_attributes(self):
+        fd = self.coordinator.data.get("filter_settings") or {}
+        attrs: dict[str, object] = {"block_wired": bool(fd.get("blockWired", False))}
+        domains = str(fd.get("domains", "") or "").strip()
+        if domains:
+            dl = [d.strip() for d in domains.splitlines() if d.strip()]
+            attrs["blocked_domains_count"] = len(dl)
+            attrs["blocked_domains"] = dl
+        apps = (fd.get("blockedApps") or {}).get("list") if isinstance(fd.get("blockedApps"), dict) else None
+        if apps:
+            attrs["blocked_apps_count"] = len(apps)
+            attrs["blocked_apps"] = apps
+        return attrs
+
+
 async def async_setup_entry(
     hass: HomeAssistant,
     entry: ConfigEntry,
@@ -322,6 +462,11 @@ async def async_setup_entry(
     coordinator = data.coordinator
 
     entities: list[SensorEntity] = [AltaSiteClientsSensor(coordinator)]
+
+    # Ticket 7: site-manager aggregate data (VLANs, SSIDs, VPNs, content filter)
+    entities.append(AltaContentFilterSensor(coordinator))
+    for key in AltaSiteConfigSensor.CONFIG_KEYS:
+        entities.append(AltaSiteConfigSensor(coordinator, key))
 
     for device in coordinator.data.get("devices", []):
         for description in DEVICE_SENSORS:

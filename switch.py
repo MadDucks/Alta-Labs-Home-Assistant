@@ -27,6 +27,7 @@ from .entity import (
     is_poe_capable,
     is_switch,
     network_device_info,
+    port_draws_poe,
     site_device_info,
 )
 
@@ -112,6 +113,17 @@ class AltaPoePortSwitch(AltaEntity, SwitchEntity):
             # poe-capable switch. report unknown instead of fabricating on.
             return None
         return str(poe).lower() == "on"
+
+    @property
+    def available(self) -> bool:
+        # Ticket 4: a PoE toggle is meaningless on a port drawing no energy.
+        # Hide it (unavailable) until a client actually hangs off the port.
+        if not self.coordinator.last_update_success:
+            return False
+        device = self.device
+        if device is None:
+            return False
+        return port_draws_poe(self.coordinator, device, self._port_index)
 
     async def async_turn_on(self, **kwargs) -> None:
         await self._client.async_set_port_poe(self._device_id, self._port_index, True)

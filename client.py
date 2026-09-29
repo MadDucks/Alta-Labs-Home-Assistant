@@ -68,6 +68,9 @@ class AltaClient(Protocol):
     async def async_set_port_poe(self, device_id: str, port_index: int, enabled: bool) -> None:
         """Enable or disable PoE on one switch port."""
 
+    async def async_set_port_led_color(self, device_id: str, port_index: int, color: str | None) -> None:
+        """Set the LED color of one switch port (None clears to default)."""
+
     async def async_install_firmware(self, device_id: str) -> None:
         """Kick off a firmware install on a device."""
 
@@ -338,11 +341,13 @@ class AltaCloudClient:
         sites_task = asyncio.create_task(self.async_list_sites())
         ssid_task = asyncio.create_task(self._api("GET", "wifi/ssid/list"))
         stats_task = asyncio.create_task(self.async_fetch_site_stats(site_id))
+        filter_task = asyncio.create_task(self._api("GET", "filter", params={"siteid": site_id}))
 
         state = await state_task
         sites = await sites_task
         all_ssids = await ssid_task
         stats = await stats_task
+        filter_settings = await filter_task
 
         state = state if isinstance(state, dict) else {}
 
@@ -391,6 +396,7 @@ class AltaCloudClient:
             "state": state,
             "ssids": ssids,
             "site_config": state.get("site", {}) or {},
+            "filter_settings": filter_settings if isinstance(filter_settings, dict) else {},
         }
 
     # -- writes the entities use --
@@ -414,6 +420,23 @@ class AltaCloudClient:
     async def async_install_firmware(self, device_id: str) -> None:
         """POST /device/update, same endpoint the dashboard's update button hits."""
         await self._api("POST", "device/update", json={"mid": device_id, "now": True})
+
+    async def async_set_port_led_color(self, device_id: str, port_index: int, color: str | None) -> None:
+        """Set the LED color of ONE switch port.
+
+        Alta models map each port to a color whose definition (vlan,
+        firewall, QoS, speed) lives site-wide; assigning the color here
+        restyles that port's LEDs to match. `None`/null clears to default.
+        """
+        value = color or None
+        await self._api(
+            "POST",
+            "device/edit",
+            json={
+                "id": device_id,
+                "portsCfg": {"ports": {str(port_index): {"color": value}}},
+            },
+        )
 
     # -- MQTT --
 
@@ -588,11 +611,13 @@ class AltaLocalClient:
         sites_task = asyncio.create_task(self.async_list_sites())
         ssid_task = asyncio.create_task(self._api("GET", "wifi/ssid/list"))
         stats_task = asyncio.create_task(self.async_fetch_site_stats(site_id))
+        filter_task = asyncio.create_task(self._api("GET", "filter", params={"siteid": site_id}))
 
         state = await state_task
         sites = await sites_task
         all_ssids = await ssid_task
         stats = await stats_task
+        filter_settings = await filter_task
 
         state = state if isinstance(state, dict) else {}
 
@@ -641,6 +666,7 @@ class AltaLocalClient:
             "state": state,
             "ssids": ssids,
             "site_config": state.get("site", {}) or {},
+            "filter_settings": filter_settings if isinstance(filter_settings, dict) else {},
         }
 
     # -- writes the entities use --
@@ -664,6 +690,22 @@ class AltaLocalClient:
     async def async_install_firmware(self, device_id: str) -> None:
         """POST /device/update, same endpoint the dashboard's update button hits."""
         await self._api("POST", "device/update", json={"mid": device_id, "now": True})
+
+    async def async_set_port_led_color(self, device_id: str, port_index: int, color: str | None) -> None:
+        """Set the LED color of ONE switch port on a local controller.
+
+        Same /device/edit portsCfg shape as the cloud client; local
+        controllers speak the same device API.
+        """
+        value = color or None
+        await self._api(
+            "POST",
+            "device/edit",
+            json={
+                "id": device_id,
+                "portsCfg": {"ports": {str(port_index): {"color": value}}},
+            },
+        )
 
     # -- push --
 
