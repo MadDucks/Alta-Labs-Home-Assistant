@@ -355,10 +355,13 @@ class AltaCloudClient:
             (s.get("name", site_id) for s in sites if s.get("id") == site_id), site_id
         )
 
-        # ssid/list returns every ssid on the account, keep ours
+        # ssid/list returns {"ssids": [...], "templates": [...]} — iterate
+        # the inner list (the raw response is a dict, a bare list would have
+        # been iterated directly by the old code and worked by accident)
+        raw_ssids = all_ssids.get("ssids") if isinstance(all_ssids, dict) else all_ssids
         ssids = [
             ssid
-            for ssid in (all_ssids if isinstance(all_ssids, list) else [])
+            for ssid in (raw_ssids if isinstance(raw_ssids, list) else [])
             if site_id in (ssid.get("sites") or [])
         ]
 
@@ -627,9 +630,10 @@ class AltaLocalClient:
 
         # the local controller scopes the ssid list to itself, but the
         # filter costs nothing and keeps cloud/local behavior identical
+        raw_ssids = all_ssids.get("ssids") if isinstance(all_ssids, dict) else all_ssids
         ssids = [
             ssid
-            for ssid in (all_ssids if isinstance(all_ssids, list) else [])
+            for ssid in (raw_ssids if isinstance(raw_ssids, list) else [])
             if site_id in (ssid.get("sites") or [])
         ]
 

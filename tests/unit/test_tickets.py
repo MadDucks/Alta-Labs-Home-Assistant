@@ -240,3 +240,40 @@ def test_content_filter_disabled():
     co.data = {"filter_settings": {}}
     s = AltaContentFilterSensor(co)
     assert s.native_value == "Disabled"
+
+
+# ---------------------------------------------------- SSID list response shape
+def test_ssid_dict_shape_extraction():
+    """wifi/ssid/list returns {"ssids": [...], "templates": [...]}.
+
+    Regression: the integration iterated the raw dict, extracting
+    ssid.get('sites') of dict-keys (strings) -> always 0 SSIDs.
+    Mirrors the raw_ssids extraction in AltaCloudClient/AltaLocalClient.
+    """
+    raw = {
+        "ssids": [
+            {"id": "s1", "ssid": "Hardy", "sites": ["Jmrh16U73K4CNykgByFr0"]},
+            {"id": "s2", "ssid": "AltaBoost", "sites": ["ExpCeUIrxRTM8BRkRlnJJ"]},
+            {"id": "s3", "ssid": "the_arcade", "sites": ["ExpCeUIrxRTM8BRkRlnJJ"]},
+        ],
+        "templates": [],
+    }
+    all_ssids = raw
+    raw_ssids = all_ssids.get("ssids") if isinstance(all_ssids, dict) else all_ssids
+    site_id = "ExpCeUIrxRTM8BRkRlnJJ"
+    filtered = [
+        s for s in (raw_ssids if isinstance(raw_ssids, list) else [])
+        if site_id in (s.get("sites") or [])
+    ]
+    assert len(filtered) == 2
+    names = {s["ssid"] for s in filtered}
+    assert names == {"AltaBoost", "the_arcade"}
+
+
+def test_ssid_bare_list_still_works():
+    """If a controller ever returns a bare list, extraction still works."""
+    all_ssids = [{"id": "s1", "ssid": "X", "sites": ["site-a"]}]
+    raw_ssids = all_ssids.get("ssids") if isinstance(all_ssids, dict) else all_ssids
+    filtered = [s for s in (raw_ssids if isinstance(raw_ssids, list) else [])
+                if "site-a" in (s.get("sites") or [])]
+    assert len(filtered) == 1
