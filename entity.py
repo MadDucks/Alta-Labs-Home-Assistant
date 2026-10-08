@@ -13,7 +13,7 @@ from typing import TYPE_CHECKING
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .const import DOMAIN, MANUFACTURER, device_type, normalize_mac
+from .const import DOMAIN, MANUFACTURER, device_type, model_name, normalize_mac
 
 if TYPE_CHECKING:
     # only for type hints, the real class lives in __init__ which imports us
@@ -59,7 +59,9 @@ def network_device_info(coordinator: "AltaCoordinator", device: dict) -> DeviceI
     )
     model = device.get("model")
     if model is not None:
-        info["model"] = f"Model {model}"
+        # "AP6-Pro", "S24-POE", etc. when the integer is in the table,
+        # otherwise the legacy "Model N" form.
+        info["model"] = model_name(model) or f"Model {model}"
     sw_version = device.get("version") or device.get("firmware")
     if sw_version:
         info["sw_version"] = str(sw_version)

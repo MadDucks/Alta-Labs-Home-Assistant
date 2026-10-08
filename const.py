@@ -27,6 +27,16 @@ MQTT_PORT = 443
 # where alta publishes firmware metadata per device class
 FIRMWARE_DISTRIBUTION_URL = "https://dl.alta.inc/do-not-distribute/fw"
 
+# Gitea: the integration is self-managed via the Gitea repo. The token
+# is a per-user PAT scoped to Robot_Devil/alta-control with read+write
+# (write only for the auto-update path, never for the polling path).
+# Keep defaults in code; users can change the host for forks.
+CONF_GITEA_URL = "gitea_url"
+CONF_GITEA_TOKEN = "gitea_token"
+CONF_GITEA_REPO = "gitea_repo"
+DEFAULT_GITEA_URL = "http://192.168.1.35:3000"
+DEFAULT_GITEA_REPO = "Robot_Devil/alta-control"
+
 DEVICE_TYPE_AP = "ap"
 DEVICE_TYPE_SWITCH = "sw"
 DEVICE_TYPE_ROUTER = "router"
@@ -49,6 +59,46 @@ DEVICE_MODEL_TYPES = {
     13: DEVICE_TYPE_SWITCH,
     14: DEVICE_TYPE_AP,
 }
+
+# Friendly model names per Alta's device table. Used to render the
+# device platform name and the firmware upgrade publish URL. Source:
+# the email from the Alta team (Sept 2026) and the same map that the
+# alta.com web client renders. Model 14 was added in a later FW rev
+# so it doesn't have a public name yet — fall back to "Model {n}".
+DEVICE_MODEL_NAMES: dict[int, str] = {
+    1: "AP6-Pro",
+    2: "AP6",
+    3: "S8-POE",
+    4: "S16-POE",
+    5: "S24-POE",
+    6: "AP6-Pro-Outdoor",
+    7: "Summit A6",
+    10: "Route10",
+    11: "AP6W",
+    12: "S12",
+    13: "S48-APOE",
+}
+
+
+def model_name(model) -> str | None:
+    """Human-readable model name. Returns None for unknown / controller ids."""
+    if model is None:
+        return None
+    try:
+        n = int(model)
+    except (ValueError, TypeError):
+        return None
+    if n in (8, 9):
+        return None  # controllers, not network devices
+    return DEVICE_MODEL_NAMES.get(n) or f"Model {n}"
+
+
+def firmware_filename(model, version: str) -> str:
+    """Build the FW filename Alta's CDN serves. The CDN exposes one
+    binary per (model, version) tuple, named `{model}-{version}.bin`.
+    `model` is the integer Alta reports; `version` is the value from
+    ap.json/sw.json/router.json (`firmwares[device.model]`)."""
+    return f"{int(model)}-{version}.bin"
 
 SWITCH_MODEL_PORT_COUNTS = {
     3: 8,   # S8-POE

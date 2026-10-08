@@ -19,10 +19,14 @@ from homeassistant.exceptions import HomeAssistantError
 from .client import AltaAuthError, AltaConnectionError
 from .const import (
     CONF_CONTROLLER_TYPE,
+    CONF_GITEA_TOKEN,
+    CONF_GITEA_URL,
     CONF_LOCAL_BASE_URL,
     CONF_SITE_ID,
     CONTROLLER_CLOUD,
     CONTROLLER_LOCAL,
+    DEFAULT_GITEA_REPO,
+    DEFAULT_GITEA_URL,
     DOMAIN,
 )
 
@@ -223,16 +227,48 @@ class AltaControlConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         return AltaControlOptionsFlow(config_entry)
 
 
+def _gitea_options_schema(defaults: dict | None) -> vol.Schema:
+    """Options form for the Gitea self-update integration.
+
+    The token is a Personal Access Token from the user's Gitea account,
+    scoped to the alta-control repo (read+write). The integration never
+    sends the token to anywhere except the configured Gitea host.
+    Leave blank to disable self-update.
+    """
+    d = defaults or {}
+    return vol.Schema(
+        {
+            vol.Optional(
+                CONF_GITEA_URL, default=d.get(CONF_GITEA_URL, DEFAULT_GITEA_URL)
+            ): str,
+            vol.Optional(
+                CONF_GITEA_REPO, default=d.get(CONF_GITEA_REPO, DEFAULT_GITEA_REPO)
+            ): str,
+            vol.Optional(
+                CONF_GITEA_TOKEN, default=d.get(CONF_GITEA_TOKEN, "")
+            ): str,
+        }
+    )
+
+
 class AltaControlOptionsFlow(config_entries.OptionsFlow):
-    """Options flow placeholder so HA doesn't warn about it."""
+    """Options flow: Gitea self-update settings."""
 
     def __init__(self, config_entry: config_entries.ConfigEntry) -> None:
         """Store the entry."""
         self.config_entry = config_entry
 
     async def async_step_init(self, user_input: dict | None = None) -> FlowResult:
-        """Nothing to configure yet."""
-        return self.async_show_form(step_id="init")
+        """Show the Gitea self-update form."""
+        if user_input is not None:
+            # strip empty token; treat it as "no self-update"
+            if not user_input.get(CONF_GITEA_TOKEN):
+                user_input.pop(CONF_GITEA_TOKEN, None)
+            return self.async_create_entry(title="", data=user_input)
+        return self.async_show_form(
+            step_id="init",
+            data_schema=_gitea_options_schema(dict(self.config_entry.options)),
+        )
 
 
 class LocalControllerNotImplemented(HomeAssistantError):

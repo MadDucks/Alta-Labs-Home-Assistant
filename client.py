@@ -854,6 +854,28 @@ class AltaMQTTClient:
         if isinstance(payload, dict) and self._loop:
             self._loop.call_soon_threadsafe(self._on_message_cb, msg.topic, payload)
 
+    @property
+    def connected(self) -> bool:
+        return bool(self._client and self._connected)
+
+    def publish(self, topic: str, payload: dict) -> None:
+        """Synchronous publish from the paho thread context.
+
+        Messages to the device side use a leading `^` to mark the body as
+        json (the same encoding the web client sends). The broker accepts
+        both string and json bodies; json-as-string is the documented
+        shape for upgrade/control pushes. No QoS specified -> broker default.
+        """
+        if not self._client or not self._connected:
+            raise RuntimeError("mqtt not connected")
+        body = "^" + json.dumps(payload, separators=(",", ":"))
+        info = self._client.publish(topic, body)
+        # `info` is a paho MQTTMessageInfo. We don't block on wait_for_publish
+        # because the caller (the install button) is in the HA event loop.
+        # If paho returned a synchronous error code, surface it now.
+        if info.rc != 0:
+            raise RuntimeError(f"mqtt publish rc={info.rc}")
+
 
 def _lz4_decompress(data: bytes) -> bytes:
     try:
