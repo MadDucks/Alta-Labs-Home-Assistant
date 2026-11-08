@@ -1,0 +1,573 @@
+"""Alta Control: cloud or on-prem managed Alta Labs gear, the HA-native way."""
+
+from __future__ import annotations
+
+import asyncio
+import logging
+import time
+from datetime import timedelta
+
+from homeassistant.config_entries import ConfigEntry
+from homeassistant.const import CONF_EMAIL, CONF_PASSWORD, Platform
+from homeassistant.core import HomeAssistant
+from homeassistant.exceptions import ConfigEntryAuthFailed, ConfigEntryNotReady
+from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
+
+from .client import (
+    AltaAuthError,
+    AltaConnectionError,
+    AltaMQTTClient,
+    build_cloud_client,
+    build_local_client,
+)
+from .parsers import edge_ports_from_stats, extract_clients_from_stats
+from .const import (
+    CONF_CLIENT_RETENTION_DAYS,
+    CONF_CONTROLLER_TYPE,
+    CONF_LED_SELECTS,
+    CONF_LOCAL_BASE_URL,
+    CONF_POLL_INTERVAL,
+    CONF_SITE_ID,
+    CONF_USERNAME,
+    CONTROLLER_LOCAL,
+    DOMAIN,
+    client_retention_from_options,
+    led_selects_enabled,
+    normalize_mac,
+    poll_interval_from_options,
+)
+
+_LOGGER = logging.getLogger(__name__)
+
+PLATFORMS = [
+    Platform.SENSOR,
+    Platform.BINARY_SENSOR,
+    Platform.SWITCH,
+    Platform.SELECT,
+    Platform.DEVICE_TRACKER,
+    Platform.UPDATE,
+]
+
+
+class AltaData:
+    """What platforms get from hass.data[DOMAIN][entry_id]."""
+
+    def __init__(self, coordinator: AltaCoordinator, mqtt: AltaMQTTClient | None) -> None:
+        self.coordinator = coordinator
+        self.mqtt = mqtt
+
+
+class AltaCoordinator(DataUpdateCoordinator[dict]):
+    """Polls REST on a timer, folds in MQTT presence between polls.
+
+    data is a plain dict shaped like the old coordinator's payload
+    (devices, clients, ssids, site_config, ...) so entity code stays
+    boring. known clients (mac -> client dict) live in options and
+    survive restarts, disconnected ones just flip to away.
+    """
+
+    def __init__(self, hass: HomeAssistant, entry: ConfigEntry, client) -> None:
+        self.entry = entry
+        self.client = client
+        self.site_id = entry.data[CONF_SITE_ID]
+        self._mqtt: AltaMQTTClient | None = None
+        self._mqtt_token: str | None = None
+
+        # options: poll cadence + stale-client retention window. both are
+        # re-validated here (the options flow schema enforces the same
+        # bounds) so a hand-edited options blob falls back to the default
+        # (UPDATE_INTERVAL via DEFAULT_POLL_INTERVAL) instead of wedging us.
+        self._poll_interval = poll_interval_from_options(entry.options)
+        self._retention_days = client_retention_from_options(entry.options)
+        # what this setup applied; the options update listener compares
+        # fresh option reads against it to tell a user save apart from a
+        # runtime known_clients persist (no reload for the latter)
+        self._applied_options: dict = {
+            CONF_POLL_INTERVAL: self._poll_interval,
+            CONF_CLIENT_RETENTION_DAYS: self._retention_days,
+            CONF_LED_SELECTS: led_selects_enabled(entry),
+        }
+
+        super().__init__(
+            hass,
+            _LOGGER,
+            name=DOMAIN,
+            update_interval=timedelta(seconds=self._poll_interval),
+        )
+
+        # seed known clients from whatever we persisted last time
+        self._known_clients: dict[str, dict] = dict(entry.options.get("known_clients", {}))
+        self._persist_timer: asyncio.TimerHandle | None = None
+        # site topology from the last poll, used to keep mqtt port tables
+        # from claiming clients that only transit through this device:
+        # {device_mac: set(ports leading to another alta box)} and the
+        # set of device macs (so an uplink neighbor's mac can't grow a
+        # device tracker as if it were a client)
+        self._stats_edge_ports: dict[str, set] = {}
+        self._device_mac_ids: set = set()
+
+    # -- mqtt --
+
+    async def async_start_mqtt(self) -> AltaMQTTClient:
+        """Start the push connection; presence lands via _on_presence."""
+        self._mqtt = await self.client.async_start_mqtt(self.site_id, self._on_mqtt_message)
+        self._mqtt_token = self.client.token
+        return self._mqtt
+
+    async def async_stop_mqtt(self) -> None:
+        if self._mqtt is not None:
+            await self._mqtt.async_stop()
+            self._mqtt = None
+
+    def _on_mqtt_message(self, topic: str, payload: dict | None) -> None:
+        """paho thread -> event loop. extract presence, poke the listeners."""
+        if not payload or not isinstance(payload, dict):
+            return
+        added = self._ingest_presence(topic, payload)
+        if added:
+            # push to listeners without waiting for the next poll
+            self.async_update_listeners()
+
+    def _ingest_presence(self, topic: str, payload: dict) -> int:
+        """Fold a stats payload into known clients. Returns how many
+        clients changed. Shape is whatever the devices actually emit:
+        live/wireless keyed by mac, or ports with a mac inside."""
+        changed = 0
+        stats_list = payload.get("stats")
+        if not isinstance(stats_list, list):
+            stats_list = [payload]
+
+        device_id = payload.get("id")
+        dev_norm = normalize_mac(device_id) or device_id
+        for entry_stats in stats_list:
+            if not isinstance(entry_stats, dict):
+                continue
+
+            # wired clients show up in the device's port table as
+            # {port: {mac: ..., ip: ...}} — but a forwarding device's port
+            # table also sees macs that only TRANSIT through it (same
+            # forwarding caveat as the REST stats parse). Ports that lead
+            # to another known device (topology edges from the last poll)
+            # record presence only; genuine access ports also refresh the
+            # "Connected via" attribution, every sighting — a client that
+            # moves ports or switches must not keep its first-port stamp.
+            ports = entry_stats.get("ports")
+            if isinstance(ports, dict):
+                dev_edges = self._stats_edge_ports.get(dev_norm or "", set())
+                for port_num, port_info in ports.items():
+                    if not isinstance(port_info, dict):
+                        continue
+                    mac = port_info.get("mac") or port_info.get("client")
+                    if not mac:
+                        continue
+                    nmac = normalize_mac(mac)
+                    # known_clients feeds trackers, which are mac-keyed;
+                    # anything that isn't a mac (lldp noise, placeholders)
+                    # would just rot in the persisted map, and an uplink
+                    # neighbor's mac is another alta box, not a client
+                    if not nmac or nmac in self._device_mac_ids:
+                        continue
+                    try:
+                        port_int = int(port_num)
+                    except (TypeError, ValueError):
+                        port_int = port_num
+                    known = self._known_clients.setdefault(nmac, {})
+                    known.update(
+                        {k: v for k, v in port_info.items() if v is not None and k not in ("mac", "client", "p")}
+                    )
+                    known.setdefault("id", mac)
+                    known.setdefault("mac", mac)
+                    known["_disconnected"] = False
+                    known.pop("_seen_connecting", None)
+                    if port_int not in dev_edges:
+                        known["p"] = port_int
+                        known["_port"] = port_int
+                        known["_parent_device_id"] = dev_norm or device_id
+                    changed += 1
+
+            for key in ("live", "wireless", "wired"):
+                bucket = entry_stats.get(key)
+                if not isinstance(bucket, dict):
+                    continue
+                for mac, info in bucket.items():
+                    if not isinstance(info, dict):
+                        continue
+                    known_key = self._make_known_key(mac)
+                    if not normalize_mac(mac):
+                        continue
+                    known = self._known_clients.get(known_key, {})
+                    known.update({k: v for k, v in info.items() if v is not None})
+                    known.setdefault("id", mac)
+                    known.setdefault("mac", mac)
+                    known["_disconnected"] = False
+                    if device_id:
+                        known.setdefault("_parent_device_id", device_id)
+                    known.pop("_seen_connecting", None)
+                    self._known_clients[known_key] = known
+                    changed += 1
+        if changed:
+            _LOGGER.debug("mqtt presence: %d clients touched", changed)
+            self._schedule_persist()
+        return changed
+
+    # -- persistence --
+
+    def _make_known_key(self, mac: str) -> str:
+        """One canonical key per client: normalized mac (12-hex, no colons)."""
+        return normalize_mac(mac) or str(mac)
+
+    async def async_persist_clients(self) -> None:
+        """Save known clients to entry options."""
+        self.hass.config_entries.async_update_entry(
+            self.entry,
+            options={**self.entry.options, "known_clients": dict(self._known_clients)},
+        )
+
+    def _schedule_persist(self, delay: float = 5.0) -> None:
+        """Debounce persistence so bursts of presence don't spam config entries."""
+        if self._persist_timer is not None:
+            self._persist_timer.cancel()
+
+        async def _do_persist() -> None:
+            self._persist_timer = None
+            await self.async_persist_clients()
+
+        self._persist_timer = self.hass.loop.call_later(delay, lambda: self.hass.async_create_task(_do_persist()))
+
+    async def async_shutdown(self) -> None:
+        """Cancel the debounced persist timer, then let the base class stop.
+
+        The timer's callback would otherwise fire after unload and write
+        options on a config entry that has nothing listening anymore — and
+        HA's test harness counts a dangling timer as a failure.
+        """
+        if self._persist_timer is not None:
+            self._persist_timer.cancel()
+            self._persist_timer = None
+        await super().async_shutdown()
+
+    # -- retention --
+
+    def _prune_stale_clients(self) -> bool:
+        """Drop known clients unseen longer than the retention window.
+
+        Opt-in via client_retention_days (0 = never forget, today's
+        behavior). Only *away* rows are considered: a live client is
+        never dropped, and every new away stretch re-stamps `_last_seen`
+        at the transition (see the poll loop), so a client that flaps
+        off/on can't drift far enough into the window to be pruned while
+        still in use.
+
+        Away rows with no `_last_seen` stamp (saved before stamping
+        existed) are stamped to *now* instead of deleted, so enabling
+        retention never mass-deletes legacy entries on its first poll.
+
+        Returns True when anything changed, so the caller schedules a
+        persist.
+        """
+        deadline = time.time() - self._retention_days * 86400
+        now = time.time()
+        changed = False
+        for key, known in list(self._known_clients.items()):
+            if not known.get("_disconnected"):
+                continue
+            last_seen = known.get("_last_seen")
+            if last_seen is None or not isinstance(last_seen, (int, float)):
+                # no stamp yet (rows saved before stamping existed) or a
+                # hand-edited junk one: stamp to *now* instead of
+                # deleting, so enabling retention never mass-deletes
+                # legacy entries on its first poll
+                known["_last_seen"] = now
+                changed = True
+            elif last_seen < deadline:
+                del self._known_clients[key]
+                changed = True
+        return changed
+
+    # -- poll --
+
+    async def _async_update_data(self) -> dict:
+        try:
+            data = await self.client.async_fetch_site_data(self.site_id)
+        except AltaAuthError as err:
+            raise ConfigEntryAuthFailed(str(err)) from err
+        except AltaConnectionError as err:
+            raise UpdateFailed(str(err)) from err
+
+        # Diagnostic: surface what shape the poll arrived in. Once stable,
+        # this is debug noise; keep it visible only as a debug entry.
+        _LOGGER.debug(
+            "alta_control poll: data keys=%s, devices=%d, clients=%d, known=%d",
+            sorted(data.keys()) if isinstance(data, dict) else type(data).__name__,
+            len(data.get("devices") or []) if isinstance(data, dict) else 0,
+            len(data.get("clients") or []) if isinstance(data, dict) else 0,
+            len(data.get("known_clients") or {}) if isinstance(data, dict) else 0,
+        )
+
+        # mark clients the poll still sees; anything mqtt-only or dropped
+        # from the state response goes away
+        live_macs = {normalize_mac(c.get("id") or c.get("mac")) for c in data.get("clients", [])}
+        live_macs.discard(None)
+
+        now = time.time()
+        for mac, known in self._known_clients.items():
+            flat = normalize_mac(mac) or mac
+            if flat in live_macs:
+                known["_disconnected"] = False
+            elif not known.get("_disconnected"):
+                # first poll that lost them: that's the away moment, stamp
+                # last_seen here and only here
+                known["_disconnected"] = True
+                known["_last_seen"] = now
+            merged = next(
+                (c for c in data["clients"] if (normalize_mac(c.get("id") or c.get("mac")) or c.get("id")) == flat),
+                None,
+            )
+            if merged:
+                merged.update({k: v for k, v in known.items() if k != "_disconnected"})
+
+        # union: polled clients + known-but-away ones
+        clients = list(data.get("clients", []))
+        seen = {normalize_mac(c.get("id") or c.get("mac")) for c in clients}
+        seen.discard(None)
+
+        # live rows from /sites/stats: carries ip + which device each
+        # client hangs off. merge into the config rows; config rows win
+        # on policy fields, stats rows win on presence (ip, parent, live).
+        stats_clients = extract_clients_from_stats(data.get("stats"), data.get("devices", []))
+        data["stats_clients"] = stats_clients
+        # refresh the site topology the mqtt port-table guard uses (see
+        # _ingest_presence): which ports lead to another known device
+        self._stats_edge_ports = edge_ports_from_stats(data.get("stats"), data.get("devices", []))
+        self._device_mac_ids = {normalize_mac(d.get("id")) or d.get("id") for d in data.get("devices", [])}
+        stats_by_mac = {normalize_mac(c.get("id") or c.get("mac")): c for c in stats_clients}
+        for config_row in clients:
+            norm = normalize_mac(config_row.get("id") or config_row.get("mac"))
+            live = stats_by_mac.get(norm)
+            if live:
+                config_row["_live"] = True
+                if live.get("_via_direct"):
+                    # a direct sighting is the physical access port — stamp
+                    # it. a forwarding-only sighting (the client seen from
+                    # an upstream device on its transit port) would flap
+                    # parent+port every poll with the server's blob order,
+                    # so the last authoritative values survive
+                    config_row["_parent_device_id"] = live.get("_parent_device_id")
+                    if live.get("_port") is not None:
+                        # which port the wired client hangs off —
+                        # without this the "Connected via" sensor drops the
+                        # port for every client the config table knows
+                        config_row["_port"] = live["_port"]
+                if live.get("ip"):
+                    config_row["ip"] = live["ip"]
+                if live.get("name") and not config_row.get("name"):
+                    config_row["name"] = live["name"]
+        # stats-only clients (connected but never configured) are new
+        # devices: add them so the device tracker picks them up. a
+        # forwarding-only sighting has no trustworthy parent/port — track
+        # the client, not the guess.
+        for norm, live in stats_by_mac.items():
+            if norm not in seen:
+                row = dict(live)
+                row.pop("_via_direct", None)
+                if not live.get("_via_direct"):
+                    row.pop("_parent_device_id", None)
+                    row.pop("_port", None)
+                clients.append(row)
+                seen.add(norm)
+
+        for mac, known in self._known_clients.items():
+            if (normalize_mac(mac) or mac) not in seen:
+                clients.append(dict(known))
+        data["clients"] = clients
+
+        # fold poll-seen clients into the known set so they persist across
+        # restarts even when MQTT is down (previously only MQTT sightings
+        # landed here, so with the broker refusing auth presence was lost).
+        # Only persist when the fold actually changed something — the poll
+        # runs every 60s and an unchanged fold would broadcast a config
+        # entry update on every cycle.
+        folded = 0
+        for client in clients:
+            mac = client.get("id") or client.get("mac")
+            if not mac:
+                continue
+            key = self._make_known_key(mac)
+            known = self._known_clients.get(key)
+            if known is None:
+                self._known_clients[key] = dict(client)
+                folded += 1
+                continue
+            for k, v in client.items():
+                if v is not None and known.get(k) != v:
+                    known[k] = v
+                    folded += 1
+            if known.get("_disconnected") and mac not in {c.get("id") if c.get("id") else c.get("mac") for c in data.get("clients", [])}:
+                known.pop("_disconnected", None)
+                folded += 1
+        if folded:
+            self._schedule_persist()
+
+        # retention pass (opt-in): drop known clients unseen past the
+        # window. after the fold (freshly folded clients are live and so
+        # exempt) and BEFORE the snapshot below, so pruned entries don't
+        # linger in the persisted/visible known set. a mid-session prune
+        # leaves its per-client entities zombie (find_client -> None ->
+        # away) until the next reload; entity cleanup on reload is how
+        # they go away, no live unregistration here.
+        if self._retention_days > 0 and self._prune_stale_clients():
+            self._schedule_persist()
+
+        # snapshot AFTER the fold — entities read data["known_clients"],
+        # a pre-fold snapshot lags (empty) by a whole poll cycle
+        data["known_clients"] = dict(self._known_clients)
+
+        # firmware versions come from alta's distribution server, keyed by
+        # model number. best effort, an outage here shouldn't fail the poll.
+        data["firmware"] = await self._async_fetch_firmware()
+
+        # If the REST poll renewed the token (refresh-then-SRP), push the fresh
+        # token to the MQTT connection so it reconnects with valid auth instead
+        # of silently keeping a dead websocket (was the rc=5 / dead-presence bug).
+        if self._mqtt is not None:
+            tok = self.client.token
+            if tok and tok != self._mqtt_token:
+                self._mqtt_token = tok
+                _LOGGER.debug("token renewed, pushing to mqtt")
+                try:
+                    await self._mqtt.async_update_token(tok)
+                except Exception:  # noqa: BLE001 - never let a poll fail over mqtt
+                    _LOGGER.warning("mqtt token update failed", exc_info=True)
+
+        return data
+
+    async def _async_fetch_firmware(self) -> dict[str, str]:
+        """Latest firmware per model from dl.alta.inc."""
+        from homeassistant.helpers.aiohttp_client import async_get_clientsession
+
+        from .const import FIRMWARE_DISTRIBUTION_URL
+
+        import aiohttp
+
+        result: dict[str, str] = {}
+        try:
+            async with asyncio.timeout(15):
+                # reuse HA's shared session — a per-poll ClientSession spun
+                # up a fresh connector (and resolver, pycares under aiodns)
+                # every cycle for a one-shot metadata read
+                session = async_get_clientsession(self.hass)
+                resp = await session.get(
+                    f"{FIRMWARE_DISTRIBUTION_URL}/public.json",
+                    timeout=aiohttp.ClientTimeout(total=10),
+                )
+                if resp.status != 200:
+                    return result
+                distributions = (await resp.json(content_type=None)).get("distributions", [])
+                for dist in distributions or ["ap", "switch", "router"]:
+                    r = await session.get(
+                        f"{FIRMWARE_DISTRIBUTION_URL}/{dist}.json",
+                        timeout=aiohttp.ClientTimeout(total=10),
+                    )
+                    if r.status == 200:
+                        models = (await r.json(content_type=None)).get("models", {})
+                        result.update(models)
+        except Exception as err:  # noqa: BLE001 - missing firmware info is fine
+            _LOGGER.debug("firmware lookup failed: %s", err)
+        return result
+
+
+async def _update_listener(hass: HomeAssistant, entry: ConfigEntry) -> None:
+    """Options changed: reload the entry.
+
+    Retention and platform-level gating (select.py's LED toggle) take
+    effect during coordinator/platform setup, so a reload is how they
+    apply mid-session. The reload is safe for known_clients:
+    async_unload_entry persists the coordinator's map into options
+    first, and options survive a reload — that's the point of keeping
+    this data in options at all.
+
+    Skip when no set-up-relevant option moved: the debounced
+    known_clients persist rides the same async_update_entry fire path,
+    and without this check every client blip that persists options
+    would tear all platforms + mqtt down and re-setup them.
+    """
+    data: AltaData | None = hass.data.get(DOMAIN, {}).get(entry.entry_id)
+    if data is not None:
+        tuned_now = {
+            CONF_POLL_INTERVAL: poll_interval_from_options(entry.options),
+            CONF_CLIENT_RETENTION_DAYS: client_retention_from_options(entry.options),
+            CONF_LED_SELECTS: led_selects_enabled(entry),
+        }
+        if tuned_now == data.coordinator._applied_options:
+            # only runtime state (known_clients) moved
+            _LOGGER.debug("no tuned option changed; not reloading %s", entry.entry_id)
+            return
+    hass.async_create_task(hass.config_entries.async_reload(entry.entry_id))
+
+
+async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
+    """Set up Alta Control from a config entry."""
+    if entry.data.get(CONF_CONTROLLER_TYPE) == CONTROLLER_LOCAL:
+        client = build_local_client(
+            hass,
+            base_url=entry.data[CONF_LOCAL_BASE_URL],
+            username=entry.data[CONF_USERNAME],
+            password=entry.data[CONF_PASSWORD],
+        )
+    else:
+        client = build_cloud_client(
+            hass,
+            email=entry.data[CONF_EMAIL],
+            password=entry.data[CONF_PASSWORD],
+        )
+
+    try:
+        await client.async_login()
+    except AltaAuthError as err:
+        raise ConfigEntryAuthFailed(str(err)) from err
+    except AltaConnectionError as err:
+        raise ConfigEntryNotReady(str(err)) from err
+
+    coordinator = AltaCoordinator(hass, entry, client)
+    await coordinator.async_config_entry_first_refresh()
+
+    # Note: site/AP/client devices use the deprecated `via_device=(DOMAIN,
+    # id)` tuple form. HA's `async_get_or_create` resolves that identifier
+    # set against an already-registered device in the same config entry
+    # (preferring same-domain, then any). The first entity to register
+    # becomes the "hub" automatically, and subsequent entities link to
+    # its resolved device id.
+
+    data = AltaData(coordinator, None)
+    hass.data.setdefault(DOMAIN, {})[entry.entry_id] = data
+
+    # standard options-reload hook: a saved options flow runs
+    # _update_listener, which reloads so the new options apply
+    entry.async_on_unload(entry.add_update_listener(_update_listener))
+
+    await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+
+    # mqtt after platforms so trackers exist to receive the first pushes.
+    # local controllers have no push channel; their start returns None and
+    # the coordinator just stays poll-only.
+    data.mqtt = await coordinator.async_start_mqtt()
+
+    return True
+
+
+async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
+    """Unload a config entry."""
+    unload_ok = await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
+    if unload_ok:
+        data: AltaData = hass.data[DOMAIN].pop(entry.entry_id)
+        # shutdown cancels a pending debounced persist; the final save below
+        # is still wanted, that's the last known-client state to keep
+        await data.coordinator.async_shutdown()
+        await data.coordinator.async_stop_mqtt()
+        await data.coordinator.async_persist_clients()
+    return unload_ok
+
+
+async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
+    """Nothing stored outside hass.data, nothing to clean."""
+    return None
