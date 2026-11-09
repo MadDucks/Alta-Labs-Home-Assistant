@@ -25,14 +25,17 @@ from .const import (
     CONF_LOCAL_BASE_URL,
     CONF_POLL_INTERVAL,
     CONF_SITE_ID,
+    CONF_STATS_INTERVAL,
     CONTROLLER_CLOUD,
     CONTROLLER_LOCAL,
     DEFAULT_CLIENT_RETENTION_DAYS,
     DEFAULT_LED_SELECTS,
     DEFAULT_POLL_INTERVAL,
+    DEFAULT_STATS_INTERVAL,
     DOMAIN,
     POLL_INTERVAL_MAX,
     POLL_INTERVAL_MIN,
+    STATS_INTERVAL_MIN,
 )
 
 _LOGGER = logging.getLogger(__name__)
@@ -358,6 +361,17 @@ def _options_schema(defaults: dict | None = None) -> vol.Schema:
                 vol.Coerce(int),
                 vol.Range(min=POLL_INTERVAL_MIN, max=POLL_INTERVAL_MAX),
             ),
+            # the sites/stats poll rides its own cadence: the one
+            # time-sensitive REST call, so it can go below the main
+            # interval but never below 60s (the POST returns a row per
+            # device for the trailing 60s)
+            vol.Required(
+                CONF_STATS_INTERVAL,
+                default=d.get(CONF_STATS_INTERVAL, DEFAULT_STATS_INTERVAL),
+            ): vol.All(
+                vol.Coerce(int),
+                vol.Range(min=STATS_INTERVAL_MIN, max=POLL_INTERVAL_MAX),
+            ),
             # 0 = never forget (the default, today's behavior); any
             # negative is rejected by the form and clamped back to the
             # default by the coordinator-side checker
@@ -397,6 +411,9 @@ class AltaControlOptionsFlowHandler(config_entries.OptionsFlow):
             data_schema=_options_schema(
                 {
                     CONF_POLL_INTERVAL: opts.get(CONF_POLL_INTERVAL, DEFAULT_POLL_INTERVAL),
+                    CONF_STATS_INTERVAL: opts.get(
+                        CONF_STATS_INTERVAL, DEFAULT_STATS_INTERVAL
+                    ),
                     CONF_CLIENT_RETENTION_DAYS: opts.get(
                         CONF_CLIENT_RETENTION_DAYS, DEFAULT_CLIENT_RETENTION_DAYS
                     ),

@@ -18,16 +18,23 @@ from custom_components.alta_control.const import CONF_SITE_ID, DOMAIN
 
 
 class FakeClient:
-    """async_fetch_site_data stub for the coordinator."""
+    """Client stub for the coordinator, shaped like the split polls:
+    async_fetch_site_data carries the slow stuff, async_fetch_site_stats
+    returns the payload's stats rows on their own cadence."""
 
     def __init__(self, payload):
         self.payload = payload
         self.calls = 0
+        self.stats_calls = 0
 
     async def async_fetch_site_data(self, site_id):
         self.calls += 1
         assert site_id == "site123"
-        return self.payload
+        return {k: v for k, v in self.payload.items() if k != "stats"}
+
+    async def async_fetch_site_stats(self, site_id):
+        self.stats_calls += 1
+        return self.payload.get("stats", {})
 
 
 @pytest.fixture

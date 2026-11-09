@@ -155,12 +155,20 @@ def test_uplink_tagged_row_is_never_the_access_port():
 
 # -------------------------------------------------------------- coordinator
 class FakeClient:
+    """Client stub for sequential polls: pops one payload per fetch and
+    hands its stats to async_fetch_site_stats (the polls are split)."""
+
     def __init__(self, payloads):
         self.payloads = payloads
+        self.current: dict = {}
 
     async def async_fetch_site_data(self, site_id):
         assert site_id == "site123"
-        return self.payloads.pop(0)
+        self.current = self.payloads.pop(0)
+        return {k: v for k, v in self.current.items() if k != "stats"}
+
+    async def async_fetch_site_stats(self, site_id):
+        return self.current.get("stats", {})
 
 
 @pytest.fixture
@@ -213,12 +221,17 @@ async def test_poll_keeps_last_attribution_when_stats_are_forwarding_only(make_c
     """Access switch briefly missing from the response: the client's last
     real port must not flap to the router's transit port."""
     co = make_co(FakeClient([_poll_payload(sw_offline=False), _poll_payload(sw_offline=True)]))
+    # the coordinator fetches only the cadence that is due; a second
+    # fresh poll needs the injected clock to move a whole interval
+    co._test_clock = {"now": 0.0}
+    co._clock = lambda: co._test_clock["now"]
 
     data = await co._async_update_data()
     row = next(c for c in data["clients"] if N(c["id"]) == N(NAS))
     assert row["_parent_device_id"] == N(SWB)
     assert row["_port"] == 5
 
+    co._test_clock["now"] = co._poll_interval
     data = await co._async_update_data()
     row = next(c for c in data["clients"] if N(c["id"]) == N(NAS))
     assert row["_parent_device_id"] == N(SWB)  # not the router
