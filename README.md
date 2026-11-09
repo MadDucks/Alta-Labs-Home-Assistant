@@ -83,7 +83,7 @@ Settings → *Alta Control* → Configure:
 | Option | Default | What it does |
 |--------|---------|--------------|
 | Poll interval | 300 s | REST poll cadence (10–600 s): site state, site list, SSIDs, filters. |
-| Sites stats interval | 300 s | `sites/stats` poll cadence, floor 60 s — the one REST call that carries live client rows. |
+| Sites stats interval | 300 s | `sites/stats` poll cadence, floor 60 s — the one REST call that carries live client rows. While the cloud MQTT feed is connected the devices push these rows themselves and the REST call is skipped; the cadence only governs the fallback (broker down, or an on-prem controller which has no push feed). |
 | Forget clients unseen for N days | 0 (never) | Drops away-clients whose last-seen is older than the window. |
 | Per-port LED color selects | on | Turn it off to skip the one-select-per-port flood on big switches. |
 

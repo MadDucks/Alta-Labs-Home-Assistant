@@ -32,8 +32,10 @@ from .const import (
     CONF_STATS_INTERVAL,
     CONF_USERNAME,
     CONTROLLER_LOCAL,
+    DEVICE_TYPE_AP,
     DOMAIN,
     client_retention_from_options,
+    device_type,
     led_selects_enabled,
     normalize_mac,
     poll_interval_from_options,
@@ -51,6 +53,18 @@ PLATFORMS = [
     Platform.DEVICE_TRACKER,
     Platform.UPDATE,
 ]
+
+# buckets a device stats push can carry (see _ingest_mqtt_stats); the
+# same names the presence path reads, so one message feeds both paths
+_STATS_BUCKETS = ("live", "wireless", "wired", "ports")
+
+
+def _port_int(value) -> int | None:
+    """int() or None - mqtt shapes carry port numbers as strings."""
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return None
 
 
 class AltaData:
@@ -194,10 +208,18 @@ class AltaCoordinator(DataUpdateCoordinator[dict]):
             self._mqtt = None
 
     def _on_mqtt_message(self, topic: str, payload: dict | None) -> None:
-        """paho thread -> event loop. extract presence, poke the listeners."""
+        """paho thread -> event loop. fold presence + stats, poke listeners."""
         if not payload or not isinstance(payload, dict):
             return
         added = self._ingest_presence(topic, payload)
+        stats_landed = self._ingest_mqtt_stats(topic, payload)
+        if stats_landed:
+            # fresh live rows beyond presence: rerun the merge so the
+            # sensors and trackers see them without waiting for the next
+            # poll tick. the debouncer batches a message burst into one
+            # rerun and takes the coordinator's own lock, so a scheduled
+            # tick and a push never merge concurrently.
+            self.hass.async_create_task(self.async_request_refresh())
         if added:
             # push to listeners without waiting for the next poll
             self.async_update_listeners()
@@ -283,6 +305,140 @@ class AltaCoordinator(DataUpdateCoordinator[dict]):
             _LOGGER.debug("mqtt presence: %d clients touched", changed)
             self._schedule_persist()
         return changed
+
+    # -- mqtt stats feed --
+
+    def _ingest_mqtt_stats(self, topic: str, payload: dict) -> bool:
+        """Fold a push message into the live stats payload - the mqtt
+        twin of the sites/stats poll.
+
+        While the broker is up the devices keep the stats payload
+        current themselves (client tables pushed per event), so the
+        REST sites/stats POST can sit still. Each per-device message is
+        converted into the same blob shape the REST poll returns
+        ({key: {id, historical: [{ts, vaps, wired}]}}) and replaces
+        every blob of that device - the REST poll keys blobs by the
+        opaque mid, ours by the device mac, so the stale one has to go
+        whatever key it hides under. A device that has not pushed yet
+        keeps the rows the last REST poll gave it; a device that pushes
+        drops its stale rows with the push. Everything downstream
+        (extract_clients_from_stats, the edge-port derivation) already
+        reads this shape.
+
+        A message that carries no client rows at all folds nothing and
+        clears nothing: a malformed or macless push must not wipe the
+        device's previous table. An explicitly EMPTY bucket dict
+        ({"live": {}}) is a genuine "no clients now" table and does
+        replace.
+
+        Read-only on the payload - _ingest_presence still gets it
+        untouched afterwards. Returns True when the payload changed, so
+        the message handler can request a (debounced) refresh.
+        """
+        dev_raw = payload.get("id")
+        dev = normalize_mac(dev_raw) or dev_raw
+        if not dev:
+            return False
+        entries = payload.get("stats")
+        if not isinstance(entries, list):
+            entries = [payload]
+        hists = []
+        for entry in entries:
+            if not isinstance(entry, dict) or not any(
+                k in entry for k in _STATS_BUCKETS
+            ):
+                continue
+            hist = self._mqtt_entry_to_hist(dev, entry)
+            if hist is not None:
+                hists.append(hist)
+        if not hists:
+            return False
+        for blob_key, blob in list(self._last_stats_payload.items()):
+            if isinstance(blob, dict) and (
+                normalize_mac(blob.get("id")) or blob.get("id")
+            ) == dev:
+                del self._last_stats_payload[blob_key]
+        self._last_stats_payload[dev] = {"id": dev, "historical": hists}
+        _LOGGER.debug("mqtt stats: folded device %s (%d tables)", dev, len(hists))
+        return True
+
+    def _mqtt_entry_to_hist(self, dev: str, entry: dict) -> dict | None:
+        """One mqtt per-device entry -> one sites/stats historical row
+        (None when the entry carries neither a client row nor an empty
+        client table).
+
+        live/wireless (mac -> info) become vaps stas rows, wired
+        (mac -> info) and ports (port -> mac inside) become wired rows -
+        the two lists a REST stats window carries. A live row counts as
+        wireless unless it carries an explicit port or its parent is a
+        known port box: aps report their clients through live/wireless,
+        a switch's live table is its wired client list. When nothing is
+        known about the parent yet the row reads as wireless - that is
+        the bucket's home turf.
+        """
+        stas: list[dict] = []
+        wired: list[dict] = []
+        models: dict = {
+            (normalize_mac(d.get("id")) or d.get("id")): d.get("model")
+            for d in (self._poll_data or {}).get("devices") or []
+            if isinstance(d, dict)
+        }
+        parent_is_ap = device_type(models.get(dev)) == DEVICE_TYPE_AP
+        parent_known = dev in models
+        for key in ("live", "wireless"):
+            bucket = entry.get(key)
+            if not isinstance(bucket, dict):
+                continue
+            for mac, info in bucket.items():
+                if not isinstance(info, dict) or not normalize_mac(mac):
+                    continue
+                row = {k: v for k, v in info.items() if k not in ("mac", "id")}
+                if "p" in info or "port" in info or (parent_known and not parent_is_ap):
+                    wrow = {"id": mac, **row, "p": _port_int(info.get("p", info.get("port")))}
+                    if wrow["p"] is not None:
+                        wired.append(wrow)
+                    else:
+                        wrow.pop("p")
+                        wired.append(wrow)
+                else:
+                    stas.append({"id": mac, **row})
+        bucket = entry.get("wired")
+        if isinstance(bucket, dict):
+            for mac, info in bucket.items():
+                if not isinstance(info, dict) or not normalize_mac(mac):
+                    continue
+                row = {k: v for k, v in info.items() if k not in ("mac", "id")}
+                wrow = {"id": mac, **row, "p": _port_int(info.get("p", info.get("port")))}
+                if wrow["p"] is not None:
+                    wired.append(wrow)
+                else:
+                    wrow.pop("p")
+                    wired.append(wrow)
+        bucket = entry.get("ports")
+        if isinstance(bucket, dict):
+            for port_num, info in bucket.items():
+                if not isinstance(info, dict):
+                    continue
+                mac = info.get("mac") or info.get("client")
+                if not normalize_mac(mac):
+                    continue
+                row = {
+                    k: v for k, v in info.items() if k not in ("mac", "client", "p")
+                }
+                wired.append({"id": mac, **row, "p": _port_int(port_num)})
+        # an all-junk / macless push (traffic tables, placeholders) must
+        # not wipe the device's previous rows; an explicitly empty
+        # bucket IS a client table - the empty one
+        empty_table = any(
+            isinstance(entry.get(k), dict) and not entry.get(k) for k in _STATS_BUCKETS
+        )
+        if not stas and not wired and not empty_table:
+            return None
+        return {
+            "ts": entry.get("ts") or entry.get("timestamp") or int(time.time()),
+            "vaps": [{"stas": stas}] if stas else [],
+            "wired": wired,
+        }
 
     # -- persistence --
 
@@ -371,6 +527,15 @@ class AltaCoordinator(DataUpdateCoordinator[dict]):
         due_stats = (
             self._last_stats is None or now - self._last_stats >= self._stats_interval
         )
+        # while the broker is connected it owns the live rows: the
+        # devices push their client tables and _ingest_mqtt_stats folds
+        # them into _last_stats_payload, so the REST sites/stats POST
+        # only runs when the push channel cannot deliver - broker refused,
+        # token no longer renewable, or a local controller (no mqtt at
+        # all). the stamp keeps its last REST value while mqtt is up, so
+        # the moment it drops the first due tick picks the REST cadence
+        # back up.
+        mqtt_up = self._mqtt is not None and self._mqtt.connected
 
         try:
             if due_poll:
@@ -384,7 +549,7 @@ class AltaCoordinator(DataUpdateCoordinator[dict]):
             else:  # pragma: no cover - min(poll, stats) always has one due
                 data = {}
 
-            if due_stats:
+            if due_stats and not mqtt_up:
                 self._last_stats_payload = await self.client.async_fetch_site_stats(
                     self.site_id
                 )
