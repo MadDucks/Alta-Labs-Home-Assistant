@@ -29,6 +29,7 @@ from .const import (
     CONF_LOCAL_BASE_URL,
     CONF_POLL_INTERVAL,
     CONF_SITE_ID,
+    CONF_STATS_INTERVAL,
     CONF_USERNAME,
     CONTROLLER_LOCAL,
     DOMAIN,
@@ -37,6 +38,7 @@ from .const import (
     normalize_mac,
     poll_interval_from_options,
     poll_phase_offset,
+    stats_interval_from_options,
 )
 
 _LOGGER = logging.getLogger(__name__)
@@ -75,26 +77,34 @@ class AltaCoordinator(DataUpdateCoordinator[dict]):
         self._mqtt: AltaMQTTClient | None = None
         self._mqtt_token: str | None = None
 
-        # options: poll cadence + stale-client retention window. both are
-        # re-validated here (the options flow schema enforces the same
-        # bounds) so a hand-edited options blob falls back to the default
-        # (UPDATE_INTERVAL via DEFAULT_POLL_INTERVAL) instead of wedging us.
+        # options: poll cadence + stats cadence + stale-client retention
+        # window. all re-validated here (the options flow schema enforces
+        # the same bounds) so a hand-edited options blob falls back to
+        # the default (UPDATE_INTERVAL via the DEFAULT_* constants)
+        # instead of wedging us.
         self._poll_interval = poll_interval_from_options(entry.options)
+        self._stats_interval = stats_interval_from_options(entry.options)
         self._retention_days = client_retention_from_options(entry.options)
         # what this setup applied; the options update listener compares
         # fresh option reads against it to tell a user save apart from a
         # runtime known_clients persist (no reload for the latter)
         self._applied_options: dict = {
             CONF_POLL_INTERVAL: self._poll_interval,
+            CONF_STATS_INTERVAL: self._stats_interval,
             CONF_CLIENT_RETENTION_DAYS: self._retention_days,
             CONF_LED_SELECTS: led_selects_enabled(entry),
         }
 
+        # the tick repeats at min(poll, stats): whichever cadence is
+        # faster wins, the slower one just skips its pass. defaults are
+        # both 5 minutes, so every tick is a full pass unless the user
+        # shortens the stats interval.
+        self._schedule_interval = min(self._poll_interval, self._stats_interval)
         super().__init__(
             hass,
             _LOGGER,
             name=DOMAIN,
-            update_interval=timedelta(seconds=self._poll_interval),
+            update_interval=timedelta(seconds=self._schedule_interval),
         )
 
         # HA jitters the refresh by a random fraction of a second so two
@@ -107,8 +117,8 @@ class AltaCoordinator(DataUpdateCoordinator[dict]):
         if getattr(self, "_phase_offset", None) is None:
             self._base_microsecond = self._microsecond
             self._phase_offset = poll_phase_offset(
-                self._poll_interval,
-                (dt_util.utcnow().second + self._poll_interval) % 60,
+                self._schedule_interval,
+                (dt_util.utcnow().second + self._schedule_interval) % 60,
             )
 
         # seed known clients from whatever we persisted last time
@@ -121,6 +131,20 @@ class AltaCoordinator(DataUpdateCoordinator[dict]):
         # device tracker as if it were a client)
         self._stats_edge_ports: dict[str, set] = {}
         self._device_mac_ids: set = set()
+        # split-poll bookkeeping: the schedule ticks at _schedule_interval
+        # and each pass fetches only the cadence that is due. the last
+        # full payload is carried forward so a stats-only tick has
+        # devices/clients to merge its fresh rows into.
+        self._last_poll: float | None = None
+        self._last_stats: float | None = None
+        self._poll_data: dict | None = None
+        self._last_stats_payload: dict = {}
+        self._last_firmware: dict[str, str] = {}
+        # the clock the due checks read; a handle rather than a direct
+        # call so the cadence tests can inject a controllable clock
+        # (patching time.monotonic globally would collide with the event
+        # loop's own scheduler)
+        self._clock = time.monotonic
 
     def _schedule_refresh(self) -> None:
         """Schedule the next poll, with the phase moved.
@@ -149,8 +173,8 @@ class AltaCoordinator(DataUpdateCoordinator[dict]):
         offset = getattr(self, "_phase_offset", None)
         if offset is None:
             offset = poll_phase_offset(
-                self._poll_interval,
-                (dt_util.utcnow().second + self._poll_interval) % 60,
+                self._schedule_interval,
+                (dt_util.utcnow().second + self._schedule_interval) % 60,
             )
             self._phase_offset = offset
         self._microsecond = base + offset
@@ -337,8 +361,38 @@ class AltaCoordinator(DataUpdateCoordinator[dict]):
     # -- poll --
 
     async def _async_update_data(self) -> dict:
+        # two cadences on one repeating tick: the REST poll (site state,
+        # site list, ssids, filters) and sites/stats. Both default to 5
+        # minutes, so with defaults every tick is a full pass; shorten
+        # the stats interval and the ticks in between refresh only the
+        # live stats rows, carried into the last full payload.
+        now = self._clock()
+        due_poll = self._last_poll is None or now - self._last_poll >= self._poll_interval
+        due_stats = (
+            self._last_stats is None or now - self._last_stats >= self._stats_interval
+        )
+
         try:
-            data = await self.client.async_fetch_site_data(self.site_id)
+            if due_poll:
+                data = await self.client.async_fetch_site_data(self.site_id)
+                self._last_poll = now
+                # pristine shape, before the merge adds derived keys;
+                # stats-only ticks copy this and merge into it
+                self._poll_data = dict(data)
+            elif self._poll_data is not None:
+                data = dict(self._poll_data)
+            else:  # pragma: no cover - min(poll, stats) always has one due
+                data = {}
+
+            if due_stats:
+                self._last_stats_payload = await self.client.async_fetch_site_stats(
+                    self.site_id
+                )
+                self._last_stats = now
+            # a full pass with stats not due keeps the last stats rows
+            # (the poll < stats-interval corner), a stats-only tick puts
+            # fresh rows over the carried payload
+            data["stats"] = self._last_stats_payload
         except AltaAuthError as err:
             raise ConfigEntryAuthFailed(str(err)) from err
         except AltaConnectionError as err:
@@ -474,7 +528,11 @@ class AltaCoordinator(DataUpdateCoordinator[dict]):
 
         # firmware versions come from alta's distribution server, keyed by
         # model number. best effort, an outage here shouldn't fail the poll.
-        data["firmware"] = await self._async_fetch_firmware()
+        # rides the poll cadence (slow stuff): a stats-only tick reuses the
+        # last lookup instead of re-reading the CDN every minute.
+        if due_poll:
+            self._last_firmware = await self._async_fetch_firmware()
+        data["firmware"] = self._last_firmware
 
         # If the REST poll renewed the token (refresh-then-SRP), push the fresh
         # token to the MQTT connection so it reconnects with valid auth instead
@@ -545,6 +603,7 @@ async def _update_listener(hass: HomeAssistant, entry: ConfigEntry) -> None:
     if data is not None:
         tuned_now = {
             CONF_POLL_INTERVAL: poll_interval_from_options(entry.options),
+            CONF_STATS_INTERVAL: stats_interval_from_options(entry.options),
             CONF_CLIENT_RETENTION_DAYS: client_retention_from_options(entry.options),
             CONF_LED_SELECTS: led_selects_enabled(entry),
         }

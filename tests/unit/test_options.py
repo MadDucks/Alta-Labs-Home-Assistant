@@ -21,23 +21,38 @@ from custom_components.alta_control.const import (
     CONF_LED_SELECTS,
     CONF_POLL_INTERVAL,
     CONF_SITE_ID,
+    CONF_STATS_INTERVAL,
     DEFAULT_CLIENT_RETENTION_DAYS,
     DEFAULT_LED_SELECTS,
     DEFAULT_POLL_INTERVAL,
+    DEFAULT_STATS_INTERVAL,
     DOMAIN,
     POLL_INTERVAL_MAX,
     POLL_INTERVAL_MIN,
+    STATS_INTERVAL_MIN,
     UPDATE_INTERVAL,
     client_retention_from_options,
     led_selects_enabled,
     poll_interval_from_options,
+    stats_interval_from_options,
 )
 
 DEFAULTS = {
     CONF_POLL_INTERVAL: UPDATE_INTERVAL,
+    CONF_STATS_INTERVAL: DEFAULT_STATS_INTERVAL,
     CONF_CLIENT_RETENTION_DAYS: DEFAULT_CLIENT_RETENTION_DAYS,
     CONF_LED_SELECTS: DEFAULT_LED_SELECTS,
 }
+
+
+# ------------------------------------------------------------------ defaults
+def test_poll_defaults_are_five_minutes():
+    """The brief: the default poll interval is 300s, and the stats poll
+    defaults to the same but can go down to 60."""
+    assert UPDATE_INTERVAL == 300
+    assert DEFAULT_POLL_INTERVAL == UPDATE_INTERVAL
+    assert DEFAULT_STATS_INTERVAL == UPDATE_INTERVAL
+    assert STATS_INTERVAL_MIN == 60
 
 
 # ------------------------------------------------------------------ schema
@@ -53,6 +68,7 @@ def test_options_prefill_from_previous_options():
         CONF_CLIENT_RETENTION_DAYS: 30,
         CONF_LED_SELECTS: False,
         CONF_POLL_INTERVAL: 120,
+        CONF_STATS_INTERVAL: 90,
     }
     filled = _options_schema()(dict(stored))
     assert filled == stored
@@ -88,6 +104,29 @@ def test_poll_interval_reader_falls_back_on_junk_or_out_of_range():
     assert poll_interval_from_options({CONF_POLL_INTERVAL: "junk"}) == UPDATE_INTERVAL
     assert poll_interval_from_options({CONF_POLL_INTERVAL: 5}) == UPDATE_INTERVAL
     assert poll_interval_from_options({CONF_POLL_INTERVAL: 601}) == UPDATE_INTERVAL
+
+
+def test_stats_interval_reader_falls_back_on_junk_or_out_of_range():
+    """Same shape as the poll reader, with the 60s floor."""
+    assert stats_interval_from_options(None) == UPDATE_INTERVAL
+    assert stats_interval_from_options({}) == UPDATE_INTERVAL
+    assert stats_interval_from_options({CONF_STATS_INTERVAL: 90}) == 90
+    assert stats_interval_from_options({CONF_STATS_INTERVAL: "90"}) == 90
+    assert stats_interval_from_options({CONF_STATS_INTERVAL: 60}) == 60
+    assert stats_interval_from_options({CONF_STATS_INTERVAL: 59}) == UPDATE_INTERVAL  # below the floor
+    assert stats_interval_from_options({CONF_STATS_INTERVAL: 601}) == UPDATE_INTERVAL
+    assert stats_interval_from_options({CONF_STATS_INTERVAL: "junk"}) == UPDATE_INTERVAL
+
+
+def test_options_schema_bounds_the_stats_interval():
+    """The form admits the stats poll down to 60s but no lower."""
+    schema = _options_schema()
+    filled = schema({CONF_POLL_INTERVAL: 300, CONF_STATS_INTERVAL: 120})
+    assert filled[CONF_STATS_INTERVAL] == 120
+    assert schema({CONF_STATS_INTERVAL: STATS_INTERVAL_MIN})[CONF_STATS_INTERVAL] == STATS_INTERVAL_MIN
+    for bad in (STATS_INTERVAL_MIN - 1, POLL_INTERVAL_MAX + 1, 0, "junk"):
+        with pytest.raises(vol.Invalid):
+            schema({CONF_STATS_INTERVAL: bad})
 
 
 def test_retention_reader_falls_back_on_junk_or_negative():
@@ -131,6 +170,7 @@ async def test_options_handler_prefills_and_merges():
     assert shown["step_id"] == "init"
     prefilled = shown["data_schema"]({})
     assert prefilled[CONF_POLL_INTERVAL] == UPDATE_INTERVAL
+    assert prefilled[CONF_STATS_INTERVAL] == UPDATE_INTERVAL
     assert prefilled[CONF_CLIENT_RETENTION_DAYS] == 3
     assert prefilled[CONF_LED_SELECTS] is True
 
@@ -148,11 +188,13 @@ async def test_options_handler_prefills_and_merges():
 class _CoHolder:
     """Enough of a coordinator for the update listener's comparison."""
 
-    def __init__(self, poll=60, retention=0, led=True):
+    def __init__(self, poll=UPDATE_INTERVAL, stats=UPDATE_INTERVAL, retention=0, led=True):
         self._poll_interval = poll
+        self._stats_interval = stats
         self._retention_days = retention
         self._applied_options = {
             CONF_POLL_INTERVAL: poll,
+            CONF_STATS_INTERVAL: stats,
             CONF_CLIENT_RETENTION_DAYS: retention,
             CONF_LED_SELECTS: led,
         }
@@ -182,6 +224,28 @@ async def test_update_listener_ignores_known_clients_only_saves(hass, monkeypatc
     # a tuned option moved: reload
     hass.config_entries.async_update_entry(
         entry, options={CONF_POLL_INTERVAL: 120, "known_clients": {"aabbccddeeff01": {"name": "x"}}}
+    )
+    await alta_control._update_listener(hass, entry)
+    await hass.async_block_till_done()
+    assert reloaded == [entry.entry_id]
+
+
+async def test_update_listener_reloads_on_stats_interval_change(hass, monkeypatch):
+    """The stats cadence is a tuned option of its own: shortening it alone
+    reloads the entry (poll interval untouched)."""
+    entry = MockConfigEntry(domain=DOMAIN, data={CONF_SITE_ID: "site123"}, options={})
+    entry.add_to_hass(hass)
+    hass.data.setdefault(DOMAIN, {})[entry.entry_id] = alta_control.AltaData(_CoHolder(), None)
+
+    reloaded = []
+
+    async def _record(_entry_id):
+        reloaded.append(_entry_id)
+
+    monkeypatch.setattr(hass.config_entries, "async_reload", _record)
+
+    hass.config_entries.async_update_entry(
+        entry, options={CONF_STATS_INTERVAL: 60, "known_clients": {"aabbccddeeff01": {"name": "x"}}}
     )
     await alta_control._update_listener(hass, entry)
     await hass.async_block_till_done()

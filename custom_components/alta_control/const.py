@@ -15,18 +15,23 @@ CONF_CONTROLLER_TYPE = "controller_type"
 CONF_LOCAL_BASE_URL = "local_base_url"
 CONF_USERNAME = "username"  # same key name homeassistant.const uses
 
-# polling interval for the REST side. presence moves via mqtt push,
-# this is just for the slower stuff (firmware, ssids, device list)
-UPDATE_INTERVAL = 60
+# polling interval for the REST side. presence moves via mqtt push;
+# the poll is the slow stuff (site state, site list, ssids, filters).
+# sites/stats - the only REST call that is actually time sensitive (the
+# live per-device client rows) - rides its own CONF_STATS_INTERVAL
+# cadence alongside it.
+UPDATE_INTERVAL = 300
 
-# per-entry options (options flow): rest poll cadence, how long to keep
-# known clients that drop off the network, and whether per-port LED
-# color selects get created at all
+# per-entry options (options flow): rest poll cadence, sites/stats
+# cadence, how long to keep known clients that drop off the network, and
+# whether per-port LED color selects get created at all
 CONF_POLL_INTERVAL = "poll_interval"
+CONF_STATS_INTERVAL = "stats_interval"
 CONF_CLIENT_RETENTION_DAYS = "client_retention_days"
 CONF_LED_SELECTS = "led_selects"
 
 DEFAULT_POLL_INTERVAL = UPDATE_INTERVAL
+DEFAULT_STATS_INTERVAL = UPDATE_INTERVAL
 DEFAULT_CLIENT_RETENTION_DAYS = 0  # 0 = never forget (today's behavior)
 DEFAULT_LED_SELECTS = True
 
@@ -35,6 +40,12 @@ DEFAULT_LED_SELECTS = True
 # wedge the timer
 POLL_INTERVAL_MIN = 10
 POLL_INTERVAL_MAX = 600
+
+# CONF_STATS_INTERVAL floor (same schema-bound shape as the poll
+# interval, same POLL_INTERVAL_MAX cap). The stats POST returns a row
+# per device for the trailing 60s; asking faster than every minute
+# hammers the controller without buying fresher data.
+STATS_INTERVAL_MIN = 60
 
 USER_POOL_ID = "us-east-1_4QbA7N3Uy"
 CLIENT_ID = "24bk8l088t5bf31nuceoqb503q"
@@ -154,6 +165,25 @@ def poll_interval_from_options(options: dict | None) -> int:
     if POLL_INTERVAL_MIN <= val <= POLL_INTERVAL_MAX:
         return val
     return DEFAULT_POLL_INTERVAL
+
+
+def stats_interval_from_options(options: dict | None) -> int:
+    """Validated sites/stats interval (seconds) from entry options.
+
+    Same re-validation as poll_interval_from_options: the options flow
+    schema enforces STATS_INTERVAL_MIN..POLL_INTERVAL_MAX, this keeps a
+    hand-edited junk blob from wedging the timer. The floor is 60, not
+    10 - stats is the time-sensitive poll, but the POST answers with a
+    row per device for the trailing 60s, so faster than that only buys
+    request volume.
+    """
+    try:
+        val = int((options or {}).get(CONF_STATS_INTERVAL, DEFAULT_STATS_INTERVAL))
+    except (TypeError, ValueError):
+        return DEFAULT_STATS_INTERVAL
+    if STATS_INTERVAL_MIN <= val <= POLL_INTERVAL_MAX:
+        return val
+    return DEFAULT_STATS_INTERVAL
 
 
 def poll_phase_offset(interval: int, anchor_second: int) -> float:

@@ -66,7 +66,14 @@ class AltaClient(Protocol):
         """Sites this account can see."""
 
     async def async_fetch_site_data(self, site_id: str) -> dict[str, Any]:
-        """The full poll payload the coordinator consumes."""
+        """The periodic poll payload for the slow stuff: site state,
+        site list, ssids, filters. sites/stats is fetched separately
+        (async_fetch_site_stats) on its own cadence."""
+
+    async def async_fetch_site_stats(self, site_id: str) -> dict[str, Any]:
+        """POST sites/stats: last 60s of live rows, on the coordinator's
+        stats cadence - the one REST call worth polling separately."""
+        ...
 
     async def async_set_ssid_enabled(self, ssid_id: str, enabled: bool) -> None:
         """Enable or disable an SSID."""
@@ -343,17 +350,20 @@ class AltaCloudClient:
         return data if isinstance(data, dict) else {}
 
     async def async_fetch_site_data(self, site_id: str) -> dict[str, Any]:
-        """Poll everything the coordinator wants, in one shaped dict."""
+        """Poll the four slow REST reads in one shaped dict.
+
+        sites/stats is deliberately NOT in here: it is the one
+        time-sensitive read, and the coordinator polls it on its own
+        cadence via async_fetch_site_stats().
+        """
         state_task = asyncio.create_task(self._api("GET", f"site/state?id={site_id}"))
         sites_task = asyncio.create_task(self.async_list_sites())
         ssid_task = asyncio.create_task(self._api("GET", "wifi/ssid/list"))
-        stats_task = asyncio.create_task(self.async_fetch_site_stats(site_id))
         filter_task = asyncio.create_task(self._api("GET", "filter", params={"siteid": site_id}))
 
         state = await state_task
         sites = await sites_task
         all_ssids = await ssid_task
-        stats = await stats_task
         filter_settings = await filter_task
 
         state = state if isinstance(state, dict) else {}
@@ -402,7 +412,6 @@ class AltaCloudClient:
             # clients start empty, the mqtt feed owns presence. the tracker
             # platform persists known clients across restarts via the entry.
             "clients": state.get("clients", []) or [],
-            "stats": stats,
             "state": state,
             "ssids": ssids,
             "site_config": state.get("site", {}) or {},
@@ -644,17 +653,20 @@ class AltaLocalClient:
         return data if isinstance(data, dict) else {}
 
     async def async_fetch_site_data(self, site_id: str) -> dict[str, Any]:
-        """Poll everything the coordinator wants, in one shaped dict."""
+        """Poll the four slow REST reads in one shaped dict.
+
+        sites/stats is deliberately NOT in here: it is the one
+        time-sensitive read, and the coordinator polls it on its own
+        cadence via async_fetch_site_stats().
+        """
         state_task = asyncio.create_task(self._api("GET", f"site/state?id={site_id}"))
         sites_task = asyncio.create_task(self.async_list_sites())
         ssid_task = asyncio.create_task(self._api("GET", "wifi/ssid/list"))
-        stats_task = asyncio.create_task(self.async_fetch_site_stats(site_id))
         filter_task = asyncio.create_task(self._api("GET", "filter", params={"siteid": site_id}))
 
         state = await state_task
         sites = await sites_task
         all_ssids = await ssid_task
-        stats = await stats_task
         filter_settings = await filter_task
 
         state = state if isinstance(state, dict) else {}
@@ -701,7 +713,6 @@ class AltaLocalClient:
             "devices": devices,
             # local has no mqtt feed, known clients come from the poll
             "clients": state.get("clients", []) or [],
-            "stats": stats,
             "state": state,
             "ssids": ssids,
             "site_config": state.get("site", {}) or {},
