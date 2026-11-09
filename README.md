@@ -4,6 +4,8 @@
   <img src="assets/brands/icon.png" width="180" alt="Alta Control">
 </p>
 
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/E4L72ADLEP)
+
 A Home Assistant integration for **Alta Labs** network gear — access points,
 switches and routers, plus every client connected through them. It polls the
 Alta cloud (or an on-prem Alta Control controller) and folds in the realtime
