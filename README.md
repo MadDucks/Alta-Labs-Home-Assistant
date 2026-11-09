@@ -1,4 +1,4 @@
-# Alta Control for Home Assistant
+# Alta Labs for Home Assistant
 
 <p align="center">
   <img src="assets/brands/icon.png" width="180" alt="Alta Control">
