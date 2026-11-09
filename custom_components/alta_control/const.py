@@ -1,5 +1,7 @@
 """Constants for the Alta Control integration."""
 
+import random
+
 DOMAIN = "alta_control"
 
 MANUFACTURER = "Alta Labs"
@@ -152,6 +154,38 @@ def poll_interval_from_options(options: dict | None) -> int:
     if POLL_INTERVAL_MIN <= val <= POLL_INTERVAL_MAX:
         return val
     return DEFAULT_POLL_INTERVAL
+
+
+def poll_phase_offset(interval: int, anchor_second: int) -> float:
+    """Whole seconds to shift a poll by, so installs do not line up.
+
+    Home Assistant already jitters the refresh by a random fraction of a
+    second (update_coordinator.py: `self._microsecond`) so two installs
+    that start in the same second do not fire in the same millisecond.
+    That is not enough for us: the next refresh is computed as
+    `int(loop.time()) + self._microsecond + update_interval`, and
+    `int(loop.time())` is a whole number of seconds. So every install
+    whose poll stays under a second reaches the controller on the SAME
+    second of the minute - 10:00:17 for one install is 10:05:17 for the
+    next one, and for every other install that started near it too.
+
+    The offset is uniform over the poll interval, so each install lands at
+    its own random point inside every interval and the cadence does not
+    drift - only the phase moves. The offset that would put the poll on
+    second 0 of a minute is skipped: that is the second everybody would
+    otherwise pick.
+
+    `anchor_second` is the second of the minute the poll would land on
+    without an offset.
+    """
+    interval = max(int(interval), 1)
+    for _ in range(8):
+        offset = random.randrange(0, interval)
+        if (anchor_second + offset) % 60:
+            return float(offset)
+    # every candidate landed on second 0 (only possible with a tiny
+    # interval) - take something that is not
+    return float(random.randrange(1, max(interval, 2)))
 
 
 def client_retention_from_options(options: dict | None) -> int:
