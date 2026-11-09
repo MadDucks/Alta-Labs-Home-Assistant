@@ -12,6 +12,7 @@ from homeassistant.const import CONF_EMAIL, CONF_PASSWORD, Platform
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryAuthFailed, ConfigEntryNotReady
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
+from homeassistant.util import dt as dt_util
 
 from .client import (
     AltaAuthError,
@@ -35,6 +36,7 @@ from .const import (
     led_selects_enabled,
     normalize_mac,
     poll_interval_from_options,
+    poll_phase_offset,
 )
 
 _LOGGER = logging.getLogger(__name__)
@@ -95,6 +97,20 @@ class AltaCoordinator(DataUpdateCoordinator[dict]):
             update_interval=timedelta(seconds=self._poll_interval),
         )
 
+        # HA jitters the refresh by a random fraction of a second so two
+        # installs do not fire in the same millisecond. That is not enough
+        # for us: the refresh time comes from int(loop.time()), a whole
+        # number of seconds, so every install with the same interval still
+        # reaches the controller on the same second of the minute. Add a
+        # whole-second offset of our own, drawn once per install, so the
+        # polls spread out across the minute. See _schedule_refresh.
+        if getattr(self, "_phase_offset", None) is None:
+            self._base_microsecond = self._microsecond
+            self._phase_offset = poll_phase_offset(
+                self._poll_interval,
+                (dt_util.utcnow().second + self._poll_interval) % 60,
+            )
+
         # seed known clients from whatever we persisted last time
         self._known_clients: dict[str, dict] = dict(entry.options.get("known_clients", {}))
         self._persist_timer: asyncio.TimerHandle | None = None
@@ -105,6 +121,40 @@ class AltaCoordinator(DataUpdateCoordinator[dict]):
         # device tracker as if it were a client)
         self._stats_edge_ports: dict[str, set] = {}
         self._device_mac_ids: set = set()
+
+    def _schedule_refresh(self) -> None:
+        """Schedule the next poll, with the phase moved.
+
+        Home Assistant's own jitter is a fraction of a second, which keeps
+        two installs from firing in the same millisecond but not from
+        firing in the same SECOND of the minute - the refresh time comes
+        from `int(loop.time())`, a whole number of seconds. We add a
+        whole-second offset on top, drawn once per install and uniform
+        over the poll interval, so each install lands at its own random
+        point inside every interval and the controller does not see every
+        install arrive together on the same second.
+
+        HA adds the refresh time up as
+        `int(loop.time()) + self._microsecond + update_interval`, so the
+        offset has to ride on `_microsecond` for it to move the schedule.
+        HA's own random fraction is kept as the base and only our offset
+        is added to it.
+        """
+        base = getattr(self, "_base_microsecond", None)
+        if base is None:
+            # the first call happens inside DataUpdateCoordinator.__init__,
+            # before we have had a chance to store anything
+            base = self._microsecond
+            self._base_microsecond = base
+        offset = getattr(self, "_phase_offset", None)
+        if offset is None:
+            offset = poll_phase_offset(
+                self._poll_interval,
+                (dt_util.utcnow().second + self._poll_interval) % 60,
+            )
+            self._phase_offset = offset
+        self._microsecond = base + offset
+        super()._schedule_refresh()
 
     # -- mqtt --
 
