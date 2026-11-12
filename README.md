@@ -4,7 +4,7 @@
   <img src="assets/brands/icon.png" width="180" alt="Alta Control">
 </p>
 
-[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/E4L72ADLEP)
+
 
 A Home Assistant integration for **Alta Labs** network gear — access points,
 switches and routers, plus every client connected through them. It polls the
@@ -128,6 +128,8 @@ Alta Labs and the Alta mark are trademarks of Alta Networks. This project
 uses the logo to identify the hardware it integrates with; that use is
 neither sanctioned nor endorsed by Alta Networks. If you represent Alta
 Networks and want the branding changed, open an issue.
+
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/E4L72ADLEP)
 
 ## License
 
