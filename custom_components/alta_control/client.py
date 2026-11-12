@@ -405,6 +405,24 @@ class AltaCloudClient:
                 },
             )
 
+        # Clients/devices currently carrying an FPN / AltaConnect VPN
+        # service - this is the "Connected VPN Devices" surface. GET
+        # /vpn-groups is retired (answers 400 Unsupported route), so
+        # /site/state is the source: a device or client lists its VPN
+        # service under services.vpn.
+        vpns = [
+            {
+                "id": obj.get("id") or obj.get("mac"),
+                "name": obj.get("name") or obj.get("hostname"),
+                "mode": vpn.get("mode"),
+                "ip": vpn.get("ip"),
+            }
+            for obj in devices
+            + [c for c in (state.get("clients") or []) if isinstance(c, dict)]
+            for vpn in (obj.get("services") or {}).get("vpn") or []
+            if isinstance(vpn, dict)
+        ]
+
         return {
             "site_id": site_id,
             "site_name": site_name,
@@ -414,6 +432,7 @@ class AltaCloudClient:
             "clients": state.get("clients", []) or [],
             "state": state,
             "ssids": ssids,
+            "vpns": vpns,
             "site_config": state.get("site", {}) or {},
             "filter_settings": filter_settings if isinstance(filter_settings, dict) else {},
         }
