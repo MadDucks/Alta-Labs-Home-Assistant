@@ -412,6 +412,10 @@ class AltaSiteConfigSensor(AltaEntity, SensorEntity):
         """Where we look for the collection: top-level ssids vs site_config."""
         if self._config_key == "ssids":
             return self.coordinator.data.get("ssids", [])
+        if self._config_key == "vpns":
+            # vpns are derived per-device from /site/state services, not part
+            # of the site config blob.
+            return self.coordinator.data.get("vpns", [])
         return (self.coordinator.data.get("site_config") or {}).get(self._config_key, [])
 
     @property

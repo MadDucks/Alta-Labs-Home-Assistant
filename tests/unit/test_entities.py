@@ -252,9 +252,9 @@ def _full_site_co():
     co = FakeCoordinator()
     co.data = {
         "ssids": [{"id": "s1", "name": "Home"}, {"id": "s2", "name": "Guest"}],
+        "vpns": [{"name": "WG-Phone"}, {"name": "WG-Desktop"}],
         "site_config": {
             "vlans": [{"id": "v1", "name": "IOT"}, {"id": "v2", "name": "LAN"}],
-            "vpns": [{"name": "WG-Phone"}, {"name": "WG-Desktop"}],
         },
         "filter_settings": {
             "domains": "ads.example\nbad.example",
