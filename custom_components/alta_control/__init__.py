@@ -11,6 +11,7 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_EMAIL, CONF_PASSWORD, Platform
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryAuthFailed, ConfigEntryNotReady
+from homeassistant.helpers.storage import Store
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 from homeassistant.util import dt as dt_util
 
@@ -34,6 +35,7 @@ from .const import (
     CONTROLLER_LOCAL,
     DEVICE_TYPE_AP,
     DOMAIN,
+    MQTT_STALE_SECS,
     client_retention_from_options,
     device_type,
     led_selects_enabled,
@@ -90,6 +92,17 @@ class AltaCoordinator(DataUpdateCoordinator[dict]):
         self.site_id = entry.data[CONF_SITE_ID]
         self._mqtt: AltaMQTTClient | None = None
         self._mqtt_token: str | None = None
+        # push-channel liveness: stamped on every broker message and at
+        # mqtt start. when the broker stops delivering while paho still
+        # says connected, the poll gate below falls back to REST stats and
+        # forces a reconnect (the "rc=0 but silent" dead-presence mode).
+        self._mqtt_last_rx: float | None = None
+        self._mqtt_nudged_at: float = 0.0
+        # refresh-token persistence so a restart renews instead of SRP-
+        # rotating a perfectly good token (rotations are what killed the
+        # sibling-integration setup)
+        self._persisted_refresh_token: str | None = None
+        self._token_store = Store(self.hass, 1, DOMAIN)
 
         # options: poll cadence + stats cadence + stale-client retention
         # window. all re-validated here (the options flow schema enforces
@@ -200,6 +213,8 @@ class AltaCoordinator(DataUpdateCoordinator[dict]):
         """Start the push connection; presence lands via _on_presence."""
         self._mqtt = await self.client.async_start_mqtt(self.site_id, self._on_mqtt_message)
         self._mqtt_token = self.client.token
+        # open the liveness window: connected counts as "heard from" at start
+        self._mqtt_last_rx = self._clock()
         return self._mqtt
 
     async def async_stop_mqtt(self) -> None:
@@ -211,6 +226,7 @@ class AltaCoordinator(DataUpdateCoordinator[dict]):
         """paho thread -> event loop. fold presence + stats, poke listeners."""
         if not payload or not isinstance(payload, dict):
             return
+        self._mqtt_last_rx = self._clock()
         added = self._ingest_presence(topic, payload)
         stats_landed = self._ingest_mqtt_stats(topic, payload)
         if stats_landed:
@@ -536,6 +552,25 @@ class AltaCoordinator(DataUpdateCoordinator[dict]):
         # the moment it drops the first due tick picks the REST cadence
         # back up.
         mqtt_up = self._mqtt is not None and self._mqtt.connected
+        if mqtt_up and self._mqtt_last_rx is None:
+            self._mqtt_last_rx = now
+        if mqtt_up and self._mqtt_last_rx is not None:
+            silent_for = now - self._mqtt_last_rx
+            if silent_for > MQTT_STALE_SECS:
+                # the broker claims to be connected but has delivered nothing
+                # for MQTT_STALE_SECS: treat the push channel as down (REST
+                # sites/stats resume) and force one reconnect per window; the
+                # first successful message re-opens the channel in
+                # _on_mqtt_message.
+                _LOGGER.warning(
+                    "alta_control: mqtt silent for %.0fs; REST stats fallback "
+                    "on and forcing a reconnect",
+                    silent_for,
+                )
+                mqtt_up = False
+                if now - self._mqtt_nudged_at > MQTT_STALE_SECS / 2:
+                    self._mqtt_nudged_at = now
+                    await self._mqtt.async_nudge_reconnect()
 
         try:
             if due_poll:
@@ -712,7 +747,31 @@ class AltaCoordinator(DataUpdateCoordinator[dict]):
                 except Exception:  # noqa: BLE001 - never let a poll fail over mqtt
                     _LOGGER.warning("mqtt token update failed", exc_info=True)
 
+        # persist a refresh token minted by the SRP fallback, so the next
+        # restart/reload renews with it instead of logging in again and
+        # rotating it out from under anything else watching the account
+        new_rt = getattr(self.client, "new_refresh_token", None)
+        if new_rt and new_rt != self._persisted_refresh_token:
+            self._persisted_refresh_token = new_rt
+            self.hass.async_create_task(self._persist_refresh_token(new_rt))
+
         return data
+
+    async def _persist_refresh_token(self, token: str) -> None:
+        """Save the latest refresh token to .storage, keyed by entry id.
+
+        Fire-and-forget from the poll; storage problems must never take
+        the data flow down with them.
+        """
+        try:
+            saved = await self._token_store.async_load()
+            if not isinstance(saved, dict):
+                saved = {}
+            saved[self.entry.entry_id] = token
+            await self._token_store.async_save(saved)
+            _LOGGER.debug("alta_control: refresh token persisted (entry %s)", self.entry.entry_id)
+        except Exception:  # noqa: BLE001
+            _LOGGER.warning("alta_control: could not persist refresh token", exc_info=True)
 
     async def _async_fetch_firmware(self) -> dict[str, str]:
         """Latest firmware per model from dl.alta.inc."""
@@ -789,10 +848,17 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             password=entry.data[CONF_PASSWORD],
         )
     else:
+        # seed the persisted refresh token (if any) so setup renews instead
+        # of always rotating with a fresh SRP login
+        token_store = Store(hass, 1, DOMAIN)
+        saved_tokens = await token_store.async_load()
+        if not isinstance(saved_tokens, dict):
+            saved_tokens = {}
         client = build_cloud_client(
             hass,
             email=entry.data[CONF_EMAIL],
             password=entry.data[CONF_PASSWORD],
+            refresh_token=saved_tokens.get(entry.entry_id),
         )
 
     try:

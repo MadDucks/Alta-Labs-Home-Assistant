@@ -54,6 +54,13 @@ BASE_API_URL = "https://manage.alta.inc/api/"
 MQTT_BROKER = "manage.alta.inc"
 MQTT_PORT = 443
 
+# How long the push channel may stay silent (no broker message at all) while
+# paho still reports connected before the coordinator treats it as dead:
+# REST sites/stats polling resumes and one forced reconnect is attempted per
+# window. AWS closes idle websockets after ~60s and paho reconnects, so a
+# healthy channel sees traffic well inside this window.
+MQTT_STALE_SECS = 1200
+
 # where alta publishes firmware metadata per device class
 FIRMWARE_DISTRIBUTION_URL = "https://dl.alta.inc/do-not-distribute/fw"
 

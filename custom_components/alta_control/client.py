@@ -88,9 +88,16 @@ class AltaClient(Protocol):
         """Kick off a firmware install on a device."""
 
 
-def build_cloud_client(hass: HomeAssistant, email: str, password: str) -> AltaCloudClient:
+def build_cloud_client(
+    hass: HomeAssistant,
+    email: str,
+    password: str,
+    refresh_token: str | None = None,
+) -> AltaCloudClient:
     """Build the cloud controller client (manage.alta.inc)."""
-    return AltaCloudClient(hass, email, password)
+    client = AltaCloudClient(hass, email, password)
+    client.auth.set_refresh_token(refresh_token)
+    return client
 
 
 def build_local_client(
@@ -142,6 +149,12 @@ class _CognitoAuth:
         # Set True after NotAuthorizedException on refresh. Prevents
         # re-attempting the same broken refresh every poll.
         self._refresh_token_disabled = False
+
+    def set_refresh_token(self, token: str | None) -> None:
+        """Seed the persisted refresh token from a previous run. Only
+        meaningful before the first renew attempt."""
+        if token:
+            self._refresh_token = token
 
     async def async_get_token(self, hass: HomeAssistant) -> str:
         """SRP login (or refresh) and return the id token."""
@@ -244,22 +257,30 @@ class _CognitoAuth:
 class AltaCloudClient:
     """Cloud controller client: REST + MQTT, exactly what the dashboard does."""
 
-    def __init__(self, hass: HomeAssistant, email: str, password: str) -> None:
+    def __init__(self, hass: HomeAssistant, email: str, password: str,
+                 refresh_token: str | None = None) -> None:
         self.hass = hass
         self._email = email
-        self._auth = _CognitoAuth(email, password)
+        self._auth = _CognitoAuth(email, password, refresh_token)
         self._token: str | None = None
         self._session: aiohttp.ClientSession | None = None
 
     # -- auth --
 
     async def async_login(self) -> None:
-        """Do the SRP dance."""
-        self._token = await self._auth.async_get_token(self.hass)
+        """Token first: try the refresh grant (which falls back to a full
+        SRP login by itself), so a restart/entry reload does not rotate a
+        perfectly good refresh token with a fresh login."""
+        self._token = await self._auth.async_renew(self.hass)
 
     @property
     def token(self) -> str | None:
         return self._token
+
+    @property
+    def new_refresh_token(self) -> str | None:
+        """Latest refresh token minted by the SRP fallback, if any."""
+        return self._auth.new_refresh_token
 
     @property
     def auth(self) -> _CognitoAuth:
@@ -896,6 +917,27 @@ class AltaMQTTClient:
         if self._client is not None:
             self._client.ws_set_options(path=self._build_path())
             self._client.reconnect()
+
+    async def async_nudge_reconnect(self) -> None:
+        """Force a reconnect with the current token; rate-limited.
+
+        For the pathological broker state where paho still claims connected
+        but nothing has arrived for MQTT_STALE_SECS: rebuild the websocket
+        path (fresh ts/seq) and re-subscribe on connect.
+        """
+        if self._client is None:
+            return
+        now = time.monotonic()
+        if now - self._last_renew_ts < 120:
+            _LOGGER.debug("mqtt nudge rate-limited; last renewal recent")
+            return
+        self._last_renew_ts = now
+        _LOGGER.warning("alta_control mqtt: broker silent, forcing reconnect")
+        try:
+            self._client.ws_set_options(path=self._build_path())
+            self._client.reconnect()
+        except Exception as err:  # noqa: BLE001 - push is best effort
+            _LOGGER.warning("mqtt force-reconnect failed: %s", err)
 
     def _on_connect(self, client, userdata, flags, rc, properties=None) -> None:
         if rc == 0:
