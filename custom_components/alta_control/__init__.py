@@ -100,9 +100,10 @@ class AltaCoordinator(DataUpdateCoordinator[dict]):
         self._mqtt_nudged_at: float = 0.0
         # refresh-token persistence so a restart renews instead of SRP-
         # rotating a perfectly good token (rotations are what killed the
-        # sibling-integration setup)
+        # sibling-integration setup). the Store itself is created after
+        # super().__init__ has bound self.hass.
         self._persisted_refresh_token: str | None = None
-        self._token_store = Store(self.hass, 1, DOMAIN)
+        self._token_store = None
 
         # options: poll cadence + stats cadence + stale-client retention
         # window. all re-validated here (the options flow schema enforces
@@ -763,12 +764,16 @@ class AltaCoordinator(DataUpdateCoordinator[dict]):
         Fire-and-forget from the poll; storage problems must never take
         the data flow down with them.
         """
+        store = self._token_store
+        if store is None:  # created lazily: self.hass only exists after super().__init__
+            store = Store(self.hass, 1, DOMAIN)
+            self._token_store = store
         try:
-            saved = await self._token_store.async_load()
+            saved = await store.async_load()
             if not isinstance(saved, dict):
                 saved = {}
             saved[self.entry.entry_id] = token
-            await self._token_store.async_save(saved)
+            await store.async_save(saved)
             _LOGGER.debug("alta_control: refresh token persisted (entry %s)", self.entry.entry_id)
         except Exception:  # noqa: BLE001
             _LOGGER.warning("alta_control: could not persist refresh token", exc_info=True)
