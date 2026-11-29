@@ -914,5 +914,14 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
 
 async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
-    """Nothing stored outside hass.data, nothing to clean."""
-    return None
+    """Drop the entry's persisted refresh token from the shared .storage file.
+
+    Leaving it behind would keep a live (Cognito-refreshable) token scoped to a
+    deleted entry id on disk; the next entry to reuse that id would inherit a
+    working cloud session it never authenticated for.
+    """
+    store = Store(hass, 1, DOMAIN)
+    tokens = await store.async_load()
+    if isinstance(tokens, dict) and entry.entry_id in tokens:
+        tokens.pop(entry.entry_id, None)
+        await store.async_save(tokens)
