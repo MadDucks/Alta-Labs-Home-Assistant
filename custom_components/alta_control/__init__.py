@@ -859,6 +859,16 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         saved_tokens = await token_store.async_load()
         if not isinstance(saved_tokens, dict):
             saved_tokens = {}
+        # boot-time hygiene: scrub tokens for entry ids that no longer exist
+        # (a deleted entry can no longer reach its async_remove_entry scrub,
+        # and a live Cognito-refreshable token keyed to a dead id must not
+        # keep sitting on disk)
+        live_ids = {e.entry_id for e in hass.config_entries.async_entries(DOMAIN)}
+        stale = [k for k in saved_tokens if k not in live_ids]
+        if stale:
+            for k in stale:
+                saved_tokens.pop(k, None)
+            await token_store.async_save(saved_tokens)
         client = build_cloud_client(
             hass,
             email=entry.data[CONF_EMAIL],
