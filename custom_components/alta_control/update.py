@@ -75,8 +75,12 @@ class AltaDeviceUpdate(AltaEntity, UpdateEntity):
         device = self.device or {}
         return bool(device.get("updating"))
 
-    async def async_install(self, **kwargs) -> None:
+    async def async_install(self, version: str | None = None, backup: bool = False, **kwargs) -> None:
         """Tell the controller to push firmware now.
+
+        HA calls this positionally as (version, backup): accept both so the
+        update coordinator's invocation lands, and honor a caller-specified
+        version when the firmware metadata map cannot resolve one.
 
         Two routes, picked by what this connection offers:
 
@@ -104,10 +108,11 @@ class AltaDeviceUpdate(AltaEntity, UpdateEntity):
         device_id = device.get("id")
         model = device.get("model")
         firmware_map = self.coordinator.data.get("firmware") or {}
-        target_version = firmware_map.get(str(model))
+        target_version = firmware_map.get(str(model)) or version
         if not (device_id and model and target_version):
             raise HomeAssistantError(
-                f"missing upgrade metadata (model={model}, target={target_version})"
+                f"missing upgrade metadata (model={model}, target={target_version});"
+                " the dl.alta.inc firmware feed could not be read this cycle"
             )
 
         mqtt = self.coordinator._mqtt  # noqa: SLF001 - update is the only caller
