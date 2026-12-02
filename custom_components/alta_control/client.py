@@ -309,6 +309,35 @@ class AltaCloudClient:
         self._auth = _CognitoAuth(email, password, refresh_token)
         self._token: str | None = None
         self._session: aiohttp.ClientSession | None = None
+        # failure backoff: consecutive REST failures cool the client off
+        # (5s, 30s, then 120s) so a struggling backend isn't pounded
+        self._fail_streak: int = 0
+        self._backoff_until: float = 0.0
+
+    async def _honor_backoff(self) -> None:
+        """Sleep out an unexpired cooling-off window from prior failures."""
+        wait = self._backoff_until - time.monotonic()
+        if wait > 0:
+            _LOGGER.debug(
+                "alta_control: backing off %.1fs before the next REST call",
+                wait,
+            )
+            await asyncio.sleep(wait)
+
+    def _record_rest_failure(self) -> None:
+        """Extend the cooling-off window after a REST failure."""
+        self._fail_streak += 1
+        step = (5.0, 30.0, 120.0)[min(self._fail_streak - 1, 2)]
+        self._backoff_until = time.monotonic() + step
+        _LOGGER.warning(
+            "alta_control: REST failure #%d - cooling off %.0fs before retrying",
+            self._fail_streak, step,
+        )
+
+    def _record_rest_success(self) -> None:
+        """A successful call clears the failure streak and the window."""
+        self._fail_streak = 0
+        self._backoff_until = 0.0
 
     # -- auth --
 
@@ -344,7 +373,12 @@ class AltaCloudClient:
         return self._session
 
     async def _api(self, method: str, path: str, **kwargs: Any) -> Any:
-        """One authenticated REST call, retrying once on a stale token."""
+        """One authenticated REST call, retrying once on a stale token.
+
+        Failures cool the client off (5s / 30s / 120s per consecutive
+        failure) so a struggling cloud backend is not hammered while
+        retries chase it; a successful response resets the streak."""
+        await self._honor_backoff()
         token = await self._ensure_token()
         url = f"{BASE_API_URL}{path}"
         headers = {"Token": token}
@@ -357,6 +391,7 @@ class AltaCloudClient:
                         method, url, headers=headers, **kwargs
                     )
             except (TimeoutError, aiohttp.ClientError) as err:
+                self._record_rest_failure()
                 raise AltaConnectionError(f"{method} {path} failed: {err}") from err
 
             if resp.status in (400, 401) and attempt == 1:
@@ -370,15 +405,19 @@ class AltaCloudClient:
 
             if resp.status in (400, 401):
                 body = await resp.text()
+                self._record_rest_failure()
                 raise AltaAuthError(
                     f"{method} {path} returned {resp.status} after refresh: {body[:160]}"
                 )
             if resp.status == 204:
+                self._record_rest_success()
                 return None
             body = await resp.text()
             if resp.status >= 300:
+                self._record_rest_failure()
                 raise AltaConnectionError(f"{method} {path} returned {resp.status}: {body[:160]}")
 
+            self._record_rest_success()
             if not body:
                 return {}
             try:
@@ -387,6 +426,7 @@ class AltaCloudClient:
                 _LOGGER.warning("%s %s returned non-json body, ignoring", method, path)
                 return {}
 
+        self._record_rest_failure()
         raise AltaConnectionError(f"{method} {path}: unreachable")
 
     # -- reads the coordinator uses --
