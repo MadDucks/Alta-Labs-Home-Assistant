@@ -778,6 +778,23 @@ class AltaCoordinator(DataUpdateCoordinator[dict]):
         except Exception:  # noqa: BLE001
             _LOGGER.warning("alta_control: could not persist refresh token", exc_info=True)
 
+    @property
+    def mqtt_silent_secs(self) -> float | None:
+        """Seconds since the broker last delivered a message.
+
+        None when push is off (local controller) or paho reports itself
+        disconnected - anything else is the age of the newest delivery on
+        the stamp the watchdog also uses. The update platform consults it
+        before choosing the mqtt upgrade route: a wedged session reports
+        connected while delivering nothing, and an upgrade published into
+        it reaches no device.
+        """
+        if self._mqtt is None or not self._mqtt.connected:
+            return None
+        if self._mqtt_last_rx is None:
+            return None
+        return self._clock() - self._mqtt_last_rx
+
     async def _async_fetch_firmware(self) -> dict[str, str]:
         """Latest firmware per model from dl.alta.inc."""
         from homeassistant.helpers.aiohttp_client import async_get_clientsession

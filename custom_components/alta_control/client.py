@@ -195,16 +195,61 @@ class _CognitoAuth:
             self.new_refresh_token = auth["RefreshToken"]
         if not self.id_token:
             raise AltaAuthError("no id token in cognito response")
+        # a fresh SRP grant is a new lease on the refresh chain: give the
+        # refresh grant another chance after this, so one rotated-out
+        # event doesn't chain into SRP-only renewals for the life of the
+        # process
+        self._refresh_token_disabled = False
         return self.id_token
 
     def _renew(self) -> str:
-        from pycognito import Cognito
+        """Refresh grant, keeping whatever Cognito hands back.
 
-        user = Cognito(USER_POOL_ID, CLIENT_ID, username=self._email)
-        user.refresh_token = self._refresh_token
-        user.renew_access_token()
-        self.id_token = user.id_token
-        self.access_token = user.access_token
+        pycognito's renew path was discarded here on purpose: the vendor's
+        app client rotates one-time refresh tokens (every grant returns a
+        NEW RefreshToken and kills the old one), and a renewal that throws
+        the rotated token away chains straight into NotAuthorizedException
+        an hour later - the hourly refresh-rejected + SRP pattern. This
+        talks to cognito-idp directly and keeps the response's RefreshToken
+        when one is issued, so the stored token always tracks the server.
+        """
+        import urllib.error
+        import urllib.request
+
+        body = json.dumps({
+            "AuthFlow": "REFRESH_TOKEN_AUTH",
+            "ClientId": CLIENT_ID,
+            "AuthParameters": {"REFRESH_TOKEN": self._refresh_token},
+        }).encode()
+        req = urllib.request.Request(
+            f"https://cognito-idp.{USER_POOL_ID.split('_')[0]}.amazonaws.com/",
+            data=body,
+            headers={
+                "Content-Type": "application/x-amz-json-1.1",
+                "X-Amz-Target": "AWSCognitoIdentityProviderService.InitiateAuth",
+            },
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                result = json.loads(resp.read())
+        except urllib.error.HTTPError as err:
+            detail = err.read().decode("utf-8", "replace")[:200]
+            raise RuntimeError(f"refresh grant failed: {detail}") from err
+
+        auth = result.get("AuthenticationResult") or {}
+        id_token = auth.get("IdToken")
+        if not id_token:
+            # refresh silently disabled server-side: Cognito answers 200
+            # with an empty ChallengeName rather than NotAuthorizedException
+            raise RuntimeError("refresh grant returned no id token")
+        self.id_token = id_token
+        self.access_token = auth.get("AccessToken") or self.access_token
+        rotated = auth.get("RefreshToken")
+        if rotated and rotated != self._refresh_token:
+            self._refresh_token = rotated
+            self.new_refresh_token = rotated
+        self._refresh_token_disabled = False
         return self.id_token
 
     async def async_renew(self, hass: HomeAssistant) -> str:
@@ -924,6 +969,13 @@ class AltaMQTTClient:
         For the pathological broker state where paho still claims connected
         but nothing has arrived for MQTT_STALE_SECS: rebuild the websocket
         path (fresh ts/seq) and re-subscribe on connect.
+
+        The cycle is a hard one, not client.reconnect(): while paho still
+        believes it is connected (a half-open websocket the broker stopped
+        serving), reconnect() is a documented no-op and the session stays
+        wedged - which is exactly the state the watchdog exists for.
+        disconnect() flips the client into its disconnected state, so the
+        executor-run connect() below actually dials again.
         """
         if self._client is None:
             return
@@ -933,9 +985,14 @@ class AltaMQTTClient:
             return
         self._last_renew_ts = now
         _LOGGER.warning("alta_control mqtt: broker silent, forcing reconnect")
+        client = self._client
         try:
-            self._client.ws_set_options(path=self._build_path())
-            self._client.reconnect()
+            client.ws_set_options(path=self._build_path())
+            client.disconnect()
+            loop = asyncio.get_running_loop()
+            await loop.run_in_executor(
+                None, lambda: client.connect(MQTT_BROKER, MQTT_PORT, 60)
+            )
         except Exception as err:  # noqa: BLE001 - push is best effort
             _LOGGER.warning("mqtt force-reconnect failed: %s", err)
 

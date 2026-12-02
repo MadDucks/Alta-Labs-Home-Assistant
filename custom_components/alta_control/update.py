@@ -13,7 +13,7 @@ import time
 
 from homeassistant.components.update import UpdateDeviceClass, UpdateEntity, UpdateEntityFeature
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.core import HomeAssistant
+from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
@@ -22,6 +22,7 @@ from .client import AltaAuthError, AltaConnectionError
 from .const import DOMAIN
 from .const import (
     FIRMWARE_DISTRIBUTION_URL,
+    MQTT_STALE_SECS,
     firmware_filename,
 )
 from .entity import AltaEntity, network_device_info
@@ -110,7 +111,12 @@ class AltaDeviceUpdate(AltaEntity, UpdateEntity):
             )
 
         mqtt = self.coordinator._mqtt  # noqa: SLF001 - update is the only caller
-        if mqtt is not None and mqtt.connected:
+        # the push channel only counts as a route when it is actually
+        # delivering: a wedged session claims connected while silently
+        # dropping everything, and an upgrade message published into it
+        # never reaches the device. Stale (or absent) push -> REST route.
+        silent = self.coordinator.mqtt_silent_secs
+        if mqtt is not None and mqtt.connected and (silent is None or silent <= MQTT_STALE_SECS):
             await self._async_install_mqtt(device_id, model, target_version, mqtt)
         else:
             await self._async_install_rest(device_id, target_version)
@@ -180,3 +186,27 @@ async def async_setup_entry(
         if device.get("id")
     ]
     async_add_entities(entities)
+
+    # devices the first refresh did not have yet (auth fallback races, slow
+    # sites read, stats-only boot): keep re-creating until they show up,
+    # the same way the switch platform listens for late arrivals
+    seen: set[str] = {
+        str(d["id"])
+        for d in coordinator.data.get("devices", []) or []
+        if d.get("id")
+    }
+
+    @callback
+    def _async_sync_update_entities() -> None:
+        """Add firmware entities for devices discovered after setup."""
+        fresh: list[UpdateEntity] = []
+        for device in coordinator.data.get("devices", []) or []:
+            device_id = device.get("id")
+            if not device_id or device_id in seen:
+                continue
+            seen.add(str(device_id))
+            fresh.append(AltaDeviceUpdate(coordinator, device, client))
+        if fresh:
+            async_add_entities(fresh)
+
+    coordinator.async_add_listener(_async_sync_update_entities)
