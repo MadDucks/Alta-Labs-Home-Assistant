@@ -121,14 +121,18 @@ class AltaDeviceUpdate(AltaEntity, UpdateEntity):
         # dropping everything, and an upgrade message published into it
         # never reaches the device. Stale (or absent) push -> REST route.
         silent = self.coordinator.mqtt_silent_secs
+        published = None
         if mqtt is not None and mqtt.connected and (silent is None or silent <= MQTT_STALE_SECS):
-            await self._async_install_mqtt(device_id, model, target_version, mqtt)
-        else:
-            await self._async_install_rest(device_id, target_version)
+            published = await self._async_install_mqtt(device_id, model, target_version, mqtt)
+        if published is not True:
+            await self._async_install_rest(device, target_version)
         await self.coordinator.async_request_refresh()
 
-    async def _async_install_mqtt(self, device_id, model, target_version, mqtt) -> None:
-        """The proven cloud path: publish the upgrade message."""
+    async def _async_install_mqtt(self, device_id, model, target_version, mqtt) -> bool:
+        """The proven cloud path: publish the upgrade message.
+
+        Returns True only when paho accepted the publish (rc 0); anything
+        else lets the caller fall through to the REST route."""
         url = f"{FIRMWARE_DISTRIBUTION_URL}/{firmware_filename(model, target_version)}"
         # Use the integration's runtime config (entry.data has the
         # login email; entry.options carries the original loginName when
@@ -148,21 +152,36 @@ class AltaDeviceUpdate(AltaEntity, UpdateEntity):
         topic = f"site/{self.coordinator.site_id}/{device_id}"
         # mqtt.publish is synchronous inside paho's thread context;
         # run it in the executor so we don't block the HA event loop.
-        await self.hass.async_add_executor_job(mqtt.publish, topic, payload)
+        info = await self.hass.async_add_executor_job(mqtt.publish, topic, payload)
+        rc = getattr(info, "rc", None)
+        if rc and rc != 0:
+            _LOGGER.info(
+                "upgrade publish for %s failed (paho rc %s); falling back to REST",
+                device_id, rc,
+            )
+            return False
         _LOGGER.info(
             "upgrade published via mqtt for %s -> %s (version %s)",
             device_id, url, target_version,
         )
+        return True
 
-    async def _async_install_rest(self, device_id, target_version) -> None:
+    async def _async_install_rest(self, device: dict, target_version) -> None:
         """Fallback path: POST device/update. Used when there is no live
-        mqtt channel — on-prem always, cloud only when the broker is down."""
+        mqtt channel — on-prem always, cloud only when the broker is down.
+
+        The cloud indexes devices here by the opaque `mid`, NOT the mac
+        `id` of the site-state rows: a payload keyed by id answers
+        `400 "No such device"` (verified against the live cloud 2026-12-02),
+        while the mid form returns 200 and the vendor resolves the latest
+        firmware URL itself."""
         install_rest = getattr(self._client, "async_install_firmware", None)
         if install_rest is None:
             raise HomeAssistantError(
                 "mqtt not connected and this client has no REST firmware "
                 "install; cannot send upgrade"
             )
+        device_id = device.get("mid") or device.get("id")
         _LOGGER.info(
             "upgrade requested via REST device/update for %s (version %s)",
             device_id, target_version,

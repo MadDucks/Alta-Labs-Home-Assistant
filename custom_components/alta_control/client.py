@@ -369,13 +369,16 @@ class AltaCloudClient:
                 continue
 
             if resp.status in (400, 401):
-                raise AltaAuthError(f"{method} {path} returned {resp.status} after refresh")
+                body = await resp.text()
+                raise AltaAuthError(
+                    f"{method} {path} returned {resp.status} after refresh: {body[:160]}"
+                )
             if resp.status == 204:
                 return None
-            if resp.status >= 300:
-                raise AltaConnectionError(f"{method} {path} returned {resp.status}")
-
             body = await resp.text()
+            if resp.status >= 300:
+                raise AltaConnectionError(f"{method} {path} returned {resp.status}: {body[:160]}")
+
             if not body:
                 return {}
             try:
