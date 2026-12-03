@@ -168,6 +168,7 @@ class AltaCoordinator(DataUpdateCoordinator[dict]):
         self._poll_data: dict | None = None
         self._last_stats_payload: dict = {}
         self._last_firmware: dict[str, str] = {}
+        self._last_notes: dict[str, dict] = {}
         # the clock the due checks read; a handle rather than a direct
         # call so the cadence tests can inject a controllable clock
         # (patching time.monotonic globally would collide with the event
@@ -291,6 +292,7 @@ class AltaCoordinator(DataUpdateCoordinator[dict]):
                     known.setdefault("id", mac)
                     known.setdefault("mac", mac)
                     known["_disconnected"] = False
+                    known["_last_seen"] = time.time()
                     known.pop("_seen_connecting", None)
                     if port_int not in dev_edges:
                         known["p"] = port_int
@@ -313,6 +315,7 @@ class AltaCoordinator(DataUpdateCoordinator[dict]):
                     known.setdefault("id", mac)
                     known.setdefault("mac", mac)
                     known["_disconnected"] = False
+                    known["_last_seen"] = time.time()
                     if device_id:
                         known.setdefault("_parent_device_id", device_id)
                     known.pop("_seen_connecting", None)
@@ -619,6 +622,10 @@ class AltaCoordinator(DataUpdateCoordinator[dict]):
             flat = normalize_mac(mac) or mac
             if flat in live_macs:
                 known["_disconnected"] = False
+                # last ACTIVE moment: every sighting re-stamps, so the
+                # sensor tracks when the client was last on the network,
+                # not just when it dropped off
+                known["_last_seen"] = now
             elif not known.get("_disconnected"):
                 # first poll that lost them: that's the away moment, stamp
                 # last_seen here and only here
@@ -706,7 +713,11 @@ class AltaCoordinator(DataUpdateCoordinator[dict]):
             for k, v in client.items():
                 if v is not None and known.get(k) != v:
                     known[k] = v
-                    folded += 1
+                    # the last-active stamp moves on every sighting: fold it
+                    # in without counting it, or every poll would schedule a
+                    # persist for a value that only the display reads
+                    if k != "_last_seen":
+                        folded += 1
             if known.get("_disconnected") and mac not in {c.get("id") if c.get("id") else c.get("mac") for c in data.get("clients", [])}:
                 known.pop("_disconnected", None)
                 folded += 1
@@ -733,7 +744,9 @@ class AltaCoordinator(DataUpdateCoordinator[dict]):
         # last lookup instead of re-reading the CDN every minute.
         if due_poll:
             self._last_firmware = await self._async_fetch_firmware()
+            self._last_notes = await self._async_fetch_release_notes()
         data["firmware"] = self._last_firmware
+        data["release_notes"] = self._last_notes
 
         # If the REST poll renewed the token (refresh-then-SRP), push the fresh
         # token to the MQTT connection so it reconnects with valid auth instead
@@ -794,6 +807,61 @@ class AltaCoordinator(DataUpdateCoordinator[dict]):
         if self._mqtt_last_rx is None:
             return None
         return self._clock() - self._mqtt_last_rx
+
+    async def _async_fetch_release_notes(self) -> dict[str, dict]:
+        """Per-device-type release notes from the forum threads.
+
+        Each thread's first post lists releases newest first under version
+        headings; the raw sections are kept so an update card can show the
+        changelog for exactly the release version it is offering."""
+        import re
+        import aiohttp
+        from html import unescape
+        from homeassistant.helpers.aiohttp_client import async_get_clientsession
+
+        from .const import RELEASE_NOTE_THREADS
+
+        session = async_get_clientsession(self.hass)
+        result: dict[str, dict] = {}
+        try:
+            async with asyncio.timeout(25):
+                for group, base in RELEASE_NOTE_THREADS.items():
+                    try:
+                        resp = await session.get(
+                            f"{base}.json", timeout=aiohttp.ClientTimeout(total=12)
+                        )
+                        if resp.status != 200:
+                            continue
+                        payload = await resp.json(content_type=None)
+                        posts = ((payload or {}).get("post_stream") or {}).get("posts") or []
+                        if not posts:
+                            continue
+                        cooked = posts[0].get("cooked") or ""
+                        if not cooked:
+                            continue
+                        headings = re.findall(r"<h[23][^>]*>(.*?)</h[23]>", cooked, re.DOTALL)
+                        if not headings:
+                            continue
+                        chunks = re.split(r"<h[23][^>]*>(.*?)</h[23]>", cooked, flags=re.DOTALL)
+                        sections: dict[str, str] = {}
+                        for idx in range(1, len(chunks) - 1, 2):
+                            heading = re.sub(r"<[^>]+>", "", chunks[idx]).strip()
+                            text = re.sub(r"<[^>]+>", " ", chunks[idx + 1])
+                            text = unescape(re.sub(r"\s{2,}", " ", text)).strip()
+                            if heading and text:
+                                sections[heading.split(" ")[0].strip().lower()] = text[:4000]
+                        latest = re.sub(r"<[^>]+>", "", headings[0]).strip().split(" ")[0]
+                        latest = latest.strip().lower()
+                        result[group] = {
+                            "latest_version": latest,
+                            "sections": sections,
+                            "url": base,
+                        }
+                    except Exception as err:  # noqa: BLE001 - one thread failing is fine
+                        _LOGGER.debug("release notes for %s failed: %s", group, err)
+        except asyncio.TimeoutError:
+            pass
+        return result
 
     async def _async_fetch_firmware(self) -> dict[str, str]:
         """Latest firmware per model from dl.alta.inc."""

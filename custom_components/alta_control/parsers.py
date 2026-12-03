@@ -201,7 +201,11 @@ def extract_clients_from_stats(
                 # a wireless sighting retires any port a leaked wired row
                 # had set — stas rows carry no port
                 "_port": port if not wireless else None,
-                "_sig": entry.get("sig") if wireless else prev.get("_sig"),
+                # signal is a radio reading: a wired sighting retires the
+                # stale one a former-wireless row kept, so a port-hung
+                # client stops advertising a signal strength it no longer
+                # measures
+                "_sig": entry.get("sig") if wireless else None,
                 "_disconnected": False,
                 "_via_direct": direct or wireless,
             }

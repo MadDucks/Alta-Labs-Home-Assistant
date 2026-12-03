@@ -119,6 +119,15 @@ def model_name(model) -> str | None:
     return DEVICE_MODEL_NAMES.get(n) or f"Model {n}"
 
 
+# Forum release-note threads per device type, fed to the update cards.
+# The switch thread has no clean public slug (its topic id is 839) and the
+# control thread is members-only, so control boxes get no notes card.
+RELEASE_NOTE_THREADS: dict[str, str] = {
+    "router": "https://forum.alta.inc/t/route10-release-notes",
+    "ap": "https://forum.alta.inc/t/ap-release-notes",
+    "switch": "https://forum.alta.inc/t/839",
+}
+
 def firmware_filename(model, version: str) -> str:
     """Build the FW filename Alta's CDN serves. The CDN exposes one
     binary per (model, version) tuple, named `{model}-{version}.bin`.

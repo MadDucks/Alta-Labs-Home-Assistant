@@ -522,18 +522,32 @@ async def async_setup_entry(
     # setup re-creates canonical ones (one sensor set per client mac).
     prune_stale_case_entities(hass, entry)
 
-    def _maybe_add(mac: str) -> None:
+    def _client_sensors(client: dict) -> list[SensorEntity]:
+        """Descriptions for one client. Signal strength is a radio reading:
+        a client that has only ever been seen wired gets no such data
+        point at all (a wired row can't measure dBm), while a client seen
+        on wifi keeps it whether it is currently wired or wireless."""
+        row = client or {}
+        wireless_seen = row.get("wired") is False or row.get("_sig") is not None
+        descriptions: list[SensorEntity] = []
+        for description in CLIENT_SENSORS:
+            if description.key == "signal_strength" and not wireless_seen:
+                continue
+            descriptions.append(description)
+        return descriptions
+
+    def _maybe_add(mac: str, client: dict | None = None) -> None:
         nmac = normalize_mac(mac)
         if not nmac or nmac in seen_norms:
             return
         seen_norms.add(nmac)
-        for description in CLIENT_SENSORS:
+        for description in _client_sensors(client or {}):
             entities.append(AltaClientSensor(coordinator, description, mac))
 
     for client in coordinator.data.get("clients", []) or []:
         mac = client.get("id") or client.get("mac")
         if mac:
-            _maybe_add(mac)
+            _maybe_add(mac, client)
     for mac in (coordinator.data.get("known_clients") or {}).keys():
         _maybe_add(mac)
 
@@ -545,18 +559,26 @@ async def async_setup_entry(
     def _sync_sensors() -> None:
         batch: list[SensorEntity] = []
 
-        def _add_if_new(mac: str) -> None:
+        def _client_row(mac: str) -> dict | None:
+            nmac = normalize_mac(mac)
+            for client in coordinator.data.get("clients", []) or []:
+                if normalize_mac(client.get("id") or client.get("mac")) == nmac:
+                    return client
+            return (coordinator.data.get("known_clients") or {}).get(nmac)
+
+        def _add_if_new(mac: str, client: dict | None = None) -> None:
             nmac = normalize_mac(mac)
             if not nmac or nmac in seen_norms:
                 return
             seen_norms.add(nmac)
-            for description in CLIENT_SENSORS:
+            row = client or _client_row(mac) or {}
+            for description in _client_sensors(row):
                 batch.append(AltaClientSensor(coordinator, description, mac))
 
         for client in coordinator.data.get("clients", []) or []:
             mac = client.get("id") or client.get("mac")
             if mac:
-                _add_if_new(mac)
+                _add_if_new(mac, client)
         for mac in (coordinator.data.get("known_clients") or {}).keys():
             _add_if_new(mac)
         if batch:

@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import logging
 import time
+from typing import Any
 
 from homeassistant.components.update import UpdateDeviceClass, UpdateEntity, UpdateEntityFeature
 from homeassistant.config_entries import ConfigEntry
@@ -74,6 +75,53 @@ class AltaDeviceUpdate(AltaEntity, UpdateEntity):
     def in_progress(self) -> bool:
         device = self.device or {}
         return bool(device.get("updating"))
+
+    # -- release notes (the forum changelog per product line) --
+
+    def _release_notes(self) -> dict:
+        from .const import device_type
+
+        device = self.device or {}
+        group = device_type(device.get("model")) or ""
+        return (self.coordinator.data.get("release_notes") or {}).get(group) or {}
+
+    def _release_text(self) -> str | None:
+        """Changelog section for the version the card is offering."""
+        notes = self._release_notes()
+        if not notes:
+            return None
+        device = self.device or {}
+        available = (self.coordinator.data.get("firmware") or {}).get(str(device.get("model")))
+        target = available or self.installed_version
+        sections = notes.get("sections") or {}
+        text = sections.get(str(target or "").lower()) or sections.get(
+            notes.get("latest_version")
+        )
+        if text:
+            return text
+        # nothing matched the heading pattern: keep the raw post head
+        return None
+
+    @property
+    def release_url(self) -> str | None:
+        return self._release_notes().get("url")
+
+    @property
+    def release_summary(self) -> str | None:
+        text = self._release_text()
+        if not text:
+            return None
+        return text[:252] + ("…" if len(text) > 252 else "")
+
+    async def async_extra_state_attributes(self) -> dict[str, Any]:
+        text = self._release_text()
+        if not text:
+            return {}
+        notes = self._release_notes()
+        return {
+            "release_notes": text[:1800],
+            "notes_version": notes.get("latest_version"),
+        }
 
     async def async_install(self, version: str | None = None, backup: bool = False, **kwargs) -> None:
         """Tell the controller to push firmware now.
