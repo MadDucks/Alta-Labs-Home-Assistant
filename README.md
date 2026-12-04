@@ -57,7 +57,13 @@ that leans on a vendor's interfaces.
 [![hacs-badge](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
 
 1. Make sure [HACS](https://hacs.xyz) is installed.
-2. **HACS → Integrations → ⋮ → Custom repositories**
+2. Or one click — the button opens Home Assistant with the repository
+   pre-filled:
+
+   [![Open your Home Assistant instance and add this repository to your
+   HACS.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=MadDucks&repository=https%3A%2F%2Fgithub.com%2FMadDucks%2FAlta-Labs-Home-Assistant&category=Network)
+
+   (HACS → Integrations → ⋮ → Custom repositories)
 3. Repository: `https://github.com/MadDucks/Alta-Labs-Home-Assistant`, Category:
    `Integration`
 4. Install **Alta Control** and restart Home Assistant when prompted.
