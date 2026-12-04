@@ -128,10 +128,8 @@ def model_name(model) -> str | None:
 RELEASE_NOTE_THREADS: dict[str, dict] = {
     "router": {"url": "https://forum.alta.inc/t/route10-release-notes"},
     "ap": {"url": "https://forum.alta.inc/t/ap-release-notes"},
-    "switch": {
-        "url": "https://forum.alta.inc/t/switch-release-notes",
-        "fallback_id": 839,
-    },
+    # "sw" is what device_type() returns for switches per DEVICE_TYPE_SWITCH
+    "sw": {"url": "https://forum.alta.inc/t/switch-release-notes", "fallback_id": 839},
     "control": {"url": "https://forum.alta.inc/t/control-release-notes"},
 }
 
