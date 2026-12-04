@@ -1042,10 +1042,13 @@ async def _fetch_release_thread(session, url: str, fallback_id: int | None = Non
         candidates.append(f"{url.rsplit('/t/', 1)[0]}/t/{fallback_id}.json")
     for candidate in candidates:
         try:
+            # no follows/allow_redirects flag on purpose: aiohttp renamed it
+            # across versions and neither spelling is portable inside HA —
+            # the direct .json reads do not redirect, and slug 404s fall
+            # through to the numeric topic id candidate
             resp = await session.get(
                 candidate,
                 timeout=aiohttp.ClientTimeout(total=12),
-                follow_redirects=True,
             )
             if resp.status == 200:
                 return await resp.json(content_type=None)
