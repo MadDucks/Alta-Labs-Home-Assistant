@@ -13,9 +13,13 @@ presence feed, so devices and clients behave the way Home Assistant users
 expect: entity per sensor, device cards, client trackers that go *away*
 instead of disappearing.
 
-Unofficial, not affiliated with or endorsed by Alta Networks. It talks to the
-same controller the web dashboard does; when the API moves, this needs
-updating like anything else that leans on a vendor's interfaces.
+Unofficial, not affiliated with, sponsored by, or endorsed by Alta Labs /
+Alta Networks. The banner above is Alta Labs branding, shown solely to
+identify what this integration connects to; it is provided by and for the
+community and does not imply partnership. All integration code here is the
+work of this project's contributors. It talks to the same controller the web
+dashboard does; when the API moves, this needs updating like anything else
+that leans on a vendor's interfaces.
 
 ## Features
 
