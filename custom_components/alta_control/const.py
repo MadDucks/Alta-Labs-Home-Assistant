@@ -120,12 +120,19 @@ def model_name(model) -> str | None:
 
 
 # Forum release-note threads per device type, fed to the update cards.
-# The switch thread has no clean public slug (its topic id is 839) and the
-# control thread is members-only, so control boxes get no notes card.
-RELEASE_NOTE_THREADS: dict[str, str] = {
-    "router": "https://forum.alta.inc/t/route10-release-notes",
-    "ap": "https://forum.alta.inc/t/ap-release-notes",
-    "switch": "https://forum.alta.inc/t/839",
+# release_url is the human-facing link the forum pages provide; when the
+# slug form refuses anonymous .json reads (the switch and control threads
+# do, while their numeric topic ids answer), the fetcher falls back to the
+# fallback_id. The control thread only answers for logged-in members, so
+# control boxes get no notes card with an anonymous fetch.
+RELEASE_NOTE_THREADS: dict[str, dict] = {
+    "router": {"url": "https://forum.alta.inc/t/route10-release-notes"},
+    "ap": {"url": "https://forum.alta.inc/t/ap-release-notes"},
+    "switch": {
+        "url": "https://forum.alta.inc/t/switch-release-notes",
+        "fallback_id": 839,
+    },
+    "control": {"url": "https://forum.alta.inc/t/control-release-notes"},
 }
 
 def firmware_filename(model, version: str) -> str:

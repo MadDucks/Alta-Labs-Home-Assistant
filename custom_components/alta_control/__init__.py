@@ -4,8 +4,10 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import re
 import time
 from datetime import timedelta
+from html.parser import HTMLParser
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_EMAIL, CONF_PASSWORD, Platform
@@ -812,11 +814,10 @@ class AltaCoordinator(DataUpdateCoordinator[dict]):
         """Per-device-type release notes from the forum threads.
 
         Each thread's first post lists releases newest first under version
-        headings; the raw sections are kept so an update card can show the
-        changelog for exactly the release version it is offering."""
-        import re
+        headings; every section is converted to markdown (structure intact)
+        keyed by version, so an update card can show the changelog of the
+        exact release it is offering."""
         import aiohttp
-        from html import unescape
         from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
         from .const import RELEASE_NOTE_THREADS
@@ -824,44 +825,48 @@ class AltaCoordinator(DataUpdateCoordinator[dict]):
         session = async_get_clientsession(self.hass)
         result: dict[str, dict] = {}
         try:
-            async with asyncio.timeout(25):
-                for group, base in RELEASE_NOTE_THREADS.items():
+            async with asyncio.timeout(30):
+                for group, thread in RELEASE_NOTE_THREADS.items():
+                    url = thread.get("url") or ""
+                    if not url:
+                        continue
                     try:
-                        resp = await session.get(
-                            f"{base}.json", timeout=aiohttp.ClientTimeout(total=12)
+                        payload = await _fetch_release_thread(
+                            session, url, thread.get("fallback_id")
                         )
-                        if resp.status != 200:
+                        if not payload:
                             continue
-                        payload = await resp.json(content_type=None)
                         posts = ((payload or {}).get("post_stream") or {}).get("posts") or []
                         if not posts:
                             continue
                         cooked = posts[0].get("cooked") or ""
                         if not cooked:
                             continue
-                        headings = re.findall(r"<h[23][^>]*>(.*?)</h[23]>", cooked, re.DOTALL)
-                        if not headings:
+                        heading_re = re.compile(r"<h[23][^>]*>(.*?)</h[23]>", re.DOTALL)
+                        pieces = heading_re.split(cooked)
+                        if len(pieces) < 3:
                             continue
-                        chunks = re.split(r"<h[23][^>]*>(.*?)</h[23]>", cooked, flags=re.DOTALL)
                         sections: dict[str, str] = {}
-                        for idx in range(1, len(chunks) - 1, 2):
-                            heading = re.sub(r"<[^>]+>", "", chunks[idx]).strip()
-                            text = re.sub(r"<[^>]+>", " ", chunks[idx + 1])
-                            text = unescape(re.sub(r"\s{2,}", " ", text)).strip()
-                            if heading and text:
-                                sections[heading.split(" ")[0].strip().lower()] = text[:4000]
-                        latest = re.sub(r"<[^>]+>", "", headings[0]).strip().split(" ")[0]
-                        latest = latest.strip().lower()
+                        for idx in range(1, len(pieces) - 1, 2):
+                            heading = re.sub(r"<[^>]+>", "", pieces[idx]).strip()
+                            version = heading.split(" ")[0].strip().lower()
+                            body = _html_to_markdown(pieces[idx + 1])
+                            if version and body:
+                                sections[version] = body[:5000]
+                        if not sections:
+                            continue
+                        latest = re.sub(r"<[^>]+>", "", pieces[1]).strip().split(" ")[0].lower()
                         result[group] = {
                             "latest_version": latest,
                             "sections": sections,
-                            "url": base,
+                            "url": url,
                         }
                     except Exception as err:  # noqa: BLE001 - one thread failing is fine
                         _LOGGER.debug("release notes for %s failed: %s", group, err)
         except asyncio.TimeoutError:
             pass
         return result
+
 
     async def _async_fetch_firmware(self) -> dict[str, str]:
         """Latest firmware per model from dl.alta.inc."""
@@ -896,6 +901,157 @@ class AltaCoordinator(DataUpdateCoordinator[dict]):
         except Exception as err:  # noqa: BLE001 - missing firmware info is fine
             _LOGGER.debug("firmware lookup failed: %s", err)
         return result
+
+
+
+
+class _HtmlToMarkdown(HTMLParser):
+    """Minimal discourse-HTML reader that keeps the post's structure as
+    markdown: bullet/numbered lists keep their nesting and line breaks,
+    bold/italic/code keep their markers, paragraphs survive. Formatting
+    that vanishes into a text blob makes the release notes unreadable."""
+
+    _BLOCKS = {"p", "div", "h1", "h2", "h3", "h4", "h5", "h6", "tr", "blockquote", "aside"}
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.out: list[str] = []
+        self._lists: list[str] = []
+        self._counts: list[int] = []
+        self._inline: str | None = None
+        self._in_pre = False
+        self._pad = 0
+        self._at_marker = False  # a list marker was just emitted, text pending
+
+    def _padnl(self, n: int) -> None:
+        self._pad = max(self._pad, n)
+
+    def _flush_pad(self) -> None:
+        if self._at_marker:
+            # a bullet marker waits for its text: a surrounding <p> must not
+            # break the marker off onto its own line
+            self._pad = 0
+        if self._pad and self.out:
+            self.out.append("\n" * self._pad)
+        self._pad = 0
+
+    def handle_starttag(self, tag, attrs):  # noqa: ARG002
+        padnl = 1 if tag not in self._BLOCKS else 2
+        if tag in ("ul", "ol"):
+            self._lists.append(tag)
+            self._counts.append(0)
+            padnl = 0 if self._out_ends_with_marker() else 2
+        elif tag == "li":
+            padnl = 0 if self._out_ends_with_marker() else 1
+        elif tag == "strong" or tag == "b":
+            self._inline = self._inline if self._inline == "**" else "**"
+        elif tag == "em" or tag == "i":
+            self._inline = self._inline if self._inline == "*" else "*"
+        elif tag in ("code", "kbd"):
+            self._inline = self._inline if self._inline == "`" else "`"
+        elif tag == "pre":
+            self._in_pre = True
+            padnl = 2
+        elif tag == "br":
+            self.out.append("" if self._lists else "\n")
+            return
+        self._padnl(padnl)
+
+    def handle_endtag(self, tag):
+        if tag in ("ul", "ol"):
+            if self._lists:
+                self._lists.pop()
+                self._counts.pop()
+            self._padnl(1)
+        elif tag == "li":
+            self._padnl(0 if self._at_marker else 1)
+        elif tag in ("strong", "b") and self._inline == "**":
+            self._inline = None
+        elif tag in ("em", "i") and self._inline == "*":
+            self._inline = None
+        elif tag in ("code", "kbd") and self._inline == "`":
+            self._inline = None
+        elif tag == "pre":
+            self._in_pre = False
+            self._padnl(2)
+        elif tag in self._BLOCKS:
+            self._padnl(2)
+
+    def handle_data(self, data):
+        if not data.strip() and not self._in_pre:
+            data = " " if data.strip() == "" and data.strip("\n") == "" else ""
+        text = data
+        if self._inline:
+            text = f"{self._inline}{text.strip()}{self._inline}" if text.strip() else text
+        if not text.strip() and not self._in_pre:
+            return
+        self._flush_pad()
+        if self._lists and (not self.out or self.out[-1].endswith("\n") or self._at_marker):
+            indent = "  " * max(len(self._lists) - 1, 0)
+            if self._lists[-1] == "ol":
+                self._counts[-1] += 1
+                marker = f"{self._counts[-1]}. "
+            else:
+                marker = "- "
+            self.out.append(indent + marker)
+            self._at_marker = True
+        self.out.append(text)
+        self._at_marker = False
+
+    def _out_ends_with_marker(self) -> bool:
+        return bool(self.out) and self.out[-1] in ("- ", "1. ") or self._at_marker
+
+    def markdown(self) -> str:
+        raw = "".join(self.out)
+        lines = [ln.rstrip() for ln in raw.splitlines()]
+        md, blank = [], 0
+        for ln in lines:
+            if ln.strip():
+                blank = 0
+                md.append(ln)
+            else:
+                blank += 1
+                if blank == 1 and md:
+                    md.append("")
+        return "\n".join(md).strip() + "\n"
+
+
+def _html_to_markdown(cooked: str) -> str:
+    """Discourse cooked-HTML to markdown, preserving list/bold/italic/code
+    structure (the release notes are bullet-heavy; flattening them into one
+    run-on sentence is what the first cut did and it read badly)."""
+    import html as html_mod
+
+    parser = _HtmlToMarkdown()
+    try:
+        parser.feed(cooked)
+        parser.close()
+    except Exception:  # noqa: BLE001 - a malformed post still produces something
+        return re.sub(r"<[^>]+>", " ", cooked).strip()
+    return html_mod.unescape(parser.markdown())
+
+
+async def _fetch_release_thread(session, url: str, fallback_id: int | None = None):
+    """Read a release-notes topic json, trying the human slug url first and
+    the numeric topic id second (slug reads 404 for anonymous clients even
+    when the topic is public)."""
+    import aiohttp
+
+    candidates = [f"{url}.json"]
+    if fallback_id:
+        candidates.append(f"{url.rsplit('/t/', 1)[0]}/t/{fallback_id}.json")
+    for candidate in candidates:
+        try:
+            resp = await session.get(
+                candidate,
+                timeout=aiohttp.ClientTimeout(total=12),
+                follow_redirects=True,
+            )
+            if resp.status == 200:
+                return await resp.json(content_type=None)
+        except Exception as err:  # noqa: BLE001 - the next candidate runs regardless
+            _LOGGER.debug("release-thread read failed for %s: %s", candidate, err)
+    return None
 
 
 async def _update_listener(hass: HomeAssistant, entry: ConfigEntry) -> None:
