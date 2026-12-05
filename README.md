@@ -61,9 +61,12 @@ that leans on a vendor's interfaces.
    pre-filled:
 
    [![Open your Home Assistant instance and add this repository to your
-   HACS.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=MadDucks&repository=https%3A%2F%2Fgithub.com%2FMadDucks%2FAlta-Labs-Home-Assistant&category=Network)
+   HACS.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=MadDucks&repository=https%3A%2F%2Fgithub.com%2FMadDucks%2FAlta-Labs-Home-Assistant&category=Integration)
 
    (HACS → Integrations → ⋮ → Custom repositories)
+
+   > **If the button doesn't work for you right now** (some users are hitting
+   > a broken marketplace redirect), fall back to the manual path in step 3.
 3. Repository: `https://github.com/MadDucks/Alta-Labs-Home-Assistant`, Category:
    `Integration`
 4. Install **Alta Control** and restart Home Assistant when prompted.
@@ -75,9 +78,21 @@ config's `custom_components/` directory and restart Home Assistant.
 
 ## Configuration
 
+### Create a dashboard account for Home Assistant
+
+Before pairing the integration, go to <https://manage.alta.inc> (or your
+controller's web dashboard) and create a **dedicated Home Assistant user**
+in your site — **Users → Add User** — with its own password. Don't reuse
+your main account, and **you cannot sign in with Google at this time**:
+the integration logs in with a Cognito username + password, so the account
+needs a real password set. Scoping the integration to its own user also
+means you can revoke just that user later without touching your dashboard
+login.
+
 1. **Settings → Devices & Services → Add Integration → Alta Control**
 2. Choose **Alta Labs cloud** or **Local controller**:
-   - *Cloud*: your dashboard email + password. The Cognito login is the
+   - *Cloud*: the dedicated dashboard user's email + password (and not
+     Google login — that path isn't supported). The Cognito login is the
      same one `manage.alta.inc` uses.
    - *Local*: the controller's address (e.g. `https://192.168.1.1` — the
      self-signed certificate is accepted automatically) and the local
