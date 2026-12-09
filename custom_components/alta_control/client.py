@@ -645,7 +645,7 @@ class AltaLocalClient:
     async def async_login(self) -> None:
         """POST /api/login with the local account, keep the token."""
         body = await self._raw_api(
-            "POST", "login", json={"username": self._username, "password": self._password}
+            "POST", "account/login", json={"email": self._username, "password": self._password}
         )
         if not isinstance(body, dict):
             raise AltaAuthError("local controller login returned no usable body")
@@ -669,11 +669,9 @@ class AltaLocalClient:
         """The self-signed cert means we can't use the shared HA session;
         hold one per client instead, with cert verification off."""
         if self._session is None:
-            connector = aiohttp.TCPConnector(ssl=False)
             self._session = async_create_clientsession(
                 self.hass,
                 verify_ssl=False,
-                connector=connector,
             )
         return self._session
 
