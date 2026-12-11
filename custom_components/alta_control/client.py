@@ -1374,22 +1374,168 @@ class AltaMQTTClient:
         # If paho returned a synchronous error code, surface it now.
         if info.rc != 0:
             raise RuntimeError(f"mqtt publish rc={info.rc}")
+def _lz4_expand_block(data: bytes, pos: int, out: bytearray, cap: int) -> int:
+    """Expand one raw lz4 block starting at ``data[pos:`` into ``out``.
+
+    Pure python, byte-wise overlap copies so a 1-byte offset repeats
+    cleanly, and offsets may reach INTO ``out`` (linked frames lean on
+    the previous block's history). Returns the position after the final
+    sequence. Raises ValueError on junk or past ``cap``."""
+    end = len(data)
+    while pos < end:
+        token = data[pos]
+        pos += 1
+        # literal length: 4-bit value, 15 means more 0xFF bytes follow
+        lit_len = token >> 4
+        if lit_len == 15:
+            while True:
+                if pos >= end:
+                    raise ValueError("truncated lz4 literal length")
+                extra = data[pos]
+                pos += 1
+                lit_len += extra
+                if extra != 0xFF:
+                    break
+        if pos + lit_len > end:
+            raise ValueError("truncated lz4 literals")
+        for byte in data[pos:pos + lit_len]:
+            out.append(byte)
+        pos += lit_len
+        if len(out) > cap:
+            raise ValueError("lz4 output exceeds cap")
+        if pos >= end:
+            # last sequence of the block: literals only
+            break
+        # match: 2-byte little-endian offset, nonzero, within history
+        if pos + 2 > end:
+            raise ValueError("truncated lz4 match offset")
+        offset = data[pos] | (data[pos + 1] << 8)
+        pos += 2
+        if offset == 0 or offset > len(out):
+            raise ValueError("bad lz4 match offset")
+        match_len = (token & 0x0F) + 4
+        if token & 0x0F == 15:
+            while True:
+                if pos >= end:
+                    raise ValueError("truncated lz4 match length")
+                extra = data[pos]
+                pos += 1
+                match_len += extra
+                if extra != 0xFF:
+                    break
+        start = len(out) - offset
+        for _ in range(match_len):
+            out.append(out[start])
+            start += 1
+        if len(out) > cap:
+            raise ValueError("lz4 output exceeds cap")
+    return pos
 
 
-def _lz4_decompress(data: bytes) -> bytes:
+def _lz4_frame_expand(data: bytes, cap: int = _LZ4_MAX_SIZE) -> bytes:
+    """Expand one lz4 frame (magic 0x184D2204), pure python.
+
+    Blocks may be linked (matches reaching into previous blocks) - very
+    common on real payloads - so a single running output holds history.
+    Handles compressed and stored blocks, skipped block/content
+    checksums (not verified - corruption surfaces as a bad decode),
+    optional content size and dictionary id, and skippable frames.
+    Raises ValueError on anything else."""
+    # skippable frames (magic 0x184D2A50..5F): hop them, keep scanning
+    while len(data) >= 4 and data[0] == 0x50 and data[1] == 0x2A and data[2] == 0x4D and 0x18 <= data[3] <= 0x18 + 15:
+        # skippable header: magic (4) + declared payload size (4)
+        size = int.from_bytes(data[4:8], "little")
+        if 8 + size > len(data):
+            raise ValueError("skippable frame larger than the message")
+        data = data[8 + size:]
+        if not data.startswith(_LZ4_FRAME_MAGIC):
+            raise ValueError("skippable frame present, no data frame after it")
+        data = data[4:]
+    if data.startswith(_LZ4_FRAME_MAGIC):
+        data = data[4:]
+    else:
+        raise ValueError("not an lz4 frame")
+    if len(data) < 3:
+        raise ValueError("truncated lz4 frame header")
+    flg = data[0]
+    if flg >> 6 != 0b01:
+        raise ValueError("unsupported lz4 frame version")
+    block_checksum = bool(flg & 0x10)
+    content_size = bool(flg & 0x08)
+    dict_id = bool(flg & 0x02)
+    data = data[2:]  # BD byte: we ignore the declared max block size
+    if content_size:
+        if len(data) < 8:
+            raise ValueError("truncated lz4 frame header")
+        data = data[8:]
+    if dict_id:
+        if len(data) < 4:
+            raise ValueError("truncated lz4 frame header")
+        data = data[4:]
+    if len(data) < 1:
+        raise ValueError("truncated lz4 frame header")
+    data = data[1:]  # header checksum (not verified)
+    out = bytearray()
+    while True:
+        if len(data) < 4:
+            raise ValueError("truncated lz4 frame block")
+        blk = int.from_bytes(data[:4], "little")
+        data = data[4:]
+        if blk == 0:
+            break  # end mark; a content checksum may follow - ignore it
+        if blk & 0x8000_0000:
+            raw_end = blk ^ 0x8000_0000
+            if raw_end > len(data):
+                raise ValueError("truncated lz4 stored block")
+            out += data[:raw_end]
+            data = data[raw_end:]
+        else:
+            if blk > len(data):
+                raise ValueError("truncated lz4 block")
+            _lz4_expand_block(data[:blk], 0, out, cap)
+            data = data[blk:]
+        if len(out) > cap:
+            raise ValueError("lz4 output exceeds cap")
+        if block_checksum:
+            data = data[4:]
+    return bytes(out)
+
+def _lz4_decompress(data: bytes, allow_c: bool = True) -> bytes:
     """Inflate an lz4 frame (on-prem) or raw block (cloud), size-capped.
-    Raises ValueError on junk so the caller skips the message."""
-    try:
-        if data.startswith(_LZ4_FRAME_MAGIC):
-            import lz4.frame
 
-            return lz4.frame.LZ4FrameDecompressor().decompress(
-                data, max_length=_LZ4_MAX_SIZE
-            )
-        import lz4.block
+    Uses the C lz4 package when it is importable; otherwise a built-in
+    pure-python decoder takes over, so alpine/musl installs - where lz4
+    ships no wheel - still decode every payload. Raises ValueError on
+    junk so the caller skips the message."""
+    if data.startswith(_LZ4_FRAME_MAGIC):
+        if allow_c:
+            try:
+                import lz4.frame
 
-        return lz4.block.decompress(data, uncompressed_size=_LZ4_MAX_SIZE)
-    except ImportError:
-        raise  # caller catches this and skips the frame
-    except Exception as err:  # noqa: BLE001 - lz4 raises its own types
-        raise ValueError("bad lz4 payload") from err
+                decoded = lz4.frame.LZ4FrameDecompressor().decompress(
+                    data, max_length=_LZ4_MAX_SIZE
+                )
+                # max_length truncates silently - a payload at the cap is
+                # garbage for us (real rows are tiny), so treat it as one
+                if len(decoded) >= _LZ4_MAX_SIZE:
+                    raise ValueError("lz4 output exceeds cap")
+                return decoded
+            except ImportError:
+                pass
+            except ValueError:
+                raise
+            except Exception as err:  # noqa: BLE001 - lz4 raises its own types
+                raise ValueError("bad lz4 payload") from err
+        return _lz4_frame_expand(data)
+    if allow_c:
+        try:
+            import lz4.block
+
+            return lz4.block.decompress(data, uncompressed_size=_LZ4_MAX_SIZE)
+        except ImportError:
+            pass
+        except Exception as err:  # noqa: BLE001 - lz4 raises its own types
+            raise ValueError("bad lz4 payload") from err
+    out = bytearray()
+    _lz4_expand_block(data, 0, out, _LZ4_MAX_SIZE)
+    return bytes(out)

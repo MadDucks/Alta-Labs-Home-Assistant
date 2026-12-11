@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 from unittest.mock import MagicMock
 
 import lz4.block
@@ -135,3 +136,33 @@ def test_local_connect_subscribes_and_requests_stats():
     client._on_connect(mqtt, None, None, 0)
     mqtt.subscribe.assert_any_call("stat/site123/#")
     mqtt.publish.assert_called_once_with("site/site123/mid1", '^{"stats":5}')
+
+def _fallback_decode(payload: bytes) -> bytes:
+    """Decode with the pure-python path only (C module bypassed); the
+    wire path strips the $ or ^ prefix before this sees it, so accept
+    either shape here."""
+    from custom_components.alta_control.client import _lz4_decompress
+
+    body = payload[1:] if payload[:1] in (b"$", b"^") else payload
+    return _lz4_decompress(body, allow_c=False)
+
+
+async def test_pure_python_fallback_matches_the_c_module():
+    import lz4.frame
+
+    for blob in (json.dumps({"a": 1}).encode(), os.urandom(2000)):
+        assert _fallback_decode(b"$" + lz4.frame.compress(blob)) == blob
+        assert _fallback_decode(lz4.frame.compress(blob)) == blob
+
+
+def test_pure_python_fallback_rejects_junk_and_bombs():
+    import lz4.frame
+
+    # frame-shaped junk must raise; plain block garbage that happens to
+    # decode harmlessly is caught downstream by the json.loads check
+    for junk in (b"$\x04\x22\x4d\x18", b"\x04\x22\x4d\x18",
+                 b"$" + b"\x04\x22\x4d\x18" + os.urandom(12)):
+        with pytest.raises(ValueError):
+            _fallback_decode(junk)
+    with pytest.raises(ValueError):
+        _fallback_decode(lz4.frame.compress(os.urandom(1000) * 2200))

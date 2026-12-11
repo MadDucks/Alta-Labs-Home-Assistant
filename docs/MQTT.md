@@ -131,7 +131,8 @@ Differences from the cloud:
 | Authorizer | `DeviceAuth-prod` | `DeviceAuth-local` |
 | `token` param | Cognito id token | token from `POST /api/account/login` |
 | WS subprotocol | `mqtt` | `mqttv3.1` (as the web UI sends) |
-| lz4 | block | frame |
+| lz4 | block | frame (the C package is used when importable; a built-in
+  pure-python decoder covers musl/alpine installs where no wheel exists) |
 | Extra topics | none | `site/<site>`, `stat/<site>/#`, `rx/<site>/#` |
 
 Devices push nothing until asked. Publishing `^{"stats":N}` to
