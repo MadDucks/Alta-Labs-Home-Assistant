@@ -1,0 +1,201 @@
+{
+    "config": {
+        "abort": {
+            "invalid_config": "Ogiltig konfiguration"
+        },
+        "error": {
+            "invalid_prv_key": "Ogiltig privat nyckel",
+            "unknown": "Ok\u00e4nt fel"
+        },
+        "step": {
+            "user": {
+                "data": {
+                    "vapid_email": "E-post",
+                    "vapid_prv_key": "Privat VAPID-nyckel"
+                },
+                "data_description": {
+                    "vapid_email": "Denna kontaktadress kommer att ing\u00e5 i metadata f\u00f6r varje meddelande.",
+                    "vapid_prv_key": "Om inget anges kommer en s\u00e5dan att genereras automatiskt."
+                }
+            }
+        }
+    },
+    "entity": {
+        "event": {
+            "event": {
+                "state_attributes": {
+                    "action": {
+                        "name": "\u00c5tg\u00e4rd"
+                    },
+                    "event_type": {
+                        "state": {
+                            "clicked": "Klickad",
+                            "closed": "St\u00e4ngd",
+                            "received": "Mottagen"
+                        }
+                    },
+                    "tag": {
+                        "name": "Tagg"
+                    }
+                }
+            }
+        }
+    },
+    "exceptions": {
+        "channel_expired": {
+            "message": "Avieringskanalen f\u00f6r {target} har upph\u00f6rt att g\u00e4lla"
+        },
+        "connection_error": {
+            "message": "Det gick inte att skicka aviseringen till {target} p\u00e5 grund av ett anslutningsfel"
+        },
+        "request_error": {
+            "message": "Det gick inte att skicka aviseringen till {target} p\u00e5 grund av ett request-fel"
+        }
+    },
+    "issues": {
+        "deprecated_dismiss_action": {
+            "description": "\u00c5tg\u00e4rden `{action}` \u00e4r utfasad och kommer att tas bort i en kommande version.\n\nUppdatera dina automatiseringar och skript s\u00e5 att du ist\u00e4llet anv\u00e4nder \u00e5tg\u00e4rden `{new_action}` f\u00f6r dina aviseringar.",
+            "title": "Anv\u00e4ndning av utfasad \u00e5tg\u00e4rd har uppt\u00e4ckts: {action}"
+        },
+        "deprecated_event_bus": {
+            "description": "Uppt\u00e4ckte **{listeners}** lyssnare f\u00f6r h\u00e4ndelse `{event}`.\n\nHTML5 Push Notifications-integrationen som utl\u00f6ser h\u00e4ndelser p\u00e5 h\u00e4ndelsebussen \u00e4r f\u00f6r\u00e5ldrad och den h\u00e4r funktionen kommer att tas bort i en framtida version.\n\nUppdatera dina automatiseringar och skript f\u00f6r att anv\u00e4nda h\u00e4ndelseentiteterna ist\u00e4llet.\n\n## Exempel p\u00e5 automatisering:\n\n{example_yaml}",
+            "title": "Uppt\u00e4ckt anv\u00e4ndning av f\u00f6r\u00e5ldrad h\u00e4ndelse {event}"
+        },
+        "deprecated_notify_action": {
+            "description": "\u00c5tg\u00e4rden `{action}` \u00e4r utfasad och kommer att tas bort i en framtida version.\n\nUppdatera dina automatiseringar och skript s\u00e5 att du ist\u00e4llet anv\u00e4nder \u00e5tg\u00e4rderna `{new_action_1}` eller `{new_action_2}` f\u00f6r dina aviseringar.",
+            "title": "Anv\u00e4ndning av utfasad \u00e5tg\u00e4rd har uppt\u00e4ckts: {action}"
+        }
+    },
+    "selector": {
+        "actions": {
+            "fields": {
+                "action": {
+                    "description": "\u00c5tg\u00e4rdens identifierare. Denna skickas tillbaka till Home Assistant n\u00e4r anv\u00e4ndaren klickar p\u00e5 knappen.",
+                    "name": "\u00c5tg\u00e4rdsidentifierare"
+                },
+                "icon": {
+                    "description": "URL till en bild som ska visas som ikon f\u00f6r den h\u00e4r knappen.",
+                    "name": "Ikon"
+                },
+                "title": {
+                    "description": "Den text som visas p\u00e5 knappen f\u00f6r anv\u00e4ndaren.",
+                    "name": "Rubrik"
+                }
+            }
+        },
+        "dir": {
+            "options": {
+                "auto": "Auto",
+                "ltr": "V\u00e4nster till h\u00f6ger",
+                "rtl": "H\u00f6ger till v\u00e4nster"
+            }
+        },
+        "urgency": {
+            "options": {
+                "high": "H\u00f6g",
+                "low": "L\u00e5g",
+                "normal": "Normal"
+            }
+        }
+    },
+    "services": {
+        "dismiss": {
+            "description": "Avf\u00e4rdar en HTML5-avisering.",
+            "fields": {
+                "data": {
+                    "description": "Ut\u00f6kad information om avisering. St\u00f6der tagg.",
+                    "name": "Data"
+                },
+                "target": {
+                    "description": "En array med m\u00e5l.",
+                    "name": "M\u00e5l"
+                }
+            },
+            "name": "Avf\u00e4rda"
+        },
+        "dismiss_message": {
+            "description": "St\u00e4nger en eller flera HTML5-aviseringar.",
+            "fields": {
+                "tag": {
+                    "description": "Taggen f\u00f6r de aviseringar som ska st\u00e4ngas. Om ingen tag anges kommer alla aviseringar att st\u00e4ngas.",
+                    "name": "Tagg"
+                }
+            },
+            "name": "St\u00e4ng avisering"
+        },
+        "send_message": {
+            "description": "Skickar en avisering via HTML5-pushmeddelanden",
+            "fields": {
+                "actions": {
+                    "description": "L\u00e4gger till \u00e5tg\u00e4rdsknappar i aviseringen. N\u00e4r anv\u00e4ndaren klickar p\u00e5 en knapp skickas en h\u00e4ndelse tillbaka till Home Assistant. Antalet \u00e5tg\u00e4rder som st\u00f6ds kan variera mellan olika plattformar.",
+                    "name": "\u00c5tg\u00e4rdsknappar"
+                },
+                "badge": {
+                    "description": "URL eller relativ s\u00f6kv\u00e4g till en liten bild som ers\u00e4tter webbl\u00e4sarikonen p\u00e5 mobila plattformar. Maximal storlek \u00e4r 96x96px",
+                    "name": "M\u00e4rke"
+                },
+                "data": {
+                    "description": "Ytterligare anpassade nyckel-v\u00e4rdepar som ska inkluderas i push-meddelandets inneh\u00e5ll. Detta kan anv\u00e4ndas f\u00f6r att inkludera ytterligare information som kan h\u00e4mtas i aviseringsh\u00e4ndelserna.",
+                    "name": "Extra data"
+                },
+                "dir": {
+                    "description": "Riktningen p\u00e5 aviseringens text. Anv\u00e4nder webbl\u00e4sarens spr\u00e5kinst\u00e4llning som standard.",
+                    "name": "Textriktning"
+                },
+                "icon": {
+                    "description": "URL eller relativ s\u00f6kv\u00e4g till en bild som ska visas som huvudikon i aviseringen. Maximal storlek \u00e4r 320 x 320 pixlar.",
+                    "name": "Ikon"
+                },
+                "image": {
+                    "description": "URL eller relativ s\u00f6kv\u00e4g till en st\u00f6rre bild som ska visas i meddelandets huvuddel. Experimentellt st\u00f6d, visas eventuellt inte p\u00e5 alla plattformar.",
+                    "name": "Bild"
+                },
+                "lang": {
+                    "description": "Spr\u00e5k i aviseringens inneh\u00e5ll.",
+                    "name": "Spr\u00e5k"
+                },
+                "message": {
+                    "description": "Aviseringens br\u00f6dtext.",
+                    "name": "Meddelande"
+                },
+                "renotify": {
+                    "description": "Om aktiverat f\u00e5r anv\u00e4ndaren en ny avisering (ljud/vibration) n\u00e4r en avisering med samma tagg ers\u00e4tter en tidigare.",
+                    "name": "Omavisering"
+                },
+                "require_interaction": {
+                    "description": "Om aktiverat f\u00f6rblir aviseringen aktiv tills anv\u00e4ndaren klickar p\u00e5 eller st\u00e4nger den, ist\u00e4llet f\u00f6r att st\u00e4ngas automatiskt efter n\u00e5gra sekunder. Detta ger samma beteende p\u00e5 datorer som p\u00e5 mobila plattformar.",
+                    "name": "Kr\u00e4v interaktion"
+                },
+                "silent": {
+                    "description": "Om aktiverat kommer aviseringen inte att avge ljud eller utl\u00f6sa vibration, oavsett enhetens inst\u00e4llningar f\u00f6r aviseringar.",
+                    "name": "Tyst"
+                },
+                "tag": {
+                    "description": "Aviseringens identifierare. Om du skickar en ny avisering med samma tagg ers\u00e4tts den befintliga. Om inget annat anges genereras en unik tagg f\u00f6r varje avisering.",
+                    "name": "Tagg"
+                },
+                "timestamp": {
+                    "description": "Tidsst\u00e4mpeln f\u00f6r aviseringen. Som standard anv\u00e4nds tiden d\u00e5 aviseringen skickades.",
+                    "name": "Tidsst\u00e4mpel"
+                },
+                "title": {
+                    "description": "Rubrik f\u00f6r din avisering.",
+                    "name": "Rubrik"
+                },
+                "ttl": {
+                    "description": "Anger hur l\u00e4nge push-tj\u00e4nsten ska beh\u00e5lla aviseringen om anv\u00e4ndarens webbl\u00e4sare eller enhet \u00e4r offline. Efter denna period upph\u00f6r aviseringen att g\u00e4lla. V\u00e4rdet 0 inneb\u00e4r att meddelandet ignoreras omedelbart om m\u00e5let inte \u00e4r anslutet. Standardv\u00e4rdet \u00e4r en (1) dag.",
+                    "name": "Tid att leva (TTL)"
+                },
+                "urgency": {
+                    "description": "Anger om push-tj\u00e4nsten ska f\u00f6rs\u00f6ka leverera aviseringen omedelbart eller skjuta upp den i enlighet med anv\u00e4ndarens inst\u00e4llningar f\u00f6r energisparl\u00e4ge.",
+                    "name": "Br\u00e5dskande"
+                },
+                "vibrate": {
+                    "description": "Ett vibrationsm\u00f6nster som ska anv\u00e4ndas tillsammans med aviseringen. En array med heltal som anger alternerande perioder av vibration och tystnad i millisekunder. Till exempel skulle [200, 100, 200] inneb\u00e4ra att enheten vibrerar i 200 ms, pausar i 100 ms och sedan vibrerar i ytterligare 200 ms.",
+                    "name": "Vibrationsm\u00f6nster"
+                }
+            },
+            "name": "Skicka meddelande"
+        }
+    }
+}

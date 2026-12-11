@@ -1,0 +1,358 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Ure\u0111aj je ve\u0107 pode\u0161en",
+            "cannot_connect": "Povezivanje nije uspelo",
+            "ev_charger": "Taj ure\u0111aj je SolarEdge punja\u010d za elektri\u010dna vozila (EV). Odgovara kao invertor, ali ne pru\u017ea nikakva merenja preko Modbus-a.",
+            "no_serial_number": "Invertor nije prijavio serijski broj, koji je neophodan za njegovu identifikaciju.",
+            "no_solaredge_device": "Nijedan SolarEdge inverter ne odgovara na toj vezi i ID-ju ure\u0111aja.",
+            "wrong_device": "Inverter koji odgovara na toj vezi i ID-ju ure\u0111aja se razlikuje od onog za koji je ovaj unos pode\u0161en."
+        },
+        "error": {
+            "cannot_connect": "Povezivanje nije uspelo",
+            "ev_charger": "Taj ure\u0111aj je SolarEdge punja\u010d za elektri\u010dna vozila (EV). Odgovara kao invertor, ali ne pru\u017ea nikakva merenja preko Modbus-a.",
+            "no_serial_number": "Invertor nije prijavio serijski broj, koji je neophodan za njegovu identifikaciju.",
+            "no_solaredge_device": "Nijedan SolarEdge inverter ne odgovara na toj vezi i ID-ju ure\u0111aja."
+        },
+        "step": {
+            "reconfigure": {
+                "data": {
+                    "baudrate": "Brzina prenosa",
+                    "device": "Serijski port",
+                    "host": "Adresa hosta",
+                    "port": "Port"
+                },
+                "data_description": {
+                    "baudrate": "Brzina prenosa (Baud rate) za RS485 magistralu, kako je konfigurisana na inverteru. Podrazumevana SolarEdge vrednost je 115200.",
+                    "device": "Serijski port na koji je povezana RS485 magistrala invertera.",
+                    "host": "Naziv hosta ili IP adresa va\u0161eg SolarEdge invertera. Modbus TCP mora prvo biti omogu\u0107en na samom inverteru, u pode\u0161avanjima za instalatera.",
+                    "port": "TCP port na kojem inverter slu\u0161a Modbus zahteve. Podrazumevana SolarEdge vrednost je 1502."
+                },
+                "description": "A\u017eurirajte na\u010din pristupa ovom inverteru, na primer nakon \u0161to je preme\u0161ten na drugu adresu ili je njegova magistrala ponovo o\u017ei\u010dena.",
+                "sections": {
+                    "more_options": {
+                        "data": {
+                            "unit_id": "ID ure\u0111aja"
+                        },
+                        "data_description": {
+                            "unit_id": "Modbus ID ure\u0111aja za inverter, kako je konfigurisan na samom inverteru. Podrazumevana SolarEdge vrednost je 1."
+                        },
+                        "name": "Vi\u0161e opcija"
+                    }
+                }
+            },
+            "serial": {
+                "data": {
+                    "baudrate": "Brzina prenosa",
+                    "device": "Serijski port"
+                },
+                "data_description": {
+                    "baudrate": "Brzina prenosa (Baud rate) za RS485 magistralu, kako je konfigurisana na inverteru. Podrazumevana SolarEdge vrednost je 115200.",
+                    "device": "Serijski port na koji je povezana RS485 magistrala invertera."
+                },
+                "description": "Podesite inverter koji je povezan kablom na ovu ma\u0161inu preko RS485.",
+                "sections": {
+                    "more_options": {
+                        "data": {
+                            "unit_id": "ID ure\u0111aja"
+                        },
+                        "data_description": {
+                            "unit_id": "Modbus ID ure\u0111aja za inverter, kako je konfigurisan na samom inverteru. Podrazumevana SolarEdge vrednost je 1."
+                        },
+                        "name": "Vi\u0161e opcija"
+                    }
+                }
+            },
+            "tcp": {
+                "data": {
+                    "host": "Adresa hosta",
+                    "port": "Port"
+                },
+                "data_description": {
+                    "host": "Naziv hosta ili IP adresa va\u0161eg SolarEdge invertera. Modbus TCP mora prvo biti omogu\u0107en na samom inverteru, u pode\u0161avanjima za instalatera.",
+                    "port": "TCP port na kojem inverter slu\u0161a Modbus zahteve. Podrazumevana SolarEdge vrednost je 1502."
+                },
+                "description": "Podesite inverter kojem se pristupa preko mre\u017ee.",
+                "sections": {
+                    "more_options": {
+                        "data": {
+                            "unit_id": "ID ure\u0111aja"
+                        },
+                        "data_description": {
+                            "unit_id": "Modbus ID ure\u0111aja za inverter, kako je konfigurisan na samom inverteru. Podrazumevana SolarEdge vrednost je 1."
+                        },
+                        "name": "Vi\u0161e opcija"
+                    }
+                }
+            },
+            "user": {
+                "description": "Pove\u017eite se sa svojim SolarEdge invertorom preko Modbus-a da biste lokalno pratili proizvodnju solarne energije.",
+                "menu_options": {
+                    "serial": "Serijska veza (RS485)",
+                    "tcp": "Mre\u017ea (Modbus TCP)"
+                }
+            },
+            "zeroconf_confirm": {
+                "description": "Da li \u017eelite da podesite {name} na adresi {host}?",
+                "title": "Otkriven SolarEdge invertor"
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "on_grid": {
+                "name": "Na mre\u017ei",
+                "state": {
+                    "off": "Ne",
+                    "on": "Da"
+                }
+            }
+        },
+        "number": {
+            "active_power_limit": {
+                "name": "Ograni\u010denje aktivne snage"
+            },
+            "backup_reserve": {
+                "name": "Rezerva za rezervno napajanje"
+            },
+            "charge_limit": {
+                "name": "Ograni\u010denje punjenja baterije"
+            },
+            "cos_phi": {
+                "name": "Zadana vrednost faktora snage"
+            },
+            "discharge_limit": {
+                "name": "Ograni\u010denje pra\u017enjenja baterije"
+            },
+            "external_production_max": {
+                "name": "Maksimum spoljne proizvodnje"
+            },
+            "site_limit": {
+                "name": "Ograni\u010denje predaje u mre\u017eu"
+            }
+        },
+        "select": {
+            "export_control_limit_type": {
+                "name": "Vrsta ograni\u010denja predaje u mre\u017eu",
+                "state": {
+                    "per_phase": "Po fazi",
+                    "total": "Ukupno"
+                }
+            },
+            "export_control_mode": {
+                "name": "Ograni\u010denje predaje u mre\u017eu",
+                "state": {
+                    "disabled": "Onemogu\u0107eno",
+                    "export_control_consumption_meter": "Merilo potro\u0161nje",
+                    "export_control_export_import_meter": "Merilo predaje i prihvata",
+                    "production_control": "Kontrola proizvodnje"
+                }
+            },
+            "storage_ac_charge_policy": {
+                "name": "Pravilo AC punjenja skladi\u0161tenja",
+                "state": {
+                    "always": "Uvek",
+                    "disabled": "Onemogu\u0107eno",
+                    "fixed_energy_limit": "Fiksno ograni\u010denje energije",
+                    "percent_of_production": "Procenat proizvodnje"
+                }
+            },
+            "storage_command_mode": {
+                "name": "Re\u017eim komandi skladi\u0161tenja",
+                "state": {
+                    "charge_from_clipped_solar": "Punjenje iz ograni\u010dene solarne energije",
+                    "charge_from_solar": "Punjenje iz solara",
+                    "charge_from_solar_and_grid": "Punjenje iz solara i mre\u017ee",
+                    "discharge_to_maximize_export": "Pra\u017enjenje radi maksimiziranja izvoza",
+                    "discharge_to_minimize_import": "Pra\u017enjenje radi minimiziranja uvoza",
+                    "maximize_self_consumption": "Maksimizuj sopstvenu potro\u0161nju",
+                    "solar_only": "Samo solarno"
+                }
+            },
+            "storage_control_mode": {
+                "name": "Re\u017eim kontrole skladi\u0161tenja",
+                "state": {
+                    "backup_only": "Samo rezervno napajanje",
+                    "disabled": "Onemogu\u0107eno",
+                    "maximize_self_consumption": "Maksimizuj sopstvenu potro\u0161nju",
+                    "remote_control": "Daljinsko upravljanje",
+                    "time_of_use": "Vreme kori\u0161\u0107enja"
+                }
+            },
+            "storage_default_mode": {
+                "name": "Podrazumevani re\u017eim skladi\u0161tenja",
+                "state": {
+                    "charge_from_clipped_solar": "Punjenje iz ograni\u010dene solarne energije",
+                    "charge_from_solar": "Punjenje iz solara",
+                    "charge_from_solar_and_grid": "Punjenje iz solara i mre\u017ee",
+                    "discharge_to_maximize_export": "Pra\u017enjenje radi maksimiziranja izvoza",
+                    "discharge_to_minimize_import": "Pra\u017enjenje radi minimiziranja uvoza",
+                    "maximize_self_consumption": "Maksimizuj sopstvenu potro\u0161nju",
+                    "solar_only": "Samo solarno"
+                }
+            }
+        },
+        "sensor": {
+            "battery_status": {
+                "name": "Status",
+                "state": {
+                    "charge": "Punjenje",
+                    "discharge": "Pra\u017enjenje",
+                    "fault": "Gre\u0161ka",
+                    "idle": "Mirovanje",
+                    "init": "Inicijalizacija",
+                    "off": "Isklju\u010deno",
+                    "power_saving": "U\u0161teda energije",
+                    "preserve_charge": "O\u010duvanje napunjenosti",
+                    "standby": "Pripravnost"
+                }
+            },
+            "current_phase_a": {
+                "name": "Struja faze A"
+            },
+            "current_phase_b": {
+                "name": "Struja faze B"
+            },
+            "current_phase_c": {
+                "name": "Struja faze C"
+            },
+            "dc_current": {
+                "name": "DC struja"
+            },
+            "dc_power": {
+                "name": "DC snaga"
+            },
+            "dc_voltage": {
+                "name": "DC napon"
+            },
+            "energy_available": {
+                "name": "Dostupna energija"
+            },
+            "energy_exported": {
+                "name": "Predata energija"
+            },
+            "energy_exported_phase_a": {
+                "name": "Predata energija faze A"
+            },
+            "energy_exported_phase_b": {
+                "name": "Predata energija faze B"
+            },
+            "energy_exported_phase_c": {
+                "name": "Predata energija faze C"
+            },
+            "energy_imported": {
+                "name": "Preuzeta energija"
+            },
+            "energy_imported_phase_a": {
+                "name": "Preuzeta energija faze A"
+            },
+            "energy_imported_phase_b": {
+                "name": "Preuzeta energija faze B"
+            },
+            "energy_imported_phase_c": {
+                "name": "Preuzeta energija faze C"
+            },
+            "energy_max": {
+                "name": "Iskoristivi kapacitet"
+            },
+            "inverter_status": {
+                "name": "Status",
+                "state": {
+                    "fault": "Gre\u0161ka",
+                    "off": "Isklju\u010deno",
+                    "producing": "Proizvodnja",
+                    "shutting_down": "Isklju\u010divanje",
+                    "sleeping": "Mirovanje",
+                    "standby": "Pripravnost",
+                    "starting": "Pokretanje",
+                    "throttled": "Ograni\u010den"
+                }
+            },
+            "max_charge_peak_power": {
+                "name": "Maksimalna vr\u0161na snaga punjenja"
+            },
+            "max_charge_power": {
+                "name": "Maksimalna snaga punjenja"
+            },
+            "max_discharge_peak_power": {
+                "name": "Maksimalna vr\u0161na snaga pra\u017enjenja"
+            },
+            "max_discharge_power": {
+                "name": "Maksimalna snaga pra\u017enjenja"
+            },
+            "power_phase_a": {
+                "name": "Snaga faze A"
+            },
+            "power_phase_b": {
+                "name": "Snaga faze B"
+            },
+            "power_phase_c": {
+                "name": "Snaga faze C"
+            },
+            "rated_energy": {
+                "name": "Nazivna energija"
+            },
+            "state_of_energy": {
+                "name": "Stanje energije"
+            },
+            "state_of_health": {
+                "name": "Stanje ispravnosti"
+            },
+            "storage_state_of_charge": {
+                "name": "Nivo napunjenosti baterije"
+            },
+            "temperature_max": {
+                "name": "Maksimalna temperatura"
+            },
+            "voltage_phase_ab": {
+                "name": "Napon faze A-B"
+            },
+            "voltage_phase_an": {
+                "name": "Napon faze A-N"
+            },
+            "voltage_phase_bc": {
+                "name": "Napon faze B-C"
+            },
+            "voltage_phase_bn": {
+                "name": "Napon faze B-N"
+            },
+            "voltage_phase_ca": {
+                "name": "Napon faze C-A"
+            },
+            "voltage_phase_cn": {
+                "name": "Napon faze C-N"
+            }
+        },
+        "switch": {
+            "external_production": {
+                "name": "Spolja\u0161nja proizvodnja"
+            },
+            "negative_site_limit": {
+                "name": "Negativno ograni\u010denje lokacije"
+            }
+        }
+    },
+    "exceptions": {
+        "communication_error": {
+            "message": "Do\u0161lo je do gre\u0161ke prilikom komunikacije sa SolarEdge invertorom: {error}"
+        },
+        "identity_unavailable": {
+            "message": "Invertor nije prijavio svoj identitet, pa se ne mo\u017ee potvrditi da je to onaj za koji je ovaj unos pode\u0161en."
+        },
+        "link_settings_in_use": {
+            "message": "Invertor se ne mo\u017ee podesiti sa ovim postavkama veze: {error}"
+        },
+        "measurements_unavailable": {
+            "message": "Invertor nije prijavio svoja merenja, pa jo\u0161 uvek nije poznato koje senzore nudi."
+        },
+        "no_solaredge_device": {
+            "message": "Konfigurisani Modbus ure\u0111aj ne odgovara kao SolarEdge invertor."
+        },
+        "rejected_value": {
+            "message": "Vrednost je odbijena za SolarEdge invertor: {error}"
+        },
+        "wrong_inverter": {
+            "message": "Odgovara drugi inverter u odnosu na onaj za koji je ovaj unos pode\u0161en. Ponovo konfiguri\u0161ite unos tako da pokazuje na ispravan ure\u0111aj."
+        }
+    }
+}

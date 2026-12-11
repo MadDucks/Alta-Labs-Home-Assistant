@@ -1,0 +1,141 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Seade on juba h\u00e4\u00e4lestatud"
+        },
+        "error": {
+            "already_configured": "Seade on juba h\u00e4\u00e4lestatud",
+            "cannot_connect": "\u00dchendamine nurjus",
+            "no_modules": "Velbus mooduleid ei leitud, kontrolli oma VLP-faili."
+        },
+        "step": {
+            "network": {
+                "data": {
+                    "host": "Host",
+                    "password": "Salas\u00f5na",
+                    "port": "Port",
+                    "tls": "Kasuta TLS-i (turvaline \u00fchendus)"
+                },
+                "data_description": {
+                    "host": "Velbusi liidese IP-aadress v\u00f5i hostinimi.",
+                    "password": "Velbusi liidese parool, seda on vaja ainult siis kui liides on parooliga kaitstud.",
+                    "port": "Velbusi liidese pordi number.",
+                    "tls": "Luba see kui kasutad Velbusi liidesega turvalist \u00fchendust nagu Signum."
+                },
+                "description": "TCP/IP konfiguratsioon kui kasutad Signum, VelServ, velbus-tcp v\u00f5i m\u00f5nda muud Velbus-TCP/IP liidest.",
+                "title": "TCP/IP konfiguratsioon"
+            },
+            "usbselect": {
+                "data": {
+                    "port": "Port"
+                },
+                "data_description": {
+                    "port": "Vali Velbus USB-liidese jadaport."
+                },
+                "description": "Vali Velbus USB-liidese jadaport.",
+                "title": "USB konfiguratsioon"
+            },
+            "user": {
+                "description": "Kuidas soovid Velbusi jaoturit seadistada?",
+                "menu_options": {
+                    "network": "V\u00f5rgu\u00fchenduse kaudu",
+                    "usbselect": "USB-seadme kaudu"
+                },
+                "title": "M\u00e4\u00e4ra Velbusi \u00fchenduse t\u00fc\u00fcp"
+            },
+            "vlp": {
+                "data": {
+                    "vlp_file": "VLP-faili rada"
+                },
+                "data_description": {
+                    "vlp_file": "Vali VLP-fail oma failis\u00fcsteemist."
+                },
+                "description": "Moodulite tuvastamise parandamiseks v\u00f5id soovi korral esitada VLP-faili. VLP-fail on VelbusLinki konfiguratsioonifail, mis sisaldab kogu mooduliteavet. Kui seda praegu ei esita, saad selle alati hiljem integratsioonivalikutes lisada. Ilma selle failita proovib Home Assistant mooduleid automaatselt tuvastada kuid see v\u00f5ib v\u00f5tta kauem aega ja m\u00f5nda moodulit ei pruugita \u00f5igesti tuvastada.",
+                "title": "Valikuline VLP-fail"
+            }
+        }
+    },
+    "exceptions": {
+        "api_call_failed": {
+            "message": "Toimingu k\u00e4ivitamine {entity} jaoks nurjus."
+        },
+        "connection_failed": {
+            "message": "Velbusiga ei \u00f5nnestunud \u00fchendust luua."
+        },
+        "invalid_hvac_mode": {
+            "message": "Kliimaseadme re\u017eiimi {hvac_mode} ei toetata."
+        },
+        "module_not_found": {
+            "message": "Moodulit aadressiga {address} ei leitud."
+        },
+        "scan_failed": {
+            "message": "Skannimisteenus: {error}."
+        },
+        "set_memo_text_failed": {
+            "message": "Velbus mooduli memo teksti m\u00e4\u00e4ramine nurjus: {error}."
+        },
+        "sync_clock_failed": {
+            "message": "Velbuse kella s\u00fcnkroonimine nurjus: {error}."
+        }
+    },
+    "issues": {
+        "deprecated_interface_parameter": {
+            "description": "Parameeter \"interface\" Velbus'i toimingus on aegunud. Edaspidi tuleks kasutada parameetrit 'config_entry'.\n\nKohanda automatiseerimisi v\u00f5i skripte, et see probleem parandada.",
+            "title": "Vananenud parameeter 'interface'"
+        }
+    },
+    "services": {
+        "clear_cache": {
+            "description": "T\u00fchjendab Velbus vahem\u00e4lu ja alustab seej\u00e4rel uut skannimist.",
+            "fields": {
+                "address": {
+                    "description": "Mooduli aadress k\u00fcmnendvormingus, kui see on ette n\u00e4htud, t\u00fchjendame selle mooduli ainult siis, kui midagi ei pakuta, t\u00fchjendame kogu vahem\u00e4lu kataloogi (k\u00f5ik moodulid) K\u00fcmnendaadressid kuvatakse integratsioonilehel loetletud moodulite ees.",
+                    "name": "Aadress"
+                },
+                "config_entry": {
+                    "description": "Velbus sidumise seadekanne",
+                    "name": "Seadekanne"
+                }
+            },
+            "name": "T\u00fchjenda vahem\u00e4lu"
+        },
+        "scan": {
+            "description": "Skaneerib Velbusi mooduleid, seda l\u00e4heb vaja siis kui n\u00e4ed logides tundmatute moodulite hoiatusi v\u00f5i lisasid uusi mooduleid.",
+            "fields": {
+                "config_entry": {
+                    "description": "Velbus sidumise seadekanne",
+                    "name": "Seadekanne"
+                }
+            },
+            "name": "Skaneeri"
+        },
+        "set_memo_text": {
+            "description": "M\u00e4\u00e4rab memoteksti moodulite (nt VMBGPO, VMBGPOD) kuvamiseks Veendu, et mooduli leht(ed) on seadistatud memo teksti kuvama.",
+            "fields": {
+                "address": {
+                    "description": "Mooduli aadress k\u00fcmnendvormingus. K\u00fcmnendaadressid kuvatakse integratsioonilehel loetletud moodulite ees.",
+                    "name": "Aadress"
+                },
+                "config_entry": {
+                    "description": "Velbus sidumise seadekanne",
+                    "name": "Seadekanne"
+                },
+                "memo_text": {
+                    "description": "Tegelik kuvatav tekst. Tekst on piiratud 64 t\u00e4hem\u00e4rgiga.",
+                    "name": "Memo tekst"
+                }
+            },
+            "name": "M\u00e4\u00e4ra memo tekst"
+        },
+        "sync_clock": {
+            "description": "S\u00fcnkroonib Velbusi moodulite kella Home Assistant'i kellaga, see on sama, mis VelbusLinki 'sync clock'.",
+            "fields": {
+                "config_entry": {
+                    "description": "Velbus sidumise seadekanne",
+                    "name": "Seadekanne"
+                }
+            },
+            "name": "Kella s\u00fcnkroonimine"
+        }
+    }
+}

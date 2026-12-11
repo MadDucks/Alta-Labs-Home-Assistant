@@ -1,0 +1,427 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Enheten \u00e4r redan konfigurerad",
+            "unsupported_device": "Enheten st\u00f6ds inte"
+        },
+        "error": {
+            "connection_timeout": "Timeout f\u00f6r anslutning",
+            "incorrect_password": "Felaktigt l\u00f6senord",
+            "incorrect_username": "Felaktigt anv\u00e4ndarnamn",
+            "invalid_auth": "Ogiltig autentisering",
+            "invalid_url": "Ogiltig URL",
+            "login_attempts_exceeded": "Maximala inloggningsf\u00f6rs\u00f6k har \u00f6verskridits, f\u00f6rs\u00f6k igen senare",
+            "response_error": "Ok\u00e4nt fel fr\u00e5n enheten",
+            "ssl_error_try_plain": "HTTPS-fel, f\u00f6rs\u00f6k med en vanlig HTTP-URL",
+            "ssl_error_try_unverified": "HTTPS-fel, f\u00f6rs\u00f6k att inaktivera certifikatverifiering eller en vanlig HTTP-URL",
+            "unknown": "Ov\u00e4ntat fel"
+        },
+        "flow_title": "{name}",
+        "step": {
+            "reauth_confirm": {
+                "data": {
+                    "password": "L\u00f6senord",
+                    "username": "Anv\u00e4ndarnamn"
+                },
+                "data_description": {
+                    "password": "L\u00f6senord f\u00f6r \u00e5tkomst till routerns API. Vanligtvis samma som anv\u00e4nds f\u00f6r routerns webbgr\u00e4nssnitt.",
+                    "username": "Anv\u00e4ndarnamn f\u00f6r \u00e5tkomst till routerns API. Vanligtvis samma som anv\u00e4nds f\u00f6r routerns webbgr\u00e4nssnitt. Vanligtvis antingen `admin` eller l\u00e4mnas tom (rekommenderas om det fungerar)."
+                },
+                "description": "Logga in p\u00e5 enheten",
+                "title": "Autentiseringen har upph\u00f6rt att g\u00e4lla f\u00f6r {name}"
+            },
+            "user": {
+                "data": {
+                    "password": "L\u00f6senord",
+                    "url": "URL",
+                    "username": "Anv\u00e4ndarnamn",
+                    "verify_ssl": "Verifiera SSL-certifikat"
+                },
+                "data_description": {
+                    "password": "L\u00f6senord f\u00f6r \u00e5tkomst till routerns API. Vanligtvis samma som anv\u00e4nds f\u00f6r routerns webbgr\u00e4nssnitt.",
+                    "url": "Bas-URL till routerns API. Vanligtvis n\u00e5got i stil med `{sample_ip}`. Detta \u00e4r b\u00f6rjan p\u00e5 den URL som visas i en webbl\u00e4sare n\u00e4r du \u00f6ppnar routerns webbgr\u00e4nssnitt.",
+                    "username": "Anv\u00e4ndarnamn f\u00f6r \u00e5tkomst till routerns API. Vanligtvis samma som anv\u00e4nds f\u00f6r routerns webbgr\u00e4nssnitt. Vanligtvis antingen `admin` eller l\u00e4mnas tom (rekommenderas om det fungerar).",
+                    "verify_ssl": "Anger om routerns SSL-certifikat ska verifieras vid \u00e5tkomst till den. G\u00e4ller endast om routern n\u00e5s via HTTPS."
+                },
+                "description": "Ange information om enhets\u00e5tkomst.",
+                "title": "Konfigurera Huawei LTE"
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "24ghz_wifi_status": {
+                "name": "2,4 GHz Wi-Fi-status"
+            },
+            "5ghz_wifi_status": {
+                "name": "5 GHz Wi-Fi-status"
+            },
+            "mobile_connection": {
+                "name": "Mobilanslutning"
+            },
+            "sms_storage_full": {
+                "name": "SMS-lagring fullt"
+            },
+            "wifi_status": {
+                "name": "Wi-Fi-status"
+            }
+        },
+        "button": {
+            "clear_traffic_statistics": {
+                "name": "T\u00f6m trafikstatistik"
+            }
+        },
+        "select": {
+            "preferred_network_mode": {
+                "name": "\u00d6nskat n\u00e4tverksl\u00e4ge",
+                "state": {
+                    "00": "4G/3G/2G auto",
+                    "01": "Endast 2G",
+                    "02": "Endast 3G",
+                    "0201": "3G/2G auto",
+                    "03": "Endast 4G",
+                    "0301": "4G/2G auto",
+                    "0302": "4G/3G auto"
+                }
+            }
+        },
+        "sensor": {
+            "arfcn": {
+                "name": "ARFCN"
+            },
+            "band": {
+                "name": "Band"
+            },
+            "base_station_identity_code": {
+                "name": "Basstationens identitetskod"
+            },
+            "battery": {
+                "name": "Batteri"
+            },
+            "cell_id": {
+                "name": "Cell-ID"
+            },
+            "cqi0": {
+                "name": "CQI 0"
+            },
+            "cqi1": {
+                "name": "CQI 1"
+            },
+            "current_connection_download": {
+                "name": "Aktuell anslutning nedladdning"
+            },
+            "current_connection_duration": {
+                "name": "Aktuell anslutningstid"
+            },
+            "current_connection_upload": {
+                "name": "Aktuell anslutning uppladdning"
+            },
+            "current_day_transfer": {
+                "name": "Aktuell dag \u00f6verf\u00f6ring"
+            },
+            "current_download_rate": {
+                "name": "Aktuell nedladdningshastighet"
+            },
+            "current_month_download": {
+                "name": "Aktuell m\u00e5nad nedladdning"
+            },
+            "current_month_upload": {
+                "name": "Aktuell m\u00e5nad uppladdning"
+            },
+            "current_upload_rate": {
+                "name": "Aktuell uppladdningshastighet"
+            },
+            "downlink_bandwidth": {
+                "name": "Nedl\u00e4nk bandbredd"
+            },
+            "downlink_frequency": {
+                "name": "Nedl\u00e4nk frekvens"
+            },
+            "downlink_mcs": {
+                "name": "Nedl\u00e4nk MCS"
+            },
+            "earfcn": {
+                "name": "EARFCN"
+            },
+            "ecio": {
+                "name": "EC/IO"
+            },
+            "enodeb_id": {
+                "name": "eNodeB-ID"
+            },
+            "ims": {
+                "name": "IMS"
+            },
+            "lac": {
+                "name": "LAC"
+            },
+            "lte_downlink_frequency": {
+                "name": "LTE nedl\u00e4nk frekvens"
+            },
+            "lte_uplink_frequency": {
+                "name": "LTE uppl\u00e4nk frekvens"
+            },
+            "max_download_rate": {
+                "name": "H\u00f6gsta nedladdningshastighet"
+            },
+            "max_upload_rate": {
+                "name": "H\u00f6gsta uppladdningshastighet"
+            },
+            "mode": {
+                "name": "L\u00e4ge"
+            },
+            "nei_cellid": {
+                "name": "Cell-ID f\u00f6r granne"
+            },
+            "nrbler": {
+                "name": "5G block felfrekvens"
+            },
+            "nrcqi0": {
+                "name": "5G CQI 0"
+            },
+            "nrcqi1": {
+                "name": "5G CQI 1"
+            },
+            "nrdlbandwidth": {
+                "name": "5G-nedl\u00e4nk bandbredd"
+            },
+            "nrdlmcs": {
+                "name": "5G-nedl\u00e4nk MCS"
+            },
+            "nrearfcn": {
+                "name": "5G EARFCN"
+            },
+            "nrrank": {
+                "name": "5G-ranking"
+            },
+            "nrrsrp": {
+                "name": "5G RSRP"
+            },
+            "nrrsrq": {
+                "name": "5G RSRQ"
+            },
+            "nrsinr": {
+                "name": "5G SINR"
+            },
+            "nrtxpower": {
+                "name": "5G-s\u00e4ndningseffekt"
+            },
+            "nrulbandwidth": {
+                "name": "5G-uppl\u00e4nk bandbredd"
+            },
+            "nrulmcs": {
+                "name": "5G-uppl\u00e4nk MCS"
+            },
+            "operator_code": {
+                "name": "Operat\u00f6rskod"
+            },
+            "operator_name": {
+                "name": "Operat\u00f6rens namn"
+            },
+            "operator_search_mode": {
+                "name": "Operat\u00f6rens s\u00f6kl\u00e4ge",
+                "state": {
+                    "0": "Auto",
+                    "1": "Manuell"
+                }
+            },
+            "pci": {
+                "name": "PCI"
+            },
+            "plmn": {
+                "name": "PLMN"
+            },
+            "preferred_network_mode": {
+                "name": "\u00d6nskat n\u00e4tverksl\u00e4ge",
+                "state": {
+                    "00": "4G/3G/2G auto",
+                    "01": "Endast 2G",
+                    "02": "Endast 3G",
+                    "0201": "3G/2G auto",
+                    "03": "Endast 4G",
+                    "0301": "4G/2G auto",
+                    "0302": "4G/3G auto"
+                }
+            },
+            "primary_dns_server": {
+                "name": "Prim\u00e4r DNS-server"
+            },
+            "primary_ipv6_dns_server": {
+                "name": "Prim\u00e4r IPv6 DNS-server"
+            },
+            "rac": {
+                "name": "RAC"
+            },
+            "rrc_status": {
+                "name": "RRC-status"
+            },
+            "rscp": {
+                "name": "RSCP"
+            },
+            "rsrp": {
+                "name": "RSRP"
+            },
+            "rsrq": {
+                "name": "RSRQ"
+            },
+            "rssi": {
+                "name": "RSSI"
+            },
+            "rxlev": {
+                "name": "Niv\u00e5 f\u00f6r mottagen signal"
+            },
+            "sc": {
+                "name": "F\u00f6rvr\u00e4ngningskod"
+            },
+            "secondary_dns_server": {
+                "name": "Sekund\u00e4r DNS-server"
+            },
+            "secondary_ipv6_dns_server": {
+                "name": "Sekund\u00e4r IPv6 DNS-server"
+            },
+            "sinr": {
+                "name": "SINR"
+            },
+            "sms_capacity_device": {
+                "name": "SMS-kapacitet (enhet)"
+            },
+            "sms_capacity_sim": {
+                "name": "SMS-kapacitet (SIM)"
+            },
+            "sms_deleted_device": {
+                "name": "SMS raderat (enhet)"
+            },
+            "sms_drafts_device": {
+                "name": "SMS-utkast (enhet)"
+            },
+            "sms_drafts_sim": {
+                "name": "SMS-utkast (SIM)"
+            },
+            "sms_inbox_device": {
+                "name": "SMS-inkorg (enhet)"
+            },
+            "sms_inbox_sim": {
+                "name": "SMS-inkorg (SIM)"
+            },
+            "sms_messages_sim": {
+                "name": "SMS-meddelanden (SIM)"
+            },
+            "sms_new": {
+                "name": "SMS ny"
+            },
+            "sms_outbox_device": {
+                "name": "SMS-utkorg (enhet)"
+            },
+            "sms_outbox_sim": {
+                "name": "SMS-utkorg (SIM)"
+            },
+            "sms_unread": {
+                "name": "SMS ol\u00e4sta"
+            },
+            "sms_unread_device": {
+                "name": "SMS ol\u00e4sta (enhet)"
+            },
+            "sms_unread_sim": {
+                "name": "SMS ol\u00e4sta (SIM)"
+            },
+            "tac": {
+                "name": "TAC"
+            },
+            "tdd": {
+                "name": "TDD"
+            },
+            "total_connected_duration": {
+                "name": "Total anslutningstid"
+            },
+            "total_download": {
+                "name": "Total nedladdning"
+            },
+            "total_upload": {
+                "name": "Total uppladdning"
+            },
+            "transmission_mode": {
+                "name": "\u00d6verf\u00f6ringsl\u00e4ge"
+            },
+            "transmit_power": {
+                "name": "S\u00e4ndareffekt"
+            },
+            "uplink_bandwidth": {
+                "name": "Uppl\u00e4nk bandbredd"
+            },
+            "uplink_frequency": {
+                "name": "Uppl\u00e4nk frekvens"
+            },
+            "uplink_mcs": {
+                "name": "Uppl\u00e4nk MCS"
+            },
+            "uptime": {
+                "name": "Drifttid"
+            },
+            "wan_ip_address": {
+                "name": "WAN IP-adress"
+            },
+            "wan_ipv6_address": {
+                "name": "WAN IPv6-adress"
+            },
+            "wdlfreq": {
+                "name": "Frekvens f\u00f6r WCDMA-nedl\u00e4nk"
+            },
+            "wifi_clients_connected": {
+                "name": "WiFi-klienter anslutna"
+            }
+        },
+        "switch": {
+            "mobile_data": {
+                "name": "Mobildata"
+            },
+            "wifi_guest_network": {
+                "name": "WiFi g\u00e4stn\u00e4tverk"
+            }
+        }
+    },
+    "exceptions": {
+        "send_message_failed": {
+            "message": "Det gick inte att skicka SMS till {targets}: {error}"
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "name": "Namn p\u00e5 aviseringstj\u00e4nsten (\u00e4ndring kr\u00e4ver omstart)",
+                    "recipient": "Mottagare av SMS-avisering",
+                    "track_wired_clients": "Sp\u00e5ra tr\u00e5dbundna n\u00e4tverksklienter",
+                    "unauthenticated_mode": "Oautentiserat l\u00e4ge (\u00e4ndring kr\u00e4ver omladdning)"
+                },
+                "data_description": {
+                    "name": "Anv\u00e4nds f\u00f6r att skilja mellan aviseringstj\u00e4nster om det finns flera Huawei LTE-enheter konfigurerade. \u00c4ndringar av detta alternativ tr\u00e4der i kraft efter omstart av Home Assistant.",
+                    "recipient": "Kommaseparerad lista \u00f6ver SMS-telefonnummer f\u00f6r standardmottagare f\u00f6r aviseringstj\u00e4nsten. Anv\u00e4nds om aviseringens avs\u00e4ndare inte anger n\u00e5gra.",
+                    "track_wired_clients": "Anger om enhetens sp\u00e5rningsentiteter \u00e4ven ska sp\u00e5ra klienter som \u00e4r anslutna till routerns tr\u00e5dbundna Ethernet-n\u00e4tverk, ut\u00f6ver tr\u00e5dl\u00f6sa klienter.",
+                    "unauthenticated_mode": "Anger om den ska k\u00f6ras i oautentiserat l\u00e4ge. Oautentiserat l\u00e4ge ger en begr\u00e4nsad upps\u00e4ttning funktioner, men kan vara till hj\u00e4lp om det uppst\u00e5r problem med att komma \u00e5t routerns webbgr\u00e4nssnitt fr\u00e5n en webbl\u00e4sare medan integrationen \u00e4r aktiv. \u00c4ndringar av detta alternativ tr\u00e4der i kraft efter omlastning av integrationen."
+                }
+            }
+        }
+    },
+    "services": {
+        "resume_integration": {
+            "description": "\u00c5terupptar avbruten integration",
+            "fields": {
+                "url": {
+                    "description": "URL till routern vars integration ska \u00e5terupptas. V\u00e4rdet \u00e4r valfritt n\u00e4r endast en router \u00e4r konfigurerad.",
+                    "name": "URL"
+                }
+            },
+            "name": "\u00c5teruppta integration"
+        },
+        "suspend_integration": {
+            "description": "Pausar integrationen. N\u00e4r integrationen pausas loggas den ut fr\u00e5n routern och slutar anv\u00e4nda den. Det \u00e4r anv\u00e4ndbart om \u00e5tkomst till routerns webbgr\u00e4nssnitt tillf\u00e4lligt beh\u00f6vs fr\u00e5n en annan k\u00e4lla, till exempel en webbl\u00e4sare. Anropa \u00e5tg\u00e4rden \u201d\u00c5teruppta integrationen\u201d f\u00f6r att \u00e5teruppta den.",
+            "fields": {
+                "url": {
+                    "description": "URL till routern vars integration ska avbrytas. V\u00e4rdet \u00e4r valfritt n\u00e4r endast en router \u00e4r konfigurerad.",
+                    "name": "URL"
+                }
+            },
+            "name": "Avbryt integration"
+        }
+    }
+}

@@ -1,0 +1,105 @@
+{
+    "entity": {
+        "binary_sensor": {
+            "battery_pack_1_electric_heating_state": {
+                "name": "Batteripakke 1 elektrisk oppvarming"
+            },
+            "battery_pack_2_electric_heating_state": {
+                "name": "Batteripakke 2 elektrisk oppvarming"
+            },
+            "battery_pack_3_electric_heating_state": {
+                "name": "Batteripakke 3 elektrisk oppvarming"
+            },
+            "battery_pack_4_electric_heating_state": {
+                "name": "Batteripakke 4 elektrisk oppvarming"
+            },
+            "battery_pack_5_electric_heating_state": {
+                "name": "Batteripakke 5 elektrisk oppvarming"
+            },
+            "electric_heating_state": {
+                "name": "Elektrisk oppvarming"
+            },
+            "main_electric_heating_state": {
+                "name": "Elektrisk hovedoppvarming"
+            },
+            "meter_connected": {
+                "name": "M\u00e5ler tilkoblet"
+            }
+        },
+        "sensor": {
+            "discharge_limit": {
+                "name": "Utslippsgrense"
+            },
+            "inverter_temperature": {
+                "name": "Invertertemperatur"
+            },
+            "realtime_command": {
+                "state": {
+                    "charging": "Lader",
+                    "discharging": "Utlading"
+                }
+            },
+            "remaining_charging_time": {
+                "name": "Ladetid igjen"
+            },
+            "remaining_discharging_time": {
+                "name": "Tid til utladet"
+            }
+        }
+    },
+    "exceptions": {
+        "multi_device_errors": {
+            "message": "\u00c9n eller flere enheter rapporterte feil: {errors}"
+        },
+        "no_matching_target_entries": {
+            "message": "Ingen samsvarende Indevolt-enheter funnet i de valgte m\u00e5lene"
+        },
+        "power_exceeds_max": {
+            "message": "Effekten ({power}W) overstiger maksimumseffekten ({max_power}W) for enheter fra generasjon ({generation}"
+        },
+        "soc_below_emergency": {
+            "message": "M\u00e5l-SOC ({target} %) er under n\u00f8d-SOC ({emergency_soc} %)"
+        },
+        "soc_below_minimum": {
+            "message": "M\u00e5l-SOC ({target} %) er under enhetens minimum ({minimum_soc} %)"
+        }
+    },
+    "services": {
+        "charge": {
+            "description": "Sanntidskontroll: Starter lading med konfigurert seffekt til m\u00e5lrettet ladeniv\u00e5 (SOC) er n\u00e5dd.",
+            "fields": {
+                "device_id": {
+                    "description": "Indevolt-enheten(e) skal starte ladingen.",
+                    "name": "Enhet(er)"
+                },
+                "power": {
+                    "description": "Maksimal ladeeffekt i watt.",
+                    "name": "Maks. effekt"
+                },
+                "target_soc": {
+                    "description": "M\u00e5l for ladetilstand i prosent.",
+                    "name": "M\u00e5l SOC"
+                }
+            },
+            "name": "Lad"
+        },
+        "discharge": {
+            "description": "Sanntidskontroll: Starter utlading med konfigurert str\u00f8m inntil m\u00e5l-SOC er n\u00e5dd.",
+            "fields": {
+                "device_id": {
+                    "description": "Indevolt-enheten(e) skal begynne utladingen.",
+                    "name": "Enhet(er)"
+                },
+                "power": {
+                    "description": "Maksimal utladningseffekt i watt.",
+                    "name": "Maks. effekt"
+                },
+                "target_soc": {
+                    "description": "M\u00e5l for ladetilstand i prosent.",
+                    "name": "M\u00e5l SOC"
+                }
+            },
+            "name": "Utladning"
+        }
+    }
+}

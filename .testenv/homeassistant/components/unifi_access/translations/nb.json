@@ -1,0 +1,181 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Enheten er allerede konfigurert"
+        },
+        "error": {
+            "cannot_connect": "Kunne ikke koble til",
+            "invalid_auth": "Ugyldig autentisering",
+            "protect_api_key": "Denne API-n\u00f8kkelen er tilknyttet UniFi Protect, ikke UniFi Access. Vennligst generer en ny API-n\u00f8kkel fra innstillingene for UniFi Access-applikasjonen.",
+            "unknown": "Uventet feil"
+        },
+        "step": {
+            "discovery_confirm": {
+                "data": {
+                    "api_token": "API-token",
+                    "verify_ssl": "Bekreft SSL-sertifikat"
+                },
+                "data_description": {
+                    "api_token": "API-token generert i UniFi Access-innstillingene.",
+                    "verify_ssl": "Bekreft SSL-sertifikatet til kontrolleren."
+                },
+                "description": "En UniFi Access-kontroller ble oppdaget p\u00e5 {ip_address} ({name})."
+            },
+            "reauth_confirm": {
+                "data": {
+                    "api_token": "API-token"
+                },
+                "data_description": {
+                    "api_token": "API-token generert i UniFi Access-innstillingene."
+                },
+                "description": "API-tokenet for UniFi Access p\u00e5 {host} er ugyldig. Vennligst oppgi et nytt token."
+            },
+            "reconfigure": {
+                "data": {
+                    "api_token": "API-token",
+                    "host": "Vert",
+                    "verify_ssl": "Bekreft SSL-sertifikat"
+                },
+                "data_description": {
+                    "api_token": "API-token generert i UniFi Access-innstillingene.",
+                    "host": "Vertsnavn eller IP-adresse til UniFi Access-kontrolleren.",
+                    "verify_ssl": "Bekreft SSL-sertifikatet til kontrolleren."
+                },
+                "description": "Oppdater tilkoblingsinnstillingene til denne UniFi Access-kontrolleren."
+            },
+            "user": {
+                "data": {
+                    "api_token": "API-token",
+                    "host": "Vert",
+                    "verify_ssl": "Bekreft SSL-sertifikat"
+                },
+                "data_description": {
+                    "api_token": "API-token generert i UniFi Access-innstillingene.",
+                    "host": "Vertsnavn eller IP-adresse til UniFi Access-kontrolleren.",
+                    "verify_ssl": "Bekreft SSL-sertifikatet til kontrolleren."
+                }
+            }
+        }
+    },
+    "entity": {
+        "button": {
+            "unlock": {
+                "name": "L\u00e5se opp"
+            }
+        },
+        "event": {
+            "access": {
+                "name": "Tilgang",
+                "state_attributes": {
+                    "event_type": {
+                        "state": {
+                            "access_denied": "Tilgang nektet",
+                            "access_granted": "Tilgang gitt"
+                        }
+                    }
+                }
+            },
+            "doorbell": {
+                "name": "Ringeklokke",
+                "state_attributes": {
+                    "event_type": {
+                        "state": {
+                            "ring": "Ringeklokkelyd"
+                        }
+                    }
+                }
+            }
+        },
+        "image": {
+            "door_thumbnail": {
+                "name": "Miniatyrbilde"
+            }
+        },
+        "select": {
+            "door_lock_rule": {
+                "name": "L\u00e5seregel",
+                "state": {
+                    "custom": "Tilpasset",
+                    "keep_lock": "Hold l\u00e5st",
+                    "keep_unlock": "Hold ul\u00e5st",
+                    "lock_early": "L\u00e5s tidlig",
+                    "reset": "Tilbakestill",
+                    "schedule": "Tidsplan"
+                }
+            }
+        },
+        "sensor": {
+            "door_lock_rule": {
+                "name": "L\u00e5seregel",
+                "state": {
+                    "custom": "Tilpasset",
+                    "keep_lock": "L\u00e5st",
+                    "keep_unlock": "Ul\u00e5st",
+                    "lock_early": "L\u00e5s tidlig",
+                    "lock_now": "L\u00e5s n\u00e5",
+                    "reset": "Tilbakestill",
+                    "schedule": "Tidsplan"
+                }
+            },
+            "door_lock_rule_ended_time": {
+                "name": "Sluttidspunkt for regel"
+            }
+        },
+        "switch": {
+            "evacuation": {
+                "name": "Evakuering"
+            },
+            "lockdown": {
+                "name": "Nedstengning"
+            }
+        }
+    },
+    "exceptions": {
+        "emergency_failed": {
+            "message": "Kunne ikke angi n\u00f8dstatus."
+        },
+        "invalid_lock_rule_type": {
+            "message": "Den oppgitte l\u00e5seregeltypen er ugyldig."
+        },
+        "invalid_target": {
+            "message": "Den valgte enheten er ikke en UniFi Access-d\u00f8r."
+        },
+        "lock_rule_failed": {
+            "message": "Kunne ikke oppdatere d\u00f8rl\u00e5sregelen."
+        },
+        "unlock_failed": {
+            "message": "Klarte ikke \u00e5 l\u00e5se opp d\u00f8ren."
+        }
+    },
+    "selector": {
+        "rule": {
+            "options": {
+                "custom": "Egendefinert",
+                "keep_lock": "Hold l\u00e5st",
+                "keep_unlock": "Hold ul\u00e5st",
+                "lock_early": "L\u00e5s tidlig",
+                "reset": "Tilbakestill"
+            }
+        }
+    },
+    "services": {
+        "set_lock_rule": {
+            "description": "Bruk en midlertidig l\u00e5seregel p\u00e5 en UniFi Access-d\u00f8r.",
+            "fields": {
+                "device_id": {
+                    "description": "UniFi Access-d\u00f8ren som skal oppdateres.",
+                    "name": "D\u00f8r"
+                },
+                "interval": {
+                    "description": "Hvor lenge regelen er aktiv. Standard er 10 minutter.",
+                    "name": "Intervall"
+                },
+                "rule": {
+                    "description": "L\u00e5seregelen som skal brukes.",
+                    "name": "Regel"
+                }
+            },
+            "name": "Angi l\u00e5seregel"
+        }
+    }
+}

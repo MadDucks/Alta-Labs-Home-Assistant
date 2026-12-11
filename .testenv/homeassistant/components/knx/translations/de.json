@@ -1,0 +1,1807 @@
+{
+    "config": {
+        "error": {
+            "cannot_connect": "Verbindung fehlgeschlagen",
+            "invalid_backbone_key": "Ung\u00fcltiger Backbone-Schl\u00fcssel. 32 Hexadezimalziffern erwartet.",
+            "invalid_individual_address": "Wert passt nicht zum Schema f\u00fcr physikalische KNX-Adressen:\n'bereich.linie.ger\u00e4t'",
+            "invalid_ip_address": "Ung\u00fcltige IPv4-Adresse.",
+            "keyfile_invalid_signature": "Das Passwort f\u00fcr die `.knxkeys`-Datei ist falsch.",
+            "keyfile_no_backbone_key": "Die `.knxkeys`-Datei enth\u00e4lt keinen Backbone-Schl\u00fcssel f\u00fcr Secure Routing.",
+            "keyfile_no_tunnel_for_host": "Die `.knxkeys`-Datei enth\u00e4lt keine Verbindungsinformationen f\u00fcr Host `{host}`.",
+            "keyfile_not_found": "Die angegebene `.knxkeys`-Datei wurde nicht in config/.storage/knx/ gefunden",
+            "no_router_discovered": "Es wurde kein KNXnet/IP-Router im Netzwerk gefunden.",
+            "no_tunnel_discovered": "Es konnte kein KNX-Tunneling-Server in deinem Netzwerk gefunden werden.",
+            "unsupported_tunnel_type": "Ausgew\u00e4hlter Tunneltyp wird vom Gateway nicht unterst\u00fctzt."
+        },
+        "step": {
+            "connection_type": {
+                "data": {
+                    "connection_type": "KNX-Verbindungstyp"
+                },
+                "data_description": {
+                    "connection_type": "Bitte w\u00e4hle die Verbindungsart aus, die du f\u00fcr deine KNX-Verbindung verwenden m\u00f6chtest."
+                },
+                "description": "\u201eAutomatisch\u201c f\u00fchrt beim Start einen Gateway-Scan durch, um eine KNX-IP-Schnittstelle zu finden. Die Verbindung wird \u00fcber einen Tunnel hergestellt. (Nicht verf\u00fcgbar, wenn ein Gateway-Scan nicht erfolgreich war.) \n \n\u201eTunneling\u201c stellt \u00fcber einen Tunnel eine Verbindung zu einer bestimmten KNX-IP-Schnittstelle her. \n \n\u201eRouting\u201c verwendet Multicast zur Kommunikation mit KNX-IP-Routern.",
+                "title": "KNX-Verbindung"
+            },
+            "knxkeys_tunnel_select": {
+                "data": {
+                    "tunnel_endpoint_ia": "W\u00e4hle den f\u00fcr die Verbindung verwendeten Tunnelendpunkt aus."
+                },
+                "data_description": {
+                    "tunnel_endpoint_ia": "`Automatisch` sucht beim Verbinden einen freien Tunnelendpunkt f\u00fcr dich aus. Wenn du dir unsicher bist, ist das die beste Option."
+                },
+                "title": "Tunnelendpunkt"
+            },
+            "manual_tunnel": {
+                "data": {
+                    "host": "Host",
+                    "local_ip": "Lokale IP-Schnittstelle",
+                    "port": "Port",
+                    "route_back": "Route back / NAT-Modus",
+                    "tunneling_type": "KNX-Tunneling-Typ"
+                },
+                "data_description": {
+                    "host": "IP-Adresse oder Hostname des KNX/IP-Tunneling-Ger\u00e4ts.",
+                    "local_ip": "Lokale IP oder Schnittstellenname, der f\u00fcr die Verbindung von Home Assistant verwendet wird. Lasse das Feld leer, um die automatische Erkennung zu verwenden.",
+                    "port": "Von der KNX/IP-Tunneling-Schnittstelle verwendeter Port.",
+                    "route_back": "Aktiviere diese Option, wenn sich dein KNXnet/IP-Tunnelserver hinter NAT befindet. Gilt nur f\u00fcr UDP-Verbindungen.",
+                    "tunneling_type": "W\u00e4hle den Tunneltyp deiner KNX-Tunnel-Schnittstelle. \u00c4ltere Schnittstellen unterst\u00fctzen m\u00f6glicherweise nur `UDP`."
+                },
+                "description": "Bitte gib die Verbindungsinformationen deiner Tunnel-Schnittstelle ein.",
+                "title": "Tunnel-Einstellungen"
+            },
+            "reconfigure": {
+                "menu_options": {
+                    "connection_type": "KNX-Verbindung neu konfigurieren",
+                    "secure_knxkeys": "KNX-Schl\u00fcsselbunddatei importieren"
+                },
+                "title": "KNX-Verbindungseinstellungen"
+            },
+            "routing": {
+                "data": {
+                    "individual_address": "Physikalische Adresse",
+                    "local_ip": "Lokale IP-Schnittstelle",
+                    "multicast_group": "Multicast-Gruppe",
+                    "multicast_port": "Multicast-Port",
+                    "routing_secure": "KNX IP-Secure-Routing"
+                },
+                "data_description": {
+                    "individual_address": "KNX-Adresse, die von Home Assistant verwendet werden soll, z. B. `0.0.4`.",
+                    "local_ip": "Lokale IP oder Schnittstellenname, der f\u00fcr die Verbindung von Home Assistant verwendet wird. Lasse das Feld leer, um die automatische Erkennung zu verwenden.",
+                    "multicast_group": "Von deiner Installation verwendete Multicast-Gruppe. Standard ist `224.0.23.12`",
+                    "multicast_port": "Von deiner Installation verwendeter Multicast-Port. Standard ist `3671`",
+                    "routing_secure": "W\u00e4hle aus, ob deine Installation verschl\u00fcsselte Kommunikation gem\u00e4\u00df dem KNX IP-Secure-Standard verwendet. Diese Einstellung erfordert kompatible Ger\u00e4te und eine entsprechende Konfiguration. Im n\u00e4chsten Schritt wirst du nach Zugangsdaten gefragt."
+                },
+                "description": "Bitte konfiguriere die Routing-Optionen.",
+                "title": "Routing"
+            },
+            "secure_key_source_menu_routing": {
+                "description": "Wie m\u00f6chtest du KNX/IP Secure konfigurieren?",
+                "menu_options": {
+                    "secure_knxkeys": "Eine `.knxkeys`-Datei verwenden, die IP-Secure-Schl\u00fcssel bereitstellt",
+                    "secure_routing_manual": "IP-Secure Backbone-Schl\u00fcssel manuell konfigurieren"
+                },
+                "title": "KNX IP Secure"
+            },
+            "secure_key_source_menu_tunnel": {
+                "description": "Wie m\u00f6chtest du KNX/IP Secure konfigurieren?",
+                "menu_options": {
+                    "secure_knxkeys": "Eine `.knxkeys`-Datei verwenden, die IP-Secure-Schl\u00fcssel bereitstellt",
+                    "secure_tunnel_manual": "IP-Secure-Anmeldedaten manuell konfigurieren"
+                },
+                "title": "KNX IP Secure"
+            },
+            "secure_knxkeys": {
+                "data": {
+                    "knxkeys_file": "Schl\u00fcsselbund-Datei",
+                    "knxkeys_password": "Schl\u00fcsselbund-Passwort"
+                },
+                "data_description": {
+                    "knxkeys_file": "W\u00e4hle eine `.knxkeys`-Datei aus. Diese kann aus ETS exportiert werden.",
+                    "knxkeys_password": "Das Passwort zum \u00d6ffnen der `.knxkeys`-Datei wurde beim Export festgelegt."
+                },
+                "description": "Der Schl\u00fcsselbund wird zum Ver- und Entschl\u00fcsseln der KNX IP Secure-Kommunikation verwendet. Du kannst eine neue Schl\u00fcsselbunddatei importieren oder erneut importieren, um vorhandene Schl\u00fcssel zu aktualisieren, wenn sich deine Konfiguration ge\u00e4ndert hat.",
+                "title": "KNX-Schl\u00fcsselbund importieren"
+            },
+            "secure_routing_manual": {
+                "data": {
+                    "backbone_key": "Backbone-Schl\u00fcssel",
+                    "sync_latency_tolerance": "Netzwerklatenz-Toleranz"
+                },
+                "data_description": {
+                    "backbone_key": "Kann im \u201eSicherheits\u201c-Bericht deines ETS-Projekts angezeigt werden. Beispiel: `00112233445566778899AABBCCDDEEFF`",
+                    "sync_latency_tolerance": "Sollte der Backbone-Konfiguration deines ETS-Projekts entsprechen. Der Standardwert ist `1000`"
+                },
+                "description": "Bitte gib deine IP-Secure-Daten ein.",
+                "title": "Secure Routing"
+            },
+            "secure_tunnel_manual": {
+                "data": {
+                    "device_authentication": "Ger\u00e4te-Authentifizierungscode",
+                    "user_id": "Benutzer-ID",
+                    "user_password": "Benutzer-Passwort"
+                },
+                "data_description": {
+                    "device_authentication": "Dies wird im Feld \u201eIP\u201c der Schnittstelle in ETS eingestellt.",
+                    "user_id": "Dies entspricht normalerweise der Tunnel-Nummer +1. Der erste Tunnel in der von ETS angezeigten Liste h\u00e4tte also die Benutzer-ID `2`.",
+                    "user_password": "Passwort f\u00fcr die spezifische Tunnelverbindung, die im Bereich \u201eEigenschaften\u201c des Tunnels in ETS festgelegt wurde."
+                },
+                "description": "Bitte gib deine IP-Secure-Daten ein.",
+                "title": "Sicheres Tunneling"
+            },
+            "tcp_tunnel_endpoint": {
+                "data": {
+                    "tunnel_endpoint_ia": "W\u00e4hle den f\u00fcr die Verbindung verwendeten Tunnelendpunkt aus."
+                },
+                "data_description": {
+                    "tunnel_endpoint_ia": "`Automatisch` sucht beim Verbinden einen freien Tunnelendpunkt f\u00fcr dich aus. Wenn du dir unsicher bist, ist das die beste Option."
+                },
+                "title": "Tunnelendpunkt"
+            },
+            "tunnel": {
+                "data": {
+                    "gateway": "Bitte w\u00e4hle eine Schnittstelle aus der Liste aus."
+                },
+                "data_description": {
+                    "gateway": "W\u00e4hle eine KNX-Tunnel-Schnittstelle aus, die du f\u00fcr die Verbindung verwenden m\u00f6chtest."
+                },
+                "title": "Tunnel"
+            }
+        }
+    },
+    "config_panel": {
+        "common": {
+            "attention": "Achtung",
+            "create_binary_sensor": "Bin\u00e4rsensor erstellen",
+            "create_sensor": "Sensor erstellen",
+            "description": "Beschreibung",
+            "dpt": "DPT",
+            "exposes_count": "Weiterleitungen: {count}",
+            "filter": {
+                "dpt": {
+                    "sort": {
+                        "options": {
+                            "number": "Nummer"
+                        }
+                    },
+                    "title": "DPT"
+                },
+                "no_results": "Keine Ergebnisse gefunden",
+                "pin_selected": "Ausgew\u00e4hlte Elemente anheften",
+                "remove_tooltip": "Filter f\u00fcr {value} entfernen",
+                "scroll_to_selection": "Zur Auswahl scrollen",
+                "set_tooltip": "Nach {value} filtern",
+                "title": "Filter"
+            },
+            "group_address": "Gruppenadresse",
+            "group_addresses": "Gruppenadressen",
+            "monitor_x_group_addresses": "{count} Gruppenadressen \u00fcberwachen",
+            "sort": {
+                "ascending": "Aufsteigend",
+                "ascending_tooltip": "Aufsteigend sortiert",
+                "descending": "Absteigend",
+                "descending_tooltip": "Absteigend sortiert",
+                "options": {
+                    "badge": "Badge",
+                    "count": "Anzahl",
+                    "description": "Beschreibung",
+                    "filtered_count": "Gefilterte Anzahl",
+                    "total_count": "Gesamtzahl",
+                    "value": "Wert"
+                },
+                "sort_by": "Sortieren nach:",
+                "title": "Sortieren"
+            },
+            "title": "KNX",
+            "value": "Wert"
+        },
+        "dashboard": {
+            "connection_flow": {
+                "description": "KNX-Verbindung neu konfigurieren oder eine neue KNX-Schl\u00fcsselbunddatei importieren",
+                "title": "Verbindungseinstellungen"
+            },
+            "options_flow": {
+                "description": "Integrationseinstellungen konfigurieren",
+                "title": "Integrationsoptionen"
+            },
+            "project_upload": {
+                "description": "Eine KNX-Projektdatei importieren, um einfacher Gruppenadressen und Datenpunkt-Typen zu konfigurieren",
+                "title": "ETS-Projekt importieren"
+            },
+            "send": {
+                "description": "Sende ein beliebiges Telegramm an den KNX-Bus.",
+                "title": "KNX-Telegramm senden"
+            },
+            "status": {
+                "address": "Adresse: {address}",
+                "connected": "Verbunden",
+                "disconnected": "Getrennt"
+            },
+            "time_server": {
+                "description": "Die aktuelle Ortszeit und das Datum an den KNX-Bus \u00fcbertragen.",
+                "title": "Zeitserver"
+            }
+        },
+        "dialogs": {
+            "project_upload": {
+                "current_project": {
+                    "ets_version": {
+                        "label": "ETS-Version"
+                    },
+                    "imported_with": {
+                        "label": "Importiert mit"
+                    },
+                    "last_modified": {
+                        "label": "Zuletzt ge\u00e4ndert"
+                    },
+                    "modified": "Ge\u00e4ndert {relative_time}",
+                    "short_ets_version": "ETS {version}",
+                    "title": "Aktuell geladen"
+                },
+                "description": "Details wie Gruppenadressnamen, Datenpunkt-Typen, Ger\u00e4te und Gruppenobjekte werden aus deiner Projektdatei extrahiert. Die ETS-Projektdatei selbst und ihr optionales Passwort werden nicht gespeichert.\n\nVon ETS 4, 5 oder 6 exportierte `.knxproj`-Dateien werden unterst\u00fctzt.",
+                "file_upload_label": "ETS-Projektdatei",
+                "title": "ETS-Projekt importieren"
+            },
+            "send": {
+                "data": {
+                    "description": "Die im Telegramm zu sendenden Daten. Das Format h\u00e4ngt vom ausgew\u00e4hlten Datenpunkttyp ab.",
+                    "label": "Daten"
+                },
+                "description": "Mit dem Tastenk\u00fcrzel `s` kannst du diesen Dialog von jeder Stelle im KNX-Konfigurationspanel aus aufrufen.",
+                "read_button": "Lesen",
+                "response": {
+                    "description": "Als GroupValueResponse-Telegramm senden.",
+                    "label": "Antwort"
+                },
+                "title": "KNX-Telegramm senden",
+                "write_button": "Schreiben"
+            },
+            "telegram_info": {
+                "destination": "Ziel",
+                "payload": "Nutzdaten",
+                "source": "Quelle",
+                "title": "KNX-Telegramm",
+                "type": "Typ",
+                "value": "Wert"
+            },
+            "time_server": {
+                "date": {
+                    "label": "Datum"
+                },
+                "datetime": {
+                    "label": "Kombiniertes Datum und Uhrzeit"
+                },
+                "description": "Sendet periodisch die aktuelle Ortszeit und das Datum an den KNX-Bus. Die Werte werden jede Stunde an die konfigurierten Gruppenadressen gesendet.\n\nLasse ein Adressfeld leer, um das Senden f\u00fcr dieses Format zu deaktivieren.",
+                "time": {
+                    "label": "Uhrzeit"
+                },
+                "title": "Zeitserver"
+            }
+        },
+        "dpt": {
+            "options": {
+                "1": "Generisches 1-Bit",
+                "10_001": "Uhrzeit",
+                "11_001": "Datum",
+                "12": "Generische 4-Byte-Ganzzahl ohne Vorzeichen",
+                "12_001": "Z\u00e4hler (0 \u2026 4.294.967.295)",
+                "12_100": "Zeitspanne (4 Byte)",
+                "12_101": "Zeitspanne (4 Byte)",
+                "12_102": "Zeitspanne (4 Byte)",
+                "12_1200": "Fl\u00fcssigkeitsvolumen",
+                "12_1201": "Volumen",
+                "13": "Generische 4-Byte-Ganzzahl mit Vorzeichen",
+                "13_001": "Z\u00e4hler (-2.147.483.648 \u2026 2.147.483.647)",
+                "13_002": "Durchflussrate",
+                "13_010": "Wirkenergie",
+                "13_011": "Scheinenergie",
+                "13_012": "Blindenergie",
+                "13_013": "Wirkenergie",
+                "13_014": "Scheinenergie",
+                "13_015": "Blindenergie",
+                "13_016": "Wirkenergie",
+                "13_100": "Betriebsstunden",
+                "13_1200": "Delta-Fl\u00fcssigkeitsvolumen",
+                "13_1201": "Delta-Volumen",
+                "14": "Generischer 4-Byte-Gleitkommawert",
+                "14_000": "Beschleunigung",
+                "14_001": "Winkelbeschleunigung",
+                "14_002": "Aktivierungsenergie",
+                "14_003": "Aktivit\u00e4t (radioaktiv)",
+                "14_004": "Stoffmenge",
+                "14_005": "Amplitude",
+                "14_006": "Winkel",
+                "14_007": "Winkel",
+                "14_008": "Drehimpuls",
+                "14_009": "Winkelgeschwindigkeit",
+                "14_010": "Fl\u00e4che",
+                "14_011": "Kapazit\u00e4t",
+                "14_012": "Ladungsdichte (Oberfl\u00e4che)",
+                "14_013": "Ladungsdichte (Volumen)",
+                "14_014": "Komprimierbarkeit",
+                "14_015": "Elektrischer Leitwert",
+                "14_016": "Elektrische Leitf\u00e4higkeit",
+                "14_017": "Dichte",
+                "14_018": "Elektrische Ladung",
+                "14_019": "Elektrischer Strom",
+                "14_020": "Elektrische Stromdichte",
+                "14_021": "Elektrisches Dipolmoment",
+                "14_022": "Elektrische Verschiebung",
+                "14_023": "Elektrische Feldst\u00e4rke",
+                "14_024": "Elektrischer Fluss",
+                "14_025": "Elektrische Flussdichte",
+                "14_026": "Elektrische Polarisation",
+                "14_027": "Elektrisches Potenzial",
+                "14_028": "Potenzialdifferenz",
+                "14_029": "Elektromagnetisches Moment",
+                "14_030": "Elektromotorische Kraft",
+                "14_031": "Energie",
+                "14_032": "Kraft",
+                "14_033": "Frequenz",
+                "14_034": "Winkelfrequenz",
+                "14_035": "W\u00e4rmekapazit\u00e4t",
+                "14_036": "W\u00e4rmeflussrate",
+                "14_037": "W\u00e4rmemenge",
+                "14_038": "Impedanz",
+                "14_039": "L\u00e4nge",
+                "14_040": "Lichtmenge",
+                "14_041": "Leuchtdichte",
+                "14_042": "Lichtstrom",
+                "14_043": "Lichtst\u00e4rke",
+                "14_044": "Magnetische Feldst\u00e4rke",
+                "14_045": "Magnetischer Fluss",
+                "14_046": "Magnetische Flussdichte",
+                "14_047": "Magnetisches Moment",
+                "14_048": "Magnetische Polarisation",
+                "14_049": "Magnetisierung",
+                "14_050": "Magnetomotorische Kraft",
+                "14_051": "Masse",
+                "14_052": "Massenstrom",
+                "14_053": "Impuls",
+                "14_054": "Phasenwinkel",
+                "14_055": "Phasenwinkel",
+                "14_056": "Leistung (4 Byte)",
+                "14_057": "Leistungsfaktor",
+                "14_058": "Druck (4 Byte)",
+                "14_059": "Reaktanz",
+                "14_060": "Widerstand",
+                "14_061": "Spezifischer elektrischer Widerstand",
+                "14_062": "Selbstinduktivit\u00e4t",
+                "14_063": "Raumwinkel",
+                "14_064": "Schallintensit\u00e4t",
+                "14_065": "Geschwindigkeit",
+                "14_066": "Mechanische Spannung",
+                "14_067": "Oberfl\u00e4chenspannung",
+                "14_068": "Celsius-Temperatur",
+                "14_069": "Absolute Temperatur",
+                "14_070": "Temperaturunterschied",
+                "14_071": "W\u00e4rmekapazit\u00e4t",
+                "14_072": "W\u00e4rmeleitf\u00e4higkeit",
+                "14_073": "Thermokraft",
+                "14_074": "Zeitdauer",
+                "14_075": "Drehmoment",
+                "14_076": "Volumen",
+                "14_077": "Volumenstrom",
+                "14_078": "Gewichtskraft",
+                "14_079": "Arbeit",
+                "14_080": "Scheinleistung",
+                "14_1200": "Z\u00e4hlerdurchfluss",
+                "14_1201": "Z\u00e4hlerdurchfluss",
+                "16_000": "Zeichenkette (ASCII)",
+                "16_001": "Zeichenkette (Latin-1)",
+                "17_001": "Szenennummer",
+                "18_001": "Szenensteuerung",
+                "19_001": "Datum und Uhrzeit",
+                "1_001": "Schalter",
+                "1_002": "Boolescher Wert",
+                "1_003": "Aktivieren",
+                "1_004": "Rampe",
+                "1_005": "Alarm",
+                "1_006": "Bin\u00e4rwert",
+                "1_007": "Schritt",
+                "1_008": "Aufw\u00e4rts / Abw\u00e4rts",
+                "1_009": "\u00d6ffnen / Schlie\u00dfen",
+                "1_010": "Start",
+                "1_011": "Zustand",
+                "1_012": "Invertieren",
+                "1_013": "Dimm-Send-Stil",
+                "1_014": "Eingangsquelle",
+                "1_015": "Zur\u00fccksetzen",
+                "1_016": "Best\u00e4tigen",
+                "1_017": "Ausl\u00f6sen",
+                "1_018": "Belegung",
+                "1_019": "Fenster / T\u00fcr",
+                "1_021": "Logische Funktion",
+                "1_022": "Szene A/B",
+                "1_023": "Rollladen-/Jalousienmodus",
+                "1_024": "Tag / Nacht",
+                "1_100": "Heizen / K\u00fchlen",
+                "1_1200": "Verbraucher / Erzeuger",
+                "1_1201": "Energierichtung",
+                "2": "Generische 2-Bit-Boolesche Steuerung",
+                "20_102": "HLK-Betriebsart",
+                "20_105": "HLK-Reglermodus",
+                "20_60102": "HLK-Status",
+                "232_600": "RGB-Farbe",
+                "235_001": "Wirkenergie mit Tarif",
+                "242_600": "xyY-Farbe",
+                "243_600": "xyY-Farb\u00fcbergang",
+                "249_600": "Helligkeits- und Farbtemperatur\u00fcbergang",
+                "250_600": "Helligkeits- und Farbtemperatursteuerung",
+                "251_600": "RGBW-Farbe",
+                "252_600": "Relative RGBW-Steuerung",
+                "253_600": "Relative xyY-Steuerung",
+                "254_600": "Relative RGB-Steuerung",
+                "29": "Generische 8-Byte-Ganzzahl mit Vorzeichen",
+                "29_010": "Wirkenergie (8 Byte)",
+                "29_011": "Scheinenergie (8 Byte)",
+                "29_012": "Blindenergie (8 Byte)",
+                "2_001": "Schaltersteuerung",
+                "2_002": "Boolesche Steuerung",
+                "2_003": "Aktivierungssteuerung",
+                "2_004": "Rampensteuerung",
+                "2_005": "Alarmsteuerung",
+                "2_006": "Bin\u00e4rwertsteuerung",
+                "2_007": "Schrittsteuerung",
+                "2_008": "Steuerung Richtung 1",
+                "2_009": "Steuerung Richtung 2",
+                "2_010": "Startsteuerung",
+                "2_011": "Zustandssteuerung",
+                "2_012": "Invertierungssteuerung",
+                "3_007": "Dimmsteuerung",
+                "3_008": "Jalousiesteuerung",
+                "4_001": "Zeichen (ASCII)",
+                "4_002": "Zeichen (Latin-1)",
+                "5": "Generische 1-Byte-Ganzzahl ohne Vorzeichen",
+                "5_001": "Prozentsatz (0 \u2026 100)",
+                "5_003": "Winkel",
+                "5_004": "Prozentsatz (0 \u2026 255)",
+                "5_005": "Dezimalfaktor",
+                "5_006": "Tarif",
+                "5_010": "Z\u00e4hler (0 \u2026 255)",
+                "6": "Generische 1-Byte-Ganzzahl mit Vorzeichen",
+                "6_001": "Prozentsatz (-128 \u2026 127)",
+                "6_010": "Z\u00e4hler (-128 \u2026 127)",
+                "7": "Generische 2-Byte-Ganzzahl ohne Vorzeichen",
+                "7_001": "Z\u00e4hler (0 \u2026 65535)",
+                "7_002": "Zeitspanne",
+                "7_003": "Zeitspanne (10 ms)",
+                "7_004": "Zeitspanne (100 ms)",
+                "7_005": "Zeitspanne",
+                "7_006": "Zeitspanne",
+                "7_007": "Zeitspanne",
+                "7_010": "Interface Object Property",
+                "7_011": "L\u00e4nge",
+                "7_012": "Elektrische Stromst\u00e4rke",
+                "7_013": "Helligkeit",
+                "7_600": "Farbtemperatur",
+                "8": "Generische 2-Byte-Ganzzahl mit Vorzeichen",
+                "8_001": "Z\u00e4hler (-32.768 \u2026 32.767)",
+                "8_002": "Delta-Zeit",
+                "8_003": "Delta-Zeit (10 ms)",
+                "8_004": "Delta-Zeit (100 ms)",
+                "8_005": "Delta-Zeit",
+                "8_006": "Delta-Zeit",
+                "8_007": "Delta-Zeit",
+                "8_010": "Prozentsatz (-327,68 \u2026 327,67)",
+                "8_011": "Drehwinkel",
+                "8_012": "L\u00e4nge (H\u00f6he)",
+                "9": "Generischer 2-Byte-Gleitkommawert",
+                "9_001": "Temperatur",
+                "9_002": "Temperaturunterschied",
+                "9_003": "Temperatur\u00e4nderung",
+                "9_004": "Beleuchtungsst\u00e4rke",
+                "9_005": "Windgeschwindigkeit",
+                "9_006": "Druck (2 Byte)",
+                "9_007": "Luftfeuchtigkeit",
+                "9_008": "Luftqualit\u00e4t",
+                "9_009": "Luftstrom",
+                "9_010": "Zeitdauer",
+                "9_011": "Zeitdauer",
+                "9_020": "Spannung",
+                "9_021": "Stromst\u00e4rke",
+                "9_022": "Leistungsdichte",
+                "9_023": "Temperaturempfindlichkeit",
+                "9_024": "Leistung (2 Byte)",
+                "9_025": "Volumenstrom",
+                "9_026": "Regenmenge",
+                "9_027": "Temperatur",
+                "9_028": "Windgeschwindigkeit",
+                "9_029": "Absolute Luftfeuchtigkeit",
+                "9_030": "Konzentration",
+                "9_60000": "Enthalpie"
+            },
+            "selector": {
+                "label": "W\u00e4hle einen Datenpunkt-Typ aus",
+                "no_selection": "Kein DPT ausgew\u00e4hlt"
+            }
+        },
+        "dpt_reference": {
+            "description": "Unterst\u00fctzte KNX-Datenpunkttypen durchsuchen",
+            "search_label": "{count} Elemente durchsuchen",
+            "search_label_singular": "{count} Element durchsuchen",
+            "title": "DPT-Referenz"
+        },
+        "entities": {
+            "create": {
+                "_": {
+                    "entity": {
+                        "description": "Home-Assistant-spezifische Einstellungen.",
+                        "device_description": "Ein Ger\u00e4t erm\u00f6glicht es, mehrere Entit\u00e4ten zu gruppieren. W\u00e4hle das Ger\u00e4t aus, zu dem diese Entit\u00e4t geh\u00f6rt, oder erstelle ein neues.",
+                        "entity_category_description": "Klassifizierung einer nicht prim\u00e4ren Entit\u00e4t. F\u00fcr Standardverhalten leer lassen.",
+                        "entity_category_title": "Entit\u00e4tskategorie",
+                        "entity_description": "Optional, wenn ein Ger\u00e4t ausgew\u00e4hlt ist, andernfalls erforderlich. Wenn die Entit\u00e4t einem Ger\u00e4t zugewiesen ist, wird der Ger\u00e4tename als Pr\u00e4fix verwendet.",
+                        "entity_label": "Entit\u00e4tsname",
+                        "name_description": "Lege fest, wie die Entit\u00e4t im Home Assistant benannt werden soll.",
+                        "name_title": "Ger\u00e4te- und Entit\u00e4tsname",
+                        "title": "Entit\u00e4tskonfiguration"
+                    },
+                    "knx": {
+                        "knx_group_address": {
+                            "add_passive_address": "+ Passive Adresse hinzuf\u00fcgen",
+                            "dpt": "Datenpunkt-Typ",
+                            "dpt_incompatible": "DPT {dpt} ist mit den in diesem Feld erwarteten DPTs nicht kompatibel.",
+                            "dpt_no_selection": "Kein DPT ausgew\u00e4hlt",
+                            "dpt_select": "DPT ausw\u00e4hlen",
+                            "group_address_none_for_dpt": "Keine Gruppenadressen f\u00fcr erwarteten DPT bekannt",
+                            "group_address_none_for_filter": "Keine Gruppenadressen f\u00fcr aktuellen Filter bekannt",
+                            "group_address_search": "Gruppenadresse suchen",
+                            "group_address_unknown": "Unbekannte Gruppenadresse",
+                            "passive_address": "Passive Adresse",
+                            "send_address": "Sendeadresse",
+                            "state_address": "Zustandsadresse",
+                            "valid_dpts": "G\u00fcltige DPTs"
+                        },
+                        "respond_to_read": {
+                            "description": "Auf empfangene GroupValueRead-Telegramme an die konfigurierte Sendeadresse antworten.",
+                            "label": "Auf Lesen antworten"
+                        },
+                        "sync_state": {
+                            "description": "Zustandsaktualisierungen f\u00fcr Zustandsadressen vom KNX-Bus aktiv anfordern.",
+                            "options": {
+                                "every": "Planm\u00e4\u00dfig alle",
+                                "expire": "Ablauf nach der letzten Wertaktualisierung",
+                                "false": "Nie",
+                                "init": "Einmalig bei Verbindungsaufbau",
+                                "true": "Integrationsstandard verwenden"
+                            },
+                            "strategy": "Strategie",
+                            "title": "Zustandsaktualisierung"
+                        },
+                        "title": "KNX-Konfiguration"
+                    }
+                },
+                "binary_sensor": {
+                    "description": "Schreibgesch\u00fctzte Entit\u00e4t f\u00fcr bin\u00e4re Datenpunkte. Fenster- oder T\u00fcrzust\u00e4nde usw.",
+                    "knx": {
+                        "context_timeout": {
+                            "description": "Die Zeit in Sekunden zwischen mehreren identischen Telegrammnutzdaten, die in einen internen Z\u00e4hler eingerechnet w\u00fcrden. Dies kann zur Automatisierung von Mehrfachklicks eines Tasters verwendet werden. `0` deaktiviert diese Funktion.",
+                            "label": "Kontext-Timeout"
+                        },
+                        "ga_sensor": {
+                            "description": "Gruppenadresse, die einen bin\u00e4ren Zustand darstellt.",
+                            "label": "Zustand"
+                        },
+                        "ignore_internal_state": {
+                            "description": "Jedes Update in die Zustandsmaschine schreiben, auch wenn die Daten identisch sind.",
+                            "label": "Aktualisierung erzwingen"
+                        },
+                        "invert": {
+                            "description": "Nutzdaten vor der Verarbeitung invertieren.",
+                            "label": "Invertieren"
+                        },
+                        "reset_after": {
+                            "description": "Nach den angegebenen Sekunden wieder auf den Zustand \u201eAus\u201c zur\u00fccksetzen.",
+                            "label": "Zur\u00fccksetzen nach"
+                        },
+                        "section_advanced_options": {
+                            "description": "Eigenschaften des Bin\u00e4rsensor-Zustands.",
+                            "title": "Zustandseigenschaften"
+                        }
+                    }
+                },
+                "button": {
+                    "description": "Entit\u00e4t zum Senden vordefinierter Werte.",
+                    "knx": {
+                        "data": {
+                            "description": "Der Wert, der beim Dr\u00fccken der Taste gesendet wird. Das Format des Werts h\u00e4ngt vom DPT der konfigurierten Adresse ab.",
+                            "label": "Daten"
+                        },
+                        "ga_send": {
+                            "description": "Gruppenadresse, an die der Wert gesendet wird.",
+                            "label": "Adresse"
+                        }
+                    }
+                },
+                "climate": {
+                    "description": "Die KNX-Klimaplattform dient als Schnittstelle zu Heizungsaktoren, HLK-Gateways etc.",
+                    "knx": {
+                        "default_controller_mode": {
+                            "description": "Bei der Initialisierung einzustellende Klima-Betriebsart.",
+                            "label": "Standard-Modus"
+                        },
+                        "fan_max_step": {
+                            "description": "Die maximale Anzahl der Stufen f\u00fcr den Ventilator.",
+                            "label": "Ventilatorstufen"
+                        },
+                        "fan_zero_mode": {
+                            "description": "Stelle den Modus ein, der der Ventilatordrehzahl `0` entspricht.",
+                            "label": "Null-Modus der Ventilatordrehzahl",
+                            "options": {
+                                "auto": "Auto",
+                                "off": "Aus"
+                            }
+                        },
+                        "ga_active": {
+                            "description": "Bin\u00e4rwert, der angibt, ob das Ger\u00e4t aktiv oder im Leerlauf ist. Falls konfiguriert, hat dies Vorrang vor der Ventilstellung.",
+                            "label": "Aktiv"
+                        },
+                        "ga_controller_mode": {
+                            "label": "Regler-Modus"
+                        },
+                        "ga_controller_status": {
+                            "description": "Status des HLK-Regelungsmodus und der Voreinstellung. Eberle Statusoktett (KNX AN 097/07 rev 3) nicht standardisierter DPT.",
+                            "label": "Regler-Status"
+                        },
+                        "ga_fan_speed": {
+                            "description": "Stelle die aktuelle L\u00fcfterdrehzahl ein.",
+                            "label": "L\u00fcfterdrehzahl",
+                            "options": {
+                                "5_001": "Prozent",
+                                "5_010": "Stufen"
+                            }
+                        },
+                        "ga_fan_swing": {
+                            "description": "(Vertikale) L\u00fcfter-Oszillation umschalten. Verwende diese Option, wenn nur eine Richtung unterst\u00fctzt wird.",
+                            "label": "L\u00fcfter-Oszillation"
+                        },
+                        "ga_fan_swing_horizontal": {
+                            "description": "Horizontale L\u00fcfter-Oszillation umschalten.",
+                            "label": "Horizontale L\u00fcfter-Oszillation"
+                        },
+                        "ga_heat_cool": {
+                            "label": "Heizen/K\u00fchlen"
+                        },
+                        "ga_humidity_current": {
+                            "label": "Aktuelle Luftfeuchtigkeit"
+                        },
+                        "ga_on_off": {
+                            "label": "Ein/Aus"
+                        },
+                        "ga_operation_mode": {
+                            "description": "Aktuelle Betriebsart.",
+                            "label": "Betriebsart"
+                        },
+                        "ga_operation_mode_comfort": {
+                            "label": "Komfortmodus"
+                        },
+                        "ga_operation_mode_economy": {
+                            "label": "Sparmodus"
+                        },
+                        "ga_operation_mode_protection": {
+                            "label": "Geb\u00e4udeschutz-Modus"
+                        },
+                        "ga_operation_mode_standby": {
+                            "label": "Standby-Modus"
+                        },
+                        "ga_temperature_current": {
+                            "label": "Aktuelle Temperatur"
+                        },
+                        "ga_valve": {
+                            "description": "Aktueller Stellwert / Ventilstellung in Prozent. `0` stellt die Klima-Entit\u00e4t auf Leerlauf.",
+                            "label": "Ventilstellung"
+                        },
+                        "ignore_auto_mode": {
+                            "description": "Aktiviere diese Option, wenn dein Controller den `auto`-Modus nicht unterst\u00fctzt. Die Integration ignoriert ihn dann.",
+                            "label": "Auto-Modus ignorieren"
+                        },
+                        "on_off_invert": {
+                            "description": "Nutzdaten vor der Verarbeitung invertieren.",
+                            "label": "Invertieren"
+                        },
+                        "section_activity": {
+                            "description": "Feststellen, ob das Ger\u00e4t aktiv oder im Leerlauf ist.",
+                            "title": "Aktivit\u00e4t"
+                        },
+                        "section_controller_mode": {
+                            "description": "Den Modus des Klimager\u00e4ts einstellen.",
+                            "title": "Regler-Modus"
+                        },
+                        "section_fan": {
+                            "description": "Konfiguration zur L\u00fcftersteuerung (Klimaanlagen).",
+                            "title": "L\u00fcfter"
+                        },
+                        "section_heat_cool": {
+                            "description": "Einstellen, ob sich das Ger\u00e4t im Heiz- oder K\u00fchlmodus befindet.",
+                            "title": "Heizen/K\u00fchlen"
+                        },
+                        "section_on_off": {
+                            "description": "Das Ger\u00e4t ein- oder ausschalten.",
+                            "title": "Ein/Aus"
+                        },
+                        "section_operation_mode": {
+                            "description": "Die Voreinstellung des Ger\u00e4ts einstellen.",
+                            "title": "Betriebsart"
+                        },
+                        "section_operation_mode_individual": {
+                            "description": "Die Voreinstellung des Ger\u00e4ts \u00fcber individuelle Gruppenadressen einstellen.",
+                            "title": "Individuelle Betriebsarten"
+                        },
+                        "target_temperature": {
+                            "description": "Die Soll-Temperatur einstellen.",
+                            "ga_setpoint_shift": {
+                                "description": "Abweichung der Soll-Temperatur von einem Basissollwert.",
+                                "label": "Sollwertverschiebung"
+                            },
+                            "ga_temperature_target": {
+                                "description": "Aktuelle absolute Soll-Temperatur.",
+                                "label": "Soll-Temperatur"
+                            },
+                            "max_temp": {
+                                "description": "Maximal einstellbare Temperatur.",
+                                "label": "Maximaltemperatur"
+                            },
+                            "min_temp": {
+                                "description": "Minimal einstellbare Temperatur.",
+                                "label": "Mindesttemperatur"
+                            },
+                            "options": {
+                                "group_direct_temp": {
+                                    "description": "Die Soll-Temperatur durch einen absoluten Wert einstellen.",
+                                    "label": "Absoluter Sollwert"
+                                },
+                                "group_setpoint_shift": {
+                                    "description": "Die Soll-Temperatur von einem Basissollwert verschieben.",
+                                    "label": "Sollwertverschiebung"
+                                }
+                            },
+                            "setpoint_shift_max": {
+                                "description": "H\u00f6chste zul\u00e4ssige Abweichung vom Basissollwert.",
+                                "label": "Maximale Sollwertverschiebung"
+                            },
+                            "setpoint_shift_min": {
+                                "description": "Kleinste zul\u00e4ssige Abweichung vom Basissollwert.",
+                                "label": "Minimale Sollwertverschiebung"
+                            },
+                            "temperature_step": {
+                                "description": "Kleinste Schrittweite zum \u00c4ndern der Temperatur. Bei Konfigurationen mit Sollwertverschiebung wird dadurch der Skalierungsfaktor des Verschiebungswerts festgelegt.",
+                                "label": "Temperatur-Schritt"
+                            },
+                            "title": "Soll-Temperatur"
+                        }
+                    }
+                },
+                "cover": {
+                    "description": "Die KNX-Plattform f\u00fcr Abdeckungen dient als Schnittstelle zu Jalousieaktoren.",
+                    "knx": {
+                        "ga_angle": {
+                            "label": "Kippwinkel"
+                        },
+                        "ga_position_set": {
+                            "description": "Gruppenadressen zum Setzen einer neuen absoluten Position.",
+                            "label": "Position festlegen"
+                        },
+                        "ga_position_state": {
+                            "description": "Gruppenadressen, die die aktuelle Position melden.",
+                            "label": "Aktuelle Position"
+                        },
+                        "ga_step": {
+                            "description": "Gruppenadressen f\u00fcr schrittweise Bewegung. Wird verwendet, um die Abdeckung anzuhalten, wenn keine dedizierte Stopp-Adresse verf\u00fcgbar ist.",
+                            "label": "Schrittweise Bewegung"
+                        },
+                        "ga_stop": {
+                            "description": "Gruppenadressen zum Stoppen der Bewegung.",
+                            "label": "Stoppen"
+                        },
+                        "ga_up_down": {
+                            "description": "Gruppenadressen, die eine vollst\u00e4ndige Bewegung ausl\u00f6sen.",
+                            "label": "\u00d6ffnen/Schlie\u00dfen-Steuerung"
+                        },
+                        "invert_angle": {
+                            "description": "Telegramm-Nutzdaten vor der Verarbeitung invertieren. Aktivieren, wenn KNX 0 % als vollst\u00e4ndig geschlossen meldet.",
+                            "label": "Winkel umkehren"
+                        },
+                        "invert_position": {
+                            "description": "Telegramm-Nutzdaten vor der Verarbeitung invertieren. Aktivieren, wenn KNX 0 % als vollst\u00e4ndig geschlossen meldet.",
+                            "label": "Position umkehren"
+                        },
+                        "invert_updown": {
+                            "description": "Standardm\u00e4\u00dfig wird eine Abdeckung mit AUF (0) ge\u00f6ffnet und mit AB (1) geschlossen. Aktiviere diese Option, um die \u00d6ffnungs-/Schlie\u00dfbefehle von/zu deinem KNX-Aktor umzukehren.",
+                            "label": "\u00d6ffnen/Schlie\u00dfen umkehren"
+                        },
+                        "section_position_control": {
+                            "description": "Abdeckungsposition steuern.",
+                            "title": "Position"
+                        },
+                        "section_tilt_control": {
+                            "description": "Neigungswinkel der Lamellen steuern.",
+                            "title": "Kippen"
+                        },
+                        "section_travel_time": {
+                            "description": "Dient zum Berechnen von Zwischenpositionen der Abdeckung w\u00e4hrend der Fahrt.",
+                            "title": "Fahrtzeit"
+                        },
+                        "travelling_time_down": {
+                            "description": "Zeit in Sekunden, die die Abdeckung zum vollst\u00e4ndigen Schlie\u00dfen ben\u00f6tigt.",
+                            "label": "Zeit zum Schlie\u00dfen"
+                        },
+                        "travelling_time_up": {
+                            "description": "Zeit in Sekunden, die die Abdeckung zum vollst\u00e4ndigen \u00d6ffnen ben\u00f6tigt.",
+                            "label": "Zeit zum \u00d6ffnen"
+                        }
+                    }
+                },
+                "date": {
+                    "description": "Die KNX-Datumsplattform dient als Schnittstelle zu Datumsobjekten.",
+                    "knx": {
+                        "ga_date": {
+                            "description": "Die Gruppenadresse des Datumsobjekts.",
+                            "label": "Datum"
+                        }
+                    }
+                },
+                "datetime": {
+                    "description": "Die KNX-Zeitpunktplattform dient als Schnittstelle zu Datums- und Uhrzeitobjekten.",
+                    "knx": {
+                        "ga_datetime": {
+                            "description": "Die Gruppenadresse des Datums- und Zeitobjekts.",
+                            "label": "Datum und Uhrzeit"
+                        }
+                    }
+                },
+                "fan": {
+                    "description": "Die KNX-Ventilatorplattform wird als Schnittstelle zu Ventilatoraktoren genutzt.",
+                    "knx": {
+                        "ga_oscillation": {
+                            "description": "Oszillation des Ventilators umschalten.",
+                            "label": "Oszillation"
+                        },
+                        "ga_switch": {
+                            "description": "Gruppenadresse zum Ein-/Ausschalten des Ventilators.",
+                            "label": "Schalter"
+                        },
+                        "speed": {
+                            "description": "Die Drehzahl des Ventilators steuern.",
+                            "ga_speed": {
+                                "description": "Gruppenadresse zur Steuerung der aktuellen Drehzahl des Ventilators als Prozentwert.",
+                                "label": "Drehzahl"
+                            },
+                            "ga_step": {
+                                "description": "Gruppenadresse zur Steuerung der aktuellen Drehzahlstufe.",
+                                "label": "Stufe"
+                            },
+                            "max_step": {
+                                "description": "Anzahl der einzelnen Drehzahlstufen des Ventilators (Aus-Zustand ausgenommen).",
+                                "label": "Ventilatorstufen"
+                            },
+                            "options": {
+                                "percentage_mode": {
+                                    "description": "Die Ventilatordrehzahl als Prozentwert (0\u2013100 %) einstellen.",
+                                    "label": "Prozentsatz"
+                                },
+                                "step_mode": {
+                                    "description": "Die Ventilatordrehzahl in diskreten Stufen einstellen.",
+                                    "label": "Stufen"
+                                }
+                            },
+                            "title": "Ventilatordrehzahl"
+                        }
+                    }
+                },
+                "light": {
+                    "description": "Die KNX-Leuchtenplattform dient als Schnittstelle zu Dimmaktoren, LED-Controllern, DALI-Gateways und \u00e4hnlichem.",
+                    "knx": {
+                        "color": {
+                            "description": "Die Farbe der Leuchte steuern.",
+                            "ga_blue_brightness": {
+                                "description": "Gruppenadresse zur Steuerung der Helligkeit des Farbkanals. Erforderlich.",
+                                "label": "Blau-Helligkeit"
+                            },
+                            "ga_blue_switch": {
+                                "description": "Gruppenadresse zum Ein-/Ausschalten des Farbkanals.",
+                                "label": "Blau-Schalter"
+                            },
+                            "ga_color": {
+                                "label": "Farbadressen",
+                                "options": {
+                                    "232_600": "RGB",
+                                    "242_600": "XYY",
+                                    "251_600": "RGBW"
+                                }
+                            },
+                            "ga_green_brightness": {
+                                "description": "Gruppenadresse zur Steuerung der Helligkeit des Farbkanals. Erforderlich.",
+                                "label": "Gr\u00fcn-Helligkeit"
+                            },
+                            "ga_green_switch": {
+                                "description": "Gruppenadresse zum Ein-/Ausschalten des Farbkanals.",
+                                "label": "Gr\u00fcn-Schalter"
+                            },
+                            "ga_hue": {
+                                "description": "Steuert den Farbton des Lichts.",
+                                "label": "Farbton"
+                            },
+                            "ga_red_brightness": {
+                                "description": "Gruppenadresse zur Steuerung der Helligkeit des Farbkanals. Erforderlich.",
+                                "label": "Rot-Helligkeit"
+                            },
+                            "ga_red_switch": {
+                                "description": "Gruppenadresse zum Ein-/Ausschalten des Farbkanals.",
+                                "label": "Rot-Schalter"
+                            },
+                            "ga_saturation": {
+                                "description": "Steuert die S\u00e4ttigung des Lichts.",
+                                "label": "S\u00e4ttigung"
+                            },
+                            "ga_white_brightness": {
+                                "description": "Gruppenadresse zur Steuerung der Helligkeit des Farbkanals.",
+                                "label": "Wei\u00df-Helligkeit"
+                            },
+                            "ga_white_switch": {
+                                "description": "Gruppenadresse zum Ein-/Ausschalten des Farbkanals.",
+                                "label": "Wei\u00df-Schalter"
+                            },
+                            "options": {
+                                "hsv_addresses": {
+                                    "description": "Farbton, S\u00e4ttigung und Helligkeit \u00fcber individuelle Gruppenadressen gesteuert.",
+                                    "label": "HSV"
+                                },
+                                "individual_addresses": {
+                                    "description": "RGB(W) mit individuellen Gruppenadressen f\u00fcr den Zustand und die Helligkeit jedes Farbkanals.",
+                                    "label": "Physikalische Adressen"
+                                },
+                                "single_address": {
+                                    "description": "RGB-, RGBW- oder XYY-Farbe, gesteuert durch eine einzelne Gruppenadresse.",
+                                    "label": "Einzeladresse"
+                                }
+                            },
+                            "title": "Farbe"
+                        },
+                        "color_temp_max": {
+                            "label": "M\u00f6gliche k\u00e4lteste Farbtemperatur"
+                        },
+                        "color_temp_min": {
+                            "label": "M\u00f6gliche w\u00e4rmste Farbtemperatur"
+                        },
+                        "ga_brightness": {
+                            "description": "Die absolute Helligkeit der Leuchte steuern.",
+                            "label": "Helligkeit"
+                        },
+                        "ga_color_temp": {
+                            "label": "Farbtemperatur-Adressen",
+                            "options": {
+                                "5_001": "Prozent",
+                                "7_600": "Kelvin",
+                                "9": "2-Byte-Gleitkomma"
+                            }
+                        },
+                        "ga_switch": {
+                            "description": "Die Leuchte ein-/ausschalten.",
+                            "label": "Schalter"
+                        },
+                        "section_color_temp": {
+                            "description": "Die Farbtemperatur der Leuchte steuern.",
+                            "title": "Farbtemperatur"
+                        }
+                    }
+                },
+                "notify": {
+                    "description": "Die KNX-Benachrichtigungsplattform erm\u00f6glicht es, Textnachrichten an den KNX-Bus zu senden.",
+                    "knx": {
+                        "ga_send": {
+                            "description": "Die Gruppenadresse, an die Nachrichten gesendet werden.",
+                            "label": "Adresse"
+                        }
+                    }
+                },
+                "number": {
+                    "description": "Entit\u00e4t f\u00fcr numerische Datenpunkte. Temperatur, Prozentwert usw.",
+                    "knx": {
+                        "device_class": {
+                            "description": "Die Standardger\u00e4teklasse des DPTs \u00fcberschreiben.",
+                            "label": "Ger\u00e4teklasse"
+                        },
+                        "ga_sensor": {
+                            "description": "Gruppenadresse, die den Wert repr\u00e4sentiert.",
+                            "label": "Wert"
+                        },
+                        "max": {
+                            "description": "Den maximal zul\u00e4ssigen Wert des DPTs \u00fcberschreiben.",
+                            "label": "Maximalwert"
+                        },
+                        "min": {
+                            "description": "Den minimal zul\u00e4ssigen Wert des DPTs \u00fcberschreiben.",
+                            "label": "Minimalwert"
+                        },
+                        "mode": {
+                            "description": "W\u00e4hle aus, wie die Entit\u00e4t in Home Assistant angezeigt werden soll.",
+                            "label": "Modus",
+                            "options": {
+                                "auto": "Automatisch",
+                                "box": "Eingabefeld",
+                                "slider": "Schieberegler"
+                            }
+                        },
+                        "section_advanced_options": {
+                            "description": "Standardm\u00e4\u00dfige DPT-basierte Entit\u00e4tsattribute \u00fcberschreiben.",
+                            "title": "\u00dcberschreibungen"
+                        },
+                        "step": {
+                            "description": "Die kleinste Schrittweite des DPTs f\u00fcr eine Wert\u00e4nderung \u00fcberschreiben.",
+                            "label": "Schrittweite"
+                        },
+                        "unit_of_measurement": {
+                            "description": "Die Standard-Ma\u00dfeinheit des DPTs \u00fcberschreiben.",
+                            "label": "Ma\u00dfeinheit"
+                        }
+                    }
+                },
+                "scene": {
+                    "description": "Eine KNX-Entit\u00e4t kann eine KNX-Szene aktivieren und aktualisiert sich, sobald die Szenennummer empfangen wird.",
+                    "knx": {
+                        "ga_scene": {
+                            "description": "Gruppenadresse zur Aktivierung einer Szene.",
+                            "label": "Szene"
+                        },
+                        "scene_number": {
+                            "description": "Die Szenennummer, der diese Entit\u00e4t zugeordnet ist.",
+                            "label": "Szenennummer"
+                        }
+                    }
+                },
+                "select": {
+                    "description": "Mit der KNX-Auswahl-Plattform kannst du eine Liste benannter Optionen anzeigen und jede davon einem Wert zuordnen, der an den KNX-Bus gesendet bzw. von diesem gelesen wird.",
+                    "knx": {
+                        "options_source": {
+                            "custom_options": {
+                                "description": "Definiere die ausw\u00e4hlbaren Optionen und den Wert, den jede einzelne sendet.",
+                                "label": "Optionen"
+                            },
+                            "description": "W\u00e4hle aus, wie die ausw\u00e4hlbaren Optionen definiert werden.",
+                            "ga_custom": {
+                                "description": "Gruppenadresse, an die der ausgew\u00e4hlte Wert gesendet und von der er gelesen wird.",
+                                "label": "Gruppenadresse"
+                            },
+                            "ga_enum": {
+                                "description": "Gruppenadresse, an die der ausgew\u00e4hlte Wert gesendet und von der er gelesen wird.",
+                                "label": "Gruppenadresse"
+                            },
+                            "options": {
+                                "custom": {
+                                    "description": "Definiere manuell die Optionen und den Wert, den jede einzelne sendet.",
+                                    "label": "Benutzerdefinierte Optionen"
+                                },
+                                "from_dpt": {
+                                    "description": "Die Optionen werden aus den Werten eines Enum-Datenpunkttyps abgeleitet.",
+                                    "label": "Optionen aus Datenpunkttyp"
+                                }
+                            },
+                            "title": "Optionen"
+                        }
+                    }
+                },
+                "sensor": {
+                    "description": "Schreibgesch\u00fctzte Entit\u00e4t f\u00fcr numerische oder Zeichenketten-Datenpunkte. Temperatur, Prozentwert usw.",
+                    "knx": {
+                        "always_callback": {
+                            "description": "Jede Aktualisierung in den Zustandsautomaten schreiben, auch wenn die Daten dieselben sind.",
+                            "label": "Aktualisierung erzwingen"
+                        },
+                        "device_class": {
+                            "description": "Die Standardger\u00e4teklasse des DPTs \u00fcberschreiben.",
+                            "label": "Ger\u00e4teklasse"
+                        },
+                        "ga_sensor": {
+                            "description": "Gruppenadresse, die den Zustand repr\u00e4sentiert.",
+                            "label": "Zustand"
+                        },
+                        "section_advanced_options": {
+                            "description": "Standardm\u00e4\u00dfige DPT-basierte Sensorattribute \u00fcberschreiben.",
+                            "title": "\u00dcberschreibungen"
+                        },
+                        "state_class": {
+                            "description": "Die Standard-Zustandsklasse des DPTs \u00fcberschreiben.",
+                            "label": "Zustandsklasse"
+                        },
+                        "unit_of_measurement": {
+                            "description": "Die Standard-Ma\u00dfeinheit des DPTs \u00fcberschreiben.",
+                            "label": "Ma\u00dfeinheit"
+                        }
+                    }
+                },
+                "switch": {
+                    "description": "Die KNX-Schalterplattform wird als Schnittstelle zu Schaltaktoren verwendet.",
+                    "knx": {
+                        "ga_switch": {
+                            "description": "Gruppenadresse zum Ein-/Ausschalten des Ger\u00e4ts.",
+                            "label": "Schalter"
+                        },
+                        "invert": {
+                            "description": "Nutzdaten vor der Verarbeitung oder dem Senden invertieren.",
+                            "label": "Invertieren"
+                        }
+                    }
+                },
+                "text": {
+                    "description": "Die KNX-Textplattform dient als Schnittstelle zu Textobjekten.",
+                    "knx": {
+                        "ga_text": {
+                            "description": "Die Gruppenadresse des Textobjekts.",
+                            "label": "Text"
+                        },
+                        "mode": {
+                            "description": "W\u00e4hle aus, wie die Entit\u00e4t in Home Assistant angezeigt werden soll.",
+                            "label": "Modus",
+                            "options": {
+                                "password": "Passwort",
+                                "text": "Text"
+                            }
+                        }
+                    }
+                },
+                "time": {
+                    "description": "Die KNX-Uhrzeitplattform dient als Schnittstelle zu Uhrzeitobjekten.",
+                    "knx": {
+                        "ga_time": {
+                            "description": "Die Gruppenadresse des Zeitobjekts.",
+                            "label": "Zeit"
+                        }
+                    }
+                },
+                "title": "KNX-Entit\u00e4t erstellen",
+                "type_selection": {
+                    "header": "Entit\u00e4tstyp ausw\u00e4hlen"
+                },
+                "weather": {
+                    "description": "Die KNX-Wetterplattform dient als Schnittstelle zu KNX-Wetterstationen.",
+                    "knx": {
+                        "ga_air_pressure": {
+                            "description": "Gruppenadresse zum Auslesen des aktuellen Luftdrucks.",
+                            "label": "Luftdruck"
+                        },
+                        "ga_brightness_east": {
+                            "description": "Gruppenadresse zum Auslesen der aktuellen Helligkeit in \u00f6stlicher Richtung.",
+                            "label": "Helligkeit Osten"
+                        },
+                        "ga_brightness_north": {
+                            "description": "Gruppenadresse zum Auslesen der aktuellen Helligkeit in n\u00f6rdlicher Richtung.",
+                            "label": "Helligkeit Norden"
+                        },
+                        "ga_brightness_south": {
+                            "description": "Gruppenadresse zum Auslesen der aktuellen Helligkeit in s\u00fcdlicher Richtung.",
+                            "label": "Helligkeit S\u00fcden"
+                        },
+                        "ga_brightness_west": {
+                            "description": "Gruppenadresse zum Auslesen der aktuellen Helligkeit in westlicher Richtung.",
+                            "label": "Helligkeit Westen"
+                        },
+                        "ga_day_night": {
+                            "description": "Gruppenadresse zum Auslesen, ob es Tag oder Nacht ist.",
+                            "label": "Tag/Nacht"
+                        },
+                        "ga_frost_alarm": {
+                            "description": "Gruppenadresse zum Auslesen, ob der Frostalarm aktiv ist.",
+                            "label": "Frostalarm"
+                        },
+                        "ga_humidity": {
+                            "description": "Gruppenadresse zum Auslesen der aktuellen Luftfeuchtigkeit.",
+                            "label": "Luftfeuchtigkeit"
+                        },
+                        "ga_rain_alarm": {
+                            "description": "Gruppenadresse zum Auslesen, ob der Regenalarm aktiv ist.",
+                            "label": "Regenalarm"
+                        },
+                        "ga_temperature": {
+                            "description": "Gruppenadresse zum Auslesen der aktuellen Au\u00dfentemperatur.",
+                            "label": "Temperatur"
+                        },
+                        "ga_wind_alarm": {
+                            "description": "Gruppenadresse zum Auslesen, ob der Windalarm aktiv ist.",
+                            "label": "Windalarm"
+                        },
+                        "ga_wind_bearing": {
+                            "description": "Gruppenadresse zum Auslesen der aktuellen Windrichtung.",
+                            "label": "Windrichtung"
+                        },
+                        "ga_wind_speed": {
+                            "description": "Gruppenadresse zum Auslesen der aktuellen Windgeschwindigkeit.",
+                            "label": "Windgeschwindigkeit"
+                        },
+                        "invert_day_night": {
+                            "description": "Standardm\u00e4\u00dfig wird `0` als Tag und `1` als Nacht interpretiert (DPT 1.024). Aktiviere diese Option, um dies umzukehren.",
+                            "label": "Tag/Nacht umkehren"
+                        },
+                        "section_alarms": {
+                            "description": "Bin\u00e4re Zust\u00e4nde zur Bestimmung der Wetterlage.",
+                            "title": "Alarme"
+                        },
+                        "section_brightness": {
+                            "description": "Helligkeitsmesswerte zur Bestimmung der Wetterlage.",
+                            "title": "Helligkeit"
+                        },
+                        "section_day_night": {
+                            "description": "Tag- und Nachtzustand zur Bestimmung der Wetterlage.",
+                            "title": "Tag/Nacht"
+                        }
+                    }
+                },
+                "yaml": {
+                    "mode_hint": "Dies ist eine interne Darstellung der Entit\u00e4tskonfiguration und kann sich in zuk\u00fcnftigen Home-Assistant-Versionen \u00e4ndern. Der YAML-Modus ist f\u00fcr Debugging-Zwecke sowie zum Teilen oder Kopieren von Konfigurationen vorgesehen \u2013 f\u00fcr den t\u00e4glichen Gebrauch empfiehlt sich der visuelle Editor.",
+                    "yaml_error": "Es sind YAML-Fehler aufgetreten, und der Inhalt kann nicht verarbeitet werden. Beim Wechsel zum visuellen Editor k\u00f6nnen ungespeicherte \u00c4nderungen verloren gehen."
+                }
+            },
+            "description": "KNX-Entit\u00e4ten hinzuf\u00fcgen und verwalten",
+            "edit": {
+                "title": "Entit\u00e4t bearbeiten"
+            },
+            "title": "Entit\u00e4ten"
+        },
+        "expose": {
+            "create": {
+                "add_expose": "Weiterleitung hinzuf\u00fcgen",
+                "attribute": {
+                    "description": "\u00c4nderungen eines bestimmten Attributs der Entit\u00e4t anstelle des Zustands weiterleiten. Optional. Wenn das Attribut nicht festgelegt ist, wird der Zustand der Entit\u00e4t weitergeleitet."
+                },
+                "cooldown": {
+                    "description": "Minimale Wartezeit zwischen aufeinanderfolgenden Sendevorg\u00e4ngen. Dies kann verwendet werden, um eine hohe Auslastung des KNX-Busses bei h\u00e4ufigen Wert\u00e4nderungen zu vermeiden. Es wird nur der letzte Wert innerhalb der Wartezeit gesendet.",
+                    "label": "Wartezeit"
+                },
+                "copy_info": "Optionen f\u00fcr {entity_name} ({entity_id}) werden kopiert.",
+                "default": {
+                    "description": "Der Wert, der gesendet wird, wenn der Entit\u00e4tszustand `unavailable` oder `unknown` ist oder wenn das Attribut nicht gesetzt ist. Wird `default` weggelassen, wird in diesen F\u00e4llen nichts gesendet, der zuletzt bekannte Wert bleibt jedoch f\u00fcr Leseanfragen verf\u00fcgbar.",
+                    "label": "Standardwert"
+                },
+                "entity": {
+                    "description": "Home-Assistant-Entit\u00e4t, deren Zustands\u00e4nderungen an den KNX-Bus weitergeleitet werden sollen.",
+                    "label": "Entit\u00e4t"
+                },
+                "ga": {
+                    "label": "Gruppenadresse"
+                },
+                "load_error": "Fehler beim Laden der Weiterleitungskonfiguration.",
+                "loading": "Weiterleitungskonfiguration wird geladen.",
+                "notes": {
+                    "label": "Notizen",
+                    "placeholder": "F\u00fcge hier deine Notizen hinzu \u2026"
+                },
+                "periodic_send": {
+                    "description": "Zeitintervall, in dem der aktuelle Wert automatisch erneut an den KNX-Bus gesendet wird, auch wenn er sich nicht ge\u00e4ndert hat.",
+                    "label": "Periodisches Sendeintervall"
+                },
+                "respond_to_read": {
+                    "description": "Auf empfangene GroupValueRead-Telegramme an die konfigurierte Sendeadresse antworten.",
+                    "label": "Auf Lesen antworten"
+                },
+                "section_advanced_options": {
+                    "title": "Weitere Einstellungen"
+                },
+                "send_on_init": {
+                    "description": "Den Wert an den KNX-Bus senden, sobald die Weiterleitung initialisiert wird. Wenn deaktiviert, l\u00f6st erst eine Zustands\u00e4nderung das erste Telegramm aus.",
+                    "label": "Bei Initialisierung senden"
+                },
+                "show_raw_values": "Rohwerte anzeigen",
+                "title": "Weiterleitung hinzuf\u00fcgen",
+                "validation_error": "Validierungsfehler",
+                "value_template": {
+                    "description": "Optional kann der Entit\u00e4tszustand oder Attributwert vor dem Senden an KNX mithilfe eines Template transformiert werden. Das Template empf\u00e4ngt den Entit\u00e4tszustand oder Attributwert als Variable `value`.",
+                    "label": "Wert-Template"
+                },
+                "yaml": {
+                    "mode_hint": "Dies ist eine interne Darstellung der Weiterleitungskonfiguration und kann sich in zuk\u00fcnftigen Home-Assistant-Versionen \u00e4ndern. Der YAML-Modus ist f\u00fcr Debugging-Zwecke sowie zum Teilen oder Kopieren von Konfigurationen gedacht \u2013 f\u00fcr den t\u00e4glichen Gebrauch empfiehlt sich der visuelle Editor.",
+                    "yaml_error": "Es sind YAML-Fehler aufgetreten, und der Inhalt kann nicht verarbeitet werden. Beim Wechsel zum visuellen Editor k\u00f6nnen ungespeicherte \u00c4nderungen verloren gehen."
+                }
+            },
+            "description": "Home-Assistant-Entit\u00e4tszust\u00e4nde an den KNX-Bus weiterleiten",
+            "title": "Weiterleiten"
+        },
+        "group_monitor": {
+            "clear_cache": "Cache leeren",
+            "columns": {
+                "destination": "Ziel",
+                "destination_name": "Zielname",
+                "direction": "Richtung",
+                "payload": "Nutzdaten",
+                "source": "Quelle",
+                "source_name": "Quellenname",
+                "time": "Uhrzeit",
+                "time_delta": "Zeitdifferenz",
+                "type": "Typ",
+                "value": "Wert"
+            },
+            "connection_error": {
+                "retry": "Erneut versuchen",
+                "title": "Verbindungsfehler"
+            },
+            "description": "KNX-Gruppenkommunikation \u00fcberwachen",
+            "direction": {
+                "options": {
+                    "incoming": "Eingehend",
+                    "outgoing": "Ausgehend"
+                }
+            },
+            "filters": {
+                "destination": {
+                    "sort": {
+                        "options": {
+                            "address": "Zieladresse",
+                            "name": "Zielname"
+                        }
+                    }
+                },
+                "source": {
+                    "sort": {
+                        "options": {
+                            "address": "Quelladresse",
+                            "name": "Quellenname"
+                        }
+                    }
+                }
+            },
+            "pause": "Pausieren",
+            "paused": {
+                "description": "Neue Telegramme werden erst angezeigt, wenn du die \u00dcberwachung fortsetzt.",
+                "title": "\u00dcberwachung pausiert"
+            },
+            "project_not_loaded": {
+                "description": "Ger\u00e4tenamen und Telegrammwerte k\u00f6nnen erst angezeigt werden, nachdem ein ETS-Projekt geladen wurde.",
+                "title": "ETS-Projekt nicht geladen"
+            },
+            "reload": "Synchronisieren",
+            "resume": "Fortsetzen",
+            "search_label": "{count} Telegramme durchsuchen",
+            "search_label_singular": "{count} Telegramm durchsuchen",
+            "time_delta": {
+                "after": {
+                    "label": "+ Nach (ms)"
+                },
+                "before": {
+                    "label": "- Vor (ms)"
+                },
+                "description": "Zeigt au\u00dferdem alle Telegramme innerhalb des definierten Zeitraums vor/nach einem gefilterten Telegramm an \u2013 unabh\u00e4ngig von den angewendeten Filtern. (0 = aus)",
+                "disabled": "Lege einen Filter fest, um den Kontextzeitraum zu verwenden.",
+                "summary": "Innerhalb von \u2013{before} ms / +{after} ms",
+                "title": "Kontextzeitraum"
+            },
+            "time_range": {
+                "description": "Durch die Auswahl eines Zeitraums werden m\u00f6glicherweise zus\u00e4tzliche Daten vom Recorder geladen.",
+                "now": "Jetzt",
+                "options": {
+                    "30_minutes": "Letzte 30 Minuten",
+                    "5_minutes": "Letzte 5 Minuten",
+                    "6_hours": "Letzte 6 Stunden"
+                },
+                "partial": "Der Zeitraum ist gro\u00df; es konnte nur ein Teil davon geladen werden.",
+                "retention_clamped": "Angepasst an die \u00e4ltesten verf\u00fcgbaren Daten.",
+                "select": "W\u00e4hle einen Zeitraum",
+                "title": "Zeitraum"
+            },
+            "title": "Gruppenmonitor",
+            "waiting_message": "Warten auf Telegramme"
+        },
+        "info": {
+            "connected_to_bus": {
+                "label": "Mit dem Bus verbunden"
+            },
+            "description": "Versionsinformationen, KNX-Projektdatei verwalten",
+            "individual_address": {
+                "label": "Physikalische Adresse"
+            },
+            "issue_tracker": {
+                "description": "Wenn du einen Fehler melden oder eine neue Funktion vorschlagen m\u00f6chtest, erstelle ein Issue in unserem GitHub-Repository."
+            },
+            "my_knx": {
+                "description": "Wenn du mehr \u00fcber das KNX-System oder ETS erfahren m\u00f6chtest, besuche"
+            },
+            "project_data": {
+                "delete": "Projektdaten l\u00f6schen",
+                "last_modified": {
+                    "label": "Zuletzt ge\u00e4ndert"
+                },
+                "name": {
+                    "label": "Projektname"
+                },
+                "title": "ETS-Projektdaten",
+                "tool_version": {
+                    "label": "Tool-Version"
+                },
+                "xknxproject_version": {
+                    "label": "XKNXProject-Version"
+                }
+            },
+            "project_file": {
+                "description": "Details wie Namen, Gruppenadressen, Ger\u00e4te, Gruppenobjekte, Topologie und Geb\u00e4udestruktur werden aus deiner Projektdatei extrahiert. Aus Sicherheitsgr\u00fcnden speichert Home Assistant weder die ETS-Projektdatei selbst noch das optionale Passwort dazu.",
+                "title": "ETS-Projektdatei"
+            },
+            "telegram_storage": {
+                "backend": {
+                    "options": {
+                        "memory": "Arbeitsspeicher",
+                        "postgres": "PostgreSQL",
+                        "sqlite": "SQLite"
+                    }
+                },
+                "label": "Telegrammspeicher",
+                "limit": {
+                    "label": "Limit"
+                },
+                "retention": {
+                    "day": "1 Tag",
+                    "days": "{retention} Tage",
+                    "label": "Aufbewahrung"
+                }
+            },
+            "title": "Information"
+        },
+        "project": {
+            "description": "Importiertes Projekt pr\u00fcfen",
+            "devices": {
+                "channels": "Kan\u00e4le",
+                "group_objects": "Gruppenobjekte",
+                "lines": "Linien",
+                "locations": "Standorte",
+                "not_found": "In den Projektdaten wurden keine Ger\u00e4te gefunden.",
+                "title": "Ger\u00e4te"
+            },
+            "group_addresses": {
+                "add_switch": "Schalter hinzuf\u00fcgen",
+                "columns": {
+                    "address": "Adresse",
+                    "description": "Beschreibung",
+                    "dpt": "DPT",
+                    "last_value": "Letzter Wert",
+                    "updated": "Aktualisiert"
+                },
+                "title": "Gruppenadressen",
+                "view_telegrams": "Telegramme anzeigen"
+            },
+            "title": "Projekt",
+            "upload_description": "Um den Projektbetrachter nutzen zu k\u00f6nnen, lade bitte zuerst ein KNX-Projekt hoch!",
+            "version": {
+                "description": "Die zum Parsen des ETS-Projekts verwendete `XKNXProject`-Version war:",
+                "minimum_required": "erforderliche Mindestversion",
+                "reimport": "Bitte lade deine ETS-Projektdatei erneut hoch."
+            }
+        },
+        "selectors": {
+            "knx-payload-selector": {
+                "dpt_missing": "Kein DPT ausgew\u00e4hlt \u2013 Typisierter Modus nicht verf\u00fcgbar",
+                "mode": {
+                    "label": "Nutzdaten-Format",
+                    "raw": "Rohnutzdaten",
+                    "typed": "Typisierter Wert"
+                },
+                "raw_length": "Nutzdaten-L\u00e4nge",
+                "raw_length_description": "L\u00e4nge der Rohnutzdaten in Byte. F\u00fcr DPT 1, 2 und 3 ist `0` zu verwenden.",
+                "raw_payload": "Rohnutzdaten"
+            },
+            "knx-select-options-selector": {
+                "add_option": "Option hinzuf\u00fcgen",
+                "option": "Optionsname"
+            }
+        }
+    },
+    "device_automation": {
+        "extra_fields": {
+            "destination": "Gruppenadressen",
+            "group_value_read": "GroupValueRead",
+            "group_value_response": "GroupValueResponse",
+            "group_value_write": "GroupValueWrite",
+            "incoming": "Eingehend",
+            "outgoing": "Ausgehend"
+        },
+        "extra_fields_descriptions": {
+            "destination": "Der Ausl\u00f6ser h\u00f6rt auf Telegramme, die an diese Gruppenadressen adressiert sind. Wenn keine Adresse ausgew\u00e4hlt ist, wird der Ausl\u00f6ser f\u00fcr jede Gruppenadresse ausgel\u00f6st.",
+            "group_value_read": "Bei GroupValueRead-Telegrammen ausl\u00f6sen. Diese fordern den aktuellen Wert einer Gruppenadresse an.",
+            "group_value_response": "Bei GroupValueResponse-Telegrammen ausl\u00f6sen. Diese antworten einer GroupValueRead-Anfrage.",
+            "group_value_write": "Bei GroupValueWrite-Telegrammen ausl\u00f6sen. Diese schreiben einen neuen Wert an eine Gruppenadresse.",
+            "incoming": "Bei vom KNX-Bus empfangenen Telegrammen ausl\u00f6sen.",
+            "outgoing": "Bei von Home Assistant an den KNX-Bus gesendeten Telegrammen ausl\u00f6sen."
+        },
+        "trigger_type": {
+            "telegram": "Telegramm"
+        }
+    },
+    "entity": {
+        "climate": {
+            "knx_climate": {
+                "state_attributes": {
+                    "preset_mode": {
+                        "name": "Voreinstellung",
+                        "state": {
+                            "auto": "Auto",
+                            "building_protection": "Geb\u00e4udeschutz",
+                            "comfort": "Komfort",
+                            "economy": "Eco",
+                            "standby": "Standby"
+                        }
+                    }
+                }
+            }
+        },
+        "sensor": {
+            "connected_since": {
+                "name": "Verbindung hergestellt"
+            },
+            "connection_type": {
+                "name": "Verbindungstyp"
+            },
+            "individual_address": {
+                "name": "Physikalische Adresse"
+            },
+            "telegram_count": {
+                "name": "Telegramme",
+                "unit_of_measurement": "Telegramme"
+            },
+            "telegrams_data_secure_undecodable": {
+                "name": "Nicht decodierbare Data-Secure-Telegramme",
+                "unit_of_measurement": "Fehler"
+            },
+            "telegrams_incoming": {
+                "name": "Empfangene Telegramme",
+                "unit_of_measurement": "Telegramme"
+            },
+            "telegrams_incoming_error": {
+                "name": "Empfangsfehler",
+                "unit_of_measurement": "Fehler"
+            },
+            "telegrams_outgoing": {
+                "name": "Gesendete Telegramme",
+                "unit_of_measurement": "Telegramme"
+            },
+            "telegrams_outgoing_error": {
+                "name": "Sendefehler",
+                "unit_of_measurement": "Fehler"
+            }
+        }
+    },
+    "exceptions": {
+        "device_trigger_invalid_config": {
+            "message": "Ung\u00fcltige Konfiguration des KNX-Telegramm-Ausl\u00f6sers: {error}"
+        },
+        "integration_not_loaded": {
+            "message": "Die KNX-Integration ist nicht geladen."
+        },
+        "llm_no_project_loaded": {
+            "message": "Es ist kein ETS-Projekt geladen."
+        },
+        "llm_telegram_store_unavailable": {
+            "message": "Der KNX-Telegrammspeicher ist nicht konfiguriert oder nicht verf\u00fcgbar."
+        },
+        "llm_tool_failed": {
+            "message": "KNX-Werkzeugaufruf fehlgeschlagen: {error}"
+        },
+        "service_event_register_ga_not_found": {
+            "message": "Es konnte kein registriertes Ereignis f\u00fcr `{group_addresses}` zum Entfernen gefunden werden."
+        },
+        "service_exposure_remove_not_found": {
+            "message": "Es wurde keine Weiterleitung f\u00fcr `{group_address}` zum Entfernen gefunden."
+        },
+        "service_send_invalid_payload": {
+            "message": "Ung\u00fcltige Nutzdaten f\u00fcr den `knx.send`-Dienst. {error}"
+        },
+        "service_send_invalid_type": {
+            "message": "Ung\u00fcltiger Typ f\u00fcr den `knx.send`-Dienst: {type}"
+        }
+    },
+    "issues": {
+        "data_secure_group_key_issue": {
+            "fix_flow": {
+                "error": {
+                    "keyfile_invalid_signature": "Das Passwort f\u00fcr die `.knxkeys`-Datei ist falsch."
+                },
+                "step": {
+                    "secure_knxkeys": {
+                        "data": {
+                            "knxkeys_file": "Schl\u00fcsselbund-Datei",
+                            "knxkeys_password": "Schl\u00fcsselbund-Passwort"
+                        },
+                        "data_description": {
+                            "knxkeys_file": "W\u00e4hle eine `.knxkeys`-Datei aus. Diese kann aus ETS exportiert werden.",
+                            "knxkeys_password": "Das Passwort zum \u00d6ffnen der `.knxkeys`-Datei wurde beim Export festgelegt."
+                        },
+                        "description": "Telegramme f\u00fcr Gruppenadressen, die in Home Assistant verwendet werden, konnten nicht entschl\u00fcsselt werden, da die Data Secure-Schl\u00fcssel fehlen oder ung\u00fcltig sind:\n\n{addresses}\n\nUm dieses Problem zu beheben, aktualisiere die Konfigurationen der sendenden Ger\u00e4te \u00fcber ETS und stelle eine aktualisierte Exportdatei mit den ETS-Schnittstelleninformationen oder eine aktualisierte Schl\u00fcsselbunddatei bereit. Stelle sicher, dass die in Home Assistant verwendeten Gruppenadressen der von Home Assistant verwendeten Schnittstelle zugeordnet sind (`{interface}` als das Problem zuletzt auftrat).",
+                        "title": "KNX-Schl\u00fcsselbund aktualisieren"
+                    }
+                }
+            },
+            "title": "KNX Data Secure-Telegramme k\u00f6nnen nicht entschl\u00fcsselt werden"
+        },
+        "entity_validation_error": {
+            "description": "Die gespeicherte Konfiguration der folgenden KNX {platform}-Entit\u00e4ten ist ung\u00fcltig, daher wurden sie nicht eingerichtet:\n\n{entities}\n\nKorrigiere oder l\u00f6sche diese. Weitere Informationen in den Protokollen.",
+            "title": "Ung\u00fcltige KNX-Entit\u00e4tskonfiguration"
+        },
+        "telegram_storage_error": {
+            "description": "Das konfigurierte Backend f\u00fcr die Speicherung von KNX-Telegrammen konnte nicht initialisiert werden. Daher werden KNX-Telegramme derzeit nicht gespeichert. \u00dcberpr\u00fcfe die Protokolle auf Details zum Fehler und stelle sicher, dass auf deine Datenbank zugegriffen werden kann.",
+            "title": "Fehler des KNX-Telegrammspeichers"
+        }
+    },
+    "options": {
+        "error": {
+            "cannot_connect": "Verbindung fehlgeschlagen",
+            "database_missing": "Die angegebene Datenbank existiert nicht.",
+            "host_unreachable": "Der Datenbank-Host konnte nicht erreicht werden.",
+            "invalid_auth": "Ung\u00fcltige Authentifizierung",
+            "missing_dependency": "Erforderlicher Datenbanktreiber nicht installiert",
+            "permission": "Unzureichende Berechtigungen f\u00fcr Zugriff auf die Datenbank",
+            "timeout": "Zeit\u00fcberschreitung bei der Verbindung"
+        },
+        "step": {
+            "communication_settings": {
+                "data": {
+                    "rate_limit": "Ratenlimit",
+                    "state_updater": "Status-Updater"
+                },
+                "data_description": {
+                    "rate_limit": "Maximale Anzahl ausgehender Telegramme pro Sekunde. \n `0` deaktiviert die Begrenzung. Empfohlen: `0` oder `20` bis `40`",
+                    "state_updater": "Legt das Standardverhalten zum Lesen von Zustandsadressen vom KNX-Bus fest. \nWenn aktiviert, \u00fcberwacht Home Assistant jede Gruppenadresse und liest sie vom Bus, wenn eine Stunde lang kein Wert empfangen wurde. \nWenn deaktiviert, werden Zustandsadressen nur einmal gelesen, nachdem eine Busverbindung hergestellt wurde. \nDieses Verhalten kann f\u00fcr einzelne Entit\u00e4ten mit der Option `sync_state` \u00fcberschrieben werden."
+                },
+                "sections": {
+                    "telegram_store_section": {
+                        "data": {
+                            "telegram_db_backend": "Telegramm-Speicher-Backend",
+                            "telegram_db_load_hours": "Gruppenmonitor-Verlauf",
+                            "telegram_db_retention_days": "Aufbewahrungsfrist"
+                        },
+                        "data_description": {
+                            "telegram_db_backend": "W\u00e4hle aus, wo der KNX-Telegrammverlauf gespeichert werden soll.",
+                            "telegram_db_load_hours": "Anzahl Stunden des Telegramm-Verlaufs, die beim \u00d6ffnen des Gruppenmonitors geladen werden sollen.",
+                            "telegram_db_retention_days": "Anzahl der Tage, f\u00fcr die der Telegramm-Verlauf gespeichert werden soll. \u00c4ltere Telegramme werden jede Nacht um 3 Uhr automatisch gel\u00f6scht. Setze den Wert auf `0`, um den gesamten Telegramm-Verlauf bei jedem n\u00e4chtlichen Durchlauf zu l\u00f6schen."
+                        },
+                        "name": "Einstellungen des Telegrammspeichers"
+                    }
+                },
+                "title": "Kommunikationseinstellungen"
+            },
+            "telegram_store_postgres": {
+                "data": {
+                    "database": "Datenbankname",
+                    "host": "Host",
+                    "password": "Passwort",
+                    "port": "Port",
+                    "tls": "TLS verwenden",
+                    "user": "Benutzername"
+                },
+                "data_description": {
+                    "database": "Name der Datenbank, in der Telegramme gespeichert werden sollen.",
+                    "host": "Hostname oder IP-Adresse des PostgreSQL-Servers.",
+                    "password": "Passwort f\u00fcr den PostgreSQL-Benutzer. Feld leer lassen, um das aktuelle Passwort beizubehalten.",
+                    "port": "Der Port, auf dem der PostgreSQL-Server auf Verbindungen wartet.",
+                    "tls": "Die Verbindung zum PostgreSQL-Server verschl\u00fcsseln (`sslmode=require`). Beachte, dass das Serverzertifikat nicht \u00fcberpr\u00fcft wird.",
+                    "user": "Benutzername zur Authentifizierung am PostgreSQL-Server."
+                },
+                "title": "PostgreSQL-Verbindung"
+            }
+        }
+    },
+    "selector": {
+        "telegram_backend": {
+            "options": {
+                "postgres": "PostgreSQL (extern)",
+                "sqlite": "Interner Speicher (Standard)"
+            }
+        }
+    },
+    "services": {
+        "event_register": {
+            "description": "F\u00fcgt Gruppenadressen zum knx_event-Filter hinzu oder entfernt sie, um `knx_event`s auszul\u00f6sen. Nur mit dieser Aktion hinzugef\u00fcgte Adressen k\u00f6nnen entfernt werden.",
+            "fields": {
+                "address": {
+                    "description": "Gruppenadresse(n), die hinzugef\u00fcgt oder entfernt werden sollen. Listen sind erlaubt.",
+                    "name": "Gruppenadresse"
+                },
+                "remove": {
+                    "description": "Ob die Gruppenadresse(n) entfernt werden.",
+                    "name": "Event-Registrierung entfernen"
+                },
+                "type": {
+                    "description": "Wenn festgelegt, werden die Nutzdaten als DPT im Schl\u00fcssel `value` der Ereignisdaten decodiert. KNX-Sensortypen sind g\u00fcltige Werte (siehe {sensor_value_types_url}).",
+                    "name": "Datentyp"
+                }
+            },
+            "name": "knx_event registrieren"
+        },
+        "exposure_register": {
+            "description": "F\u00fcgt Weiterleitungen zum KNX-Bus hinzu oder entfernt sie. Nur mit dieser Aktion hinzugef\u00fcgte Weiterleitungen k\u00f6nnen entfernt werden.",
+            "fields": {
+                "address": {
+                    "description": "Gruppenadresse, an die Zustands- oder Attributaktualisierungen gesendet werden. GroupValueRead-Anfragen werden beantwortet. Pro Adresse kann nur eine Weiterleitung registriert werden.",
+                    "name": "Gruppenadresse"
+                },
+                "attribute": {
+                    "description": "Attribut der Entit\u00e4t, das an den KNX-Bus gesendet werden soll. Wenn nicht festgelegt, wird der Zustand gesendet. F\u00fcr eine Leuchte ist der Zustand z. B. entweder \u201eon\u201c oder \u201eoff\u201c \u2013 mit dem Attribut kannst du ihre \u201ebrightness\u201c weiterleiten.",
+                    "name": "Entit\u00e4tsattribut"
+                },
+                "default": {
+                    "description": "Standardwert, der an den Bus gesendet wird, wenn der Zustands- oder Attributwert \u201eNone\u201c ist. z. B. Eine Leuchte mit dem Zustand \u201eAus\u201c hat kein Helligkeitsattribut, daher k\u00f6nnte ein Standardwert von 0 verwendet werden. Wenn nicht festgelegt (oder \u201eNone\u201c), wird kein Wert an den Bus gesendet und ein GroupReadRequest an die Adresse w\u00fcrde den letzten bekannten Wert zur\u00fcckgeben.",
+                    "name": "Standardwert"
+                },
+                "entity_id": {
+                    "description": "Entit\u00e4ts-ID, deren Zustand oder Attribut weitergeleitet werden soll.",
+                    "name": "Entit\u00e4t"
+                },
+                "remove": {
+                    "description": "Ob die Weiterleitung entfernt werden soll. Daf\u00fcr wird nur das Feld 'Adresse' ben\u00f6tigt.",
+                    "name": "Weiterleitung entfernen"
+                },
+                "type": {
+                    "description": "Telegramme werden entsprechend dem angegebenen DPT codiert. \u201ebinary\u201c und alle KNX-Sensortypen sind g\u00fcltige Werte (siehe {sensor_value_types_url}).",
+                    "name": "Datentyp"
+                }
+            },
+            "name": "An KNX-Bus weiterleiten"
+        },
+        "read": {
+            "description": "Sendet GroupValueRead-Anfragen an den KNX-Bus. Die Antwort kann von `knx_event` verwendet werden und wird in KNX-Entit\u00e4ten verarbeitet. Wenn Antwortdaten angefordert werden, wartet die Aktion auf die Antwort f\u00fcr eine einzelne Gruppenadresse und gibt diese zur\u00fcck.",
+            "fields": {
+                "address": {
+                    "description": "Gruppenadresse(n), an die Leseanfragen gesendet werden sollen. Listen lesen mehrere Gruppenadressen.",
+                    "name": "Gruppenadresse"
+                }
+            },
+            "name": "Vom KNX-Bus lesen"
+        },
+        "reload": {
+            "description": "L\u00e4dt die KNX-Integration neu",
+            "name": "Neu laden"
+        },
+        "send": {
+            "description": "Sendet beliebige Daten direkt an den KNX-Bus.",
+            "fields": {
+                "address": {
+                    "description": "Gruppenadresse(n), an die geschrieben werden soll. Listen werden nacheinander an mehrere Gruppenadressen gesendet.",
+                    "name": "Gruppenadresse"
+                },
+                "payload": {
+                    "description": "Nutzdaten, die an den Bus gesendet werden sollen. Ganzzahlen werden als DPT 1/2/3-Nutzdaten behandelt. F\u00fcr DPTs > 6 Bit wird eine Liste erwartet. Jeder Wert repr\u00e4sentiert 1 Oktett (0-255). Mit 0 bis zur erwarteten DPT Bytel\u00e4nge auff\u00fcllen.",
+                    "name": "Nutzdaten"
+                },
+                "response": {
+                    "description": "Ob das Telegramm als `GroupValueResponse` statt als `GroupValueWrite` gesendet werden soll.",
+                    "name": "Als Antwort senden"
+                },
+                "type": {
+                    "description": "Wenn festgelegt, werden die Nutzdaten nicht als Rohbytes gesendet, sondern als angegebener DPT codiert. KNX-Sensortypen sind g\u00fcltige Werte (siehe {sensor_value_types_url}).",
+                    "name": "Datentyp"
+                }
+            },
+            "name": "An KNX-Bus senden"
+        }
+    },
+    "triggers": {
+        "telegram": {
+            "description": "Wird ausgel\u00f6st, sobald ein KNX-Telegramm vom Bus empfangen oder an den Bus gesendet wird.",
+            "fields": {
+                "destination": {
+                    "description": "Der Ausl\u00f6ser h\u00f6rt auf Telegramme, die an diese Gruppenadressen adressiert sind. Wenn keine Adresse ausgew\u00e4hlt ist, wird der Ausl\u00f6ser f\u00fcr jede Gruppenadresse ausgel\u00f6st.",
+                    "name": "Gruppenadressen"
+                },
+                "group_value_read": {
+                    "description": "Bei GroupValueRead-Telegrammen ausl\u00f6sen. Diese fordern den aktuellen Wert einer Gruppenadresse an.",
+                    "name": "GroupValueRead"
+                },
+                "group_value_response": {
+                    "description": "Bei GroupValueResponse-Telegrammen ausl\u00f6sen. Diese antworten einer GroupValueRead-Anfrage.",
+                    "name": "GroupValueResponse"
+                },
+                "group_value_write": {
+                    "description": "Bei GroupValueWrite-Telegrammen ausl\u00f6sen. Diese schreiben einen neuen Wert an eine Gruppenadresse.",
+                    "name": "GroupValueWrite"
+                },
+                "incoming": {
+                    "description": "Bei vom KNX-Bus empfangenen Telegrammen ausl\u00f6sen.",
+                    "name": "Eingehend"
+                },
+                "outgoing": {
+                    "description": "Bei von Home Assistant an den KNX-Bus gesendeten Telegrammen ausl\u00f6sen.",
+                    "name": "Ausgehend"
+                },
+                "type": {
+                    "description": "KNX-Datenpunkttyp, der zum Dekodieren der Telegramm-Nutzdaten verwendet wird, zum Beispiel \u201e9.001\u201c oder \u201eTemperatur\u201c. Wird dieser nicht angegeben, wird der Datenpunkttyp aus dem ETS-Projekt verwendet, sofern vorhanden.",
+                    "name": "Datenpunkttyp"
+                }
+            },
+            "name": "KNX-Telegramm empfangen oder gesendet"
+        }
+    }
+}

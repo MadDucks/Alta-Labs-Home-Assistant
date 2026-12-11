@@ -1,0 +1,114 @@
+{
+    "exceptions": {
+        "controller_only_service": {
+            "message": "Ainult Evohome kontrollerid toetavad tegevust `{service}`"
+        },
+        "entity_not_found": {
+            "message": "M\u00e4\u00e4ratud \u00fcksust `{entity_id}` ei leitud"
+        },
+        "invalid_system_mode": {
+            "message": "Taotletud s\u00fcsteemire\u017eiimi ei toetata: {error}"
+        },
+        "mode_cant_be_temporary": {
+            "message": "Re\u017eiim \"{mode}\" ei toeta \"Kestus\" ega \"Periood\"."
+        },
+        "mode_cant_have_duration": {
+            "message": "Re\u017eiim `{mode}`ei toeta 'Duration'; kasuta selle asemel 'Period'"
+        },
+        "mode_cant_have_period": {
+            "message": "Re\u017eiim `{mode}`ei toeta 'Period'; kasuta selle asemel 'Duration'"
+        },
+        "mode_not_supported": {
+            "message": "See kontroller ei toeta re\u017eiimi \"{mode}\""
+        },
+        "zone_only_service": {
+            "message": "Ainult tsoonid toetavad tegevust \"{service}\""
+        }
+    },
+    "issues": {
+        "deprecated_clear_zone_override_service": {
+            "description": "Toimingu `clear_zone_override` kasutamine on aegunud ja lakkab Home Assistantis t\u00f6\u00f6tamast {breaks_in_ha_version}. Kasuta selle asemel tsooni l\u00e4htestamisnuppu.",
+            "title": "Evohome'i tsooni t\u00fchjendamise t\u00fchistamise toiming on aegunud"
+        },
+        "deprecated_controller_service": {
+            "description": "See `{service}toiming ilma `entity_id`-ta on aegunud ja lakkab Home Assistantis t\u00f6\u00f6tamast. {breaks_in_ha_version}. V\u00e4rskenda mis tahes automatiseeringut v\u00f5i skripti, et see sisaldaks `entity_id`, mis on suunatud kontrolleri kliima\u00fcksusele.",
+            "title": "Sihtotstarbeta Evohome'i kontrolleri tegevus on kaotanud kehtivuse"
+        },
+        "deprecated_preset_reset": {
+            "description": "Evohome kontrolleril eelseadistuse \u201eL\u00e4htesta\u201d kasutamine on aegunud ja lakkab Home Assistantis t\u00f6\u00f6tamast {breaks_in_ha_version}. Kasuta selle asemel s\u00fcsteemi l\u00e4htestamisnuppu.",
+            "title": "Evohome Reset eelseadistus on aegunud"
+        },
+        "deprecated_refresh_system_service": {
+            "description": "Toiming `refresh_system` on aegunud ja lakkab Home Assistantis t\u00f6\u00f6tamast. {breaks_in_ha_version}Selle asemel kasuta toimingut `homeassistant.update_entity`, mis on suunatud kontrolleri kliima\u00fcksusele.",
+            "title": "Evohome'i toiming \u201eV\u00e4rskenda s\u00fcsteemi\u201d on aegunud"
+        },
+        "deprecated_reset_system_service": {
+            "description": "Toimingu `reset_system` kasutamine on aegunud ja lakkab Home Assistantis t\u00f6\u00f6tamast {breaks_in_ha_version}. Kasuta selle asemel s\u00fcsteemi l\u00e4htestamisnuppu.",
+            "title": "Evohome'i s\u00fcsteemi l\u00e4htestamise toiming on aegunud"
+        }
+    },
+    "services": {
+        "clear_zone_override": {
+            "description": "M\u00e4\u00e4rab tsooni j\u00e4rgima oma ajakava (aegunud).",
+            "name": "T\u00fchista tsooni alistamine"
+        },
+        "refresh_system": {
+            "description": "T\u00f5mbab tarnija serveritest uusimad andmed kohe, mitte ei oota j\u00e4rgmist ajastatud v\u00e4rskendust (aegunud).",
+            "name": "V\u00e4rskenda s\u00fcsteemi"
+        },
+        "reset_system": {
+            "description": "Seadistab s\u00fcsteemi re\u017eiimi \"Auto\" re\u017eiimile ja nullib k\u00f5ik selle tsoonid, et need j\u00e4rgiksid oma ajakava (deprecated). M\u00f5ned vanemad s\u00fcsteemid ei pruugi seda funktsiooni toetada.",
+            "name": "L\u00e4htesta s\u00fcsteem"
+        },
+        "set_dhw_override": {
+            "description": "T\u00fchistab sooja tarbevee oleku kas m\u00e4\u00e4ramata ajaks v\u00f5i kindlaksm\u00e4\u00e4ratud ajaks, mille j\u00e4rel see naaseb oma graafikule.",
+            "fields": {
+                "duration": {
+                    "description": "P\u00e4rast seda aega p\u00f6\u00f6rdub soojavee soojendus tagasi oma ajakava juurde. Kui see on 0, siis toimub muutus kuni j\u00e4rgmise graafikuj\u00e4rgse seadistuspunktini.",
+                    "name": "Kestus"
+                },
+                "state": {
+                    "description": "Sooja tarbevee olek: T\u00f5ene (sisse l\u00fclitatud: vesi soojendatakse seadepunktini) v\u00f5i Vale (v\u00e4lja l\u00fclitatud).",
+                    "name": "Olek"
+                }
+            },
+            "name": "Sooja tarbevee t\u00fchistamise seadistamine"
+        },
+        "set_system_mode": {
+            "description": "Seadistab s\u00fcsteemi re\u017eiimi kas m\u00e4\u00e4ramata ajaks v\u00f5i kuni m\u00e4\u00e4ratud l\u00f5puni, mille j\u00e4rel taastub re\u017eiim \"Auto\". K\u00f5ik s\u00fcsteemid ei toeta k\u00f5iki re\u017eiime.",
+            "fields": {
+                "duration": {
+                    "description": "Kestus tundides; kasutatakse ainult re\u017eiimis \u201eAutoWithEco\u201d (kuni 24 tundi).",
+                    "name": "Kestus"
+                },
+                "entity_id": {
+                    "description": "Evohome'i kontrolleri kliima\u00fcksus.",
+                    "name": "Olem"
+                },
+                "mode": {
+                    "description": "Re\u017eiim millele s\u00fcsteem seadistada.",
+                    "name": "Re\u017eiim"
+                },
+                "period": {
+                    "description": "Ajavahemik p\u00e4evades; kasutatakse ainult koos re\u017eiimiga `Away`, `DayOff` v\u00f5i `Custom`. S\u00fcsteem l\u00fclitub kesk\u00f6\u00f6l tagasi re\u017eiimi `Auto` (kuni 99 p\u00e4eva, t\u00e4na on 1. p\u00e4ev).",
+                    "name": "Ajavahemik"
+                }
+            },
+            "name": "M\u00e4\u00e4ra s\u00fcsteemi re\u017eiim"
+        },
+        "set_zone_override": {
+            "description": "T\u00fchistab tsooni s\u00e4ttepunkti kas m\u00e4\u00e4ramata ajaks v\u00f5i kindlaksm\u00e4\u00e4ratud ajaks, mille j\u00e4rel see naaseb oma ajakava j\u00e4rgimisele.",
+            "fields": {
+                "duration": {
+                    "description": "Tsoon naaseb p\u00e4rast seda aega oma ajakavasse. Kui 0, on muudatus kuni j\u00e4rgmise ajastatud seadepunktini.",
+                    "name": "Kestus"
+                },
+                "setpoint": {
+                    "description": "Temperatuur mida kasutatakse ajastatud seadev\u00e4\u00e4rtuse asemel.",
+                    "name": "Soovitud v\u00e4\u00e4rtus"
+                }
+            },
+            "name": "M\u00e4\u00e4ra tsooni alistamine"
+        }
+    }
+}

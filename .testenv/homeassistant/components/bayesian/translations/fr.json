@@ -1,0 +1,238 @@
+{
+    "config": {
+        "error": {
+            "above_below": "Plage invalide\u00a0: \u00ab\u00a0Sup\u00e9rieur \u00e0\u00a0\u00bb doit \u00eatre inf\u00e9rieur \u00e0 \u00ab\u00a0Inf\u00e9rieur \u00e0\u00a0\u00bb lorsque les deux sont d\u00e9finis.",
+            "above_or_below": "Plage invalide\u00a0: au moins l'un des deux, \u00ab\u00a0Sup\u00e9rieur \u00e0\u00a0\u00bb ou \u00ab\u00a0Inf\u00e9rieur \u00e0\u00a0\u00bb, doit \u00eatre d\u00e9fini.",
+            "equal_probabilities": "Si \u00ab\u00a0Probabilit\u00e9 si vrai\u00a0\u00bb et \u00ab\u00a0Probabilit\u00e9 si faux\u00a0\u00bb sont \u00e9gales, cette observation ne peut avoir aucun effet et est donc redondante",
+            "extreme_prior_error": "\u00ab\u00a0A priori\u00a0\u00bb r\u00e9gl\u00e9 \u00e0 0 % signifie qu'il est impossible que le capteur affiche \u00ab\u00a0actif\u00a0\u00bb, et 100 % signifie qu'il n'affichera jamais \u00ab\u00a0inactif\u00a0\u00bb\u00a0; utilisez plut\u00f4t un nombre proche comme 0,1 % ou 99,9 %",
+            "extreme_prob_given_error": "Si \u00ab\u00a0Probabilit\u00e9 si faux\u00a0\u00bb ou \u00ab\u00a0Probabilit\u00e9 si vrai\u00a0\u00bb vaut 0 ou 100, cela cr\u00e9e des certitudes qui priment sur toutes les autres observations\u00a0; utilisez plut\u00f4t des nombres proches de 0 ou de 100",
+            "extreme_threshold_error": "\u00ab\u00a0Seuil de probabilit\u00e9\u00a0\u00bb r\u00e9gl\u00e9 \u00e0 0 % signifie que le capteur sera toujours \u00ab\u00a0actif\u00a0\u00bb, et 100 % signifie qu'il sera toujours \u00ab\u00a0inactif\u00a0\u00bb\u00a0; utilisez plut\u00f4t un nombre proche comme 0,1 % ou 99,9 %",
+            "overlapping_ranges": "Plage invalide\u00a0: les valeurs \u00ab\u00a0Sup\u00e9rieur \u00e0\u00a0\u00bb et \u00ab\u00a0Inf\u00e9rieur \u00e0\u00a0\u00bb chevauchent celles d'une autre observation pour la m\u00eame entit\u00e9."
+        },
+        "step": {
+            "numeric_state": {
+                "data": {
+                    "above": "Sup\u00e9rieur \u00e0",
+                    "below": "Inf\u00e9rieur \u00e0",
+                    "entity_id": "Entit\u00e9",
+                    "name": "Nom",
+                    "prob_given_false": "Probabilit\u00e9 lorsque {parent_sensor_name} est {device_class_off}",
+                    "prob_given_true": "Probabilit\u00e9 lorsque {parent_sensor_name} est {device_class_on}"
+                },
+                "data_description": {
+                    "above": "Optionnel - la borne inf\u00e9rieure de la plage num\u00e9rique. Les valeurs y correspondant exactement ne seront pas compt\u00e9es",
+                    "below": "Optionnel - la borne sup\u00e9rieure de la plage num\u00e9rique. Les valeurs y correspondant exactement ne seront compt\u00e9es que si plusieurs plages sont configur\u00e9es pour la m\u00eame entit\u00e9.",
+                    "entity_id": "Une entit\u00e9 corr\u00e9l\u00e9e \u00e0 `{parent_sensor_name}`.",
+                    "name": "Ce nom servira \u00e0 identifier cette observation pour la modifier ult\u00e9rieurement.",
+                    "prob_given_false": "La probabilit\u00e9 estim\u00e9e, ou la proportion de temps, pendant laquelle cette observation est `True` alors que `{parent_sensor_name}` est, ou devrait \u00eatre, `{device_class_off}`.",
+                    "prob_given_true": "La probabilit\u00e9 estim\u00e9e, ou la proportion de temps, pendant laquelle cette observation est `True` alors que `{parent_sensor_name}` est, ou devrait \u00eatre, `{device_class_on}`."
+                },
+                "description": "Ajoutez une observation qui s'\u00e9value \u00e0 `True` lorsqu'un capteur num\u00e9rique se trouve dans une plage choisie.",
+                "title": "Ajouter un capteur bay\u00e9sien"
+            },
+            "observation_selector": {
+                "description": "Les \u00ab\u00a0observations\u00a0\u00bb sont les valeurs de capteur ou de mod\u00e8le qui sont surveill\u00e9es puis combin\u00e9es afin de d\u00e9terminer la probabilit\u00e9 finale du capteur bay\u00e9sien. Chaque observation met \u00e0 jour la probabilit\u00e9 du capteur bay\u00e9sien selon qu'elle est d\u00e9tect\u00e9e ou non. Si l'\u00e9tat de l'entit\u00e9 devient `unavailable` ou `unknown`, il est ignor\u00e9. Si plusieurs \u00e9tats ou plusieurs plages num\u00e9riques sont configur\u00e9s pour la m\u00eame entit\u00e9, les d\u00e9tections inverses sont ignor\u00e9es.",
+                "menu_options": {
+                    "finish": "Terminer",
+                    "numeric_state": "Ajouter une observation pour une plage num\u00e9rique",
+                    "state": "Ajouter une observation pour l'\u00e9tat d'un capteur",
+                    "template": "Ajouter une observation pour un mod\u00e8le"
+                },
+                "title": "Ajouter une observation"
+            },
+            "state": {
+                "data": {
+                    "entity_id": "Entit\u00e9",
+                    "name": "Nom",
+                    "prob_given_false": "Probabilit\u00e9 lorsque {parent_sensor_name} est {device_class_off}",
+                    "prob_given_true": "Probabilit\u00e9 lorsque {parent_sensor_name} est {device_class_on}",
+                    "to_state": "Vers l'\u00e9tat"
+                },
+                "data_description": {
+                    "entity_id": "Une entit\u00e9 corr\u00e9l\u00e9e \u00e0 `{parent_sensor_name}`.",
+                    "name": "Ce nom servira \u00e0 identifier cette observation pour la modifier ult\u00e9rieurement.",
+                    "prob_given_false": "La probabilit\u00e9 estim\u00e9e, ou la proportion de temps, pendant laquelle cette observation est `True` alors que `{parent_sensor_name}` est, ou devrait \u00eatre, `{device_class_off}`.",
+                    "prob_given_true": "La probabilit\u00e9 estim\u00e9e, ou la proportion de temps, pendant laquelle cette observation est `True` alors que `{parent_sensor_name}` est, ou devrait \u00eatre, `{device_class_on}`.",
+                    "to_state": "L'\u00e9tat du capteur pour lequel l'observation sera consid\u00e9r\u00e9e comme `True`."
+                },
+                "description": "Ajoutez une observation qui s'\u00e9value \u00e0 `True` lorsque la valeur du capteur correspond exactement \u00e0 *\u00ab\u00a0Vers l'\u00e9tat\u00a0\u00bb*. Lorsqu'elle est `False`, elle met \u00e0 jour la probabilit\u00e9 a priori avec des probabilit\u00e9s inverses de celles d\u00e9finies ci-dessous. Ce comportement peut \u00eatre remplac\u00e9 en ajoutant des observations pour les autres \u00e9tats de la m\u00eame entit\u00e9.",
+                "title": "Ajouter un capteur bay\u00e9sien"
+            },
+            "template": {
+                "data": {
+                    "name": "Nom",
+                    "prob_given_false": "Probabilit\u00e9 lorsque {parent_sensor_name} est {device_class_off}",
+                    "prob_given_true": "Probabilit\u00e9 lorsque {parent_sensor_name} est {device_class_on}",
+                    "value_template": "Mod\u00e8le"
+                },
+                "data_description": {
+                    "name": "Ce nom servira \u00e0 identifier cette observation pour la modifier ult\u00e9rieurement.",
+                    "prob_given_false": "La probabilit\u00e9 estim\u00e9e, ou la proportion de temps, pendant laquelle cette observation est `True` alors que `{parent_sensor_name}` est, ou devrait \u00eatre, `{device_class_off}`.",
+                    "prob_given_true": "La probabilit\u00e9 estim\u00e9e, ou la proportion de temps, pendant laquelle cette observation est `True` alors que `{parent_sensor_name}` est, ou devrait \u00eatre, `{device_class_on}`.",
+                    "value_template": "Un mod\u00e8le qui s'\u00e9value \u00e0 `True` met \u00e0 jour la probabilit\u00e9 a priori en cons\u00e9quence. Un mod\u00e8le qui renvoie `False` ou `None` met \u00e0 jour la probabilit\u00e9 a priori avec des probabilit\u00e9s inverses. Un mod\u00e8le qui renvoie une erreur ne met pas \u00e0 jour les probabilit\u00e9s. Les r\u00e9sultats sont convertis en `True` ou `False`."
+                },
+                "description": "Ajoutez une observation personnalis\u00e9e qui \u00e9value si un mod\u00e8le est observ\u00e9 (`True`) ou non (`False`).",
+                "title": "Ajouter un capteur bay\u00e9sien"
+            },
+            "user": {
+                "data": {
+                    "device_class": "Classe d'appareil",
+                    "name": "Nom",
+                    "prior": "A priori",
+                    "probability_threshold": "Seuil de probabilit\u00e9"
+                },
+                "data_description": {
+                    "device_class": "Choisissez la classe d'appareil sous laquelle vous souhaitez afficher le capteur.",
+                    "prior": "La probabilit\u00e9 de r\u00e9f\u00e9rence que le capteur soit \u00ab actif \u00bb\u00a0; il s'agit g\u00e9n\u00e9ralement du pourcentage de temps pendant lequel cela est vrai. Par exemple, pour un capteur \u00ab Tout le monde dort \u00bb, cela pourrait \u00eatre 8 heures par jour, soit 33 %.",
+                    "probability_threshold": "La probabilit\u00e9 au-dessus de laquelle le capteur s'affichera comme \u00ab actif \u00bb. 50 % devrait produire le r\u00e9sultat le plus pr\u00e9cis. Utilisez des nombres sup\u00e9rieurs \u00e0 50 % s'il est important d'\u00e9viter les faux positifs, ou inversement."
+                },
+                "description": "Cr\u00e9ez un capteur binaire qui observe l'\u00e9tat de plusieurs capteurs afin d'estimer si un \u00e9v\u00e9nement se produit ou si quelque chose est vrai. Consultez [la documentation]({url}) pour plus de d\u00e9tails.",
+                "title": "Ajouter un capteur bay\u00e9sien"
+            }
+        }
+    },
+    "config_subentries": {
+        "observation": {
+            "entry_type": "Observation",
+            "error": {
+                "above_below": "Plage invalide\u00a0: \u00ab\u00a0Sup\u00e9rieur \u00e0\u00a0\u00bb doit \u00eatre inf\u00e9rieur \u00e0 \u00ab\u00a0Inf\u00e9rieur \u00e0\u00a0\u00bb lorsque les deux sont d\u00e9finis.",
+                "above_or_below": "Plage invalide\u00a0: au moins l'un des deux, \u00ab\u00a0Sup\u00e9rieur \u00e0\u00a0\u00bb ou \u00ab\u00a0Inf\u00e9rieur \u00e0\u00a0\u00bb, doit \u00eatre d\u00e9fini.",
+                "equal_probabilities": "Si \u00ab\u00a0Probabilit\u00e9 si vrai\u00a0\u00bb et \u00ab\u00a0Probabilit\u00e9 si faux\u00a0\u00bb sont \u00e9gales, cette observation ne peut avoir aucun effet et est donc redondante",
+                "extreme_prob_given_error": "Si \u00ab\u00a0Probabilit\u00e9 si faux\u00a0\u00bb ou \u00ab\u00a0Probabilit\u00e9 si vrai\u00a0\u00bb vaut 0 ou 100, cela cr\u00e9e des certitudes qui priment sur toutes les autres observations\u00a0; utilisez plut\u00f4t des nombres proches de 0 ou de 100",
+                "overlapping_ranges": "Plage invalide\u00a0: les valeurs \u00ab\u00a0Sup\u00e9rieur \u00e0\u00a0\u00bb et \u00ab\u00a0Inf\u00e9rieur \u00e0\u00a0\u00bb chevauchent celles d'une autre observation pour la m\u00eame entit\u00e9."
+            },
+            "initiate_flow": {
+                "user": "Ajouter une observation"
+            },
+            "step": {
+                "numeric_state": {
+                    "data": {
+                        "above": "Sup\u00e9rieur \u00e0",
+                        "below": "Inf\u00e9rieur \u00e0",
+                        "entity_id": "Entit\u00e9",
+                        "name": "Nom",
+                        "prob_given_false": "Probabilit\u00e9 lorsque {parent_sensor_name} est {device_class_off}",
+                        "prob_given_true": "Probabilit\u00e9 lorsque {parent_sensor_name} est {device_class_on}"
+                    },
+                    "data_description": {
+                        "above": "Optionnel - la borne inf\u00e9rieure de la plage num\u00e9rique. Les valeurs y correspondant exactement ne seront pas compt\u00e9es",
+                        "below": "Optionnel - la borne sup\u00e9rieure de la plage num\u00e9rique. Les valeurs y correspondant exactement ne seront compt\u00e9es que si plusieurs plages sont configur\u00e9es pour la m\u00eame entit\u00e9.",
+                        "entity_id": "Une entit\u00e9 corr\u00e9l\u00e9e \u00e0 `{parent_sensor_name}`.",
+                        "name": "Ce nom servira \u00e0 identifier cette observation pour la modifier ult\u00e9rieurement.",
+                        "prob_given_false": "La probabilit\u00e9 estim\u00e9e, ou la proportion de temps, pendant laquelle cette observation est `True` alors que `{parent_sensor_name}` est, ou devrait \u00eatre, `{device_class_off}`.",
+                        "prob_given_true": "La probabilit\u00e9 estim\u00e9e, ou la proportion de temps, pendant laquelle cette observation est `True` alors que `{parent_sensor_name}` est, ou devrait \u00eatre, `{device_class_on}`."
+                    },
+                    "description": "Ajoutez une observation qui s'\u00e9value \u00e0 `True` lorsqu'un capteur num\u00e9rique se trouve dans une plage choisie.",
+                    "title": "Ajouter un capteur bay\u00e9sien"
+                },
+                "reconfigure": {
+                    "data": {
+                        "above": "Sup\u00e9rieur \u00e0",
+                        "below": "Inf\u00e9rieur \u00e0",
+                        "entity_id": "Entit\u00e9",
+                        "name": "Nom",
+                        "prob_given_false": "Probabilit\u00e9 lorsque {parent_sensor_name} est {device_class_off}",
+                        "prob_given_true": "Probabilit\u00e9 lorsque {parent_sensor_name} est {device_class_on}",
+                        "to_state": "Vers l'\u00e9tat",
+                        "value_template": "Mod\u00e8le"
+                    },
+                    "data_description": {
+                        "above": "Optionnel - la borne inf\u00e9rieure de la plage num\u00e9rique. Les valeurs y correspondant exactement ne seront pas compt\u00e9es",
+                        "below": "Optionnel - la borne sup\u00e9rieure de la plage num\u00e9rique. Les valeurs y correspondant exactement ne seront compt\u00e9es que si plusieurs plages sont configur\u00e9es pour la m\u00eame entit\u00e9.",
+                        "entity_id": "Une entit\u00e9 corr\u00e9l\u00e9e \u00e0 `{parent_sensor_name}`.",
+                        "name": "Ce nom servira \u00e0 identifier cette observation pour la modifier ult\u00e9rieurement.",
+                        "prob_given_false": "La probabilit\u00e9 estim\u00e9e, ou la proportion de temps, pendant laquelle cette observation est `True` alors que `{parent_sensor_name}` est, ou devrait \u00eatre, `{device_class_off}`.",
+                        "prob_given_true": "La probabilit\u00e9 estim\u00e9e, ou la proportion de temps, pendant laquelle cette observation est `True` alors que `{parent_sensor_name}` est, ou devrait \u00eatre, `{device_class_on}`.",
+                        "to_state": "L'\u00e9tat du capteur pour lequel l'observation sera consid\u00e9r\u00e9e comme `True`.",
+                        "value_template": "Un mod\u00e8le qui s'\u00e9value \u00e0 `True` met \u00e0 jour la probabilit\u00e9 a priori en cons\u00e9quence. Un mod\u00e8le qui renvoie `False` ou `None` met \u00e0 jour la probabilit\u00e9 a priori avec des probabilit\u00e9s inverses. Un mod\u00e8le qui renvoie une erreur ne met pas \u00e0 jour les probabilit\u00e9s. Les r\u00e9sultats sont convertis en `True` ou `False`."
+                    },
+                    "description": "Ajoutez une observation qui s'\u00e9value \u00e0 `True` lorsque la valeur du capteur correspond exactement \u00e0 *\u00ab\u00a0Vers l'\u00e9tat\u00a0\u00bb*. Lorsqu'elle est `False`, elle met \u00e0 jour la probabilit\u00e9 a priori avec des probabilit\u00e9s inverses de celles d\u00e9finies ci-dessous. Ce comportement peut \u00eatre remplac\u00e9 en ajoutant des observations pour les autres \u00e9tats de la m\u00eame entit\u00e9.",
+                    "title": "Modifier l'observation"
+                },
+                "state": {
+                    "data": {
+                        "entity_id": "Entit\u00e9",
+                        "name": "Nom",
+                        "prob_given_false": "Probabilit\u00e9 lorsque {parent_sensor_name} est {device_class_off}",
+                        "prob_given_true": "Probabilit\u00e9 lorsque {parent_sensor_name} est {device_class_on}",
+                        "to_state": "Vers l'\u00e9tat"
+                    },
+                    "data_description": {
+                        "entity_id": "Une entit\u00e9 corr\u00e9l\u00e9e \u00e0 `{parent_sensor_name}`.",
+                        "name": "Ce nom servira \u00e0 identifier cette observation pour la modifier ult\u00e9rieurement.",
+                        "prob_given_false": "La probabilit\u00e9 estim\u00e9e, ou la proportion de temps, pendant laquelle cette observation est `True` alors que `{parent_sensor_name}` est, ou devrait \u00eatre, `{device_class_off}`.",
+                        "prob_given_true": "La probabilit\u00e9 estim\u00e9e, ou la proportion de temps, pendant laquelle cette observation est `True` alors que `{parent_sensor_name}` est, ou devrait \u00eatre, `{device_class_on}`.",
+                        "to_state": "L'\u00e9tat du capteur pour lequel l'observation sera consid\u00e9r\u00e9e comme `True`."
+                    },
+                    "description": "Ajoutez une observation qui s'\u00e9value \u00e0 `True` lorsque la valeur du capteur correspond exactement \u00e0 *\u00ab\u00a0Vers l'\u00e9tat\u00a0\u00bb*. Lorsqu'elle est `False`, elle met \u00e0 jour la probabilit\u00e9 a priori avec des probabilit\u00e9s inverses de celles d\u00e9finies ci-dessous. Ce comportement peut \u00eatre remplac\u00e9 en ajoutant des observations pour les autres \u00e9tats de la m\u00eame entit\u00e9.",
+                    "title": "Ajouter un capteur bay\u00e9sien"
+                },
+                "template": {
+                    "data": {
+                        "name": "Nom",
+                        "prob_given_false": "Probabilit\u00e9 lorsque {parent_sensor_name} est {device_class_off}",
+                        "prob_given_true": "Probabilit\u00e9 lorsque {parent_sensor_name} est {device_class_on}",
+                        "value_template": "Mod\u00e8le"
+                    },
+                    "data_description": {
+                        "name": "Ce nom servira \u00e0 identifier cette observation pour la modifier ult\u00e9rieurement.",
+                        "prob_given_false": "La probabilit\u00e9 estim\u00e9e, ou la proportion de temps, pendant laquelle cette observation est `True` alors que `{parent_sensor_name}` est, ou devrait \u00eatre, `{device_class_off}`.",
+                        "prob_given_true": "La probabilit\u00e9 estim\u00e9e, ou la proportion de temps, pendant laquelle cette observation est `True` alors que `{parent_sensor_name}` est, ou devrait \u00eatre, `{device_class_on}`.",
+                        "value_template": "Un mod\u00e8le qui s'\u00e9value \u00e0 `True` met \u00e0 jour la probabilit\u00e9 a priori en cons\u00e9quence. Un mod\u00e8le qui renvoie `False` ou `None` met \u00e0 jour la probabilit\u00e9 a priori avec des probabilit\u00e9s inverses. Un mod\u00e8le qui renvoie une erreur ne met pas \u00e0 jour les probabilit\u00e9s. Les r\u00e9sultats sont convertis en `True` ou `False`."
+                    },
+                    "description": "Ajoutez une observation personnalis\u00e9e qui \u00e9value si un mod\u00e8le est observ\u00e9 (`True`) ou non (`False`).",
+                    "title": "Ajouter un capteur bay\u00e9sien"
+                },
+                "user": {
+                    "description": "Les \u00ab\u00a0observations\u00a0\u00bb sont les valeurs de capteur ou de mod\u00e8le qui sont surveill\u00e9es puis combin\u00e9es afin de d\u00e9terminer la probabilit\u00e9 finale du capteur bay\u00e9sien. Chaque observation met \u00e0 jour la probabilit\u00e9 du capteur bay\u00e9sien selon qu'elle est d\u00e9tect\u00e9e ou non. Si l'\u00e9tat de l'entit\u00e9 devient `unavailable` ou `unknown`, il est ignor\u00e9. Si plusieurs \u00e9tats ou plusieurs plages num\u00e9riques sont configur\u00e9s pour la m\u00eame entit\u00e9, les d\u00e9tections inverses sont ignor\u00e9es.",
+                    "menu_options": {
+                        "numeric_state": "Ajouter une observation pour une plage num\u00e9rique",
+                        "state": "Ajouter une observation pour l'\u00e9tat d'un capteur",
+                        "template": "Ajouter une observation pour un mod\u00e8le"
+                    },
+                    "title": "Ajouter une observation"
+                }
+            }
+        }
+    },
+    "issues": {
+        "manual_migration": {
+            "description": "L'int\u00e9gration Bayesian met d\u00e9sormais aussi \u00e0 jour la probabilit\u00e9 lorsque les valeurs observ\u00e9es `to_state`, `above`, `below` ou `value_template` sont \u00e9valu\u00e9es \u00e0 `False`, et non plus uniquement \u00e0 `True`. Il n'est donc plus n\u00e9cessaire d'avoir des entr\u00e9es dupliqu\u00e9es et compl\u00e9mentaires pour chaque \u00e9tat binaire. Veuillez supprimer l'entr\u00e9e miroir pour `{entity}`.",
+            "title": "Correction YAML manuelle requise pour Bayesian"
+        },
+        "no_prob_given_false": {
+            "description": "Dans l'int\u00e9gration Bayesian, `prob_given_false` est d\u00e9sormais une variable de configuration obligatoire, car la valeur par d\u00e9faut pr\u00e9c\u00e9dente n'avait aucune justification math\u00e9matique. Veuillez l'ajouter \u00e0 votre `configuration.yaml` pour `bayesian/{entity}`. Ces observations seront ignor\u00e9es tant que vous ne l'aurez pas fait.",
+            "title": "Ajout YAML manuel requis pour Bayesian"
+        }
+    },
+    "options": {
+        "error": {
+            "equal_probabilities": "Si \u00ab\u00a0Probabilit\u00e9 si vrai\u00a0\u00bb et \u00ab\u00a0Probabilit\u00e9 si faux\u00a0\u00bb sont \u00e9gales, cette observation ne peut avoir aucun effet et est donc redondante",
+            "extreme_prior_error": "\u00ab\u00a0A priori\u00a0\u00bb r\u00e9gl\u00e9 \u00e0 0 % signifie qu'il est impossible que le capteur affiche \u00ab\u00a0actif\u00a0\u00bb, et 100 % signifie qu'il n'affichera jamais \u00ab\u00a0inactif\u00a0\u00bb\u00a0; utilisez plut\u00f4t un nombre proche comme 0,1 % ou 99,9 %",
+            "extreme_prob_given_error": "Si \u00ab\u00a0Probabilit\u00e9 si faux\u00a0\u00bb ou \u00ab\u00a0Probabilit\u00e9 si vrai\u00a0\u00bb vaut 0 ou 100, cela cr\u00e9e des certitudes qui priment sur toutes les autres observations\u00a0; utilisez plut\u00f4t des nombres proches de 0 ou de 100",
+            "extreme_threshold_error": "\u00ab\u00a0Seuil de probabilit\u00e9\u00a0\u00bb r\u00e9gl\u00e9 \u00e0 0 % signifie que le capteur sera toujours \u00ab\u00a0actif\u00a0\u00bb, et 100 % signifie qu'il sera toujours \u00ab\u00a0inactif\u00a0\u00bb\u00a0; utilisez plut\u00f4t un nombre proche comme 0,1 % ou 99,9 %"
+        },
+        "step": {
+            "init": {
+                "data": {
+                    "device_class": "Classe d'appareil",
+                    "name": "Nom",
+                    "prior": "A priori",
+                    "probability_threshold": "Seuil de probabilit\u00e9"
+                },
+                "data_description": {
+                    "prior": "La probabilit\u00e9 de r\u00e9f\u00e9rence que le capteur soit \u00ab actif \u00bb\u00a0; il s'agit g\u00e9n\u00e9ralement du pourcentage de temps pendant lequel cela est vrai. Par exemple, pour un capteur \u00ab Tout le monde dort \u00bb, cela pourrait \u00eatre 8 heures par jour, soit 33 %.",
+                    "probability_threshold": "La probabilit\u00e9 au-dessus de laquelle le capteur s'affichera comme \u00ab actif \u00bb. 50 % devrait produire le r\u00e9sultat le plus pr\u00e9cis. Utilisez des nombres sup\u00e9rieurs \u00e0 50 % s'il est important d'\u00e9viter les faux positifs, ou inversement."
+                },
+                "description": "Ces options d\u00e9terminent la quantit\u00e9 de preuves requise pour que le capteur bay\u00e9sien soit consid\u00e9r\u00e9 comme \u00ab actif \u00bb.",
+                "title": "Options du capteur"
+            }
+        }
+    },
+    "services": {
+        "reload": {
+            "description": "Recharge les capteurs bay\u00e9siens depuis la configuration YAML.",
+            "name": "Recharger"
+        }
+    }
+}

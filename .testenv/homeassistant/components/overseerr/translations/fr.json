@@ -1,0 +1,202 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Le service est d\u00e9j\u00e0 configur\u00e9"
+        },
+        "error": {
+            "cannot_connect": "\u00c9chec de la connexion",
+            "invalid_auth": "L'authentification a \u00e9chou\u00e9. Votre cl\u00e9 API n'est pas valide ou la protection CSRF est activ\u00e9e, ce qui emp\u00eache l'authentification.",
+            "invalid_host": "L'URL fournie n'est pas un h\u00f4te valide."
+        },
+        "step": {
+            "reauth_confirm": {
+                "data": {
+                    "api_key": "Cl\u00e9 API"
+                },
+                "data_description": {
+                    "api_key": "La cl\u00e9 d'API de l'instance Seerr."
+                }
+            },
+            "user": {
+                "data": {
+                    "api_key": "Cl\u00e9 API",
+                    "url": "URL"
+                },
+                "data_description": {
+                    "api_key": "La cl\u00e9 d'API de l'instance Seerr.",
+                    "url": "L'URL de l'instance Seerr."
+                }
+            }
+        }
+    },
+    "entity": {
+        "event": {
+            "last_media_event": {
+                "name": "Dernier \u00e9v\u00e9nement multim\u00e9dia",
+                "state_attributes": {
+                    "event_type": {
+                        "state": {
+                            "approved": "Approuv\u00e9",
+                            "auto_approved": "Approuv\u00e9 automatiquement",
+                            "available": "Disponible",
+                            "declined": "Refus\u00e9",
+                            "failed": "\u00c9chou\u00e9",
+                            "pending": "En attente"
+                        }
+                    }
+                }
+            }
+        },
+        "sensor": {
+            "audio_issues": {
+                "name": "Probl\u00e8mes audio",
+                "state": {
+                    "measurement": "probl\u00e8mes"
+                }
+            },
+            "available_requests": {
+                "name": "Demandes disponibles"
+            },
+            "closed_issues": {
+                "name": "Probl\u00e8mes ferm\u00e9s",
+                "state": {
+                    "measurement": "probl\u00e8mes"
+                }
+            },
+            "declined_requests": {
+                "name": "Demandes refus\u00e9es"
+            },
+            "movie_requests": {
+                "name": "Demandes de films"
+            },
+            "open_issues": {
+                "name": "Probl\u00e8mes ouverts",
+                "state": {
+                    "measurement": "probl\u00e8mes"
+                }
+            },
+            "pending_requests": {
+                "name": "Demandes en attente"
+            },
+            "processing_requests": {
+                "name": "Demandes en cours de traitement"
+            },
+            "subtitle_issues": {
+                "name": "Probl\u00e8mes de sous-titres",
+                "state": {
+                    "measurement": "probl\u00e8mes"
+                }
+            },
+            "total_issues": {
+                "name": "Total des probl\u00e8mes",
+                "state": {
+                    "measurement": "probl\u00e8mes"
+                }
+            },
+            "total_requests": {
+                "name": "Nombre total de demandes"
+            },
+            "tv_requests": {
+                "name": "Demandes de s\u00e9ries TV"
+            },
+            "video_issues": {
+                "name": "Probl\u00e8mes vid\u00e9o",
+                "state": {
+                    "measurement": "probl\u00e8mes"
+                }
+            }
+        }
+    },
+    "exceptions": {
+        "auth_error": {
+            "message": "Cl\u00e9 d'API non valide"
+        },
+        "connection_error": {
+            "message": "Erreur de connexion \u00e0 l'instance Seerr\u00a0: {error}"
+        }
+    },
+    "selector": {
+        "request_media_type": {
+            "options": {
+                "movie": "Film",
+                "tv": "S\u00e9rie TV"
+            }
+        },
+        "request_sort_order": {
+            "options": {
+                "added": "Ajout\u00e9e",
+                "modified": "Modifi\u00e9"
+            }
+        },
+        "request_status": {
+            "options": {
+                "approved": "Approuv\u00e9",
+                "available": "Disponible",
+                "failed": "\u00c9chou\u00e9",
+                "pending": "En attente",
+                "processing": "Traitement en cours",
+                "unavailable": "Non disponible"
+            }
+        }
+    },
+    "services": {
+        "get_requests": {
+            "description": "R\u00e9cup\u00e8re une liste de demandes multim\u00e9dias aupr\u00e8s de Seerr.",
+            "fields": {
+                "config_entry_id": {
+                    "description": "L'instance Seerr \u00e0 partir de laquelle obtenir les demandes.",
+                    "name": "Instance Seerr"
+                },
+                "requested_by": {
+                    "description": "Filtrer les demandes par l'ID utilisateur qui les a demand\u00e9es.",
+                    "name": "Demand\u00e9 par"
+                },
+                "sort_order": {
+                    "description": "Trier les demandes par date d'ajout ou de modification.",
+                    "name": "Ordre de tri"
+                },
+                "status": {
+                    "description": "Filtrer les demandes par statut.",
+                    "name": "Statut de la demande"
+                }
+            },
+            "name": "R\u00e9cup\u00e9rer les demandes"
+        },
+        "request_media": {
+            "description": "Cr\u00e9e une demande de m\u00e9dia dans Seerr.",
+            "fields": {
+                "config_entry_id": {
+                    "description": "L'instance Seerr sur laquelle cr\u00e9er la demande.",
+                    "name": "Instance Seerr"
+                },
+                "media_id": {
+                    "description": "L'ID TMDB ou TVDB du m\u00e9dia \u00e0 demander.",
+                    "name": "ID du m\u00e9dia"
+                },
+                "media_type": {
+                    "description": "Type de m\u00e9dia \u00e0 demander.",
+                    "name": "Type de m\u00e9dia"
+                },
+                "seasons": {
+                    "description": "Pour les demandes de s\u00e9ries TV\u00a0: saisons \u00e0 demander. Liste facultative d'entiers (par exemple, [1, 2, 4]). Si omise, toutes les saisons seront demand\u00e9es.",
+                    "name": "Saisons"
+                }
+            },
+            "name": "Demander un m\u00e9dia"
+        },
+        "search_media": {
+            "description": "Recherche un m\u00e9dia dans Seerr.",
+            "fields": {
+                "config_entry_id": {
+                    "description": "L'instance Seerr dans laquelle effectuer la recherche.",
+                    "name": "Instance Seerr"
+                },
+                "query": {
+                    "description": "La requ\u00eate de recherche.",
+                    "name": "Requ\u00eate"
+                }
+            },
+            "name": "Rechercher un m\u00e9dia"
+        }
+    }
+}

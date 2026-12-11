@@ -1,0 +1,604 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Konto ist bereits konfiguriert",
+            "missing_amc_scope": "Die `Authentication API` und die `Automower Connect API` sind nicht mit deiner Anwendung im Husqvarna Developer Portal verbunden.",
+            "missing_configuration": "Die Komponente ist nicht konfiguriert. Bitte der Dokumentation folgen.",
+            "no_mower_connected": "Keine M\u00e4hroboter mit diesem Konto verbunden.",
+            "unknown": "Unerwarteter Fehler",
+            "wrong_account": "Du kannst diesen Eintrag nur mit demselben Husqvarna-Konto erneut authentifizieren."
+        },
+        "create_entry": {
+            "default": "Erfolgreich authentifiziert"
+        },
+        "step": {
+            "missing_scope": {
+                "description": "Um diese Integration optimal nutzen zu k\u00f6nnen,  sollten sowohl die `Authentication API` als auch die `Automower Connect API` verbunden sein. Bitte stelle sicher, dass beide mit deinem Konto im [Husqvarna Developer Portal]({application_url}) verbunden sind.",
+                "title": "Deinem Konto fehlen einige API-Verbindungen"
+            },
+            "pick_implementation": {
+                "data": {
+                    "implementation": "OAuth-Anmeldedaten"
+                },
+                "data_description": {
+                    "implementation": "Die Anmeldedaten, die du zur Authentifizierung verwenden m\u00f6chtest."
+                },
+                "title": "Authentifizierungsmethode w\u00e4hlen"
+            },
+            "reauth_confirm": {
+                "description": "Die Husqvarna Automower-Integration muss dein Konto erneut authentifizieren",
+                "title": "Authentifizierung f\u00fcr {name} abgelaufen"
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "leaving_dock": {
+                "name": "Verlassen der Dockingstation"
+            }
+        },
+        "button": {
+            "confirm_error": {
+                "name": "Fehler best\u00e4tigen"
+            },
+            "reset_cutting_blade_usage_time": {
+                "name": "Nutzungsdauer des Schneidmessers zur\u00fccksetzen"
+            },
+            "sync_clock": {
+                "name": "Uhr synchronisieren"
+            }
+        },
+        "event": {
+            "message": {
+                "name": "Meldung",
+                "state_attributes": {
+                    "event_type": {
+                        "state": {
+                            "accessory_power_problem": "Problem mit Zubeh\u00f6r-Stromversorgung",
+                            "alarm_mower_in_motion": "Alarm! M\u00e4her in Bewegung",
+                            "alarm_mower_lifted": "Alarm! M\u00e4her angehoben",
+                            "alarm_mower_stopped": "Alarm! M\u00e4her angehalten",
+                            "alarm_mower_switched_off": "Alarm! M\u00e4her ausgeschaltet",
+                            "alarm_mower_tilted": "Alarm! M\u00e4her gekippt",
+                            "alarm_outside_geofence": "Alarm! Au\u00dferhalb des Geofence",
+                            "angular_sensor_problem": "Problem mit dem Winkelsensor",
+                            "auxiliary_cutting_means_blocked": "Zusatzschneideinrichtung blockiert",
+                            "battery_near_end_of_life": "Akku n\u00e4hert sich Ende seiner Lebensdauer",
+                            "battery_needs_replacement": "Akku muss ausgetauscht werden",
+                            "battery_problem": "Batterieproblem",
+                            "battery_restriction_due_to_ambient_temperature": "Batterieeinschr\u00e4nkung aufgrund der Umgebungstemperatur",
+                            "bluetooth_communication_with_charging_station_failed": "Bluetooth-Kommunikation mit Ladestation fehlgeschlagen",
+                            "bluetooth_settings_changed": "Bluetooth-Einstellungen ge\u00e4ndert",
+                            "boundary_wire_problem": "Problem mit Begrenzungsdraht",
+                            "camera_lens_blocked": "Kameraobjektiv blockiert",
+                            "camera_lens_wet": "Kameraobjektiv nass",
+                            "can_error": "CAN-Fehler",
+                            "cellular_settings_changed": "Mobilfunk-Einstellungen ge\u00e4ndert",
+                            "charging_aborted": "Ladevorgang abgebrochen",
+                            "charging_current_too_high": "Ladestrom zu hoch",
+                            "charging_station_blocked": "Ladestation blockiert",
+                            "charging_system_problem": "Problem mit dem Ladesystem",
+                            "chassis_collision": "Chassis-Kollision",
+                            "collision_sensor_defect": "Kollisionssensor defekt",
+                            "collision_sensor_error": "Fehler des Kollisionssensors",
+                            "collision_sensor_problem_front": "Problem mit dem Frontkollisionssensor",
+                            "collision_sensor_problem_rear": "Problem mit dem Heckkollisionssensor",
+                            "com_board_not_available": "Com-Board nicht verf\u00fcgbar",
+                            "communication_circuit_board_sw_must_be_updated": "Die Software der Kommunikationsplatine muss aktualisiert werden",
+                            "complex_working_area": "Komplexer Arbeitsbereich",
+                            "connection_changed": "Verbindung ge\u00e4ndert",
+                            "connection_not_changed": "Verbindung NICHT ge\u00e4ndert",
+                            "connectivity_problem": "Verbindungsproblem",
+                            "connectivity_settings_restored": "Verbindungseinstellungen wiederhergestellt",
+                            "cutting_disc_lost": "Schneidscheibe verloren",
+                            "cutting_drive_motor_1_defect": "Schneidantriebsmotor 1 defekt",
+                            "cutting_drive_motor_2_defect": "Schneidantriebsmotor 2 defekt",
+                            "cutting_drive_motor_3_defect": "Schneidantriebsmotor 3 defekt",
+                            "cutting_height_blocked": "Schnitth\u00f6he blockiert",
+                            "cutting_height_problem": "Schnitth\u00f6henproblem",
+                            "cutting_height_problem_curr": "Schnitth\u00f6henproblem, aktuell",
+                            "cutting_height_problem_dir": "Schnitth\u00f6henproblem, Richtung",
+                            "cutting_height_problem_drive": "Schnitth\u00f6henproblem, fahren",
+                            "cutting_motor_problem": "Problem mit dem Schneidmotor",
+                            "cutting_stopped_slope_too_steep": "Schneiden gestoppt \u2013 Neigung zu steil",
+                            "cutting_system_blocked": "Schneidsystem blockiert",
+                            "cutting_system_imbalance_warning": "Unwucht des Schneidsystems",
+                            "cutting_system_major_imbalance": "Gro\u00dfe Unwucht im Schneidsystem",
+                            "destination_blocked": "Ziel blockiert",
+                            "destination_not_reachable": "Ziel nicht erreichbar",
+                            "difficult_finding_home": "Schwierig, nachhause zu finden",
+                            "docking_sensor_defect": "Defekt des Andocksensors",
+                            "electronic_problem": "Elektronisches Problem",
+                            "empty_battery": "Leere Batterie",
+                            "epos_accessory_missing": "EPOS-Zubeh\u00f6r fehlt",
+                            "error": "Fehler",
+                            "error_at_power_up": "Fehler beim Einschalten",
+                            "fatal_error": "Schwerwiegender Fehler",
+                            "firmware_has_been_updated": "Firmware wurde aktualisiert",
+                            "folding_cutting_deck_sensor_defect": "Defekt am Sensor des klappbaren Schneidwerks",
+                            "folding_sensor_activated": "Klappsensor aktiviert",
+                            "geofence_problem": "Geofence-Problem",
+                            "gps_navigation_problem": "GPS-Navigationsproblem",
+                            "guide_1_not_found": "F\u00fchrung 1 nicht gefunden",
+                            "guide_2_not_found": "F\u00fchrung 2 nicht gefunden",
+                            "guide_3_not_found": "F\u00fchrung 3 nicht gefunden",
+                            "guide_calibration_accomplished": "Kalibrierung der F\u00fchrung abgeschlossen",
+                            "guide_calibration_failed": "Die Kalibrierung der F\u00fchrung ist fehlgeschlagen",
+                            "high_charging_power_loss": "Hohe Ladeverlustleistung",
+                            "high_internal_power_loss": "Hohe interne Verlustleistung",
+                            "high_internal_temperature": "Hohe Innentemperatur",
+                            "high_temperature_in_cutting_motor_center": "Hohe Temperatur im Schneidmotor, Mitte",
+                            "high_temperature_in_cutting_motor_left": "Hohe Temperatur im Schneidmotor, links",
+                            "high_temperature_in_cutting_motor_right": "Hohe Temperatur im Schneidmotor, rechts",
+                            "imbalanced_auxiliary_cutting_disc_detected": "Unwucht der Hilfsschneidscheibe erkannt",
+                            "internal_voltage_error": "Interner Spannungsfehler",
+                            "invalid_battery_combination_invalid_combination_of_different_battery_types": "Ung\u00fcltige Batteriekombination \u2013 Ung\u00fcltige Kombination verschiedener Batterietypen.",
+                            "invalid_software_configuration": "Ung\u00fcltige Softwarekonfiguration",
+                            "invalid_sub_device_combination": "Ung\u00fcltige Unterger\u00e4tekombination",
+                            "invalid_system_configuration": "Ung\u00fcltige Systemkonfiguration",
+                            "left_brush_motor_overloaded": "Linker B\u00fcrstenmotor \u00fcberlastet",
+                            "lift_sensor_defect": "Hubsensor defekt",
+                            "lifted": "Angehoben",
+                            "lifted_in_link_arm": "Im Verbindungsarm angehoben",
+                            "limited_cutting_height_range": "Eingeschr\u00e4nkter Schnitth\u00f6henbereich",
+                            "loop_sensor_defect": "Schleifensensor defekt",
+                            "loop_sensor_problem_front": "Problem mit dem vorderen Schleifensensor",
+                            "loop_sensor_problem_left": "Problem mit dem linken Schleifensensor",
+                            "loop_sensor_problem_rear": "Problem mit dem hinteren Schleifensensor",
+                            "loop_sensor_problem_right": "Problem mit dem rechten Schleifensensor",
+                            "low_battery": "Niedriger Batteriestand",
+                            "memory_circuit_problem": "Problem mit dem Speicherschaltkreis",
+                            "mower_installation_position_changed": "Aufstellposition des M\u00e4hers ge\u00e4ndert",
+                            "mower_lifted": "M\u00e4her angehoben",
+                            "mower_tilted": "M\u00e4her gekippt",
+                            "multiple_reference_stations_detected": "Es wurden mehrere Referenzstationen erkannt",
+                            "no_accurate_position_from_satellites": "Keine genaue Position von Satelliten",
+                            "no_charging_station_signal": "Kein Signal von der Ladestation",
+                            "no_confirmed_position": "Keine best\u00e4tigte Position",
+                            "no_correction_data_available": "Keine Korrekturdaten verf\u00fcgbar",
+                            "no_drive": "Kein Antrieb",
+                            "no_error": "Kein Fehler",
+                            "no_loop_signal": "Kein Schleifensignal",
+                            "no_power_in_charging_station": "Kein Strom in der Ladestation",
+                            "no_response_from_charger": "Keine Antwort vom Ladeger\u00e4t",
+                            "off": "Aus",
+                            "outside_working_area": "Au\u00dferhalb des Arbeitsbereichs",
+                            "partly_uncut_area": "Teilweise ungeschnittener Bereich",
+                            "pin_code_changed": "PIN-Code ge\u00e4ndert",
+                            "poor_signal_quality": "Schlechte Signalqualit\u00e4t",
+                            "poor_vision_performance": "Schlechte Kameraleistung",
+                            "radar_problem": "Radarproblem",
+                            "reference_station_communication_problem": "Kommunikationsproblem der Referenzstation",
+                            "right_brush_motor_overloaded": "Rechter B\u00fcrstenmotor \u00fcberlastet",
+                            "safety_function_faulty": "Sicherheitsfunktion fehlerhaft",
+                            "self_diagnostic_error": "Fehler bei Selbstdiagnose",
+                            "settings_restored": "Einstellungen wiederhergestellt",
+                            "sim_card_locked": "SIM-Karte gesperrt",
+                            "sim_card_not_found": "SIM-Karte nicht gefunden",
+                            "sim_card_requires_pin": "SIM-Karte erfordert PIN",
+                            "sitemap_changed": "Sitemap ge\u00e4ndert",
+                            "slipped_mower_has_slipped_situation_not_solved_with_moving_pattern": "Ausgerutscht \u2013 M\u00e4her ist ausgerutscht. Die Situation wurde mit dem Bewegungsmuster nicht gel\u00f6st",
+                            "slope_too_steep": "Neigung zu steil",
+                            "sms_could_not_be_sent": "SMS konnte nicht gesendet werden",
+                            "stop_button_problem": "Problem mit der STOP-Taste",
+                            "stopped": "Gestoppt",
+                            "stuck_in_charging_station": "Steckt in der Ladestation fest",
+                            "switch_cord_problem": "Problem mit dem Schaltkabel",
+                            "temporary_battery_problem": "Vor\u00fcbergehendes Batterieproblem",
+                            "tilt_sensor_problem": "Problem mit dem Neigungssensor",
+                            "too_high_discharge_current": "Entladestrom zu hoch",
+                            "too_high_internal_current": "Interner Strom zu hoch",
+                            "trapped": "Festgefahren",
+                            "ultrasonic_problem": "Ultraschallproblem",
+                            "ultrasonic_sensor_1_defect": "Ultraschallsensor 1 defekt",
+                            "ultrasonic_sensor_2_defect": "Ultraschallsensor 2 defekt",
+                            "ultrasonic_sensor_3_defect": "Ultraschallsensor 3 defekt",
+                            "ultrasonic_sensor_4_defect": "Ultraschallsensor 4 defekt",
+                            "unexpected_cutting_height_adj": "Unerwartete Schnitth\u00f6henverstellung",
+                            "unexpected_error": "Unerwarteter Fehler",
+                            "upside_down": "Steht auf dem Kopf",
+                            "vision_system_error": "Fehler im Kamerasystem",
+                            "vision_system_malfunction": "Fehlfunktion des Kamerasystems",
+                            "wait_power_up": "Einschalten abwarten",
+                            "wait_updating": "Update abwarten",
+                            "water_hose_found_in_working_area": "Wasserschlauch im Arbeitsbereich gefunden",
+                            "weak_gps_signal": "Schwaches GPS-Signal",
+                            "wheel_brush_motor_problem": "Problem mit Motor der Radb\u00fcrste",
+                            "wheel_drive_problem_left": "Problem mit dem linken Radantrieb",
+                            "wheel_drive_problem_rear_left": "Problem mit dem Hinterradantrieb links",
+                            "wheel_drive_problem_rear_right": "Problem mit dem Hinterradantrieb rechts",
+                            "wheel_drive_problem_right": "Problem mit dem rechten Radantrieb",
+                            "wheel_motor_blocked_left": "Linker Radmotor blockiert",
+                            "wheel_motor_blocked_rear_left": "Linker Hinterradmotor blockiert",
+                            "wheel_motor_blocked_rear_right": "Rechter Hinterradmotor blockiert",
+                            "wheel_motor_blocked_right": "Rechter Radmotor blockiert",
+                            "wheel_motor_overloaded_left": "Linker Radmotor \u00fcberlastet",
+                            "wheel_motor_overloaded_rear_left": "Linker Hinterradmotor \u00fcberlastet",
+                            "wheel_motor_overloaded_rear_right": "Rechter Hinterradmotor \u00fcberlastet",
+                            "wheel_motor_overloaded_right": "Rechter Radmotor \u00fcberlastet",
+                            "wi_fi_settings_changed": "WLAN-Einstellungen ge\u00e4ndert",
+                            "work_area_not_valid": "Arbeitsbereich ung\u00fcltig",
+                            "work_area_tampered": "Arbeitsbereich manipuliert",
+                            "wrong_loop_signal": "Falsches Schleifensignal",
+                            "wrong_pin_code": "Falscher PIN-Code",
+                            "zone_generator_problem": "Problem mit dem Zonengenerator"
+                        }
+                    },
+                    "severity": {
+                        "state": {
+                            "debug": "Debugging",
+                            "error": "Fehler",
+                            "fatal": "Fatal",
+                            "info": "Info",
+                            "sw": "Software",
+                            "unknown": "Unbekannt",
+                            "warning": "Warnung"
+                        }
+                    }
+                }
+            }
+        },
+        "number": {
+            "cutting_height": {
+                "name": "Schnitth\u00f6he"
+            },
+            "my_lawn_cutting_height_work_area": {
+                "name": "Meine Rasenschnitth\u00f6he"
+            },
+            "work_area_cutting_height_work_area": {
+                "name": "{work_area} Schnitth\u00f6he"
+            }
+        },
+        "select": {
+            "headlight_mode": {
+                "name": "Scheinwerfermodus",
+                "state": {
+                    "always_off": "Immer ausgeschaltet",
+                    "always_on": "Immer eingeschaltet",
+                    "evening_and_night": "Abends und nachts",
+                    "evening_only": "Nur abends"
+                }
+            }
+        },
+        "sensor": {
+            "cutting_blade_usage_time": {
+                "name": "Nutzungsdauer der Schneidklinge"
+            },
+            "downtime": {
+                "name": "Downtime"
+            },
+            "error": {
+                "name": "Fehler",
+                "state": {
+                    "accessory_power_problem": "Problem mit Zubeh\u00f6r-Stromversorgung",
+                    "alarm_mower_in_motion": "Alarm! M\u00e4her in Bewegung",
+                    "alarm_mower_lifted": "Alarm! M\u00e4her angehoben",
+                    "alarm_mower_stopped": "Alarm! M\u00e4her angehalten",
+                    "alarm_mower_switched_off": "Alarm! M\u00e4her ausgeschaltet",
+                    "alarm_mower_tilted": "Alarm! M\u00e4her gekippt",
+                    "alarm_outside_geofence": "Alarm! Au\u00dferhalb des Geofence",
+                    "angular_sensor_problem": "Problem mit dem Winkelsensor",
+                    "auxiliary_cutting_means_blocked": "Zusatzschneideinrichtung blockiert",
+                    "battery_near_end_of_life": "Akku n\u00e4hert sich Ende seiner Lebensdauer",
+                    "battery_needs_replacement": "Akku muss ausgetauscht werden",
+                    "battery_problem": "Batterieproblem",
+                    "battery_restriction_due_to_ambient_temperature": "Batterieeinschr\u00e4nkung aufgrund der Umgebungstemperatur",
+                    "bluetooth_communication_with_charging_station_failed": "Bluetooth-Kommunikation mit Ladestation fehlgeschlagen",
+                    "bluetooth_settings_changed": "Bluetooth-Einstellungen ge\u00e4ndert",
+                    "boundary_wire_problem": "Problem mit Begrenzungsdraht",
+                    "camera_lens_blocked": "Kameraobjektiv blockiert",
+                    "camera_lens_wet": "Kameraobjektiv nass",
+                    "can_error": "CAN-Fehler",
+                    "cellular_settings_changed": "Mobilfunk-Einstellungen ge\u00e4ndert",
+                    "charging_aborted": "Ladevorgang abgebrochen",
+                    "charging_current_too_high": "Ladestrom zu hoch",
+                    "charging_station_blocked": "Ladestation blockiert",
+                    "charging_system_problem": "Problem mit dem Ladesystem",
+                    "chassis_collision": "Chassis-Kollision",
+                    "collision_sensor_defect": "Kollisionssensor defekt",
+                    "collision_sensor_error": "Fehler des Kollisionssensors",
+                    "collision_sensor_problem_front": "Problem mit dem Frontkollisionssensor",
+                    "collision_sensor_problem_rear": "Problem mit dem Heckkollisionssensor",
+                    "com_board_not_available": "Com-Board nicht verf\u00fcgbar",
+                    "communication_circuit_board_sw_must_be_updated": "Die Software der Kommunikationsplatine muss aktualisiert werden",
+                    "complex_working_area": "Komplexer Arbeitsbereich",
+                    "connection_changed": "Verbindung ge\u00e4ndert",
+                    "connection_not_changed": "Verbindung NICHT ge\u00e4ndert",
+                    "connectivity_problem": "Verbindungsproblem",
+                    "connectivity_settings_restored": "Verbindungseinstellungen wiederhergestellt",
+                    "cutting_disc_lost": "Schneidscheibe verloren",
+                    "cutting_drive_motor_1_defect": "Schneidantriebsmotor 1 defekt",
+                    "cutting_drive_motor_2_defect": "Schneidantriebsmotor 2 defekt",
+                    "cutting_drive_motor_3_defect": "Schneidantriebsmotor 3 defekt",
+                    "cutting_height_blocked": "Schnitth\u00f6he blockiert",
+                    "cutting_height_problem": "Schnitth\u00f6henproblem",
+                    "cutting_height_problem_curr": "Schnitth\u00f6henproblem, aktuell",
+                    "cutting_height_problem_dir": "Schnitth\u00f6henproblem, Richtung",
+                    "cutting_height_problem_drive": "Schnitth\u00f6henproblem, fahren",
+                    "cutting_motor_problem": "Problem mit dem Schneidmotor",
+                    "cutting_stopped_slope_too_steep": "Schneiden gestoppt \u2013 Neigung zu steil",
+                    "cutting_system_blocked": "Schneidsystem blockiert",
+                    "cutting_system_imbalance_warning": "Unwucht des Schneidsystems",
+                    "cutting_system_major_imbalance": "Gro\u00dfe Unwucht im Schneidsystem",
+                    "destination_blocked": "Ziel blockiert",
+                    "destination_not_reachable": "Ziel nicht erreichbar",
+                    "difficult_finding_home": "Schwierig, nachhause zu finden",
+                    "docking_sensor_defect": "Defekt des Andocksensors",
+                    "electronic_problem": "Elektronisches Problem",
+                    "empty_battery": "Leere Batterie",
+                    "epos_accessory_missing": "EPOS-Zubeh\u00f6r fehlt",
+                    "error": "Fehler",
+                    "error_at_power_up": "Fehler beim Einschalten",
+                    "fatal_error": "Schwerwiegender Fehler",
+                    "firmware_has_been_updated": "Firmware wurde aktualisiert",
+                    "folding_cutting_deck_sensor_defect": "Defekt am Sensor des klappbaren Schneidwerks",
+                    "folding_sensor_activated": "Klappsensor aktiviert",
+                    "geofence_problem": "Geofence-Problem",
+                    "gps_navigation_problem": "GPS-Navigationsproblem",
+                    "guide_1_not_found": "F\u00fchrung 1 nicht gefunden",
+                    "guide_2_not_found": "F\u00fchrung 2 nicht gefunden",
+                    "guide_3_not_found": "F\u00fchrung 3 nicht gefunden",
+                    "guide_calibration_accomplished": "Kalibrierung der F\u00fchrung abgeschlossen",
+                    "guide_calibration_failed": "Die Kalibrierung der F\u00fchrung ist fehlgeschlagen",
+                    "high_charging_power_loss": "Hohe Ladeverlustleistung",
+                    "high_internal_power_loss": "Hohe interne Verlustleistung",
+                    "high_internal_temperature": "Hohe Innentemperatur",
+                    "high_temperature_in_cutting_motor_center": "Hohe Temperatur im Schneidmotor, Mitte",
+                    "high_temperature_in_cutting_motor_left": "Hohe Temperatur im Schneidmotor, links",
+                    "high_temperature_in_cutting_motor_right": "Hohe Temperatur im Schneidmotor, rechts",
+                    "imbalanced_auxiliary_cutting_disc_detected": "Unwucht der Hilfsschneidscheibe erkannt",
+                    "internal_voltage_error": "Interner Spannungsfehler",
+                    "invalid_battery_combination_invalid_combination_of_different_battery_types": "Ung\u00fcltige Batteriekombination \u2013 Ung\u00fcltige Kombination verschiedener Batterietypen.",
+                    "invalid_software_configuration": "Ung\u00fcltige Softwarekonfiguration",
+                    "invalid_sub_device_combination": "Ung\u00fcltige Unterger\u00e4tekombination",
+                    "invalid_system_configuration": "Ung\u00fcltige Systemkonfiguration",
+                    "left_brush_motor_overloaded": "Linker B\u00fcrstenmotor \u00fcberlastet",
+                    "lift_sensor_defect": "Hubsensor defekt",
+                    "lifted": "Angehoben",
+                    "lifted_in_link_arm": "Im Verbindungsarm angehoben",
+                    "limited_cutting_height_range": "Eingeschr\u00e4nkter Schnitth\u00f6henbereich",
+                    "loop_sensor_defect": "Schleifensensor defekt",
+                    "loop_sensor_problem_front": "Problem mit dem vorderen Schleifensensor",
+                    "loop_sensor_problem_left": "Problem mit dem linken Schleifensensor",
+                    "loop_sensor_problem_rear": "Problem mit dem hinteren Schleifensensor",
+                    "loop_sensor_problem_right": "Problem mit dem rechten Schleifensensor",
+                    "low_battery": "Niedriger Batteriestand",
+                    "memory_circuit_problem": "Problem mit dem Speicherschaltkreis",
+                    "mower_installation_position_changed": "Aufstellposition des M\u00e4hers ge\u00e4ndert",
+                    "mower_lifted": "M\u00e4her angehoben",
+                    "mower_tilted": "M\u00e4her gekippt",
+                    "multiple_reference_stations_detected": "Es wurden mehrere Referenzstationen erkannt",
+                    "no_accurate_position_from_satellites": "Keine genaue Position von Satelliten",
+                    "no_charging_station_signal": "Kein Signal von der Ladestation",
+                    "no_confirmed_position": "Keine best\u00e4tigte Position",
+                    "no_correction_data_available": "Keine Korrekturdaten verf\u00fcgbar",
+                    "no_drive": "Kein Antrieb",
+                    "no_error": "Kein Fehler",
+                    "no_loop_signal": "Kein Schleifensignal",
+                    "no_power_in_charging_station": "Kein Strom in der Ladestation",
+                    "no_response_from_charger": "Keine Antwort vom Ladeger\u00e4t",
+                    "off": "Aus",
+                    "outside_working_area": "Au\u00dferhalb des Arbeitsbereichs",
+                    "partly_uncut_area": "Teilweise ungeschnittener Bereich",
+                    "pin_code_changed": "PIN-Code ge\u00e4ndert",
+                    "poor_signal_quality": "Schlechte Signalqualit\u00e4t",
+                    "poor_vision_performance": "Schlechte Kameraleistung",
+                    "radar_problem": "Radarproblem",
+                    "reference_station_communication_problem": "Kommunikationsproblem der Referenzstation",
+                    "right_brush_motor_overloaded": "Rechter B\u00fcrstenmotor \u00fcberlastet",
+                    "safety_function_faulty": "Sicherheitsfunktion fehlerhaft",
+                    "self_diagnostic_error": "Fehler bei Selbstdiagnose",
+                    "settings_restored": "Einstellungen wiederhergestellt",
+                    "sim_card_locked": "SIM-Karte gesperrt",
+                    "sim_card_not_found": "SIM-Karte nicht gefunden",
+                    "sim_card_requires_pin": "SIM-Karte erfordert PIN",
+                    "sitemap_changed": "Sitemap ge\u00e4ndert",
+                    "slipped_mower_has_slipped_situation_not_solved_with_moving_pattern": "Ausgerutscht \u2013 M\u00e4her ist ausgerutscht. Die Situation wurde mit dem Bewegungsmuster nicht gel\u00f6st",
+                    "slope_too_steep": "Neigung zu steil",
+                    "sms_could_not_be_sent": "SMS konnte nicht gesendet werden",
+                    "stop_button_problem": "Problem mit der STOP-Taste",
+                    "stopped": "Gestoppt",
+                    "stuck_in_charging_station": "Steckt in der Ladestation fest",
+                    "switch_cord_problem": "Problem mit dem Schaltkabel",
+                    "temporary_battery_problem": "Vor\u00fcbergehendes Batterieproblem",
+                    "tilt_sensor_problem": "Problem mit dem Neigungssensor",
+                    "too_high_discharge_current": "Entladestrom zu hoch",
+                    "too_high_internal_current": "Interner Strom zu hoch",
+                    "trapped": "Festgefahren",
+                    "ultrasonic_problem": "Ultraschallproblem",
+                    "ultrasonic_sensor_1_defect": "Ultraschallsensor 1 defekt",
+                    "ultrasonic_sensor_2_defect": "Ultraschallsensor 2 defekt",
+                    "ultrasonic_sensor_3_defect": "Ultraschallsensor 3 defekt",
+                    "ultrasonic_sensor_4_defect": "Ultraschallsensor 4 defekt",
+                    "unexpected_cutting_height_adj": "Unerwartete Schnitth\u00f6henverstellung",
+                    "unexpected_error": "Unerwarteter Fehler",
+                    "upside_down": "Steht auf dem Kopf",
+                    "vision_system_error": "Fehler im Kamerasystem",
+                    "vision_system_malfunction": "Fehlfunktion des Kamerasystems",
+                    "wait_power_up": "Einschalten abwarten",
+                    "wait_updating": "Update abwarten",
+                    "water_hose_found_in_working_area": "Wasserschlauch im Arbeitsbereich gefunden",
+                    "weak_gps_signal": "Schwaches GPS-Signal",
+                    "wheel_brush_motor_problem": "Problem mit Motor der Radb\u00fcrste",
+                    "wheel_drive_problem_left": "Problem mit dem linken Radantrieb",
+                    "wheel_drive_problem_rear_left": "Problem mit dem Hinterradantrieb links",
+                    "wheel_drive_problem_rear_right": "Problem mit dem Hinterradantrieb rechts",
+                    "wheel_drive_problem_right": "Problem mit dem rechten Radantrieb",
+                    "wheel_motor_blocked_left": "Linker Radmotor blockiert",
+                    "wheel_motor_blocked_rear_left": "Linker Hinterradmotor blockiert",
+                    "wheel_motor_blocked_rear_right": "Rechter Hinterradmotor blockiert",
+                    "wheel_motor_blocked_right": "Rechter Radmotor blockiert",
+                    "wheel_motor_overloaded_left": "Linker Radmotor \u00fcberlastet",
+                    "wheel_motor_overloaded_rear_left": "Linker Hinterradmotor \u00fcberlastet",
+                    "wheel_motor_overloaded_rear_right": "Rechter Hinterradmotor \u00fcberlastet",
+                    "wheel_motor_overloaded_right": "Rechter Radmotor \u00fcberlastet",
+                    "wi_fi_settings_changed": "WLAN-Einstellungen ge\u00e4ndert",
+                    "work_area_not_valid": "Arbeitsbereich ung\u00fcltig",
+                    "work_area_tampered": "Arbeitsbereich manipuliert",
+                    "wrong_loop_signal": "Falsches Schleifensignal",
+                    "wrong_pin_code": "Falscher PIN-Code",
+                    "zone_generator_problem": "Problem mit dem Zonengenerator"
+                }
+            },
+            "inactive_reason": {
+                "name": "Grund f\u00fcr Inaktivit\u00e4t",
+                "state": {
+                    "none": "Keine Inaktivit\u00e4t",
+                    "planning": "Planung",
+                    "searching_for_satellites": "Suche nach Satelliten"
+                }
+            },
+            "mode": {
+                "name": "Modus",
+                "state": {
+                    "demo": "Demo",
+                    "home": "In Ladestation",
+                    "main_area": "Hauptbereich",
+                    "poi": "Point of Interest",
+                    "secondary_area": "Sekund\u00e4rer Bereich"
+                }
+            },
+            "my_lawn_last_time_completed": {
+                "name": "Mein Rasen das letzte Mal abgeschlossen"
+            },
+            "my_lawn_progress": {
+                "name": "Mein Rasen-Fortschritt"
+            },
+            "next_start_timestamp": {
+                "name": "N\u00e4chster Start"
+            },
+            "number_of_charging_cycles": {
+                "name": "Anzahl der Ladezyklen"
+            },
+            "number_of_collisions": {
+                "name": "Anzahl der Kollisionen"
+            },
+            "remaining_charging_time": {
+                "name": "Verbleibende Ladezeit"
+            },
+            "restricted_reason": {
+                "name": "Grund f\u00fcr Einschr\u00e4nkung",
+                "state": {
+                    "all_work_areas_completed": "Alle Arbeitsbereiche fertiggestellt",
+                    "amazon_alexa": "Amazon Alexa",
+                    "daily_limit": "T\u00e4gliches Limit",
+                    "developer_portal": "Entwickler-Portal",
+                    "external": "Extern",
+                    "fota": "Firmware-Update Over-the-Air l\u00e4uft",
+                    "frost": "Frost",
+                    "gardena_smart_system": "Gardena Smart System",
+                    "google_assistant": "Google Assistant",
+                    "home_assistant": "Home Assistant",
+                    "ifttt": "IFTTT",
+                    "ifttt_applets": "IFTTT-Applets",
+                    "ifttt_calendar_connection": "IFTTT-Kalenderverbindung",
+                    "none": "Keine Einschr\u00e4nkungen",
+                    "not_applicable": "Nicht anwendbar",
+                    "park_override": "Park\u00fcbersteuerung",
+                    "sensor": "Wetter-Timer",
+                    "smart_routine": "Generische intelligente Routine",
+                    "smart_routine_frost_guard": "Frostschutz",
+                    "smart_routine_rain_guard": "Regenschutz",
+                    "smart_routine_wildlife_protection": "Wildtierschutz",
+                    "week_schedule": "Wochenplan"
+                }
+            },
+            "total_charging_time": {
+                "name": "Gesamtladezeit"
+            },
+            "total_cutting_time": {
+                "name": "Gesamtschnittzeit"
+            },
+            "total_drive_distance": {
+                "name": "Gesamtfahrstrecke"
+            },
+            "total_running_time": {
+                "name": "Gesamtlaufzeit"
+            },
+            "total_searching_time": {
+                "name": "Gesamtsuchzeit"
+            },
+            "uptime": {
+                "name": "Betriebszeit"
+            },
+            "work_area": {
+                "name": "Arbeitsbereich",
+                "state": {
+                    "my_lawn": "Mein Rasen",
+                    "no_work_area_active": "Kein Arbeitsbereich aktiv"
+                },
+                "state_attributes": {
+                    "work_area_id_assignment": {
+                        "name": "Zuordnung Arbeitsbereich-ID"
+                    }
+                }
+            },
+            "work_area_last_time_completed": {
+                "name": "{work_area} letztes Mal abgeschlossen"
+            },
+            "work_area_progress": {
+                "name": "{work_area} Fortschritt"
+            }
+        },
+        "switch": {
+            "enable_schedule": {
+                "name": "Zeitplan aktivieren"
+            },
+            "my_lawn_work_area": {
+                "name": "Mein Rasen"
+            },
+            "stay_out_zones": {
+                "name": "Vermeide {stay_out_zone}"
+            }
+        }
+    },
+    "exceptions": {
+        "command_send_failed": {
+            "message": "Fehler beim Senden des Befehls: {exception}"
+        },
+        "work_area_not_existing": {
+            "message": "Der ausgew\u00e4hlte Arbeitsbereich existiert nicht."
+        },
+        "work_areas_not_supported": {
+            "message": "Dieser M\u00e4her unterst\u00fctzt keine Arbeitsbereiche."
+        }
+    },
+    "selector": {
+        "override_modes": {
+            "options": {
+                "mow": "M\u00e4hen",
+                "park": "Parken"
+            }
+        }
+    },
+    "services": {
+        "override_schedule": {
+            "description": "L\u00e4sst den M\u00e4her f\u00fcr eine bestimmte Dauer entweder m\u00e4hen oder parken, wobei alle Zeitpl\u00e4ne au\u00dfer Kraft gesetzt werden.",
+            "fields": {
+                "duration": {
+                    "description": "Minimum: 1 Minute, Maximum: 42 Tage.",
+                    "name": "Dauer"
+                },
+                "override_mode": {
+                    "description": "Mit welcher Aktion der Zeitplan au\u00dfer Kraft gesetzt werden soll.",
+                    "name": "Modus"
+                }
+            },
+            "name": "Zeitplan \u00fcbergehen"
+        },
+        "override_schedule_work_area": {
+            "description": "L\u00e4sst den M\u00e4her f\u00fcr eine bestimmte Dauer in einem angegebenen Arbeitsbereich m\u00e4hen, wobei alle Zeitpl\u00e4ne au\u00dfer Kraft gesetzt werden.",
+            "fields": {
+                "duration": {
+                    "description": "Minimum: 1 Minute, Maximum: 42 Tage.",
+                    "name": "Dauer"
+                },
+                "work_area_id": {
+                    "description": "In welchem Arbeitsbereich der M\u00e4her m\u00e4hen soll.",
+                    "name": "Arbeitsbereich-ID"
+                }
+            },
+            "name": "Zeitplan in Arbeitsbereich \u00fcbergehen"
+        }
+    }
+}

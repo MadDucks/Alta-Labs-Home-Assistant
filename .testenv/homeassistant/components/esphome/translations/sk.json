@@ -1,0 +1,236 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Zariadenie u\u017e je nakonfigurovan\u00e9",
+            "already_configured_detailed": "Zariadenie `{name}` s adresou MAC `{mac}` je u\u017e nakonfigurovan\u00e9 ako `{title}`.",
+            "already_configured_updates": "Zariadenie `{name}` s adresou MAC `{mac}` je u\u017e nakonfigurovan\u00e9 ako `{title}`; existuj\u00faca konfigur\u00e1cia sa aktualizuje pomocou overen\u00fdch \u00fadajov.",
+            "mdns_missing_mac": "Ch\u00fdbaj\u00faca adresa MAC vo vlastnostiach mDNS.",
+            "mqtt_missing_api": "Ch\u00fdbaj\u00faci port API vo vlastnostiach MQTT.",
+            "mqtt_missing_ip": "Ch\u00fdbaj\u00faca IP adresa vo vlastnostiach MQTT.",
+            "mqtt_missing_mac": "Ch\u00fdbaj\u00faca adresa MAC vo vlastnostiach MQTT.",
+            "mqtt_missing_payload": "Ch\u00fdbaj\u00face u\u017eito\u010dn\u00e9 za\u0165a\u017eenie MQTT.",
+            "name_conflict_migrated": "Konfigur\u00e1cia pre `{name}` bola prenesen\u00e1 na nov\u00e9 zariadenie s MAC adresou `{mac}` z `{existing_mac}`.",
+            "reauth_unique_id_changed": "**Overenie `{name}` bolo preru\u0161en\u00e9**, preto\u017ee adresa `{host}` ukazuje na in\u00e9 zariadenie: `{unexpected_device_name}` (MAC: `{unexpected_mac}`) namiesto o\u010dak\u00e1van\u00e9ho (MAC: `{expected_mac}`).",
+            "reconfigure_already_configured": "Zariadenie `{name}` s adresou MAC `{mac}` je u\u017e nakonfigurovan\u00e9 ako `{title}`. Rekonfigur\u00e1cia bola preru\u0161en\u00e1, preto\u017ee sa zd\u00e1, \u017ee nov\u00e1 konfigur\u00e1cia sa vz\u0165ahuje na in\u00e9 zariadenie.",
+            "reconfigure_name_conflict": "**Rekonfigur\u00e1cia `{name}` bola preru\u0161en\u00e1**, preto\u017ee adresa `{host}` ukazuje na zariadenie s n\u00e1zvom `{name}` (MAC: `{expected_mac}`), ktor\u00e9 sa u\u017e pou\u017e\u00edva v inej konfigura\u010dnej polo\u017eke: `{existing_title}`.",
+            "reconfigure_unique_id_changed": "**Nastavenie `{name}` bolo preru\u0161en\u00e9**, preto\u017ee adresa `{host}` ukazuje na in\u00e9 zariadenie: `{unexpected_device_name}` (MAC: `{unexpected_mac}`) namiesto o\u010dak\u00e1van\u00e9ho (MAC: `{expected_mac}`).",
+            "service_received": "Akcia prijat\u00e1"
+        },
+        "error": {
+            "connection_error": "Nie je mo\u017en\u00e9 sa pripoji\u0165 k zariadeniu ESPHome. Uistite sa, \u017ee konfigur\u00e1cia YAML zariadenia obsahuje \u010das\u0165 `api`.",
+            "invalid_auth": "Neplatn\u00e9 overenie",
+            "invalid_psk": "\u0160ifrovac\u00ed k\u013e\u00fa\u010d je neplatn\u00fd. Uistite sa, \u017ee sa zhoduje s hodnotou v konfigur\u00e1cii YAML zariadenia v \u010dasti `api -> encryption -> key`.",
+            "provisioning_closed": "Zariadenie ESPHome zatvorilo okno nastavenia a u\u017e neprij\u00edma nov\u00e9 pripojenia. Vypnite a znova zapnite zariadenie a sk\u00faste to znova.",
+            "requires_encryption_key": "Zariadenie ESPHome vy\u017eaduje \u0161ifrovac\u00ed k\u013e\u00fa\u010d. Zadajte k\u013e\u00fa\u010d definovan\u00fd v konfigur\u00e1cii YAML zariadenia v \u010dasti `api -> encryption -> key`.",
+            "resolve_error": "Nie je mo\u017en\u00e9 ur\u010di\u0165 adresu zariadenia ESPHome. Ak tento probl\u00e9m pretrv\u00e1va, zv\u00e1\u017ete nastavenie statickej IP adresy."
+        },
+        "flow_title": "{name}",
+        "step": {
+            "authenticate": {
+                "data": {
+                    "password": "Heslo"
+                },
+                "data_description": {
+                    "password": "Hesl\u00e1 s\u00fa zastaran\u00e9 a bud\u00fa odstr\u00e1nen\u00e9 v niektorej z bud\u00facich verzi\u00ed. Aktualizujte konfigur\u00e1ciu YAML zariadenia ESPHome tak, aby namiesto neho pou\u017e\u00edvala \u0161ifrovac\u00ed k\u013e\u00fa\u010d."
+                },
+                "description": "Zadajte heslo, ktor\u00e9 ste nastavili v konfigur\u00e1cii YAML zariadenia ESPHome pre `{name}`."
+            },
+            "discovery_confirm": {
+                "description": "Chcete prida\u0165 zariadenie `{name}` do Home Assistant?",
+                "title": "Objavil zariadenie ESPHome"
+            },
+            "encryption_key": {
+                "data": {
+                    "noise_psk": "\u0160ifrovac\u00ed k\u013e\u00fa\u010d"
+                },
+                "data_description": {
+                    "noise_psk": "\u0160ifrovac\u00ed k\u013e\u00fa\u010d sa pou\u017e\u00edva na \u0161ifrovanie spojenia medzi Home Assistant a zariaden\u00edm ESPHome. N\u00e1jdete ho v \u010dasti api: konfigur\u00e1cie YAML zariadenia ESPHome."
+                },
+                "description": "Zadajte \u0161ifrovac\u00ed k\u013e\u00fa\u010d pre `{name}`. N\u00e1jdete ho v ESPHome Dashboard alebo v konfigur\u00e1cii YAML zariadenia ESPHome."
+            },
+            "name_conflict": {
+                "description": "**N\u00e1zov `{name}` u\u017e pou\u017e\u00edva in\u00e9 zariadenie: {existing_title} (adresa MAC: `{existing_mac}`)** Ak chcete pokra\u010dova\u0165, vyberte jednu z nasleduj\u00facich mo\u017enost\u00ed: **Migrova\u0165 konfigur\u00e1ciu do nov\u00e9ho zariadenia:** Ak ide o nahradenie, prevezmite existuj\u00face nastavenia do nov\u00e9ho zariadenia (`{mac}`). **Prep\u00edsa\u0165 existuj\u00facu konfigur\u00e1ciu:** Ak nejde o nahradenie, odstr\u00e1\u0148te star\u00fa konfigur\u00e1ciu pre `{existing_mac}` a namiesto nej pou\u017eite nov\u00e9 zariadenie.",
+                "menu_options": {
+                    "name_conflict_migrate": "Migr\u00e1cia konfigur\u00e1cie do nov\u00e9ho zariadenia",
+                    "name_conflict_overwrite": "Prep\u00edsa\u0165 existuj\u00facu konfigur\u00e1ciu"
+                },
+                "title": "Konflikt n\u00e1zvov"
+            },
+            "reauth_confirm": {
+                "data": {
+                    "noise_psk": "\u0160ifrovac\u00ed k\u013e\u00fa\u010d"
+                },
+                "data_description": {
+                    "noise_psk": "\u0160ifrovac\u00ed k\u013e\u00fa\u010d sa pou\u017e\u00edva na \u0161ifrovanie spojenia medzi Home Assistant a zariaden\u00edm ESPHome. N\u00e1jdete ho v \u010dasti api: konfigur\u00e1cie YAML zariadenia ESPHome."
+                },
+                "description": "Zariadenie ESPHome `{name}` povolilo transportn\u00e9 \u0161ifrovanie alebo zmenilo \u0161ifrovac\u00ed k\u013e\u00fa\u010d. Zadajte aktualizovan\u00fd k\u013e\u00fa\u010d. N\u00e1jdete ho v ESPHome Dashboard alebo v konfigur\u00e1cii YAML zariadenia ESPHome."
+            },
+            "reauth_encryption_removed_confirm": {
+                "description": "Zariadenie ESPHome `{name}` zak\u00e1zalo transportn\u00e9 \u0161ifrovanie. Potvr\u010fte, \u017ee chcete odstr\u00e1ni\u0165 \u0161ifrovac\u00ed k\u013e\u00fa\u010d a povoli\u0165 ne\u0161ifrovan\u00e9 spojenia."
+            },
+            "user": {
+                "data": {
+                    "host": "Hostite\u013e",
+                    "port": "Port"
+                },
+                "data_description": {
+                    "host": "IP adresa alebo n\u00e1zov hostite\u013ea zariadenia ESPHome",
+                    "port": "Port, na ktorom je spusten\u00e9 nat\u00edvne API"
+                },
+                "description": "Zadajte nastavenia pripojenia zariadenia ESPHome."
+            }
+        }
+    },
+    "entity": {
+        "assist_satellite": {
+            "assist_satellite": {
+                "name": "Asisten\u010dn\u00fd satelit"
+            }
+        },
+        "climate": {
+            "climate": {
+                "state_attributes": {
+                    "fan_mode": {
+                        "state": {
+                            "quiet": "Tich\u00fd"
+                        }
+                    }
+                }
+            }
+        },
+        "select": {
+            "pipeline": {
+                "name": "Assistant",
+                "state": {
+                    "preferred": "Preferovan\u00e9"
+                }
+            },
+            "pipeline_n": {
+                "name": "Assistant {index}",
+                "state": {
+                    "preferred": "Preferovan\u00e9"
+                }
+            },
+            "vad_sensitivity": {
+                "name": "Ukon\u010den\u00e1 detekcia hovorenia",
+                "state": {
+                    "aggressive": "Agres\u00edvne",
+                    "default": "Predvolen\u00fd",
+                    "relaxed": "Uvo\u013enen\u00e9"
+                }
+            },
+            "wake_word": {
+                "name": "Slovo prebudenia",
+                "state": {
+                    "no_wake_word": "\u017diadne slovo na prebudenie",
+                    "okay_nabu": "Okay Nabu"
+                }
+            },
+            "wake_word_n": {
+                "name": "Slovo prebudenia {index}",
+                "state": {
+                    "no_wake_word": "\u017diadne slovo na prebudenie",
+                    "okay_nabu": "Okay Nabu"
+                }
+            }
+        }
+    },
+    "exceptions": {
+        "action_call_failed": {
+            "message": "Nepodarilo sa vykona\u0165 volanie akcie {call_name} na str\u00e1nke {device_name}: {error}"
+        },
+        "action_call_timeout": {
+            "message": "\u010casov\u00fd limit \u010dakania na odpove\u010f z ak\u010dn\u00e9ho volania {call_name} on {device_name}"
+        },
+        "enqueue_mode_not_supported": {
+            "message": "Re\u017eim zaradenia do frontu {enqueue} nie je podporovan\u00e9."
+        },
+        "error_communicating_with_device": {
+            "message": "Chyba pri komunik\u00e1cii so zariaden\u00edm {device_name}: {error}"
+        },
+        "error_compiling": {
+            "message": "Chyba pri kompil\u00e1cii {configuration}. Pre viac inform\u00e1ci\u00ed sk\u00faste znova pracova\u0165 s ovl\u00e1dac\u00edm panelom ESPHome."
+        },
+        "error_uploading": {
+            "message": "Chyba po\u010das OTA (Over-The-Air) aktualiz\u00e1cie {configuration}. \u010eal\u0161ie inform\u00e1cie sk\u00faste znova zobrazi\u0165 na ovl\u00e1dacom paneli ESPHome."
+        },
+        "ota_in_progress": {
+            "message": "Aktualiz\u00e1cia OTA (Over-The-Air) pre {configuration} u\u017e prebieha."
+        },
+        "repeat_mode_not_supported": {
+            "message": "Re\u017eim opakovania {repeat_mode} nie je podporovan\u00e9."
+        }
+    },
+    "issues": {
+        "api_password_deprecated": {
+            "description": "Heslo API pre ESPHome je zastaran\u00e9 a namiesto neho sa odpor\u00fa\u010da pou\u017ei\u0165 \u0161ifrovac\u00ed k\u013e\u00fa\u010d API. \n\n Ak chcete vyrie\u0161i\u0165 tento probl\u00e9m, odstr\u00e1\u0148te heslo API a pridajte \u0161ifrovac\u00ed k\u013e\u00fa\u010d do zariadenia ESPHome.",
+            "title": "Heslo API zastaran\u00e9 pre {name}"
+        },
+        "assist_in_progress_deprecated": {
+            "fix_flow": {
+                "step": {
+                    "confirm_disable_entity": {
+                        "description": "Bin\u00e1rny sn\u00edma\u010d {integration_name} v priebehu `{entity_id}` je zastaran\u00fd.\n\nPremigrujte svoju konfigur\u00e1ciu na pou\u017e\u00edvanie zodpovedaj\u00facej entity `{assist_satellite_domain}` a potom kliknite na tla\u010didlo SUBMIT, aby ste deaktivovali bin\u00e1rny sn\u00edma\u010d prebiehaj\u00faceho procesu a odstr\u00e1nili tento probl\u00e9m."
+                    }
+                }
+            },
+            "title": "{integration_name} asistova\u0165 v priebehu bin\u00e1rne sn\u00edma\u010de s\u00fa zastaran\u00e9"
+        },
+        "ble_firmware_outdated": {
+            "description": "ESPHome {version} zav\u00e1dza spracovanie udalost\u00ed s ve\u013emi n\u00edzkou latenciou, \u010d\u00edm zni\u017euje oneskorenie udalost\u00ed BLE z 0-16 milisek\u00fand na pribli\u017ene 12 mikrosek\u00fand. T\u00fdm sa vyrie\u0161ia probl\u00e9my so stabilitou pri p\u00e1rovan\u00ed, prip\u00e1jan\u00ed alebo ru\u010dnej komunik\u00e1cii so zariadeniami, ktor\u00e9 vy\u017eaduj\u00fa n\u00edzku latenciu, a oper\u00e1cie Bluetooth proxy sa vyrovnaj\u00fa miestnym adapt\u00e9rom alebo ich prekon\u00e1vaj\u00fa. D\u00f4razne odpor\u00fa\u010dame aktualizova\u0165 str\u00e1nku {name} , aby ste mohli vyu\u017ei\u0165 tieto vylep\u0161enia.",
+            "title": "Aktualizujte {name} pomocou ESPHome {version} alebo nov\u0161ieho"
+        },
+        "device_conflict": {
+            "fix_flow": {
+                "step": {
+                    "init": {
+                        "description": "**Zariadenie `{name}` (`{model}`) na `{ip}` nahl\u00e1silo zmenu adresy MAC z `{stored_mac}` na `{mac}`.** \n\nAk m\u00e1te viacero zariaden\u00ed s rovnak\u00fdm n\u00e1zvom, premenujte alebo odstr\u00e1\u0148te zariadenie s adresou MAC `{mac}`, aby ste predi\u0161li konfliktom. \n\nAk ide o v\u00fdmenu hardv\u00e9ru, potvr\u010fte, \u017ee chcete migrova\u0165 konfigur\u00e1ciu Home Assistant na nov\u00e9 zariadenie s adresou MAC `{mac}`.",
+                        "menu_options": {
+                            "manual": "Odstr\u00e1nenie alebo premenovanie zariadenia",
+                            "migrate": "Migr\u00e1cia konfigur\u00e1cie do nov\u00e9ho zariadenia"
+                        },
+                        "title": "Konflikt zariaden\u00ed pre {name}"
+                    },
+                    "manual": {
+                        "description": "Konflikt vyrie\u0161ite tak, \u017ee zariadenie s adresou MAC `{mac}` odstr\u00e1nite zo siete a re\u0161tartujete zariadenie s adresou MAC `{stored_mac}`, alebo zariadenie s adresou MAC `{mac}` preflashujte s pou\u017eit\u00edm in\u00e9ho n\u00e1zvu ako `{name}`. Po dokon\u010den\u00ed znova odo\u0161lite.",
+                        "title": "Odstr\u00e1nenie alebo premenovanie zariadenia {name}"
+                    },
+                    "migrate": {
+                        "description": "Ste si ist\u00ed, \u017ee chcete migrova\u0165 konfigur\u00e1ciu Home Assistant pre `{name}` (`{model}`) na `{ip}` z `{stored_mac}` na `{mac}`?",
+                        "title": "Potvrdenie v\u00fdmeny zariadenia pre {name}"
+                    }
+                }
+            },
+            "title": "Konflikt zariadenia pre {name}"
+        },
+        "service_calls_not_allowed": {
+            "description": "Zariadenie ESPHome sa pok\u00fasilo vykona\u0165 akciu Home Assistant, ale t\u00e1to funkcia nie je povolen\u00e1.\n\nAk tomuto zariadeniu d\u00f4verujete a chcete mu povoli\u0165 vykon\u00e1vanie akcie Home Assistant, m\u00f4\u017eete t\u00fato funkciu povoli\u0165 v toku mo\u017enost\u00ed.",
+            "title": "{name} nie je povolen\u00e9 vykon\u00e1va\u0165 \u010dinnosti Home Assistant"
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "allow_service_calls": "Povo\u013ete zariadeniu vykon\u00e1va\u0165 \u010dinnosti Home Assistant.",
+                    "bluetooth_scanning_mode": "Re\u017eim skenovania Bluetooth",
+                    "subscribe_logs": "Prihl\u00e1si\u0165 sa k odberu protokolov zo zariadenia."
+                },
+                "data_description": {
+                    "allow_service_calls": "Ke\u010f je t\u00e1to funkcia povolen\u00e1, zariadenia ESPHome m\u00f4\u017eu vykon\u00e1va\u0165 akcie Home Assistant alebo odosiela\u0165 udalosti. T\u00fato funkciu povo\u013ete len vtedy, ak zariadeniu d\u00f4verujete.",
+                    "bluetooth_scanning_mode": "Pre v\u00e4\u010d\u0161inu nastaven\u00ed sa odpor\u00fa\u010da automatick\u00fd re\u017eim. \u0160etr\u00ed bat\u00e9riu zariaden\u00ed Bluetooth a z\u00e1rove\u0148 r\u00fdchlo zachyt\u00e1va nov\u00e9 zariadenia a aktualiz\u00e1cie.",
+                    "subscribe_logs": "Ak je t\u00e1to funkcia povolen\u00e1, zariadenie bude odosiela\u0165 protokoly do Home Assistant a vy si ich m\u00f4\u017eete prezera\u0165 na paneli protokolov."
+                }
+            }
+        }
+    },
+    "selector": {
+        "bluetooth_scanning_mode": {
+            "options": {
+                "active": "Akt\u00edvne (vyu\u017e\u00edva viac bat\u00e9rie zariadenia, najr\u00fdchlej\u0161ie aktualiz\u00e1cie)",
+                "auto": "Auto (odpor\u00fa\u010dan\u00e9, \u0161etr\u00ed bat\u00e9riu zariadenia)",
+                "passive": "Pas\u00edvne (najni\u017e\u0161ia spotreba bat\u00e9rie zariadenia, niektor\u00e9 \u00fadaje m\u00f4\u017eu ch\u00fdba\u0165)"
+            }
+        }
+    }
+}

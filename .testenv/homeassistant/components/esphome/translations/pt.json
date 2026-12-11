@@ -1,0 +1,236 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "O dispositivo j\u00e1 est\u00e1 configurado",
+            "already_configured_detailed": "Um dispositivo `{name}`, com endere\u00e7o MAC `{mac}` j\u00e1 est\u00e1 configurado como `{title}`.",
+            "already_configured_updates": "Um dispositivo `{name}`, com endere\u00e7o MAC `{mac}` j\u00e1 est\u00e1 configurado como `{title}`; a configura\u00e7\u00e3o existente ser\u00e1 atualizada com os dados validados.",
+            "mdns_missing_mac": "Endere\u00e7o MAC ausente nas propriedades mDNS.",
+            "mqtt_missing_api": "Falta a porta da API nas propriedades MQTT.",
+            "mqtt_missing_ip": "Falta o endere\u00e7o IP nas propriedades MQTT.",
+            "mqtt_missing_mac": "Falta o endere\u00e7o MAC nas propriedades MQTT.",
+            "mqtt_missing_payload": "Falta o payload MQTT.",
+            "name_conflict_migrated": "A configura\u00e7\u00e3o de `{name}` foi migrada para um novo dispositivo com endere\u00e7o MAC `{mac}` a partir de `{existing_mac}`.",
+            "reauth_unique_id_changed": "**A reautentica\u00e7\u00e3o de `{name}` foi abortada** porque o endere\u00e7o `{host}` aponta para um dispositivo diferente: `{unexpected_device_name}` (MAC: `{unexpected_mac}`) em vez do dispositivo esperado (MAC: `{expected_mac}`).",
+            "reconfigure_already_configured": "Um dispositivo `{name}` com endere\u00e7o MAC `{mac}` j\u00e1 est\u00e1 configurado como `{title}`. A reconfigura\u00e7\u00e3o foi abortada porque a nova configura\u00e7\u00e3o parece referir-se a um dispositivo diferente.",
+            "reconfigure_name_conflict": "**A reconfigura\u00e7\u00e3o de `{name}` foi abortada** porque o endere\u00e7o `{host}` aponta para um dispositivo chamado `{name}` (MAC: `{expected_mac}`), que j\u00e1 est\u00e1 a ser utilizado por outra entrada de configura\u00e7\u00e3o: `{existing_title}`.",
+            "reconfigure_unique_id_changed": "**A reconfigura\u00e7\u00e3o de `{name}` foi abortada** porque o endere\u00e7o `{host}` aponta para um dispositivo diferente: `{unexpected_device_name}` (MAC: `{unexpected_mac}`) em vez do dispositivo esperado (MAC: `{expected_mac}`).",
+            "service_received": "A\u00e7\u00e3o recebida"
+        },
+        "error": {
+            "connection_error": "N\u00e3o foi poss\u00edvel estabelecer liga\u00e7\u00e3o ao dispositivo ESPHome. Certifique-se de que a configura\u00e7\u00e3o YAML do dispositivo inclui uma sec\u00e7\u00e3o `api`.",
+            "invalid_auth": "Autentica\u00e7\u00e3o inv\u00e1lida",
+            "invalid_psk": "A chave de encripta\u00e7\u00e3o \u00e9 inv\u00e1lida. Certifique-se de que corresponde ao valor na configura\u00e7\u00e3o YAML do dispositivo em `api -> encryption -> key`.",
+            "provisioning_closed": "O dispositivo ESPHome fechou a janela de configura\u00e7\u00e3o e j\u00e1 n\u00e3o aceita novas liga\u00e7\u00f5es. Desligue e volte a ligar o dispositivo e, em seguida, tente novamente.",
+            "requires_encryption_key": "O dispositivo ESPHome requer uma chave de encripta\u00e7\u00e3o. Introduza a chave definida na configura\u00e7\u00e3o YAML do dispositivo em `api -> encripta\u00e7\u00e3o -> chave`.",
+            "resolve_error": "N\u00e3o \u00e9 poss\u00edvel resolver o endere\u00e7o do dispositivo ESPHome. Se este problema persistir, considere a possibilidade de definir um endere\u00e7o IP est\u00e1tico."
+        },
+        "flow_title": "{name}",
+        "step": {
+            "authenticate": {
+                "data": {
+                    "password": "Palavra-passe"
+                },
+                "data_description": {
+                    "password": "As palavras-passe est\u00e3o obsoletas e ser\u00e3o removidas numa vers\u00e3o futura. Em alternativa, atualize a configura\u00e7\u00e3o YAML do seu dispositivo ESPHome para utilizar uma chave criptogr\u00e1fica."
+                },
+                "description": "Por favor, insira a palavra-passe que colocou na configura\u00e7\u00e3o YAML do dispositivo {name}."
+            },
+            "discovery_confirm": {
+                "description": "Deseja adicionar o dispositivo `{name}` ao Home Assistant?",
+                "title": "Descoberto dispositivo ESPHome"
+            },
+            "encryption_key": {
+                "data": {
+                    "noise_psk": "Chave de encripta\u00e7\u00e3o"
+                },
+                "data_description": {
+                    "noise_psk": "A chave criptogr\u00e1fica \u00e9 utilizada para encriptar a liga\u00e7\u00e3o entre o Home Assistant e o dispositivo ESPHome. Pode encontr\u00e1-la na sec\u00e7\u00e3o api: da configura\u00e7\u00e3o YAML do seu dispositivo ESPHome."
+                },
+                "description": "Por favor, introduza a chave criptogr\u00e1fica para `{name}`. Pode encontr\u00e1-la no painel de controlo do ESPHome ou na configura\u00e7\u00e3o YAML do seu dispositivo ESPHome."
+            },
+            "name_conflict": {
+                "description": "**O nome `{name}` j\u00e1 est\u00e1 a ser utilizado por outro dispositivo: {existing_title} (endere\u00e7o MAC: `{existing_mac}`)**\n\nPara continuar, escolha uma das seguintes op\u00e7\u00f5es:\n\n**Migrar a configura\u00e7\u00e3o para o novo dispositivo:** Se se tratar de uma substitui\u00e7\u00e3o, migrar as defini\u00e7\u00f5es existentes para o novo dispositivo (`{mac}`). **Substituir a configura\u00e7\u00e3o existente:** Se n\u00e3o se tratar de uma substitui\u00e7\u00e3o, eliminar a configura\u00e7\u00e3o antiga para `{existing_mac}` e utilizar o novo dispositivo.",
+                "menu_options": {
+                    "name_conflict_migrate": "Migrar a configura\u00e7\u00e3o para o novo dispositivo",
+                    "name_conflict_overwrite": "Substituir a configura\u00e7\u00e3o existente"
+                },
+                "title": "Conflito de nomes"
+            },
+            "reauth_confirm": {
+                "data": {
+                    "noise_psk": "Chave de encripta\u00e7\u00e3o"
+                },
+                "data_description": {
+                    "noise_psk": "A chave criptogr\u00e1fica \u00e9 utilizada para encriptar a liga\u00e7\u00e3o entre o Home Assistant e o dispositivo ESPHome. Pode encontr\u00e1-la na sec\u00e7\u00e3o api: da configura\u00e7\u00e3o YAML do seu dispositivo ESPHome."
+                },
+                "description": "O dispositivo ESPHome `{name}` ativou a encripta\u00e7\u00e3o de transporte ou alterou a chave criptogr\u00e1fica. Introduza a chave atualizada. Pode encontr\u00e1-la no painel de controlo do ESPHome ou na configura\u00e7\u00e3o YAML do seu dispositivo ESPHome."
+            },
+            "reauth_encryption_removed_confirm": {
+                "description": "O dispositivo ESPHome `{name}` desativou a encripta\u00e7\u00e3o de transporte. Confirme que pretende remover a chave criptogr\u00e1fica e permitir liga\u00e7\u00f5es n\u00e3o encriptadas."
+            },
+            "user": {
+                "data": {
+                    "host": "Anfitri\u00e3o",
+                    "port": "Porta"
+                },
+                "data_description": {
+                    "host": "Endere\u00e7o IP ou nome do anfitri\u00e3o do dispositivo ESPHome",
+                    "port": "Porta em que a API nativa est\u00e1 a ser executada"
+                },
+                "description": "Por favor, insira as configura\u00e7\u00f5es de liga\u00e7\u00e3o ao seu dispositivo ESPHome."
+            }
+        }
+    },
+    "entity": {
+        "assist_satellite": {
+            "assist_satellite": {
+                "name": "Sat\u00e9lite do Assist"
+            }
+        },
+        "climate": {
+            "climate": {
+                "state_attributes": {
+                    "fan_mode": {
+                        "state": {
+                            "quiet": "Sil\u00eancio"
+                        }
+                    }
+                }
+            }
+        },
+        "select": {
+            "pipeline": {
+                "name": "Assistente",
+                "state": {
+                    "preferred": "Preferencial"
+                }
+            },
+            "pipeline_n": {
+                "name": "Assistente{index}",
+                "state": {
+                    "preferred": "Preferencial"
+                }
+            },
+            "vad_sensitivity": {
+                "name": "Dete\u00e7\u00e3o de fim de fala",
+                "state": {
+                    "aggressive": "Agressivo",
+                    "default": "Predefinido",
+                    "relaxed": "Relaxado"
+                }
+            },
+            "wake_word": {
+                "name": "Palavra de despertar",
+                "state": {
+                    "no_wake_word": "Nenhuma palavra de ativa\u00e7\u00e3o",
+                    "okay_nabu": "Okay Nabu"
+                }
+            },
+            "wake_word_n": {
+                "name": "Palavra de despertar {index}",
+                "state": {
+                    "no_wake_word": "Nenhuma palavra de ativa\u00e7\u00e3o",
+                    "okay_nabu": "Okay Nabu"
+                }
+            }
+        }
+    },
+    "exceptions": {
+        "action_call_failed": {
+            "message": "Falha na execu\u00e7\u00e3o da chamada de a\u00e7\u00e3o {call_name} em {device_name}: {error}"
+        },
+        "action_call_timeout": {
+            "message": "Tempo de espera pela resposta da chamada de a\u00e7\u00e3o {call_name} on {device_name}"
+        },
+        "enqueue_mode_not_supported": {
+            "message": "O modo de fila {enqueue} n\u00e3o \u00e9 suportado."
+        },
+        "error_communicating_with_device": {
+            "message": "Erro de comunica\u00e7\u00e3o com o dispositivo {device_name}: {error}"
+        },
+        "error_compiling": {
+            "message": "Erro ao compilar {configuration}. Tente novamente no painel de controlo do ESPHome para obter mais informa\u00e7\u00f5es."
+        },
+        "error_uploading": {
+            "message": "Erro durante a atualiza\u00e7\u00e3o OTA (Over-The-Air) de {configuration}. Tente novamente no painel de controlo ESPHome para obter mais informa\u00e7\u00f5es."
+        },
+        "ota_in_progress": {
+            "message": "J\u00e1 est\u00e1 em curso uma atualiza\u00e7\u00e3o OTA (Over-The-Air) para {configuration}."
+        },
+        "repeat_mode_not_supported": {
+            "message": "O modo de repeti\u00e7\u00e3o {repeat_mode} n\u00e3o \u00e9 suportado."
+        }
+    },
+    "issues": {
+        "api_password_deprecated": {
+            "description": "A palavra-passe da API para ESPHome est\u00e1 desatualizada e \u00e9 recomendada a utiliza\u00e7\u00e3o de uma chave encriptada da API.  \n\nRemova a palavra-passe da API e adicione uma chave encriptada ao seu dispositivo ESPHome para resolver este problema.",
+            "title": "Palavra-passe da API obsoleta em {name}"
+        },
+        "assist_in_progress_deprecated": {
+            "fix_flow": {
+                "step": {
+                    "confirm_disable_entity": {
+                        "description": "O sensor bin\u00e1rio \u00ab {integration_name} \u00bb em curso `{entity_id}` est\u00e1 obsoleto.\n\nMigre a sua configura\u00e7\u00e3o para utilizar a entidade correspondente `{assist_satellite_domain}` e, em seguida, selecione **Enviar** para desativar o sensor bin\u00e1rio em curso e resolver este problema."
+                    }
+                }
+            },
+            "title": "{integration_name} em curso os sensores bin\u00e1rios est\u00e3o obsoletos"
+        },
+        "ble_firmware_outdated": {
+            "description": "O ESPHome {version} introduz o processamento de eventos de lat\u00eancia ultra-baixa, reduzindo os atrasos de eventos BLE de 0-16 milissegundos para aproximadamente 12 microssegundos. Isto resolve problemas de estabilidade ao emparelhar, ligar ou fazer handshaking com dispositivos que requerem baixa lat\u00eancia, e faz com que as opera\u00e7\u00f5es de proxy Bluetooth rivalizem ou excedam os adaptadores locais. Recomendamos vivamente a atualiza\u00e7\u00e3o de {name} para tirar partido destas melhorias.",
+            "title": "Atualize {name} com ESPHome {version} ou posterior"
+        },
+        "device_conflict": {
+            "fix_flow": {
+                "step": {
+                    "init": {
+                        "description": "**O dispositivo `{name}` (`{model}`) em `{ip}` comunicou uma altera\u00e7\u00e3o do endere\u00e7o MAC de `{stored_mac}` para `{mac}`.**\n\nSe tiver v\u00e1rios dispositivos com o mesmo nome, renomeie ou remova o dispositivo com o endere\u00e7o MAC `{mac}` para evitar conflitos.\n\nSe se tratar de uma substitui\u00e7\u00e3o de hardware, confirme que pretende migrar a configura\u00e7\u00e3o do Home Assistant para o novo dispositivo com o endere\u00e7o MAC `{mac}`.",
+                        "menu_options": {
+                            "manual": "Remover ou mudar o nome do dispositivo",
+                            "migrate": "Migrar a configura\u00e7\u00e3o para o novo dispositivo"
+                        },
+                        "title": "Conflito de dispositivos para {name}"
+                    },
+                    "manual": {
+                        "description": "Para resolver o conflito, remova o dispositivo com o endere\u00e7o MAC `{mac}` da rede e reinicie o dispositivo com o endere\u00e7o MAC `{stored_mac}`, ou fa\u00e7a um novo flash do dispositivo com o endere\u00e7o MAC `{mac}` utilizando um nome diferente de `{name}`. Enviar novamente uma vez terminado.",
+                        "title": "Remover ou mudar o nome do dispositivo {name}"
+                    },
+                    "migrate": {
+                        "description": "Tem a certeza de que pretende migrar a configura\u00e7\u00e3o do Home Assistant para `{name}` (`{model}`) em `{ip}` de `{stored_mac}` para `{mac}`?",
+                        "title": "Confirmar a substitui\u00e7\u00e3o do dispositivo para {name}"
+                    }
+                }
+            },
+            "title": "Conflito de dispositivos para {name}"
+        },
+        "service_calls_not_allowed": {
+            "description": "O dispositivo ESPHome tentou efetuar uma a\u00e7\u00e3o do Home Assistant, mas esta funcionalidade n\u00e3o est\u00e1 ativada.\n\nSe confiar neste dispositivo e quiser permitir-lhe efetuar a\u00e7\u00f5es do Home Assistant, pode ativar esta funcionalidade no fluxo de op\u00e7\u00f5es.",
+            "title": "{name} n\u00e3o tem permiss\u00e3o para executar a\u00e7\u00f5es do Home Assistant"
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "allow_service_calls": "Permitir que o dispositivo execute a\u00e7\u00f5es do Home Assistant.",
+                    "bluetooth_scanning_mode": "Modo de leitura Bluetooth",
+                    "subscribe_logs": "Subscrever os registos do dispositivo."
+                },
+                "data_description": {
+                    "allow_service_calls": "Quando ativado, os dispositivos ESPHome podem executar a\u00e7\u00f5es do Home Assistant ou enviar eventos. Ative esta op\u00e7\u00e3o apenas se confiar no dispositivo.",
+                    "bluetooth_scanning_mode": "O modo autom\u00e1tico \u00e9 recomendado para a maioria das configura\u00e7\u00f5es. Poupa a bateria dos seus dispositivos Bluetooth e, ao mesmo tempo, continua a detetar rapidamente novos dispositivos e atualiza\u00e7\u00f5es.",
+                    "subscribe_logs": "Quando ativado, o dispositivo enviar\u00e1 registos para o Home Assistant e poder\u00e1 visualiz\u00e1-los no painel de registos."
+                }
+            }
+        }
+    },
+    "selector": {
+        "bluetooth_scanning_mode": {
+            "options": {
+                "active": "Ativo (utiliza mais bateria do dispositivo, atualiza\u00e7\u00f5es mais r\u00e1pidas)",
+                "auto": "Autom\u00e1tico (recomendado, poupa a bateria do dispositivo)",
+                "passive": "Passivo (menor utiliza\u00e7\u00e3o da bateria do dispositivo, podem faltar alguns pormenores)"
+            }
+        }
+    }
+}

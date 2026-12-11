@@ -1,0 +1,336 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "T\u00e1 an gl\u00e9as cumraithe cheana f\u00e9in",
+            "cannot_connect": "Theip ar an nascadh",
+            "no_devices_found": "N\u00edor aims\u00edodh aon fheist\u00ed ar an l\u00edonra",
+            "wrong_device": "N\u00ed h\u00e9 an gl\u00e9as ag an seoladh seo an ceann ar cuireadh an iontr\u00e1il seo ar bun ina ch\u00f3ir."
+        },
+        "error": {
+            "cannot_connect": "Theip ar an nascadh",
+            "invalid_serial": "N\u00ed uimhir shraithuimhreach LIFX bhail\u00ed \u00ed seo."
+        },
+        "flow_title": "{label} ({group})",
+        "step": {
+            "discovery_confirm": {
+                "description": "Ar mhaith leat {label} ({group}) a chur ar bun?"
+            },
+            "pick_device": {
+                "data": {
+                    "device": "Gl\u00e9as"
+                },
+                "data_description": {
+                    "device": "An gl\u00e9as LIFX aimsithe at\u00e1 le cur leis."
+                }
+            },
+            "reconfigure": {
+                "data": {
+                    "host": "\u00d3stach"
+                },
+                "data_description": {
+                    "host": "Ainm \u00f3stach n\u00f3 seoladh IP nua na feiste LIFX seo."
+                },
+                "description": "D\u00e9an an \u00e1it a nascann Home Assistant leis an bhfeiste LIFX seo a nuashonr\u00fa. N\u00edor athra\u00edodh an tsraithuimhir, mar sin caithfidh gurb \u00ed an fheiste ch\u00e9anna \u00ed."
+            },
+            "user": {
+                "data": {
+                    "host": "\u00d3stach",
+                    "serial": "Uimhir shraitheach"
+                },
+                "data_description": {
+                    "host": "Ainm \u00f3stach n\u00f3 seoladh IP do ghl\u00e9is LIFX.",
+                    "serial": "An uimhir shraith\u00fail dh\u00e1 charachtar d\u00e9ag at\u00e1 cl\u00f3ite ar do ghl\u00e9as LIFX. Ina aonar, r\u00e9it\u00edtear \u00ed tr\u00ed chraoladh chuig do l\u00edonra."
+                }
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "clean_cycle": {
+                "name": "Timthriall glan"
+            }
+        },
+        "select": {
+            "infrared_brightness": {
+                "name": "Gile infridhearg"
+            },
+            "theme": {
+                "name": "T\u00e9ama"
+            }
+        },
+        "sensor": {
+            "rssi": {
+                "name": "RSSI"
+            }
+        }
+    },
+    "exceptions": {
+        "cannot_connect": {
+            "message": "N\u00ed f\u00e9idir nascadh leis an bhfeiste LIFX ag {host}"
+        },
+        "cannot_read_state": {
+            "message": "N\u00edorbh fh\u00e9idir staid reatha na feiste LIFX a l\u00e9amh, agus mar sin n\u00edor scr\u00edobhadh an t-athr\u00fa a iarradh chuici."
+        },
+        "device_error": {
+            "message": "Earr\u00e1id agus cumars\u00e1id \u00e1 d\u00e9anamh leis an bhfeiste LIFX: {error}"
+        },
+        "invalid_color": {
+            "message": "N\u00edl an dath a iarradh bail\u00ed: {error}"
+        },
+        "invalid_serial": {
+            "message": "N\u00ed f\u00e9idir an gl\u00e9as LIFX a shainaithn\u00edtear le {unique_id} a aistri\u00fa toisc nach uimhir shraithuimhreach LIFX \u00ed sin. Scrios an iontr\u00e1il agus cuir an gl\u00e9as leis ar\u00eds."
+        },
+        "no_hev": {
+            "message": "N\u00edl soilse sti\u00fair HEV ag {entity_id}"
+        },
+        "no_infrared": {
+            "message": "N\u00edl d\u00e9-\u00f3id\u00ed astaithe solais infridhearg ag {entity_id}"
+        },
+        "no_lifx_target": {
+            "message": "N\u00ed chuims\u00edonn spriocanna na gn\u00edomha\u00edochta lifx.{service} aon solas LIFX"
+        },
+        "no_matrix_target": {
+            "message": "N\u00ed chuims\u00edonn spriocanna na gn\u00edomha\u00edochta lifx.{service} aon solas maitrise LIFX."
+        },
+        "no_multizone_target": {
+            "message": "N\u00ed chuims\u00edonn spriocanna na gn\u00edomha\u00edochta lifx.{service} aon solas ilchriosach LIFX."
+        },
+        "not_loaded": {
+            "message": "N\u00edl LIFX luchtaithe, mar sin n\u00ed f\u00e9idir an gn\u00edomh seo a dh\u00e9anamh."
+        },
+        "update_failed": {
+            "message": "Earr\u00e1id agus staid na feiste LIFX \u00e1 fh\u00e1il: {error}"
+        }
+    },
+    "services": {
+        "effect_colorloop": {
+            "description": "Ritheann s\u00e9 \u00e9ifeacht le dathanna l\u00fabtha.",
+            "fields": {
+                "brightness": {
+                    "description": "Uimhir a l\u00e9ir\u00edonn gile an l\u00fab datha, \u00e1it a seasann 1 don gile \u00edosta agus 255 don gile uasta a dtaca\u00edtear l\u00e9i \u00f3n solas.",
+                    "name": "Luach gile"
+                },
+                "brightness_pct": {
+                    "description": "C\u00e9atad\u00e1n a l\u00e9ir\u00edonn gile an l\u00fab datha, \u00e1it a seasann 1 don gile \u00edosta agus 100 don gile uasta a dtaca\u00edonn an solas l\u00e9i.",
+                    "name": "Gile"
+                },
+                "change": {
+                    "description": "Gluaiseacht datha in aghaidh na tr\u00e9imhse, i gc\u00e9imeanna ar roth datha.",
+                    "name": "Athraigh"
+                },
+                "period": {
+                    "description": "Fad idir athruithe datha.",
+                    "name": "Tr\u00e9imhse"
+                },
+                "power_on": {
+                    "description": "Cuirtear soilse m\u00fachta ar si\u00fal go sealadach le linn na h\u00e9ifeachta.",
+                    "name": "Cumhacht air"
+                },
+                "saturation_max": {
+                    "description": "C\u00e9atad\u00e1n a l\u00e9ir\u00edonn an s\u00e1ithi\u00falacht uasta de na dathanna sa l\u00fab.",
+                    "name": "Uasmh\u00e9id s\u00e1ithi\u00fach\u00e1in"
+                },
+                "saturation_min": {
+                    "description": "C\u00e9atad\u00e1n a l\u00e9ir\u00edonn an s\u00e1ithi\u00falacht \u00edosta de na dathanna sa l\u00fab.",
+                    "name": "S\u00e1ithi\u00fa \u00edosta"
+                },
+                "spread": {
+                    "description": "An difr\u00edocht uasta i ndath idir soilse rannph\u00e1irteacha, i gc\u00e9imeanna ar roth datha.",
+                    "name": "Scaipeadh"
+                },
+                "transition": {
+                    "description": "Fad an aistrithe idir dathanna.",
+                    "name": "Trasdul"
+                }
+            },
+            "name": "\u00c9ifeacht l\u00fab datha"
+        },
+        "effect_flame": {
+            "description": "Tosa\u00edonn s\u00e9 an \u00e9ifeacht Lasrach bunaithe ar dochtearra\u00ed ar Th\u00edleanna n\u00f3 Coinneal LIFX.",
+            "fields": {
+                "power_on": {
+                    "description": "Cuirfear soilse m\u00fachta ar si\u00fal sula dtosa\u00edonn an \u00e9ifeacht.",
+                    "name": "Cumhacht air"
+                },
+                "speed": {
+                    "description": "C\u00e9 chomh tapa agus a ghluaisfidh na lasracha.",
+                    "name": "Luas"
+                }
+            },
+            "name": "\u00c9ifeacht lasair"
+        },
+        "effect_morph": {
+            "description": "Tosa\u00edonn s\u00e9 an \u00e9ifeacht Morph bunaithe ar dochtearra\u00ed ar LIFX Tiles n\u00f3 Candle.",
+            "fields": {
+                "palette": {
+                    "description": "Liostaigh dh\u00e1 dhath ar a laghad agus 16 dhath ar a mh\u00e9ad mar luachanna dath (0-360), s\u00e1ithi\u00fach\u00e1in (0-100), gile (0-100) agus Ceilvin (1500-9000) le h\u00fas\u00e1id don \u00e9ifeacht seo. S\u00e1ra\u00edonn s\u00e9 an tr\u00e9ith 'T\u00e9ama'.",
+                    "name": "Pail\u00e9ad"
+                },
+                "power_on": {
+                    "description": "Cuirfear soilse m\u00fachta ar si\u00fal sula dtosa\u00edonn an \u00e9ifeacht.",
+                    "name": "Cumhacht air"
+                },
+                "speed": {
+                    "description": "C\u00e9 chomh tapa agus a bhogfaidh na dathanna.",
+                    "name": "Luas"
+                },
+                "theme": {
+                    "description": "T\u00e9ama datha r\u00e9amhshainithe le h\u00fas\u00e1id don \u00e9ifeacht. S\u00e1ra\u00edtear \u00e9 leis an tr\u00e9ith 'Pail\u00e9ad'.",
+                    "name": "T\u00e9ama"
+                }
+            },
+            "name": "\u00c9ifeacht morf\u00e1la"
+        },
+        "effect_move": {
+            "description": "Tosa\u00edonn s\u00e9 an \u00e9ifeacht Move at\u00e1 bunaithe ar fhirmware ar LIFX Z, Lightstrip n\u00f3 Beam.",
+            "fields": {
+                "direction": {
+                    "description": "Treo a mbogfaidh an \u00e9ifeacht trasna na feiste.",
+                    "name": "Treo"
+                },
+                "power_on": {
+                    "description": "Cuirfear soilse m\u00fachta ar si\u00fal sula dtosa\u00edonn an \u00e9ifeacht.",
+                    "name": "Cumhacht air"
+                },
+                "speed": {
+                    "description": "C\u00e9 chomh fada i soicind\u00ed a th\u00f3gann s\u00e9 ar an \u00e9ifeacht bogadh trasna fad an tsolais.",
+                    "name": "Luas"
+                },
+                "theme": {
+                    "description": "(Roghnach) socraigh ceann de na t\u00e9ama\u00ed r\u00e9amhshainithe ar an ngl\u00e9as sula dtosa\u00edonn t\u00fa ar an \u00e9ifeacht.",
+                    "name": "T\u00e9ama"
+                }
+            },
+            "name": "\u00c9ifeacht bhogtha"
+        },
+        "effect_pulse": {
+            "description": "Ritheann s\u00e9 \u00e9ifeacht splanc tr\u00ed athr\u00fa go dath agus ar ais.",
+            "fields": {
+                "brightness": {
+                    "description": "Uimhir a l\u00e9ir\u00edonn gile an datha shealadaigh, \u00e1it a seasann 1 don ghile \u00edosta agus 255 don ghile uasta a dtaca\u00edtear leis \u00f3n solas.",
+                    "name": "Luach gile"
+                },
+                "brightness_pct": {
+                    "description": "C\u00e9atad\u00e1n a l\u00e9ir\u00edonn gile an datha sealadaigh, \u00e1it a seasann 1 don ghile \u00edosta agus 100 don ghile uasta a dtaca\u00edonn an solas leis.",
+                    "name": "Gile"
+                },
+                "color_name": {
+                    "description": "Ainm datha at\u00e1 inl\u00e9ite ag daoine.",
+                    "name": "Ainm datha"
+                },
+                "cycles": {
+                    "description": "L\u00edon na n-uaireanta ba ch\u00f3ir don \u00e9ifeacht a bheith ag rith.",
+                    "name": "Timthriallta"
+                },
+                "mode": {
+                    "description": "Cinneann conas a athra\u00edtear dathanna.",
+                    "name": "M\u00f3d"
+                },
+                "period": {
+                    "description": "Fad na h\u00e9ifeachta.",
+                    "name": "Tr\u00e9imhse"
+                },
+                "power_on": {
+                    "description": "Cuirtear soilse m\u00fachta ar si\u00fal go sealadach le linn na h\u00e9ifeachta.",
+                    "name": "Cumhacht air"
+                },
+                "rgb_color": {
+                    "description": "An dath sealadach i bhform\u00e1id RGB.",
+                    "name": "Dath RGB"
+                }
+            },
+            "name": "\u00c9ifeacht cuisle"
+        },
+        "effect_sky": {
+            "description": "Tosa\u00edonn s\u00e9 \u00e9ifeacht bunaithe ar fhirmchl\u00e1r ar shoilse uasteorainn LIFX a bheochan radharc sp\u00e9ire ar fud na feiste.",
+            "fields": {
+                "cloud_saturation_max": {
+                    "description": "An s\u00e1ithi\u00fa scamall uasta don chine\u00e1l sp\u00e9ire Scamall.",
+                    "name": "Uasmh\u00e9id s\u00e1ithi\u00fach\u00e1in scamall"
+                },
+                "cloud_saturation_min": {
+                    "description": "An s\u00e1ithi\u00fa scamall \u00edosta don chine\u00e1l sp\u00e9ire Scamall.",
+                    "name": "\u00cdosmh\u00e9id s\u00e1ithithe scamall"
+                },
+                "palette": {
+                    "description": "Liosta de 1 go 6 dhath mar luachanna datha (0-360), s\u00e1ithi\u00fach\u00e1in (0-100), gile (0-100) agus Ceilvin (1500-9000) le h\u00fas\u00e1id don \u00e9ifeacht seo.",
+                    "name": "Pail\u00e9ad"
+                },
+                "power_on": {
+                    "description": "Cuirfear soilse m\u00fachta ar si\u00fal sula dtosa\u00edonn an \u00e9ifeacht.",
+                    "name": "Cumhacht air"
+                },
+                "sky_type": {
+                    "description": "St\u00edl na sp\u00e9ire a bheochanfar leis an \u00e9ifeacht.",
+                    "name": "Cine\u00e1l sp\u00e9ire"
+                },
+                "speed": {
+                    "name": "Luas"
+                }
+            },
+            "name": "\u00c9ifeacht sp\u00e9ire"
+        },
+        "effect_stop": {
+            "description": "Stopann s\u00e9 \u00e9ifeacht reatha.",
+            "name": "\u00c9ifeacht stad"
+        },
+        "paint_theme": {
+            "description": "P\u00e9inte\u00e1lann s\u00e9 t\u00e9ama curtha ar f\u00e1il n\u00f3 pail\u00e9ad saincheaptha trasna solas LIFX amh\u00e1in n\u00f3 n\u00edos m\u00f3.",
+            "fields": {
+                "palette": {
+                    "description": "Liostaigh dh\u00e1 dhath ar a laghad agus 16 dhath ar a mh\u00e9ad mar luachanna dath (0-360), s\u00e1ithi\u00fach\u00e1in (0-100), gile (0-100) agus Ceilvin (1500-9000) le p\u00e9inte\u00e1il trasna na soilse sprice. S\u00e1ra\u00edonn s\u00e9 seo an tr\u00e9ith 'T\u00e9ama'.",
+                    "name": "Pail\u00e9ad"
+                },
+                "power_on": {
+                    "description": "Cuirfear soilse m\u00fachta ar si\u00fal sula nd\u00e9anfar an t\u00e9ama a ph\u00e9inte\u00e1il.",
+                    "name": "Cumhacht air"
+                },
+                "theme": {
+                    "description": "T\u00e9ama datha r\u00e9amhshainithe le p\u00e9inte\u00e1il. S\u00e1ra\u00edtear \u00e9 leis an tr\u00e9ith 'Pail\u00e9ad'.",
+                    "name": "T\u00e9ama"
+                },
+                "transition": {
+                    "description": "Fad i soicind\u00ed chun an t\u00e9ama a ph\u00e9inte\u00e1il.",
+                    "name": "Aistri\u00fa"
+                }
+            },
+            "name": "T\u00e9ama p\u00e9inte\u00e1la"
+        },
+        "set_hev_cycle_state": {
+            "description": "Riala\u00edonn s\u00e9 na soilse LED HEV ar bholg\u00e1n LIFX Clean.",
+            "fields": {
+                "duration": {
+                    "description": "C\u00e9 chomh fada a fhanfaidh na soilse LED HEV ar si\u00fal. \u00das\u00e1ideann s\u00e9 an fad ama r\u00e9amhshocraithe cumraithe mura sonra\u00edtear \u00e9.",
+                    "name": "Fad"
+                },
+                "power": {
+                    "description": "Tosaigh n\u00f3 stop timthriall Glantach\u00e1in.",
+                    "name": "Cumasaigh"
+                }
+            },
+            "name": "Socraigh staid timthriall HEV"
+        },
+        "set_state": {
+            "description": "Socra\u00edonn s\u00e9 dath/gile agus b'fh\u00e9idir go gcuireann s\u00e9 an solas ar si\u00fal/as.",
+            "fields": {
+                "infrared": {
+                    "description": "Leibh\u00e9al infridhearg uathoibr\u00edoch nuair a bh\u00edonn gile an tsolais \u00edseal.",
+                    "name": "Infridhearg"
+                },
+                "power": {
+                    "description": "Cas an solas air n\u00f3 as. F\u00e1g amach \u00e9 chun an chumhacht a choinne\u00e1il mar at\u00e1 s\u00e9.",
+                    "name": "Cumhacht"
+                },
+                "transition": {
+                    "description": "An fad a th\u00f3gann s\u00e9 chun an staid deiridh a bhaint amach.",
+                    "name": "Aistri\u00fa"
+                },
+                "zones": {
+                    "description": "Liosta uimhreacha criosanna le tionchar a imirt orthu (8 in aghaidh gach LIFX Z, ag tos\u00fa ag 0).",
+                    "name": "Criosanna"
+                }
+            },
+            "name": "Socraigh st\u00e1t"
+        }
+    }
+}

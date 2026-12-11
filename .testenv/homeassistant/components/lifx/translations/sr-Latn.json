@@ -1,0 +1,339 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Ure\u0111aj je ve\u0107 pode\u0161en",
+            "already_in_progress": "Ovo se ve\u0107 konfiguri\u0161e. Zavr\u0161ite postoje\u0107e pode\u0161avanje pre nego \u0161to poku\u0161ate ponovo.",
+            "cannot_connect": "Povezivanje nije uspelo",
+            "no_devices_found": "Nije prona\u0111en nijedan ure\u0111aj na mre\u017ei",
+            "wrong_device": "Ure\u0111aj na ovoj adresi nije onaj za koji je ovaj unos pode\u0161en."
+        },
+        "error": {
+            "cannot_connect": "Povezivanje nije uspelo",
+            "invalid_serial": "Ovo nije validan LIFX serijski broj."
+        },
+        "flow_title": "{label} ({group})",
+        "step": {
+            "discovery_confirm": {
+                "description": "\u017delite li da podesite {label} ({group})?"
+            },
+            "pick_device": {
+                "data": {
+                    "device": "Ure\u0111aj"
+                },
+                "data_description": {
+                    "device": "Otkriven LIFX ure\u0111aj za dodavanje."
+                }
+            },
+            "reconfigure": {
+                "data": {
+                    "host": "Adresa hosta"
+                },
+                "data_description": {
+                    "host": "Novi naziv hosta ili IP adresa ovog LIFX ure\u0111aja."
+                },
+                "description": "A\u017eurirajte lokaciju na kojoj Home Assistant pristupa ovom LIFX ure\u0111aju. Serijski broj se ne menja, tako da ovo mora biti isti ure\u0111aj."
+            },
+            "user": {
+                "data": {
+                    "host": "Adresa hosta",
+                    "serial": "Serijski broj"
+                },
+                "data_description": {
+                    "host": "Naziv hosta ili IP adresa va\u0161eg LIFX ure\u0111aja.",
+                    "serial": "Serijski broj od dvanaest karaktera od\u0161tampan na va\u0161em LIFX ure\u0111aju. Sam po sebi, pronalazi se slanjem mre\u017enog emitovanja (broadcasting) na va\u0161u mre\u017eu."
+                },
+                "description": "Unesite host, serijski broj ili oba. Ako oba polja ostavite prazna, automatsko otkrivanje \u0107e se koristiti za pronala\u017eenje ure\u0111aja."
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "clean_cycle": {
+                "name": "Clean ciklus"
+            }
+        },
+        "select": {
+            "infrared_brightness": {
+                "name": "Infracrvena osvetljenost"
+            },
+            "theme": {
+                "name": "Tema"
+            }
+        },
+        "sensor": {
+            "rssi": {
+                "name": "RSSI"
+            }
+        }
+    },
+    "exceptions": {
+        "cannot_connect": {
+            "message": "Povezivanje sa LIFX ure\u0111ajem na adresi {host} nije mogu\u0107e"
+        },
+        "cannot_read_state": {
+            "message": "Trenutno stanje LIFX ure\u0111aja nije moglo biti pro\u010ditano, tako da zahtevana promena nije upisana u njega"
+        },
+        "device_error": {
+            "message": "Gre\u0161ka u komunikaciji sa LIFX ure\u0111ajem: {error}"
+        },
+        "invalid_color": {
+            "message": "Zahtevana boja nije validna: {error}"
+        },
+        "invalid_serial": {
+            "message": "LIFX ure\u0111aj identifikovan kao {unique_id} ne mo\u017ee biti migriran jer to nije LIFX serijski broj. Obri\u0161ite unos i ponovo dodajte ure\u0111aj."
+        },
+        "no_hev": {
+            "message": "{entity_id} nema HEV LED diode"
+        },
+        "no_infrared": {
+            "message": "{entity_id} nema infracrvene LED diode"
+        },
+        "no_lifx_target": {
+            "message": "Ciljevi akcije lifx.{service} ne uklju\u010duju nijedno LIFX svetlo"
+        },
+        "no_matrix_target": {
+            "message": "Ciljevi akcije lifx.{service} ne uklju\u010duju nijedno LIFX matri\u010dno svetlo"
+        },
+        "no_multizone_target": {
+            "message": "Ciljevi akcije lifx.{service} ne uklju\u010duju nijedno LIFX multizonsko svetlo"
+        },
+        "not_loaded": {
+            "message": "LIFX nije u\u010ditan, tako da se ova radnja ne mo\u017ee izvr\u0161iti."
+        },
+        "update_failed": {
+            "message": "Gre\u0161ka pri preuzimanju stanja LIFX ure\u0111aja: {error}"
+        }
+    },
+    "services": {
+        "effect_colorloop": {
+            "description": "Pokre\u0107e efekat sa bo\u0458ama koje se ponavljaju u petlji.",
+            "fields": {
+                "brightness": {
+                    "description": "Broj koji ozna\u010dava osvetljenost kolor petlje, gde 1 predstavlja minimalnu, a 255 maksimalnu osvetljenost koju svetlo podr\u017eava.",
+                    "name": "Vrednost osvetljenosti"
+                },
+                "brightness_pct": {
+                    "description": "Procenat koji ozna\u010dava osvetljenost kolor petlje, gde 1 predstavlja minimalnu, a 100 maksimalnu osvetljenost koju svetlo podr\u017eava.",
+                    "name": "Osvetljenost"
+                },
+                "change": {
+                    "description": "Pomak nijanse po periodu, u stepenima na to\u010dku boja.",
+                    "name": "Izmeni"
+                },
+                "period": {
+                    "description": "Trajanje izme\u0111u promene boja.",
+                    "name": "Period"
+                },
+                "power_on": {
+                    "description": "Isklju\u010dena svetla se privremeno uklju\u010duju tokom efekta.",
+                    "name": "Uklju\u010di"
+                },
+                "saturation_max": {
+                    "description": "Procenat koji ozna\u010dava maksimalno zasi\u0107enje boja u petlji.",
+                    "name": "Maksimalno zasi\u0107enje"
+                },
+                "saturation_min": {
+                    "description": "Procenat koji ozna\u010dava minimalno zasi\u0107enje boja u petlji.",
+                    "name": "Minimalno zasi\u0107enje"
+                },
+                "spread": {
+                    "description": "Maksimalna razlika nijanse izme\u0111u u\u010destvuju\u0107ih svetala, u stepenima na to\u010dku boja.",
+                    "name": "\u0160irenje"
+                },
+                "transition": {
+                    "description": "Trajanje prelaza izme\u0111u boja.",
+                    "name": "Tranzicija"
+                }
+            },
+            "name": "Efekat kru\u017eenja boja"
+        },
+        "effect_flame": {
+            "description": "Pokre\u0107e Flame efekat zasnovan na firmveru na LIFX plo\u010dicama ili sve\u0107i.",
+            "fields": {
+                "power_on": {
+                    "description": "Isklju\u010dena svetla \u0107e biti uklju\u010dena pre pokretanja efekta.",
+                    "name": "Uklju\u010di"
+                },
+                "speed": {
+                    "description": "Brzina kojom \u0107e se plamenovi pomerati.",
+                    "name": "Brzina"
+                }
+            },
+            "name": "Efekat plamena"
+        },
+        "effect_morph": {
+            "description": "Pokre\u0107e Morph efekat zasnovan na firmveru na LIFX plo\u010dicama ili sve\u0107i.",
+            "fields": {
+                "palette": {
+                    "description": "Lista od najmanje 2 i najvi\u0161e 16 boja sa vrednostima nijanse (0\u2013360), zasi\u0107enja (0\u2013100), osvetljenosti (0\u2013100) i Kelvina (1500\u20139000) koje se koriste za ovaj efekat. Zamenjuje atribut \u201eTema\u201c.",
+                    "name": "Paleta"
+                },
+                "power_on": {
+                    "description": "Isklju\u010dena svetla \u0107e biti uklju\u010dena pre pokretanja efekta.",
+                    "name": "Uklju\u010di"
+                },
+                "speed": {
+                    "description": "How fast the colors will move.",
+                    "name": "Brzina"
+                },
+                "theme": {
+                    "description": "Unapred definisana \u0161ema boja za efekat. Bi\u0107e zamenjena atributom \u201ePaleta\u201c.",
+                    "name": "Tema"
+                }
+            },
+            "name": "Efekat \u201eMorph\u201c"
+        },
+        "effect_move": {
+            "description": "Pokre\u0107e efekat \u201eMove\u201c zasnovan na firmveru na LIFX Z, Lightstrip ili Beam ure\u0111aju.",
+            "fields": {
+                "direction": {
+                    "description": "Pravac u kojem \u0107e se efekat kretati preko ure\u0111aja.",
+                    "name": "Pravac"
+                },
+                "power_on": {
+                    "description": "Isklju\u010dena svetla \u0107e biti uklju\u010dena pre pokretanja efekta.",
+                    "name": "Uklju\u010di"
+                },
+                "speed": {
+                    "description": "Koliko sekundi je potrebno da se efekat pomeri du\u017e svetla.",
+                    "name": "Brzina"
+                },
+                "theme": {
+                    "description": "(Opciono) postavite jednu od unapred definisanih tema na ure\u0111aj pre pokretanja efekta.",
+                    "name": "Tema"
+                }
+            },
+            "name": "Efekat \u201eMove\u201c"
+        },
+        "effect_pulse": {
+            "description": "Pokre\u0107e efekat bljeska promenom na boju i vra\u0107anjem nazad.",
+            "fields": {
+                "brightness": {
+                    "description": "Broj koji ozna\u010dava osvetljenost privremene boje, gde je 1 minimalna, a 255 maksimalna osvetljenost koju svetlo podr\u017eava.",
+                    "name": "Vrednost osvetljenosti"
+                },
+                "brightness_pct": {
+                    "description": "Procenat koji ozna\u010dava osvetljenost privremene boje, gde je 1 minimalna, a 100 maksimalna osvetljenost koju svetlo podr\u017eava.",
+                    "name": "Osvetljenost"
+                },
+                "color_name": {
+                    "description": "Naziv boje \u010ditljiv za ljude.",
+                    "name": "Naziv boje"
+                },
+                "cycles": {
+                    "description": "Broj puta koliko efekat treba da se pokrene.",
+                    "name": "Ciklusi"
+                },
+                "mode": {
+                    "description": "Odre\u0111uje na\u010din na koji se boje menjaju.",
+                    "name": "Re\u017eim"
+                },
+                "period": {
+                    "description": "Trajanje efekta.",
+                    "name": "Period"
+                },
+                "power_on": {
+                    "description": "Isklju\u010dena svetla se privremeno uklju\u010duju tokom efekta.",
+                    "name": "Uklju\u010di"
+                },
+                "rgb_color": {
+                    "description": "Privremena boja u RGB formatu.",
+                    "name": "RGB boja"
+                }
+            },
+            "name": "Efekat \u201ePulse\u201c"
+        },
+        "effect_sky": {
+            "description": "Pokre\u0107e efekat zasnovan na firmveru na LIFX plafonskim svetlima koji animira scenu neba preko ure\u0111aja.",
+            "fields": {
+                "cloud_saturation_max": {
+                    "description": "Maksimalno zasi\u0107enje oblaka za tip neba \u201eOblaci\u201c.",
+                    "name": "Maksimalno zasi\u0107enje oblaka"
+                },
+                "cloud_saturation_min": {
+                    "description": "Minimalno zasi\u0107enje oblaka za tip neba \u201eOblaci\u201c.",
+                    "name": "Minimalno zasi\u0107enje oblaka"
+                },
+                "palette": {
+                    "description": "Lista od 1 do 6 boja sa vrednostima nijanse (0\u2013360), zasi\u0107enja (0\u2013100), osvetljenosti (0\u2013100) i Kelvina (1500\u20139000) za kori\u0161\u0107enje u ovom efektu.",
+                    "name": "Paleta"
+                },
+                "power_on": {
+                    "description": "Isklju\u010dena svetla \u0107e biti uklju\u010dena pre pokretanja efekta.",
+                    "name": "Uklju\u010di"
+                },
+                "sky_type": {
+                    "description": "Stil neba koji \u0107e biti animiran efektom.",
+                    "name": "Tip neba"
+                },
+                "speed": {
+                    "description": "Koliko \u0107e vremena biti potrebno da se zavr\u0161e tipovi neba \u201eSunrise\u201c (Izlazak sunca) i \u201eSunset\u201c (Zalazak sunca). Za tip neba \u201eClouds\u201c (Oblaci), ovo predstavlja brzinu kretanja oblaka preko ure\u0111aja. Vrednost 0 pokre\u0107e efekat jednom tokom trajanja, koje u tom slu\u010daju mora biti pode\u0161eno.",
+                    "name": "Brzina"
+                }
+            },
+            "name": "Efekat neba"
+        },
+        "effect_stop": {
+            "description": "Zaustavlja pokrenuti efekat.",
+            "name": "Zaustavi efekat"
+        },
+        "paint_theme": {
+            "description": "Primena unapred definisane teme ili prilago\u0111ene palete na jedno ili vi\u0161e LIFX svetala.",
+            "fields": {
+                "palette": {
+                    "description": "Lista od najmanje 2, a najvi\u0161e 16 boja sa vrednostima za nijansu (0-360), zasi\u0107enost (0-100), osvetljenost (0-100) i Kelvine (1500-9000) koje \u0107e se primeniti na izabrana svetla. Ovo poni\u0161tava trenutno pode\u0161avanje 'Teme'.",
+                    "name": "Paleta"
+                },
+                "power_on": {
+                    "description": "Isklju\u010dena svetla \u0107e biti uklju\u010dena pre primene teme boja.",
+                    "name": "Uklju\u010di"
+                },
+                "theme": {
+                    "description": "Unapred definisana tema boja za prikaz. Prepisuje je atribut \u201ePalette\u201c.",
+                    "name": "Tema"
+                },
+                "transition": {
+                    "description": "Trajanje u sekundama za iscrtavanje teme.",
+                    "name": "Tranzicija"
+                }
+            },
+            "name": "Tema boja"
+        },
+        "set_hev_cycle_state": {
+            "description": "Kontroli\u0161e HEV LED svetla na LIFX Clean sijalici.",
+            "fields": {
+                "duration": {
+                    "description": "Koliko dugo \u0107e HEV LED svetla ostati uklju\u010dena. Koristi pode\u0161eno podrazumevano trajanje ako nije navedeno.",
+                    "name": "Trajanje"
+                },
+                "power": {
+                    "description": "Pokreni ili zaustavi Clean ciklus.",
+                    "name": "Omogu\u0107i"
+                }
+            },
+            "name": "Podesi stanje HEV ciklusa"
+        },
+        "set_state": {
+            "description": "Pode\u0161ava boju/osvetljenost i po potrebi uklju\u010duje ili isklju\u010duje svetlo.",
+            "fields": {
+                "infrared": {
+                    "description": "Automatski nivo IC svetla kada je intenzitet svetlosti nizak.",
+                    "name": "Infracrveno"
+                },
+                "power": {
+                    "description": "Uklju\u010di ili isklju\u010di svetlo. Izostavi opciju da zadr\u017ei\u0161 trenutno stanje.",
+                    "name": "Snaga"
+                },
+                "transition": {
+                    "description": "Trajanje potrebno da se dostigne krajnje stanje.",
+                    "name": "Tranzicija"
+                },
+                "zones": {
+                    "description": "Lista brojeva zona koje \u0107e biti obuhva\u0107ene (8 po LIFX Z, po\u010dinje od 0).",
+                    "name": "Zone"
+                }
+            },
+            "name": "Postavi stanje"
+        }
+    }
+}

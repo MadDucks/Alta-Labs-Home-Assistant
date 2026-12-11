@@ -1,0 +1,121 @@
+{
+    "application_credentials": {
+        "description": "Honeywell Lyricusse sisselogimiseks on integratsiooni jaoks vaja kliendi ID-d ja parooli. Nende hankimiseks j\u00e4rgige j\u00e4rgmisi samme. \n \n 1. Minge [Honeywell Lyricu arendaja rakenduste armatuurlauale]( {developer_dashboard_url} ). \n 1. Registreeru arendajakonto saamiseks, kui sul seda veel pole. See on teie Honeywelli kontost eraldi konto. \n 1. Logi sisse oma Honeywell Lyricu arendajakontoga. \n 1. Mine jaotisse **Minu rakendused**. \n 1. Vajutage nuppu **Loo uus rakendus**. \n 1. Andke rakendusele valitud nimi. \n 1. M\u00e4\u00e4rake **tagasihelistamise URL-iks** ` {redirect_url} `. \n 1. Salvestage muudatused. \n 1. Kopeeri **Tarbija v\u00f5ti** ja kleebi see siia **Kliendi ID-na**, seej\u00e4rel kopeeri **Tarbija saladus** ja kleebi see siia **Kliendi saladusena**."
+    },
+    "config": {
+        "abort": {
+            "missing_configuration": "Komponent pole seadistatud. Palun loe dokumentatsiooni.",
+            "reauth_successful": "Taastuvastamine \u00f5nnestus"
+        },
+        "create_entry": {
+            "default": "Tuvastamine \u00f5nnestus"
+        },
+        "step": {
+            "oauth_discovery": {
+                "description": "Home Assistant leidis v\u00f5rgust Honeywell Lyrici seadme. Pea meeles, et Lyricu integratsiooni seadistamine on keerulisem kui teiste integratsioonide seadistamine. Honeywell Lyricu seadistamise j\u00e4tkamiseks vajuta nuppu **Esita**."
+            },
+            "pick_implementation": {
+                "data": {
+                    "implementation": "Rakenduse volitused"
+                },
+                "data_description": {
+                    "implementation": "Tuvastamiseks kasutatavad volitused."
+                },
+                "title": "Vali tuvastusmeetod"
+            },
+            "reauth_confirm": {
+                "description": "Lyricu sidumine peab konto uuesti tuvastama.",
+                "title": "{name} autentimine aegus"
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "device_pairing_enabled": {
+                "name": "Seadmete sidumine on lubatud"
+            }
+        },
+        "select": {
+            "room_priority": {
+                "name": "Toa prioriteet",
+                "state": {
+                    "follow_me": "J\u00e4lgi mind"
+                }
+            }
+        },
+        "sensor": {
+            "indoor_humidity": {
+                "name": "Siseruumide niiskus"
+            },
+            "indoor_temperature": {
+                "name": "Sisetemperatuur"
+            },
+            "next_period_time": {
+                "name": "J\u00e4rgmise perioodi aeg"
+            },
+            "outdoor_humidity": {
+                "name": "V\u00e4lis\u00f5hu niiskus"
+            },
+            "outdoor_temperature": {
+                "name": "V\u00e4listemperatuur"
+            },
+            "priority_status": {
+                "name": "Prioriteetsus",
+                "state": {
+                    "hold_until": "Hoia kuni",
+                    "no_hold": "Ootelolekut pole",
+                    "permanent_hold": "P\u00fcsiv ootere\u017eiim",
+                    "temporary_hold": "Ajutine peatamine",
+                    "vacation_hold": "Puhkusere\u017eiim"
+                }
+            },
+            "room_average_temperature": {
+                "name": "Toa keskmine temperatuur"
+            },
+            "room_humidity": {
+                "name": "Ruumi niiskus"
+            },
+            "room_temperature": {
+                "name": "Ruumi temperatuur"
+            },
+            "schedule_status": {
+                "name": "Ajakava olek"
+            },
+            "setpoint_status": {
+                "name": "Seadepunkti olek"
+            }
+        }
+    },
+    "exceptions": {
+        "failed_to_set_fan_mode": {
+            "message": "Ventilaatori re\u017eiimi seadistamine nurjus"
+        },
+        "failed_to_set_hold_time": {
+            "message": "Ooteaja m\u00e4\u00e4ramine nurjus"
+        },
+        "failed_to_set_hvac_mode": {
+            "message": "HVAC-re\u017eiimi seadistamine nurjus"
+        },
+        "failed_to_set_preset_mode": {
+            "message": "Eelseadistatud re\u017eiimi m\u00e4\u00e4ramine nurjus"
+        },
+        "failed_to_set_temperature": {
+            "message": "Temperatuuri seadistamine nurjus"
+        },
+        "invalid_fan_mode": {
+            "message": "See seade ei toeta ventilaatorire\u017eiimi {fan_mode}"
+        }
+    },
+    "services": {
+        "set_hold_time": {
+            "description": "M\u00e4\u00e4rab ajaperioodi temperatuuri hoidmiseks ja ajakava t\u00fchistamiseks.",
+            "fields": {
+                "time_period": {
+                    "description": "Kestus mille jooksul ajakava alistada.",
+                    "name": "Ajavahemik"
+                }
+            },
+            "name": "M\u00e4\u00e4ra ooteaeg"
+        }
+    }
+}

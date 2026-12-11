@@ -1,0 +1,165 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Conta j\u00e1 configurada",
+            "api_rate_limit_reached": "Limite de taxa da API do Tado atingido. Aguarde e tente novamente mais tarde.",
+            "cannot_connect": "A liga\u00e7\u00e3o falhou",
+            "could_not_authenticate": "N\u00e3o foi poss\u00edvel autenticar com Tado.",
+            "no_homes": "N\u00e3o h\u00e1 casas vinculadas a esta conta Tado."
+        },
+        "progress": {
+            "wait_for_device": "Para se autenticar, abra o seguinte URL e inicie sess\u00e3o no Tado:\n{url}\nSe o c\u00f3digo n\u00e3o for copiado automaticamente, cole o seguinte c\u00f3digo para autorizar a integra\u00e7\u00e3o:\n\n```{code}```\n\nA tentativa de in\u00edcio de sess\u00e3o terminar\u00e1 ap\u00f3s cinco minutos."
+        },
+        "step": {
+            "homekit": {
+                "description": "O seu dispositivo foi detetado e precisa de ser autenticado com o Tado. Prima `Enviar` para iniciar o processo de autentica\u00e7\u00e3o.",
+                "title": "Autenticar com o Tado"
+            },
+            "reauth_confirm": {
+                "description": "Tem de voltar a autenticar-se no Tado. Prima `Enviar` para iniciar o processo de autentica\u00e7\u00e3o.",
+                "title": "Autenticar com o Tado"
+            },
+            "timeout": {
+                "description": "O processo de autentica\u00e7\u00e3o expirou. Por favor, tente novamente."
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "connection_state": {
+                "name": "Estado da liga\u00e7\u00e3o"
+            },
+            "early_start": {
+                "name": "In\u00edcio precoce"
+            },
+            "overlay": {
+                "name": "Sobreposi\u00e7\u00e3o"
+            }
+        },
+        "climate": {
+            "tado": {
+                "state_attributes": {
+                    "preset_mode": {
+                        "state": {
+                            "auto": "Auto"
+                        }
+                    }
+                }
+            }
+        },
+        "select": {
+            "heating_circuit": {
+                "name": "Circuito de aquecimento",
+                "state": {
+                    "no_heating_circuit": "Sem circuito"
+                }
+            }
+        },
+        "sensor": {
+            "ac": {
+                "name": "AC"
+            },
+            "automatic_geofencing": {
+                "name": "Geofencing autom\u00e1tico"
+            },
+            "geofencing_mode": {
+                "name": "Modo de geofencing"
+            },
+            "heating": {
+                "name": "Aquecimento"
+            },
+            "outdoor_temperature": {
+                "name": "Temperatura exterior"
+            },
+            "solar_percentage": {
+                "name": "Percentagem solar"
+            },
+            "tado_mode": {
+                "name": "Modo Tado"
+            },
+            "weather_condition": {
+                "name": "Condi\u00e7\u00f5es meteorol\u00f3gicas"
+            }
+        },
+        "switch": {
+            "child_lock": {
+                "name": "Bloqueio infantil"
+            }
+        }
+    },
+    "issues": {
+        "water_heater_fallback": {
+            "description": "Devido ao suporte adicional para entidades de caldeira, estas entidades podem utilizar um overlay diferente. Configure a entidade de integra\u00e7\u00e3o e as op\u00e7\u00f5es de overlay da zona da caldeira da aplica\u00e7\u00e3o Tado (em Defini\u00e7\u00f5es -> Divis\u00f5es e Dispositivos -> \u00c1gua Quente).",
+            "title": "As entidades de caldeira Tado agora suportam op\u00e7\u00f5es de recurso"
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "fallback": "Escolha o modo de fallback."
+                },
+                "description": "O modo de retrocesso permite-lhe escolher quando retroceder para o Smart Schedule a partir da sua sobreposi\u00e7\u00e3o de zona manual. (NEXT_TIME_BLOCK:= Alterar na pr\u00f3xima altera\u00e7\u00e3o do Smart Schedule; MANUAL:= N\u00e3o alterar at\u00e9 cancelar; TADO_DEFAULT:= Alterar com base na sua defini\u00e7\u00e3o na aplica\u00e7\u00e3o Tado).",
+                "title": "Ajuste as op\u00e7\u00f5es do Tado."
+            }
+        }
+    },
+    "services": {
+        "add_meter_reading": {
+            "description": "Adicionar leituras de contadores ao Tado Energy IQ.",
+            "fields": {
+                "config_entry": {
+                    "description": "Entrada de configura\u00e7\u00e3o \u00e0 qual adicionar leituras de contadores.",
+                    "name": "Entrada de configura\u00e7\u00e3o"
+                },
+                "reading": {
+                    "description": "Leitura em m\u00b3 ou kWh sem decimais.",
+                    "name": "A ler"
+                }
+            },
+            "name": "Adicionar leituras do contador"
+        },
+        "set_climate_temperature_offset": {
+            "description": "Define o desvio de temperatura das entidades clim\u00e1ticas.",
+            "fields": {
+                "offset": {
+                    "description": "Desvio que pretende (dependendo do seu dispositivo).",
+                    "name": "Offset"
+                }
+            },
+            "name": "Definir o offset da temperatura clim\u00e1tica"
+        },
+        "set_climate_timer": {
+            "description": "Liga as entidades clim\u00e1ticas durante um per\u00edodo de tempo definido.",
+            "fields": {
+                "requested_overlay": {
+                    "description": "Escolha esta op\u00e7\u00e3o ou \"Per\u00edodo de tempo\". Permite-lhe escolher uma sobreposi\u00e7\u00e3o. MANUAL:=Sobreposi\u00e7\u00e3o at\u00e9 o utilizador remover; NEXT_TIME_BLOCK:=Sobreposi\u00e7\u00e3o at\u00e9 ao pr\u00f3ximo bloco de tempo; TADO_DEFAULT:=Sobreposi\u00e7\u00e3o baseada na defini\u00e7\u00e3o da aplica\u00e7\u00e3o Tado.",
+                    "name": "Sobreposi\u00e7\u00e3o"
+                },
+                "temperature": {
+                    "description": "Temperatura para definir a entidade clim\u00e1tica.",
+                    "name": "Temperatura"
+                },
+                "time_period": {
+                    "description": "Escolha esta op\u00e7\u00e3o ou \"Sobrepor\". Defina o per\u00edodo de tempo para a altera\u00e7\u00e3o se quiser ser espec\u00edfico.",
+                    "name": "Per\u00edodo de tempo"
+                }
+            },
+            "name": "Definir o temporizador de climatiza\u00e7\u00e3o"
+        },
+        "set_water_heater_timer": {
+            "description": "Liga a caldeira durante um per\u00edodo de tempo definido.",
+            "fields": {
+                "temperature": {
+                    "description": "Temperatura a que o aquecedor deve ser regulado.",
+                    "name": "Temperatura"
+                },
+                "time_period": {
+                    "description": "Definir o per\u00edodo de tempo para o impulso.",
+                    "name": "Per\u00edodo de tempo"
+                }
+            },
+            "name": "Regular o temporizador da caldeira"
+        }
+    }
+}

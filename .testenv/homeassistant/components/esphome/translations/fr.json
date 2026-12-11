@@ -1,0 +1,222 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "L'appareil est d\u00e9j\u00e0 configur\u00e9",
+            "already_configured_detailed": "Un appareil `{name}`, avec l'adresse MAC `{mac}` est d\u00e9j\u00e0 configur\u00e9 en tant que `{title}`.",
+            "already_configured_updates": "Un appareil `{name}`, avec l'adresse MAC `{mac}` est d\u00e9j\u00e0 configur\u00e9 comme `{title}`\u00a0; la configuration existante sera mise \u00e0 jour avec les donn\u00e9es valid\u00e9es.",
+            "mdns_missing_mac": "Adresse MAC manquante dans les propri\u00e9t\u00e9s mDNS.",
+            "mqtt_missing_api": "Port API manquant dans les propri\u00e9t\u00e9s MQTT.",
+            "mqtt_missing_ip": "Adresse IP manquante dans les propri\u00e9t\u00e9s MQTT.",
+            "mqtt_missing_mac": "Adresse MAC manquante dans les propri\u00e9t\u00e9s MQTT.",
+            "mqtt_missing_payload": "Charge utile MQTT manquante.",
+            "name_conflict_migrated": "La configuration de `{name}` a \u00e9t\u00e9 migr\u00e9e vers un nouvel appareil avec l'adresse MAC `{mac}` depuis `{existing_mac}`.",
+            "reauth_unique_id_changed": "**La r\u00e9authentification de `{name}` a \u00e9t\u00e9 abandonn\u00e9e** car l'adresse `{host}` pointe vers un appareil diff\u00e9rent\u00a0: `{unexpected_device_name}` (MAC\u00a0: `{unexpected_mac}`) au lieu de celui attendu (MAC\u00a0: `{expected_mac}`).",
+            "reconfigure_already_configured": "Un appareil `{name}` avec l'adresse MAC `{mac}` est d\u00e9j\u00e0 configur\u00e9 en tant que `{title}`. La reconfiguration a \u00e9t\u00e9 interrompue car la nouvelle configuration semble se r\u00e9f\u00e9rer \u00e0 un appareil diff\u00e9rent.",
+            "reconfigure_name_conflict": "**La reconfiguration de `{name}` a \u00e9t\u00e9 abandonn\u00e9e** car l'adresse `{host}` pointe vers un appareil nomm\u00e9 `{name}` (MAC\u00a0: `{expected_mac}`), qui est d\u00e9j\u00e0 utilis\u00e9 par une autre entr\u00e9e de configuration\u00a0: `{existing_title}`.",
+            "reconfigure_unique_id_changed": "**La reconfiguration de `{name}` a \u00e9t\u00e9 abandonn\u00e9e** car l'adresse `{host}` pointe vers un appareil diff\u00e9rent\u00a0: `{unexpected_device_name}` (MAC\u00a0: `{unexpected_mac}`) au lieu de celui attendu (MAC\u00a0: `{expected_mac}`).",
+            "service_received": "Action re\u00e7ue"
+        },
+        "error": {
+            "connection_error": "Impossible de se connecter \u00e0 l'appareil ESPHome. Assurez-vous que la configuration YAML de l'appareil inclut une section `api`.",
+            "invalid_auth": "Authentification non valide",
+            "invalid_psk": "La cl\u00e9 de chiffrement n'est pas valide. Assurez-vous qu'elle correspond \u00e0 la valeur de la configuration YAML de l'appareil, sous `api -> encryption -> key`.",
+            "requires_encryption_key": "L'appareil ESPHome n\u00e9cessite une cl\u00e9 de chiffrement. Saisissez la cl\u00e9 d\u00e9finie dans la configuration YAML de l'appareil sous `api -> encryption -> key`.",
+            "resolve_error": "Impossible de r\u00e9soudre l'adresse de l'appareil ESPHome. Si le probl\u00e8me persiste, envisagez de d\u00e9finir une adresse IP statique."
+        },
+        "flow_title": "{name}",
+        "step": {
+            "authenticate": {
+                "data": {
+                    "password": "Mot de passe"
+                },
+                "data_description": {
+                    "password": "Les mots de passe sont obsol\u00e8tes et seront supprim\u00e9s dans une prochaine version. Veuillez mettre \u00e0 jour la configuration YAML de votre appareil ESPHome pour utiliser une cl\u00e9 de chiffrement."
+                },
+                "description": "Veuillez saisir le mot de passe que vous avez d\u00e9fini dans la configuration YAML de votre appareil ESPHome pour `{name}`."
+            },
+            "discovery_confirm": {
+                "description": "Voulez-vous ajouter l'appareil `{name}` \u00e0 Home Assistant\u00a0?",
+                "title": "Appareil ESPHome d\u00e9couvert"
+            },
+            "encryption_key": {
+                "data": {
+                    "noise_psk": "Cl\u00e9 de chiffrement"
+                },
+                "data_description": {
+                    "noise_psk": "La cl\u00e9 de chiffrement sert \u00e0 chiffrer la connexion entre Home Assistant et l'appareil ESPHome. Vous la trouverez dans la section api: de la configuration YAML de votre appareil ESPHome."
+                },
+                "description": "Veuillez saisir la cl\u00e9 de chiffrement pour `{name}`. Vous la trouverez dans le tableau de bord ESPHome ou dans la configuration YAML de votre appareil ESPHome."
+            },
+            "name_conflict": {
+                "description": "**Le nom `{name}` est d\u00e9j\u00e0 utilis\u00e9 par un autre appareil\u00a0: {existing_title} (adresse MAC\u00a0: `{existing_mac}`)**\n\nPour continuer, veuillez choisir l'une des options suivantes\u00a0:\n\n**Migrer la configuration vers un nouvel appareil\u00a0:** S'il s'agit d'un remplacement, migrez les param\u00e8tres existants vers le nouvel appareil (`{mac}`).\n**Remplacer la configuration existante\u00a0:** S'il ne s'agit pas d'un remplacement, supprimez l'ancienne configuration de `{existing_mac}` et utilisez le nouvel appareil \u00e0 la place.",
+                "menu_options": {
+                    "name_conflict_migrate": "Migrer la configuration vers un nouvel appareil",
+                    "name_conflict_overwrite": "Remplacer la configuration existante"
+                },
+                "title": "Conflit de nom"
+            },
+            "reauth_confirm": {
+                "data": {
+                    "noise_psk": "Cl\u00e9 de chiffrement"
+                },
+                "data_description": {
+                    "noise_psk": "La cl\u00e9 de chiffrement sert \u00e0 chiffrer la connexion entre Home Assistant et l'appareil ESPHome. Vous la trouverez dans la section api: de la configuration YAML de votre appareil ESPHome."
+                },
+                "description": "L'appareil ESPHome `{name}` a activ\u00e9 le chiffrement du transport ou modifi\u00e9 la cl\u00e9 de chiffrement. Veuillez saisir la cl\u00e9 mise \u00e0 jour. Vous la trouverez dans le tableau de bord ESPHome ou dans la configuration YAML de votre appareil ESPHome."
+            },
+            "reauth_encryption_removed_confirm": {
+                "description": "L'appareil ESPHome `{name}` a d\u00e9sactiv\u00e9 le chiffrement du transport. Veuillez confirmer que vous souhaitez supprimer la cl\u00e9 de chiffrement et autoriser les connexions non chiffr\u00e9es."
+            },
+            "user": {
+                "data": {
+                    "host": "H\u00f4te",
+                    "port": "Port"
+                },
+                "data_description": {
+                    "host": "Adresse IP ou nom d'h\u00f4te de l'appareil ESPHome",
+                    "port": "Port sur lequel l'API native s'ex\u00e9cute"
+                },
+                "description": "Veuillez saisir les param\u00e8tres de connexion de votre appareil ESPHome."
+            }
+        }
+    },
+    "entity": {
+        "assist_satellite": {
+            "assist_satellite": {
+                "name": "Satellite Assist"
+            }
+        },
+        "climate": {
+            "climate": {
+                "state_attributes": {
+                    "fan_mode": {
+                        "state": {
+                            "quiet": "Silencieux"
+                        }
+                    }
+                }
+            }
+        },
+        "select": {
+            "pipeline": {
+                "name": "Assistant",
+                "state": {
+                    "preferred": "Pr\u00e9f\u00e9r\u00e9"
+                }
+            },
+            "pipeline_n": {
+                "name": "Assistant {index}",
+                "state": {
+                    "preferred": "Pr\u00e9f\u00e9r\u00e9"
+                }
+            },
+            "vad_sensitivity": {
+                "name": "D\u00e9tection de fin de la parole",
+                "state": {
+                    "aggressive": "Agressif",
+                    "default": "Par d\u00e9faut",
+                    "relaxed": "D\u00e9tendu"
+                }
+            },
+            "wake_word": {
+                "name": "Mot d'activation",
+                "state": {
+                    "no_wake_word": "Pas de mot de r\u00e9veil",
+                    "okay_nabu": "Okay Nabu"
+                }
+            },
+            "wake_word_n": {
+                "name": "Mot de r\u00e9veil {index}",
+                "state": {
+                    "no_wake_word": "Pas de mot de r\u00e9veil",
+                    "okay_nabu": "Okay Nabu"
+                }
+            }
+        }
+    },
+    "exceptions": {
+        "action_call_failed": {
+            "message": "\u00c9chec de l'ex\u00e9cution de l'appel d'action {call_name} sur {device_name}\u00a0: {error}"
+        },
+        "action_call_timeout": {
+            "message": "D\u00e9lai d'attente d\u00e9pass\u00e9 pour la r\u00e9ponse \u00e0 l'appel d'action {call_name} sur {device_name}"
+        },
+        "error_communicating_with_device": {
+            "message": "Erreur de communication avec l'appareil {device_name}\u00a0: {error}"
+        },
+        "error_compiling": {
+            "message": "Erreur lors de la compilation de {configuration}. R\u00e9essayez dans le tableau de bord ESPHome pour plus d'informations."
+        },
+        "error_uploading": {
+            "message": "Erreur lors de la mise \u00e0 jour OTA (Over-The-Air) de {configuration}. R\u00e9essayez dans le tableau de bord ESPHome pour plus d'informations."
+        },
+        "ota_in_progress": {
+            "message": "Une mise \u00e0 jour OTA (Over-The-Air) est d\u00e9j\u00e0 en cours pour {configuration}."
+        }
+    },
+    "issues": {
+        "api_password_deprecated": {
+            "description": "Le mot de passe de l'API pour ESPHome est obsol\u00e8te et l'utilisation d'une cl\u00e9 de chiffrement de l'API est recommand\u00e9e \u00e0 la place.\n\nSupprimez le mot de passe de l'API et ajoutez une cl\u00e9 de chiffrement \u00e0 votre appareil ESPHome pour r\u00e9soudre ce probl\u00e8me.",
+            "title": "Mot de passe API obsol\u00e8te sur {name}"
+        },
+        "assist_in_progress_deprecated": {
+            "title": "Les capteurs binaires {integration_name} en cours sont obsol\u00e8tes"
+        },
+        "ble_firmware_outdated": {
+            "description": "ESPHome {version} introduit un traitement des \u00e9v\u00e9nements \u00e0 latence ultra-faible, r\u00e9duisant les d\u00e9lais des \u00e9v\u00e9nements BLE de 0 \u00e0 16 millisecondes \u00e0 environ 12 microsecondes. Ceci r\u00e9sout les probl\u00e8mes de stabilit\u00e9 lors de l'appairage, de la connexion ou de l'\u00e9tablissement d'une liaison avec des appareils exigeant une faible latence, et rend les op\u00e9rations de proxy Bluetooth aussi performantes, voire plus performantes, que celles des adaptateurs locaux. Nous vous recommandons vivement d'effectuer la mise \u00e0 jour de {name} pour tirer profit de ces am\u00e9liorations.",
+            "title": "Mettre \u00e0 jour {name} avec ESPHome {version} ou une version ult\u00e9rieure"
+        },
+        "device_conflict": {
+            "fix_flow": {
+                "step": {
+                    "init": {
+                        "description": "**L'appareil `{name}` (`{model}`) \u00e0 `{ip}` a signal\u00e9 un changement d'adresse MAC de `{stored_mac}` \u00e0 `{mac}`.**\n\nSi vous avez plusieurs appareils portant le m\u00eame nom, veuillez renommer ou supprimer celui avec l'adresse MAC `{mac}` pour \u00e9viter les conflits.\n\nS'il s'agit d'un remplacement mat\u00e9riel, veuillez confirmer que vous souhaitez migrer la configuration de Home Assistant vers le nouvel appareil avec l'adresse MAC `{mac}`.",
+                        "menu_options": {
+                            "manual": "Supprimer ou renommer l'appareil",
+                            "migrate": "Migrer la configuration vers un nouvel appareil"
+                        },
+                        "title": "Conflit d'appareil pour {name}"
+                    },
+                    "manual": {
+                        "description": "Pour r\u00e9soudre le conflit, supprimez du r\u00e9seau l'appareil avec l'adresse MAC `{mac}` et red\u00e9marrez celui avec l'adresse MAC `{stored_mac}`, ou reflashez l'appareil avec l'adresse MAC `{mac}` en utilisant un nom diff\u00e9rent de `{name}`. Validez \u00e0 nouveau une fois termin\u00e9.",
+                        "title": "Supprimer ou renommer l'appareil {name}"
+                    },
+                    "migrate": {
+                        "description": "\u00cates-vous s\u00fbr de vouloir migrer la configuration de Home Assistant pour `{name}` (`{model}`) \u00e0 `{ip}` de `{stored_mac}` vers `{mac}`\u00a0?",
+                        "title": "Confirmer le remplacement de l'appareil pour {name}"
+                    }
+                }
+            },
+            "title": "Conflit d'appareil pour {name}"
+        },
+        "service_calls_not_allowed": {
+            "description": "L'appareil ESPHome a tent\u00e9 d'effectuer une action Home Assistant, mais cette fonctionnalit\u00e9 n'est pas activ\u00e9e.\n\nSi vous faites confiance \u00e0 cet appareil et souhaitez l'autoriser \u00e0 effectuer l'action Home Assistant, vous pouvez activer cette fonctionnalit\u00e9 dans les options.",
+            "title": "{name} n'est pas autoris\u00e9 \u00e0 effectuer des actions Home Assistant"
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "allow_service_calls": "Autoriser l'appareil \u00e0 effectuer des actions Home Assistant.",
+                    "bluetooth_scanning_mode": "Mode de balayage Bluetooth",
+                    "subscribe_logs": "S'abonner aux journaux de l'appareil."
+                },
+                "data_description": {
+                    "allow_service_calls": "Lorsque cette option est activ\u00e9e, l'appareil ESPHome peut ex\u00e9cuter des actions Home Assistant ou envoyer des \u00e9v\u00e9nements. N'activez cette option que si vous faites confiance \u00e0 l'appareil.",
+                    "bluetooth_scanning_mode": "Le mode automatique est recommand\u00e9 dans la plupart des configurations. Il permet d'\u00e9conomiser la batterie de vos appareils Bluetooth tout en assurant une d\u00e9tection rapide des nouveaux appareils et des mises \u00e0 jour.",
+                    "subscribe_logs": "Lorsqu'il est activ\u00e9, l'appareil envoie ses journaux \u00e0 Home Assistant et vous pouvez les afficher dans le panneau des journaux."
+                }
+            }
+        }
+    },
+    "selector": {
+        "bluetooth_scanning_mode": {
+            "options": {
+                "active": "Actif (consomme davantage de batterie, mises \u00e0 jour plus rapides)",
+                "auto": "Auto (recommand\u00e9, \u00e9conomise la batterie de l'appareil)",
+                "passive": "Passif (utilisation minimale de la batterie de l'appareil, certains d\u00e9tails peuvent \u00eatre manquants)"
+            }
+        }
+    }
+}

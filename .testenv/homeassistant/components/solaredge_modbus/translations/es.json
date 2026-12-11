@@ -1,0 +1,358 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "El dispositivo ya est\u00e1 configurado",
+            "cannot_connect": "No se pudo conectar",
+            "ev_charger": "Ese dispositivo es un cargador de veh\u00edculo el\u00e9ctrico de SolarEdge. Responde como un inversor, pero no proporciona mediciones a trav\u00e9s de Modbus.",
+            "no_serial_number": "El inversor no inform\u00f3 un n\u00famero de serie, el cual es necesario para identificarlo.",
+            "no_solaredge_device": "No hay ning\u00fan inversor SolarEdge que responda en esa conexi\u00f3n y con ese ID de dispositivo.",
+            "wrong_device": "El inversor que responde en esa conexi\u00f3n y con ese ID de dispositivo es diferente del configurado en esta entrada."
+        },
+        "error": {
+            "cannot_connect": "No se pudo conectar",
+            "ev_charger": "Ese dispositivo es un cargador de veh\u00edculo el\u00e9ctrico de SolarEdge. Responde como un inversor, pero no proporciona mediciones a trav\u00e9s de Modbus.",
+            "no_serial_number": "El inversor no inform\u00f3 un n\u00famero de serie, el cual es necesario para identificarlo.",
+            "no_solaredge_device": "No hay ning\u00fan inversor SolarEdge que responda en esa conexi\u00f3n y con ese ID de dispositivo."
+        },
+        "step": {
+            "reconfigure": {
+                "data": {
+                    "baudrate": "Velocidad en baudios",
+                    "device": "Puerto serie",
+                    "host": "Host",
+                    "port": "Puerto"
+                },
+                "data_description": {
+                    "baudrate": "La velocidad en baudios del bus RS485, tal como est\u00e1 configurada en el inversor. El valor predeterminado de SolarEdge es 115200.",
+                    "device": "El puerto serie al que est\u00e1 conectado el bus RS485 del inversor.",
+                    "host": "El nombre de host o la direcci\u00f3n IP de tu inversor SolarEdge. Primero debes activar Modbus TCP en el inversor, en los ajustes del instalador.",
+                    "port": "El puerto TCP en el que el inversor escucha las solicitudes Modbus. El valor predeterminado de SolarEdge es 1502."
+                },
+                "description": "Actualiza c\u00f3mo se accede a este inversor, por ejemplo, despu\u00e9s de que haya cambiado de direcci\u00f3n o se haya recableado su bus.",
+                "sections": {
+                    "more_options": {
+                        "data": {
+                            "unit_id": "ID del dispositivo"
+                        },
+                        "data_description": {
+                            "unit_id": "El ID de dispositivo Modbus del inversor, tal como est\u00e1 configurado en el propio inversor. El valor predeterminado de SolarEdge es 1."
+                        },
+                        "name": "M\u00e1s opciones"
+                    }
+                }
+            },
+            "serial": {
+                "data": {
+                    "baudrate": "Velocidad en baudios",
+                    "device": "Puerto serie"
+                },
+                "data_description": {
+                    "baudrate": "La velocidad en baudios del bus RS485, tal como est\u00e1 configurada en el inversor. El valor predeterminado de SolarEdge es 115200.",
+                    "device": "El puerto serie al que est\u00e1 conectado el bus RS485 del inversor."
+                },
+                "description": "Configura un inversor conectado a esta m\u00e1quina mediante RS485.",
+                "sections": {
+                    "more_options": {
+                        "data": {
+                            "unit_id": "ID del dispositivo"
+                        },
+                        "data_description": {
+                            "unit_id": "El ID de dispositivo Modbus del inversor, tal como est\u00e1 configurado en el propio inversor. El valor predeterminado de SolarEdge es 1."
+                        },
+                        "name": "M\u00e1s opciones"
+                    }
+                }
+            },
+            "tcp": {
+                "data": {
+                    "host": "Host",
+                    "port": "Puerto"
+                },
+                "data_description": {
+                    "host": "El nombre de host o la direcci\u00f3n IP de tu inversor SolarEdge. Primero debes activar Modbus TCP en el inversor, en los ajustes del instalador.",
+                    "port": "El puerto TCP en el que el inversor escucha las solicitudes Modbus. El valor predeterminado de SolarEdge es 1502."
+                },
+                "description": "Configura un inversor accesible a trav\u00e9s de la red.",
+                "sections": {
+                    "more_options": {
+                        "data": {
+                            "unit_id": "ID del dispositivo"
+                        },
+                        "data_description": {
+                            "unit_id": "El ID de dispositivo Modbus del inversor, tal como est\u00e1 configurado en el propio inversor. El valor predeterminado de SolarEdge es 1."
+                        },
+                        "name": "M\u00e1s opciones"
+                    }
+                }
+            },
+            "user": {
+                "description": "Con\u00e9ctate a tu inversor SolarEdge a trav\u00e9s de Modbus para monitorizar tu producci\u00f3n de energ\u00eda solar localmente.",
+                "menu_options": {
+                    "serial": "Serial (RS485)",
+                    "tcp": "Red (Modbus TCP)"
+                }
+            },
+            "zeroconf_confirm": {
+                "description": "\u00bfQuieres configurar {name} en {host}?",
+                "title": "Inversor SolarEdge detectado"
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "on_grid": {
+                "name": "Conectado a la red",
+                "state": {
+                    "off": "No",
+                    "on": "S\u00ed"
+                }
+            }
+        },
+        "number": {
+            "active_power_limit": {
+                "name": "L\u00edmite de potencia activa"
+            },
+            "backup_reserve": {
+                "name": "Reserva de emergencia"
+            },
+            "charge_limit": {
+                "name": "L\u00edmite de carga del almacenamiento"
+            },
+            "cos_phi": {
+                "name": "Ajuste de factor de potencia"
+            },
+            "discharge_limit": {
+                "name": "L\u00edmite de descarga del almacenamiento"
+            },
+            "external_production_max": {
+                "name": "Producci\u00f3n externa m\u00e1xima"
+            },
+            "site_limit": {
+                "name": "L\u00edmite de vertido a la red"
+            }
+        },
+        "select": {
+            "export_control_limit_type": {
+                "name": "Tipo de l\u00edmite de exportaci\u00f3n",
+                "state": {
+                    "per_phase": "Por fase",
+                    "total": "Total"
+                }
+            },
+            "export_control_mode": {
+                "name": "Limitaci\u00f3n de exportaci\u00f3n",
+                "state": {
+                    "disabled": "Deshabilitado",
+                    "export_control_consumption_meter": "Contador de consumo",
+                    "export_control_export_import_meter": "Contador de exportaci\u00f3n e importaci\u00f3n",
+                    "production_control": "Control de producci\u00f3n"
+                }
+            },
+            "storage_ac_charge_policy": {
+                "name": "Pol\u00edtica de carga de CA del almacenamiento",
+                "state": {
+                    "always": "Siempre",
+                    "disabled": "Deshabilitado",
+                    "fixed_energy_limit": "L\u00edmite de energ\u00eda fijo",
+                    "percent_of_production": "Porcentaje de producci\u00f3n"
+                }
+            },
+            "storage_command_mode": {
+                "name": "Modo de comandos de almacenamiento",
+                "state": {
+                    "charge_from_clipped_solar": "Cargar con el excedente solar recortado",
+                    "charge_from_solar": "Cargar con energ\u00eda solar",
+                    "charge_from_solar_and_grid": "Cargar con energ\u00eda solar y de la red",
+                    "discharge_to_maximize_export": "Descargar para maximizar la exportaci\u00f3n",
+                    "discharge_to_minimize_import": "Descargar para minimizar la importaci\u00f3n",
+                    "maximize_self_consumption": "Maximizar el autoconsumo",
+                    "solar_only": "Solo energ\u00eda solar"
+                }
+            },
+            "storage_control_mode": {
+                "name": "Modo de control del almacenamiento",
+                "state": {
+                    "backup_only": "Solo para respaldo",
+                    "disabled": "Deshabilitado",
+                    "maximize_self_consumption": "Maximizar el autoconsumo",
+                    "remote_control": "Control remoto",
+                    "time_of_use": "Tiempo de uso"
+                }
+            },
+            "storage_default_mode": {
+                "name": "Modo de almacenamiento predeterminado",
+                "state": {
+                    "charge_from_clipped_solar": "Cargar con el excedente solar recortado",
+                    "charge_from_solar": "Cargar con energ\u00eda solar",
+                    "charge_from_solar_and_grid": "Cargar con energ\u00eda solar y de la red",
+                    "discharge_to_maximize_export": "Descargar para maximizar la exportaci\u00f3n",
+                    "discharge_to_minimize_import": "Descargar para minimizar la importaci\u00f3n",
+                    "maximize_self_consumption": "Maximizar el autoconsumo",
+                    "solar_only": "Solo energ\u00eda solar"
+                }
+            }
+        },
+        "sensor": {
+            "battery_status": {
+                "name": "Estado",
+                "state": {
+                    "charge": "Cargando",
+                    "discharge": "Descargando",
+                    "fault": "Fallo",
+                    "idle": "Inactivo",
+                    "init": "Inicializando",
+                    "off": "Apagado",
+                    "power_saving": "Ahorro de energ\u00eda",
+                    "preserve_charge": "Conservaci\u00f3n de la carga",
+                    "standby": "En espera"
+                }
+            },
+            "current_phase_a": {
+                "name": "Corriente de la fase A"
+            },
+            "current_phase_b": {
+                "name": "Corriente de la fase B"
+            },
+            "current_phase_c": {
+                "name": "Corriente fase C"
+            },
+            "dc_current": {
+                "name": "Corriente CC"
+            },
+            "dc_power": {
+                "name": "Potencia CC"
+            },
+            "dc_voltage": {
+                "name": "Tensi\u00f3n CC"
+            },
+            "energy_available": {
+                "name": "Energ\u00eda disponible"
+            },
+            "energy_exported": {
+                "name": "Energ\u00eda exportada"
+            },
+            "energy_exported_phase_a": {
+                "name": "Energ\u00eda exportada fase A"
+            },
+            "energy_exported_phase_b": {
+                "name": "Energ\u00eda exportada fase B"
+            },
+            "energy_exported_phase_c": {
+                "name": "Energ\u00eda exportada fase C"
+            },
+            "energy_imported": {
+                "name": "Energ\u00eda importada"
+            },
+            "energy_imported_phase_a": {
+                "name": "Energ\u00eda importada fase A"
+            },
+            "energy_imported_phase_b": {
+                "name": "Energ\u00eda importada fase B"
+            },
+            "energy_imported_phase_c": {
+                "name": "Energ\u00eda importada fase C"
+            },
+            "energy_max": {
+                "name": "Capacidad \u00fatil"
+            },
+            "inverter_status": {
+                "name": "Estado",
+                "state": {
+                    "fault": "Fallo",
+                    "off": "Apagado",
+                    "producing": "Produciendo",
+                    "shutting_down": "Apagando",
+                    "sleeping": "En reposo",
+                    "standby": "En espera",
+                    "starting": "Iniciando",
+                    "throttled": "Potencia limitada"
+                }
+            },
+            "max_charge_peak_power": {
+                "name": "Potencia pico de carga m\u00e1xima"
+            },
+            "max_charge_power": {
+                "name": "Potencia de carga m\u00e1xima"
+            },
+            "max_discharge_peak_power": {
+                "name": "Potencia pico de descarga m\u00e1xima"
+            },
+            "max_discharge_power": {
+                "name": "Potencia de descarga m\u00e1xima"
+            },
+            "power_phase_a": {
+                "name": "Fase de potencia A"
+            },
+            "power_phase_b": {
+                "name": "Fase de potencia B"
+            },
+            "power_phase_c": {
+                "name": "Fase de potencia C"
+            },
+            "rated_energy": {
+                "name": "Energ\u00eda nominal"
+            },
+            "state_of_energy": {
+                "name": "Estado de la energ\u00eda"
+            },
+            "state_of_health": {
+                "name": "Estado de salud"
+            },
+            "storage_state_of_charge": {
+                "name": "Estado de carga del almacenamiento"
+            },
+            "temperature_max": {
+                "name": "Temperatura m\u00e1xima"
+            },
+            "voltage_phase_ab": {
+                "name": "Tensi\u00f3n fase A-B"
+            },
+            "voltage_phase_an": {
+                "name": "Tensi\u00f3n fase A-N"
+            },
+            "voltage_phase_bc": {
+                "name": "Tensi\u00f3n fase B-C"
+            },
+            "voltage_phase_bn": {
+                "name": "Tensi\u00f3n fase B-N"
+            },
+            "voltage_phase_ca": {
+                "name": "Tensi\u00f3n fase C-A"
+            },
+            "voltage_phase_cn": {
+                "name": "Tensi\u00f3n fase C-N"
+            }
+        },
+        "switch": {
+            "external_production": {
+                "name": "Producci\u00f3n externa"
+            },
+            "negative_site_limit": {
+                "name": "L\u00edmite negativo del sitio"
+            }
+        }
+    },
+    "exceptions": {
+        "communication_error": {
+            "message": "Se ha producido un error al comunicarse con el inversor SolarEdge: {error}"
+        },
+        "identity_unavailable": {
+            "message": "El inversor no ha indicado su identidad, por lo que no se puede confirmar si es para el que se configur\u00f3 esta entrada."
+        },
+        "link_settings_in_use": {
+            "message": "El inversor no se puede configurar con estos ajustes de enlace: {error}"
+        },
+        "measurements_unavailable": {
+            "message": "El inversor no ha enviado sus mediciones, por lo que a\u00fan se desconoce qu\u00e9 sensores ofrece."
+        },
+        "no_solaredge_device": {
+            "message": "El dispositivo Modbus configurado no responde como un inversor SolarEdge."
+        },
+        "rejected_value": {
+            "message": "Se ha rechazado el valor para el inversor SolarEdge: {error}"
+        },
+        "wrong_inverter": {
+            "message": "Est\u00e1 respondiendo un inversor diferente del configurado en esta entrada. Vuelve a configurar la entrada para que apunte al dispositivo correcto."
+        }
+    }
+}

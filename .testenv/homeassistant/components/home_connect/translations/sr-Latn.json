@@ -1,0 +1,2446 @@
+{
+    "application_credentials": {
+        "description": "Prijava na Home Connect zahteva Client ID i Client Secret. Da biste ih dobili, molimo vas da pratite slede\u0107e korake.\n\n1. Posetite [Home Connect Developer Program website] ({developer_dashboard_url}) i prijavite se za developerski nalog.\n1. Unesite adresu e\u2011po\u0161te va\u0161eg naloga za prijavu u originalnu Home Connect aplikaciju pod **Default Home Connect User Account for Testing** tokom procesa registracije.\n1. Idite na [Applications]({applications_url}) stranicu i izaberite [Register Application]({register_application_url})  i podesite polja na slede\u0107e vrednosti:\n* **Application ID**: Home Assistant (ili bilo koje drugo ime koje ima smisla)\n* **OAuth Flow**: Authorization Code Grant Flow\n* **Redirect URI**: {redirect_url}\n\nU detaljima novo kreirane aplikacije prona\u0107i \u0107ete Client ID i Client Secret."
+    },
+    "common": {
+        "confirmed": "Potvr\u0111eno",
+        "present": "Prisutno"
+    },
+    "config": {
+        "abort": {
+            "already_configured": "Nalog je ve\u0107 pode\u0161en",
+            "missing_configuration": "Komponenta nije pode\u0161ena. Molimo pratite uputstva u dokumentaciji.",
+            "wrong_account": "Molimo vas da ponovo konfiguri\u0161ete koriste\u0107i isti nalog."
+        },
+        "create_entry": {
+            "default": "Uspe\u0161na prijava"
+        },
+        "step": {
+            "oauth_discovery": {
+                "description": "Home Assistant je prona\u0161ao Home Connect ure\u0111aj na va\u0161oj mre\u017ei. Imajte u vidu da je pode\u0161avanje Home Connect integracije slo\u017eenije od mnogih drugih integracija. Pritisnite **Potvrdi** da nastavite sa pode\u0161avanjem Home Connect-a."
+            },
+            "pick_implementation": {
+                "data": {
+                    "implementation": "Pristupni podaci aplikacije"
+                },
+                "data_description": {
+                    "implementation": "Pristupni podaci koje \u017eelite da koristite za prijavu."
+                },
+                "title": "Izbor na\u010dina prijave"
+            },
+            "reauth_confirm": {
+                "description": "Home Connect integracija mora ponovo da prijavi va\u0161 nalog",
+                "title": "Prijava je istekla za {name}"
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "battery_charging_state": {
+                "name": "Stanje punjenja baterije"
+            },
+            "bottle_cooler_door": {
+                "name": "Vrata rashladne vitrine za boce"
+            },
+            "charging_connection": {
+                "name": "Priklju\u010dak za punjenje"
+            },
+            "chiller_door": {
+                "name": "Vrata rashladnog ure\u0111aja"
+            },
+            "common_chiller_door": {
+                "name": "Zajedni\u010dka vrata rashladne komore"
+            },
+            "dust_box_inserted": {
+                "name": "Posuda za pra\u0161inu",
+                "state": {
+                    "off": "Nije umetnuto",
+                    "on": "Postavljeno"
+                }
+            },
+            "flex_compartment_door": {
+                "name": "Vrata fleksibilnog odeljka"
+            },
+            "freezer_door": {
+                "name": "Vrata zamrziva\u010da"
+            },
+            "interior_illumination_active": {
+                "name": "Unutra\u0161nje osvetljenje je aktivirano"
+            },
+            "left_chiller_door": {
+                "name": "Leva vrata rashladne komore"
+            },
+            "lifted": {
+                "name": "Podignuto"
+            },
+            "local_control": {
+                "name": "Lokalna kontrola"
+            },
+            "lost": {
+                "name": "Izgubljeno"
+            },
+            "refrigerator_door": {
+                "name": "Vrata fri\u017eidera"
+            },
+            "remote_control": {
+                "name": "Daljinski upravlja\u010d"
+            },
+            "remote_start": {
+                "name": "Daljinsko pokretanje"
+            },
+            "right_chiller_door": {
+                "name": "Desna vrata rashladne komore"
+            },
+            "wine_compartment_door": {
+                "name": "Vrata za vino"
+            }
+        },
+        "button": {
+            "open_door": {
+                "name": "Otvori vrata"
+            },
+            "partly_open_door": {
+                "name": "Delimi\u010dno otvorena vrata"
+            },
+            "pause_program": {
+                "name": "Pauziraj program"
+            },
+            "resume_program": {
+                "name": "Nastavi program"
+            },
+            "stop_program": {
+                "name": "Zaustavi program"
+            }
+        },
+        "climate": {
+            "air_conditioner": {
+                "state_attributes": {
+                    "fan_mode": {
+                        "state": {
+                            "auto": "Automatski",
+                            "manual": "Ru\u010dno"
+                        }
+                    },
+                    "preset_mode": {
+                        "state": {
+                            "active_clean": "Aktivno \u010di\u0161\u0107enje"
+                        }
+                    }
+                }
+            }
+        },
+        "fan": {
+            "air_conditioner": {
+                "state_attributes": {
+                    "preset_mode": {
+                        "state": {
+                            "auto": "Automatski",
+                            "manual": "Ru\u010dno"
+                        }
+                    }
+                }
+            }
+        },
+        "light": {
+            "ambient_light": {
+                "name": "Ambijentalno osvetljenje"
+            },
+            "cooking_lighting": {
+                "name": "Funkcionalno osvetljenje"
+            },
+            "external_light": {
+                "name": "Spolja\u0161nje osvetljenje"
+            },
+            "internal_light": {
+                "name": "Unutra\u0161nje osvetljenje"
+            }
+        },
+        "number": {
+            "alarm_clock": {
+                "name": "Budilnik"
+            },
+            "bottle_cooler_setpoint_temperature": {
+                "name": "Temperatura rashladne vitrine za boce"
+            },
+            "chiller_left_setpoint_temperature": {
+                "name": "Temperatura levog hladnjaka"
+            },
+            "chiller_right_setpoint_temperature": {
+                "name": "Temperatura desnog hladnjaka"
+            },
+            "chiller_setpoint_temperature": {
+                "name": "Temperatura hladnjaka"
+            },
+            "color_temperature_percent": {
+                "name": "Procenat funkcionalne temperature boje svetla"
+            },
+            "duration": {
+                "name": "Trajanje"
+            },
+            "fill_quantity": {
+                "name": "Koli\u010dina punjenja"
+            },
+            "finish_in_relative": {
+                "name": "Relativni zavr\u0161etak"
+            },
+            "freezer_setpoint_temperature": {
+                "name": "Temperatura zamrziva\u010da"
+            },
+            "refrigerator_setpoint_temperature": {
+                "name": "Temperatura fri\u017eidera"
+            },
+            "setpoint_temperature": {
+                "name": "Zadata temperatura"
+            },
+            "start_in_relative": {
+                "name": "Relativno pokretanje"
+            },
+            "washer_i_dos_1_base_level": {
+                "name": "i-Dos 1 osnovni nivo"
+            },
+            "washer_i_dos_2_base_level": {
+                "name": "i-Dos 2 osnovni nivo"
+            },
+            "wine_compartment_2_setpoint_temperature": {
+                "name": "Temperatura vinskog odeljka 2"
+            },
+            "wine_compartment_3_setpoint_temperature": {
+                "name": "Temperatura vinskog odeljka 3"
+            },
+            "wine_compartment_setpoint_temperature": {
+                "name": "Temperatura vinskog odeljka"
+            }
+        },
+        "select": {
+            "active_program": {
+                "name": "Aktivan program",
+                "state": {
+                    "consumer_products_cleaning_robot_program_basic_go_home": "Povratak na bazu",
+                    "consumer_products_cleaning_robot_program_cleaning_clean_all": "O\u010disti sve",
+                    "consumer_products_cleaning_robot_program_cleaning_clean_map": "O\u010distite mapu",
+                    "consumer_products_coffee_maker_program_beverage_caffe_grande": "Velika kafa",
+                    "consumer_products_coffee_maker_program_beverage_caffe_latte": "Kafa s mlekom",
+                    "consumer_products_coffee_maker_program_beverage_cappuccino": "Kapu\u0107no",
+                    "consumer_products_coffee_maker_program_beverage_coffee": "Kafa",
+                    "consumer_products_coffee_maker_program_beverage_coffee_pot": "Posuda za kafu",
+                    "consumer_products_coffee_maker_program_beverage_espresso": "Espresso",
+                    "consumer_products_coffee_maker_program_beverage_espresso_doppio": "Dupli espresso",
+                    "consumer_products_coffee_maker_program_beverage_espresso_macchiato": "Espresso macchiato",
+                    "consumer_products_coffee_maker_program_beverage_hot_water": "Topla voda",
+                    "consumer_products_coffee_maker_program_beverage_latte_macchiato": "Latte macchiato",
+                    "consumer_products_coffee_maker_program_beverage_milk_froth": "Pena od mleka",
+                    "consumer_products_coffee_maker_program_beverage_ristretto": "Kratki italijanski espreso, intenzivnog ukusa",
+                    "consumer_products_coffee_maker_program_beverage_warm_milk": "Toplo mleko",
+                    "consumer_products_coffee_maker_program_beverage_x_l_coffee": "Velika crna kafa, ve\u0107a koli\u010dina napitka",
+                    "consumer_products_coffee_maker_program_cleaning_modes_appliance_off_rinsing": "Ure\u0111aj je zavr\u0161io ispiranje",
+                    "consumer_products_coffee_maker_program_cleaning_modes_appliance_on_rinsing": "Ure\u0111aj se ispira",
+                    "consumer_products_coffee_maker_program_cleaning_modes_auto_clean": "Automatsko \u010di\u0161\u0107enje",
+                    "consumer_products_coffee_maker_program_cleaning_modes_auto_descale": "Automatsko uklanjanje kamenca",
+                    "consumer_products_coffee_maker_program_cleaning_modes_calc_n_clean": "\u010ci\u0161\u0107enje i uklanjanje kamenca",
+                    "consumer_products_coffee_maker_program_cleaning_modes_clean": "\u010ci\u0161\u0107enje",
+                    "consumer_products_coffee_maker_program_cleaning_modes_clean_brewing_unit_manually": "Ru\u010dno \u010di\u0161\u0107enje jedinice za kuvanje",
+                    "consumer_products_coffee_maker_program_cleaning_modes_clean_brewing_unit_manually_detailed": "Detaljno ru\u010dno \u010di\u0161\u0107enje jedinice za kuvanje",
+                    "consumer_products_coffee_maker_program_cleaning_modes_clean_outlet_manually": "Ru\u010dno \u010di\u0161\u0107enje mlaznice/izlaza",
+                    "consumer_products_coffee_maker_program_cleaning_modes_descale": "Uklanjanje kamenca",
+                    "consumer_products_coffee_maker_program_cleaning_modes_frost_protection": "Za\u0161tita od smrzavanja",
+                    "consumer_products_coffee_maker_program_cleaning_modes_remove_water_filter": "Uklonite filter za vodu",
+                    "consumer_products_coffee_maker_program_cleaning_modes_replace_water_filter": "Zamenite filter za vodu",
+                    "consumer_products_coffee_maker_program_cleaning_modes_rinse_milk_system": "Ispiranje sistema za mleko",
+                    "consumer_products_coffee_maker_program_coffee_world_americano": "Espreso razbla\u017een vru\u0107om vodom, bla\u017ei ukus",
+                    "consumer_products_coffee_maker_program_coffee_world_black_eye": "Crna kafa sa dva dodatna espresa, vrlo jaka",
+                    "consumer_products_coffee_maker_program_coffee_world_cafe_au_lait": "Francuski stil kafe sa mlekom, obi\u010dno u jednakim koli\u010dinama",
+                    "consumer_products_coffee_maker_program_coffee_world_cafe_con_leche": "\u0160panski stil kafe sa mlekom, sli\u010dan latu",
+                    "consumer_products_coffee_maker_program_coffee_world_cafe_cortado": "\u0160panski espreso sa malo mleka",
+                    "consumer_products_coffee_maker_program_coffee_world_cold_brew": "Hladna kafa",
+                    "consumer_products_coffee_maker_program_coffee_world_cold_brew_macchiato": "Hladni makijato",
+                    "consumer_products_coffee_maker_program_coffee_world_cortado": "\u0160panski stil kafe, espreso sa malo mleka",
+                    "consumer_products_coffee_maker_program_coffee_world_dead_eye": "Crna kafa sa tri dodatna espresa, izuzetno jaka",
+                    "consumer_products_coffee_maker_program_coffee_world_doppio": "Dupli espreso, italijanski stil",
+                    "consumer_products_coffee_maker_program_coffee_world_flat_white": "Australijski stil kafe sa mlekom, sli\u010dan latu, ali sa tanjim slojem pene",
+                    "consumer_products_coffee_maker_program_coffee_world_galao": "Portugalski stil kafe sa mlekom, sli\u010dan latu",
+                    "consumer_products_coffee_maker_program_coffee_world_garoto": "Brazilski stil kafe sa mlekom",
+                    "consumer_products_coffee_maker_program_coffee_world_grosser_brauner": "Velika crna kafa sa mlekom",
+                    "consumer_products_coffee_maker_program_coffee_world_kaapi": "Ju\u017enoindijska filter kafa sa mlekom i \u0161e\u0107erom",
+                    "consumer_products_coffee_maker_program_coffee_world_kleiner_brauner": "Mala crna kafa sa mlekom",
+                    "consumer_products_coffee_maker_program_coffee_world_koffie_verkeerd": "Kafa sa mlekom",
+                    "consumer_products_coffee_maker_program_coffee_world_red_eye": "Jaka crna kafa sa dodatnim espresom",
+                    "consumer_products_coffee_maker_program_coffee_world_slow_brew": "Sporo kuvanje kafe",
+                    "consumer_products_coffee_maker_program_coffee_world_verlaengerter": "Produ\u017eena",
+                    "consumer_products_coffee_maker_program_coffee_world_verlaengerter_braun": "Produ\u017eena braon",
+                    "consumer_products_coffee_maker_program_coffee_world_wiener_melange": "Be\u010dka kafa sa mlekom",
+                    "consumer_products_coffee_maker_program_my_coffee_my_coffee_1": "Moja kafa 1",
+                    "consumer_products_coffee_maker_program_my_coffee_my_coffee_2": "Moja kafa 2",
+                    "consumer_products_coffee_maker_program_my_coffee_my_coffee_3": "Moja kafa 3",
+                    "consumer_products_coffee_maker_program_my_coffee_my_coffee_4": "Moja kafa 4",
+                    "consumer_products_coffee_maker_program_my_coffee_my_coffee_5": "Moja kafa 5",
+                    "consumer_products_coffee_maker_program_my_coffee_my_coffee_6": "Moja kafa 6",
+                    "consumer_products_coffee_maker_program_my_coffee_my_coffee_7": "Moja kafa 7",
+                    "consumer_products_coffee_maker_program_my_coffee_my_coffee_8": "Moja kafa 8",
+                    "cooking_common_program_hood_automatic": "Automatski",
+                    "cooking_common_program_hood_delayed_shut_off": "Odlo\u017eeno isklju\u010divanje",
+                    "cooking_common_program_hood_interval": "Intervalni rad",
+                    "cooking_common_program_hood_venting": "Provetravanje",
+                    "cooking_hob_program_frying_sensor_mode": "Re\u017eim senzora za pr\u017eenje",
+                    "cooking_hob_program_power_level_mode": "Re\u017eim pode\u0161avanja nivoa snage",
+                    "cooking_hob_program_power_move_mode": "Re\u017eim automatske promene snage",
+                    "cooking_oven_program_cleaning_draining": "Ispu\u0161tanje vode",
+                    "cooking_oven_program_cleaning_drying": "Su\u0161enje",
+                    "cooking_oven_program_cleaning_ecolysis": "Ekoliza",
+                    "cooking_oven_program_cleaning_modes_auto_steam_calibration": "Automatska kalibracija pare",
+                    "cooking_oven_program_cleaning_pyrolysis": "Piroliza",
+                    "cooking_oven_program_dish_automatic_conv_steam_boneless_pork_neck_joint": "Svinjski vrat bez kostiju",
+                    "cooking_oven_program_dish_automatic_microwave_gefluegelteile_auftauen": "Odmrzavanje \u017eivine",
+                    "cooking_oven_program_dish_automatic_microwave_haehnchenteile": "Komadi piletine",
+                    "cooking_oven_program_dish_automatic_microwave_pommes_frites": "Pomfrit",
+                    "cooking_oven_program_dish_recommendation_conv_meat_probe_goose_breast": "Gu\u0161\u010dije grudi",
+                    "cooking_oven_program_dish_recommendation_conv_steam_meat_probe_boneless_pork_neck_joint": "Svinjski vrat bez kostiju",
+                    "cooking_oven_program_dish_recommendation_conv_steam_meat_probe_turkey_breast": "\u0106ure\u0107e grudi",
+                    "cooking_oven_program_dish_recommendation_conv_steam_part_cooked_bread_rolls_or_baguette": "Delimi\u010dno pe\u010dene zemi\u010dke ili baget",
+                    "cooking_oven_program_dish_recommendation_full_steam_broccoli": "Brokoli",
+                    "cooking_oven_program_dish_subsequent_cooking": "Naknadno kuvanje",
+                    "cooking_oven_program_heating_mode_2_d_hot_air": "2D vru\u0107 vazduh",
+                    "cooking_oven_program_heating_mode_3_d_hot_air": "3D vru\u0107 vazduh",
+                    "cooking_oven_program_heating_mode_air_fry": "Pr\u017eenje vru\u0107im vazduhom",
+                    "cooking_oven_program_heating_mode_bottom_heating": "Donje grejanje",
+                    "cooking_oven_program_heating_mode_bread_baking": "Pe\u010denje hleba",
+                    "cooking_oven_program_heating_mode_defrost": "Odmrzavanje",
+                    "cooking_oven_program_heating_mode_desiccation": "Isu\u0161ivanje",
+                    "cooking_oven_program_heating_mode_dough_proving": "Nadola\u017eenje testa",
+                    "cooking_oven_program_heating_mode_frozen_heatup_special": "Posebno zagrevanje za zamrznute proizvode",
+                    "cooking_oven_program_heating_mode_full_surface_grill": "Ro\u0161tilj celom povr\u0161inom",
+                    "cooking_oven_program_heating_mode_grill_large_area": "Ro\u0161tilj (velika povr\u0161ina)",
+                    "cooking_oven_program_heating_mode_grill_small_area": "Ro\u0161tilj (mala povr\u0161ina)",
+                    "cooking_oven_program_heating_mode_hot_air": "Vru\u0107 vazduh",
+                    "cooking_oven_program_heating_mode_hot_air_100_steam": "Vru\u0107 vazduh + 100% relativna vla\u017enost",
+                    "cooking_oven_program_heating_mode_hot_air_30_steam": "Vru\u0107 vazduh + 30% relativna vla\u017enost",
+                    "cooking_oven_program_heating_mode_hot_air_60_steam": "Vru\u0107 vazduh + 60% relativna vla\u017enost",
+                    "cooking_oven_program_heating_mode_hot_air_80_steam": "Vru\u0107 vazduh + 80% relativna vla\u017enost",
+                    "cooking_oven_program_heating_mode_hot_air_eco": "Vru\u0107 vazduh eko",
+                    "cooking_oven_program_heating_mode_hot_air_gentle": "Topli vazduh \u2013 ne\u017eno",
+                    "cooking_oven_program_heating_mode_hot_air_grilling": "Gril sa vru\u0107im vazduhom",
+                    "cooking_oven_program_heating_mode_intensive_heat": "Intenzivno grejanje",
+                    "cooking_oven_program_heating_mode_keep_warm": "Odr\u017eavanje toplote",
+                    "cooking_oven_program_heating_mode_let_rest": "Odmaranje testa/jela",
+                    "cooking_oven_program_heating_mode_pizza_setting": "Pode\u0161avanje za picu",
+                    "cooking_oven_program_heating_mode_pre_heating": "Prethodno zagrevanje",
+                    "cooking_oven_program_heating_mode_preheat_ovenware": "Prethodno zagrevanje posu\u0111a",
+                    "cooking_oven_program_heating_mode_proof": "Dizanje testa",
+                    "cooking_oven_program_heating_mode_sabbath_programme": "Program za \u0160abat",
+                    "cooking_oven_program_heating_mode_slow_cook": "Sporo kuvanje",
+                    "cooking_oven_program_heating_mode_top_bottom_heating": "Gornje i donje grejanje",
+                    "cooking_oven_program_heating_mode_top_bottom_heating_eco": "Gornje i donje grejanje eko",
+                    "cooking_oven_program_heating_mode_warming_drawer": "Fioka za odr\u017eavanje toplote",
+                    "cooking_oven_program_microwave_1000_watt": "1000 vati",
+                    "cooking_oven_program_microwave_180_watt": "180 vati",
+                    "cooking_oven_program_microwave_360_watt": "360 vati",
+                    "cooking_oven_program_microwave_450_watt": "450 Vati",
+                    "cooking_oven_program_microwave_600_watt": "600 vati",
+                    "cooking_oven_program_microwave_900_watt": "900 vati",
+                    "cooking_oven_program_microwave_90_watt": "90 vati",
+                    "cooking_oven_program_microwave_max": "Maksimum",
+                    "cooking_oven_program_steam_modes_dough_proving": "Narastanje testa",
+                    "cooking_oven_program_steam_modes_reheat": "Podgrevanje",
+                    "cooking_oven_program_steam_modes_steam": "Re\u017eim pare",
+                    "cooking_oven_program_subsequent_mode_continue_cooking": "Nastavak kuvanja",
+                    "cooking_oven_program_subsequent_mode_keep_warm": "Odr\u017eavanje toplote",
+                    "cooking_oven_program_subsequent_mode_leave_to_rest": "Ostaviti da odstoji",
+                    "cooking_oven_program_subsequent_mode_microwave": "Mikrotalasna",
+                    "dishcare_dishwasher_program_auto_1": "Auto 1",
+                    "dishcare_dishwasher_program_auto_2": "Auto 2",
+                    "dishcare_dishwasher_program_auto_3": "Auto 3",
+                    "dishcare_dishwasher_program_auto_half_load": "Automatsko polupunjenje",
+                    "dishcare_dishwasher_program_eco_50": "Eko 50 \u00baC",
+                    "dishcare_dishwasher_program_express_sparkle_65": "Ekspres sjaj 65 \u00baC",
+                    "dishcare_dishwasher_program_glas_40": "Staklo 40 \u00baC",
+                    "dishcare_dishwasher_program_glass_care": "Nega stakla",
+                    "dishcare_dishwasher_program_glass_shine": "Sjaj za \u010da\u0161e",
+                    "dishcare_dishwasher_program_intensiv_45": "Intenzivno 45 \u00baC",
+                    "dishcare_dishwasher_program_intensiv_70": "Intenzivno 70 \u00baC",
+                    "dishcare_dishwasher_program_intensiv_power": "Poja\u010dana snaga",
+                    "dishcare_dishwasher_program_intensive_fixed_zone": "Intenzivna fiksna zona",
+                    "dishcare_dishwasher_program_kurz_60": "Brzo 60 \u00baC",
+                    "dishcare_dishwasher_program_learning_dishwasher": "Inteligentno",
+                    "dishcare_dishwasher_program_machine_care": "Odr\u017eavanje ma\u0161ine",
+                    "dishcare_dishwasher_program_magic_daily": "Magija svaki dan",
+                    "dishcare_dishwasher_program_max_efficient": "Maksimalna efikasnost",
+                    "dishcare_dishwasher_program_maximum_cleaning": "Maksimalno \u010di\u0161\u0107enje",
+                    "dishcare_dishwasher_program_mixed_load": "Me\u0161ovito punjenje",
+                    "dishcare_dishwasher_program_night_wash": "No\u0107no pranje",
+                    "dishcare_dishwasher_program_normal_45": "Normalno 45 \u00baC",
+                    "dishcare_dishwasher_program_normal_65": "Normalno 65 \u00baC",
+                    "dishcare_dishwasher_program_pre_rinse": "Prethodno ispiranje",
+                    "dishcare_dishwasher_program_quick_45": "Brzo 45 \u00baC",
+                    "dishcare_dishwasher_program_quick_65": "Brzo 65 \u00baC",
+                    "dishcare_dishwasher_program_quick_d": "Brzo pranje/su\u0161enje",
+                    "dishcare_dishwasher_program_steam_fresh": "Sve\u017ee uz paru",
+                    "dishcare_dishwasher_program_super_60": "Super 60 \u00baC",
+                    "heating_ventilation_air_conditioning_air_conditioner_program_active_clean": "Aktivno \u010di\u0161\u0107enje",
+                    "heating_ventilation_air_conditioning_air_conditioner_program_auto": "Auto",
+                    "heating_ventilation_air_conditioning_air_conditioner_program_cool": "Hladno",
+                    "heating_ventilation_air_conditioning_air_conditioner_program_dry": "Suvo",
+                    "heating_ventilation_air_conditioning_air_conditioner_program_fan": "Ventilator",
+                    "heating_ventilation_air_conditioning_air_conditioner_program_heat": "Grejanje",
+                    "laundry_care_dryer_program_anti_shrink": "Protiv skupljanja",
+                    "laundry_care_dryer_program_bedlinens": "Posteljina",
+                    "laundry_care_dryer_program_blankets": "\u0106ebad",
+                    "laundry_care_dryer_program_business_shirts": "Poslovne ko\u0161ulje",
+                    "laundry_care_dryer_program_business_shirts_easy_iron": "Poslovne ko\u0161ulje - Lako peglanje",
+                    "laundry_care_dryer_program_cold_refresh_1_piece": "Hladno osve\u017eavanje - 1 komad",
+                    "laundry_care_dryer_program_cold_refresh_5_piece": "Hladno osve\u017eavanje - 5 komada",
+                    "laundry_care_dryer_program_cold_refresh_business": "Hladno osve\u017eavanje - Poslovna ode\u0107a",
+                    "laundry_care_dryer_program_cold_refresh_cold_refresh_cold_refresh": "Hladno osve\u017eavanje",
+                    "laundry_care_dryer_program_connected_dry": "Pametno su\u0161enje",
+                    "laundry_care_dryer_program_cotton": "Pamuk",
+                    "laundry_care_dryer_program_cotton_cotton_eco": "Pamuk eko",
+                    "laundry_care_dryer_program_cotton_eco_4060": "Pamuk eko 40/60\u00b0C",
+                    "laundry_care_dryer_program_delicates": "Osetljivo",
+                    "laundry_care_dryer_program_dessous": "Donje ve\u0161",
+                    "laundry_care_dryer_program_down_feathers": "Perje",
+                    "laundry_care_dryer_program_easy_care_easy_care": "Lako odr\u017eavanje",
+                    "laundry_care_dryer_program_hygiene": "Higijena",
+                    "laundry_care_dryer_program_in_basket": "U korpi",
+                    "laundry_care_dryer_program_in_basket_wool_basket": "Korpa za vunu",
+                    "laundry_care_dryer_program_jeans": "D\u017eins",
+                    "laundry_care_dryer_program_maintenance_care_1_maintenance_care_1_quick_care": "Brzo odr\u017eavanje",
+                    "laundry_care_dryer_program_maintenance_care_2_maintenance_care_2_depth_care": "Dubinsko odr\u017eavanje",
+                    "laundry_care_dryer_program_mix": "Me\u0161ano",
+                    "laundry_care_dryer_program_my_time_my_drying_time": "Moje vreme su\u0161enja",
+                    "laundry_care_dryer_program_outdoor": "Ode\u0107a za spolja\u0161nju upotrebu",
+                    "laundry_care_dryer_program_outdoor_sportswear": "Sportska ode\u0107a",
+                    "laundry_care_dryer_program_pillow": "Jastuk",
+                    "laundry_care_dryer_program_shirts_15": "Ko\u0161ulje 15\u00baC",
+                    "laundry_care_dryer_program_super_40": "Super 40\u00baC",
+                    "laundry_care_dryer_program_synthetic": "Sintetika",
+                    "laundry_care_dryer_program_synthetic_refresh": "Osve\u017eavanje sintetike",
+                    "laundry_care_dryer_program_time_cold": "Hladno (promenljivo trajanje)",
+                    "laundry_care_dryer_program_time_cold_air_fluff": "Provetravanje hladnim vazduhom",
+                    "laundry_care_dryer_program_time_cold_fix_time_cold_20": "Hladno  (20 minuta)",
+                    "laundry_care_dryer_program_time_cold_fix_time_cold_30": "Hladno  (30 minuta)",
+                    "laundry_care_dryer_program_time_cold_fix_time_cold_60": "Hladno  (60 minuta)",
+                    "laundry_care_dryer_program_time_warm": "Toplo (promenljivo trajanje)",
+                    "laundry_care_dryer_program_time_warm_fix_time_warm_30": "Toplo (30 minuta)",
+                    "laundry_care_dryer_program_time_warm_fix_time_warm_40": "Toplo (40 minuta)",
+                    "laundry_care_dryer_program_time_warm_fix_time_warm_60": "Toplo (60 minuta)",
+                    "laundry_care_dryer_program_towels": "Pe\u0161kiri",
+                    "laundry_care_dryer_program_wool_finish": "Zavr\u0161na obrada vune",
+                    "laundry_care_washer_dryer_program_cotton": "Pamuk",
+                    "laundry_care_washer_dryer_program_cotton_eco_4060": "Pamuk eko 40/60\u00baC",
+                    "laundry_care_washer_dryer_program_delicates_silk": "Osetljivo/Svila",
+                    "laundry_care_washer_dryer_program_drum_clean_and_dry_drum_care": "\u010ci\u0161\u0107enje bubnja",
+                    "laundry_care_washer_dryer_program_easy_care": "Lako odr\u017eavanje",
+                    "laundry_care_washer_dryer_program_mix": "Me\u0161ano",
+                    "laundry_care_washer_dryer_program_rinse": "Ispiranje",
+                    "laundry_care_washer_dryer_program_sensitive": "Osetljivo",
+                    "laundry_care_washer_dryer_program_spin": "Centrifuga",
+                    "laundry_care_washer_dryer_program_wash_and_dry_60": "Pranje i su\u0161enje (60 minuta)",
+                    "laundry_care_washer_dryer_program_wash_and_dry_90": "Pranje i su\u0161enje (90 minuta)",
+                    "laundry_care_washer_dryer_program_wool": "Vuna",
+                    "laundry_care_washer_program_auto_30": "Auto 30\u00baC",
+                    "laundry_care_washer_program_auto_40": "Auto 40\u00baC",
+                    "laundry_care_washer_program_auto_60": "Auto 60\u00baC",
+                    "laundry_care_washer_program_chiffon": "\u0160ifon",
+                    "laundry_care_washer_program_cotton": "Pamuk",
+                    "laundry_care_washer_program_cotton_colour": "Pamuk u boji",
+                    "laundry_care_washer_program_cotton_cotton_eco": "Pamuk eko",
+                    "laundry_care_washer_program_cotton_eco_4060": "Pamuk eko 40/60\u00baC",
+                    "laundry_care_washer_program_curtains": "Zavese",
+                    "laundry_care_washer_program_dark_wash": "Tamni ve\u0161",
+                    "laundry_care_washer_program_delicates_silk": "Osetljivo/Svila",
+                    "laundry_care_washer_program_dessous": "Donje ve\u0161",
+                    "laundry_care_washer_program_down_duvet_duvet": "Perjani jorgan",
+                    "laundry_care_washer_program_drum_clean": "\u010ci\u0161\u0107enje bubnja",
+                    "laundry_care_washer_program_easy_care": "Lako odr\u017eavanje",
+                    "laundry_care_washer_program_hygiene_plus": "Higijena",
+                    "laundry_care_washer_program_mix": "Me\u0161ano",
+                    "laundry_care_washer_program_mix_night_wash": "No\u0107no me\u0161ano pranje",
+                    "laundry_care_washer_program_monsoon": "Monsun",
+                    "laundry_care_washer_program_my_time": "Moj program",
+                    "laundry_care_washer_program_outdoor": "Za ode\u0107u za spolja",
+                    "laundry_care_washer_program_plush_toy": "Pli\u0161ana igra\u010dka",
+                    "laundry_care_washer_program_power_speed_59": "Brzi program <59 min",
+                    "laundry_care_washer_program_rinse": "Ispiranje",
+                    "laundry_care_washer_program_rinse_rinse_spin_drain": "Ispiranje, centrifugiranje, odvod vode",
+                    "laundry_care_washer_program_sensitive": "Osetljivo",
+                    "laundry_care_washer_program_shirts_blouses": "Ko\u0161ulje/bluze",
+                    "laundry_care_washer_program_spin_spin_drain": "Crntrifuga/Ce\u0111enje",
+                    "laundry_care_washer_program_sport_fitness": "Sport/fitnes",
+                    "laundry_care_washer_program_sport_shoes": "Sportska obu\u0107a",
+                    "laundry_care_washer_program_steaming_steaming": "Osve\u017eavanje parom",
+                    "laundry_care_washer_program_super_153045_super_15": "Super 15 min",
+                    "laundry_care_washer_program_super_153045_super_1530": "Super 15/30 min",
+                    "laundry_care_washer_program_super_153045_super_30": "Brzi program 30 min",
+                    "laundry_care_washer_program_towels": "Pe\u0161kiri",
+                    "laundry_care_washer_program_wash_and_dry_60": "Pranje i su\u0161enje 60 min",
+                    "laundry_care_washer_program_wash_and_dry_90": "Pranje i su\u0161enje 90 min",
+                    "laundry_care_washer_program_water_proof": "Vodootporno",
+                    "laundry_care_washer_program_wool": "Vuna"
+                }
+            },
+            "ambient_light_color": {
+                "name": "Boja ambijentalnog svetla",
+                "state": {
+                    "b_s_h_common_enum_type_ambient_light_color_custom_color": "Prilago\u0111eno"
+                }
+            },
+            "auto_stain": {
+                "name": "Automatsko uklanjanje mrlja",
+                "state": {
+                    "laundry_care_washer_enum_type_stains_off": "Isklju\u010deno"
+                }
+            },
+            "bean_amount": {
+                "name": "Koli\u010dina zrna",
+                "state": {
+                    "consumer_products_coffee_maker_enum_type_bean_amount_coffee_ground": "Mlevena kafa",
+                    "consumer_products_coffee_maker_enum_type_bean_amount_double_shot": "Dve doze (ja\u010da aroma)",
+                    "consumer_products_coffee_maker_enum_type_bean_amount_double_shot_plus": "Dvostruka +",
+                    "consumer_products_coffee_maker_enum_type_bean_amount_double_shot_plus_plus": "Dvostruka ++",
+                    "consumer_products_coffee_maker_enum_type_bean_amount_extra_strong": "Veoma jaka",
+                    "consumer_products_coffee_maker_enum_type_bean_amount_mild": "Blaga",
+                    "consumer_products_coffee_maker_enum_type_bean_amount_mild_plus": "Blaga +",
+                    "consumer_products_coffee_maker_enum_type_bean_amount_normal": "Normalno",
+                    "consumer_products_coffee_maker_enum_type_bean_amount_normal_plus": "Normalno +",
+                    "consumer_products_coffee_maker_enum_type_bean_amount_strong": "Jaka",
+                    "consumer_products_coffee_maker_enum_type_bean_amount_strong_plus": "Jaka +",
+                    "consumer_products_coffee_maker_enum_type_bean_amount_triple_shot": "Tri doze (ja\u010da aroma)",
+                    "consumer_products_coffee_maker_enum_type_bean_amount_triple_shot_plus": "Trostruka +",
+                    "consumer_products_coffee_maker_enum_type_bean_amount_very_mild": "Veoma blaga",
+                    "consumer_products_coffee_maker_enum_type_bean_amount_very_strong": "Veoma jaka",
+                    "consumer_products_coffee_maker_enum_type_bean_amount_very_strong_plus": "Veoma jaka +"
+                }
+            },
+            "bean_container": {
+                "name": "Posuda za kafu u zrnu",
+                "state": {
+                    "consumer_products_coffee_maker_enum_type_bean_container_selection_left": "Leva",
+                    "consumer_products_coffee_maker_enum_type_bean_container_selection_right": "Desna"
+                }
+            },
+            "cleaning_mode": {
+                "name": "Re\u017eim \u010di\u0161\u0107enja",
+                "state": {
+                    "consumer_products_cleaning_robot_enum_type_cleaning_mode_intelligent_mode": "Pametni re\u017eim",
+                    "consumer_products_cleaning_robot_enum_type_cleaning_mode_mop_after_vacuum": "Brisanje nakon usisavanja",
+                    "consumer_products_cleaning_robot_enum_type_cleaning_mode_mop_only": "Samo brisanje",
+                    "consumer_products_cleaning_robot_enum_type_cleaning_mode_vacuum_and_mop": "Usisavanje i brisanje",
+                    "consumer_products_cleaning_robot_enum_type_cleaning_mode_vacuum_only": "Samo usisavanje",
+                    "consumer_products_cleaning_robot_enum_type_cleaning_modes_power": "Sna\u017eno",
+                    "consumer_products_cleaning_robot_enum_type_cleaning_modes_silent": "Ne\u010dujno",
+                    "consumer_products_cleaning_robot_enum_type_cleaning_modes_standard": "Standard"
+                }
+            },
+            "coffee_milk_ratio": {
+                "name": "Odnos kafe i mleka",
+                "state": {
+                    "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_10_percent": "10%",
+                    "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_20_percent": "20%",
+                    "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_25_percent": "25%",
+                    "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_30_percent": "30%",
+                    "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_40_percent": "40%",
+                    "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_50_percent": "50%",
+                    "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_55_percent": "55%",
+                    "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_60_percent": "60%",
+                    "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_65_percent": "65%",
+                    "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_67_percent": "67%",
+                    "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_70_percent": "70%",
+                    "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_75_percent": "75%",
+                    "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_80_percent": "80%",
+                    "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_85_percent": "85%",
+                    "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_90_percent": "90%"
+                }
+            },
+            "coffee_temperature": {
+                "name": "Temperatura kafe",
+                "state": {
+                    "consumer_products_coffee_maker_enum_type_coffee_temperature_88_c": "88\u00baC",
+                    "consumer_products_coffee_maker_enum_type_coffee_temperature_90_c": "90\u00baC",
+                    "consumer_products_coffee_maker_enum_type_coffee_temperature_92_c": "92\u00baC",
+                    "consumer_products_coffee_maker_enum_type_coffee_temperature_94_c": "94\u00baC",
+                    "consumer_products_coffee_maker_enum_type_coffee_temperature_95_c": "95\u00baC",
+                    "consumer_products_coffee_maker_enum_type_coffee_temperature_96_c": "96\u00baC",
+                    "consumer_products_coffee_maker_enum_type_coffee_temperature_98_c": "98\u00baC"
+                }
+            },
+            "current_map": {
+                "name": "Trenutna mapa",
+                "state": {
+                    "consumer_products_cleaning_robot_enum_type_available_maps_map_1": "Mapa 1",
+                    "consumer_products_cleaning_robot_enum_type_available_maps_map_2": "Mapa 2",
+                    "consumer_products_cleaning_robot_enum_type_available_maps_map_3": "Mapa 3",
+                    "consumer_products_cleaning_robot_enum_type_available_maps_temp_map": "Privremena mapa"
+                }
+            },
+            "drying_target": {
+                "name": "Cilj su\u0161enja",
+                "state": {
+                    "laundry_care_dryer_enum_type_drying_target_cupboard_dry": "Suvo za ormar",
+                    "laundry_care_dryer_enum_type_drying_target_cupboard_dry_plus": "Za ormar +",
+                    "laundry_care_dryer_enum_type_drying_target_extra_dry": "Potpuno suvo",
+                    "laundry_care_dryer_enum_type_drying_target_gentle_dry": "Blago su\u0161enje",
+                    "laundry_care_dryer_enum_type_drying_target_iron_dry": "Za peglanje"
+                }
+            },
+            "fan_speed_mode": {
+                "name": "Re\u017eim brzine ventilatora",
+                "state": {
+                    "heating_ventilation_air_conditioning_air_conditioner_enum_type_fan_speed_mode_automatic": "Auto",
+                    "heating_ventilation_air_conditioning_air_conditioner_enum_type_fan_speed_mode_manual": "Ru\u010dno"
+                }
+            },
+            "flow_rate": {
+                "name": "Protok",
+                "state": {
+                    "consumer_products_coffee_maker_enum_type_flow_rate_intense": "Intenzivno",
+                    "consumer_products_coffee_maker_enum_type_flow_rate_intense_plus": "Intenzivno +",
+                    "consumer_products_coffee_maker_enum_type_flow_rate_normal": "Normalno"
+                }
+            },
+            "functional_light_color_temperature": {
+                "name": "Temperatura boje funkcionalnog svetla",
+                "state": {
+                    "cooking_hood_enum_type_color_temperature_cold": "Hladno",
+                    "cooking_hood_enum_type_color_temperature_custom": "Prilago\u0111eno",
+                    "cooking_hood_enum_type_color_temperature_neutral": "Neutralno",
+                    "cooking_hood_enum_type_color_temperature_neutral_to_cold": "Neutralno do hladno",
+                    "cooking_hood_enum_type_color_temperature_warm": "Toplo",
+                    "cooking_hood_enum_type_color_temperature_warm_to_neutral": "Toplo do neutralno"
+                }
+            },
+            "hot_water_temperature": {
+                "name": "Temperatura tople vode",
+                "state": {
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_122_f": "194\u00baF",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_131_f": "131\u00baF",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_140_f": "140\u00baF",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_149_f": "149\u00baF",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_158_f": "158\u00baF",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_167_f": "167\u00baF",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_176_f": "176\u00baF",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_185_f": "185\u00baF",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_194_f": "194\u00baF",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_203_f": "203\u00baF",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_50_c": "50\u00baC",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_55_c": "55\u00baC",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_60_c": "60\u00baC",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_65_c": "65\u00baC",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_70_c": "70\u00baC",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_75_c": "75\u00baC",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_80_c": "80\u00baC",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_85_c": "85\u00baC",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_90_c": "90\u00baC",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_95_c": "95\u00baC",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_97_c": "97\u00baC",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_black_tea": "Crni \u010daj",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_green_tea": "Zeleni \u010daj",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_max": "Maksimum",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_white_tea": "Beli \u010daj"
+                }
+            },
+            "intensive_level": {
+                "name": "Intenzivni stepen",
+                "state": {
+                    "cooking_hood_enum_type_intensive_stage_intensive_stage_1": "Intenzivni stepen 1",
+                    "cooking_hood_enum_type_intensive_stage_intensive_stage_2": "Intenzivni stepen 2",
+                    "cooking_hood_enum_type_intensive_stage_intensive_stage_off": "Intenzivni stepen isklju\u010den"
+                }
+            },
+            "reference_map_id": {
+                "name": "ID referentne mape",
+                "state": {
+                    "consumer_products_cleaning_robot_enum_type_available_maps_map_1": "Mapa 1",
+                    "consumer_products_cleaning_robot_enum_type_available_maps_map_2": "Mapa 2",
+                    "consumer_products_cleaning_robot_enum_type_available_maps_map_3": "Mapa 3",
+                    "consumer_products_cleaning_robot_enum_type_available_maps_temp_map": "Privremena mapa"
+                }
+            },
+            "rinse_plus": {
+                "name": "Dodatno ispiranje",
+                "state": {
+                    "laundry_care_washer_enum_type_rinse_plus_off": "Isklju\u010deno"
+                }
+            },
+            "selected_program": {
+                "name": "Izaberi program",
+                "state": {
+                    "consumer_products_cleaning_robot_program_basic_go_home": "Povratak na bazu",
+                    "consumer_products_cleaning_robot_program_cleaning_clean_all": "O\u010disti sve",
+                    "consumer_products_cleaning_robot_program_cleaning_clean_map": "O\u010distite mapu",
+                    "consumer_products_coffee_maker_program_beverage_caffe_grande": "Velika kafa",
+                    "consumer_products_coffee_maker_program_beverage_caffe_latte": "Kafa s mlekom",
+                    "consumer_products_coffee_maker_program_beverage_cappuccino": "Kapu\u0107no",
+                    "consumer_products_coffee_maker_program_beverage_coffee": "Kafa",
+                    "consumer_products_coffee_maker_program_beverage_coffee_pot": "Posuda za kafu",
+                    "consumer_products_coffee_maker_program_beverage_espresso": "Espresso",
+                    "consumer_products_coffee_maker_program_beverage_espresso_doppio": "Dupli espresso",
+                    "consumer_products_coffee_maker_program_beverage_espresso_macchiato": "Espresso macchiato",
+                    "consumer_products_coffee_maker_program_beverage_hot_water": "Topla voda",
+                    "consumer_products_coffee_maker_program_beverage_latte_macchiato": "Latte macchiato",
+                    "consumer_products_coffee_maker_program_beverage_milk_froth": "Pena od mleka",
+                    "consumer_products_coffee_maker_program_beverage_ristretto": "Kratki italijanski espreso, intenzivnog ukusa",
+                    "consumer_products_coffee_maker_program_beverage_warm_milk": "Toplo mleko",
+                    "consumer_products_coffee_maker_program_beverage_x_l_coffee": "Velika crna kafa, ve\u0107a koli\u010dina napitka",
+                    "consumer_products_coffee_maker_program_cleaning_modes_appliance_off_rinsing": "Ure\u0111aj je zavr\u0161io ispiranje",
+                    "consumer_products_coffee_maker_program_cleaning_modes_appliance_on_rinsing": "Ure\u0111aj se ispira",
+                    "consumer_products_coffee_maker_program_cleaning_modes_auto_clean": "Automatsko \u010di\u0161\u0107enje",
+                    "consumer_products_coffee_maker_program_cleaning_modes_auto_descale": "Automatsko uklanjanje kamenca",
+                    "consumer_products_coffee_maker_program_cleaning_modes_calc_n_clean": "\u010ci\u0161\u0107enje i uklanjanje kamenca",
+                    "consumer_products_coffee_maker_program_cleaning_modes_clean": "\u010ci\u0161\u0107enje",
+                    "consumer_products_coffee_maker_program_cleaning_modes_clean_brewing_unit_manually": "Ru\u010dno \u010di\u0161\u0107enje jedinice za kuvanje",
+                    "consumer_products_coffee_maker_program_cleaning_modes_clean_brewing_unit_manually_detailed": "Detaljno ru\u010dno \u010di\u0161\u0107enje jedinice za kuvanje",
+                    "consumer_products_coffee_maker_program_cleaning_modes_clean_outlet_manually": "Ru\u010dno \u010di\u0161\u0107enje mlaznice/izlaza",
+                    "consumer_products_coffee_maker_program_cleaning_modes_descale": "Uklanjanje kamenca",
+                    "consumer_products_coffee_maker_program_cleaning_modes_frost_protection": "Za\u0161tita od smrzavanja",
+                    "consumer_products_coffee_maker_program_cleaning_modes_remove_water_filter": "Uklonite filter za vodu",
+                    "consumer_products_coffee_maker_program_cleaning_modes_replace_water_filter": "Zamenite filter za vodu",
+                    "consumer_products_coffee_maker_program_cleaning_modes_rinse_milk_system": "Ispiranje sistema za mleko",
+                    "consumer_products_coffee_maker_program_coffee_world_americano": "Espreso razbla\u017een vru\u0107om vodom, bla\u017ei ukus",
+                    "consumer_products_coffee_maker_program_coffee_world_black_eye": "Crna kafa sa dva dodatna espresa, vrlo jaka",
+                    "consumer_products_coffee_maker_program_coffee_world_cafe_au_lait": "Francuski stil kafe sa mlekom, obi\u010dno u jednakim koli\u010dinama",
+                    "consumer_products_coffee_maker_program_coffee_world_cafe_con_leche": "\u0160panski stil kafe sa mlekom, sli\u010dan latu",
+                    "consumer_products_coffee_maker_program_coffee_world_cafe_cortado": "\u0160panski espreso sa malo mleka",
+                    "consumer_products_coffee_maker_program_coffee_world_cold_brew": "Hladna kafa",
+                    "consumer_products_coffee_maker_program_coffee_world_cold_brew_macchiato": "Hladni makijato",
+                    "consumer_products_coffee_maker_program_coffee_world_cortado": "\u0160panski stil kafe, espreso sa malo mleka",
+                    "consumer_products_coffee_maker_program_coffee_world_dead_eye": "Crna kafa sa tri dodatna espresa, izuzetno jaka",
+                    "consumer_products_coffee_maker_program_coffee_world_doppio": "Dupli espreso, italijanski stil",
+                    "consumer_products_coffee_maker_program_coffee_world_flat_white": "Australijski stil kafe sa mlekom, sli\u010dan latu, ali sa tanjim slojem pene",
+                    "consumer_products_coffee_maker_program_coffee_world_galao": "Portugalski stil kafe sa mlekom, sli\u010dan latu",
+                    "consumer_products_coffee_maker_program_coffee_world_garoto": "Brazilski stil kafe sa mlekom",
+                    "consumer_products_coffee_maker_program_coffee_world_grosser_brauner": "Velika crna kafa sa mlekom",
+                    "consumer_products_coffee_maker_program_coffee_world_kaapi": "Ju\u017enoindijska filter kafa sa mlekom i \u0161e\u0107erom",
+                    "consumer_products_coffee_maker_program_coffee_world_kleiner_brauner": "Mala crna kafa sa mlekom",
+                    "consumer_products_coffee_maker_program_coffee_world_koffie_verkeerd": "Kafa sa mlekom",
+                    "consumer_products_coffee_maker_program_coffee_world_red_eye": "Jaka crna kafa sa dodatnim espresom",
+                    "consumer_products_coffee_maker_program_coffee_world_slow_brew": "Sporo kuvanje kafe",
+                    "consumer_products_coffee_maker_program_coffee_world_verlaengerter": "Produ\u017eena",
+                    "consumer_products_coffee_maker_program_coffee_world_verlaengerter_braun": "Produ\u017eena braon",
+                    "consumer_products_coffee_maker_program_coffee_world_wiener_melange": "Be\u010dka kafa sa mlekom",
+                    "consumer_products_coffee_maker_program_my_coffee_my_coffee_1": "Moja kafa 1",
+                    "consumer_products_coffee_maker_program_my_coffee_my_coffee_2": "Moja kafa 2",
+                    "consumer_products_coffee_maker_program_my_coffee_my_coffee_3": "Moja kafa 3",
+                    "consumer_products_coffee_maker_program_my_coffee_my_coffee_4": "Moja kafa 4",
+                    "consumer_products_coffee_maker_program_my_coffee_my_coffee_5": "Moja kafa 5",
+                    "consumer_products_coffee_maker_program_my_coffee_my_coffee_6": "Moja kafa 6",
+                    "consumer_products_coffee_maker_program_my_coffee_my_coffee_7": "Moja kafa 7",
+                    "consumer_products_coffee_maker_program_my_coffee_my_coffee_8": "Moja kafa 8",
+                    "cooking_common_program_hood_automatic": "Automatski",
+                    "cooking_common_program_hood_delayed_shut_off": "Odlo\u017eeno isklju\u010divanje",
+                    "cooking_common_program_hood_interval": "Intervalni rad",
+                    "cooking_common_program_hood_venting": "Provetravanje",
+                    "cooking_hob_program_frying_sensor_mode": "Re\u017eim senzora za pr\u017eenje",
+                    "cooking_hob_program_power_level_mode": "Re\u017eim pode\u0161avanja nivoa snage",
+                    "cooking_hob_program_power_move_mode": "Re\u017eim automatske promene snage",
+                    "cooking_oven_program_cleaning_draining": "Ispu\u0161tanje vode",
+                    "cooking_oven_program_cleaning_drying": "Su\u0161enje",
+                    "cooking_oven_program_cleaning_ecolysis": "Ekoliza",
+                    "cooking_oven_program_cleaning_modes_auto_steam_calibration": "Automatska kalibracija pare",
+                    "cooking_oven_program_cleaning_pyrolysis": "Piroliza",
+                    "cooking_oven_program_dish_automatic_conv_steam_boneless_pork_neck_joint": "Svinjski vrat bez kostiju",
+                    "cooking_oven_program_dish_automatic_microwave_gefluegelteile_auftauen": "Odmrzavanje \u017eivine",
+                    "cooking_oven_program_dish_automatic_microwave_haehnchenteile": "Komadi piletine",
+                    "cooking_oven_program_dish_automatic_microwave_pommes_frites": "Pomfrit",
+                    "cooking_oven_program_dish_recommendation_conv_meat_probe_goose_breast": "Gu\u0161\u010dije grudi",
+                    "cooking_oven_program_dish_recommendation_conv_steam_meat_probe_boneless_pork_neck_joint": "Svinjski vrat bez kostiju",
+                    "cooking_oven_program_dish_recommendation_conv_steam_meat_probe_turkey_breast": "\u0106ure\u0107e grudi",
+                    "cooking_oven_program_dish_recommendation_conv_steam_part_cooked_bread_rolls_or_baguette": "Delimi\u010dno pe\u010dene zemi\u010dke ili baget",
+                    "cooking_oven_program_dish_recommendation_full_steam_broccoli": "Brokoli",
+                    "cooking_oven_program_dish_subsequent_cooking": "Naknadno kuvanje",
+                    "cooking_oven_program_heating_mode_2_d_hot_air": "2D vru\u0107 vazduh",
+                    "cooking_oven_program_heating_mode_3_d_hot_air": "3D vru\u0107 vazduh",
+                    "cooking_oven_program_heating_mode_air_fry": "Pr\u017eenje vru\u0107im vazduhom",
+                    "cooking_oven_program_heating_mode_bottom_heating": "Donje grejanje",
+                    "cooking_oven_program_heating_mode_bread_baking": "Pe\u010denje hleba",
+                    "cooking_oven_program_heating_mode_defrost": "Odmrzavanje",
+                    "cooking_oven_program_heating_mode_desiccation": "Isu\u0161ivanje",
+                    "cooking_oven_program_heating_mode_dough_proving": "Nadola\u017eenje testa",
+                    "cooking_oven_program_heating_mode_frozen_heatup_special": "Posebno zagrevanje za zamrznute proizvode",
+                    "cooking_oven_program_heating_mode_full_surface_grill": "Ro\u0161tilj celom povr\u0161inom",
+                    "cooking_oven_program_heating_mode_grill_large_area": "Ro\u0161tilj (velika povr\u0161ina)",
+                    "cooking_oven_program_heating_mode_grill_small_area": "Ro\u0161tilj (mala povr\u0161ina)",
+                    "cooking_oven_program_heating_mode_hot_air": "Vru\u0107 vazduh",
+                    "cooking_oven_program_heating_mode_hot_air_100_steam": "Vru\u0107 vazduh + 100% relativna vla\u017enost",
+                    "cooking_oven_program_heating_mode_hot_air_30_steam": "Vru\u0107 vazduh + 30% relativna vla\u017enost",
+                    "cooking_oven_program_heating_mode_hot_air_60_steam": "Vru\u0107 vazduh + 60% relativna vla\u017enost",
+                    "cooking_oven_program_heating_mode_hot_air_80_steam": "Vru\u0107 vazduh + 80% relativna vla\u017enost",
+                    "cooking_oven_program_heating_mode_hot_air_eco": "Vru\u0107 vazduh eko",
+                    "cooking_oven_program_heating_mode_hot_air_gentle": "Topli vazduh \u2013 ne\u017eno",
+                    "cooking_oven_program_heating_mode_hot_air_grilling": "Gril sa vru\u0107im vazduhom",
+                    "cooking_oven_program_heating_mode_intensive_heat": "Intenzivno grejanje",
+                    "cooking_oven_program_heating_mode_keep_warm": "Odr\u017eavanje toplote",
+                    "cooking_oven_program_heating_mode_let_rest": "Odmaranje testa/jela",
+                    "cooking_oven_program_heating_mode_pizza_setting": "Pode\u0161avanje za picu",
+                    "cooking_oven_program_heating_mode_pre_heating": "Prethodno zagrevanje",
+                    "cooking_oven_program_heating_mode_preheat_ovenware": "Prethodno zagrevanje posu\u0111a",
+                    "cooking_oven_program_heating_mode_proof": "Dizanje testa",
+                    "cooking_oven_program_heating_mode_sabbath_programme": "Program za \u0160abat",
+                    "cooking_oven_program_heating_mode_slow_cook": "Sporo kuvanje",
+                    "cooking_oven_program_heating_mode_top_bottom_heating": "Gornje i donje grejanje",
+                    "cooking_oven_program_heating_mode_top_bottom_heating_eco": "Gornje i donje grejanje eko",
+                    "cooking_oven_program_heating_mode_warming_drawer": "Fioka za odr\u017eavanje toplote",
+                    "cooking_oven_program_microwave_1000_watt": "1000 vati",
+                    "cooking_oven_program_microwave_180_watt": "180 vati",
+                    "cooking_oven_program_microwave_360_watt": "360 vati",
+                    "cooking_oven_program_microwave_450_watt": "450 Vati",
+                    "cooking_oven_program_microwave_600_watt": "600 vati",
+                    "cooking_oven_program_microwave_900_watt": "900 vati",
+                    "cooking_oven_program_microwave_90_watt": "90 vati",
+                    "cooking_oven_program_microwave_max": "Maksimum",
+                    "cooking_oven_program_steam_modes_dough_proving": "Narastanje testa",
+                    "cooking_oven_program_steam_modes_reheat": "Podgrevanje",
+                    "cooking_oven_program_steam_modes_steam": "Re\u017eim pare",
+                    "cooking_oven_program_subsequent_mode_continue_cooking": "Nastavak kuvanja",
+                    "cooking_oven_program_subsequent_mode_keep_warm": "Odr\u017eavanje toplote",
+                    "cooking_oven_program_subsequent_mode_leave_to_rest": "Ostaviti da odstoji",
+                    "cooking_oven_program_subsequent_mode_microwave": "Mikrotalasna",
+                    "dishcare_dishwasher_program_auto_1": "Auto 1",
+                    "dishcare_dishwasher_program_auto_2": "Auto 2",
+                    "dishcare_dishwasher_program_auto_3": "Auto 3",
+                    "dishcare_dishwasher_program_auto_half_load": "Automatsko polupunjenje",
+                    "dishcare_dishwasher_program_eco_50": "Eko 50 \u00baC",
+                    "dishcare_dishwasher_program_express_sparkle_65": "Ekspres sjaj 65 \u00baC",
+                    "dishcare_dishwasher_program_glas_40": "Staklo 40 \u00baC",
+                    "dishcare_dishwasher_program_glass_care": "Nega stakla",
+                    "dishcare_dishwasher_program_glass_shine": "Sjaj za \u010da\u0161e",
+                    "dishcare_dishwasher_program_intensiv_45": "Intenzivno 45 \u00baC",
+                    "dishcare_dishwasher_program_intensiv_70": "Intenzivno 70 \u00baC",
+                    "dishcare_dishwasher_program_intensiv_power": "Poja\u010dana snaga",
+                    "dishcare_dishwasher_program_intensive_fixed_zone": "Intenzivna fiksna zona",
+                    "dishcare_dishwasher_program_kurz_60": "Brzo 60 \u00baC",
+                    "dishcare_dishwasher_program_learning_dishwasher": "Inteligentno",
+                    "dishcare_dishwasher_program_machine_care": "Odr\u017eavanje ma\u0161ine",
+                    "dishcare_dishwasher_program_magic_daily": "Magija svaki dan",
+                    "dishcare_dishwasher_program_max_efficient": "Maksimalna efikasnost",
+                    "dishcare_dishwasher_program_maximum_cleaning": "Maksimalno \u010di\u0161\u0107enje",
+                    "dishcare_dishwasher_program_mixed_load": "Me\u0161ovito punjenje",
+                    "dishcare_dishwasher_program_night_wash": "No\u0107no pranje",
+                    "dishcare_dishwasher_program_normal_45": "Normalno 45 \u00baC",
+                    "dishcare_dishwasher_program_normal_65": "Normalno 65 \u00baC",
+                    "dishcare_dishwasher_program_pre_rinse": "Prethodno ispiranje",
+                    "dishcare_dishwasher_program_quick_45": "Brzo 45 \u00baC",
+                    "dishcare_dishwasher_program_quick_65": "Brzo 65 \u00baC",
+                    "dishcare_dishwasher_program_quick_d": "Brzo pranje/su\u0161enje",
+                    "dishcare_dishwasher_program_steam_fresh": "Sve\u017ee uz paru",
+                    "dishcare_dishwasher_program_super_60": "Super 60 \u00baC",
+                    "heating_ventilation_air_conditioning_air_conditioner_program_active_clean": "Aktivno \u010di\u0161\u0107enje",
+                    "heating_ventilation_air_conditioning_air_conditioner_program_auto": "Auto",
+                    "heating_ventilation_air_conditioning_air_conditioner_program_cool": "Hladno",
+                    "heating_ventilation_air_conditioning_air_conditioner_program_dry": "Suvo",
+                    "heating_ventilation_air_conditioning_air_conditioner_program_fan": "Ventilator",
+                    "heating_ventilation_air_conditioning_air_conditioner_program_heat": "Grejanje",
+                    "laundry_care_dryer_program_anti_shrink": "Protiv skupljanja",
+                    "laundry_care_dryer_program_bedlinens": "Posteljina",
+                    "laundry_care_dryer_program_blankets": "\u0106ebad",
+                    "laundry_care_dryer_program_business_shirts": "Poslovne ko\u0161ulje",
+                    "laundry_care_dryer_program_business_shirts_easy_iron": "Poslovne ko\u0161ulje - Lako peglanje",
+                    "laundry_care_dryer_program_cold_refresh_1_piece": "Hladno osve\u017eavanje - 1 komad",
+                    "laundry_care_dryer_program_cold_refresh_5_piece": "Hladno osve\u017eavanje - 5 komada",
+                    "laundry_care_dryer_program_cold_refresh_business": "Hladno osve\u017eavanje - Poslovna ode\u0107a",
+                    "laundry_care_dryer_program_cold_refresh_cold_refresh_cold_refresh": "Hladno osve\u017eavanje",
+                    "laundry_care_dryer_program_connected_dry": "Pametno su\u0161enje",
+                    "laundry_care_dryer_program_cotton": "Pamuk",
+                    "laundry_care_dryer_program_cotton_cotton_eco": "Pamuk eko",
+                    "laundry_care_dryer_program_cotton_eco_4060": "Pamuk eko 40/60\u00b0C",
+                    "laundry_care_dryer_program_delicates": "Osetljivo",
+                    "laundry_care_dryer_program_dessous": "Donje ve\u0161",
+                    "laundry_care_dryer_program_down_feathers": "Perje",
+                    "laundry_care_dryer_program_easy_care_easy_care": "Lako odr\u017eavanje",
+                    "laundry_care_dryer_program_hygiene": "Higijena",
+                    "laundry_care_dryer_program_in_basket": "U korpi",
+                    "laundry_care_dryer_program_in_basket_wool_basket": "Korpa za vunu",
+                    "laundry_care_dryer_program_jeans": "D\u017eins",
+                    "laundry_care_dryer_program_maintenance_care_1_maintenance_care_1_quick_care": "Brzo odr\u017eavanje",
+                    "laundry_care_dryer_program_maintenance_care_2_maintenance_care_2_depth_care": "Dubinsko odr\u017eavanje",
+                    "laundry_care_dryer_program_mix": "Me\u0161ano",
+                    "laundry_care_dryer_program_my_time_my_drying_time": "Moje vreme su\u0161enja",
+                    "laundry_care_dryer_program_outdoor": "Ode\u0107a za spolja\u0161nju upotrebu",
+                    "laundry_care_dryer_program_outdoor_sportswear": "Sportska ode\u0107a",
+                    "laundry_care_dryer_program_pillow": "Jastuk",
+                    "laundry_care_dryer_program_shirts_15": "Ko\u0161ulje 15\u00baC",
+                    "laundry_care_dryer_program_super_40": "Super 40\u00baC",
+                    "laundry_care_dryer_program_synthetic": "Sintetika",
+                    "laundry_care_dryer_program_synthetic_refresh": "Osve\u017eavanje sintetike",
+                    "laundry_care_dryer_program_time_cold": "Hladno (promenljivo trajanje)",
+                    "laundry_care_dryer_program_time_cold_air_fluff": "Provetravanje hladnim vazduhom",
+                    "laundry_care_dryer_program_time_cold_fix_time_cold_20": "Hladno  (20 minuta)",
+                    "laundry_care_dryer_program_time_cold_fix_time_cold_30": "Hladno  (30 minuta)",
+                    "laundry_care_dryer_program_time_cold_fix_time_cold_60": "Hladno  (60 minuta)",
+                    "laundry_care_dryer_program_time_warm": "Toplo (promenljivo trajanje)",
+                    "laundry_care_dryer_program_time_warm_fix_time_warm_30": "Toplo (30 minuta)",
+                    "laundry_care_dryer_program_time_warm_fix_time_warm_40": "Toplo (40 minuta)",
+                    "laundry_care_dryer_program_time_warm_fix_time_warm_60": "Toplo (60 minuta)",
+                    "laundry_care_dryer_program_towels": "Pe\u0161kiri",
+                    "laundry_care_dryer_program_wool_finish": "Zavr\u0161na obrada vune",
+                    "laundry_care_washer_dryer_program_cotton": "Pamuk",
+                    "laundry_care_washer_dryer_program_cotton_eco_4060": "Pamuk eko 40/60\u00baC",
+                    "laundry_care_washer_dryer_program_delicates_silk": "Osetljivo/Svila",
+                    "laundry_care_washer_dryer_program_drum_clean_and_dry_drum_care": "\u010ci\u0161\u0107enje bubnja",
+                    "laundry_care_washer_dryer_program_easy_care": "Lako odr\u017eavanje",
+                    "laundry_care_washer_dryer_program_mix": "Me\u0161ano",
+                    "laundry_care_washer_dryer_program_rinse": "Ispiranje",
+                    "laundry_care_washer_dryer_program_sensitive": "Osetljivo",
+                    "laundry_care_washer_dryer_program_spin": "Centrifuga",
+                    "laundry_care_washer_dryer_program_wash_and_dry_60": "Pranje i su\u0161enje (60 minuta)",
+                    "laundry_care_washer_dryer_program_wash_and_dry_90": "Pranje i su\u0161enje (90 minuta)",
+                    "laundry_care_washer_dryer_program_wool": "Vuna",
+                    "laundry_care_washer_program_auto_30": "Auto 30\u00baC",
+                    "laundry_care_washer_program_auto_40": "Auto 40\u00baC",
+                    "laundry_care_washer_program_auto_60": "Auto 60\u00baC",
+                    "laundry_care_washer_program_chiffon": "\u0160ifon",
+                    "laundry_care_washer_program_cotton": "Pamuk",
+                    "laundry_care_washer_program_cotton_colour": "Pamuk u boji",
+                    "laundry_care_washer_program_cotton_cotton_eco": "Pamuk eko",
+                    "laundry_care_washer_program_cotton_eco_4060": "Pamuk eko 40/60\u00baC",
+                    "laundry_care_washer_program_curtains": "Zavese",
+                    "laundry_care_washer_program_dark_wash": "Tamni ve\u0161",
+                    "laundry_care_washer_program_delicates_silk": "Osetljivo/Svila",
+                    "laundry_care_washer_program_dessous": "Donje ve\u0161",
+                    "laundry_care_washer_program_down_duvet_duvet": "Perjani jorgan",
+                    "laundry_care_washer_program_drum_clean": "\u010ci\u0161\u0107enje bubnja",
+                    "laundry_care_washer_program_easy_care": "Lako odr\u017eavanje",
+                    "laundry_care_washer_program_hygiene_plus": "Higijena",
+                    "laundry_care_washer_program_mix": "Me\u0161ano",
+                    "laundry_care_washer_program_mix_night_wash": "No\u0107no me\u0161ano pranje",
+                    "laundry_care_washer_program_monsoon": "Monsun",
+                    "laundry_care_washer_program_my_time": "Moj program",
+                    "laundry_care_washer_program_outdoor": "Za ode\u0107u za spolja",
+                    "laundry_care_washer_program_plush_toy": "Pli\u0161ana igra\u010dka",
+                    "laundry_care_washer_program_power_speed_59": "Brzi program <59 min",
+                    "laundry_care_washer_program_rinse": "Ispiranje",
+                    "laundry_care_washer_program_rinse_rinse_spin_drain": "Ispiranje, centrifugiranje, odvod vode",
+                    "laundry_care_washer_program_sensitive": "Osetljivo",
+                    "laundry_care_washer_program_shirts_blouses": "Ko\u0161ulje/bluze",
+                    "laundry_care_washer_program_spin_spin_drain": "Crntrifuga/Ce\u0111enje",
+                    "laundry_care_washer_program_sport_fitness": "Sport/fitnes",
+                    "laundry_care_washer_program_sport_shoes": "Sportska obu\u0107a",
+                    "laundry_care_washer_program_steaming_steaming": "Osve\u017eavanje parom",
+                    "laundry_care_washer_program_super_153045_super_15": "Super 15 min",
+                    "laundry_care_washer_program_super_153045_super_1530": "Super 15/30 min",
+                    "laundry_care_washer_program_super_153045_super_30": "Brzi program 30 min",
+                    "laundry_care_washer_program_towels": "Pe\u0161kiri",
+                    "laundry_care_washer_program_wash_and_dry_60": "Pranje i su\u0161enje 60 min",
+                    "laundry_care_washer_program_wash_and_dry_90": "Pranje i su\u0161enje 90 min",
+                    "laundry_care_washer_program_water_proof": "Vodootporno",
+                    "laundry_care_washer_program_wool": "Vuna"
+                }
+            },
+            "spin_speed": {
+                "name": "Brzina centrifuge",
+                "state": {
+                    "laundry_care_washer_enum_type_spin_speed_off": "Isklju\u010deno",
+                    "laundry_care_washer_enum_type_spin_speed_r_p_m_1000": "1000 obrtaja u minuti",
+                    "laundry_care_washer_enum_type_spin_speed_r_p_m_1200": "1200 obrtaja u minuti",
+                    "laundry_care_washer_enum_type_spin_speed_r_p_m_1400": "1400 obrtaja u minuti",
+                    "laundry_care_washer_enum_type_spin_speed_r_p_m_1600": "1600 obrtaja u minuti",
+                    "laundry_care_washer_enum_type_spin_speed_r_p_m_400": "400 obrtaja u minuti",
+                    "laundry_care_washer_enum_type_spin_speed_r_p_m_600": "600 obrtaja u minuti",
+                    "laundry_care_washer_enum_type_spin_speed_r_p_m_700": "700 obrtaja u minuti",
+                    "laundry_care_washer_enum_type_spin_speed_r_p_m_800": "800 obrtaja u minuti",
+                    "laundry_care_washer_enum_type_spin_speed_r_p_m_900": "900 obrtaja u minuti",
+                    "laundry_care_washer_enum_type_spin_speed_ul_high": "Visok",
+                    "laundry_care_washer_enum_type_spin_speed_ul_low": "Nizak",
+                    "laundry_care_washer_enum_type_spin_speed_ul_medium": "Srednji",
+                    "laundry_care_washer_enum_type_spin_speed_ul_off": "Isklju\u010deno"
+                }
+            },
+            "suction_power": {
+                "name": "Snaga usisavanja",
+                "state": {
+                    "consumer_products_cleaning_robot_enum_type_suction_power_max": "Maks",
+                    "consumer_products_cleaning_robot_enum_type_suction_power_silent": "Ne\u010dujno",
+                    "consumer_products_cleaning_robot_enum_type_suction_power_standard": "Standard"
+                }
+            },
+            "vario_perfect": {
+                "name": "Fleksibilno optimizovanje pranja (VarioPerfect)",
+                "state": {
+                    "laundry_care_common_enum_type_vario_perfect_eco_perfect": "Eko pranje",
+                    "laundry_care_common_enum_type_vario_perfect_off": "Isklju\u010deno",
+                    "laundry_care_common_enum_type_vario_perfect_speed_perfect": "Brzo pranje"
+                }
+            },
+            "venting_level": {
+                "name": "Nivo ventilacije",
+                "state": {
+                    "cooking_hood_enum_type_stage_fan_off": "Ventilator isklju\u010den",
+                    "cooking_hood_enum_type_stage_fan_stage_01": "Ventilator nivo 1",
+                    "cooking_hood_enum_type_stage_fan_stage_02": "Ventilator nivo 2",
+                    "cooking_hood_enum_type_stage_fan_stage_03": "Ventilator nivo 3",
+                    "cooking_hood_enum_type_stage_fan_stage_04": "Ventilator nivo 4",
+                    "cooking_hood_enum_type_stage_fan_stage_05": "Ventilator nivo 5"
+                }
+            },
+            "warming_level": {
+                "name": "Nivo zagrevanja",
+                "state": {
+                    "cooking_oven_enum_type_warming_level_high": "Visok",
+                    "cooking_oven_enum_type_warming_level_low": "Nizak",
+                    "cooking_oven_enum_type_warming_level_medium": "Srednji"
+                }
+            },
+            "washer_temperature": {
+                "name": "Temperatura",
+                "state": {
+                    "laundry_care_washer_enum_type_temperature_cold": "Hladno",
+                    "laundry_care_washer_enum_type_temperature_g_c_20": "20\u00baC ode\u0107a",
+                    "laundry_care_washer_enum_type_temperature_g_c_30": "30\u00baC ode\u0107a",
+                    "laundry_care_washer_enum_type_temperature_g_c_40": "40\u00baC ode\u0107a",
+                    "laundry_care_washer_enum_type_temperature_g_c_50": "50\u00baC ode\u0107a",
+                    "laundry_care_washer_enum_type_temperature_g_c_60": "60\u00baC ode\u0107a",
+                    "laundry_care_washer_enum_type_temperature_g_c_70": "70\u00baC ode\u0107a",
+                    "laundry_care_washer_enum_type_temperature_g_c_80": "80\u00baC ode\u0107a",
+                    "laundry_care_washer_enum_type_temperature_g_c_90": "90\u00baC ode\u0107a",
+                    "laundry_care_washer_enum_type_temperature_ul_cold": "Hladno",
+                    "laundry_care_washer_enum_type_temperature_ul_extra_hot": "Ekstra vru\u0107e",
+                    "laundry_care_washer_enum_type_temperature_ul_hot": "Vru\u0107e",
+                    "laundry_care_washer_enum_type_temperature_ul_warm": "Toplo"
+                }
+            }
+        },
+        "sensor": {
+            "alarm_clock_elapsed": {
+                "name": "Budilnik je istekao",
+                "state": {
+                    "confirmed": "Potvr\u0111eno",
+                    "off": "Isklju\u010deno",
+                    "present": "Prisutno"
+                }
+            },
+            "bean_container_empty": {
+                "name": "Posuda za zrna je prazna",
+                "state": {
+                    "confirmed": "Potvr\u0111eno",
+                    "off": "Isklju\u010deno",
+                    "present": "Prisutno"
+                }
+            },
+            "calc_n_clean_in10cups": {
+                "name": "\u010ci\u0161\u0107enje i uklanjanje kamenca nakon 10 \u0161olja",
+                "state": {
+                    "confirmed": "Potvr\u0111eno",
+                    "off": "Isklju\u010deno",
+                    "present": "Prisutno"
+                }
+            },
+            "calc_n_clean_in15cups": {
+                "name": "\u010ci\u0161\u0107enje i uklanjanje kamenca nakon 15 \u0161olja",
+                "state": {
+                    "confirmed": "Potvr\u0111eno",
+                    "off": "Isklju\u010deno",
+                    "present": "Prisutno"
+                }
+            },
+            "calc_n_clean_in20cups": {
+                "name": "\u010ci\u0161\u0107enje i uklanjanje kamenca nakon 20 \u0161olja",
+                "state": {
+                    "confirmed": "Potvr\u0111eno",
+                    "off": "Isklju\u010deno",
+                    "present": "Prisutno"
+                }
+            },
+            "calc_n_clean_in5cups": {
+                "name": "\u010ci\u0161\u0107enje i uklanjanje kamenca nakon 5 \u0161olja",
+                "state": {
+                    "confirmed": "Potvr\u0111eno",
+                    "off": "Isklju\u010deno",
+                    "present": "Prisutno"
+                }
+            },
+            "camera_state": {
+                "name": "Stanje kamere",
+                "state": {
+                    "disabled": "Onemogu\u0107eno",
+                    "error": "Gre\u0161ka",
+                    "ready": "Spremno",
+                    "sleeping": "Spava",
+                    "streamingcloud": "Cloud strimovanje",
+                    "streaminglocal": "Lokalno strimovanje",
+                    "streaminglocal_and_cloud": "Strimovanje lokalno i preko clouda"
+                }
+            },
+            "coffee_and_milk_counter": {
+                "name": "\u0160oljice za kafu i mleko",
+                "unit_of_measurement": "\u0161olje"
+            },
+            "coffee_counter": {
+                "name": "Kafe",
+                "unit_of_measurement": "kafe"
+            },
+            "descaling_in_10_cups": {
+                "name": "Uklanjanje kamenca nakon 10 \u0161olja",
+                "state": {
+                    "confirmed": "Potvr\u0111eno",
+                    "off": "Isklju\u010deno",
+                    "present": "Prisutno"
+                }
+            },
+            "descaling_in_15_cups": {
+                "name": "Uklanjanje kamenca nakon 15 \u0161olja",
+                "state": {
+                    "confirmed": "Potvr\u0111eno",
+                    "off": "Isklju\u010deno",
+                    "present": "Prisutno"
+                }
+            },
+            "descaling_in_20_cups": {
+                "name": "Uklanjanje kamenca nakon 20 \u0161olja",
+                "state": {
+                    "confirmed": "Potvr\u0111eno",
+                    "off": "Isklju\u010deno",
+                    "present": "Prisutno"
+                }
+            },
+            "descaling_in_5_cups": {
+                "name": "Uklanjanje kamenca nakon 5 \u0161olja",
+                "state": {
+                    "confirmed": "Potvr\u0111eno",
+                    "off": "Isklju\u010deno",
+                    "present": "Prisutno"
+                }
+            },
+            "device_calc_n_clean_blockage": {
+                "name": "Blokada Calc'N'Clean ure\u0111aja",
+                "state": {
+                    "confirmed": "Potvr\u0111eno",
+                    "off": "Isklju\u010deno",
+                    "present": "Prisutno"
+                }
+            },
+            "device_calc_n_clean_overdue": {
+                "name": "Ure\u0111aj Calc'N'Clean je van roka",
+                "state": {
+                    "confirmed": "Potvr\u0111eno",
+                    "off": "Isklju\u010deno",
+                    "present": "Prisutno"
+                }
+            },
+            "device_cleaning_overdue": {
+                "name": "Device cleaning overdue",
+                "state": {
+                    "confirmed": "Potvr\u0111eno",
+                    "off": "Isklju\u010deno",
+                    "present": "Prisutno"
+                }
+            },
+            "device_descaling_blockage": {
+                "name": "Blokada pri uklanjanju kamenca na ure\u0111aju",
+                "state": {
+                    "confirmed": "Potvr\u0111eno",
+                    "off": "Isklju\u010deno",
+                    "present": "Prisutno"
+                }
+            },
+            "device_descaling_overdue": {
+                "name": "Ure\u0111aj kasni sa uklanjanjem kamenca",
+                "state": {
+                    "confirmed": "Potvr\u0111eno",
+                    "off": "Isklju\u010deno",
+                    "present": "Prisutno"
+                }
+            },
+            "device_should_be_calc_n_cleaned": {
+                "name": "Ure\u0111aj treba da se o\u010disti od kamenca (Calc\u2019N\u2019Clean)",
+                "state": {
+                    "confirmed": "Potvr\u0111eno",
+                    "off": "Isklju\u010deno",
+                    "present": "Prisutno"
+                }
+            },
+            "device_should_be_cleaned": {
+                "name": "Ure\u0111aj treba da se o\u010disti",
+                "state": {
+                    "confirmed": "Potvr\u0111eno",
+                    "off": "Isklju\u010deno",
+                    "present": "Prisutno"
+                }
+            },
+            "device_should_be_descaled": {
+                "name": "Ure\u0111aj treba da se o\u010disti od kamenca",
+                "state": {
+                    "confirmed": "Potvr\u0111eno",
+                    "off": "Isklju\u010deno",
+                    "present": "Prisutno"
+                }
+            },
+            "docking_station_not_found": {
+                "name": "Priklju\u010dna stanica nije prona\u0111ena",
+                "state": {
+                    "confirmed": "Potvr\u0111eno",
+                    "off": "Isklju\u010deno",
+                    "present": "Prisutno"
+                }
+            },
+            "door": {
+                "name": "Vrata",
+                "state": {
+                    "closed": "Zatvoreno",
+                    "locked": "Zaklju\u010dano",
+                    "open": "Otvoreno"
+                }
+            },
+            "drip_tray_full": {
+                "name": "Posuda za kapanje je puna",
+                "state": {
+                    "confirmed": "Potvr\u0111eno",
+                    "off": "Isklju\u010deno",
+                    "present": "Prisutno"
+                }
+            },
+            "drying_process_finished": {
+                "name": "Proces su\u0161enja je zavr\u0161en",
+                "state": {
+                    "confirmed": "Potvr\u0111eno",
+                    "off": "Isklju\u010deno",
+                    "present": "Prisutno"
+                }
+            },
+            "empty_dust_box_and_clean_filter": {
+                "name": "Ispraznite kutiju za pra\u0161inu i o\u010distite filter",
+                "state": {
+                    "confirmed": "Potvr\u0111eno",
+                    "off": "Isklju\u010deno",
+                    "present": "Prisutno"
+                }
+            },
+            "favorite_long_press": {
+                "name": "Dugi pritisak na taster Omiljeno",
+                "state": {
+                    "confirmed": "Potvr\u0111eno",
+                    "off": "Isklju\u010deno",
+                    "present": "Prisutno"
+                }
+            },
+            "favorite_short_press": {
+                "name": "Kratak pritisak na taster Omiljeno",
+                "state": {
+                    "confirmed": "Potvr\u0111eno",
+                    "off": "Isklju\u010deno",
+                    "present": "Prisutno"
+                }
+            },
+            "freezer_door_alarm": {
+                "name": "Alarm vrata zamrziva\u010da",
+                "state": {
+                    "confirmed": "Potvr\u0111eno",
+                    "off": "Isklju\u010deno",
+                    "present": "Prisutno"
+                }
+            },
+            "freezer_temperature_alarm": {
+                "name": "Alarm temperature zamrziva\u010da",
+                "state": {
+                    "confirmed": "Potvr\u0111eno",
+                    "off": "Isklju\u010deno",
+                    "present": "Prisutno"
+                }
+            },
+            "frothy_milk_counter": {
+                "name": "\u0160oljice sa penastim mlekom",
+                "unit_of_measurement": "\u0161olje"
+            },
+            "grease_filter_max_saturation_nearly_reached": {
+                "name": "Maksimalna zasi\u0107enost filtera za masno\u0107u skoro dostignuta",
+                "state": {
+                    "confirmed": "Potvr\u0111eno",
+                    "off": "Isklju\u010deno",
+                    "present": "Prisutno"
+                }
+            },
+            "grease_filter_max_saturation_reached": {
+                "name": "Maksimalna zasi\u0107enost filtera za masno\u0107u dostignuta",
+                "state": {
+                    "confirmed": "Potvr\u0111eno",
+                    "off": "Isklju\u010deno",
+                    "present": "Prisutno"
+                }
+            },
+            "hot_milk_counter": {
+                "name": "\u0160oljice sa toplim mlekom",
+                "unit_of_measurement": "\u0161olje"
+            },
+            "hot_water_counter": {
+                "name": "Topla voda"
+            },
+            "hot_water_cups_counter": {
+                "name": "\u0160oljice sa toplom vodom",
+                "unit_of_measurement": "\u0161olje"
+            },
+            "keep_milk_tank_cool": {
+                "name": "Odr\u017eava rashla\u0111en rezervoar za mleko",
+                "state": {
+                    "confirmed": "Potvr\u0111eno",
+                    "off": "Isklju\u010deno",
+                    "present": "Prisutno"
+                }
+            },
+            "last_selected_map": {
+                "name": "Poslednja izabrana mapa",
+                "state": {
+                    "map1": "Mapa 1",
+                    "map2": "Mapa 2",
+                    "map3": "Mapa 3",
+                    "tempmap": "Privremena mapa"
+                }
+            },
+            "machine_care_and_filter_cleaning_reminder": {
+                "name": "Podsetnik za odr\u017eavanje i \u010di\u0161\u0107enje filtera",
+                "state": {
+                    "confirmed": "Potvr\u0111eno",
+                    "off": "Isklju\u010deno",
+                    "present": "Prisutno"
+                }
+            },
+            "machine_care_and_low_maintenance_filter_cleaning_reminder": {
+                "name": "Podsetnik za odr\u017eavanje i \u010di\u0161\u0107enje filtera",
+                "state": {
+                    "confirmed": "Potvr\u0111eno",
+                    "off": "Isklju\u010deno",
+                    "present": "Prisutno"
+                }
+            },
+            "machine_care_reminder": {
+                "name": "Podsetnik za odr\u017eavanje ma\u0161ine",
+                "state": {
+                    "confirmed": "Potvr\u0111eno",
+                    "off": "Isklju\u010deno",
+                    "present": "Prisutno"
+                }
+            },
+            "milk_counter": {
+                "name": "\u0160oljice za mleko",
+                "unit_of_measurement": "\u0161olje"
+            },
+            "operation_state": {
+                "name": "Stanje rada",
+                "state": {
+                    "aborting": "Prekidam",
+                    "actionrequired": "Potrebna akcija",
+                    "delayedstart": "Odlo\u017eeni po\u010detak",
+                    "error": "Gre\u0161ka",
+                    "finished": "Zavr\u0161eno",
+                    "inactive": "Neaktivno",
+                    "pause": "Pauzirano",
+                    "ready": "Spremno",
+                    "run": "Pokrenuto"
+                }
+            },
+            "oven_current_cavity_temperature": {
+                "name": "Trenutna temperatura u rerni"
+            },
+            "poor_i_dos_1_fill_level": {
+                "name": "Nizak nivo punjenja i-Dos 1",
+                "state": {
+                    "confirmed": "Potvr\u0111eno",
+                    "off": "Isklju\u010deno",
+                    "present": "Prisutno"
+                }
+            },
+            "poor_i_dos_2_fill_level": {
+                "name": "Lo\u0161 nivo punjenja i-Dos 2",
+                "state": {
+                    "confirmed": "Potvr\u0111eno",
+                    "off": "Isklju\u010deno",
+                    "present": "Prisutno"
+                }
+            },
+            "powder_coffee_counter": {
+                "name": "Instant kafe u prahu",
+                "unit_of_measurement": "kafe"
+            },
+            "preheat_finished": {
+                "name": "Prethodno zagrevanje zavr\u0161eno",
+                "state": {
+                    "confirmed": "Potvr\u0111eno",
+                    "off": "Isklju\u010deno",
+                    "present": "Prisutno"
+                }
+            },
+            "program_aborted": {
+                "name": "Program prekinut",
+                "state": {
+                    "confirmed": "Potvr\u0111eno",
+                    "off": "Isklju\u010deno",
+                    "present": "Prisutno"
+                }
+            },
+            "program_blocked_salt_lack": {
+                "name": "Program blokiran - nedostatak soli",
+                "state": {
+                    "confirmed": "Potvr\u0111eno",
+                    "off": "Isklju\u010deno",
+                    "present": "Prisutno"
+                }
+            },
+            "program_finish_time": {
+                "name": "Vreme zavr\u0161etka programa"
+            },
+            "program_finished": {
+                "name": "Program zavr\u0161en",
+                "state": {
+                    "confirmed": "Potvr\u0111eno",
+                    "off": "Isklju\u010deno",
+                    "present": "Prisutno"
+                }
+            },
+            "program_progress": {
+                "name": "Napredak programa"
+            },
+            "refrigerator_door_alarm": {
+                "name": "Alarm vrata fri\u017eidera",
+                "state": {
+                    "confirmed": "Potvr\u0111eno",
+                    "off": "Isklju\u010deno",
+                    "present": "Prisutno"
+                }
+            },
+            "regular_preheat_finished": {
+                "name": "Regularno prethodno zagrevanje zavr\u0161eno",
+                "state": {
+                    "confirmed": "Potvr\u0111eno",
+                    "off": "Isklju\u010deno",
+                    "present": "Prisutno"
+                }
+            },
+            "rinse_aid_lack": {
+                "name": "Nedostatak sjaja",
+                "state": {
+                    "confirmed": "Potvr\u0111eno",
+                    "off": "Isklju\u010deno",
+                    "present": "Prisutno"
+                }
+            },
+            "rinse_aid_nearly_empty": {
+                "name": "Sredstvo za ispiranje je pri kraju",
+                "state": {
+                    "confirmed": "Potvr\u0111eno",
+                    "off": "Isklju\u010deno",
+                    "present": "Prisutno"
+                }
+            },
+            "ristretto_espresso_counter": {
+                "name": "\u0160oljice za ristretto espresso",
+                "unit_of_measurement": "\u0161olje"
+            },
+            "robot_is_stuck": {
+                "name": "Robot je zaglavljen",
+                "state": {
+                    "confirmed": "Potvr\u0111eno",
+                    "off": "Isklju\u010deno",
+                    "present": "Prisutno"
+                }
+            },
+            "salt_lack": {
+                "name": "Nedostatak soli",
+                "state": {
+                    "confirmed": "Potvr\u0111eno",
+                    "off": "Isklju\u010deno",
+                    "present": "Prisutno"
+                }
+            },
+            "salt_nearly_empty": {
+                "name": "So pri kraju",
+                "state": {
+                    "confirmed": "Potvr\u0111eno",
+                    "off": "Isklju\u010deno",
+                    "present": "Prisutno"
+                }
+            },
+            "smart_filter_cleaning_reminder": {
+                "name": "Pametni podsetnik za \u010di\u0161\u0107enje filtera",
+                "state": {
+                    "confirmed": "Potvr\u0111eno",
+                    "off": "Isklju\u010deno",
+                    "present": "Prisutno"
+                }
+            },
+            "water_tank_empty": {
+                "name": "Rezervoar za vodu je prazan",
+                "state": {
+                    "confirmed": "Potvr\u0111eno",
+                    "off": "Isklju\u010deno",
+                    "present": "Prisutno"
+                }
+            }
+        },
+        "switch": {
+            "brilliance_dry": {
+                "name": "Sjajno su\u0161enje"
+            },
+            "child_lock": {
+                "name": "De\u010dija za\u0161tita"
+            },
+            "cup_warmer": {
+                "name": "Greja\u010d \u0161oljica"
+            },
+            "dispenser_enabled": {
+                "name": "Dozator",
+                "state": {
+                    "off": "Onemogu\u0107eno",
+                    "on": "Omogu\u0107eno"
+                }
+            },
+            "door_assistant_freezer": {
+                "name": "Asistent vrata zamrziva\u010da"
+            },
+            "door_assistant_fridge": {
+                "name": "Asistent vrata fri\u017eidera"
+            },
+            "eco_dry": {
+                "name": "Eko su\u0161enje"
+            },
+            "eco_mode": {
+                "name": "Eko re\u017eim"
+            },
+            "extra_dry": {
+                "name": "Ekstra su\u0161enje"
+            },
+            "fast_pre_heat": {
+                "name": "Brzo prethodno zagrevanje"
+            },
+            "freezer_super_mode": {
+                "name": "Super re\u017eim zamrziva\u010da"
+            },
+            "fresh_mode": {
+                "name": "Re\u017eim sve\u017eine"
+            },
+            "half_load": {
+                "name": "Polovi\u010dno punjenje"
+            },
+            "hygiene_plus": {
+                "name": "Higijena +"
+            },
+            "i_dos1_active": {
+                "name": "i-Dos 1 Aktivan"
+            },
+            "i_dos2_active": {
+                "name": "i-Dos 2 Aktivan"
+            },
+            "intensiv_zone": {
+                "name": "Intenzivna zona"
+            },
+            "intensive_plus": {
+                "name": "Intenzivno +"
+            },
+            "less_ironing": {
+                "name": "Lako peglanje"
+            },
+            "mini_load": {
+                "name": "Mini punjenje"
+            },
+            "multiple_beverages": {
+                "name": "Vi\u0161e napitaka"
+            },
+            "power": {
+                "name": "Napajanje"
+            },
+            "prewash": {
+                "name": "Predpranje"
+            },
+            "refrigerator_super_mode": {
+                "name": "Super re\u017eim fri\u017eidera"
+            },
+            "rinse_hold": {
+                "name": "Zadr\u017eavanje ispiranja"
+            },
+            "sabbath_mode": {
+                "name": "Sabatni re\u017eim"
+            },
+            "silence_on_demand": {
+                "name": "Ti\u0161ina na zahtev"
+            },
+            "silent_mode": {
+                "name": "Ne\u010dujni re\u017eim"
+            },
+            "soaking": {
+                "name": "Natapanje"
+            },
+            "vacation_mode": {
+                "name": "Re\u017eim odmora"
+            },
+            "vario_speed_plus": {
+                "name": "Vario brzina +"
+            },
+            "water_plus": {
+                "name": "Voda +"
+            },
+            "zeolite_dry": {
+                "name": "Su\u0161enje zeolitom"
+            }
+        }
+    },
+    "exceptions": {
+        "appliance_disconnected": {
+            "message": "Ure\u0111aj {appliance_name} ({ha_id}) je isklju\u010den"
+        },
+        "appliance_not_found": {
+            "message": "Ure\u0111aj za ID ure\u0111aja {device_id} nije prona\u0111en"
+        },
+        "auth_error": {
+            "message": "Gre\u0161ka pri prijavi: {error}. Molimo vas da ponovo prijavite va\u0161 nalog"
+        },
+        "execute_command": {
+            "message": "Gre\u0161ka pri izvr\u0161avanju komande {command}: {error}"
+        },
+        "fetch_api_error": {
+            "message": "Gre\u0161ka pri dobijanju podataka sa API-ja: {error}"
+        },
+        "fetch_program_error": {
+            "message": "Gre\u0161ka pri dobijanju odabranog ili aktivnog programa: {error}"
+        },
+        "no_program_to_start": {
+            "message": "Nema programa za aktivaciju"
+        },
+        "pause_program": {
+            "message": "Gre\u0161ka pri pauziranju programa: {error}"
+        },
+        "power_off": {
+            "message": "Gre\u0161ka pri isklju\u010divanju {appliance_name} sa vredno\u0161\u0107u \u201e{value}\u201c: {error}"
+        },
+        "power_on": {
+            "message": "Gre\u0161ka pri uklju\u010divanju {appliance_name}: {error}"
+        },
+        "required_program_or_one_option_at_least": {
+            "message": "Program ili bar jedna od mogu\u0107ih opcija programa mora biti navedena"
+        },
+        "select_light_custom_color": {
+            "message": "Gre\u0161ka pri izboru prilago\u0111ene boje za {entity_id}: {error}"
+        },
+        "select_program": {
+            "message": "Gre\u0161ka pri izboru programa {program}: {error}"
+        },
+        "set_light_brightness": {
+            "message": "Gre\u0161ka pri pode\u0161avanju osvetljenosti za {entity_id}: {error}"
+        },
+        "set_light_color": {
+            "message": "Gre\u0161ka pri pode\u0161avanju boje za {entity_id}: {error}"
+        },
+        "set_option": {
+            "message": "Gre\u0161ka pri pode\u0161avanju opcije za program: {error}"
+        },
+        "set_options_active_program": {
+            "message": "Gre\u0161ka pri pode\u0161avanju opcija za aktivni program: {error}"
+        },
+        "set_options_selected_program": {
+            "message": "Gre\u0161ka pri pode\u0161avanju opcija za izabrani program: {error}"
+        },
+        "set_setting": {
+            "message": "Gre\u0161ka pri dodeljivanju vrednosti \u201e{value}\u201c pode\u0161avanju \u201e{key}\u201c: {error}"
+        },
+        "set_setting_entity": {
+            "message": "Gre\u0161ka pri dodeljivanju vrednosti \u201e{value}\u201c pode\u0161avanju \u201e{key}\u201c za {entity_id}: {error}"
+        },
+        "start_program": {
+            "message": "Gre\u0161ka pri pokretanju programa {program}: {error}"
+        },
+        "start_program_option_not_writable": {
+            "message": "Opciju {option} nije mogu\u0107e promeniti za program {program}"
+        },
+        "stop_program": {
+            "message": "Gre\u0161ka pri zaustavljanju programa: {error}"
+        },
+        "turn_off": {
+            "message": "Gre\u0161ka pri isklju\u010divanju {entity_id} ({key}): {error}"
+        },
+        "turn_off_light": {
+            "message": "Gre\u0161ka pri isklju\u010divanju {entity_id}: {error}"
+        },
+        "turn_off_not_supported": {
+            "message": "{appliance_name} ne podr\u017eava isklju\u010divanje niti prelazak u re\u017eim pripravnosti."
+        },
+        "turn_on": {
+            "message": "Gre\u0161ka pri uklju\u010divanju {entity_id} ({key}): {error}"
+        },
+        "turn_on_light": {
+            "message": "Gre\u0161ka pri uklju\u010divanju {entity_id}: {error}"
+        },
+        "unable_to_retrieve_turn_off": {
+            "message": "Nije mogu\u0107e isklju\u010diti {appliance_name} jer se ne mo\u017ee utvrditi podr\u0161ka za isklju\u010divanje ili prelazak u re\u017eim pripravnosti."
+        }
+    },
+    "issues": {
+        "deprecated_time_alarm_clock": {
+            "fix_flow": {
+                "step": {
+                    "confirm": {
+                        "description": "Entitet budilnika `{entity_id}` je zastareo jer se preme\u0161ta na platformu `number`.\n\nMolimo koristite novi entitet `number`.",
+                        "title": "Zastarela entitet budilnika"
+                    }
+                }
+            },
+            "title": "Zastarela entitet budilnika"
+        },
+        "deprecated_time_alarm_clock_in_automations_scripts": {
+            "fix_flow": {
+                "step": {
+                    "confirm": {
+                        "description": "Entitet budilnika `{entity_id}`, koji je zastareo jer se preme\u0161ta na platformu `number`, koristi se u slede\u0107im automatizacijama ili skriptama:\n{items}\n\nMolimo vas da re\u0161ite ovaj problem tako \u0161to \u0107ete a\u017eurirati va\u0161e automatizacije ili skripte da koriste novi entitet `number`.",
+                        "title": "Zastareli entitet budilnika je detektovan u nekim automatizacijama ili skriptama"
+                    }
+                }
+            },
+            "title": "Zastareli entitet budilnika je detektovan u nekim automatizacijama ili skriptama"
+        }
+    },
+    "selector": {
+        "affects_to": {
+            "options": {
+                "active_program": "Aktivan program",
+                "selected_program": "Izaberi program"
+            }
+        },
+        "available_maps": {
+            "options": {
+                "consumer_products_cleaning_robot_enum_type_available_maps_map_1": "Mapa 1",
+                "consumer_products_cleaning_robot_enum_type_available_maps_map_2": "Mapa 2",
+                "consumer_products_cleaning_robot_enum_type_available_maps_map_3": "Mapa 3",
+                "consumer_products_cleaning_robot_enum_type_available_maps_temp_map": "Privremena mapa"
+            }
+        },
+        "bean_amount": {
+            "options": {
+                "consumer_products_coffee_maker_enum_type_bean_amount_coffee_ground": "Mlevena kafa",
+                "consumer_products_coffee_maker_enum_type_bean_amount_double_shot": "Dve doze (ja\u010da aroma)",
+                "consumer_products_coffee_maker_enum_type_bean_amount_double_shot_plus": "Dvostruka +",
+                "consumer_products_coffee_maker_enum_type_bean_amount_double_shot_plus_plus": "Dvostruka ++",
+                "consumer_products_coffee_maker_enum_type_bean_amount_extra_strong": "Veoma jaka",
+                "consumer_products_coffee_maker_enum_type_bean_amount_mild": "Blaga",
+                "consumer_products_coffee_maker_enum_type_bean_amount_mild_plus": "Blaga +",
+                "consumer_products_coffee_maker_enum_type_bean_amount_normal": "Normalno",
+                "consumer_products_coffee_maker_enum_type_bean_amount_normal_plus": "Normalno +",
+                "consumer_products_coffee_maker_enum_type_bean_amount_strong": "Jaka",
+                "consumer_products_coffee_maker_enum_type_bean_amount_strong_plus": "Jaka +",
+                "consumer_products_coffee_maker_enum_type_bean_amount_triple_shot": "Tri doze (ja\u010da aroma)",
+                "consumer_products_coffee_maker_enum_type_bean_amount_triple_shot_plus": "Trostruka +",
+                "consumer_products_coffee_maker_enum_type_bean_amount_very_mild": "Veoma blaga",
+                "consumer_products_coffee_maker_enum_type_bean_amount_very_strong": "Veoma jaka",
+                "consumer_products_coffee_maker_enum_type_bean_amount_very_strong_plus": "Veoma jaka +"
+            }
+        },
+        "bean_container": {
+            "options": {
+                "consumer_products_coffee_maker_enum_type_bean_container_selection_left": "Leva",
+                "consumer_products_coffee_maker_enum_type_bean_container_selection_right": "Desna"
+            }
+        },
+        "cleaning_mode": {
+            "options": {
+                "consumer_products_cleaning_robot_enum_type_cleaning_mode_intelligent_mode": "Pametni re\u017eim",
+                "consumer_products_cleaning_robot_enum_type_cleaning_mode_mop_after_vacuum": "Brisanje nakon usisavanja",
+                "consumer_products_cleaning_robot_enum_type_cleaning_mode_mop_only": "Samo brisanje",
+                "consumer_products_cleaning_robot_enum_type_cleaning_mode_vacuum_and_mop": "Usisavanje i brisanje",
+                "consumer_products_cleaning_robot_enum_type_cleaning_mode_vacuum_only": "Samo usisavanje",
+                "consumer_products_cleaning_robot_enum_type_cleaning_modes_power": "Sna\u017eno",
+                "consumer_products_cleaning_robot_enum_type_cleaning_modes_silent": "Ne\u010dujno",
+                "consumer_products_cleaning_robot_enum_type_cleaning_modes_standard": "Standard"
+            }
+        },
+        "coffee_milk_ratio": {
+            "options": {
+                "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_10_percent": "10%",
+                "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_20_percent": "20%",
+                "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_25_percent": "25%",
+                "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_30_percent": "30%",
+                "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_40_percent": "40%",
+                "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_50_percent": "50%",
+                "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_55_percent": "55%",
+                "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_60_percent": "60%",
+                "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_65_percent": "65%",
+                "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_67_percent": "67%",
+                "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_70_percent": "70%",
+                "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_75_percent": "75%",
+                "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_80_percent": "80%",
+                "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_85_percent": "85%",
+                "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_90_percent": "90%"
+            }
+        },
+        "coffee_temperature": {
+            "options": {
+                "consumer_products_coffee_maker_enum_type_coffee_temperature_88_c": "88\u00baC",
+                "consumer_products_coffee_maker_enum_type_coffee_temperature_90_c": "90\u00baC",
+                "consumer_products_coffee_maker_enum_type_coffee_temperature_92_c": "92\u00baC",
+                "consumer_products_coffee_maker_enum_type_coffee_temperature_94_c": "94\u00baC",
+                "consumer_products_coffee_maker_enum_type_coffee_temperature_95_c": "95\u00baC",
+                "consumer_products_coffee_maker_enum_type_coffee_temperature_96_c": "96\u00baC",
+                "consumer_products_coffee_maker_enum_type_coffee_temperature_98_c": "98\u00baC"
+            }
+        },
+        "drying_target": {
+            "options": {
+                "laundry_care_dryer_enum_type_drying_target_cupboard_dry": "Suvo za ormar",
+                "laundry_care_dryer_enum_type_drying_target_cupboard_dry_plus": "Za ormar +",
+                "laundry_care_dryer_enum_type_drying_target_extra_dry": "Potpuno suvo",
+                "laundry_care_dryer_enum_type_drying_target_gentle_dry": "Blago su\u0161enje",
+                "laundry_care_dryer_enum_type_drying_target_iron_dry": "Za peglanje"
+            }
+        },
+        "fan_speed_mode": {
+            "options": {
+                "heating_ventilation_air_conditioning_air_conditioner_enum_type_fan_speed_mode_automatic": "Auto",
+                "heating_ventilation_air_conditioning_air_conditioner_enum_type_fan_speed_mode_manual": "Ru\u010dno"
+            }
+        },
+        "flow_rate": {
+            "options": {
+                "consumer_products_coffee_maker_enum_type_flow_rate_intense": "Intenzivno",
+                "consumer_products_coffee_maker_enum_type_flow_rate_intense_plus": "Intenzivno +",
+                "consumer_products_coffee_maker_enum_type_flow_rate_normal": "Normalno"
+            }
+        },
+        "hot_water_temperature": {
+            "options": {
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_122_f": "194\u00baF",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_131_f": "131\u00baF",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_140_f": "140\u00baF",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_149_f": "149\u00baF",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_158_f": "158\u00baF",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_167_f": "167\u00baF",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_176_f": "176\u00baF",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_185_f": "185\u00baF",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_194_f": "194\u00baF",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_203_f": "203\u00baF",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_50_c": "50\u00baC",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_55_c": "55\u00baC",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_60_c": "60\u00baC",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_65_c": "65\u00baC",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_70_c": "70\u00baC",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_75_c": "75\u00baC",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_80_c": "80\u00baC",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_85_c": "85\u00baC",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_90_c": "90\u00baC",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_95_c": "95\u00baC",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_97_c": "97\u00baC",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_black_tea": "Crni \u010daj",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_green_tea": "Zeleni \u010daj",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_max": "Maksimum",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_white_tea": "Beli \u010daj"
+            }
+        },
+        "intensive_level": {
+            "options": {
+                "cooking_hood_enum_type_intensive_stage_intensive_stage_1": "Intenzivni stepen 1",
+                "cooking_hood_enum_type_intensive_stage_intensive_stage_2": "Intenzivni stepen 2",
+                "cooking_hood_enum_type_intensive_stage_intensive_stage_off": "Intenzivni stepen isklju\u010den"
+            }
+        },
+        "programs": {
+            "options": {
+                "consumer_products_cleaning_robot_program_basic_go_home": "Povratak na bazu",
+                "consumer_products_cleaning_robot_program_cleaning_clean_all": "O\u010disti sve",
+                "consumer_products_cleaning_robot_program_cleaning_clean_map": "O\u010distite mapu",
+                "consumer_products_coffee_maker_program_beverage_caffe_grande": "Velika kafa",
+                "consumer_products_coffee_maker_program_beverage_caffe_latte": "Kafa s mlekom",
+                "consumer_products_coffee_maker_program_beverage_cappuccino": "Kapu\u0107no",
+                "consumer_products_coffee_maker_program_beverage_coffee": "Kafa",
+                "consumer_products_coffee_maker_program_beverage_coffee_pot": "Posuda za kafu",
+                "consumer_products_coffee_maker_program_beverage_espresso": "Espresso",
+                "consumer_products_coffee_maker_program_beverage_espresso_doppio": "Dupli espresso",
+                "consumer_products_coffee_maker_program_beverage_espresso_macchiato": "Espresso macchiato",
+                "consumer_products_coffee_maker_program_beverage_hot_water": "Topla voda",
+                "consumer_products_coffee_maker_program_beverage_latte_macchiato": "Latte macchiato",
+                "consumer_products_coffee_maker_program_beverage_milk_froth": "Pena od mleka",
+                "consumer_products_coffee_maker_program_beverage_ristretto": "Kratki italijanski espreso, intenzivnog ukusa",
+                "consumer_products_coffee_maker_program_beverage_warm_milk": "Toplo mleko",
+                "consumer_products_coffee_maker_program_beverage_x_l_coffee": "Velika crna kafa, ve\u0107a koli\u010dina napitka",
+                "consumer_products_coffee_maker_program_cleaning_modes_appliance_off_rinsing": "Ure\u0111aj je zavr\u0161io ispiranje",
+                "consumer_products_coffee_maker_program_cleaning_modes_appliance_on_rinsing": "Ure\u0111aj se ispira",
+                "consumer_products_coffee_maker_program_cleaning_modes_auto_clean": "Automatsko \u010di\u0161\u0107enje",
+                "consumer_products_coffee_maker_program_cleaning_modes_auto_descale": "Automatsko uklanjanje kamenca",
+                "consumer_products_coffee_maker_program_cleaning_modes_calc_n_clean": "\u010ci\u0161\u0107enje i uklanjanje kamenca",
+                "consumer_products_coffee_maker_program_cleaning_modes_clean": "\u010ci\u0161\u0107enje",
+                "consumer_products_coffee_maker_program_cleaning_modes_clean_brewing_unit_manually": "Ru\u010dno \u010di\u0161\u0107enje jedinice za kuvanje",
+                "consumer_products_coffee_maker_program_cleaning_modes_clean_brewing_unit_manually_detailed": "Detaljno ru\u010dno \u010di\u0161\u0107enje jedinice za kuvanje",
+                "consumer_products_coffee_maker_program_cleaning_modes_clean_outlet_manually": "Ru\u010dno \u010di\u0161\u0107enje mlaznice/izlaza",
+                "consumer_products_coffee_maker_program_cleaning_modes_descale": "Uklanjanje kamenca",
+                "consumer_products_coffee_maker_program_cleaning_modes_frost_protection": "Za\u0161tita od smrzavanja",
+                "consumer_products_coffee_maker_program_cleaning_modes_remove_water_filter": "Uklonite filter za vodu",
+                "consumer_products_coffee_maker_program_cleaning_modes_replace_water_filter": "Zamenite filter za vodu",
+                "consumer_products_coffee_maker_program_cleaning_modes_rinse_milk_system": "Ispiranje sistema za mleko",
+                "consumer_products_coffee_maker_program_coffee_world_americano": "Espreso razbla\u017een vru\u0107om vodom, bla\u017ei ukus",
+                "consumer_products_coffee_maker_program_coffee_world_black_eye": "Crna kafa sa dva dodatna espresa, vrlo jaka",
+                "consumer_products_coffee_maker_program_coffee_world_cafe_au_lait": "Francuski stil kafe sa mlekom, obi\u010dno u jednakim koli\u010dinama",
+                "consumer_products_coffee_maker_program_coffee_world_cafe_con_leche": "\u0160panski stil kafe sa mlekom, sli\u010dan latu",
+                "consumer_products_coffee_maker_program_coffee_world_cafe_cortado": "\u0160panski espreso sa malo mleka",
+                "consumer_products_coffee_maker_program_coffee_world_cold_brew": "Hladna kafa",
+                "consumer_products_coffee_maker_program_coffee_world_cold_brew_macchiato": "Hladni makijato",
+                "consumer_products_coffee_maker_program_coffee_world_cortado": "\u0160panski stil kafe, espreso sa malo mleka",
+                "consumer_products_coffee_maker_program_coffee_world_dead_eye": "Crna kafa sa tri dodatna espresa, izuzetno jaka",
+                "consumer_products_coffee_maker_program_coffee_world_doppio": "Dupli espreso, italijanski stil",
+                "consumer_products_coffee_maker_program_coffee_world_flat_white": "Australijski stil kafe sa mlekom, sli\u010dan latu, ali sa tanjim slojem pene",
+                "consumer_products_coffee_maker_program_coffee_world_galao": "Portugalski stil kafe sa mlekom, sli\u010dan latu",
+                "consumer_products_coffee_maker_program_coffee_world_garoto": "Brazilski stil kafe sa mlekom",
+                "consumer_products_coffee_maker_program_coffee_world_grosser_brauner": "Velika crna kafa sa mlekom",
+                "consumer_products_coffee_maker_program_coffee_world_kaapi": "Ju\u017enoindijska filter kafa sa mlekom i \u0161e\u0107erom",
+                "consumer_products_coffee_maker_program_coffee_world_kleiner_brauner": "Mala crna kafa sa mlekom",
+                "consumer_products_coffee_maker_program_coffee_world_koffie_verkeerd": "Kafa sa mlekom",
+                "consumer_products_coffee_maker_program_coffee_world_red_eye": "Jaka crna kafa sa dodatnim espresom",
+                "consumer_products_coffee_maker_program_coffee_world_slow_brew": "Sporo kuvanje kafe",
+                "consumer_products_coffee_maker_program_coffee_world_verlaengerter": "Produ\u017eena",
+                "consumer_products_coffee_maker_program_coffee_world_verlaengerter_braun": "Produ\u017eena braon",
+                "consumer_products_coffee_maker_program_coffee_world_wiener_melange": "Be\u010dka kafa sa mlekom",
+                "consumer_products_coffee_maker_program_my_coffee_my_coffee_1": "Moja kafa 1",
+                "consumer_products_coffee_maker_program_my_coffee_my_coffee_2": "Moja kafa 2",
+                "consumer_products_coffee_maker_program_my_coffee_my_coffee_3": "Moja kafa 3",
+                "consumer_products_coffee_maker_program_my_coffee_my_coffee_4": "Moja kafa 4",
+                "consumer_products_coffee_maker_program_my_coffee_my_coffee_5": "Moja kafa 5",
+                "consumer_products_coffee_maker_program_my_coffee_my_coffee_6": "Moja kafa 6",
+                "consumer_products_coffee_maker_program_my_coffee_my_coffee_7": "Moja kafa 7",
+                "consumer_products_coffee_maker_program_my_coffee_my_coffee_8": "Moja kafa 8",
+                "cooking_common_program_hood_automatic": "Automatski",
+                "cooking_common_program_hood_delayed_shut_off": "Odlo\u017eeno isklju\u010divanje",
+                "cooking_common_program_hood_interval": "Intervalni rad",
+                "cooking_common_program_hood_venting": "Provetravanje",
+                "cooking_hob_program_frying_sensor_mode": "Re\u017eim senzora za pr\u017eenje",
+                "cooking_hob_program_power_level_mode": "Re\u017eim pode\u0161avanja nivoa snage",
+                "cooking_hob_program_power_move_mode": "Re\u017eim automatske promene snage",
+                "cooking_oven_program_cleaning_draining": "Ispu\u0161tanje vode",
+                "cooking_oven_program_cleaning_drying": "Su\u0161enje",
+                "cooking_oven_program_cleaning_ecolysis": "Ekoliza",
+                "cooking_oven_program_cleaning_modes_auto_steam_calibration": "Automatska kalibracija pare",
+                "cooking_oven_program_cleaning_pyrolysis": "Piroliza",
+                "cooking_oven_program_dish_automatic_conv_steam_boneless_pork_neck_joint": "Svinjski vrat bez kostiju",
+                "cooking_oven_program_dish_automatic_microwave_gefluegelteile_auftauen": "Odmrzavanje \u017eivine",
+                "cooking_oven_program_dish_automatic_microwave_haehnchenteile": "Komadi piletine",
+                "cooking_oven_program_dish_automatic_microwave_pommes_frites": "Pomfrit",
+                "cooking_oven_program_dish_recommendation_conv_meat_probe_goose_breast": "Gu\u0161\u010dije grudi",
+                "cooking_oven_program_dish_recommendation_conv_steam_meat_probe_boneless_pork_neck_joint": "Svinjski vrat bez kostiju",
+                "cooking_oven_program_dish_recommendation_conv_steam_meat_probe_turkey_breast": "\u0106ure\u0107e grudi",
+                "cooking_oven_program_dish_recommendation_conv_steam_part_cooked_bread_rolls_or_baguette": "Delimi\u010dno pe\u010dene zemi\u010dke ili baget",
+                "cooking_oven_program_dish_recommendation_full_steam_broccoli": "Brokoli",
+                "cooking_oven_program_dish_subsequent_cooking": "Naknadno kuvanje",
+                "cooking_oven_program_heating_mode_2_d_hot_air": "2D vru\u0107 vazduh",
+                "cooking_oven_program_heating_mode_3_d_hot_air": "3D vru\u0107 vazduh",
+                "cooking_oven_program_heating_mode_air_fry": "Pr\u017eenje vru\u0107im vazduhom",
+                "cooking_oven_program_heating_mode_bottom_heating": "Donje grejanje",
+                "cooking_oven_program_heating_mode_bread_baking": "Pe\u010denje hleba",
+                "cooking_oven_program_heating_mode_defrost": "Odmrzavanje",
+                "cooking_oven_program_heating_mode_desiccation": "Isu\u0161ivanje",
+                "cooking_oven_program_heating_mode_dough_proving": "Nadola\u017eenje testa",
+                "cooking_oven_program_heating_mode_frozen_heatup_special": "Posebno zagrevanje za zamrznute proizvode",
+                "cooking_oven_program_heating_mode_full_surface_grill": "Ro\u0161tilj celom povr\u0161inom",
+                "cooking_oven_program_heating_mode_grill_large_area": "Ro\u0161tilj (velika povr\u0161ina)",
+                "cooking_oven_program_heating_mode_grill_small_area": "Ro\u0161tilj (mala povr\u0161ina)",
+                "cooking_oven_program_heating_mode_hot_air": "Vru\u0107 vazduh",
+                "cooking_oven_program_heating_mode_hot_air_100_steam": "Vru\u0107 vazduh + 100% relativna vla\u017enost",
+                "cooking_oven_program_heating_mode_hot_air_30_steam": "Vru\u0107 vazduh + 30% relativna vla\u017enost",
+                "cooking_oven_program_heating_mode_hot_air_60_steam": "Vru\u0107 vazduh + 60% relativna vla\u017enost",
+                "cooking_oven_program_heating_mode_hot_air_80_steam": "Vru\u0107 vazduh + 80% relativna vla\u017enost",
+                "cooking_oven_program_heating_mode_hot_air_eco": "Vru\u0107 vazduh eko",
+                "cooking_oven_program_heating_mode_hot_air_gentle": "Topli vazduh \u2013 ne\u017eno",
+                "cooking_oven_program_heating_mode_hot_air_grilling": "Gril sa vru\u0107im vazduhom",
+                "cooking_oven_program_heating_mode_intensive_heat": "Intenzivno grejanje",
+                "cooking_oven_program_heating_mode_keep_warm": "Odr\u017eavanje toplote",
+                "cooking_oven_program_heating_mode_let_rest": "Odmaranje testa/jela",
+                "cooking_oven_program_heating_mode_pizza_setting": "Pode\u0161avanje za picu",
+                "cooking_oven_program_heating_mode_pre_heating": "Prethodno zagrevanje",
+                "cooking_oven_program_heating_mode_preheat_ovenware": "Prethodno zagrevanje posu\u0111a",
+                "cooking_oven_program_heating_mode_proof": "Dizanje testa",
+                "cooking_oven_program_heating_mode_sabbath_programme": "Program za \u0160abat",
+                "cooking_oven_program_heating_mode_slow_cook": "Sporo kuvanje",
+                "cooking_oven_program_heating_mode_top_bottom_heating": "Gornje i donje grejanje",
+                "cooking_oven_program_heating_mode_top_bottom_heating_eco": "Gornje i donje grejanje eko",
+                "cooking_oven_program_heating_mode_warming_drawer": "Fioka za odr\u017eavanje toplote",
+                "cooking_oven_program_microwave_1000_watt": "1000 vati",
+                "cooking_oven_program_microwave_180_watt": "180 vati",
+                "cooking_oven_program_microwave_360_watt": "360 vati",
+                "cooking_oven_program_microwave_450_watt": "450 Vati",
+                "cooking_oven_program_microwave_600_watt": "600 vati",
+                "cooking_oven_program_microwave_900_watt": "900 vati",
+                "cooking_oven_program_microwave_90_watt": "90 vati",
+                "cooking_oven_program_microwave_max": "Maksimum",
+                "cooking_oven_program_steam_modes_dough_proving": "Narastanje testa",
+                "cooking_oven_program_steam_modes_reheat": "Podgrevanje",
+                "cooking_oven_program_steam_modes_steam": "Re\u017eim pare",
+                "cooking_oven_program_subsequent_mode_continue_cooking": "Nastavak kuvanja",
+                "cooking_oven_program_subsequent_mode_keep_warm": "Odr\u017eavanje toplote",
+                "cooking_oven_program_subsequent_mode_leave_to_rest": "Ostaviti da odstoji",
+                "cooking_oven_program_subsequent_mode_microwave": "Mikrotalasna",
+                "dishcare_dishwasher_program_auto_1": "Auto 1",
+                "dishcare_dishwasher_program_auto_2": "Auto 2",
+                "dishcare_dishwasher_program_auto_3": "Auto 3",
+                "dishcare_dishwasher_program_auto_half_load": "Automatsko polupunjenje",
+                "dishcare_dishwasher_program_eco_50": "Eko 50 \u00baC",
+                "dishcare_dishwasher_program_express_sparkle_65": "Ekspres sjaj 65 \u00baC",
+                "dishcare_dishwasher_program_glas_40": "Staklo 40 \u00baC",
+                "dishcare_dishwasher_program_glass_care": "Nega stakla",
+                "dishcare_dishwasher_program_glass_shine": "Sjaj za \u010da\u0161e",
+                "dishcare_dishwasher_program_intensiv_45": "Intenzivno 45 \u00baC",
+                "dishcare_dishwasher_program_intensiv_70": "Intenzivno 70 \u00baC",
+                "dishcare_dishwasher_program_intensiv_power": "Poja\u010dana snaga",
+                "dishcare_dishwasher_program_intensive_fixed_zone": "Intenzivna fiksna zona",
+                "dishcare_dishwasher_program_kurz_60": "Brzo 60 \u00baC",
+                "dishcare_dishwasher_program_learning_dishwasher": "Inteligentno",
+                "dishcare_dishwasher_program_machine_care": "Odr\u017eavanje ma\u0161ine",
+                "dishcare_dishwasher_program_magic_daily": "Magija svaki dan",
+                "dishcare_dishwasher_program_max_efficient": "Maksimalna efikasnost",
+                "dishcare_dishwasher_program_maximum_cleaning": "Maksimalno \u010di\u0161\u0107enje",
+                "dishcare_dishwasher_program_mixed_load": "Me\u0161ovito punjenje",
+                "dishcare_dishwasher_program_night_wash": "No\u0107no pranje",
+                "dishcare_dishwasher_program_normal_45": "Normalno 45 \u00baC",
+                "dishcare_dishwasher_program_normal_65": "Normalno 65 \u00baC",
+                "dishcare_dishwasher_program_pre_rinse": "Prethodno ispiranje",
+                "dishcare_dishwasher_program_quick_45": "Brzo 45 \u00baC",
+                "dishcare_dishwasher_program_quick_65": "Brzo 65 \u00baC",
+                "dishcare_dishwasher_program_quick_d": "Brzo pranje/su\u0161enje",
+                "dishcare_dishwasher_program_steam_fresh": "Sve\u017ee uz paru",
+                "dishcare_dishwasher_program_super_60": "Super 60 \u00baC",
+                "heating_ventilation_air_conditioning_air_conditioner_program_active_clean": "Aktivno \u010di\u0161\u0107enje",
+                "heating_ventilation_air_conditioning_air_conditioner_program_auto": "Auto",
+                "heating_ventilation_air_conditioning_air_conditioner_program_cool": "Hladno",
+                "heating_ventilation_air_conditioning_air_conditioner_program_dry": "Suvo",
+                "heating_ventilation_air_conditioning_air_conditioner_program_fan": "Ventilator",
+                "heating_ventilation_air_conditioning_air_conditioner_program_heat": "Grejanje",
+                "laundry_care_dryer_program_anti_shrink": "Protiv skupljanja",
+                "laundry_care_dryer_program_bedlinens": "Posteljina",
+                "laundry_care_dryer_program_blankets": "\u0106ebad",
+                "laundry_care_dryer_program_business_shirts": "Poslovne ko\u0161ulje",
+                "laundry_care_dryer_program_business_shirts_easy_iron": "Poslovne ko\u0161ulje - Lako peglanje",
+                "laundry_care_dryer_program_cold_refresh_1_piece": "Hladno osve\u017eavanje - 1 komad",
+                "laundry_care_dryer_program_cold_refresh_5_piece": "Hladno osve\u017eavanje - 5 komada",
+                "laundry_care_dryer_program_cold_refresh_business": "Hladno osve\u017eavanje - Poslovna ode\u0107a",
+                "laundry_care_dryer_program_cold_refresh_cold_refresh_cold_refresh": "Hladno osve\u017eavanje",
+                "laundry_care_dryer_program_connected_dry": "Pametno su\u0161enje",
+                "laundry_care_dryer_program_cotton": "Pamuk",
+                "laundry_care_dryer_program_cotton_cotton_eco": "Pamuk eko",
+                "laundry_care_dryer_program_cotton_eco_4060": "Pamuk eko 40/60\u00b0C",
+                "laundry_care_dryer_program_delicates": "Osetljivo",
+                "laundry_care_dryer_program_dessous": "Donje ve\u0161",
+                "laundry_care_dryer_program_down_feathers": "Perje",
+                "laundry_care_dryer_program_easy_care_easy_care": "Lako odr\u017eavanje",
+                "laundry_care_dryer_program_hygiene": "Higijena",
+                "laundry_care_dryer_program_in_basket": "U korpi",
+                "laundry_care_dryer_program_in_basket_wool_basket": "Korpa za vunu",
+                "laundry_care_dryer_program_jeans": "D\u017eins",
+                "laundry_care_dryer_program_maintenance_care_1_maintenance_care_1_quick_care": "Brzo odr\u017eavanje",
+                "laundry_care_dryer_program_maintenance_care_2_maintenance_care_2_depth_care": "Dubinsko odr\u017eavanje",
+                "laundry_care_dryer_program_mix": "Me\u0161ano",
+                "laundry_care_dryer_program_my_time_my_drying_time": "Moje vreme su\u0161enja",
+                "laundry_care_dryer_program_outdoor": "Ode\u0107a za spolja\u0161nju upotrebu",
+                "laundry_care_dryer_program_outdoor_sportswear": "Sportska ode\u0107a",
+                "laundry_care_dryer_program_pillow": "Jastuk",
+                "laundry_care_dryer_program_shirts_15": "Ko\u0161ulje 15\u00baC",
+                "laundry_care_dryer_program_super_40": "Super 40\u00baC",
+                "laundry_care_dryer_program_synthetic": "Sintetika",
+                "laundry_care_dryer_program_synthetic_refresh": "Osve\u017eavanje sintetike",
+                "laundry_care_dryer_program_time_cold": "Hladno (promenljivo trajanje)",
+                "laundry_care_dryer_program_time_cold_air_fluff": "Provetravanje hladnim vazduhom",
+                "laundry_care_dryer_program_time_cold_fix_time_cold_20": "Hladno  (20 minuta)",
+                "laundry_care_dryer_program_time_cold_fix_time_cold_30": "Hladno  (30 minuta)",
+                "laundry_care_dryer_program_time_cold_fix_time_cold_60": "Hladno  (60 minuta)",
+                "laundry_care_dryer_program_time_warm": "Toplo (promenljivo trajanje)",
+                "laundry_care_dryer_program_time_warm_fix_time_warm_30": "Toplo (30 minuta)",
+                "laundry_care_dryer_program_time_warm_fix_time_warm_40": "Toplo (40 minuta)",
+                "laundry_care_dryer_program_time_warm_fix_time_warm_60": "Toplo (60 minuta)",
+                "laundry_care_dryer_program_towels": "Pe\u0161kiri",
+                "laundry_care_dryer_program_wool_finish": "Zavr\u0161na obrada vune",
+                "laundry_care_washer_dryer_program_cotton": "Pamuk",
+                "laundry_care_washer_dryer_program_cotton_eco_4060": "Pamuk eko 40/60\u00baC",
+                "laundry_care_washer_dryer_program_delicates_silk": "Osetljivo/Svila",
+                "laundry_care_washer_dryer_program_drum_clean_and_dry_drum_care": "\u010ci\u0161\u0107enje bubnja",
+                "laundry_care_washer_dryer_program_easy_care": "Lako odr\u017eavanje",
+                "laundry_care_washer_dryer_program_mix": "Me\u0161ano",
+                "laundry_care_washer_dryer_program_rinse": "Ispiranje",
+                "laundry_care_washer_dryer_program_sensitive": "Osetljivo",
+                "laundry_care_washer_dryer_program_spin": "Centrifuga",
+                "laundry_care_washer_dryer_program_wash_and_dry_60": "Pranje i su\u0161enje (60 minuta)",
+                "laundry_care_washer_dryer_program_wash_and_dry_90": "Pranje i su\u0161enje (90 minuta)",
+                "laundry_care_washer_dryer_program_wool": "Vuna",
+                "laundry_care_washer_program_auto_30": "Auto 30\u00baC",
+                "laundry_care_washer_program_auto_40": "Auto 40\u00baC",
+                "laundry_care_washer_program_auto_60": "Auto 60\u00baC",
+                "laundry_care_washer_program_chiffon": "\u0160ifon",
+                "laundry_care_washer_program_cotton": "Pamuk",
+                "laundry_care_washer_program_cotton_colour": "Pamuk u boji",
+                "laundry_care_washer_program_cotton_cotton_eco": "Pamuk eko",
+                "laundry_care_washer_program_cotton_eco_4060": "Pamuk eko 40/60\u00baC",
+                "laundry_care_washer_program_curtains": "Zavese",
+                "laundry_care_washer_program_dark_wash": "Tamni ve\u0161",
+                "laundry_care_washer_program_delicates_silk": "Osetljivo/Svila",
+                "laundry_care_washer_program_dessous": "Donje ve\u0161",
+                "laundry_care_washer_program_down_duvet_duvet": "Perjani jorgan",
+                "laundry_care_washer_program_drum_clean": "\u010ci\u0161\u0107enje bubnja",
+                "laundry_care_washer_program_easy_care": "Lako odr\u017eavanje",
+                "laundry_care_washer_program_hygiene_plus": "Higijena",
+                "laundry_care_washer_program_mix": "Me\u0161ano",
+                "laundry_care_washer_program_mix_night_wash": "No\u0107no me\u0161ano pranje",
+                "laundry_care_washer_program_monsoon": "Monsun",
+                "laundry_care_washer_program_my_time": "Moj program",
+                "laundry_care_washer_program_outdoor": "Za ode\u0107u za spolja",
+                "laundry_care_washer_program_plush_toy": "Pli\u0161ana igra\u010dka",
+                "laundry_care_washer_program_power_speed_59": "Brzi program <59 min",
+                "laundry_care_washer_program_rinse": "Ispiranje",
+                "laundry_care_washer_program_rinse_rinse_spin_drain": "Ispiranje, centrifugiranje, odvod vode",
+                "laundry_care_washer_program_sensitive": "Osetljivo",
+                "laundry_care_washer_program_shirts_blouses": "Ko\u0161ulje/bluze",
+                "laundry_care_washer_program_spin_spin_drain": "Crntrifuga/Ce\u0111enje",
+                "laundry_care_washer_program_sport_fitness": "Sport/fitnes",
+                "laundry_care_washer_program_sport_shoes": "Sportska obu\u0107a",
+                "laundry_care_washer_program_steaming_steaming": "Osve\u017eavanje parom",
+                "laundry_care_washer_program_super_153045_super_15": "Super 15 min",
+                "laundry_care_washer_program_super_153045_super_1530": "Super 15/30 min",
+                "laundry_care_washer_program_super_153045_super_30": "Brzi program 30 min",
+                "laundry_care_washer_program_towels": "Pe\u0161kiri",
+                "laundry_care_washer_program_wash_and_dry_60": "Pranje i su\u0161enje 60 min",
+                "laundry_care_washer_program_wash_and_dry_90": "Pranje i su\u0161enje 90 min",
+                "laundry_care_washer_program_water_proof": "Vodootporno",
+                "laundry_care_washer_program_wool": "Vuna"
+            }
+        },
+        "rinse_plus": {
+            "options": {
+                "laundry_care_washer_enum_type_rinse_plus_off": "Isklju\u010deno"
+            }
+        },
+        "spin_speed": {
+            "options": {
+                "laundry_care_washer_enum_type_spin_speed_off": "Isklju\u010deno",
+                "laundry_care_washer_enum_type_spin_speed_r_p_m_1000": "1000 obrtaja u minuti",
+                "laundry_care_washer_enum_type_spin_speed_r_p_m_1200": "1200 obrtaja u minuti",
+                "laundry_care_washer_enum_type_spin_speed_r_p_m_1400": "1400 obrtaja u minuti",
+                "laundry_care_washer_enum_type_spin_speed_r_p_m_1600": "1600 obrtaja u minuti",
+                "laundry_care_washer_enum_type_spin_speed_r_p_m_400": "400 obrtaja u minuti",
+                "laundry_care_washer_enum_type_spin_speed_r_p_m_600": "600 obrtaja u minuti",
+                "laundry_care_washer_enum_type_spin_speed_r_p_m_700": "700 obrtaja u minuti",
+                "laundry_care_washer_enum_type_spin_speed_r_p_m_800": "800 obrtaja u minuti",
+                "laundry_care_washer_enum_type_spin_speed_r_p_m_900": "900 obrtaja u minuti",
+                "laundry_care_washer_enum_type_spin_speed_ul_high": "Visok",
+                "laundry_care_washer_enum_type_spin_speed_ul_low": "Nizak",
+                "laundry_care_washer_enum_type_spin_speed_ul_medium": "Srednji",
+                "laundry_care_washer_enum_type_spin_speed_ul_off": "Isklju\u010deno"
+            }
+        },
+        "stains": {
+            "options": {
+                "laundry_care_washer_enum_type_stains_off": "Isklju\u010deno"
+            }
+        },
+        "suction_power": {
+            "options": {
+                "consumer_products_cleaning_robot_enum_type_suction_power_max": "Maks",
+                "consumer_products_cleaning_robot_enum_type_suction_power_silent": "Ne\u010dujno",
+                "consumer_products_cleaning_robot_enum_type_suction_power_standard": "Standard"
+            }
+        },
+        "vario_perfect": {
+            "options": {
+                "laundry_care_common_enum_type_vario_perfect_eco_perfect": "Eko pranje",
+                "laundry_care_common_enum_type_vario_perfect_off": "Isklju\u010deno",
+                "laundry_care_common_enum_type_vario_perfect_speed_perfect": "Brzo pranje"
+            }
+        },
+        "venting_level": {
+            "options": {
+                "cooking_hood_enum_type_stage_fan_off": "Ventilator isklju\u010den",
+                "cooking_hood_enum_type_stage_fan_stage_01": "Ventilator nivo 1",
+                "cooking_hood_enum_type_stage_fan_stage_02": "Ventilator nivo 2",
+                "cooking_hood_enum_type_stage_fan_stage_03": "Ventilator nivo 3",
+                "cooking_hood_enum_type_stage_fan_stage_04": "Ventilator nivo 4",
+                "cooking_hood_enum_type_stage_fan_stage_05": "Ventilator nivo 5"
+            }
+        },
+        "warming_level": {
+            "options": {
+                "cooking_oven_enum_type_warming_level_high": "Visok",
+                "cooking_oven_enum_type_warming_level_low": "Nizak",
+                "cooking_oven_enum_type_warming_level_medium": "Srednji"
+            }
+        },
+        "washer_temperature": {
+            "options": {
+                "laundry_care_washer_enum_type_temperature_cold": "Hladno",
+                "laundry_care_washer_enum_type_temperature_g_c_20": "20\u00baC ode\u0107a",
+                "laundry_care_washer_enum_type_temperature_g_c_30": "30\u00baC ode\u0107a",
+                "laundry_care_washer_enum_type_temperature_g_c_40": "40\u00baC ode\u0107a",
+                "laundry_care_washer_enum_type_temperature_g_c_50": "50\u00baC ode\u0107a",
+                "laundry_care_washer_enum_type_temperature_g_c_60": "60\u00baC ode\u0107a",
+                "laundry_care_washer_enum_type_temperature_g_c_70": "70\u00baC ode\u0107a",
+                "laundry_care_washer_enum_type_temperature_g_c_80": "80\u00baC ode\u0107a",
+                "laundry_care_washer_enum_type_temperature_g_c_90": "90\u00baC ode\u0107a",
+                "laundry_care_washer_enum_type_temperature_ul_cold": "Hladno",
+                "laundry_care_washer_enum_type_temperature_ul_extra_hot": "Ekstra vru\u0107e",
+                "laundry_care_washer_enum_type_temperature_ul_hot": "Vru\u0107e",
+                "laundry_care_washer_enum_type_temperature_ul_warm": "Toplo"
+            }
+        }
+    },
+    "services": {
+        "change_setting": {
+            "description": "Promeni pode\u0161avanje.",
+            "fields": {
+                "device_id": {
+                    "description": "ID ure\u0111aja.",
+                    "name": "ID ure\u0111aja"
+                },
+                "key": {
+                    "description": "Klju\u010d pode\u0161avanja.",
+                    "name": "Klju\u010d"
+                },
+                "value": {
+                    "description": "Vrednost pode\u0161avanja.",
+                    "name": "Vrednost"
+                }
+            },
+            "name": "Promeni pode\u0161avanje"
+        },
+        "set_program_and_options": {
+            "description": "Pokre\u0107e ili bira program sa opcijama, ili pode\u0161ava opcije za aktivni ili izabrani program.",
+            "fields": {
+                "affects_to": {
+                    "description": "Bira da li program na koji se odnosi akcija treba da bude aktivni ili izabrani program.",
+                    "name": "Uti\u010de na"
+                },
+                "b_s_h_common_option_duration": {
+                    "description": "Defini\u0161e vreme trajanja programa. Nakon toga, ure\u0111aj se zaustavlja.",
+                    "name": "Trajanje"
+                },
+                "b_s_h_common_option_finish_in_relative": {
+                    "description": "Odre\u0111uje kada program treba da se zavr\u0161i, izra\u017eeno u sekundama.",
+                    "name": "Relativni zavr\u0161etak"
+                },
+                "b_s_h_common_option_start_in_relative": {
+                    "description": "Odre\u0111uje za koliko vremena program treba da se pokrene.",
+                    "name": "Relativno pokretanje"
+                },
+                "consumer_products_cleaning_robot_option_cleaning_mode": {
+                    "description": "Defini\u0161e omiljeni re\u017eim \u010di\u0161\u0107enja.",
+                    "name": "Re\u017eim \u010di\u0161\u0107enja"
+                },
+                "consumer_products_cleaning_robot_option_reference_map_id": {
+                    "description": "Odre\u0111uje koja referentna mapa \u0107e se koristiti.",
+                    "name": "ID referentne mape"
+                },
+                "consumer_products_cleaning_robot_option_suction_power": {
+                    "description": "Defini\u0161e snagu usisavanja.",
+                    "name": "Snaga usisavanja"
+                },
+                "consumer_products_coffee_maker_option_bean_amount": {
+                    "description": "Opisuje koli\u010dinu zrna kafe koja se koristi u programu aparata za kafu.",
+                    "name": "Koli\u010dina zrna"
+                },
+                "consumer_products_coffee_maker_option_bean_container_selection": {
+                    "description": "Odre\u0111uje \u017eeljenu posudu za kafu u zrnu.",
+                    "name": "Posuda za kafu u zrnu"
+                },
+                "consumer_products_coffee_maker_option_coffee_milk_ratio": {
+                    "description": "Odre\u0111uje koli\u010dinu mleka.",
+                    "name": "Odnos kafe i mleka"
+                },
+                "consumer_products_coffee_maker_option_coffee_temperature": {
+                    "description": "Opisuje temperaturu kafe koja se koristi u programu aparata za kafu.",
+                    "name": "Temperatura kafe"
+                },
+                "consumer_products_coffee_maker_option_fill_quantity": {
+                    "description": "Opisuje koli\u010dinu vode (u ml) koja se koristi u programu aparata za kafu.",
+                    "name": "Koli\u010dina punjenja"
+                },
+                "consumer_products_coffee_maker_option_flow_rate": {
+                    "description": "Odre\u0111uje vreme kontakta vode i kafe. Du\u017eina trajanja uti\u010de na ja\u010dinu kafe.",
+                    "name": "Protok"
+                },
+                "consumer_products_coffee_maker_option_hot_water_temperature": {
+                    "description": "Odre\u0111uje temperaturu pogodnu za vrstu \u010daja.",
+                    "name": "Temperatura tople vode"
+                },
+                "consumer_products_coffee_maker_option_multiple_beverages": {
+                    "description": "Odre\u0111uje da li je dvostruko doziranje omogu\u0107eno.",
+                    "name": "Vi\u0161e napitaka"
+                },
+                "cooking_common_option_hood_intensive_level": {
+                    "description": "Odre\u0111uje intenzivni nivo rada.",
+                    "name": "Intenzivni stepen"
+                },
+                "cooking_common_option_hood_venting_level": {
+                    "description": "Odre\u0111uje \u017eeljenu postavku ventilatora.",
+                    "name": "Nivo ventilacije"
+                },
+                "cooking_oven_option_fast_pre_heat": {
+                    "description": "Odre\u0111uje da li se prostor za kuvanje brzo zagreva. Imajte na umu da zadana temperatura mora biti jednaka ili vi\u0161a od 100 \u00b0C (212 \u00b0F). U suprotnom, opcija brzog predgrevanja ne\u0107e biti aktivirana.",
+                    "name": "Brzo prethodno zagrevanje"
+                },
+                "cooking_oven_option_setpoint_temperature": {
+                    "description": "Defini\u0161e \u017eeljenu temperaturu rerne.",
+                    "name": "Zadata temperatura"
+                },
+                "cooking_oven_option_warming_level": {
+                    "description": "Nivo fioke za odr\u017eavanje toplote.",
+                    "name": "Nivo zagrevanja"
+                },
+                "device_id": {
+                    "description": "ID ure\u0111aja.",
+                    "name": "ID ure\u0111aja"
+                },
+                "dishcare_dishwasher_option_brilliance_dry": {
+                    "description": "Odre\u0111uje da li je sekvenca programa optimizovana posebnim ciklusom su\u0161enja radi ve\u0107eg sjaja staklenih i plasti\u010dnih predmeta.",
+                    "name": "Sjajno su\u0161enje"
+                },
+                "dishcare_dishwasher_option_eco_dry": {
+                    "description": "Odre\u0111uje da li se vrata automatski otvaraju radi dodatno energetski efikasnog i u\u010dinkovitog su\u0161enja.",
+                    "name": "Eko su\u0161enje"
+                },
+                "dishcare_dishwasher_option_extra_dry": {
+                    "description": "Odre\u0111uje da li je omogu\u0107eno pobolj\u0161ano su\u0161enje za staklene i plasti\u010dne predmete.",
+                    "name": "Ekstra su\u0161enje"
+                },
+                "dishcare_dishwasher_option_half_load": {
+                    "description": "Odre\u0111uje da li je omogu\u0107eno ekonomi\u010dno \u010di\u0161\u0107enje za manja punjenja. Time se smanjuje potro\u0161nja energije i vode, a \u0161tedi se i vreme. Pribor se mo\u017ee rasporediti u gornju i donju korpu.",
+                    "name": "Polovi\u010dno punjenje"
+                },
+                "dishcare_dishwasher_option_hygiene_plus": {
+                    "description": "Odre\u0111uje da li se \u010di\u0161\u0107enje obavlja na pove\u0107anoj temperaturi. Time se obezbe\u0111uje maksimalna higijenska \u010disto\u0107a pri redovnoj upotrebi.",
+                    "name": "Higijena +"
+                },
+                "dishcare_dishwasher_option_intensiv_zone": {
+                    "description": "Odre\u0111uje da li se \u010di\u0161\u0107enje obavlja uz ve\u0107i pritisak mlaza u donjoj korpi za veoma prljave \u0161erpe i tiganje.",
+                    "name": "Intenzivna zona"
+                },
+                "dishcare_dishwasher_option_silence_on_demand": {
+                    "description": "Odre\u0111uje da li je dodatni ne\u010dujni re\u017eim aktiviran tokom izabranog vremenskog perioda.",
+                    "name": "Ti\u0161ina na zahtev"
+                },
+                "dishcare_dishwasher_option_vario_speed_plus": {
+                    "description": "Odre\u0111uje da li se vreme trajanja programa smanjuje do 66%, uz uobi\u010dajeno optimalno \u010di\u0161\u0107enje i su\u0161enje.",
+                    "name": "Vario brzina +"
+                },
+                "dishcare_dishwasher_option_zeolite_dry": {
+                    "description": "Odre\u0111uje da li je sekvenca programa optimizovana posebnim ciklusom su\u0161enja, koji obezbe\u0111uje pobolj\u0161ano su\u0161enje za \u010da\u0161e, tanjire i plasti\u010dne predmete.",
+                    "name": "Su\u0161enje zeolitom"
+                },
+                "heating_ventilation_air_conditioning_air_conditioner_option_fan_speed_mode": {
+                    "description": "Pode\u0161avanje re\u017eima brzine ventilatora na ru\u010dno ili automatski",
+                    "name": "Re\u017eim brzine ventilatora"
+                },
+                "heating_ventilation_air_conditioning_air_conditioner_option_fan_speed_percentage": {
+                    "description": "Pode\u0161avanje nivoa ventilacije klima-ure\u0111aja u procentima.",
+                    "name": "Procenat brzine ventilatora"
+                },
+                "heating_ventilation_air_conditioning_air_conditioner_option_setpoint_temperature": {
+                    "description": "Defini\u0161e ciljnu temperaturu koju \u0107e klima ure\u0111aj odr\u017eavati.",
+                    "name": "Zadata temperatura"
+                },
+                "laundry_care_common_option_silent_mode": {
+                    "description": "Defini\u0161e da li je ne\u010dujni re\u017eim aktiviran.",
+                    "name": "Ne\u010dujni re\u017eim"
+                },
+                "laundry_care_common_option_vario_perfect": {
+                    "description": "Odre\u0111uje da li ciklus \u0161tedi energiju (Eco Perfect) ili vreme (Speed Perfect).",
+                    "name": "Fleksibilno optimizovanje pranja (VarioPerfect)"
+                },
+                "laundry_care_dryer_option_drying_target": {
+                    "description": "Opisuje cilj su\u0161enja za program su\u0161ilice.",
+                    "name": "Cilj su\u0161enja"
+                },
+                "laundry_care_washer_option_i_dos_1_active": {
+                    "description": "Odre\u0111uje da li je doziranje deterd\u017eenta aktivirano ili deaktivirano. (i-Dos sadr\u017eaj 1)",
+                    "name": "i-Dos 1 Aktivan"
+                },
+                "laundry_care_washer_option_i_dos_2_active": {
+                    "description": "Odre\u0111uje da li je doziranje deterd\u017eenta aktivirano ili deaktivirano. (i-Dos sadr\u017eaj 2)",
+                    "name": "i-Dos 2 Aktivan"
+                },
+                "laundry_care_washer_option_intensive_plus": {
+                    "description": "Odre\u0111uje da li je aktivirano intenzivno pranje za veoma zaprljan ve\u0161.",
+                    "name": "Intenzivno +"
+                },
+                "laundry_care_washer_option_less_ironing": {
+                    "description": "Odre\u0111uje da li se ve\u0161 pere ne\u017enije kako bi se smanjilo gu\u017evanje i olak\u0161alo peglanje.",
+                    "name": "Lako peglanje"
+                },
+                "laundry_care_washer_option_mini_load": {
+                    "description": "Odre\u0111uje da li je opcija za malu koli\u010dinu ve\u0161a aktivirana.",
+                    "name": "Mini punjenje"
+                },
+                "laundry_care_washer_option_prewash": {
+                    "description": "Defini\u0161e da li je dodatni ciklus predpranja dodat programu.",
+                    "name": "Predpranje"
+                },
+                "laundry_care_washer_option_rinse_hold": {
+                    "description": "Odre\u0111uje da li je opcija zaustavljanja ispiranja aktivirana.",
+                    "name": "Zadr\u017eavanje ispiranja"
+                },
+                "laundry_care_washer_option_rinse_plus": {
+                    "description": "Odre\u0111uje da li se programu dodaje dodatni ciklus ispiranja.",
+                    "name": "Dodatno ispiranje"
+                },
+                "laundry_care_washer_option_soak": {
+                    "description": "Odre\u0111uje da li je natapanje ve\u0161a aktivirano.",
+                    "name": "Natapanje"
+                },
+                "laundry_care_washer_option_spin_speed": {
+                    "description": "Odre\u0111uje brzinu centrifuge u programu pranja.",
+                    "name": "Brzina centrifuge"
+                },
+                "laundry_care_washer_option_stains": {
+                    "description": "Odre\u0111uje vrstu mrlja koje treba ukloniti.",
+                    "name": "Automatsko uklanjanje mrlja"
+                },
+                "laundry_care_washer_option_temperature": {
+                    "description": "Odre\u0111uje temperaturu programa pranja.",
+                    "name": "Temperatura"
+                },
+                "laundry_care_washer_option_water_plus": {
+                    "description": "Defini\u0161e da li je opcija voda plus aktivirana.",
+                    "name": "Voda +"
+                },
+                "program": {
+                    "description": "Program za odabir",
+                    "name": "Program"
+                }
+            },
+            "name": "Podesi program i opcije",
+            "sections": {
+                "air_conditioner_options": {
+                    "description": "Specifi\u010dna pode\u0161avanja za klima ure\u0111aje.",
+                    "name": "Opcije klima ure\u0111aja"
+                },
+                "cleaning_robot_options": {
+                    "description": "Opcije za robote za \u010di\u0161\u0107enje",
+                    "name": "Opcije robota za \u010di\u0161\u0107enje"
+                },
+                "coffee_maker_options": {
+                    "description": "Opcije za aparate za kafu.",
+                    "name": "Opcije aparata za kafu"
+                },
+                "dish_washer_options": {
+                    "description": "Opcije za ma\u0161ine za pranje sudova.",
+                    "name": "Opcije ma\u0161ine za pranje sudova"
+                },
+                "dryer_options": {
+                    "description": "Opcije za su\u0161ilice (i ma\u0161ine za pranje i su\u0161enje).",
+                    "name": "Opcije su\u0161ilice"
+                },
+                "hood_options": {
+                    "description": "Opcije aspiratora",
+                    "name": "Opcije aspiratora"
+                },
+                "oven_options": {
+                    "description": "Opcije za rerne.",
+                    "name": "Opcije rerne"
+                },
+                "warming_drawer_options": {
+                    "description": "Opcije fioke za odr\u017eavanje toplote.",
+                    "name": "Opcije fioke za odr\u017eavanje toplote"
+                },
+                "washer_options": {
+                    "description": "Opcije za ma\u0161ine za pranje ve\u0161a (i kombinovane ma\u0161ine za pranje i su\u0161enje).",
+                    "name": "Opcije pranja"
+                }
+            }
+        },
+        "start_selected_program": {
+            "description": "Pokre\u0107e ve\u0107 odabrani program. Mo\u017eete a\u017eurirati opcije samo za aktivaciju da biste pokrenuli program sa njima ili ih izmeniti na programu koji je ve\u0107 aktivan sa odlo\u017eenom aktivacijom.",
+            "fields": {
+                "b_s_h_common_option_finish_in_relative": {
+                    "description": "Odre\u0111uje kada program treba da se zavr\u0161i, izra\u017eeno u sekundama.",
+                    "name": "Relativni zavr\u0161etak"
+                },
+                "b_s_h_common_option_start_in_relative": {
+                    "description": "Odre\u0111uje za koliko vremena program treba da se pokrene.",
+                    "name": "Relativno pokretanje"
+                },
+                "device_id": {
+                    "description": "ID ure\u0111aja.",
+                    "name": "ID ure\u0111aja"
+                }
+            },
+            "name": "Pokreni izabrani program"
+        }
+    }
+}

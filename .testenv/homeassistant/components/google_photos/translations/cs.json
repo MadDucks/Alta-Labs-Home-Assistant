@@ -1,0 +1,86 @@
+{
+    "application_credentials": {
+        "description": "Podle [pokyn\u016f]({more_info_url}) na [obrazovce souhlasu s OAuth]({oauth_consent_url}) a umo\u017en\u011bte Home Assistantovi p\u0159\u00edstup k Fotk\u00e1m Google. Mus\u00edte tak\u00e9 vytvo\u0159it pov\u011b\u0159en\u00ed aplikace spojen\u00e9 s va\u0161\u00edm \u00fa\u010dtem:\n1. P\u0159ejd\u011bte na str\u00e1nku [Pov\u011b\u0159en\u00ed]({oauth_creds_url}) a klepn\u011bte na tla\u010d\u00edtko **Create Credentials**.\n2. V rozev\u00edrac\u00edm seznamu vyberte **OAuth client ID**.\n3. Jako typ aplikace vyberte **Web application**."
+    },
+    "config": {
+        "abort": {
+            "access_not_configured": "Nelze z\u00edskat p\u0159\u00edstup ke Google API:\n\n{message}",
+            "already_configured": "\u00da\u010det je ji\u017e nastaven",
+            "missing_configuration": "Komponenta nen\u00ed nastavena. Postupujte podle dokumentace.",
+            "unknown": "Neo\u010dek\u00e1van\u00e1 chyba",
+            "wrong_account": "\u0160patn\u00fd \u00fa\u010det: Ov\u011b\u0159te se pomoc\u00ed spr\u00e1vn\u00e9ho \u00fa\u010dtu."
+        },
+        "create_entry": {
+            "default": "\u00dasp\u011b\u0161n\u011b ov\u011b\u0159eno"
+        },
+        "step": {
+            "auth": {
+                "title": "Propojit \u00fa\u010det Google"
+            },
+            "pick_implementation": {
+                "data": {
+                    "implementation": "P\u0159ihla\u0161ovac\u00ed \u00fadaje aplikace"
+                },
+                "data_description": {
+                    "implementation": "P\u0159ihla\u0161ovac\u00ed \u00fadaje, kter\u00e9 chcete pou\u017e\u00edt k ov\u011b\u0159en\u00ed."
+                },
+                "title": "Vybrat metodu ov\u011b\u0159en\u00ed"
+            },
+            "reauth_confirm": {
+                "description": "Integrace Fotek Google pot\u0159ebuje znovu ov\u011b\u0159it v\u00e1\u0161 \u00fa\u010det",
+                "title": "Platnost ov\u011b\u0159en\u00ed pro {name} vypr\u0161ela"
+            }
+        }
+    },
+    "exceptions": {
+        "albums_failed": {
+            "message": "Nelze na\u010d\u00edst alba z rozhran\u00ed Google Photos API"
+        },
+        "api_error": {
+            "message": "API Fotek Google odpov\u011bd\u011blo chybou: {message}"
+        },
+        "create_album_error": {
+            "message": "Nepoda\u0159ilo se vytvo\u0159it album: {message}"
+        },
+        "file_too_large": {
+            "message": "\"{filename}\" je p\u0159\u00edli\u0161 velk\u00fd ({size} > {limit})"
+        },
+        "filename_does_not_exist": {
+            "message": "\"{filename}\" neexistuje"
+        },
+        "filename_is_not_image": {
+            "message": "\"{filename}\" nen\u00ed obr\u00e1zek"
+        },
+        "missing_upload_permission": {
+            "message": "Home Assistant nedostal povolen\u00ed k nahr\u00e1v\u00e1n\u00ed do Fotek Google"
+        },
+        "no_access_to_path": {
+            "message": "Nelze \u010d\u00edst {filename}, \u017e\u00e1dn\u00fd p\u0159\u00edstup k cest\u011b; v souboru \"configuration.yaml\" m\u016f\u017ee b\u00fdt nutn\u00e9 upravit soubor \"allowlist_external_dirs\""
+        },
+        "upload_error": {
+            "message": "Nepoda\u0159ilo se nahr\u00e1t obsah: {message}"
+        }
+    },
+    "services": {
+        "upload": {
+            "description": "Nahr\u00e1t obr\u00e1zky nebo videa do Fotek Google.",
+            "fields": {
+                "album": {
+                    "description": "N\u00e1zev alba, kter\u00e9 je c\u00edlem pro nahran\u00fd obsah.",
+                    "example": "Rodinn\u00e9 fotky",
+                    "name": "Album"
+                },
+                "config_entry_id": {
+                    "description": "ID integrace Fotek Google.",
+                    "name": "ID integrace"
+                },
+                "filename": {
+                    "description": "Cesta k obr\u00e1zku nebo videu, kter\u00e9 chcete nahr\u00e1t.",
+                    "example": "{example_image_path}",
+                    "name": "N\u00e1zev souboru"
+                }
+            },
+            "name": "Nahr\u00e1t m\u00e9dia do Fotek Google"
+        }
+    }
+}

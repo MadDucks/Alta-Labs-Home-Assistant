@@ -1,0 +1,64 @@
+{
+    "config": {
+        "abort": {
+            "reconfigure_successful": "**Yeniden yap\u0131land\u0131rma ba\u015far\u0131l\u0131** \n \n [IFTTT webhook uygulamas\u0131]( ) i\u00e7indeki \"Web iste\u011fi olu\u015ftur\" eylemine gidin.{applet_url}) ve webhook'u a\u015fa\u011f\u0131daki ayarlarla g\u00fcncelleyin: \n \n - URL: `{webhook_url}` \n - Y\u00f6ntem: POST \n - \u0130\u00e7erik T\u00fcr\u00fc: application/json \n \n [Belgelere] bak\u0131n.{docs_url}Gelen verileri i\u015flemek i\u00e7in otomasyonlar\u0131n nas\u0131l yap\u0131land\u0131r\u0131laca\u011f\u0131na dair bilgiler.",
+            "webhook_not_internet_accessible": "Webhook mesajlar\u0131n\u0131 alabilmek i\u00e7in Home Assistant \u00f6rne\u011finize internetten eri\u015filebilmelidir."
+        },
+        "create_entry": {
+            "default": "Home Assistant'a etkinlik g\u00f6ndermek i\u00e7in [IFTTT webhook applet]( uygulamas\u0131ndaki \"Web iste\u011fi olu\u015ftur\" eylemini kullanman\u0131z gerekecektir.{applet_url}). \n \n L\u00fctfen a\u015fa\u011f\u0131daki bilgileri doldurun: \n \n - URL: `{webhook_url}` \n - Y\u00f6ntem: POST \n - \u0130\u00e7erik T\u00fcr\u00fc: application/json \n \n [Belgelere] bak\u0131n.{docs_url}Gelen verileri i\u015flemek i\u00e7in otomasyonlar\u0131n nas\u0131l yap\u0131land\u0131r\u0131laca\u011f\u0131na dair bilgiler."
+        },
+        "step": {
+            "reconfigure": {
+                "description": "IFTTT'yi yeniden yap\u0131land\u0131rmak istedi\u011finizden emin misiniz?",
+                "title": "IFTTT webhook uygulamas\u0131n\u0131 yeniden yap\u0131land\u0131r\u0131n"
+            },
+            "user": {
+                "description": "IFTTT'yi kurmak istedi\u011finizden emin misiniz?",
+                "title": "IFTTT webhook uygulamas\u0131n\u0131 kurun."
+            }
+        }
+    },
+    "exceptions": {
+        "trigger_failed": {
+            "message": "IFTTT webhook'unu tetikleme ba\u015far\u0131s\u0131z oldu."
+        }
+    },
+    "services": {
+        "push_alarm_state": {
+            "description": "Alarm durumunu belirtilen de\u011fere g\u00fcnceller.",
+            "fields": {
+                "entity_id": {
+                    "description": "Durumu g\u00fcncellenmesi gereken alarm kontrol panelinin ad\u0131.",
+                    "name": "Varl\u0131k Kimli\u011fi"
+                },
+                "state": {
+                    "description": "Alarm kontrol panelinin ayarlanmas\u0131 gereken durum.",
+                    "name": "Durum"
+                }
+            },
+            "name": "Push alarm durumu"
+        },
+        "trigger": {
+            "description": "Yap\u0131land\u0131r\u0131lm\u0131\u015f IFTTT webhook'unu tetikler.",
+            "fields": {
+                "event": {
+                    "description": "G\u00f6nderilecek olay\u0131n ad\u0131.",
+                    "name": "Olay"
+                },
+                "value1": {
+                    "description": "Olay arac\u0131l\u0131\u011f\u0131yla veri g\u00f6ndermek i\u00e7in genel alan.",
+                    "name": "De\u011fer 1"
+                },
+                "value2": {
+                    "description": "Olay arac\u0131l\u0131\u011f\u0131yla veri g\u00f6ndermek i\u00e7in genel alan.",
+                    "name": "De\u011fer 2"
+                },
+                "value3": {
+                    "description": "Olay arac\u0131l\u0131\u011f\u0131yla veri g\u00f6ndermek i\u00e7in genel alan.",
+                    "name": "De\u011fer 3"
+                }
+            },
+            "name": "Tetikle"
+        }
+    }
+}

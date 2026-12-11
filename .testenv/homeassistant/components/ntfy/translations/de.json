@@ -1,0 +1,490 @@
+{
+    "common": {
+        "add_topic_description": "Richte ein Thema f\u00fcr Benachrichtigungen ein.",
+        "sequence_id": "Sequenz-ID",
+        "topic": "Thema"
+    },
+    "config": {
+        "abort": {
+            "account_mismatch": "Das angegebene Access-Token geh\u00f6rt zum Konto {wrong_username}. Bitte authentifiziere dich erneut mit dem Konto **{username}**",
+            "already_configured": "Dienst ist bereits konfiguriert"
+        },
+        "error": {
+            "cannot_connect": "Verbindung fehlgeschlagen",
+            "invalid_auth": "Ung\u00fcltige Authentifizierung",
+            "unknown": "Unerwarteter Fehler"
+        },
+        "step": {
+            "reauth_confirm": {
+                "data": {
+                    "password": "Passwort",
+                    "token": "Zugriffstoken"
+                },
+                "data_description": {
+                    "password": "Gib das Passwort ein, das zum oben genannten Benutzernamen geh\u00f6rt, um automatisch ein Access-Token zu erstellen",
+                    "token": "Gib ein neues Access-Token ein. Um ein neues Access-Token zu erstellen, navigiere zu Konto \u2192 Access-Token und w\u00e4hle \u201eAccess-Token erstellen\u201c."
+                },
+                "description": "Das Access-Token f\u00fcr **{username}** ist ung\u00fcltig. Um dich erneut beim ntfy-Dienst zu authentifizieren, kannst du dich entweder mit deinem Passwort anmelden (ein neues Access-Token wird automatisch erstellt) oder direkt ein g\u00fcltiges Access-Token angeben.",
+                "title": "Erneute Authentifizierung mit ntfy ({name})"
+            },
+            "reconfigure": {
+                "data": {
+                    "password": "Passwort",
+                    "token": "Zugriffstoken",
+                    "username": "Benutzername"
+                },
+                "data_description": {
+                    "password": "Gib das Passwort ein, das zum angegebenen Benutzernamen zur Authentifizierung geh\u00f6rt",
+                    "token": "Gib ein neues oder vorhandenes Access-Token ein. Um ein neues Access-Token zu erstellen, navigiere zu Konto \u2192 Access-Token und w\u00e4hle \u201eAccess-Token erstellen\u201c.",
+                    "username": "Gib den Benutzernamen ein, der zur Authentifizierung bei gesch\u00fctzten ntfy-Themen erforderlich ist"
+                },
+                "description": "Du kannst dich entweder mit deinem **ntfy**-Benutzernamen und -Passwort anmelden, und Home Assistant erstellt automatisch ein Access-Token zur Authentifizierung mit **ntfy**, oder du kannst ein Access-Token direkt angeben",
+                "title": "Konfiguration f\u00fcr {name}"
+            },
+            "reconfigure_user": {
+                "data": {
+                    "password": "Passwort",
+                    "token": "Zugriffstoken"
+                },
+                "data_description": {
+                    "password": "Gib das Passwort ein, das zum oben genannten Benutzernamen geh\u00f6rt, um automatisch ein Access-Token zu erstellen",
+                    "token": "Gib ein neues oder vorhandenes Access-Token ein. Um ein neues Access-Token zu erstellen, navigiere zu Konto \u2192 Access-Token und w\u00e4hle \u201eAccess-Token erstellen\u201c."
+                },
+                "description": "Gib unten das Passwort f\u00fcr **{username}** ein. Home Assistant erstellt dann automatisch ein neues Access-Token zur Authentifizierung mit **ntfy**. Du kannst auch direkt ein g\u00fcltiges Access-Token angeben",
+                "title": "Konfiguration f\u00fcr {name}"
+            },
+            "user": {
+                "data": {
+                    "url": "Dienst-URL",
+                    "verify_ssl": "SSL-Zertifikat \u00fcberpr\u00fcfen"
+                },
+                "data_description": {
+                    "url": "Adresse des ntfy-Dienstes. \u00c4ndere diese, wenn du einen anderen Server verwenden m\u00f6chtest.",
+                    "verify_ssl": "Aktiviere die SSL-Zertifikats\u00fcberpr\u00fcfung f\u00fcr sichere Verbindungen. Deaktiviere diese Option nur, wenn du eine Verbindung zu einer ntfy-Instanz mit einem selbstsignierten Zertifikat herstellst."
+                },
+                "description": "**ntfy** Push-Benachrichtigungsdienst einrichten",
+                "sections": {
+                    "auth": {
+                        "data": {
+                            "password": "Passwort",
+                            "username": "Benutzername"
+                        },
+                        "data_description": {
+                            "password": "Gib das Passwort ein, das zum angegebenen Benutzernamen zur Authentifizierung geh\u00f6rt",
+                            "username": "Gib den Benutzernamen ein, der zur Authentifizierung bei gesch\u00fctzten ntfy-Themen erforderlich ist"
+                        },
+                        "description": "Abh\u00e4ngig davon, ob der Server Zugriffskontrolle unterst\u00fctzt, k\u00f6nnen einige Themen lese-/schreibgesch\u00fctzt sein, sodass nur Benutzer mit den richtigen Anmeldedaten sie abonnieren oder ver\u00f6ffentlichen k\u00f6nnen. Zum Ver\u00f6ffentlichen/Abonnieren gesch\u00fctzter Themen kannst du einen Benutzernamen und ein Passwort angeben. Home Assistant generiert automatisch ein Access-Token zur Authentifizierung mit ntfy.",
+                        "name": "Authentifizierung"
+                    }
+                }
+            }
+        }
+    },
+    "config_subentries": {
+        "topic": {
+            "abort": {
+                "already_configured": "Thema ist bereits konfiguriert"
+            },
+            "entry_type": "Thema",
+            "error": {
+                "cannot_connect": "Verbindung fehlgeschlagen",
+                "invalid_topic": "Ung\u00fcltiges Thema. Nur Buchstaben, Zahlen, Unterstriche und Bindestriche sind zul\u00e4ssig.",
+                "publish_forbidden": "Das Ver\u00f6ffentlichen unter diesem Thema ist verboten",
+                "unknown": "Unerwarteter Fehler"
+            },
+            "initiate_flow": {
+                "user": "Thema hinzuf\u00fcgen"
+            },
+            "step": {
+                "add_topic": {
+                    "data": {
+                        "name": "Anzeigename",
+                        "topic": "Thema"
+                    },
+                    "data_description": {
+                        "name": "Lege einen alternativen Namen fest, der anstelle des Themennamens angezeigt werden soll. So k\u00f6nnen Themen mit komplexen oder schwer lesbaren Namen leichter identifiziert werden.",
+                        "topic": "Gib den Namen des Themas ein, das du f\u00fcr Benachrichtigungen verwenden m\u00f6chtest. Themen sind m\u00f6glicherweise nicht passwortgesch\u00fctzt. W\u00e4hle daher einen Namen, der nicht leicht zu erraten ist."
+                    },
+                    "description": "Richte ein Thema f\u00fcr Benachrichtigungen ein.",
+                    "sections": {
+                        "filter": {
+                            "data": {
+                                "filter_message": "Nach Nachrichteninhalt filtern",
+                                "filter_priority": "Nach Priorit\u00e4t filtern",
+                                "filter_tags": "Nach Tags filtern",
+                                "filter_title": "Nach Titel filtern"
+                            },
+                            "data_description": {
+                                "filter_message": "Nachrichten einschlie\u00dfen, deren Inhalt genau mit dem angegebenen Text \u00fcbereinstimmt",
+                                "filter_priority": "Nachrichten einschlie\u00dfen, die einer der ausgew\u00e4hlten Priorit\u00e4tsstufen entsprechen. Wenn keine Priorit\u00e4t ausgew\u00e4hlt ist, werden standardm\u00e4\u00dfig alle Nachrichten eingeschlossen.",
+                                "filter_tags": "Nur Nachrichten einschlie\u00dfen, die alle ausgew\u00e4hlten Tags enthalten",
+                                "filter_title": "Nachrichten einschlie\u00dfen, deren Titel genau dem angegebenen Text entspricht"
+                            },
+                            "description": "Filter anwenden, um die empfangenen Nachrichten einzugrenzen, wenn Home Assistant das Thema abonniert. Filter gelten nur f\u00fcr die Ereignis-Entit\u00e4t.",
+                            "name": "Nachrichtenfilter (optional)"
+                        }
+                    },
+                    "title": "Thema"
+                },
+                "reconfigure": {
+                    "data": {
+                        "filter_message": "Nach Nachrichteninhalt filtern",
+                        "filter_priority": "Nach Priorit\u00e4t filtern",
+                        "filter_tags": "Nach Tags filtern",
+                        "filter_title": "Nach Titel filtern"
+                    },
+                    "data_description": {
+                        "filter_message": "Nachrichten einschlie\u00dfen, deren Inhalt genau mit dem angegebenen Text \u00fcbereinstimmt",
+                        "filter_priority": "Nachrichten einschlie\u00dfen, die einer der ausgew\u00e4hlten Priorit\u00e4tsstufen entsprechen. Wenn keine Priorit\u00e4t ausgew\u00e4hlt ist, werden standardm\u00e4\u00dfig alle Nachrichten eingeschlossen.",
+                        "filter_tags": "Nur Nachrichten einschlie\u00dfen, die alle ausgew\u00e4hlten Tags enthalten",
+                        "filter_title": "Nachrichten einschlie\u00dfen, deren Titel genau dem angegebenen Text entspricht"
+                    },
+                    "description": "Filter anwenden, um die empfangenen Nachrichten einzugrenzen, wenn Home Assistant das Thema abonniert. Filter gelten nur f\u00fcr die Ereignis-Entit\u00e4t.",
+                    "title": "Nachrichtenfilter f\u00fcr {topic}"
+                },
+                "user": {
+                    "description": "Richte ein Thema f\u00fcr Benachrichtigungen ein.",
+                    "menu_options": {
+                        "add_topic": "Thema eingeben",
+                        "generate_topic": "Themennamen generieren"
+                    },
+                    "title": "Thema"
+                }
+            }
+        }
+    },
+    "entity": {
+        "event": {
+            "subscribe": {
+                "state_attributes": {
+                    "actions": {
+                        "name": "Aktionen"
+                    },
+                    "attachment": {
+                        "name": "Anhang"
+                    },
+                    "click": {
+                        "name": "Klick"
+                    },
+                    "event_type": {
+                        "state": {
+                            "triggered": "Ausgel\u00f6st"
+                        }
+                    },
+                    "expires": {
+                        "name": "L\u00e4uft ab"
+                    },
+                    "icon": {
+                        "name": "Icon"
+                    },
+                    "message": {
+                        "name": "Nachricht"
+                    },
+                    "priority": {
+                        "name": "Priorit\u00e4t"
+                    },
+                    "sequence_id": {
+                        "name": "Sequenz-ID"
+                    },
+                    "tags": {
+                        "name": "Tags"
+                    },
+                    "time": {
+                        "name": "Zeit"
+                    },
+                    "title": {
+                        "name": "Titel"
+                    },
+                    "topic": {
+                        "name": "Thema"
+                    }
+                }
+            }
+        },
+        "sensor": {
+            "attachment_bandwidth": {
+                "name": "Bandbreitenlimit f\u00fcr Anh\u00e4nge"
+            },
+            "attachment_expiry_duration": {
+                "name": "Ablaufdauer f\u00fcr Anh\u00e4nge"
+            },
+            "attachment_file_size": {
+                "name": "Gr\u00f6\u00dfenlimit f\u00fcr Anh\u00e4nge"
+            },
+            "attachment_total_size": {
+                "name": "Speicherplatz f\u00fcr Anh\u00e4nge"
+            },
+            "attachment_total_size_limit": {
+                "name": "Speicherplatzlimit f\u00fcr Anh\u00e4nge"
+            },
+            "attachment_total_size_remaining": {
+                "name": "Verbleibender Speicherplatz f\u00fcr Anh\u00e4nge"
+            },
+            "calls": {
+                "name": "Get\u00e4tigte Telefonanrufe",
+                "unit_of_measurement": "Anrufe"
+            },
+            "calls_limit": {
+                "name": "Nutzungslimit f\u00fcr Telefonanrufe",
+                "unit_of_measurement": "Anrufe"
+            },
+            "calls_remaining": {
+                "name": "Verbleibende Telefonanrufe",
+                "unit_of_measurement": "Anrufe"
+            },
+            "emails": {
+                "name": "Gesendete E-Mails",
+                "unit_of_measurement": "E-Mails"
+            },
+            "emails_limit": {
+                "name": "Nutzungslimit f\u00fcr E-Mails",
+                "unit_of_measurement": "E-Mails"
+            },
+            "emails_remaining": {
+                "name": "Verbleibende E-Mails",
+                "unit_of_measurement": "E-Mails"
+            },
+            "messages": {
+                "name": "Ver\u00f6ffentlichte Nachrichten",
+                "unit_of_measurement": "Nachrichten"
+            },
+            "messages_expiry_duration": {
+                "name": "Ablaufdauer f\u00fcr Nachrichten"
+            },
+            "messages_limit": {
+                "name": "Nutzungslimit f\u00fcr Nachrichten",
+                "unit_of_measurement": "Nachrichten"
+            },
+            "messages_remaining": {
+                "name": "Verbleibende Nachrichten",
+                "unit_of_measurement": "Nachrichten"
+            },
+            "reservations": {
+                "name": "Reservierte Themen",
+                "unit_of_measurement": "Themen"
+            },
+            "reservations_limit": {
+                "name": "Limit f\u00fcr reservierte Themen",
+                "unit_of_measurement": "Themen"
+            },
+            "reservations_remaining": {
+                "name": "Verbleibende reservierte Themen",
+                "unit_of_measurement": "Themen"
+            },
+            "tier": {
+                "name": "Abonnement-Stufe",
+                "state": {
+                    "business": "Business",
+                    "free": "Kostenlos",
+                    "pro": "Pro",
+                    "supporter": "Unterst\u00fctzer"
+                }
+            }
+        },
+        "update": {
+            "update": {
+                "name": "ntfy-Version"
+            }
+        }
+    },
+    "exceptions": {
+        "authentication_error": {
+            "message": "Die Authentifizierung beim ntfy-Dienst ist fehlgeschlagen. Bitte \u00fcberpr\u00fcfe deine Anmeldedaten"
+        },
+        "clear_failed": {
+            "message": "Benachrichtigung konnte nicht verworfen werden"
+        },
+        "connection_error": {
+            "message": "Aufgrund eines Verbindungsfehlers konnte keine Verbindung zum ntfy-Dienst hergestellt werden."
+        },
+        "delay_no_call": {
+            "message": "Verz\u00f6gerte Anruf-Benachrichtigungen werden nicht unterst\u00fctzt"
+        },
+        "delay_no_email": {
+            "message": "Verz\u00f6gerte E-Mail-Benachrichtigungen werden nicht unterst\u00fctzt"
+        },
+        "delete_failed": {
+            "message": "Benachrichtigung konnte nicht gel\u00f6scht werden"
+        },
+        "entity_not_found": {
+            "message": "Die ausgew\u00e4hlte ntfy-Entit\u00e4t konnte nicht gefunden werden."
+        },
+        "entry_not_loaded": {
+            "message": "Der ausgew\u00e4hlte ntfy-Dienst ist derzeit nicht geladen oder in Home Assistant deaktiviert."
+        },
+        "media_source_not_supported": {
+            "message": "Medienquelle wird derzeit nicht unterst\u00fctzt"
+        },
+        "publish_failed_exception": {
+            "message": "Aufgrund eines Verbindungsfehlers konnte die Benachrichtigung nicht ver\u00f6ffentlicht werden."
+        },
+        "publish_failed_request_error": {
+            "message": "Benachrichtigung konnte nicht ver\u00f6ffentlicht werden: {error_msg}"
+        },
+        "server_error": {
+            "message": "Aufgrund eines Serverfehlers konnte keine Verbindung zum ntfy-Dienst hergestellt werden: {error_msg}"
+        },
+        "timeout_error": {
+            "message": "Aufgrund einer Zeit\u00fcberschreitung konnte keine Verbindung zum ntfy-Dienst hergestellt werden."
+        },
+        "update_check_failed": {
+            "message": "Suche nach neuestem ntfy-Update fehlgeschlagen"
+        }
+    },
+    "issues": {
+        "topic_protected": {
+            "fix_flow": {
+                "step": {
+                    "confirm": {
+                        "description": "Das Thema **{topic}** ist gesch\u00fctzt und erfordert zum Abonnieren eine Authentifizierung.\n \nDu hast zwei M\u00f6glichkeiten, dieses Problem zu beheben: \n\n1. **Konfiguriere die ntfy-Integration neu** \nF\u00fcge einen Benutzernamen plus Passwort hinzu, der zum Zugriff auf dieses Thema berechtigt ist.\n\n2. **Deaktiviere die Ereignis-Entit\u00e4t** \nDadurch wird verhindert, dass Home Assistant das Thema abonniert. \nW\u00e4hle **OK**, um die Entit\u00e4t zu deaktivieren.",
+                        "title": "Thema \u201e{topic}\u201c ist gesch\u00fctzt"
+                    }
+                }
+            },
+            "title": "Abonnieren fehlgeschlagen: Thema \u201e{topic}\u201c ist gesch\u00fctzt"
+        }
+    },
+    "selector": {
+        "actions": {
+            "fields": {
+                "action": {
+                    "description": "W\u00e4hle den Typ der Aktion aus, der der Benachrichtigung hinzugef\u00fcgt werden soll.",
+                    "name": "Aktionstyp"
+                },
+                "body": {
+                    "description": "Der Textk\u00f6rper der HTTP-Anfrage f\u00fcr `http`-Aktionen.",
+                    "name": "HTTP-Body"
+                },
+                "clear": {
+                    "description": "Benachrichtigung nach Tippen auf den Aktionsknopf l\u00f6schen",
+                    "name": "Benachrichtigung l\u00f6schen"
+                },
+                "extras": {
+                    "description": "Extras, die als Schl\u00fcssel-Wert-Paare f\u00fcr 'broadcast'-Aktionen in den Intent aufzunehmen sind",
+                    "name": "Intent-Extras"
+                },
+                "headers": {
+                    "description": "Zus\u00e4tzliche HTTP-Kopfzeilen als Schl\u00fcssel-Wert-Paare f\u00fcr 'http'-Aktionen",
+                    "name": "HTTP-Header"
+                },
+                "intent": {
+                    "description": "Android-Intent zum Senden, wenn die 'broadcast'-Aktion ausgel\u00f6st wird",
+                    "name": "Intent"
+                },
+                "label": {
+                    "description": "Beschriftung des Aktionsknopfs",
+                    "name": "Label"
+                },
+                "method": {
+                    "description": "HTTP-Methode, die f\u00fcr die 'http'-Aktion verwendet werden soll",
+                    "name": "HTTP-Methode"
+                },
+                "url": {
+                    "description": "URL, die f\u00fcr die 'view'-Aktion ge\u00f6ffnet oder f\u00fcr die 'http'-Aktion angefordert werden soll",
+                    "name": "URL"
+                },
+                "value": {
+                    "description": "Wert, der in die Zwischenablage kopiert werden soll, wenn die 'copy'-Aktion ausgel\u00f6st wird",
+                    "name": "Wert"
+                }
+            }
+        },
+        "priority": {
+            "options": {
+                "1": "Minimum",
+                "2": "Niedrig",
+                "3": "Standard",
+                "4": "Hoch",
+                "5": "Maximum"
+            }
+        }
+    },
+    "services": {
+        "clear": {
+            "description": "Verwirft eine zuvor gesendete Nachricht aus einem ntfy-Thema, indem es sie als gelesen markiert.",
+            "fields": {
+                "sequence_id": {
+                    "description": "Die Nachrichten-ID oder Sequenz-ID der zu verwerfenden Benachrichtigung.",
+                    "name": "Sequenz-ID"
+                }
+            },
+            "name": "Benachrichtigung verwerfen"
+        },
+        "delete": {
+            "description": "L\u00f6scht eine Nachricht aus einem ntfy-Thema.",
+            "fields": {
+                "sequence_id": {
+                    "description": "Die Nachrichten-ID oder Sequenz-ID der zu l\u00f6schenden Benachrichtigung.",
+                    "name": "Sequenz-ID"
+                }
+            },
+            "name": "Benachrichtigung l\u00f6schen"
+        },
+        "publish": {
+            "description": "Ver\u00f6ffentlicht eine Benachrichtigungsmeldung in einem ntfy-Thema.",
+            "fields": {
+                "actions": {
+                    "description": "Unterhalb der Benachrichtigung k\u00f6nnen bis zu drei Aktionen (`view`, `broadcast`, `http` oder `copy`) als Kn\u00f6pfe hinzugef\u00fcgt werden. Die Aktionen werden ausgef\u00fchrt, wenn der entsprechende Knopf angetippt oder angeklickt wird.",
+                    "name": "Aktionskn\u00f6pfe"
+                },
+                "attach": {
+                    "description": "Bilder oder andere Dateien per URL anh\u00e4ngen.",
+                    "name": "Anhang-URL"
+                },
+                "attach_file": {
+                    "description": "Bilder oder andere Dateien anh\u00e4ngen, indem diese von einer lokalen Datei, Kamera, Text-zu-Sprache-Funktion oder Bildquelle hochgeladen werden. Bei Auswahl einer Kamera-Entit\u00e4t wird ein Schnappschuss der aktuellen Ansicht aufgenommen und an die Benachrichtigung angeh\u00e4ngt.",
+                    "name": "Lokale Datei anh\u00e4ngen"
+                },
+                "call": {
+                    "description": "Telefonnummer zum Anrufen und Vorlesen der Nachricht per Text-zu-Sprache. Erfordert ntfy Pro und vorherige Telefonnummer-Verifizierung.",
+                    "name": "Telefonanruf"
+                },
+                "click": {
+                    "description": "URL, die ge\u00f6ffnet wird, wenn die Benachrichtigung angeklickt wird.",
+                    "name": "Klick-URL"
+                },
+                "delay": {
+                    "description": "Eine Verz\u00f6gerung f\u00fcr die Nachrichten\u00fcbermittlung festlegen. Die minimale Verz\u00f6gerung betr\u00e4gt 10 Sekunden, die maximale 3 Tage.",
+                    "name": "\u00dcbermittlung verz\u00f6gern"
+                },
+                "email": {
+                    "description": "Adresse, an die die Benachrichtigung weitergeleitet werden soll, z. B. mail@example.com",
+                    "name": "Weiterleitungs-E-Mail"
+                },
+                "filename": {
+                    "description": "Angabe eines benutzerdefinierten Dateinamens f\u00fcr den Anhang, einschlie\u00dflich der Dateiendung (z.B. anhang.jpg). Falls kein Dateiname angegeben wird, wird der urspr\u00fcngliche Dateiname verwendet.",
+                    "name": "Dateiname des Anhangs"
+                },
+                "icon": {
+                    "description": "Ein Icon hinzuf\u00fcgen, das neben dem Text der Benachrichtigung angezeigt wird. Es werden nur JPEG- und PNG-Bilder unterst\u00fctzt.",
+                    "name": "Icon-URL"
+                },
+                "markdown": {
+                    "description": "Markdown-Formatierung f\u00fcr den Nachrichtentext aktivieren. Weitere Informationen zur Syntax finden sich in der [Markdown-Anleitung]({markdown_guide_url}).",
+                    "name": "Als Markdown formatieren"
+                },
+                "message": {
+                    "description": "Deine Benachrichtigungsmeldung.",
+                    "name": "Meldung"
+                },
+                "priority": {
+                    "description": "Alle Nachrichten haben eine Priorit\u00e4t, die festlegt, wie dringend dein Telefon dich benachrichtigt, abh\u00e4ngig von den konfigurierten Vibrationsmustern, Benachrichtigungst\u00f6nen und der Sichtbarkeit in der Benachrichtigungsleiste oder im Pop-over.",
+                    "name": "Nachrichtenpriorit\u00e4t"
+                },
+                "sequence_id": {
+                    "description": "Gib eine Nachricht- oder eine Sequenz-ID ein, um eine bestehende Benachrichtigung zu aktualisieren, oder vergib eine Sequenz-ID, auf die du sp\u00e4ter beim Aktualisieren, Entfernen (als gelesen markieren und verwerfen) oder L\u00f6schen einer Benachrichtigung Bezug nehmen kannst.",
+                    "name": "Sequenz-ID"
+                },
+                "tags": {
+                    "description": "Der Benachrichtigung Tags oder Emojis hinzuf\u00fcgen. Emojis (mit Shortcodes wie \u201esmile\u201c) werden im Titel oder in der Nachricht der Benachrichtigung angezeigt. Andere Tags werden unterhalb des Benachrichtigungsinhalts angezeigt. Eine Liste der unterst\u00fctzten Emojis findet sich in der [Emoji Shortcode-Referenz]({emoji_reference_url}).",
+                    "name": "Tags/Emojis"
+                },
+                "title": {
+                    "description": "Titel f\u00fcr deine Benachrichtigungsmeldung.",
+                    "name": "Titel"
+                }
+            },
+            "name": "Benachrichtigung ver\u00f6ffentlichen"
+        }
+    }
+}

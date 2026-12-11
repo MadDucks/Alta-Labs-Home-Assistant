@@ -1,0 +1,889 @@
+{
+    "config": {
+        "abort": {
+            "addon_get_discovery_info_failed": "Impossible d'obtenir les informations de d\u00e9couverte de l'application Z-Wave JS.",
+            "addon_info_failed": "Impossible de r\u00e9cup\u00e9rer les informations de l'application Z-Wave JS.",
+            "addon_install_failed": "\u00c9chec de l'installation de l'application Z-Wave JS.",
+            "addon_required": "Le flux de migration Z-Wave n\u00e9cessite que l'int\u00e9gration soit configur\u00e9e \u00e0 l'aide de l'application Z-Wave JS. Si vous utilisez Z-Wave JS UI, veuillez suivre nos [instructions de migration]({zwave_js_ui_migration}).",
+            "addon_set_config_failed": "\u00c9chec de la configuration de l'application Z-Wave JS.",
+            "addon_start_failed": "\u00c9chec du d\u00e9marrage de l'application Z-Wave JS.",
+            "addon_stop_failed": "\u00c9chec de l'arr\u00eat de l'application Z-Wave JS.",
+            "already_configured": "L'appareil est d\u00e9j\u00e0 configur\u00e9",
+            "backup_failed": "\u00c9chec de la sauvegarde du r\u00e9seau.",
+            "cannot_connect": "\u00c9chec de la connexion",
+            "config_entry_not_loaded": "L'entr\u00e9e de configuration Z-Wave n'est pas charg\u00e9e. Veuillez r\u00e9essayer une fois l'entr\u00e9e de configuration charg\u00e9e.",
+            "different_device": "Le p\u00e9riph\u00e9rique USB connect\u00e9 n'est pas le m\u00eame que celui qui \u00e9tait pr\u00e9c\u00e9demment configur\u00e9 pour cette entr\u00e9e de configuration. Veuillez \u00e0 la place cr\u00e9er une nouvelle entr\u00e9e de configuration pour le nouveau p\u00e9riph\u00e9rique.",
+            "discovery_requires_supervisor": "La d\u00e9couverte n\u00e9cessite Home Assistant Supervisor.",
+            "migration_low_sdk_version": "La version du SDK de l'ancien adaptateur est inf\u00e9rieure \u00e0 {ok_sdk_version}. Cela signifie qu'il n'est pas possible de migrer la m\u00e9moire non volatile (NVM) de l'ancien adaptateur vers un autre adaptateur.\n\nConsultez la documentation sur les pages d'assistance du fabricant de l'ancien adaptateur pour savoir s'il est possible de mettre \u00e0 jour le micrologiciel de l'ancien adaptateur vers une version con\u00e7ue avec la version {ok_sdk_version} ou sup\u00e9rieure du SDK.",
+            "migration_successful": "Migration r\u00e9ussie.",
+            "not_hassio": "La d\u00e9couverte ESPHome n\u00e9cessite que Home Assistant configure l'application Z-Wave JS.",
+            "not_zwave_device": "L'appareil d\u00e9couvert n'est pas un appareil Z-Wave.",
+            "not_zwave_js_addon": "L'application d\u00e9couverte n'est pas l'application Z-Wave JS officielle.",
+            "reconfigure_successful": "La reconfiguration a r\u00e9ussi",
+            "reset_failed": "\u00c9chec de la r\u00e9initialisation de l'adaptateur.",
+            "usb_ports_failed": "\u00c9chec de la r\u00e9cup\u00e9ration des appareils USB."
+        },
+        "error": {
+            "addon_start_failed": "\u00c9chec du d\u00e9marrage de l'application Z-Wave JS. V\u00e9rifiez la configuration.",
+            "cannot_connect": "\u00c9chec de la connexion",
+            "invalid_ws_url": "URL websocket non valide",
+            "unknown": "Erreur inattendue"
+        },
+        "flow_title": "{name}",
+        "progress": {
+            "backup_nvm": "Veuillez patienter pendant la fin de la sauvegarde du r\u00e9seau",
+            "install_addon": "L'installation peut prendre quelques minutes",
+            "restore_nvm": "Veuillez patienter pendant la fin de la restauration du r\u00e9seau",
+            "start_addon": "D\u00e9marrage de l'application"
+        },
+        "step": {
+            "choose_serial_port": {
+                "data": {
+                    "socket_path": "Chemin du p\u00e9riph\u00e9rique socket",
+                    "usb_path": "Chemin du p\u00e9riph\u00e9rique USB"
+                },
+                "title": "S\u00e9lectionner votre appareil Z-Wave"
+            },
+            "configure_addon_reconfigure": {
+                "data": {
+                    "lr_s2_access_control_key": "Cl\u00e9 de contr\u00f4le d'acc\u00e8s S2 Long Range",
+                    "lr_s2_authenticated_key": "Cl\u00e9 authentifi\u00e9e S2 Long Range",
+                    "s0_legacy_key": "Cl\u00e9 S0 (h\u00e9rit\u00e9e)",
+                    "s2_access_control_key": "Cl\u00e9 de contr\u00f4le d'acc\u00e8s S2",
+                    "s2_authenticated_key": "Cl\u00e9 authentifi\u00e9e S2",
+                    "s2_unauthenticated_key": "Cl\u00e9 non authentifi\u00e9e S2",
+                    "socket_path": "Chemin du p\u00e9riph\u00e9rique socket",
+                    "usb_path": "Chemin du p\u00e9riph\u00e9rique USB"
+                },
+                "description": "S\u00e9lectionnez votre adaptateur Z-Wave",
+                "title": "Saisir la configuration de l'application Z-Wave JS"
+            },
+            "configure_addon_user": {
+                "data": {
+                    "socket_path": "Chemin du p\u00e9riph\u00e9rique socket",
+                    "usb_path": "Chemin du p\u00e9riph\u00e9rique USB"
+                },
+                "description": "S\u00e9lectionnez votre adaptateur Z-Wave",
+                "title": "Saisir la configuration de l'application Z-Wave JS"
+            },
+            "configure_security_keys": {
+                "data": {
+                    "lr_s2_access_control_key": "Cl\u00e9 de contr\u00f4le d'acc\u00e8s S2 Long Range",
+                    "lr_s2_authenticated_key": "Cl\u00e9 authentifi\u00e9e S2 Long Range",
+                    "s0_legacy_key": "Cl\u00e9 S0 (h\u00e9rit\u00e9e)",
+                    "s2_access_control_key": "Cl\u00e9 de contr\u00f4le d'acc\u00e8s S2",
+                    "s2_authenticated_key": "Cl\u00e9 authentifi\u00e9e S2",
+                    "s2_unauthenticated_key": "Cl\u00e9 non authentifi\u00e9e S2"
+                },
+                "description": "Saisissez les cl\u00e9s de s\u00e9curit\u00e9 de votre r\u00e9seau Z-Wave existant",
+                "title": "Cl\u00e9s de s\u00e9curit\u00e9"
+            },
+            "confirm_usb_migration": {
+                "description": "Vous \u00eates sur le point de migrer votre r\u00e9seau Z-Wave de l'ancien adaptateur vers le nouvel adaptateur {usb_title}. Cela effectuera une sauvegarde du r\u00e9seau depuis l'ancien adaptateur et restaurera le r\u00e9seau sur le nouvel adaptateur.\n\nAppuyez sur Valider pour poursuivre la migration.",
+                "title": "Migrer vers un nouvel adaptateur"
+            },
+            "hassio_confirm": {
+                "description": "Voulez-vous configurer l'int\u00e9gration Z-Wave avec l'application Z-Wave JS\u00a0?"
+            },
+            "install_addon": {
+                "title": "Installation de l'application"
+            },
+            "installation_type": {
+                "description": "En quelques \u00e9tapes, nous allons configurer votre adaptateur. Home Assistant peut installer et configurer automatiquement la configuration Z-Wave recommand\u00e9e, ou vous pouvez la personnaliser.",
+                "menu_options": {
+                    "intent_custom": "Installation personnalis\u00e9e",
+                    "intent_recommended": "Installation recommand\u00e9e"
+                },
+                "title": "Configurer Z-Wave"
+            },
+            "instruct_unplug": {
+                "description": "Sauvegarde enregistr\u00e9e dans \u00ab\u00a0{file_path}\u00a0\u00bb\n\nVotre ancien adaptateur n'a pas \u00e9t\u00e9 r\u00e9initialis\u00e9. Vous devriez maintenant le d\u00e9brancher pour l'emp\u00eacher d'interf\u00e9rer avec le nouvel adaptateur.\n\nAssurez-vous que votre nouvel adaptateur est branch\u00e9 avant de continuer.",
+                "title": "D\u00e9brancher votre ancien adaptateur"
+            },
+            "manual": {
+                "data": {
+                    "url": "URL"
+                },
+                "data_description": {
+                    "url": "L'URL de l'API WebSocket du serveur Z-Wave, par exemple {example_server_url}"
+                },
+                "description": "L'int\u00e9gration Z-Wave requiert un serveur Z-Wave actif. Si vous n'en avez pas d\u00e9j\u00e0 configur\u00e9 un, lisez les [instructions]({server_instructions}) dans notre documentation.\n\nLorsque vous avez un serveur Z-Wave actif, entrez son URL ci-dessous pour que l'int\u00e9gration s'y connecte."
+            },
+            "manual_reconfigure": {
+                "data": {
+                    "url": "URL"
+                },
+                "data_description": {
+                    "url": "L'URL de l'API WebSocket du serveur Z-Wave, par exemple {example_server_url}"
+                },
+                "description": "L'int\u00e9gration Z-Wave requiert un serveur Z-Wave actif. Si vous n'en avez pas d\u00e9j\u00e0 configur\u00e9 un, lisez les [instructions]({server_instructions}) dans notre documentation.\n\nLorsque vous avez un serveur Z-Wave actif, entrez son URL ci-dessous pour que l'int\u00e9gration s'y connecte."
+            },
+            "network_type": {
+                "data": {
+                    "network_type": "Votre r\u00e9seau est-il nouveau ou existe-t-il d\u00e9j\u00e0\u00a0?"
+                },
+                "title": "R\u00e9seau Z-Wave"
+            },
+            "on_supervisor": {
+                "data": {
+                    "use_addon": "Utiliser l'application Z-Wave JS"
+                },
+                "description": "Voulez-vous utiliser l'application Z-Wave JS\u00a0?",
+                "title": "S\u00e9lectionner la m\u00e9thode de connexion"
+            },
+            "on_supervisor_reconfigure": {
+                "data": {
+                    "use_addon": "Utiliser l'application Z-Wave JS"
+                },
+                "description": "Voulez-vous utiliser l'application Z-Wave JS\u00a0?",
+                "title": "S\u00e9lectionner la m\u00e9thode de connexion"
+            },
+            "reconfigure": {
+                "description": "Migrez-vous vers un nouvel adaptateur ou reconfigurez-vous l'adaptateur actuel\u00a0?",
+                "menu_option_descriptions": {
+                    "intent_migrate": "Cela d\u00e9placera votre r\u00e9seau Z-Wave vers un nouvel adaptateur.",
+                    "intent_reconfigure": "Cela vous permettra de modifier la configuration de l'adaptateur."
+                },
+                "menu_options": {
+                    "intent_migrate": "Migrer vers un nouvel adaptateur",
+                    "intent_reconfigure": "Reconfigurer l'adaptateur actuel"
+                },
+                "title": "Migrer ou reconfigurer"
+            },
+            "restore_failed": {
+                "description": "Votre r\u00e9seau Z-Wave n'a pas pu \u00eatre restaur\u00e9 sur le nouvel adaptateur. Cela signifie que vos appareils Z-Wave ne sont pas connect\u00e9s \u00e0 Home Assistant.\n\nLa sauvegarde est enregistr\u00e9e dans \u00ab\u00a0{file_path}\u00a0\u00bb\n\n'<'a href=\"{file_url}\" download=\"{file_name}\"'>'T\u00e9l\u00e9charger le fichier de sauvegarde'<'/a'>'",
+                "submit": "R\u00e9essayer",
+                "title": "\u00c9chec de la restauration"
+            },
+            "rf_region": {
+                "data": {
+                    "rf_region": "R\u00e9gion RF"
+                },
+                "data_description": {
+                    "rf_region": "La r\u00e9gion de radiofr\u00e9quence pour votre r\u00e9seau Z-Wave.\nElle doit correspondre \u00e0 la r\u00e9gion de vos appareils."
+                },
+                "description": "S\u00e9lectionnez la r\u00e9gion RF pour votre r\u00e9seau Z-Wave.",
+                "title": "R\u00e9gion Z-Wave"
+            },
+            "start_addon": {
+                "title": "Configuration de l'application"
+            },
+            "zeroconf_confirm": {
+                "description": "Voulez-vous ajouter le serveur Z-Wave portant l'ID {home_id} et trouv\u00e9 sur {url} \u00e0 Home Assistant\u00a0?",
+                "title": "Serveur Z-Wave d\u00e9couvert"
+            }
+        }
+    },
+    "device_automation": {
+        "action_type": {
+            "clear_lock_usercode": "Effacer le code utilisateur sur {entity_name}",
+            "ping": "Envoyer un \u00ab\u00a0ping\u00a0\u00bb \u00e0 l'appareil",
+            "refresh_value": "Actualiser la ou les valeurs de {entity_name}",
+            "reset_meter": "R\u00e9initialiser les compteurs sur {subtype}",
+            "set_config_parameter": "D\u00e9finir la valeur du param\u00e8tre de configuration {subtype}",
+            "set_lock_usercode": "D\u00e9finir un code utilisateur sur {entity_name}",
+            "set_value": "D\u00e9finir la valeur d'une valeur Z-Wave"
+        },
+        "condition_type": {
+            "config_parameter": "Valeur du param\u00e8tre de configuration {subtype}",
+            "node_status": "\u00c9tat du n\u0153ud",
+            "value": "Valeur actuelle d'une valeur Z-Wave"
+        },
+        "extra_fields": {
+            "code_slot": "Emplacement du code",
+            "command_class": "Classe de commande",
+            "data_type": "Type de donn\u00e9es",
+            "endpoint": "Point de terminaison",
+            "event": "\u00c9v\u00e9nement",
+            "event_label": "\u00c9tiquette de l'\u00e9v\u00e9nement",
+            "event_type": "Type d'\u00e9v\u00e9nement",
+            "for": "Dur\u00e9e",
+            "from": "De",
+            "label": "\u00c9tiquette",
+            "property": "Propri\u00e9t\u00e9",
+            "property_key": "Cl\u00e9 de propri\u00e9t\u00e9",
+            "refresh_all_values": "Actualiser toutes les valeurs",
+            "status": "Statut",
+            "to": "\u00c0",
+            "type.": "Type",
+            "usercode": "Code utilisateur",
+            "value": "Valeur",
+            "wait_for_result": "Attendre le r\u00e9sultat"
+        },
+        "trigger_type": {
+            "event.notification.entry_control": "Envoi d'une notification de contr\u00f4le d'entr\u00e9e",
+            "event.notification.notification": "Envoi d'une notification",
+            "event.value_notification.basic": "\u00c9v\u00e9nement CC de base sur {subtype}",
+            "event.value_notification.central_scene": "Action de la sc\u00e8ne centrale sur {subtype}",
+            "event.value_notification.scene_activation": "Activation de la sc\u00e8ne sur {subtype}",
+            "state.node_status": "Changement d'\u00e9tat du n\u0153ud",
+            "zwave_js.value_updated.config_parameter": "Changement de valeur sur le param\u00e8tre de configuration {subtype}",
+            "zwave_js.value_updated.value": "Changement de valeur sur une valeur Z-Wave"
+        }
+    },
+    "entity": {
+        "button": {
+            "ping": {
+                "name": "Ping"
+            }
+        },
+        "sensor": {
+            "avg_signal_noise": {
+                "name": "Bruit de signal moyen (canal {channel})"
+            },
+            "can": {
+                "name": "Collisions"
+            },
+            "commands_dropped": {
+                "name": "Commandes abandonn\u00e9es ({direction})"
+            },
+            "controller_status": {
+                "name": "Statut",
+                "state": {
+                    "jammed": "Bloqu\u00e9",
+                    "ready": "Pr\u00eat",
+                    "unresponsive": "Absence de r\u00e9ponse"
+                }
+            },
+            "last_seen": {
+                "name": "Derni\u00e8re connexion"
+            },
+            "messages_dropped": {
+                "name": "Messages abandonn\u00e9s ({direction})"
+            },
+            "nak": {
+                "name": "Messages non accept\u00e9s"
+            },
+            "node_status": {
+                "name": "\u00c9tat du n\u0153ud",
+                "state": {
+                    "alive": "Actif",
+                    "asleep": "Endormi",
+                    "awake": "\u00c9veill\u00e9",
+                    "dead": "Mort",
+                    "unknown": "Inconnu"
+                }
+            },
+            "rtt": {
+                "name": "Temps d'aller-retour"
+            },
+            "signal_noise": {
+                "name": "Bruit de signal (canal {channel})"
+            },
+            "signal_strength": {
+                "name": "Force du signal"
+            },
+            "successful_commands": {
+                "name": "Commandes r\u00e9ussies ({direction})"
+            },
+            "successful_messages": {
+                "name": "Messages r\u00e9ussis ({direction})"
+            },
+            "timeout_ack": {
+                "name": "ACK manquants"
+            },
+            "timeout_callback": {
+                "name": "Rappels expir\u00e9s"
+            },
+            "timeout_response": {
+                "name": "R\u00e9ponses expir\u00e9es"
+            }
+        }
+    },
+    "exceptions": {
+        "access_control_not_supported": {
+            "message": "Le contr\u00f4le d'acc\u00e8s n'est pas pris en charge sur cet appareil"
+        },
+        "clear_lock_usercode_failed": {
+            "message": "Impossible d'effacer le code utilisateur sur la serrure {entity_id}, emplacement de code {code_slot}\u00a0: {error}"
+        },
+        "credential_data_invalid_length": {
+            "message": "L'identifiant de type {credential_type} doit comporter entre {min_length} et {max_length} caract\u00e8res."
+        },
+        "credential_data_pin_not_digits": {
+            "message": "Le code PIN ne doit contenir que des chiffres."
+        },
+        "credential_rejected_add_occupied": {
+            "message": "Impossible d'ajouter l'identifiant\u00a0: l'emplacement cible est d\u00e9j\u00e0 utilis\u00e9."
+        },
+        "credential_rejected_duplicate": {
+            "message": "Cet identifiant est d\u00e9j\u00e0 enregistr\u00e9 sur l'appareil."
+        },
+        "credential_rejected_manufacturer_rules": {
+            "message": "L'identifiant enfreint les r\u00e8gles de s\u00e9curit\u00e9 du fabricant de l'appareil (par exemple, il est trop court, trop long ou utilise un mod\u00e8le non autoris\u00e9)."
+        },
+        "credential_rejected_modify_empty": {
+            "message": "Impossible de modifier l'identifiant\u00a0: l'emplacement est vide."
+        },
+        "credential_rejected_unknown": {
+            "message": "L'appareil a rejet\u00e9 l'identifiant sans donner de raison."
+        },
+        "credential_rejected_wrong_uuid": {
+            "message": "L'appareil a rejet\u00e9 l'identifiant car l'identifiant unique de l'utilisateur ne correspond pas."
+        },
+        "credential_required": {
+            "message": "Cet appareil n\u00e9cessite un identifiant lors de l'ajout d'un utilisateur."
+        },
+        "credential_type_not_supported": {
+            "message": "Le type d'identifiant {credential_type} n'est pas pris en charge sur cet appareil"
+        },
+        "delete_all_credentials_failed": {
+            "message": "\u00c9chec de la suppression de tous les identifiants de l'utilisateur {user_id}\u00a0: {error}"
+        },
+        "delete_all_credentials_partial_failure": {
+            "message": "\u00c9chec de la suppression de {failed_count} identifiants de l'utilisateur {user_id}. Consultez les journaux pour plus de d\u00e9tails."
+        },
+        "delete_all_users_failed": {
+            "message": "\u00c9chec de la suppression de tous les utilisateurs\u00a0: {error}"
+        },
+        "delete_credential_failed": {
+            "message": "\u00c9chec de la suppression de l'identifiant\u00a0: {error}"
+        },
+        "delete_user_failed": {
+            "message": "\u00c9chec de la suppression de l'utilisateur {user_id}\u00a0: {error}"
+        },
+        "get_credential_capabilities_failed": {
+            "message": "\u00c9chec de la r\u00e9cup\u00e9ration des capacit\u00e9s d'identifiant\u00a0: {error}"
+        },
+        "get_lock_usercode_not_found": {
+            "message": "Emplacement de code {code_slot} introuvable sur la serrure {entity_id}"
+        },
+        "get_users_failed": {
+            "message": "\u00c9chec de la r\u00e9cup\u00e9ration des utilisateurs\u00a0: {error}"
+        },
+        "no_available_credential_slots": {
+            "message": "Aucun emplacement d'identifiant {credential_type} disponible sur cet appareil"
+        },
+        "no_available_user_slots": {
+            "message": "Aucun emplacement d'utilisateur disponible sur cet appareil"
+        },
+        "set_credential_failed": {
+            "message": "\u00c9chec de la d\u00e9finition de l'identifiant\u00a0: {error}"
+        },
+        "set_lock_usercode_failed": {
+            "message": "Impossible de d\u00e9finir le code utilisateur sur la serrure {entity_id}, emplacement de code {code_slot}\u00a0: {error}"
+        },
+        "set_user_failed": {
+            "message": "\u00c9chec de la d\u00e9finition de l'utilisateur\u00a0: {error}"
+        },
+        "user_rejected_add_occupied": {
+            "message": "Impossible d'ajouter l'utilisateur\u00a0: l'emplacement cible est d\u00e9j\u00e0 utilis\u00e9."
+        },
+        "user_rejected_modify_empty": {
+            "message": "Impossible de modifier l'utilisateur\u00a0: l'emplacement est vide."
+        },
+        "user_rejected_unknown": {
+            "message": "L'appareil a rejet\u00e9 la mise \u00e0 jour de l'utilisateur sans donner de raison."
+        }
+    },
+    "issues": {
+        "deprecated_legacy_door_open_state": {
+            "description": "Le capteur binaire `{entity_id}` est obsol\u00e8te car il a \u00e9t\u00e9 remplac\u00e9 par le capteur binaire `{replacement_entity_id}`.\n\nL'entit\u00e9 a \u00e9t\u00e9 trouv\u00e9e dans les automatisations ou scripts suivants\u00a0:\n{items}\n\nVeuillez mettre \u00e0 jour les automatisations ou scripts ci-dessus pour utiliser le capteur binaire `{replacement_entity_id}`, d\u00e9sactiver le capteur binaire `{entity_id}`, puis red\u00e9marrer Home Assistant afin de r\u00e9soudre ce probl\u00e8me.\n\nNotez que `{replacement_entity_id}` est activ\u00e9 lorsque la porte ou la fen\u00eatre est ouverte ou inclin\u00e9e.",
+            "title": "Obsolescence\u00a0: {entity_name}"
+        },
+        "deprecated_legacy_door_tilt_state": {
+            "description": "Le capteur binaire `{entity_id}` est obsol\u00e8te car il a \u00e9t\u00e9 remplac\u00e9 par le capteur binaire `{replacement_entity_id}`.\n\nL'entit\u00e9 a \u00e9t\u00e9 trouv\u00e9e dans les automatisations ou scripts suivants\u00a0:\n{items}\n\nVeuillez mettre \u00e0 jour les automatisations ou scripts ci-dessus pour utiliser le capteur binaire `{replacement_entity_id}`, d\u00e9sactiver le capteur binaire `{entity_id}`, puis red\u00e9marrer Home Assistant afin de r\u00e9soudre ce probl\u00e8me.\n\nNotez que `{replacement_entity_id}` est activ\u00e9 uniquement lorsque la porte ou la fen\u00eatre est inclin\u00e9e.",
+            "title": "Obsolescence\u00a0: {entity_name}"
+        },
+        "device_config_file_changed": {
+            "fix_flow": {
+                "abort": {
+                    "cannot_connect": "Impossible de se connecter \u00e0 {device_name}. Veuillez r\u00e9essayer plus tard apr\u00e8s avoir confirm\u00e9 que votre r\u00e9seau Z-Wave est op\u00e9rationnel et connect\u00e9 \u00e0 Home Assistant.",
+                    "issue_ignored": "La mise \u00e0 jour du fichier de configuration de l'appareil {device_name} est ignor\u00e9e."
+                },
+                "step": {
+                    "init": {
+                        "description": "Le fichier de configuration de l'appareil {device_name} a chang\u00e9.\n\nZ-Wave d\u00e9couvre beaucoup de m\u00e9tadonn\u00e9es en interrogeant l'appareil. Cependant, certaines informations doivent \u00eatre charg\u00e9es depuis un fichier de configuration. Certaines de ces informations ne sont \u00e9valu\u00e9es qu'une seule fois, lors de l'interview de l'appareil.\n\nQuand un fichier de configuration est mis \u00e0 jour, ces informations peuvent \u00eatre obsol\u00e8tes et l'appareil doit \u00eatre r\u00e9interrog\u00e9 pour prendre en compte les changements.\n\nCe n'est pas une op\u00e9ration obligatoire et les fonctionnalit\u00e9s de l'appareil seront perturb\u00e9es pendant la r\u00e9interrogation, mais vous pourrez constater des am\u00e9liorations une fois celle-ci termin\u00e9e.\n\nSi vous d\u00e9cidez de continuer, la r\u00e9interrogation se fera en arri\u00e8re-plan.\n\nRemarque : les appareils sur batterie en veille doivent \u00eatre r\u00e9veill\u00e9s pendant la r\u00e9interrogation pour que celle-ci fonctionne. La proc\u00e9dure de r\u00e9veil est sp\u00e9cifique \u00e0 chaque appareil et est g\u00e9n\u00e9ralement expliqu\u00e9e dans le manuel de l'appareil.",
+                        "menu_options": {
+                            "confirm": "R\u00e9interroger l'appareil",
+                            "ignore": "Ignorer la mise \u00e0 jour de la configuration"
+                        },
+                        "title": "Fichier de configuration de l'appareil modifi\u00e9\u00a0: {device_name}"
+                    }
+                }
+            },
+            "title": "Fichier de configuration de l'appareil modifi\u00e9\u00a0: {device_name}"
+        },
+        "invalid_server_version": {
+            "description": "La version du serveur Z-Wave que vous utilisez actuellement est trop ancienne pour cette version de Home Assistant. Veuillez mettre \u00e0 jour le serveur Z-Wave vers la derni\u00e8re version pour r\u00e9soudre ce probl\u00e8me.",
+            "title": "Une version plus r\u00e9cente du serveur Z-Wave est n\u00e9cessaire"
+        },
+        "migrate_unique_id": {
+            "fix_flow": {
+                "step": {
+                    "confirm": {
+                        "description": "Un adaptateur Z-Wave de mod\u00e8le {controller_model} a \u00e9t\u00e9 connect\u00e9 \u00e0 l'entr\u00e9e de configuration {config_entry_title}. Cet adaptateur poss\u00e8de un identifiant diff\u00e9rent ({new_unique_id}) de celui de l'adaptateur pr\u00e9c\u00e9demment connect\u00e9 ({old_unique_id}).\n\nLes raisons d'un identifiant d'adaptateur diff\u00e9rent peuvent \u00eatre\u00a0:\n\n1. L'adaptateur a \u00e9t\u00e9 r\u00e9initialis\u00e9 aux param\u00e8tres d'usine \u00e0 l'aide d'une application tierce.\n2. Une sauvegarde de la m\u00e9moire non volatile de l'adaptateur a \u00e9t\u00e9 restaur\u00e9e sur l'adaptateur \u00e0 l'aide d'une application tierce.\n3. Un adaptateur diff\u00e9rent a \u00e9t\u00e9 connect\u00e9 \u00e0 cette entr\u00e9e de configuration.\n\nSi un adaptateur diff\u00e9rent a \u00e9t\u00e9 connect\u00e9, vous devriez plut\u00f4t configurer une nouvelle entr\u00e9e de configuration pour le nouvel adaptateur.\n\nSi vous \u00eates certain que l'adaptateur actuel est le bon adaptateur, confirmez en appuyant sur Valider. L'entr\u00e9e de configuration m\u00e9morisera le nouvel identifiant d'adaptateur.",
+                        "title": "Un adaptateur inconnu a \u00e9t\u00e9 d\u00e9tect\u00e9"
+                    }
+                }
+            },
+            "title": "Un adaptateur inconnu a \u00e9t\u00e9 d\u00e9tect\u00e9"
+        }
+    },
+    "selector": {
+        "network_type": {
+            "options": {
+                "existing": "Il existe d\u00e9j\u00e0",
+                "new": "Il est nouveau"
+            }
+        }
+    },
+    "services": {
+        "bulk_set_partial_config_parameters": {
+            "description": "Permet de d\u00e9finir des param\u00e8tres partiels en masse. Utile lorsque plusieurs param\u00e8tres partiels doivent \u00eatre d\u00e9finis en m\u00eame temps.",
+            "fields": {
+                "area_id": {
+                    "description": "La ou les pi\u00e8ces \u00e0 cibler pour cette action. Si une pi\u00e8ce est sp\u00e9cifi\u00e9e, tous les appareils et entit\u00e9s Z-Wave de cette pi\u00e8ce seront cibl\u00e9s par cette action.",
+                    "name": "ID de pi\u00e8ce(s)"
+                },
+                "device_id": {
+                    "description": "Le ou les appareils \u00e0 cibler pour cette action.",
+                    "name": "ID d'appareil(s)"
+                },
+                "endpoint": {
+                    "description": "Le point de terminaison du param\u00e8tre de configuration.",
+                    "name": "Point de terminaison"
+                },
+                "entity_id": {
+                    "description": "Le ou les ID d'entit\u00e9 \u00e0 cibler pour cette action.",
+                    "name": "ID d'entit\u00e9(s)"
+                },
+                "parameter": {
+                    "description": "Nom (ou ID) du param\u00e8tre de configuration que vous souhaitez configurer.",
+                    "name": "Param\u00e8tre"
+                },
+                "value": {
+                    "description": "La ou les nouvelles valeurs \u00e0 d\u00e9finir pour ce param\u00e8tre de configuration. Il peut s'agir d'une valeur enti\u00e8re brute repr\u00e9sentant la modification globale ou d'une correspondance o\u00f9 la cl\u00e9 est le masque de bits (sous forme hexad\u00e9cimale ou enti\u00e8re) et la valeur est la nouvelle valeur que vous souhaitez d\u00e9finir pour ce param\u00e8tre partiel.",
+                    "name": "Valeur"
+                }
+            },
+            "name": "D\u00e9finir en masse des param\u00e8tres de configuration partiels"
+        },
+        "clear_lock_usercode": {
+            "description": "Efface un code utilisateur d'une serrure.",
+            "fields": {
+                "code_slot": {
+                    "description": "Emplacement de code o\u00f9 effacer le code.",
+                    "name": "Emplacement du code"
+                }
+            },
+            "name": "Effacer le code utilisateur de la serrure"
+        },
+        "delete_all_credentials": {
+            "description": "Supprime tous les identifiants d'un utilisateur sur une serrure.",
+            "fields": {
+                "user_id": {
+                    "description": "Index de l'emplacement utilisateur pour lequel supprimer tous les identifiants.",
+                    "name": "Index de l'utilisateur"
+                }
+            },
+            "name": "Supprimer tous les identifiants"
+        },
+        "delete_all_users": {
+            "description": "Supprime tous les utilisateurs de contr\u00f4le d'acc\u00e8s d'une serrure.",
+            "name": "Supprimer tous les utilisateurs"
+        },
+        "delete_credential": {
+            "description": "Supprime un seul identifiant d'une serrure.",
+            "fields": {
+                "credential_slot": {
+                    "description": "Index de l'emplacement d'identifiant \u00e0 supprimer.",
+                    "name": "Emplacement d'identifiant"
+                },
+                "credential_type": {
+                    "description": "Le type d'identifiant \u00e0 supprimer (pin_code ou password).",
+                    "name": "Type d'identifiant"
+                },
+                "user_id": {
+                    "description": "Index de l'emplacement utilisateur propri\u00e9taire de l'identifiant.",
+                    "name": "Index de l'utilisateur"
+                }
+            },
+            "name": "Supprimer l'identifiant"
+        },
+        "delete_user": {
+            "description": "Supprime un seul utilisateur de contr\u00f4le d'acc\u00e8s d'une serrure.",
+            "fields": {
+                "user_id": {
+                    "description": "Index de l'emplacement utilisateur \u00e0 supprimer.",
+                    "name": "Index de l'utilisateur"
+                }
+            },
+            "name": "Supprimer l'utilisateur"
+        },
+        "get_credential_capabilities": {
+            "description": "Interroge les capacit\u00e9s de gestion des identifiants d'une serrure.",
+            "name": "R\u00e9cup\u00e9rer les capacit\u00e9s d'identifiant"
+        },
+        "get_lock_usercode": {
+            "description": "R\u00e9cup\u00e8re les codes utilisateur d'une serrure.",
+            "fields": {
+                "code_slot": {
+                    "description": "Emplacement de code \u00e0 partir duquel r\u00e9cup\u00e9rer le code. S'il n'est pas sp\u00e9cifi\u00e9, tous les emplacements de code sont renvoy\u00e9s.",
+                    "name": "Emplacement du code"
+                }
+            },
+            "name": "R\u00e9cup\u00e9rer le code utilisateur de la serrure"
+        },
+        "get_users": {
+            "description": "Liste tous les utilisateurs de contr\u00f4le d'acc\u00e8s et leurs r\u00e9f\u00e9rences d'identifiants sur une serrure.",
+            "name": "Obtenir les utilisateurs"
+        },
+        "invoke_cc_api": {
+            "description": "Appelle une API de classe de commande sur un n\u0153ud. Certaines classes de commandes ne peuvent pas \u00eatre enti\u00e8rement contr\u00f4l\u00e9es via l'action `set_value` et n\u00e9cessitent des appels directs \u00e0 l'API de la classe de commandes.",
+            "fields": {
+                "area_id": {
+                    "description": "La ou les pi\u00e8ces \u00e0 cibler pour cette action. Si une pi\u00e8ce est sp\u00e9cifi\u00e9e, tous les appareils et entit\u00e9s Z-Wave de cette pi\u00e8ce seront cibl\u00e9s par cette action.",
+                    "name": "ID de pi\u00e8ce(s)"
+                },
+                "command_class": {
+                    "description": "L'ID de la classe de commande \u00e0 laquelle vous souhaitez transmettre une commande.",
+                    "name": "Classe de commande"
+                },
+                "device_id": {
+                    "description": "Le ou les appareils \u00e0 cibler pour cette action.",
+                    "name": "ID d'appareil(s)"
+                },
+                "endpoint": {
+                    "description": "Le point de terminaison sur lequel appeler l'API. Si un point de terminaison est sp\u00e9cifi\u00e9, il sera utilis\u00e9 pour tous les n\u0153uds associ\u00e9s aux pi\u00e8ces, appareils et/ou entit\u00e9s cibles. Si aucun point de terminaison n'est sp\u00e9cifi\u00e9, le point de terminaison racine (0) sera cibl\u00e9 pour les n\u0153uds associ\u00e9s aux pi\u00e8ces et appareils cibles, et le point de terminaison de la valeur primaire de chaque entit\u00e9 sera cibl\u00e9.",
+                    "name": "Point de terminaison"
+                },
+                "entity_id": {
+                    "description": "Le ou les ID d'entit\u00e9 \u00e0 cibler pour cette action.",
+                    "name": "ID d'entit\u00e9(s)"
+                },
+                "method_name": {
+                    "description": "Le nom de la m\u00e9thode d'API \u00e0 appeler. Consultez la documentation de l'API Z-Wave Command Class ({api_docs_url}) pour conna\u00eetre les m\u00e9thodes disponibles.",
+                    "name": "Nom de la m\u00e9thode"
+                },
+                "parameters": {
+                    "description": "Une liste de param\u00e8tres \u00e0 transmettre \u00e0 la m\u00e9thode d'API. Consultez la documentation de l'API Z-Wave Command Class ({api_docs_url}) pour les param\u00e8tres.",
+                    "name": "Param\u00e8tres"
+                }
+            },
+            "name": "Invoquer une API de classe de commande sur le n\u0153ud"
+        },
+        "multicast_set_value": {
+            "description": "Modifie n'importe quelle valeur reconnue par Z-Wave sur plusieurs appareils Z-Wave \u00e0 l'aide de la multidiffusion, de sorte que tous les appareils re\u00e7oivent le message simultan\u00e9ment. Cette action effectue une validation minimale, ne l'utilisez donc que si vous savez ce que vous faites.",
+            "fields": {
+                "area_id": {
+                    "description": "La ou les pi\u00e8ces \u00e0 cibler pour cette action. Si une pi\u00e8ce est sp\u00e9cifi\u00e9e, tous les appareils et entit\u00e9s Z-Wave de cette pi\u00e8ce seront cibl\u00e9s par cette action.",
+                    "name": "ID de pi\u00e8ce(s)"
+                },
+                "broadcast": {
+                    "description": "Indique si la commande doit \u00eatre diffus\u00e9e \u00e0 tous les appareils du r\u00e9seau.",
+                    "name": "Diffusion"
+                },
+                "command_class": {
+                    "description": "L'ID de la classe de commande pour la valeur.",
+                    "name": "Classe de commande"
+                },
+                "device_id": {
+                    "description": "Le ou les appareils \u00e0 cibler pour cette action.",
+                    "name": "ID d'appareil(s)"
+                },
+                "endpoint": {
+                    "description": "Point de terminaison de la valeur.",
+                    "name": "Point de terminaison"
+                },
+                "entity_id": {
+                    "description": "Le ou les ID d'entit\u00e9 \u00e0 cibler pour cette action.",
+                    "name": "ID d'entit\u00e9(s)"
+                },
+                "options": {
+                    "description": "Dictionnaire d'options pour la d\u00e9finition de la valeur. Reportez-vous \u00e0 la documentation Z-Wave pour plus d'informations sur les options qui peuvent \u00eatre d\u00e9finies.",
+                    "name": "Options"
+                },
+                "property": {
+                    "description": "L'ID de la propri\u00e9t\u00e9 pour la valeur.",
+                    "name": "Propri\u00e9t\u00e9"
+                },
+                "property_key": {
+                    "description": "L'ID de la cl\u00e9 de propri\u00e9t\u00e9 pour la valeur.",
+                    "name": "Cl\u00e9 de propri\u00e9t\u00e9"
+                },
+                "value": {
+                    "description": "La nouvelle valeur \u00e0 d\u00e9finir.",
+                    "name": "Valeur"
+                }
+            },
+            "name": "D\u00e9finir une valeur sur plusieurs appareils via multicast"
+        },
+        "ping": {
+            "description": "Force Z-Wave \u00e0 essayer d'atteindre un n\u0153ud. Ceci peut \u00eatre utilis\u00e9 pour mettre \u00e0 jour le statut du n\u0153ud dans Z-Wave lorsque vous pensez qu'il ne refl\u00e8te pas exactement la r\u00e9alit\u00e9, par exemple en ranimant un n\u0153ud d\u00e9faillant/mort ou en marquant le n\u0153ud comme \u00e9tant endormi.",
+            "fields": {
+                "area_id": {
+                    "description": "La ou les pi\u00e8ces \u00e0 cibler pour cette action. Si une pi\u00e8ce est sp\u00e9cifi\u00e9e, tous les appareils et entit\u00e9s Z-Wave de cette pi\u00e8ce seront cibl\u00e9s par cette action.",
+                    "name": "ID de pi\u00e8ce(s)"
+                },
+                "device_id": {
+                    "description": "Le ou les appareils \u00e0 cibler pour cette action.",
+                    "name": "ID d'appareil(s)"
+                },
+                "entity_id": {
+                    "description": "Le ou les ID d'entit\u00e9 \u00e0 cibler pour cette action.",
+                    "name": "ID d'entit\u00e9(s)"
+                }
+            },
+            "name": "Envoyer un \u00ab ping \u00bb au n\u0153ud"
+        },
+        "refresh_notifications": {
+            "description": "Actualise les notifications sur un n\u0153ud en fonction du type de notification et optionnellement de l'\u00e9v\u00e9nement de notification.",
+            "fields": {
+                "area_id": {
+                    "description": "La ou les pi\u00e8ces \u00e0 cibler pour cette action. Si une pi\u00e8ce est sp\u00e9cifi\u00e9e, tous les appareils et entit\u00e9s Z-Wave de cette pi\u00e8ce seront cibl\u00e9s par cette action.",
+                    "name": "ID de pi\u00e8ce(s)"
+                },
+                "device_id": {
+                    "description": "Le ou les appareils \u00e0 cibler pour cette action.",
+                    "name": "ID d'appareil(s)"
+                },
+                "entity_id": {
+                    "description": "Le ou les ID d'entit\u00e9 \u00e0 cibler pour cette action.",
+                    "name": "ID d'entit\u00e9(s)"
+                },
+                "notification_event": {
+                    "description": "Le num\u00e9ro de l'\u00e9v\u00e9nement de notification tel que d\u00e9fini dans les sp\u00e9cifications Z-Wave.",
+                    "name": "\u00c9v\u00e9nement de notification"
+                },
+                "notification_type": {
+                    "description": "Le num\u00e9ro du type de notification tel que d\u00e9fini dans les sp\u00e9cifications Z-Wave.",
+                    "name": "Type de notification"
+                }
+            },
+            "name": "Actualiser les notifications sur le n\u0153ud"
+        },
+        "refresh_value": {
+            "description": "Force la mise \u00e0 jour des valeurs d'une entit\u00e9 Z-Wave.",
+            "fields": {
+                "entity_id": {
+                    "description": "Entit\u00e9s \u00e0 rafra\u00eechir.",
+                    "name": "Entit\u00e9s"
+                },
+                "refresh_all_values": {
+                    "description": "Permet d'actualiser toutes les valeurs ou seulement la valeur primaire.",
+                    "name": "Actualiser toutes les valeurs"
+                }
+            },
+            "name": "Rafra\u00eechir les valeurs"
+        },
+        "reset_meter": {
+            "description": "R\u00e9initialise les compteurs d'un n\u0153ud.",
+            "fields": {
+                "area_id": {
+                    "description": "La ou les pi\u00e8ces \u00e0 cibler pour cette action. Si une pi\u00e8ce est sp\u00e9cifi\u00e9e, tous les appareils et entit\u00e9s Z-Wave de cette pi\u00e8ce seront cibl\u00e9s par cette action.",
+                    "name": "ID de pi\u00e8ce(s)"
+                },
+                "device_id": {
+                    "description": "Le ou les appareils \u00e0 cibler pour cette action.",
+                    "name": "ID d'appareil(s)"
+                },
+                "entity_id": {
+                    "description": "Le ou les ID d'entit\u00e9 \u00e0 cibler pour cette action.",
+                    "name": "ID d'entit\u00e9(s)"
+                },
+                "meter_type": {
+                    "description": "Le type de compteur \u00e0 r\u00e9initialiser. Tous les compteurs ne prennent pas en charge la possibilit\u00e9 de choisir un type de compteur \u00e0 r\u00e9initialiser.",
+                    "name": "Type de compteur"
+                },
+                "value": {
+                    "description": "La valeur \u00e0 laquelle les compteurs doivent \u00eatre r\u00e9initialis\u00e9s. Tous les compteurs ne prennent pas en charge la possibilit\u00e9 d'\u00eatre r\u00e9initialis\u00e9s \u00e0 une valeur sp\u00e9cifique.",
+                    "name": "Valeur cible"
+                }
+            },
+            "name": "R\u00e9initialiser les compteurs sur le n\u0153ud"
+        },
+        "set_config_parameter": {
+            "description": "Modifie les param\u00e8tres de configuration de vos appareils Z-Wave.",
+            "fields": {
+                "area_id": {
+                    "description": "La ou les pi\u00e8ces \u00e0 cibler pour cette action. Si une pi\u00e8ce est sp\u00e9cifi\u00e9e, tous les appareils et entit\u00e9s Z-Wave de cette pi\u00e8ce seront cibl\u00e9s par cette action.",
+                    "name": "ID de pi\u00e8ce(s)"
+                },
+                "bitmask": {
+                    "description": "Ciblez un masque de bits sp\u00e9cifique (consultez la documentation pour plus d'informations). Ne peut pas \u00eatre combin\u00e9 avec \u00ab\u00a0Taille de la valeur\u00a0\u00bb ou \u00ab\u00a0Format de la valeur\u00a0\u00bb.",
+                    "name": "Masque de bits"
+                },
+                "device_id": {
+                    "description": "Le ou les appareils \u00e0 cibler pour cette action.",
+                    "name": "ID d'appareil(s)"
+                },
+                "endpoint": {
+                    "description": "Le point de terminaison du param\u00e8tre de configuration.",
+                    "name": "Point de terminaison"
+                },
+                "entity_id": {
+                    "description": "Le ou les ID d'entit\u00e9 \u00e0 cibler pour cette action.",
+                    "name": "ID d'entit\u00e9(s)"
+                },
+                "parameter": {
+                    "description": "Nom (ou ID) du param\u00e8tre de configuration que vous souhaitez configurer.",
+                    "name": "Param\u00e8tre"
+                },
+                "value": {
+                    "description": "La nouvelle valeur \u00e0 d\u00e9finir pour ce param\u00e8tre de configuration.",
+                    "name": "Valeur"
+                },
+                "value_format": {
+                    "description": "Format de la valeur, 0 pour entier sign\u00e9, 1 pour entier non sign\u00e9, 2 pour \u00e9num\u00e9r\u00e9, 3 pour champ de bits. Utilis\u00e9 en combinaison avec \u00ab Taille de la valeur \u00bb lorsqu'un param\u00e8tre de configuration n'est pas d\u00e9fini dans le fichier de configuration de votre appareil. Ne peut \u00eatre combin\u00e9 avec \u00ab Masque de bits \u00bb.",
+                    "name": "Format de la valeur"
+                },
+                "value_size": {
+                    "description": "Taille de la valeur, soit 1, 2 ou 4. Utilis\u00e9 en combinaison avec \u00ab Format de la valeur \u00bb lorsqu'un param\u00e8tre de configuration n'est pas d\u00e9fini dans le fichier de configuration de votre appareil. Ne peut \u00eatre combin\u00e9 avec \u00ab Masque de bits \u00bb.",
+                    "name": "Taille de la valeur"
+                }
+            },
+            "name": "D\u00e9finir le param\u00e8tre de configuration de l'appareil"
+        },
+        "set_credential": {
+            "description": "Ajoute ou met \u00e0 jour un identifiant (code PIN ou mot de passe) pour un utilisateur existant sur une entit\u00e9 serrure. Appelez d'abord `set_user` pour cr\u00e9er un utilisateur si n\u00e9cessaire.",
+            "fields": {
+                "credential_data": {
+                    "description": "Les donn\u00e9es de l'identifiant (par exemple les chiffres du code PIN ou la cha\u00eene du mot de passe).",
+                    "name": "Donn\u00e9es de l'identifiant"
+                },
+                "credential_slot": {
+                    "description": "Index de l'emplacement de l'identifiant. S'il n'est pas sp\u00e9cifi\u00e9, le premier emplacement disponible est utilis\u00e9.",
+                    "name": "Emplacement d'identifiant"
+                },
+                "credential_type": {
+                    "description": "Le type d'identifiant (pin_code ou password).",
+                    "name": "Type d'identifiant"
+                },
+                "user_id": {
+                    "description": "Index de l'emplacement utilisateur auquel attribuer l'identifiant. Doit faire r\u00e9f\u00e9rence \u00e0 un utilisateur existant.",
+                    "name": "Index de l'utilisateur"
+                }
+            },
+            "name": "D\u00e9finir l'identifiant"
+        },
+        "set_lock_configuration": {
+            "description": "D\u00e9finit la configuration d'une serrure.",
+            "fields": {
+                "auto_relock_time": {
+                    "description": "Dur\u00e9e en secondes avant que la serrure ne revienne \u00e0 l'\u00e9tat verrouill\u00e9. Appliqu\u00e9 uniquement lorsque le type d'op\u00e9ration est `constant`.",
+                    "name": "D\u00e9lai de reverrouillage automatique"
+                },
+                "block_to_block": {
+                    "description": "Indique si la serrure doit faire tourner le moteur jusqu'\u00e0 rencontrer une r\u00e9sistance.",
+                    "name": "Bloc \u00e0 bloc"
+                },
+                "hold_and_release_time": {
+                    "description": "Dur\u00e9e en secondes pendant laquelle le p\u00eane reste r\u00e9tract\u00e9.",
+                    "name": "D\u00e9lai de maintien et de rel\u00e2chement"
+                },
+                "lock_timeout": {
+                    "description": "Nombre de secondes avant l'expiration du mode de verrouillage. \u00c0 utiliser uniquement si le type d'op\u00e9ration est `timed`.",
+                    "name": "D\u00e9lai d'expiration du verrouillage"
+                },
+                "operation_type": {
+                    "description": "Le type d'op\u00e9ration de la serrure.",
+                    "name": "Type d'op\u00e9ration"
+                },
+                "twist_assist": {
+                    "description": "Indique si le moteur doit aider au verrouillage et au d\u00e9verrouillage.",
+                    "name": "Twist Assist"
+                }
+            },
+            "name": "D\u00e9finir la configuration de la serrure"
+        },
+        "set_lock_usercode": {
+            "description": "D\u00e9finit un code utilisateur sur une serrure.",
+            "fields": {
+                "code_slot": {
+                    "description": "Emplacement de code o\u00f9 d\u00e9finir le code.",
+                    "name": "Emplacement du code"
+                },
+                "usercode": {
+                    "description": "Code de verrouillage \u00e0 d\u00e9finir.",
+                    "name": "Code"
+                }
+            },
+            "name": "D\u00e9finir le code utilisateur de la serrure"
+        },
+        "set_user": {
+            "description": "Cr\u00e9e ou met \u00e0 jour un utilisateur de contr\u00f4le d'acc\u00e8s sur une entit\u00e9 serrure. Si aucun user_id n'est fourni, un nouvel utilisateur est cr\u00e9\u00e9. Un identifiant (code PIN ou mot de passe) peut \u00eatre \u00e9crit dans le m\u00eame appel. Renvoie le user_id attribu\u00e9, ainsi que le credential_slot si un identifiant a \u00e9t\u00e9 \u00e9crit, pour chaque entit\u00e9 serrure cibl\u00e9e.",
+            "fields": {
+                "active": {
+                    "description": "Indique si l'utilisateur est actif.",
+                    "name": "Actif"
+                },
+                "credential_data": {
+                    "description": "Les donn\u00e9es d'identifiant (par exemple des chiffres de code PIN ou une cha\u00eene de mot de passe).",
+                    "name": "Donn\u00e9es de l'identifiant"
+                },
+                "credential_rule": {
+                    "description": "R\u00e8gle d'identifiant pour l'utilisateur (single, dual ou triple).",
+                    "name": "R\u00e8gle d'identifiant"
+                },
+                "credential_slot": {
+                    "description": "Index de l'emplacement d'identifiant. Si non sp\u00e9cifi\u00e9, le premier emplacement disponible est utilis\u00e9.",
+                    "name": "Emplacement d'identifiant"
+                },
+                "credential_type": {
+                    "description": "Le type d'identifiant (pin_code ou password).",
+                    "name": "Type d'identifiant"
+                },
+                "user_id": {
+                    "description": "Index de l'emplacement utilisateur. S'il n'est pas sp\u00e9cifi\u00e9, le premier emplacement disponible est utilis\u00e9.",
+                    "name": "Index de l'utilisateur"
+                },
+                "user_name": {
+                    "description": "Nom affich\u00e9 pour l'utilisateur.",
+                    "name": "Nom d'utilisateur"
+                },
+                "user_type": {
+                    "description": "Le type d'utilisateur (par exemple general, programming, remote_only).",
+                    "name": "Type d'utilisateur"
+                }
+            },
+            "name": "D\u00e9finir l'utilisateur"
+        },
+        "set_value": {
+            "description": "Modifie toute valeur reconnue par Z-Wave sur un appareil Z-Wave. Cette action a une validation minimale, utilisez-la donc uniquement si vous savez ce que vous faites.",
+            "fields": {
+                "area_id": {
+                    "description": "La ou les pi\u00e8ces \u00e0 cibler pour cette action. Si une pi\u00e8ce est sp\u00e9cifi\u00e9e, tous les appareils et entit\u00e9s Z-Wave de cette pi\u00e8ce seront cibl\u00e9s par cette action.",
+                    "name": "ID de pi\u00e8ce(s)"
+                },
+                "command_class": {
+                    "description": "L'ID de la classe de commande pour la valeur.",
+                    "name": "Classe de commande"
+                },
+                "device_id": {
+                    "description": "Le ou les appareils \u00e0 cibler pour cette action.",
+                    "name": "ID d'appareil(s)"
+                },
+                "endpoint": {
+                    "description": "Point de terminaison de la valeur.",
+                    "name": "Point de terminaison"
+                },
+                "entity_id": {
+                    "description": "Le ou les ID d'entit\u00e9 \u00e0 cibler pour cette action.",
+                    "name": "ID d'entit\u00e9(s)"
+                },
+                "options": {
+                    "description": "Dictionnaire d'options pour la d\u00e9finition de la valeur. Reportez-vous \u00e0 la documentation Z-Wave pour plus d'informations sur les options qui peuvent \u00eatre d\u00e9finies.",
+                    "name": "Options"
+                },
+                "property": {
+                    "description": "L'ID de la propri\u00e9t\u00e9 pour la valeur.",
+                    "name": "Propri\u00e9t\u00e9"
+                },
+                "property_key": {
+                    "description": "L'ID de la cl\u00e9 de propri\u00e9t\u00e9 pour la valeur.",
+                    "name": "Cl\u00e9 de propri\u00e9t\u00e9"
+                },
+                "value": {
+                    "description": "La nouvelle valeur \u00e0 d\u00e9finir.",
+                    "name": "Valeur"
+                },
+                "wait_for_result": {
+                    "description": "Si l'on doit attendre une r\u00e9ponse du n\u0153ud. Si non inclus dans la requ\u00eate, l'int\u00e9gration d\u00e9cidera d'attendre ou non. Si activ\u00e9, l'action peut prendre du temps lors du param\u00e9trage d'une valeur sur un appareil sur batterie en veille.",
+                    "name": "Attendre le r\u00e9sultat"
+                }
+            },
+            "name": "D\u00e9finir une valeur"
+        }
+    }
+}

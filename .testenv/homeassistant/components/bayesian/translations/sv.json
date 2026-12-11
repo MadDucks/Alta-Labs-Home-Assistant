@@ -1,0 +1,238 @@
+{
+    "config": {
+        "error": {
+            "above_below": "Ogiltigt intervall: '\u00d6ver' m\u00e5ste vara mindre \u00e4n 'Under' n\u00e4r b\u00e5da \u00e4r inst\u00e4llda.",
+            "above_or_below": "Ogiltigt intervall: Minst ett av \"\u00d6ver\" eller \"Under\" m\u00e5ste anges.",
+            "equal_probabilities": "Om \"Sannolikhet givet sant\" och \"Sannolikhet givet falskt\" \u00e4r lika, kan denna observation inte ha n\u00e5gon effekt och \u00e4r d\u00e4rf\u00f6r \u00f6verfl\u00f6dig",
+            "extreme_prior_error": "\"Prior\" inst\u00e4lld p\u00e5 0% inneb\u00e4r att det \u00e4r om\u00f6jligt f\u00f6r sensorn att visa \"p\u00e5\" och 100% inneb\u00e4r att den aldrig kommer att visa \"av\", anv\u00e4nd ett n\u00e4ra tal som 0,1% eller 99,9% ist\u00e4llet",
+            "extreme_prob_given_error": "Om antingen \"Sannolikhet givet falskt\" eller \"Sannolikhet givet sant\" \u00e4r 0 eller 100 kommer detta att skapa s\u00e4kerheter som \u00e5sidos\u00e4tter alla andra observationer, anv\u00e4nd ist\u00e4llet siffror n\u00e4ra 0 eller 100",
+            "extreme_threshold_error": "\"Sannolikhetstr\u00f6skel\" inst\u00e4lld p\u00e5 0% inneb\u00e4r att sensorn alltid kommer att vara \"p\u00e5\" och 100% inneb\u00e4r att den alltid kommer att vara \"av\", anv\u00e4nd ett n\u00e4ra tal som 0,1% eller 99,9% ist\u00e4llet",
+            "overlapping_ranges": "Ogiltigt intervall: V\u00e4rdena \"\u00d6ver\" och \"Under\" \u00f6verlappar varandra med en annan observation f\u00f6r samma enhet."
+        },
+        "step": {
+            "numeric_state": {
+                "data": {
+                    "above": "\u00d6ver",
+                    "below": "Under",
+                    "entity_id": "Entitet",
+                    "name": "Namn",
+                    "prob_given_false": "Sannolikhet n\u00e4r {parent_sensor_name} \u00e4r {device_class_off}",
+                    "prob_given_true": "Sannolikhet n\u00e4r {parent_sensor_name} \u00e4r {device_class_on}"
+                },
+                "data_description": {
+                    "above": "Valfritt - den nedre delen av det numeriska intervallet. V\u00e4rden som exakt matchar detta kommer inte att r\u00e4knas",
+                    "below": "Valfritt - den \u00f6vre \u00e4nden av det numeriska intervallet. V\u00e4rden som exakt matchar detta kommer endast att r\u00e4knas om mer \u00e4n ett intervall har konfigurerats f\u00f6r samma enhet.",
+                    "entity_id": "En enhet som \u00e4r korrelerad med `{parent_sensor_name}`.",
+                    "name": "Detta namn kommer att anv\u00e4ndas f\u00f6r att identifiera denna observation f\u00f6r redigering i framtiden.",
+                    "prob_given_false": "Den uppskattade sannolikheten eller andelen g\u00e5nger denna observation \u00e4r `Sant` medan `{parent_sensor_name}` \u00e4r, eller borde vara, `{device_class_off}`.",
+                    "prob_given_true": "Den uppskattade sannolikheten eller andelen g\u00e5nger denna observation \u00e4r `Sant` medan `{parent_sensor_name}` \u00e4r, eller borde vara, `{device_class_on}`."
+                },
+                "description": "L\u00e4gg till en observation som utv\u00e4rderas till `Sant` n\u00e4r en numerisk sensor \u00e4r inom ett valt intervall.",
+                "title": "L\u00e4gg till en Bayesiansk sensor"
+            },
+            "observation_selector": {
+                "description": "\"Observationer\" \u00e4r de sensor- eller mallv\u00e4rden som \u00f6vervakas och sedan kombineras f\u00f6r att informera den bayesianska sensorns slutliga sannolikhet. Varje observation uppdaterar den bayesianska sensorns sannolikhet om den uppt\u00e4cks eller om den inte uppt\u00e4cks. Om enhetens tillst\u00e5nd blir \"otillg\u00e4ngligt\" eller \"ok\u00e4nt\" ignoreras det. Om mer \u00e4n ett tillst\u00e5nd eller mer \u00e4n ett numeriskt intervall \u00e4r konfigurerat f\u00f6r samma enhet ignoreras inversa detektioner.",
+                "menu_options": {
+                    "finish": "Slutf\u00f6r",
+                    "numeric_state": "L\u00e4gg till en observation f\u00f6r ett numeriskt intervall",
+                    "state": "L\u00e4gg till en observation f\u00f6r en sensors tillst\u00e5nd",
+                    "template": "L\u00e4gg till en observation f\u00f6r en mall"
+                },
+                "title": "L\u00e4gg till en observation"
+            },
+            "state": {
+                "data": {
+                    "entity_id": "Entitet",
+                    "name": "Namn",
+                    "prob_given_false": "Sannolikhet n\u00e4r {parent_sensor_name} \u00e4r {device_class_off}",
+                    "prob_given_true": "Sannolikhet n\u00e4r {parent_sensor_name} \u00e4r {device_class_on}",
+                    "to_state": "Till tillst\u00e5nd"
+                },
+                "data_description": {
+                    "entity_id": "En enhet som \u00e4r korrelerad med `{parent_sensor_name}`.",
+                    "name": "Detta namn kommer att anv\u00e4ndas f\u00f6r att identifiera denna observation f\u00f6r redigering i framtiden.",
+                    "prob_given_false": "Den uppskattade sannolikheten eller andelen g\u00e5nger denna observation \u00e4r `Sant` medan `{parent_sensor_name}` \u00e4r, eller borde vara, `{device_class_off}`.",
+                    "prob_given_true": "Den uppskattade sannolikheten eller andelen g\u00e5nger denna observation \u00e4r `Sant` medan `{parent_sensor_name}` \u00e4r, eller borde vara, `{device_class_on}`.",
+                    "to_state": "Sensorns tillst\u00e5nd f\u00f6r vilket observationen kommer att betraktas som `Sant`."
+                },
+                "description": "L\u00e4gg till en observation som utv\u00e4rderas till `Sant` n\u00e4r v\u00e4rdet p\u00e5 sensorn exakt matchar *'Till tillst\u00e5nd'*. N\u00e4r `Falskt`, kommer den att uppdatera prioriteten med sannolikheter som \u00e4r inversen av de som anges nedan. Detta beteende kan \u00e5sidos\u00e4ttas genom att l\u00e4gga till observationer f\u00f6r samma enhets andra tillst\u00e5nd.",
+                "title": "L\u00e4gg till en Bayesiansk sensor"
+            },
+            "template": {
+                "data": {
+                    "name": "Namn",
+                    "prob_given_false": "Sannolikhet n\u00e4r {parent_sensor_name} \u00e4r {device_class_off}",
+                    "prob_given_true": "Sannolikhet n\u00e4r {parent_sensor_name} \u00e4r {device_class_on}",
+                    "value_template": "Mall"
+                },
+                "data_description": {
+                    "name": "Detta namn kommer att anv\u00e4ndas f\u00f6r att identifiera denna observation f\u00f6r redigering i framtiden.",
+                    "prob_given_false": "Den uppskattade sannolikheten eller andelen g\u00e5nger denna observation \u00e4r `Sant` medan `{parent_sensor_name}` \u00e4r, eller borde vara, `{device_class_off}`.",
+                    "prob_given_true": "Den uppskattade sannolikheten eller andelen g\u00e5nger denna observation \u00e4r `Sant` medan `{parent_sensor_name}` \u00e4r, eller borde vara, `{device_class_on}`.",
+                    "value_template": "En mall som utv\u00e4rderas till `Sant` kommer att uppdatera prioriteten i enlighet med detta, En mall som returnerar `Falskt` eller `Inget` kommer att uppdatera prioriteten med omv\u00e4nda sannolikheter. En mall som returnerar ett fel kommer inte att uppdatera sannolikheter. Resultaten tvingas till att vara `Sant` eller `Falskt`"
+                },
+                "description": "L\u00e4gg till en anpassad observation som utv\u00e4rderar om en mall \u00e4r observerad (`Sant`) eller inte (`Falskt`).",
+                "title": "L\u00e4gg till en Bayesiansk sensor"
+            },
+            "user": {
+                "data": {
+                    "device_class": "Enhetsklass",
+                    "name": "Namn",
+                    "prior": "F\u00f6re",
+                    "probability_threshold": "Tr\u00f6skelv\u00e4rde f\u00f6r sannolikhet"
+                },
+                "data_description": {
+                    "device_class": "V\u00e4lj den enhetsklass som du vill att sensorn ska visas som.",
+                    "prior": "Baslinjesannolikheten f\u00f6r att sensorn ska vara \"p\u00e5\", detta \u00e4r vanligtvis procentandelen av tiden som den \u00e4r sann. F\u00f6r sensorn \"Alla sover\" kan det t.ex. vara 8 timmar om dagen, 33 %.",
+                    "probability_threshold": "Den sannolikhet \u00f6ver vilken sensorn kommer att visa \"p\u00e5\". 50% b\u00f6r ge det mest exakta resultatet. Anv\u00e4nd siffror som \u00e4r st\u00f6rre \u00e4n 50% om det \u00e4r viktigt att undvika falska positiva resultat, eller vice versa."
+                },
+                "description": "Skapa en bin\u00e4r sensor som observerar tillst\u00e5ndet hos flera sensorer f\u00f6r att uppskatta om en h\u00e4ndelse intr\u00e4ffar eller om n\u00e5got \u00e4r sant. Se [dokumentationen]({url}) f\u00f6r mer information.",
+                "title": "L\u00e4gg till en Bayesiansk sensor"
+            }
+        }
+    },
+    "config_subentries": {
+        "observation": {
+            "entry_type": "Observation",
+            "error": {
+                "above_below": "Ogiltigt intervall: '\u00d6ver' m\u00e5ste vara mindre \u00e4n 'Under' n\u00e4r b\u00e5da \u00e4r inst\u00e4llda.",
+                "above_or_below": "Ogiltigt intervall: Minst ett av \"\u00d6ver\" eller \"Under\" m\u00e5ste anges.",
+                "equal_probabilities": "Om \"Sannolikhet givet sant\" och \"Sannolikhet givet falskt\" \u00e4r lika, kan denna observation inte ha n\u00e5gon effekt och \u00e4r d\u00e4rf\u00f6r \u00f6verfl\u00f6dig",
+                "extreme_prob_given_error": "Om antingen \"Sannolikhet givet falskt\" eller \"Sannolikhet givet sant\" \u00e4r 0 eller 100 kommer detta att skapa s\u00e4kerheter som \u00e5sidos\u00e4tter alla andra observationer, anv\u00e4nd ist\u00e4llet siffror n\u00e4ra 0 eller 100",
+                "overlapping_ranges": "Ogiltigt intervall: V\u00e4rdena \"\u00d6ver\" och \"Under\" \u00f6verlappar varandra med en annan observation f\u00f6r samma enhet."
+            },
+            "initiate_flow": {
+                "user": "L\u00e4gg till en observation"
+            },
+            "step": {
+                "numeric_state": {
+                    "data": {
+                        "above": "\u00d6ver",
+                        "below": "Under",
+                        "entity_id": "Entitet",
+                        "name": "Namn",
+                        "prob_given_false": "Sannolikhet n\u00e4r {parent_sensor_name} \u00e4r {device_class_off}",
+                        "prob_given_true": "Sannolikhet n\u00e4r {parent_sensor_name} \u00e4r {device_class_on}"
+                    },
+                    "data_description": {
+                        "above": "Valfritt - den nedre delen av det numeriska intervallet. V\u00e4rden som exakt matchar detta kommer inte att r\u00e4knas",
+                        "below": "Valfritt - den \u00f6vre \u00e4nden av det numeriska intervallet. V\u00e4rden som exakt matchar detta kommer endast att r\u00e4knas om mer \u00e4n ett intervall har konfigurerats f\u00f6r samma enhet.",
+                        "entity_id": "En enhet som \u00e4r korrelerad med `{parent_sensor_name}`.",
+                        "name": "Detta namn kommer att anv\u00e4ndas f\u00f6r att identifiera denna observation f\u00f6r redigering i framtiden.",
+                        "prob_given_false": "Den uppskattade sannolikheten eller andelen g\u00e5nger denna observation \u00e4r `Sant` medan `{parent_sensor_name}` \u00e4r, eller borde vara, `{device_class_off}`.",
+                        "prob_given_true": "Den uppskattade sannolikheten eller andelen g\u00e5nger denna observation \u00e4r `Sant` medan `{parent_sensor_name}` \u00e4r, eller borde vara, `{device_class_on}`."
+                    },
+                    "description": "L\u00e4gg till en observation som utv\u00e4rderas till `Sant` n\u00e4r en numerisk sensor \u00e4r inom ett valt intervall.",
+                    "title": "L\u00e4gg till en Bayesiansk sensor"
+                },
+                "reconfigure": {
+                    "data": {
+                        "above": "\u00d6ver",
+                        "below": "Under",
+                        "entity_id": "Entitet",
+                        "name": "Namn",
+                        "prob_given_false": "Sannolikhet n\u00e4r {parent_sensor_name} \u00e4r {device_class_off}",
+                        "prob_given_true": "Sannolikhet n\u00e4r {parent_sensor_name} \u00e4r {device_class_on}",
+                        "to_state": "Till tillst\u00e5nd",
+                        "value_template": "Mall"
+                    },
+                    "data_description": {
+                        "above": "Valfritt - den nedre delen av det numeriska intervallet. V\u00e4rden som exakt matchar detta kommer inte att r\u00e4knas",
+                        "below": "Valfritt - den \u00f6vre \u00e4nden av det numeriska intervallet. V\u00e4rden som exakt matchar detta kommer endast att r\u00e4knas om mer \u00e4n ett intervall har konfigurerats f\u00f6r samma enhet.",
+                        "entity_id": "En enhet som \u00e4r korrelerad med `{parent_sensor_name}`.",
+                        "name": "Detta namn kommer att anv\u00e4ndas f\u00f6r att identifiera denna observation f\u00f6r redigering i framtiden.",
+                        "prob_given_false": "Den uppskattade sannolikheten eller andelen g\u00e5nger denna observation \u00e4r `Sant` medan `{parent_sensor_name}` \u00e4r, eller borde vara, `{device_class_off}`.",
+                        "prob_given_true": "Den uppskattade sannolikheten eller andelen g\u00e5nger denna observation \u00e4r `Sant` medan `{parent_sensor_name}` \u00e4r, eller borde vara, `{device_class_on}`.",
+                        "to_state": "Sensorns tillst\u00e5nd f\u00f6r vilket observationen kommer att betraktas som `Sant`.",
+                        "value_template": "En mall som utv\u00e4rderas till `Sant` kommer att uppdatera prioriteten i enlighet med detta, En mall som returnerar `Falskt` eller `Inget` kommer att uppdatera prioriteten med omv\u00e4nda sannolikheter. En mall som returnerar ett fel kommer inte att uppdatera sannolikheter. Resultaten tvingas till att vara `Sant` eller `Falskt`"
+                    },
+                    "description": "L\u00e4gg till en observation som utv\u00e4rderas till `Sant` n\u00e4r v\u00e4rdet p\u00e5 sensorn exakt matchar *'Till tillst\u00e5nd'*. N\u00e4r `Falskt`, kommer den att uppdatera prioriteten med sannolikheter som \u00e4r inversen av de som anges nedan. Detta beteende kan \u00e5sidos\u00e4ttas genom att l\u00e4gga till observationer f\u00f6r samma enhets andra tillst\u00e5nd.",
+                    "title": "Redigera observation"
+                },
+                "state": {
+                    "data": {
+                        "entity_id": "Entitet",
+                        "name": "Namn",
+                        "prob_given_false": "Sannolikhet n\u00e4r {parent_sensor_name} \u00e4r {device_class_off}",
+                        "prob_given_true": "Sannolikhet n\u00e4r {parent_sensor_name} \u00e4r {device_class_on}",
+                        "to_state": "Till tillst\u00e5nd"
+                    },
+                    "data_description": {
+                        "entity_id": "En enhet som \u00e4r korrelerad med `{parent_sensor_name}`.",
+                        "name": "Detta namn kommer att anv\u00e4ndas f\u00f6r att identifiera denna observation f\u00f6r redigering i framtiden.",
+                        "prob_given_false": "Den uppskattade sannolikheten eller andelen g\u00e5nger denna observation \u00e4r `Sant` medan `{parent_sensor_name}` \u00e4r, eller borde vara, `{device_class_off}`.",
+                        "prob_given_true": "Den uppskattade sannolikheten eller andelen g\u00e5nger denna observation \u00e4r `Sant` medan `{parent_sensor_name}` \u00e4r, eller borde vara, `{device_class_on}`.",
+                        "to_state": "Sensorns tillst\u00e5nd f\u00f6r vilket observationen kommer att betraktas som `Sant`."
+                    },
+                    "description": "L\u00e4gg till en observation som utv\u00e4rderas till `Sant` n\u00e4r v\u00e4rdet p\u00e5 sensorn exakt matchar *'Till tillst\u00e5nd'*. N\u00e4r `Falskt`, kommer den att uppdatera prioriteten med sannolikheter som \u00e4r inversen av de som anges nedan. Detta beteende kan \u00e5sidos\u00e4ttas genom att l\u00e4gga till observationer f\u00f6r samma enhets andra tillst\u00e5nd.",
+                    "title": "L\u00e4gg till en Bayesiansk sensor"
+                },
+                "template": {
+                    "data": {
+                        "name": "Namn",
+                        "prob_given_false": "Sannolikhet n\u00e4r {parent_sensor_name} \u00e4r {device_class_off}",
+                        "prob_given_true": "Sannolikhet n\u00e4r {parent_sensor_name} \u00e4r {device_class_on}",
+                        "value_template": "Mall"
+                    },
+                    "data_description": {
+                        "name": "Detta namn kommer att anv\u00e4ndas f\u00f6r att identifiera denna observation f\u00f6r redigering i framtiden.",
+                        "prob_given_false": "Den uppskattade sannolikheten eller andelen g\u00e5nger denna observation \u00e4r `Sant` medan `{parent_sensor_name}` \u00e4r, eller borde vara, `{device_class_off}`.",
+                        "prob_given_true": "Den uppskattade sannolikheten eller andelen g\u00e5nger denna observation \u00e4r `Sant` medan `{parent_sensor_name}` \u00e4r, eller borde vara, `{device_class_on}`.",
+                        "value_template": "En mall som utv\u00e4rderas till `Sant` kommer att uppdatera prioriteten i enlighet med detta, En mall som returnerar `Falskt` eller `Inget` kommer att uppdatera prioriteten med omv\u00e4nda sannolikheter. En mall som returnerar ett fel kommer inte att uppdatera sannolikheter. Resultaten tvingas till att vara `Sant` eller `Falskt`"
+                    },
+                    "description": "L\u00e4gg till en anpassad observation som utv\u00e4rderar om en mall \u00e4r observerad (`Sant`) eller inte (`Falskt`).",
+                    "title": "L\u00e4gg till en Bayesiansk sensor"
+                },
+                "user": {
+                    "description": "\"Observationer\" \u00e4r de sensor- eller mallv\u00e4rden som \u00f6vervakas och sedan kombineras f\u00f6r att informera den bayesianska sensorns slutliga sannolikhet. Varje observation uppdaterar den bayesianska sensorns sannolikhet om den uppt\u00e4cks eller om den inte uppt\u00e4cks. Om enhetens tillst\u00e5nd blir \"otillg\u00e4ngligt\" eller \"ok\u00e4nt\" ignoreras det. Om mer \u00e4n ett tillst\u00e5nd eller mer \u00e4n ett numeriskt intervall \u00e4r konfigurerat f\u00f6r samma enhet ignoreras inversa detektioner.",
+                    "menu_options": {
+                        "numeric_state": "L\u00e4gg till en observation f\u00f6r ett numeriskt intervall",
+                        "state": "L\u00e4gg till en observation f\u00f6r en sensors tillst\u00e5nd",
+                        "template": "L\u00e4gg till en observation f\u00f6r en mall"
+                    },
+                    "title": "L\u00e4gg till en observation"
+                }
+            }
+        }
+    },
+    "issues": {
+        "manual_migration": {
+            "description": "Den Bayesianska integrationen uppdaterar nu ocks\u00e5 sannolikheten om den observerade `till_tillst\u00e5nd`, `\u00f6ver`, `under` eller `v\u00e4rde_mall` utv\u00e4rderas till `False` snarare \u00e4n bara `Sant`. S\u00e5 det \u00e4r inte l\u00e4ngre n\u00f6dv\u00e4ndigt att ha dubbla, kompletterande poster f\u00f6r varje bin\u00e4rt tillst\u00e5nd. Ta bort den speglade posten f\u00f6r `{entity}`.",
+            "title": "Manuell YAML-korrigering kr\u00e4vs f\u00f6r Bayesian"
+        },
+        "no_prob_given_false": {
+            "description": "I den bayesianska integrationen \u00e4r 'prob_given_false' nu en obligatorisk konfigurationsvariabel eftersom det inte fanns n\u00e5gon matematisk motivering f\u00f6r det tidigare standardv\u00e4rdet. V\u00e4nligen l\u00e4gg till detta i din 'configuration.yml' f\u00f6r 'bayesian/{entity}'. Dessa observationer kommer att ignoreras tills du g\u00f6r det.",
+            "title": "Manuellt YAML-till\u00e4gg kr\u00e4vs f\u00f6r Bayesian"
+        }
+    },
+    "options": {
+        "error": {
+            "equal_probabilities": "Om \"Sannolikhet givet sant\" och \"Sannolikhet givet falskt\" \u00e4r lika, kan denna observation inte ha n\u00e5gon effekt och \u00e4r d\u00e4rf\u00f6r \u00f6verfl\u00f6dig",
+            "extreme_prior_error": "\"Prior\" inst\u00e4lld p\u00e5 0% inneb\u00e4r att det \u00e4r om\u00f6jligt f\u00f6r sensorn att visa \"p\u00e5\" och 100% inneb\u00e4r att den aldrig kommer att visa \"av\", anv\u00e4nd ett n\u00e4ra tal som 0,1% eller 99,9% ist\u00e4llet",
+            "extreme_prob_given_error": "Om antingen \"Sannolikhet givet falskt\" eller \"Sannolikhet givet sant\" \u00e4r 0 eller 100 kommer detta att skapa s\u00e4kerheter som \u00e5sidos\u00e4tter alla andra observationer, anv\u00e4nd ist\u00e4llet siffror n\u00e4ra 0 eller 100",
+            "extreme_threshold_error": "\"Sannolikhetstr\u00f6skel\" inst\u00e4lld p\u00e5 0% inneb\u00e4r att sensorn alltid kommer att vara \"p\u00e5\" och 100% inneb\u00e4r att den alltid kommer att vara \"av\", anv\u00e4nd ett n\u00e4ra tal som 0,1% eller 99,9% ist\u00e4llet"
+        },
+        "step": {
+            "init": {
+                "data": {
+                    "device_class": "Enhetsklass",
+                    "name": "Namn",
+                    "prior": "F\u00f6re",
+                    "probability_threshold": "Tr\u00f6skelv\u00e4rde f\u00f6r sannolikhet"
+                },
+                "data_description": {
+                    "prior": "Baslinjesannolikheten f\u00f6r att sensorn ska vara \"p\u00e5\", detta \u00e4r vanligtvis procentandelen av tiden som den \u00e4r sann. F\u00f6r sensorn \"Alla sover\" kan det t.ex. vara 8 timmar om dagen, 33 %.",
+                    "probability_threshold": "Den sannolikhet \u00f6ver vilken sensorn kommer att visa \"p\u00e5\". 50% b\u00f6r ge det mest exakta resultatet. Anv\u00e4nd siffror som \u00e4r st\u00f6rre \u00e4n 50% om det \u00e4r viktigt att undvika falska positiva resultat, eller vice versa."
+                },
+                "description": "Dessa alternativ p\u00e5verkar hur mycket bevis som kr\u00e4vs f\u00f6r att den bayesianska sensorn ska anses vara \"p\u00e5\".",
+                "title": "Sensoralternativ"
+            }
+        }
+    },
+    "services": {
+        "reload": {
+            "description": "Laddar om bayesianska sensorer fr\u00e5n YAML-konfigurationen.",
+            "name": "Ladda om"
+        }
+    }
+}

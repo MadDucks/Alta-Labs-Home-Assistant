@@ -1,0 +1,114 @@
+{
+    "exceptions": {
+        "controller_only_service": {
+            "message": "Tik Evohome valdikliai palaiko \u201e{service}veiksmas"
+        },
+        "entity_not_found": {
+            "message": "Nurodytas subjektas `{entity_id}`nepavyko rasti"
+        },
+        "invalid_system_mode": {
+            "message": "Pra\u0161omas sistemos re\u017eimas nepalaikomas: {error}"
+        },
+        "mode_cant_be_temporary": {
+            "message": "Re\u017eimas \u201e{mode}nepalaiko 'Trukm\u0117s' arba 'Laikotarpio'"
+        },
+        "mode_cant_have_duration": {
+            "message": "Re\u017eimas \u201e{mode}`nepalaiko 'Trukm\u0117s'; vietoj to naudokite 'Laikotarp\u012f'"
+        },
+        "mode_cant_have_period": {
+            "message": "Re\u017eimas \u201e{mode}nepalaiko 'Laikotarpis'; vietoj jo naudokite 'Trukm\u0117'"
+        },
+        "mode_not_supported": {
+            "message": "Re\u017eimas ' {mode} ' \u0160is valdiklis nepalaiko"
+        },
+        "zone_only_service": {
+            "message": "Tik zonos palaiko `{service}veiksmas"
+        }
+    },
+    "issues": {
+        "deprecated_clear_zone_override_service": {
+            "description": "Veiksmas 'clear_zone_override' yra nebenaudojamas ir nebeveiks Home Assistant programoje. {breaks_in_ha_version} Vietoj to naudokite zonos mygtuk\u0105 Atstatyti.",
+            "title": "Evohome veiksmas 'I\u0161valyti zonos vir\u0161ijim\u0105' nebenaudojamas"
+        },
+        "deprecated_controller_service": {
+            "description": "\u201eThe `{service}Veiksmas be `entity_id` nebenaudojamas ir nebeveiks Home Assistant. {breaks_in_ha_version} Atnaujinkite bet kok\u012f automatizavim\u0105 ar scenarij\u0173, \u012ftraukdami `entity_id`, skirt\u0105 valdiklio klimato objektui.",
+            "title": "Netikslinis Evohome valdiklio veiksmas nebenaudojamas"
+        },
+        "deprecated_preset_reset": {
+            "description": "Evohome valdiklyje nebenaudojamas i\u0161ankstinis nustatymas 'Atstatyti' ir nebeveiks Home Assistant. {breaks_in_ha_version}Vietoj to naudokite sistemos mygtuk\u0105 'Atstatyti'.",
+            "title": "Evohome atstatymo i\u0161ankstinis nustatymas nebenaudojamas."
+        },
+        "deprecated_refresh_system_service": {
+            "description": "Veiksmas 'refresh_system' yra nebenaudojamas ir nebeveiks Home Assistant. {breaks_in_ha_version} Vietoj to naudokite veiksm\u0105 `homeassistant.update_entity`, nukreipt\u0105 \u012f valdiklio klimato objekt\u0105.",
+            "title": "Evohome veiksmas 'Atnaujinti sistem\u0105' nebenaudojamas"
+        },
+        "deprecated_reset_system_service": {
+            "description": "Veiksmas 'reset_system' yra nebenaudojamas ir nebeveiks Home Assistant. {breaks_in_ha_version} Vietoj to naudokite sistemos mygtuk\u0105 Atstatyti.",
+            "title": "Evohome veiksmas 'Atstatyti sistem\u0105' nebenaudojamas"
+        }
+    },
+    "services": {
+        "clear_zone_override": {
+            "description": "Nustato zon\u0105 pagal savo tvarkara\u0161t\u012f (nebenaudojama).",
+            "name": "I\u0161valyti zonos nepaisym\u0105"
+        },
+        "refresh_system": {
+            "description": "I\u0161 tiek\u0117jo serveri\u0173 i\u0161traukia naujausius duomenis dabar, o ne laukia kito suplanuoto atnaujinimo (nebenaudojama).",
+            "name": "Atnaujinti sistem\u0105"
+        },
+        "reset_system": {
+            "description": "Nustato sistemos re\u017eim\u0105 \u012f 'Auto' ir atstato visas jos zonas, kad jos atitikt\u0173 j\u0173 tvarkara\u0161\u010dius (nebenaudojama). Kai kurios senesn\u0117s sistemos gali nepalaikyti \u0161ios funkcijos.",
+            "name": "I\u0161 naujo nustatyti sistem\u0105"
+        },
+        "set_dhw_override": {
+            "description": "Perra\u0161o kar\u0161to vandens b\u016bsen\u0105 neribotam laikui arba nurodytam laikotarpiui, po kurio vanduo gr\u012f\u0161 prie savo grafiko.",
+            "fields": {
+                "duration": {
+                    "description": "Po \u0161io laiko kar\u0161to vandens ruo\u0161imas gr\u012f\u0161 \u012f savo grafik\u0105. Jei 0, pakeitimas galios iki kito pagal grafik\u0105 nustatytos temperat\u016bros.",
+                    "name": "Trukm\u0117"
+                },
+                "state": {
+                    "description": "Kar\u0161to vandens b\u016bsena: Taip (\u012fjungta: vanduo \u0161ildomas iki nustatytos vert\u0117s) arba Ne (i\u0161jungta).",
+                    "name": "B\u016bsena"
+                }
+            },
+            "name": "Nustatykite kar\u0161to vandens ruo\u0161imo perra\u0161ym\u0105"
+        },
+        "set_system_mode": {
+            "description": "Nustato sistemos re\u017eim\u0105 \u2013 neribotam laikui arba iki nurodyto pabaigos laiko, po kurio jis gr\u012f\u017eta \u012f 'Automatinis'. Ne visos sistemos palaiko visus re\u017eimus.",
+            "fields": {
+                "duration": {
+                    "description": "Trukm\u0117 valandomis; naudojama tik su AutoWithEco re\u017eimu (iki 24 valand\u0173).",
+                    "name": "Trukm\u0117"
+                },
+                "entity_id": {
+                    "description": "Evohome valdiklio klimato \u012frenginys.",
+                    "name": "Subjektas"
+                },
+                "mode": {
+                    "description": "Re\u017eimas, \u012f kur\u012f reikia nustatyti sistem\u0105.",
+                    "name": "Re\u017eimas"
+                },
+                "period": {
+                    "description": "Laikotarpis dienomis; naudojamas tik su 'I\u0161vyk\u0119', 'Dienos nedarbo diena' arba 'Pasirinktinis' re\u017eimu. Sistema gr\u012f\u0161 \u012f 'Automatin\u012f' re\u017eim\u0105 vidurnakt\u012f (iki 99 dien\u0173, \u0161iandien yra 1 diena).",
+                    "name": "Laikotarpis"
+                }
+            },
+            "name": "Nustatykite sistemos re\u017eim\u0105"
+        },
+        "set_zone_override": {
+            "description": "Perra\u0161o zonos nustatyt\u0105j\u0105 vert\u0119 neribotam laikui arba nurodytam laikotarpiui, po kurio ji gr\u012f\u0161 prie savo tvarkara\u0161\u010dio.",
+            "fields": {
+                "duration": {
+                    "description": "Po \u0161io laiko zona gr\u012f\u0161 \u012f savo tvarkara\u0161t\u012f. Jei 0, pakeitimas galioja iki kitos suplanuotos kontrolin\u0117s vert\u0117s.",
+                    "name": "Trukm\u0117"
+                },
+                "setpoint": {
+                    "description": "Vietoj suplanuotos nustatytos vert\u0117s naudotina temperat\u016bra.",
+                    "name": "Nustatytasis ta\u0161kas"
+                }
+            },
+            "name": "Nustatyti zonos nepaisym\u0105"
+        }
+    }
+}

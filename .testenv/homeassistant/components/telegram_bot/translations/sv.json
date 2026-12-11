@@ -1,0 +1,1406 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Tj\u00e4nsten \u00e4r redan konfigurerad"
+        },
+        "error": {
+            "bot_logout_failed": "Det gick inte att logga ut fr\u00e5n Telegram-boten. F\u00f6rs\u00f6k igen senare.",
+            "invalid_api_key": "Ogiltig API-nyckel",
+            "invalid_proxy_url": "{proxy_url_error}",
+            "invalid_trusted_networks": "Ogiltigt betrott n\u00e4tverk: {error_message}",
+            "invalid_url": "URL m\u00e5ste b\u00f6rja med https",
+            "no_url_available": "URL kr\u00e4vs eftersom du inte har konfigurerat en extern URL i Home Assistant",
+            "telegram_error": "Fel fr\u00e5n Telegram: {error_message}"
+        },
+        "step": {
+            "reauth_confirm": {
+                "data": {
+                    "api_key": "API-nyckel"
+                },
+                "data_description": {
+                    "api_key": "API-token f\u00f6r din bot."
+                },
+                "title": "Autentisera Telegram-bot p\u00e5 nytt"
+            },
+            "reconfigure": {
+                "data": {
+                    "platform": "Plattform"
+                },
+                "data_description": {
+                    "platform": "Implementering av Telegram-bot"
+                },
+                "description": "Konfigurera om Telegram-bot",
+                "sections": {
+                    "additional_settings": {
+                        "data": {
+                            "api_endpoint": "API-\u00e4ndpunkt",
+                            "proxy_url": "Proxy-URL"
+                        },
+                        "data_description": {
+                            "api_endpoint": "Slutpunkt f\u00f6r Telegram-botens API-server.\nBoten kommer att **sp\u00e4rras i 10 minuter** om du \u00e5terg\u00e5r till standardinst\u00e4llningen.\nStandard: `{default_api_endpoint}`.",
+                            "proxy_url": "Proxy-URL, om du arbetar bakom en. Eventuellt inklusive anv\u00e4ndarnamn och l\u00f6senord.\n({socks_url})"
+                        },
+                        "name": "Ytterligare alternativ"
+                    }
+                },
+                "title": "Inst\u00e4llning av Telegram-bot"
+            },
+            "user": {
+                "data": {
+                    "api_key": "API-token",
+                    "platform": "Plattform"
+                },
+                "data_description": {
+                    "api_key": "API-token f\u00f6r din bot.",
+                    "platform": "Implementering av Telegram-bot"
+                },
+                "description": "F\u00f6lj dessa steg f\u00f6r att skapa en Telegram-bot: \n\n1. \u00d6ppna Telegram och starta en chatt med [{botfather_username}]({botfather_url}). \n1. Skicka kommandot `/newbot`. \n1. F\u00f6lj instruktionerna f\u00f6r att skapa din bot och f\u00e5 din API-token.",
+                "sections": {
+                    "additional_settings": {
+                        "data": {
+                            "api_endpoint": "API-\u00e4ndpunkt",
+                            "proxy_url": "Proxy-URL"
+                        },
+                        "data_description": {
+                            "api_endpoint": "Slutpunkt f\u00f6r Telegram-botens API-server.\nBoten kommer att **sp\u00e4rras i 10 minuter** om du \u00e5terg\u00e5r till standardinst\u00e4llningen.\nStandard: `{default_api_endpoint}`.",
+                            "proxy_url": "Proxy-URL, om du arbetar bakom en. Eventuellt inklusive anv\u00e4ndarnamn och l\u00f6senord.\n({socks_url})"
+                        },
+                        "name": "Ytterligare alternativ"
+                    }
+                }
+            },
+            "webhooks": {
+                "data": {
+                    "trusted_networks": "Betrodda n\u00e4tverk",
+                    "url": "URL"
+                },
+                "data_description": {
+                    "trusted_networks": "Telegram-serverns \u00e5tkomst-ACL som lista. \nStandard: 149.154.160.0/20, 91.108.4.0/22",
+                    "url": "Till\u00e5t att skriva \u00f6ver den externa URL:en fr\u00e5n Home Assistant-konfigurationen f\u00f6r olika inst\u00e4llningar."
+                },
+                "title": "Webhooks n\u00e4tverkskonfiguration"
+            }
+        }
+    },
+    "config_subentries": {
+        "allowed_chat_ids": {
+            "abort": {
+                "already_configured": "Chatt redan konfigurerad",
+                "entry_not_loaded": "{telegram_bot} \u00e4r inte laddad"
+            },
+            "entry_type": "Till\u00e5tet chatt-ID",
+            "error": {
+                "chat_not_found": "Chatt hittades inte",
+                "telegram_error": "Fel fr\u00e5n Telegram: {error_message}"
+            },
+            "initiate_flow": {
+                "user": "L\u00e4gg till till\u00e5tet chatt-ID"
+            },
+            "step": {
+                "user": {
+                    "data": {
+                        "chat_id": "Chatt-ID"
+                    },
+                    "data_description": {
+                        "chat_id": "ID som representerar anv\u00e4ndaren eller gruppchatten dit meddelanden kan skickas."
+                    },
+                    "description": "Innan du forts\u00e4tter, skicka ett meddelande till din bot: [{bot_username}]({bot_url}). Detta kr\u00e4vs eftersom Telegram f\u00f6rhindrar att botar initierar chattar med anv\u00e4ndare.\n\nF\u00f6lj sedan dessa steg f\u00f6r att f\u00e5 ditt chatt-ID:\n\n1. \u00d6ppna Telegram och starta en chatt med [{id_bot_username}]({id_bot_url}).\n1. Skicka valfritt meddelande till boten.\n1. Ditt chatt-ID finns i f\u00e4ltet `ID` i botens svar.\n\nSenaste chatten: {most_recent_chat}",
+                    "title": "L\u00e4gg till chatt"
+                }
+            }
+        }
+    },
+    "entity": {
+        "event": {
+            "update_event": {
+                "name": "Uppdatera h\u00e4ndelse",
+                "state_attributes": {
+                    "args": {
+                        "name": "Mottagna kommandorargument"
+                    },
+                    "chat_id": {
+                        "name": "Chatt-ID"
+                    },
+                    "command": {
+                        "name": "Mottaget kommando"
+                    },
+                    "data": {
+                        "name": "Mottaget callback query"
+                    },
+                    "date": {
+                        "name": "Mottaget datum och tid"
+                    },
+                    "event_type": {
+                        "state": {
+                            "telegram_attachment": "Bilaga togs emot",
+                            "telegram_callback": "Callback query mottagen",
+                            "telegram_command": "Kommando mottaget",
+                            "telegram_sent": "Meddelande skickat",
+                            "telegram_text": "Textmeddelande mottaget"
+                        }
+                    },
+                    "file_id": {
+                        "name": "Mottaget fil-ID"
+                    },
+                    "file_mime_type": {
+                        "name": "Mottagen fil MIME-typ"
+                    },
+                    "file_name": {
+                        "name": "Mottaget filnamn"
+                    },
+                    "file_size": {
+                        "name": "Mottagen filstorlek (bytes)"
+                    },
+                    "from_first": {
+                        "name": "Mottaget fr\u00e5n f\u00f6rnamn"
+                    },
+                    "from_last": {
+                        "name": "Mottaget fr\u00e5n efternamn"
+                    },
+                    "id": {
+                        "name": "ID"
+                    },
+                    "message_id": {
+                        "name": "Skickat meddelande-ID"
+                    },
+                    "message_tag": {
+                        "name": "Skickat meddelandetagg"
+                    },
+                    "message_thread_id": {
+                        "name": "Mottaget meddelandetr\u00e5ds-ID"
+                    },
+                    "text": {
+                        "name": "Mottagen text/bildtext"
+                    },
+                    "user_id": {
+                        "name": "Mottagen fr\u00e5n anv\u00e4ndar-ID"
+                    }
+                }
+            }
+        }
+    },
+    "exceptions": {
+        "action_failed": {
+            "message": "\u00c5tg\u00e4rden misslyckades.{error}"
+        },
+        "allowlist_external_dirs_error": {
+            "message": "Fils\u00f6kv\u00e4gen har inte konfigurerats i allowlist_external_dirs."
+        },
+        "cannot_connect": {
+            "message": "Det gick inte att ansluta till Telegram."
+        },
+        "entry_not_loaded": {
+            "message": "{telegram_bot} \u00e4r inte laddad"
+        },
+        "failed_to_load_url": {
+            "message": "Kunde inte l\u00e4sa in URL: {error}"
+        },
+        "invalid_chat_ids": {
+            "message": "Ogiltiga chatt-ID: {chat_ids}. Konfigurera chatt-ID:n f\u00f6r {bot_name}."
+        },
+        "invalid_directory_path": {
+            "message": "Ogiltig katalogv\u00e4g: {directory_path}. S\u00f6kv\u00e4gen f\u00e5r inte inneh\u00e5lla `~` eller `..`."
+        },
+        "invalid_file_name": {
+            "message": "Ogiltigt filnamn: {file_name}. Filnamnet f\u00e5r inte inneh\u00e5lla `~`, `..`, `/` eller `\\`."
+        },
+        "invalid_inline_keyboard": {
+            "message": "Ogiltigt v\u00e4rde f\u00f6r inb\u00e4ddat tangentbord. Endast str\u00e4ngar eller listor accepteras."
+        },
+        "invalid_notify_entity": {
+            "message": "Ogiltig aviseringsenhet: {entity_id}"
+        },
+        "missing_allowed_chat_ids": {
+            "message": "Inga till\u00e5tna chatt-ID:n hittades. L\u00e4gg till till\u00e5tna chatt-ID:n f\u00f6r {bot_name}."
+        },
+        "missing_input": {
+            "message": "{field} kr\u00e4vs."
+        },
+        "missing_notify_entities": {
+            "message": "Ange minst en mottagare."
+        },
+        "multiple_errors": {
+            "message": "\u00c5tg\u00e4rden misslyckades p\u00e5 grund av flera fel.\n{errors}"
+        }
+    },
+    "issues": {
+        "deprecated_timeout_parameter": {
+            "fix_flow": {
+                "step": {
+                    "confirm": {
+                        "title": "Parametern `timeout` f\u00f6r {integration_title} tas bort"
+                    }
+                }
+            },
+            "title": "Parametern `timeout` f\u00f6r {integration_title} tas bort"
+        },
+        "migrate_chat_ids_in_target": {
+            "fix_flow": {
+                "step": {
+                    "confirm": {
+                        "title": "Parametern `target` f\u00f6r {integration_title} kommer att tas bort"
+                    }
+                }
+            },
+            "title": "Parametern `target` f\u00f6r {integration_title} kommer att tas bort"
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "parse_mode": "Parsningsl\u00e4ge"
+                },
+                "data_description": {
+                    "parse_mode": "Standardparsningsl\u00e4ge f\u00f6r meddelanden om det inte specifieras explicit i meddelandedata."
+                },
+                "title": "Konfigurera Telegram-bot"
+            }
+        }
+    },
+    "selector": {
+        "authentication": {
+            "options": {
+                "basic": "Grundl\u00e4ggande",
+                "bearer_token": "B\u00e4rartoken",
+                "digest": "Sammanfattning"
+            }
+        },
+        "chat_action": {
+            "options": {
+                "choose_sticker": "V\u00e4lja klisterm\u00e4rke",
+                "find_location": "Hitta plats",
+                "record_video": "Spela in video",
+                "record_video_note": "Spela in en videoanteckning",
+                "record_voice": "R\u00f6stinspelning",
+                "typing": "Skriver",
+                "upload_document": "Skickar upp dokument",
+                "upload_photo": "Skickar upp foto",
+                "upload_video": "Skickar upp video",
+                "upload_video_note": "Skickar upp videoanteckning",
+                "upload_voice": "Skickar upp r\u00f6st"
+            }
+        },
+        "media": {
+            "fields": {
+                "authentication": "Autentisering",
+                "caption": "Bildtext",
+                "file": "Fil",
+                "media_type": "Mediatyp",
+                "password": "L\u00f6senord",
+                "url": "URL",
+                "username": "Anv\u00e4ndarnamn",
+                "verify_ssl": "Verifiera SSL"
+            }
+        },
+        "media_type": {
+            "options": {
+                "animation": "Animation",
+                "audio": "Ljud",
+                "document": "Dokument",
+                "photo": "Foto",
+                "video": "Video"
+            }
+        },
+        "parse_mode": {
+            "options": {
+                "html": "HTML",
+                "markdown": "Markdown (\u00e4ldre)",
+                "markdownv2": "MarkdownV2",
+                "plain_text": "Klartext"
+            }
+        },
+        "platforms": {
+            "options": {
+                "broadcast": "Broadcast",
+                "polling": "Polling",
+                "webhooks": "Webhooks"
+            }
+        }
+    },
+    "services": {
+        "answer_callback_query": {
+            "description": "Svarar p\u00e5 en callback-fr\u00e5ga som st\u00e4lls genom att klicka p\u00e5 en tangentbordsknapp online. Svaret visas f\u00f6r anv\u00e4ndaren som en avisering h\u00f6gst upp p\u00e5 chattsk\u00e4rmen eller som en varning.",
+            "fields": {
+                "callback_query_id": {
+                    "description": "Unikt ID f\u00f6r \u00e5teruppringningssvaret.",
+                    "name": "Callback query-ID"
+                },
+                "config_entry_id": {
+                    "description": "Den konfigurationspost som representerar den Telegram-bot som ska svara p\u00e5 callback-fr\u00e5gan.",
+                    "name": "ID f\u00f6r konfigurationspost"
+                },
+                "message": {
+                    "description": "Oformaterat meddelandetext i aviseringen.",
+                    "name": "Meddelande"
+                },
+                "show_alert": {
+                    "description": "Visa en permanent avisering.",
+                    "name": "Visa varning"
+                }
+            },
+            "name": "Svara callback query"
+        },
+        "delete_message": {
+            "description": "Raderar ett tidigare skickat meddelande.",
+            "fields": {
+                "chat_id": {
+                    "description": "ID f\u00f6r den chatt d\u00e4r meddelandet ska raderas.",
+                    "name": "Chatt-ID"
+                },
+                "config_entry_id": {
+                    "description": "Den konfigurationspost som representerar den Telegram-bot som ska ta bort meddelandet.",
+                    "name": "ID f\u00f6r konfigurationspost"
+                },
+                "entity_id": {
+                    "description": "Aviseringsm\u00e5l.",
+                    "name": "Aviseringsm\u00e5l"
+                },
+                "message_id": {
+                    "description": "ID f\u00f6r det meddelande som ska raderas.",
+                    "name": "Meddelande-ID"
+                }
+            },
+            "name": "Radera meddelande",
+            "sections": {
+                "additional_fields": {
+                    "name": "Ytterligare alternativ"
+                }
+            }
+        },
+        "download_file": {
+            "description": "Ladda ner filen till en lokal s\u00f6kv\u00e4g.",
+            "fields": {
+                "config_entry_id": {
+                    "description": "Konfigurationsposten som avser den Telegram-bot som ska h\u00e4mta filen.",
+                    "name": "ID f\u00f6r konfigurationspost"
+                },
+                "directory_path": {
+                    "description": "Lokal s\u00f6kv\u00e4g till d\u00e4r filen ska sparas. Standardinst\u00e4llningen \u00e4r katalogen 'telegram_bot' i din Home Assistant-konfigurationskatalog.",
+                    "example": "/config/telegram_bot",
+                    "name": "Katalogs\u00f6kv\u00e4g"
+                },
+                "file_id": {
+                    "description": "ID f\u00f6r den fil som ska h\u00e4mtas.",
+                    "name": "Fil-ID"
+                },
+                "file_name": {
+                    "description": "Namn att spara filen som. Om inget namn anges kommer det ursprungliga filnamnet att anv\u00e4ndas.",
+                    "name": "Filnamn"
+                }
+            },
+            "name": "Ladda ner fil"
+        },
+        "edit_caption": {
+            "description": "Redigerar bildtexten i ett tidigare skickat meddelande.",
+            "fields": {
+                "caption": {
+                    "description": "Meddelandetexten i aviseringen.",
+                    "name": "Bildtext"
+                },
+                "chat_id": {
+                    "description": "ID f\u00f6r den chatt d\u00e4r bildtexten ska redigeras.",
+                    "name": "Chatt-ID"
+                },
+                "config_entry_id": {
+                    "description": "Den konfigurationspost som representerar den Telegram-bot som ska redigera bildtexten.",
+                    "name": "ID f\u00f6r konfigurationspost"
+                },
+                "entity_id": {
+                    "description": "Aviseringsm\u00e5l.",
+                    "name": "Aviseringsm\u00e5l"
+                },
+                "inline_keyboard": {
+                    "description": "Kommaseparerad lista \u00f6ver rader med kommandon f\u00f6r att skapa ett anpassat inline-tangentbord med knappar och tillh\u00f6rande callback-data.",
+                    "name": "Inline-tangentbord"
+                },
+                "message_id": {
+                    "description": "ID f\u00f6r det meddelande som ska redigeras.",
+                    "name": "Meddelande-ID"
+                }
+            },
+            "name": "Redigera bildtext",
+            "sections": {
+                "additional_fields": {
+                    "name": "Ytterligare alternativ"
+                }
+            }
+        },
+        "edit_message": {
+            "description": "Redigerar ett tidigare skickat meddelande.",
+            "fields": {
+                "chat_id": {
+                    "description": "ID f\u00f6r den chatt d\u00e4r meddelandet ska redigeras.",
+                    "name": "Chatt-ID"
+                },
+                "config_entry_id": {
+                    "description": "Den konfigurationspost som representerar den Telegram-bot som ska redigera meddelandet.",
+                    "name": "ID f\u00f6r konfigurationspost"
+                },
+                "disable_web_page_preview": {
+                    "description": "Inaktiverar f\u00f6rhandsgranskning av l\u00e4nkar i meddelandet.",
+                    "name": "Inaktivera f\u00f6rhandsgranskning av webbsidor"
+                },
+                "entity_id": {
+                    "description": "Aviseringsm\u00e5l.",
+                    "name": "Aviseringsm\u00e5l"
+                },
+                "inline_keyboard": {
+                    "description": "Kommaseparerad lista \u00f6ver rader med kommandon f\u00f6r att skapa ett anpassat inline-tangentbord med knappar och tillh\u00f6rande callback-data.",
+                    "name": "Inline-tangentbord"
+                },
+                "message": {
+                    "description": "Meddelandetexten i aviseringen.",
+                    "name": "Meddelande"
+                },
+                "message_id": {
+                    "description": "ID f\u00f6r det meddelande som ska redigeras.",
+                    "name": "Meddelande-ID"
+                },
+                "parse_mode": {
+                    "description": "Analysator f\u00f6r meddelandetexten.\nSe [formateringsalternativ]({formatting_options_url}) f\u00f6r mer information.",
+                    "name": "Parse-l\u00e4ge"
+                },
+                "title": {
+                    "description": "Valfri titel f\u00f6r aviseringen. Kommer att komponeras som '%title\n%message'.",
+                    "name": "Titel"
+                }
+            },
+            "name": "Redigera meddelande",
+            "sections": {
+                "additional_fields": {
+                    "name": "Ytterligare alternativ"
+                }
+            }
+        },
+        "edit_message_media": {
+            "description": "Redigerar medieinneh\u00e5llet i ett tidigare skickat meddelande.",
+            "fields": {
+                "authentication": {
+                    "description": "Definiera vilken autentiseringsmetod som ska anv\u00e4ndas. St\u00e4ll in p\u00e5 \"Basic\" f\u00f6r HTTP grundautentisering, \"Digest\" f\u00f6r HTTP digest-autentisering eller \"Bearer token\" f\u00f6r OAuth 2.0 bearer token-autentisering.",
+                    "name": "Autentiseringsmetod"
+                },
+                "caption": {
+                    "description": "Mediernas rubrik.\nG\u00e5r det inte att tolka entiteterna? Formatera ditt meddelande enligt [formateringsalternativen]({formatting_options_url}).",
+                    "name": "Bildtext"
+                },
+                "chat_id": {
+                    "description": "ID f\u00f6r den chatt d\u00e4r meddelandet ska redigeras.",
+                    "name": "Chatt-ID"
+                },
+                "config_entry_id": {
+                    "description": "Konfigurationsposten som representerar Telegram boten f\u00f6r att redigera meddelandemediet.",
+                    "name": "ID f\u00f6r konfigurationspost"
+                },
+                "entity_id": {
+                    "description": "Aviseringsm\u00e5l.",
+                    "name": "Aviseringsm\u00e5l"
+                },
+                "file": {
+                    "description": "Lokal s\u00f6kv\u00e4g till media.",
+                    "name": "Fil"
+                },
+                "inline_keyboard": {
+                    "description": "Kommaseparerad lista \u00f6ver rader med kommandon f\u00f6r att skapa ett anpassat inline-tangentbord med knappar och tillh\u00f6rande callback-data.",
+                    "name": "Inline-tangentbord"
+                },
+                "media_type": {
+                    "description": "Typ f\u00f6r de nya medierna.",
+                    "name": "Mediatyp"
+                },
+                "message_id": {
+                    "description": "ID f\u00f6r det meddelande som ska redigeras.",
+                    "name": "Meddelande-ID"
+                },
+                "password": {
+                    "description": "L\u00f6senord (eller b\u00e4rartoken) f\u00f6r en URL som kr\u00e4ver HTTP-autentisering.",
+                    "name": "L\u00f6senord"
+                },
+                "url": {
+                    "description": "Fj\u00e4rrv\u00e4g till media.",
+                    "name": "URL"
+                },
+                "username": {
+                    "description": "Anv\u00e4ndarnamn f\u00f6r en URL som kr\u00e4ver autentisering av typen \"Basic\" eller \"Digest\".",
+                    "name": "Anv\u00e4ndarnamn"
+                },
+                "verify_ssl": {
+                    "description": "Aktivera eller inaktivera verifiering av SSL-certifikat. Inaktivera om du laddar ned filen fr\u00e5n en URL och du inte vill verifiera serverns SSL-certifikat.",
+                    "name": "Verifiera SSL"
+                }
+            },
+            "name": "Redigera meddelande media",
+            "sections": {
+                "additional_fields": {
+                    "name": "Ytterligare alternativ"
+                },
+                "url_options": {
+                    "name": "URL-alternativ"
+                }
+            }
+        },
+        "edit_replymarkup": {
+            "description": "Redigerar inline-tangentbordet i ett tidigare skickat meddelande.",
+            "fields": {
+                "chat_id": {
+                    "description": "ID f\u00f6r den chatt d\u00e4r svarsmarkeringen ska redigeras.",
+                    "name": "Chatt-ID"
+                },
+                "config_entry_id": {
+                    "description": "Den konfigurationspost som representerar den Telegram-bot som ska redigera svarsmarkeringen.",
+                    "name": "ID f\u00f6r konfigurationspost"
+                },
+                "entity_id": {
+                    "description": "Aviseringsm\u00e5l.",
+                    "name": "Aviseringsm\u00e5l"
+                },
+                "inline_keyboard": {
+                    "description": "Kommaseparerad lista \u00f6ver rader med kommandon f\u00f6r att skapa ett anpassat inline-tangentbord med knappar och tillh\u00f6rande callback-data.",
+                    "name": "Inline-tangentbord"
+                },
+                "message_id": {
+                    "description": "ID f\u00f6r det meddelande som ska redigeras.",
+                    "name": "Meddelande-ID"
+                }
+            },
+            "name": "Redigera markering av svar",
+            "sections": {
+                "additional_fields": {
+                    "name": "Ytterligare alternativ"
+                }
+            }
+        },
+        "leave_chat": {
+            "description": "Tar bort boten fr\u00e5n chatten.",
+            "fields": {
+                "chat_id": {
+                    "description": "Chatt-ID f\u00f6r gruppen som boten ska tas bort fr\u00e5n.",
+                    "name": "Chatt-ID"
+                },
+                "config_entry_id": {
+                    "description": "Konfigurationsposten som representerar Telegram-boten som ska l\u00e4mna chatten.",
+                    "name": "ID f\u00f6r konfigurationspost"
+                },
+                "entity_id": {
+                    "description": "Aviseringsm\u00e5l.",
+                    "name": "Aviseringsm\u00e5l"
+                }
+            },
+            "name": "L\u00e4mna chatt",
+            "sections": {
+                "additional_fields": {
+                    "name": "Ytterligare alternativ"
+                }
+            }
+        },
+        "send_animation": {
+            "description": "Skickar en animation.",
+            "fields": {
+                "authentication": {
+                    "description": "Definiera vilken autentiseringsmetod som ska anv\u00e4ndas. St\u00e4ll in p\u00e5 \"Basic\" f\u00f6r HTTP grundautentisering, \"Digest\" f\u00f6r HTTP digest-autentisering eller \"Bearer token\" f\u00f6r OAuth 2.0 bearer token-autentisering.",
+                    "name": "Autentiseringsmetod"
+                },
+                "caption": {
+                    "description": "Mediernas rubrik.\nG\u00e5r det inte att tolka entiteterna? Formatera ditt meddelande enligt [formateringsalternativen]({formatting_options_url}).",
+                    "name": "Bildtext"
+                },
+                "chat_id": {
+                    "description": "En array av f\u00f6rgodk\u00e4nda chatt-ID:n som meddelandet ska skickas till. Om den inte finns \u00e4r det f\u00f6rsta till\u00e5tna chatt-ID:t standard.",
+                    "name": "Chatt-ID"
+                },
+                "config_entry_id": {
+                    "description": "Den konfigurationspost som representerar den Telegram-bot som ska skicka animationen.",
+                    "name": "ID f\u00f6r konfigurationspost"
+                },
+                "disable_notification": {
+                    "description": "Skickar tyst avisering. iOS-anv\u00e4ndare och webbanv\u00e4ndare kommer inte att f\u00e5 n\u00e5gon avisering, Android-anv\u00e4ndare kommer att f\u00e5 en avisering utan ljud.",
+                    "name": "Inaktivera avisering"
+                },
+                "entity_id": {
+                    "description": "Aviseringsm\u00e5l.",
+                    "name": "Aviseringsm\u00e5l"
+                },
+                "file": {
+                    "description": "Lokal s\u00f6kv\u00e4g till en GIF eller H.264/MPEG-4 AVC-video utan ljud.",
+                    "name": "Fil"
+                },
+                "inline_keyboard": {
+                    "description": "Kommaseparerad lista \u00f6ver rader med kommandon f\u00f6r att skapa ett anpassat inline-tangentbord med knappar och tillh\u00f6rande callback-data.",
+                    "name": "Inline-tangentbord"
+                },
+                "keyboard": {
+                    "description": "Kommaseparerad lista \u00f6ver rader med kommandon f\u00f6r att skapa ett anpassat tangentbord.",
+                    "name": "Tangentbord"
+                },
+                "message_tag": {
+                    "description": "Tagg f\u00f6r skickat meddelande.",
+                    "name": "Meddelandetagg"
+                },
+                "message_thread_id": {
+                    "description": "Unik identifierare f\u00f6r forumets m\u00e5lmeddelandetr\u00e5d (\u00e4mne); Endast f\u00f6r forumets supergrupper.",
+                    "name": "Meddelandetr\u00e5ds-ID"
+                },
+                "parse_mode": {
+                    "description": "Analysator f\u00f6r meddelandetexten.\nSe [formateringsalternativ]({formatting_options_url}) f\u00f6r mer information.",
+                    "name": "Parse-l\u00e4ge"
+                },
+                "password": {
+                    "description": "L\u00f6senord (eller b\u00e4rartoken) f\u00f6r en URL som kr\u00e4ver HTTP-autentisering.",
+                    "name": "L\u00f6senord"
+                },
+                "reply_to_message_id": {
+                    "description": "Markera meddelandet som ett svar p\u00e5 ett tidigare meddelande.",
+                    "name": "Svara p\u00e5 meddelande-ID"
+                },
+                "url": {
+                    "description": "Fj\u00e4rrs\u00f6kv\u00e4g till en GIF- eller H.264/MPEG-4 AVC-video utan ljud.",
+                    "name": "URL"
+                },
+                "username": {
+                    "description": "Anv\u00e4ndarnamn f\u00f6r en URL som kr\u00e4ver autentisering av typen \"Basic\" eller \"Digest\".",
+                    "name": "Anv\u00e4ndarnamn"
+                },
+                "verify_ssl": {
+                    "description": "Aktivera eller inaktivera verifiering av SSL-certifikat. Inaktivera om du laddar ned filen fr\u00e5n en URL och du inte vill verifiera serverns SSL-certifikat.",
+                    "name": "Verifiera SSL"
+                }
+            },
+            "name": "Skicka animation",
+            "sections": {
+                "additional_fields": {
+                    "name": "Ytterligare alternativ"
+                },
+                "url_options": {
+                    "name": "URL-alternativ"
+                }
+            }
+        },
+        "send_chat_action": {
+            "description": "Skickar en chatt\u00e5tg\u00e4rd",
+            "fields": {
+                "chat_action": {
+                    "description": "Chatt\u00e5tg\u00e4rd som ska skickas.",
+                    "name": "Chatt\u00e5tg\u00e4rd"
+                },
+                "chat_id": {
+                    "description": "En array av f\u00f6rgodk\u00e4nda chatt-ID:n som meddelandet ska skickas till. Om den inte finns \u00e4r det f\u00f6rsta till\u00e5tna chatt-ID:t standard.",
+                    "name": "Chatt-ID"
+                },
+                "config_entry_id": {
+                    "description": "Konfigurationsposten som representerar Telegram boten f\u00f6r att skicka chatt\u00e5tg\u00e4rden.",
+                    "name": "Konfigurationspost ID"
+                },
+                "entity_id": {
+                    "description": "Aviseringsm\u00e5l.",
+                    "name": "Aviseringsm\u00e5l"
+                },
+                "message_thread_id": {
+                    "description": "Unik identifierare f\u00f6r forumets m\u00e5lmeddelandetr\u00e5d (\u00e4mne); endast f\u00f6r forumets supergrupper.",
+                    "name": "Meddelandetr\u00e5ds ID"
+                }
+            },
+            "name": "Skicka chatt\u00e5tg\u00e4rd",
+            "sections": {
+                "additional_fields": {
+                    "name": "Ytterligare alternativ"
+                }
+            }
+        },
+        "send_document": {
+            "description": "Skickar ett dokument",
+            "fields": {
+                "authentication": {
+                    "description": "Definiera vilken autentiseringsmetod som ska anv\u00e4ndas. St\u00e4ll in p\u00e5 \"Basic\" f\u00f6r HTTP grundautentisering, \"Digest\" f\u00f6r HTTP digest-autentisering eller \"Bearer token\" f\u00f6r OAuth 2.0 bearer token-autentisering.",
+                    "name": "Autentiseringsmetod"
+                },
+                "caption": {
+                    "description": "Mediernas rubrik.\nG\u00e5r det inte att tolka entiteterna? Formatera ditt meddelande enligt [formateringsalternativen]({formatting_options_url}).",
+                    "name": "Bildtext"
+                },
+                "chat_id": {
+                    "description": "En array av f\u00f6rgodk\u00e4nda chatt-ID:n som meddelandet ska skickas till. Om den inte finns \u00e4r det f\u00f6rsta till\u00e5tna chatt-ID:t standard.",
+                    "name": "Chatt-ID"
+                },
+                "config_entry_id": {
+                    "description": "Den konfigurationspost som representerar den Telegram-bot som ska skicka dokumentet.",
+                    "name": "ID f\u00f6r konfigurationspost"
+                },
+                "disable_notification": {
+                    "description": "Skickar tyst avisering. iOS-anv\u00e4ndare och webbanv\u00e4ndare kommer inte att f\u00e5 n\u00e5gon avisering, Android-anv\u00e4ndare kommer att f\u00e5 en avisering utan ljud.",
+                    "name": "Inaktivera avisering"
+                },
+                "entity_id": {
+                    "description": "Aviseringsm\u00e5l.",
+                    "name": "Aviseringsm\u00e5l"
+                },
+                "file": {
+                    "description": "Lokal s\u00f6kv\u00e4g till ett dokument.",
+                    "name": "Fil"
+                },
+                "inline_keyboard": {
+                    "description": "Kommaseparerad lista \u00f6ver rader med kommandon f\u00f6r att skapa ett anpassat inline-tangentbord med knappar och tillh\u00f6rande callback-data.",
+                    "name": "Inline-tangentbord"
+                },
+                "keyboard": {
+                    "description": "Kommaseparerad lista \u00f6ver rader med kommandon f\u00f6r att skapa ett anpassat tangentbord.",
+                    "name": "Tangentbord"
+                },
+                "message_tag": {
+                    "description": "Tagg f\u00f6r skickat meddelande.",
+                    "name": "Meddelandetagg"
+                },
+                "message_thread_id": {
+                    "description": "Unik identifierare f\u00f6r forumets m\u00e5lmeddelandetr\u00e5d (\u00e4mne); Endast f\u00f6r forumets supergrupper.",
+                    "name": "Meddelandetr\u00e5ds-ID"
+                },
+                "parse_mode": {
+                    "description": "Analysator f\u00f6r meddelandetexten.\nSe [formateringsalternativ]({formatting_options_url}) f\u00f6r mer information.",
+                    "name": "Parse-l\u00e4ge"
+                },
+                "password": {
+                    "description": "L\u00f6senord (eller b\u00e4rartoken) f\u00f6r en URL som kr\u00e4ver HTTP-autentisering.",
+                    "name": "L\u00f6senord"
+                },
+                "reply_to_message_id": {
+                    "description": "Markera meddelandet som ett svar p\u00e5 ett tidigare meddelande.",
+                    "name": "Svara p\u00e5 meddelande-ID"
+                },
+                "url": {
+                    "description": "Fj\u00e4rrs\u00f6kv\u00e4g till ett dokument.",
+                    "name": "URL"
+                },
+                "username": {
+                    "description": "Anv\u00e4ndarnamn f\u00f6r en URL som kr\u00e4ver autentisering av typen \"Basic\" eller \"Digest\".",
+                    "name": "Anv\u00e4ndarnamn"
+                },
+                "verify_ssl": {
+                    "description": "Aktivera eller inaktivera verifiering av SSL-certifikat. Inaktivera om du laddar ned filen fr\u00e5n en URL och du inte vill verifiera serverns SSL-certifikat.",
+                    "name": "Verifiera SSL"
+                }
+            },
+            "name": "Skicka dokument",
+            "sections": {
+                "additional_fields": {
+                    "name": "Ytterligare alternativ"
+                },
+                "url_options": {
+                    "name": "URL-alternativ"
+                }
+            }
+        },
+        "send_location": {
+            "description": "Skickar en plats.",
+            "fields": {
+                "chat_id": {
+                    "description": "En array av f\u00f6rgodk\u00e4nda chatt-ID:n som meddelandet ska skickas till. Om den inte finns \u00e4r det f\u00f6rsta till\u00e5tna chatt-ID:t standard.",
+                    "name": "Chatt-ID"
+                },
+                "config_entry_id": {
+                    "description": "Den konfigurationspost som representerar den Telegram-bot som ska skicka platsen.",
+                    "name": "ID f\u00f6r konfigurationspost"
+                },
+                "disable_notification": {
+                    "description": "Skickar tyst avisering. iOS-anv\u00e4ndare och webbanv\u00e4ndare kommer inte att f\u00e5 n\u00e5gon avisering, Android-anv\u00e4ndare kommer att f\u00e5 en avisering utan ljud.",
+                    "name": "Inaktivera avisering"
+                },
+                "entity_id": {
+                    "description": "Aviseringsm\u00e5l.",
+                    "name": "Aviseringsm\u00e5l"
+                },
+                "inline_keyboard": {
+                    "description": "Kommaseparerad lista \u00f6ver rader med kommandon f\u00f6r att skapa ett anpassat inline-tangentbord med knappar och tillh\u00f6rande callback-data.",
+                    "name": "Inline-tangentbord"
+                },
+                "keyboard": {
+                    "description": "Kommaseparerad lista \u00f6ver rader med kommandon f\u00f6r att skapa ett anpassat tangentbord.",
+                    "name": "Tangentbord"
+                },
+                "latitude": {
+                    "description": "Latitud att skicka.",
+                    "name": "Latitud"
+                },
+                "longitude": {
+                    "description": "Longitud att skicka.",
+                    "name": "Longitud"
+                },
+                "message_tag": {
+                    "description": "Tagg f\u00f6r skickat meddelande.",
+                    "name": "Meddelandetagg"
+                },
+                "message_thread_id": {
+                    "description": "Unik identifierare f\u00f6r forumets m\u00e5lmeddelandetr\u00e5d (\u00e4mne); Endast f\u00f6r forumets supergrupper.",
+                    "name": "Meddelandetr\u00e5ds-ID"
+                },
+                "reply_to_message_id": {
+                    "description": "Markera meddelandet som ett svar p\u00e5 ett tidigare meddelande.",
+                    "name": "Svara p\u00e5 meddelande-ID"
+                }
+            },
+            "name": "Skicka plats",
+            "sections": {
+                "additional_fields": {
+                    "name": "Ytterligare alternativ"
+                }
+            }
+        },
+        "send_media_group": {
+            "description": "Skickar en samling bilder, videor, dokument eller ljudfiler som ett album. Dokument och ljudfiler kan endast samlas i ett album tillsammans med meddelanden av samma typ.",
+            "fields": {
+                "chat_id": {
+                    "description": "En array av f\u00f6rgodk\u00e4nda chatt-ID:n som meddelandet ska skickas till. Om den inte finns \u00e4r det f\u00f6rsta till\u00e5tna chatt-ID:t standard.",
+                    "name": "Chatt-ID"
+                },
+                "config_entry_id": {
+                    "description": "Konfigurationsposten som avser den Telegram-bot som ska skicka mediefilen till gruppen.",
+                    "name": "ID f\u00f6r konfigurationspost"
+                },
+                "disable_notification": {
+                    "description": "Skickar tyst avisering. iOS-anv\u00e4ndare och webbanv\u00e4ndare kommer inte att f\u00e5 n\u00e5gon avisering, Android-anv\u00e4ndare kommer att f\u00e5 en avisering utan ljud.",
+                    "name": "Inaktivera avisering"
+                },
+                "entity_id": {
+                    "description": "Aviseringsm\u00e5l.",
+                    "name": "Aviseringsm\u00e5l"
+                },
+                "media": {
+                    "description": "En lista \u00f6ver media som ska skickas.",
+                    "name": "Media"
+                },
+                "message_thread_id": {
+                    "description": "Unik identifierare f\u00f6r forumets m\u00e5lmeddelandetr\u00e5d (\u00e4mne); Endast f\u00f6r forumets supergrupper.",
+                    "name": "Meddelandetr\u00e5ds-ID"
+                },
+                "parse_mode": {
+                    "description": "Analysator f\u00f6r meddelandetexten.\nSe [formateringsalternativ]({formatting_options_url}) f\u00f6r mer information.",
+                    "name": "Parse-l\u00e4ge"
+                },
+                "protect_content": {
+                    "description": "Skyddar inneh\u00e5llet i det skickade meddelandet mot vidarebefordran och lagring.",
+                    "name": "Skydda inneh\u00e5ll"
+                },
+                "reply_to_message_id": {
+                    "description": "Markera meddelandet som ett svar p\u00e5 ett tidigare meddelande.",
+                    "name": "Svara p\u00e5 meddelande-ID"
+                }
+            },
+            "name": "Skicka mediegrupp",
+            "sections": {
+                "additional_fields": {
+                    "name": "Ytterligare alternativ"
+                }
+            }
+        },
+        "send_message": {
+            "description": "Skickar en avisering.",
+            "fields": {
+                "chat_id": {
+                    "description": "En array av f\u00f6rgodk\u00e4nda chatt-ID:n som meddelandet ska skickas till. Om den inte finns \u00e4r det f\u00f6rsta till\u00e5tna chatt-ID:t standard.",
+                    "name": "Chatt-ID"
+                },
+                "config_entry_id": {
+                    "description": "Den konfigurationspost som representerar den Telegram-bot som ska skicka meddelandet.",
+                    "name": "ID f\u00f6r konfigurationspost"
+                },
+                "disable_notification": {
+                    "description": "Skickar tyst avisering. iOS-anv\u00e4ndare och webbanv\u00e4ndare kommer inte att f\u00e5 n\u00e5gon avisering, Android-anv\u00e4ndare kommer att f\u00e5 en avisering utan ljud.",
+                    "name": "Inaktivera avisering"
+                },
+                "disable_web_page_preview": {
+                    "description": "Inaktiverar f\u00f6rhandsgranskning av l\u00e4nkar i meddelandet.",
+                    "name": "Inaktivera f\u00f6rhandsgranskning av webbsidor"
+                },
+                "entity_id": {
+                    "description": "Aviseringsm\u00e5l.",
+                    "name": "Aviseringsm\u00e5l"
+                },
+                "inline_keyboard": {
+                    "description": "Kommaseparerad lista \u00f6ver rader med kommandon f\u00f6r att skapa ett anpassat inline-tangentbord med knappar och tillh\u00f6rande callback-data.",
+                    "name": "Inline-tangentbord"
+                },
+                "keyboard": {
+                    "description": "Kommaseparerad lista med rader av kommandon f\u00f6r att skapa ett anpassat tangentbord. Tom lista rensar ett tidigare inst\u00e4llt tangentbord.",
+                    "name": "Tangentbord"
+                },
+                "message": {
+                    "description": "Meddelandets br\u00f6dtext.\nG\u00e5r det inte att tolka entiteterna? Formatera ditt meddelande enligt [formateringsalternativen]({formatting_options_url}).",
+                    "name": "Meddelande"
+                },
+                "message_tag": {
+                    "description": "Tagg f\u00f6r skickat meddelande.",
+                    "name": "Meddelandetagg"
+                },
+                "message_thread_id": {
+                    "description": "Unik identifierare f\u00f6r forumets m\u00e5lmeddelandetr\u00e5d (\u00e4mne); Endast f\u00f6r forumets supergrupper.",
+                    "name": "Meddelandetr\u00e5ds-ID"
+                },
+                "parse_mode": {
+                    "description": "Analysator f\u00f6r meddelandetexten.\nSe [formateringsalternativ]({formatting_options_url}) f\u00f6r mer information.",
+                    "name": "Parse-l\u00e4ge"
+                },
+                "reply_to_message_id": {
+                    "description": "Markera meddelandet som ett svar p\u00e5 ett tidigare meddelande.",
+                    "name": "Svara p\u00e5 meddelande-ID"
+                },
+                "title": {
+                    "description": "Valfri titel f\u00f6r aviseringen. Kommer att komponeras som '%title\n%message'.",
+                    "name": "Rubrik"
+                }
+            },
+            "name": "Skicka meddelande",
+            "sections": {
+                "additional_fields": {
+                    "name": "Ytterligare alternativ"
+                }
+            }
+        },
+        "send_message_draft": {
+            "description": "Visar ett ofullst\u00e4ndigt meddelande (utkast) i Telegram medan hela meddelandet fortfarande genereras.",
+            "fields": {
+                "chat_id": {
+                    "description": "Ett eller flera f\u00f6rhandsgodk\u00e4nda chatt-ID:n som meddelandeutkastet ska skickas till.",
+                    "name": "Chatt-ID"
+                },
+                "config_entry_id": {
+                    "description": "Konfigurationsposten som avser den Telegram-bot som ska skicka meddelandeutkastet.",
+                    "name": "ID f\u00f6r konfigurationspost"
+                },
+                "draft_id": {
+                    "description": "Unik identifierare f\u00f6r meddelandeutkastet. \u00c4ndringar av utkast med samma identifierare animeras.",
+                    "name": "Utkast-ID"
+                },
+                "entity_id": {
+                    "description": "Aviseringsm\u00e5l.",
+                    "name": "Aviseringsm\u00e5l"
+                },
+                "message": {
+                    "description": "Den del av meddelandet som \u00e4r tillg\u00e4nglig f\u00f6r tillf\u00e4llig avisering.\nG\u00e5r det inte att tolka entiteter? Formatera ditt meddelande enligt [formateringsalternativen]({formatting_options_url}).",
+                    "name": "Meddelande"
+                },
+                "message_thread_id": {
+                    "description": "Unik identifierare f\u00f6r forumets m\u00e5lmeddelandetr\u00e5d (\u00e4mne); Endast f\u00f6r forumets supergrupper.",
+                    "name": "Meddelandetr\u00e5ds-ID"
+                },
+                "parse_mode": {
+                    "description": "Analysator f\u00f6r meddelandetexten.\nSe [formateringsalternativ]({formatting_options_url}) f\u00f6r mer information.",
+                    "name": "Parse-l\u00e4ge"
+                }
+            },
+            "name": "Skicka utkast till meddelande",
+            "sections": {
+                "additional_fields": {
+                    "name": "Ytterligare alternativ"
+                }
+            }
+        },
+        "send_photo": {
+            "description": "Skickar ett foto.",
+            "fields": {
+                "authentication": {
+                    "description": "Definiera vilken autentiseringsmetod som ska anv\u00e4ndas. St\u00e4ll in p\u00e5 \"Basic\" f\u00f6r HTTP grundautentisering, \"Digest\" f\u00f6r HTTP digest-autentisering eller \"Bearer token\" f\u00f6r OAuth 2.0 bearer token-autentisering.",
+                    "name": "Autentiseringsmetod"
+                },
+                "caption": {
+                    "description": "Mediernas rubrik.\nG\u00e5r det inte att tolka entiteterna? Formatera ditt meddelande enligt [formateringsalternativen]({formatting_options_url}).",
+                    "name": "Bildtext"
+                },
+                "chat_id": {
+                    "description": "En array av f\u00f6rgodk\u00e4nda chatt-ID:n som meddelandet ska skickas till. Om den inte finns \u00e4r det f\u00f6rsta till\u00e5tna chatt-ID:t standard.",
+                    "name": "Chatt-ID"
+                },
+                "config_entry_id": {
+                    "description": "Den konfigurationspost som representerar den Telegram-bot som ska skicka fotot.",
+                    "name": "ID f\u00f6r konfigurationspost"
+                },
+                "disable_notification": {
+                    "description": "Skickar tyst avisering. iOS-anv\u00e4ndare och webbanv\u00e4ndare kommer inte att f\u00e5 n\u00e5gon avisering, Android-anv\u00e4ndare kommer att f\u00e5 en avisering utan ljud.",
+                    "name": "Inaktivera avisering"
+                },
+                "entity_id": {
+                    "description": "Aviseringsm\u00e5l.",
+                    "name": "Aviseringsm\u00e5l"
+                },
+                "file": {
+                    "description": "Lokal s\u00f6kv\u00e4g till en bild.",
+                    "name": "Fil"
+                },
+                "inline_keyboard": {
+                    "description": "Kommaseparerad lista \u00f6ver rader med kommandon f\u00f6r att skapa ett anpassat inline-tangentbord med knappar och tillh\u00f6rande callback-data.",
+                    "name": "Inline-tangentbord"
+                },
+                "keyboard": {
+                    "description": "Kommaseparerad lista \u00f6ver rader med kommandon f\u00f6r att skapa ett anpassat tangentbord.",
+                    "name": "Tangentbord"
+                },
+                "message_tag": {
+                    "description": "Tagg f\u00f6r skickat meddelande.",
+                    "name": "Meddelandetagg"
+                },
+                "message_thread_id": {
+                    "description": "Unik identifierare f\u00f6r forumets m\u00e5lmeddelandetr\u00e5d (\u00e4mne); Endast f\u00f6r forumets supergrupper.",
+                    "name": "Meddelandetr\u00e5ds-ID"
+                },
+                "parse_mode": {
+                    "description": "Analysator f\u00f6r meddelandetexten.\nSe [formateringsalternativ]({formatting_options_url}) f\u00f6r mer information.",
+                    "name": "Parse-l\u00e4ge"
+                },
+                "password": {
+                    "description": "L\u00f6senord (eller b\u00e4rartoken) f\u00f6r en URL som kr\u00e4ver HTTP-autentisering.",
+                    "name": "L\u00f6senord"
+                },
+                "reply_to_message_id": {
+                    "description": "Markera meddelandet som ett svar p\u00e5 ett tidigare meddelande.",
+                    "name": "Svara p\u00e5 meddelande-ID"
+                },
+                "url": {
+                    "description": "Fj\u00e4rrs\u00f6kv\u00e4g till en bild.",
+                    "name": "URL"
+                },
+                "username": {
+                    "description": "Anv\u00e4ndarnamn f\u00f6r en URL som kr\u00e4ver autentisering av typen \"Basic\" eller \"Digest\".",
+                    "name": "Anv\u00e4ndarnamn"
+                },
+                "verify_ssl": {
+                    "description": "Aktivera eller inaktivera verifiering av SSL-certifikat. Inaktivera om du laddar ned filen fr\u00e5n en URL och du inte vill verifiera serverns SSL-certifikat.",
+                    "name": "Verifiera SSL"
+                }
+            },
+            "name": "Skicka bild",
+            "sections": {
+                "additional_fields": {
+                    "name": "Ytterligare alternativ"
+                },
+                "url_options": {
+                    "name": "URL-alternativ"
+                }
+            }
+        },
+        "send_poll": {
+            "description": "Skickar en omr\u00f6stning.",
+            "fields": {
+                "allows_multiple_answers": {
+                    "description": "Om omr\u00f6stningen till\u00e5ter flera svar.",
+                    "name": "Till\u00e5t flera svar"
+                },
+                "chat_id": {
+                    "description": "En array av f\u00f6rgodk\u00e4nda chatt-ID:n som meddelandet ska skickas till. Om den inte finns \u00e4r det f\u00f6rsta till\u00e5tna chatt-ID:t standard.",
+                    "name": "Chatt-ID"
+                },
+                "config_entry_id": {
+                    "description": "Den konfigurationspost som representerar den Telegram-bot som ska skicka omr\u00f6stningen.",
+                    "name": "ID f\u00f6r konfigurationspost"
+                },
+                "disable_notification": {
+                    "description": "Skickar tyst avisering. iOS-anv\u00e4ndare och webbanv\u00e4ndare kommer inte att f\u00e5 n\u00e5gon avisering, Android-anv\u00e4ndare kommer att f\u00e5 en avisering utan ljud.",
+                    "name": "Inaktivera avisering"
+                },
+                "entity_id": {
+                    "description": "Aviseringsm\u00e5l.",
+                    "name": "Aviseringsm\u00e5l"
+                },
+                "is_anonymous": {
+                    "description": "Om omr\u00f6stningen beh\u00f6ver vara anonym. Detta \u00e4r standardinst\u00e4llningen.",
+                    "name": "\u00c4r anonym"
+                },
+                "message_thread_id": {
+                    "description": "Unik identifierare f\u00f6r forumets m\u00e5lmeddelandetr\u00e5d (\u00e4mne); Endast f\u00f6r forumets supergrupper.",
+                    "name": "Meddelandetr\u00e5ds-ID"
+                },
+                "open_period": {
+                    "description": "Tid i sekunder som omr\u00f6stningen kommer att vara aktiv efter att den skapats, 5-600.",
+                    "name": "\u00d6ppen period"
+                },
+                "options": {
+                    "description": "Lista \u00f6ver svarsalternativ, 2-10 str\u00e4ngar 1-100 tecken vardera.",
+                    "name": "Alternativ"
+                },
+                "question": {
+                    "description": "Enk\u00e4tfr\u00e5ga, 1-300 tecken.",
+                    "name": "Fr\u00e5ga"
+                },
+                "reply_to_message_id": {
+                    "description": "Markera meddelandet som ett svar p\u00e5 ett tidigare meddelande.",
+                    "name": "Svara p\u00e5 meddelande-ID"
+                }
+            },
+            "name": "Skicka omr\u00f6stning",
+            "sections": {
+                "additional_fields": {
+                    "name": "Ytterligare alternativ"
+                }
+            }
+        },
+        "send_sticker": {
+            "description": "Skickar ett klisterm\u00e4rke",
+            "fields": {
+                "authentication": {
+                    "description": "Definiera vilken autentiseringsmetod som ska anv\u00e4ndas. St\u00e4ll in p\u00e5 \"Basic\" f\u00f6r HTTP grundautentisering, \"Digest\" f\u00f6r HTTP digest-autentisering eller \"Bearer token\" f\u00f6r OAuth 2.0 bearer token-autentisering.",
+                    "name": "Autentiseringsmetod"
+                },
+                "chat_id": {
+                    "description": "En array av f\u00f6rgodk\u00e4nda chatt-ID:n som meddelandet ska skickas till. Om den inte finns \u00e4r det f\u00f6rsta till\u00e5tna chatt-ID:t standard.",
+                    "name": "Chatt-ID"
+                },
+                "config_entry_id": {
+                    "description": "Den konfigurationspost som representerar den Telegram-bot som ska skicka stickern.",
+                    "name": "ID f\u00f6r konfigurationspost"
+                },
+                "disable_notification": {
+                    "description": "Skickar tyst avisering. iOS-anv\u00e4ndare och webbanv\u00e4ndare kommer inte att f\u00e5 n\u00e5gon avisering, Android-anv\u00e4ndare kommer att f\u00e5 en avisering utan ljud.",
+                    "name": "Inaktivera avisering"
+                },
+                "entity_id": {
+                    "description": "Aviseringsm\u00e5l.",
+                    "name": "Aviseringsm\u00e5l"
+                },
+                "file": {
+                    "description": "Lokal s\u00f6kv\u00e4g till en statisk .webp eller animerad .tgs-dekal.",
+                    "name": "Fil"
+                },
+                "inline_keyboard": {
+                    "description": "Kommaseparerad lista \u00f6ver rader med kommandon f\u00f6r att skapa ett anpassat inline-tangentbord med knappar och tillh\u00f6rande callback-data.",
+                    "name": "Inline-tangentbord"
+                },
+                "keyboard": {
+                    "description": "Kommaseparerad lista \u00f6ver rader med kommandon f\u00f6r att skapa ett anpassat tangentbord.",
+                    "name": "Tangentbord"
+                },
+                "message_tag": {
+                    "description": "Tagg f\u00f6r skickat meddelande.",
+                    "name": "Meddelandetagg"
+                },
+                "message_thread_id": {
+                    "description": "Unik identifierare f\u00f6r forumets m\u00e5lmeddelandetr\u00e5d (\u00e4mne); Endast f\u00f6r forumets supergrupper.",
+                    "name": "Meddelandetr\u00e5ds-ID"
+                },
+                "password": {
+                    "description": "L\u00f6senord (eller b\u00e4rartoken) f\u00f6r en URL som kr\u00e4ver HTTP-autentisering.",
+                    "name": "L\u00f6senord"
+                },
+                "reply_to_message_id": {
+                    "description": "Markera meddelandet som ett svar p\u00e5 ett tidigare meddelande.",
+                    "name": "Svara p\u00e5 meddelande-ID"
+                },
+                "sticker_id": {
+                    "description": "ID f\u00f6r ett klisterm\u00e4rke som finns p\u00e5 telegramservrar.",
+                    "name": "Dekal-ID"
+                },
+                "url": {
+                    "description": "Fj\u00e4rrs\u00f6kv\u00e4g till en statisk .webp eller animerad .tgs-dekal.",
+                    "name": "URL"
+                },
+                "username": {
+                    "description": "Anv\u00e4ndarnamn f\u00f6r en URL som kr\u00e4ver autentisering av typen \"Basic\" eller \"Digest\".",
+                    "name": "Anv\u00e4ndarnamn"
+                },
+                "verify_ssl": {
+                    "description": "Aktivera eller inaktivera verifiering av SSL-certifikat. Inaktivera om du laddar ned filen fr\u00e5n en URL och du inte vill verifiera serverns SSL-certifikat.",
+                    "name": "Verifiera SSL"
+                }
+            },
+            "name": "Skicka klisterm\u00e4rke",
+            "sections": {
+                "additional_fields": {
+                    "name": "Ytterligare alternativ"
+                },
+                "url_options": {
+                    "name": "URL-alternativ"
+                }
+            }
+        },
+        "send_video": {
+            "description": "Skickar en video.",
+            "fields": {
+                "authentication": {
+                    "description": "Definiera vilken autentiseringsmetod som ska anv\u00e4ndas. St\u00e4ll in p\u00e5 \"Basic\" f\u00f6r HTTP grundautentisering, \"Digest\" f\u00f6r HTTP digest-autentisering eller \"Bearer token\" f\u00f6r OAuth 2.0 bearer token-autentisering.",
+                    "name": "Autentiseringsmetod"
+                },
+                "caption": {
+                    "description": "Mediernas rubrik.\nG\u00e5r det inte att tolka entiteterna? Formatera ditt meddelande enligt [formateringsalternativen]({formatting_options_url}).",
+                    "name": "Bildtext"
+                },
+                "chat_id": {
+                    "description": "En array av f\u00f6rgodk\u00e4nda chatt-ID:n som meddelandet ska skickas till. Om den inte finns \u00e4r det f\u00f6rsta till\u00e5tna chatt-ID:t standard.",
+                    "name": "Chatt-ID"
+                },
+                "config_entry_id": {
+                    "description": "Den konfigurationspost som representerar den Telegram-bot som ska skicka videon.",
+                    "name": "ID f\u00f6r konfigurationspost"
+                },
+                "disable_notification": {
+                    "description": "Skickar tyst avisering. iOS-anv\u00e4ndare och webbanv\u00e4ndare kommer inte att f\u00e5 n\u00e5gon avisering, Android-anv\u00e4ndare kommer att f\u00e5 en avisering utan ljud.",
+                    "name": "Inaktivera avisering"
+                },
+                "entity_id": {
+                    "description": "Aviseringsm\u00e5l.",
+                    "name": "Aviseringsm\u00e5l"
+                },
+                "file": {
+                    "description": "Lokal s\u00f6kv\u00e4g till en video.",
+                    "name": "Fil"
+                },
+                "inline_keyboard": {
+                    "description": "Kommaseparerad lista \u00f6ver rader med kommandon f\u00f6r att skapa ett anpassat inline-tangentbord med knappar och tillh\u00f6rande callback-data.",
+                    "name": "Inline-tangentbord"
+                },
+                "keyboard": {
+                    "description": "Kommaseparerad lista \u00f6ver rader med kommandon f\u00f6r att skapa ett anpassat tangentbord.",
+                    "name": "Tangentbord"
+                },
+                "message_tag": {
+                    "description": "Tagg f\u00f6r skickat meddelande.",
+                    "name": "Meddelandetagg"
+                },
+                "message_thread_id": {
+                    "description": "Unik identifierare f\u00f6r forumets m\u00e5lmeddelandetr\u00e5d (\u00e4mne); Endast f\u00f6r forumets supergrupper.",
+                    "name": "Meddelandetr\u00e5ds-ID"
+                },
+                "parse_mode": {
+                    "description": "Analysator f\u00f6r meddelandetexten.\nSe [formateringsalternativ]({formatting_options_url}) f\u00f6r mer information.",
+                    "name": "Parse-l\u00e4ge"
+                },
+                "password": {
+                    "description": "L\u00f6senord (eller b\u00e4rartoken) f\u00f6r en URL som kr\u00e4ver HTTP-autentisering.",
+                    "name": "L\u00f6senord"
+                },
+                "reply_to_message_id": {
+                    "description": "Markera meddelandet som ett svar p\u00e5 ett tidigare meddelande.",
+                    "name": "Svara p\u00e5 meddelande-ID"
+                },
+                "url": {
+                    "description": "Fj\u00e4rrs\u00f6kv\u00e4g till en video.",
+                    "name": "URL"
+                },
+                "username": {
+                    "description": "Anv\u00e4ndarnamn f\u00f6r en URL som kr\u00e4ver autentisering av typen \"Basic\" eller \"Digest\".",
+                    "name": "Anv\u00e4ndarnamn"
+                },
+                "verify_ssl": {
+                    "description": "Aktivera eller inaktivera verifiering av SSL-certifikat. Inaktivera om du laddar ned filen fr\u00e5n en URL och du inte vill verifiera serverns SSL-certifikat.",
+                    "name": "Verifiera SSL"
+                }
+            },
+            "name": "Skicka video",
+            "sections": {
+                "additional_fields": {
+                    "name": "Ytterligare alternativ"
+                },
+                "url_options": {
+                    "name": "URL-alternativ"
+                }
+            }
+        },
+        "send_voice": {
+            "description": "Skickar ett r\u00f6stmeddelande",
+            "fields": {
+                "authentication": {
+                    "description": "Definiera vilken autentiseringsmetod som ska anv\u00e4ndas. St\u00e4ll in p\u00e5 \"Basic\" f\u00f6r HTTP grundautentisering, \"Digest\" f\u00f6r HTTP digest-autentisering eller \"Bearer token\" f\u00f6r OAuth 2.0 bearer token-autentisering.",
+                    "name": "Autentiseringsmetod"
+                },
+                "caption": {
+                    "description": "Mediernas rubrik.\nG\u00e5r det inte att tolka entiteterna? Formatera ditt meddelande enligt [formateringsalternativen]({formatting_options_url}).",
+                    "name": "Bildtext"
+                },
+                "chat_id": {
+                    "description": "En array av f\u00f6rgodk\u00e4nda chatt-ID:n som meddelandet ska skickas till. Om den inte finns \u00e4r det f\u00f6rsta till\u00e5tna chatt-ID:t standard.",
+                    "name": "Chatt-ID"
+                },
+                "config_entry_id": {
+                    "description": "Den konfigurationspost som representerar den Telegram-bot som ska skicka r\u00f6stmeddelandet.",
+                    "name": "ID f\u00f6r konfigurationspost"
+                },
+                "disable_notification": {
+                    "description": "Skickar tyst avisering. iOS-anv\u00e4ndare och webbanv\u00e4ndare kommer inte att f\u00e5 n\u00e5gon avisering, Android-anv\u00e4ndare kommer att f\u00e5 en avisering utan ljud.",
+                    "name": "Inaktivera avisering"
+                },
+                "entity_id": {
+                    "description": "Aviseringsm\u00e5l.",
+                    "name": "Aviseringsm\u00e5l"
+                },
+                "file": {
+                    "description": "Lokal s\u00f6kv\u00e4g till ett r\u00f6stmeddelande.",
+                    "name": "Fil"
+                },
+                "inline_keyboard": {
+                    "description": "Kommaseparerad lista \u00f6ver rader med kommandon f\u00f6r att skapa ett anpassat inline-tangentbord med knappar och tillh\u00f6rande callback-data.",
+                    "name": "Inline-tangentbord"
+                },
+                "keyboard": {
+                    "description": "Kommaseparerad lista \u00f6ver rader med kommandon f\u00f6r att skapa ett anpassat tangentbord.",
+                    "name": "Tangentbord"
+                },
+                "message_tag": {
+                    "description": "Tagg f\u00f6r skickat meddelande.",
+                    "name": "Meddelandetagg"
+                },
+                "message_thread_id": {
+                    "description": "Unik identifierare f\u00f6r forumets m\u00e5lmeddelandetr\u00e5d (\u00e4mne); Endast f\u00f6r forumets supergrupper.",
+                    "name": "Meddelandetr\u00e5ds-ID"
+                },
+                "password": {
+                    "description": "L\u00f6senord (eller b\u00e4rartoken) f\u00f6r en URL som kr\u00e4ver HTTP-autentisering.",
+                    "name": "L\u00f6senord"
+                },
+                "reply_to_message_id": {
+                    "description": "Markera meddelandet som ett svar p\u00e5 ett tidigare meddelande.",
+                    "name": "Svara p\u00e5 meddelande-ID"
+                },
+                "url": {
+                    "description": "Fj\u00e4rrs\u00f6kv\u00e4g till ett r\u00f6stmeddelande.",
+                    "name": "URL"
+                },
+                "username": {
+                    "description": "Anv\u00e4ndarnamn f\u00f6r en URL som kr\u00e4ver autentisering av typen \"Basic\" eller \"Digest\".",
+                    "name": "Anv\u00e4ndarnamn"
+                },
+                "verify_ssl": {
+                    "description": "Aktivera eller inaktivera verifiering av SSL-certifikat. Inaktivera om du laddar ned filen fr\u00e5n en URL och du inte vill verifiera serverns SSL-certifikat.",
+                    "name": "Verifiera SSL"
+                }
+            },
+            "name": "Skicka r\u00f6st",
+            "sections": {
+                "additional_fields": {
+                    "name": "Ytterligare alternativ"
+                },
+                "url_options": {
+                    "name": "URL-alternativ"
+                }
+            }
+        },
+        "set_message_reaction": {
+            "description": "St\u00e4ller in botens reaktion f\u00f6r ett givet meddelande.",
+            "fields": {
+                "chat_id": {
+                    "description": "ID f\u00f6r chatten som inneh\u00e5ller meddelandet.",
+                    "name": "Chatt-ID"
+                },
+                "config_entry_id": {
+                    "description": "Konfigurationsposten som representerar den Telegram-bot som ska st\u00e4lla in meddelandereaktionen.",
+                    "name": "ID f\u00f6r konfigurationspost"
+                },
+                "entity_id": {
+                    "description": "Aviseringsm\u00e5l.",
+                    "name": "Aviseringsm\u00e5l"
+                },
+                "is_big": {
+                    "description": "Om reaktionsanimationen ska vara stor.",
+                    "name": "Stor animation"
+                },
+                "message_id": {
+                    "description": "ID f\u00f6r det meddelande att reagera p\u00e5.",
+                    "name": "Meddelande-ID"
+                },
+                "reaction": {
+                    "description": "Emoji-reaktion att anv\u00e4nda.",
+                    "name": "Reaktion"
+                }
+            },
+            "name": "St\u00e4ll in meddelandereaktion",
+            "sections": {
+                "additional_fields": {
+                    "name": "Ytterligare alternativ"
+                }
+            }
+        }
+    }
+}

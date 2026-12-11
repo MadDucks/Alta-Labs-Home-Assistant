@@ -1,0 +1,144 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "El dispositivo ya est\u00e1 configurado",
+            "backoff": "El dispositivo no acepta solicitudes de emparejamiento en este momento (es posible que hayas introducido un c\u00f3digo PIN no v\u00e1lido demasiadas veces), int\u00e9ntalo de nuevo m\u00e1s tarde.",
+            "device_did_not_pair": "No se intent\u00f3 finalizar el proceso de emparejamiento desde el dispositivo.",
+            "device_not_found": "No se encontr\u00f3 el dispositivo durante el descubrimiento, por favor, intenta a\u00f1adi\u00e9ndolo de nuevo.",
+            "inconsistent_device": "No se encontraron los protocolos esperados durante el descubrimiento. Esto normalmente indica un problema con multicast DNS (Zeroconf). Por favor, intenta a\u00f1adir el dispositivo de nuevo.",
+            "invalid_auth": "Autenticaci\u00f3n no v\u00e1lida",
+            "ipv6_not_supported": "IPv6 no es compatible.",
+            "no_devices_found": "No se encontraron dispositivos en la red",
+            "setup_failed": "No se pudo configurar el dispositivo.",
+            "unknown": "Error inesperado"
+        },
+        "error": {
+            "already_configured": "El dispositivo ya est\u00e1 configurado",
+            "invalid_auth": "Autenticaci\u00f3n no v\u00e1lida",
+            "invalid_pin": "PIN no v\u00e1lido",
+            "no_devices_found": "No se encontraron dispositivos en la red",
+            "unknown": "Error inesperado"
+        },
+        "flow_title": "{name} ({type})",
+        "step": {
+            "confirm": {
+                "description": "Est\u00e1s a punto de a\u00f1adir `{name}` con el tipo `{type}` en Home Assistant.\n\n**Para completar el proceso, puede que tengas que introducir varios c\u00f3digos PIN.**\n\nPor favor, ten en cuenta que *no* podr\u00e1s apagar tu Apple TV con esta integraci\u00f3n. \u00a1S\u00f3lo se apagar\u00e1 el reproductor de medios en Home Assistant!",
+                "title": "Confirmar la adici\u00f3n de Apple TV"
+            },
+            "pair_no_pin": {
+                "description": "Se requiere emparejamiento para el servicio `{protocol}`. Por favor, introduce el PIN {pin} en tu dispositivo para continuar.",
+                "title": "Emparejamiento"
+            },
+            "pair_with_pin": {
+                "data": {
+                    "pin": "C\u00f3digo PIN"
+                },
+                "description": "Se requiere vinculaci\u00f3n para el protocolo {protocol}. Por favor, introduce el c\u00f3digo PIN que se muestra en la pantalla, incluidos los ceros a la izquierda.",
+                "title": "Emparejamiento"
+            },
+            "password": {
+                "description": "Se requiere una contrase\u00f1a por `{protocol}`. Esto a\u00fan no es compatible, por favor, deshabilita la contrase\u00f1a para continuar.",
+                "title": "Se requiere contrase\u00f1a"
+            },
+            "protocol_disabled": {
+                "description": "Se requiere emparejamiento para `{protocol}` pero est\u00e1 deshabilitado en el dispositivo. Por favor, revisa las posibles restricciones de acceso (p. ej., permitir que todos los dispositivos de la red local se conecten) en el dispositivo. \n\nPuedes continuar sin emparejar este protocolo, pero algunas funciones estar\u00e1n limitadas.",
+                "title": "No es posible el emparejamiento"
+            },
+            "restore_device": {
+                "description": "Volver a configurar este dispositivo para restaurar su funcionalidad.",
+                "title": "Volver a configurar el dispositivo"
+            },
+            "service_problem": {
+                "description": "Se ha producido un problema durante el protocolo de emparejamiento `{protocol}`. Ser\u00e1 ignorado.",
+                "title": "No se pudo a\u00f1adir el servicio"
+            },
+            "user": {
+                "data": {
+                    "device_input": "Dispositivo"
+                },
+                "description": "Comienza introduciendo el nombre del dispositivo (por ejemplo, cocina o dormitorio) o la direcci\u00f3n IP del Apple TV que deseas a\u00f1adir. \n\nSi no puedes ver tu dispositivo o experimentas alg\u00fan problema, intenta especificar la direcci\u00f3n IP del dispositivo.",
+                "title": "Configurar un nuevo Apple TV"
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "keyboard_focused": {
+                "name": "Foco del teclado"
+            }
+        }
+    },
+    "exceptions": {
+        "command_failed": {
+            "message": "No se ha podido enviar el comando al Apple TV"
+        },
+        "keyboard_error": {
+            "message": "Se produjo un error al enviar texto al Apple TV."
+        },
+        "keyboard_not_available": {
+            "message": "Este dispositivo no admite la entrada de teclado."
+        },
+        "keyboard_not_focused": {
+            "message": "Actualmente, ning\u00fan campo de entrada de texto est\u00e1 seleccionado en el Apple TV."
+        },
+        "not_connected": {
+            "message": "Apple TV no est\u00e1 conectado."
+        },
+        "stream_failed": {
+            "message": "No se pudo transmitir contenido multimedia al Apple TV."
+        },
+        "streaming_not_supported": {
+            "message": "No se admite la transmisi\u00f3n en directo del contenido multimedia solicitado."
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "start_off": "No encender el dispositivo al iniciar Home Assistant"
+                },
+                "description": "Configurar los ajustes generales del dispositivo"
+            }
+        }
+    },
+    "services": {
+        "append_keyboard_text": {
+            "description": "A\u00f1ade texto al campo de entrada de texto actualmente seleccionado en un Apple TV.",
+            "fields": {
+                "config_entry_id": {
+                    "description": "El Apple TV al que enviar el texto.",
+                    "name": "Apple TV"
+                },
+                "text": {
+                    "description": "El texto a a\u00f1adir.",
+                    "name": "Texto"
+                }
+            },
+            "name": "A\u00f1adir texto del teclado"
+        },
+        "clear_keyboard_text": {
+            "description": "Borra el texto del campo de entrada de texto actualmente enfocado en un Apple TV.",
+            "fields": {
+                "config_entry_id": {
+                    "description": "El Apple TV al que enviar el texto.",
+                    "name": "Apple TV"
+                }
+            },
+            "name": "Borrar texto del teclado"
+        },
+        "set_keyboard_text": {
+            "description": "Establece el texto en el campo de entrada de texto actualmente seleccionado en un Apple TV.",
+            "fields": {
+                "config_entry_id": {
+                    "description": "El Apple TV al que enviar el texto.",
+                    "name": "Apple TV"
+                },
+                "text": {
+                    "description": "El texto a configurar.",
+                    "name": "Texto"
+                }
+            },
+            "name": "Establecer texto del teclado"
+        }
+    }
+}

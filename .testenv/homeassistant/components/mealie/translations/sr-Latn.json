@@ -1,0 +1,352 @@
+{
+    "common": {
+        "data_description_api_token": "API token va\u0161e Mealie instance iz va\u0161eg korisni\u010dkog profila unutar Mealie.",
+        "data_description_host": "URL adresa va\u0161e Mealie instance, na primer {example_url}.",
+        "data_description_verify_ssl": "Da li treba proveriti SSL potvrde? Ovo treba da bude isklju\u010deno za samopotpisane potvrde."
+    },
+    "config": {
+        "abort": {
+            "already_configured": "Usluga je ve\u0107 pode\u0161ena",
+            "wrong_account": "Morate koristiti isti nalog koji je kori\u0161\u0107en za pode\u0161avanje integracije."
+        },
+        "error": {
+            "cannot_connect": "Povezivanje nije uspelo",
+            "ingress_url": "Ingress URL-ovi se koriste samo za pristup Mealie interfejsu. Koristite IP adresu va\u0161eg Home Assistant-a i mre\u017eni port u kartici za konfiguraciju Mealie aplikacije.",
+            "invalid_auth": "Neva\u017ee\u0107i podaci za prijavu",
+            "mealie_version": "Minimalna potrebna verzija je v3.2.0. A\u017eurirajte Mealie, a zatim poku\u0161ajte ponovo.",
+            "unknown": "Neo\u010dekivana gre\u0161ka"
+        },
+        "step": {
+            "hassio_confirm": {
+                "data": {
+                    "api_token": "API token"
+                },
+                "data_description": {
+                    "api_token": "API token va\u0161e Mealie instance iz va\u0161eg korisni\u010dkog profila unutar Mealie."
+                },
+                "description": "\u017delite li da konfiguri\u0161ete Home Assistant da se pove\u017ee sa Mealie instancom koju obezbe\u0111uje aplikacija: {addon}?",
+                "title": "Mealie putem Home Assistant aplikacije"
+            },
+            "reauth_confirm": {
+                "data": {
+                    "api_token": "API token"
+                },
+                "data_description": {
+                    "api_token": "API token va\u0161e Mealie instance iz va\u0161eg korisni\u010dkog profila unutar Mealie."
+                },
+                "description": "Ponovo se prijavite na Mealie."
+            },
+            "reconfigure": {
+                "data": {
+                    "api_token": "API token",
+                    "host": "URL adresa",
+                    "verify_ssl": "Proveri SSL potvrde"
+                },
+                "data_description": {
+                    "api_token": "API token va\u0161e Mealie instance iz va\u0161eg korisni\u010dkog profila unutar Mealie.",
+                    "host": "URL adresa va\u0161e Mealie instance, na primer {example_url}.",
+                    "verify_ssl": "Da li treba proveriti SSL potvrde? Ovo treba da bude isklju\u010deno za samopotpisane potvrde."
+                },
+                "description": "Molimo ponovo konfiguri\u0161ite sa Mealie."
+            },
+            "user": {
+                "data": {
+                    "api_token": "API token",
+                    "host": "URL adresa",
+                    "verify_ssl": "Proveri SSL potvrde"
+                },
+                "data_description": {
+                    "api_token": "API token va\u0161e Mealie instance iz va\u0161eg korisni\u010dkog profila unutar Mealie.",
+                    "host": "URL adresa va\u0161e Mealie instance, na primer {example_url}.",
+                    "verify_ssl": "Da li treba proveriti SSL potvrde? Ovo treba da bude isklju\u010deno za samopotpisane potvrde."
+                }
+            }
+        }
+    },
+    "entity": {
+        "calendar": {
+            "breakfast": {
+                "name": "Doru\u010dak"
+            },
+            "dessert": {
+                "name": "Desert"
+            },
+            "dinner": {
+                "name": "Ve\u010dera"
+            },
+            "drink": {
+                "name": "Pi\u0107e"
+            },
+            "lunch": {
+                "name": "Ru\u010dak"
+            },
+            "side": {
+                "name": "Strana"
+            },
+            "snack": {
+                "name": "U\u017eina"
+            }
+        },
+        "sensor": {
+            "categories": {
+                "name": "Kategorije",
+                "unit_of_measurement": "kategorije"
+            },
+            "recipes": {
+                "name": "Recepti",
+                "unit_of_measurement": "recepti"
+            },
+            "tags": {
+                "name": "Oznake",
+                "unit_of_measurement": "oznake"
+            },
+            "tools": {
+                "name": "Kuhinjski pribor",
+                "unit_of_measurement": "kuhinjski pribor"
+            },
+            "users": {
+                "name": "Korisnici",
+                "unit_of_measurement": "korisnici"
+            }
+        }
+    },
+    "exceptions": {
+        "add_item_error": {
+            "message": "Do\u0161lo je do gre\u0161ke prilikom dodavanja stavke na {shopping_list_name}."
+        },
+        "auth_failed": {
+            "message": "Prijava nije uspela. Molimo vas da se ponovo prijavite."
+        },
+        "connection_error": {
+            "message": "Gre\u0161ka prilikom povezivanja na Mealie instancu."
+        },
+        "could_not_import_recipe": {
+            "message": "Mealie nije uspeo da uveze recept sa navedene adrese (URL)."
+        },
+        "delete_item_error": {
+            "message": "Do\u0161lo je do gre\u0161ke prilikom brisanja stavke sa liste za kupovinu {shopping_list_name}."
+        },
+        "end_date_before_start_date": {
+            "message": "Krajnji datum mora biti posle po\u010detnog datuma."
+        },
+        "invalid_mealplan_entry_type": {
+            "message": "Tip unosa {mealplan_type} nije va\u017ee\u0107i za ovu verziju Mealie."
+        },
+        "item_not_found_error": {
+            "message": "Stavka {shopping_list_item} nije prona\u0111en."
+        },
+        "mealplan_not_found": {
+            "message": "Plan obroka sa ID \u201e{mealplan_id}\u201c nije prona\u0111en."
+        },
+        "no_recipes_found": {
+            "message": "Nije prona\u0111en nijedan recept koji odgovara va\u0161oj pretrazi."
+        },
+        "recipe_not_found": {
+            "message": "Recept sa ID-om ili oznakom (slug) \u201e{recipe_id}\u201c nije prona\u0111en."
+        },
+        "setup_failed": {
+            "message": "Povezivanje sa Mealie instancom nije uspelo."
+        },
+        "shopping_list_not_found": {
+            "message": "Lista kupovine sa imenom ili ID\u2011jem \u201e{shopping_list}\u201d nije prona\u0111ena."
+        },
+        "update_failed_mealplan": {
+            "message": "Neuspe\u0161no preuzimanje plana obroka"
+        },
+        "update_failed_shopping_list": {
+            "message": "Nije mogu\u0107e preuzeti podatke liste za kupovinu."
+        },
+        "update_failed_statistics": {
+            "message": "Neuspe\u0161no preuzimanje statisti\u010dkih podataka."
+        },
+        "update_item_error": {
+            "message": "Do\u0161lo je do gre\u0161ke prilikom a\u017euriranja stavki na listi za kupovinu {shopping_list_name}."
+        },
+        "version_error": {
+            "message": "Trenutno koristite verziju {mealie_version} aplikacije Mealie. Minimalna zahtevana verzija je {min_version}. Nadogradite Mealie, a zatim poku\u0161ajte ponovo."
+        }
+    },
+    "selector": {
+        "mealplan_entry_type": {
+            "options": {
+                "breakfast": "Doru\u010dak",
+                "dessert": "Desert",
+                "dinner": "Ve\u010dera",
+                "drink": "Pi\u0107e",
+                "lunch": "Ru\u010dak",
+                "side": "Strana",
+                "snack": "U\u017eina"
+            }
+        }
+    },
+    "services": {
+        "delete_mealplan": {
+            "description": "Bri\u0161e plan obroka",
+            "fields": {
+                "config_entry_id": {
+                    "description": "Mealie instanca koja \u0107e se koristiti za ovu radnju.",
+                    "name": "Mealie instanca"
+                },
+                "mealplan_id": {
+                    "description": "ID plana obroka koji se bri\u0161e.",
+                    "name": "ID plana obroka koji se bri\u0161e."
+                }
+            },
+            "name": "Obri\u0161i plan obroka"
+        },
+        "get_mealplan": {
+            "description": "Preuzima plan obroka iz aplikacije Mealie",
+            "fields": {
+                "config_entry_id": {
+                    "description": "Mealie instanca koja \u0107e se koristiti za ovu radnju.",
+                    "name": "Mealie instanca"
+                },
+                "end_date": {
+                    "description": "Datum zavr\u0161etka za podatke koji se preuzimaju (podrazumevano: danas).",
+                    "name": "Datum zavr\u0161etka"
+                },
+                "start_date": {
+                    "description": "Datum po\u010detka za podatke koji se preuzimaju (podrazumevano: danas).",
+                    "name": "Datum po\u010detka"
+                }
+            },
+            "name": "Preuzmi plan obroka"
+        },
+        "get_recipe": {
+            "description": "Preuzima recept iz aplikacije Mealie",
+            "fields": {
+                "config_entry_id": {
+                    "description": "Mealie instanca koja \u0107e se koristiti za ovu radnju.",
+                    "name": "Mealie instanca"
+                },
+                "recipe_id": {
+                    "description": "ID ili skra\u0107eni naziv recepta koji se preuzima.",
+                    "name": "ID ili kratki naziv recepta"
+                }
+            },
+            "name": "Preuzmi recept"
+        },
+        "get_recipes": {
+            "description": "Pretra\u017euje recepte sa bilo kojim podudaraju\u0107im svojstvima u Mealie bazi",
+            "fields": {
+                "config_entry_id": {
+                    "description": "Mealie instanca koja \u0107e se koristiti za ovu radnju.",
+                    "name": "Mealie instanca"
+                },
+                "result_limit": {
+                    "description": "Maksimalan broj recepata za prikaz (podrazumevano: 10).",
+                    "name": "Ograni\u010denje rezultata"
+                },
+                "search_terms": {
+                    "description": "Pojmovi za pretragu u karakteristikama recepta.",
+                    "name": "Pojmovi za pretragu"
+                }
+            },
+            "name": "Preuzmi recepte"
+        },
+        "get_shopping_list_items": {
+            "description": "Preuzima stavke sa liste kupovine u Mealie",
+            "name": "Preuzmi stavke sa liste kupovine"
+        },
+        "import_recipe": {
+            "description": "Uvozi recept sa URL adrese",
+            "fields": {
+                "config_entry_id": {
+                    "description": "Mealie instanca koja \u0107e se koristiti za ovu radnju.",
+                    "name": "Mealie instanca"
+                },
+                "include_tags": {
+                    "description": "Uklju\u010duje oznake sa sajta pri uvozu recepta.",
+                    "name": "Uklju\u010di oznake"
+                },
+                "url": {
+                    "description": "URL adresa do recepta koji se uvozi.",
+                    "name": "URL adresa do recepta"
+                }
+            },
+            "name": "Uvezi recept"
+        },
+        "set_mealplan": {
+            "description": "Postavlja plan obroka za odre\u0111eni datum",
+            "fields": {
+                "config_entry_id": {
+                    "description": "Mealie instanca koja \u0107e se koristiti za ovu radnju.",
+                    "name": "Mealie instanca"
+                },
+                "date": {
+                    "description": "Datum za koji se postavlja plan ishrane.",
+                    "name": "Datum"
+                },
+                "entry_type": {
+                    "description": "Vrsta jela za koju se postavlja recept.",
+                    "name": "Tip unosa"
+                },
+                "note_text": {
+                    "description": "Tekst bele\u0161ke za planiranje obroka bez recepta.",
+                    "name": "Tekst bele\u0161ke"
+                },
+                "note_title": {
+                    "description": "Naslov bele\u0161ke za planiranje obroka bez recepta.",
+                    "name": "Naslov bele\u0161ke o obroku"
+                },
+                "recipe_id": {
+                    "description": "ID recepta ili skra\u0107ena web adresa recepta koji se preuzima.",
+                    "name": "ID recepta"
+                }
+            },
+            "name": "Postavi plan obroka"
+        },
+        "set_random_mealplan": {
+            "description": "Postavlja nasumi\u010dan plan obroka za odre\u0111eni datum",
+            "fields": {
+                "config_entry_id": {
+                    "description": "Mealie instanca koja \u0107e se koristiti za ovu radnju.",
+                    "name": "Mealie instanca"
+                },
+                "date": {
+                    "description": "Datum za koji se postavlja plan ishrane.",
+                    "name": "Datum"
+                },
+                "entry_type": {
+                    "description": "Vrsta jela za nasumi\u010dan izbor.",
+                    "name": "Tip unosa"
+                }
+            },
+            "name": "Postavi nasumi\u010dan plan obroka"
+        },
+        "update_mealplan": {
+            "description": "A\u017eurira plan obroka",
+            "fields": {
+                "config_entry_id": {
+                    "description": "Mealie instanca koja \u0107e se koristiti za ovu radnju.",
+                    "name": "Mealie instanca"
+                },
+                "date": {
+                    "description": "Datum za koji se postavlja plan ishrane.",
+                    "name": "Datum"
+                },
+                "entry_type": {
+                    "description": "Vrsta jela na koju se recept a\u017eurira.",
+                    "name": "Tip unosa"
+                },
+                "mealplan_id": {
+                    "description": "ID plana obroka koji se a\u017eurira.",
+                    "name": "ID plana obroka"
+                },
+                "note_text": {
+                    "description": "Tekst bele\u0161ke o obroku kada se planira bez recepta.",
+                    "name": "Tekst bele\u0161ke"
+                },
+                "note_title": {
+                    "description": "Naslov bele\u0161ke o obroku kada se planira bez recepta.",
+                    "name": "Naslov bele\u0161ke o obroku"
+                },
+                "recipe_id": {
+                    "description": "ID recepta ili skra\u0107eni identifikator (slug) recepta koji se postavlja.",
+                    "name": "ID recepta"
+                }
+            },
+            "name": "A\u017euriraj plan obroka"
+        }
+    }
+}

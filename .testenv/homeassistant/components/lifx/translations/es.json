@@ -1,0 +1,339 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "El dispositivo ya est\u00e1 configurado",
+            "already_in_progress": "Esto ya se est\u00e1 configurando. Finaliza la configuraci\u00f3n existente antes de volver a empezar.",
+            "cannot_connect": "No se pudo conectar",
+            "no_devices_found": "No se encontraron dispositivos en la red",
+            "wrong_device": "El dispositivo de esta direcci\u00f3n no es el que se configur\u00f3 para esta entrada."
+        },
+        "error": {
+            "cannot_connect": "No se pudo conectar",
+            "invalid_serial": "Este no es un n\u00famero de serie de LIFX v\u00e1lido."
+        },
+        "flow_title": "{label} ({group})",
+        "step": {
+            "discovery_confirm": {
+                "description": "\u00bfQuieres configurar {label} ({group})?"
+            },
+            "pick_device": {
+                "data": {
+                    "device": "Dispositivo"
+                },
+                "data_description": {
+                    "device": "El dispositivo LIFX detectado que se va a a\u00f1adir."
+                }
+            },
+            "reconfigure": {
+                "data": {
+                    "host": "Host"
+                },
+                "data_description": {
+                    "host": "El nuevo nombre de host o la direcci\u00f3n IP de este dispositivo LIFX."
+                },
+                "description": "Actualiza d\u00f3nde accede Home Assistant a este dispositivo LIFX. El n\u00famero de serie no cambia, por lo que tiene que ser el mismo dispositivo."
+            },
+            "user": {
+                "data": {
+                    "host": "Host",
+                    "serial": "N\u00famero de serie"
+                },
+                "data_description": {
+                    "host": "El nombre de host o la direcci\u00f3n IP de tu dispositivo LIFX.",
+                    "serial": "El n\u00famero de serie de doce caracteres que aparece impreso en tu dispositivo LIFX. Por s\u00ed solo, se resuelve mediante una difusi\u00f3n en tu red."
+                },
+                "description": "Indica el nombre de host, el n\u00famero de serie o ambos. Si dejas ambos campos vac\u00edos, se utilizar\u00e1 la detecci\u00f3n para buscar dispositivos."
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "clean_cycle": {
+                "name": "Ciclo de limpieza"
+            }
+        },
+        "select": {
+            "infrared_brightness": {
+                "name": "Brillo infrarrojo"
+            },
+            "theme": {
+                "name": "Tema"
+            }
+        },
+        "sensor": {
+            "rssi": {
+                "name": "RSSI"
+            }
+        }
+    },
+    "exceptions": {
+        "cannot_connect": {
+            "message": "No se pudo conectar con el dispositivo LIFX en {host}"
+        },
+        "cannot_read_state": {
+            "message": "No se pudo leer el estado actual del dispositivo LIFX, por lo que el cambio solicitado no se aplic\u00f3."
+        },
+        "device_error": {
+            "message": "Error al comunicarse con el dispositivo LIFX: {error}"
+        },
+        "invalid_color": {
+            "message": "El color solicitado no es v\u00e1lido: {error}"
+        },
+        "invalid_serial": {
+            "message": "El dispositivo LIFX identificado mediante {unique_id} no se puede migrar porque no es un n\u00famero de serie de LIFX. Elimina la entrada y vuelve a a\u00f1adir el dispositivo."
+        },
+        "no_hev": {
+            "message": "{entity_id} no tiene LED HEV"
+        },
+        "no_infrared": {
+            "message": "{entity_id} no tiene LED infrarrojos"
+        },
+        "no_lifx_target": {
+            "message": "Los objetivos de la acci\u00f3n lifx.{service} no incluyen ninguna luz LIFX"
+        },
+        "no_matrix_target": {
+            "message": "Los objetivos de la acci\u00f3n lifx.{service} no incluyen ninguna luz de matriz LIFX"
+        },
+        "no_multizone_target": {
+            "message": "Los objetivos de la acci\u00f3n lifx.{service} no incluyen ninguna luz multizona LIFX"
+        },
+        "not_loaded": {
+            "message": "LIFX no est\u00e1 cargado, por lo que esta acci\u00f3n no se puede realizar."
+        },
+        "update_failed": {
+            "message": "Error al obtener el estado del dispositivo LIFX: {error}"
+        }
+    },
+    "services": {
+        "effect_colorloop": {
+            "description": "Ejecuta un efecto con colores en bucle.",
+            "fields": {
+                "brightness": {
+                    "description": "N\u00famero que indica el brillo del bucle de color, donde 1 es el brillo m\u00ednimo y 255 es el brillo m\u00e1ximo que admite la luz.",
+                    "name": "Valor de brillo"
+                },
+                "brightness_pct": {
+                    "description": "Porcentaje que indica el brillo del bucle de color, donde 1 es el brillo m\u00ednimo y 100 es el brillo m\u00e1ximo que admite la luz.",
+                    "name": "Brillo"
+                },
+                "change": {
+                    "description": "Movimiento de matiz por per\u00edodo, en grados en una rueda de colores.",
+                    "name": "Cambiar"
+                },
+                "period": {
+                    "description": "Duraci\u00f3n entre cambios de color.",
+                    "name": "Periodo"
+                },
+                "power_on": {
+                    "description": "Las luces apagadas se encienden temporalmente durante el efecto.",
+                    "name": "Encender"
+                },
+                "saturation_max": {
+                    "description": "Porcentaje que indica la saturaci\u00f3n m\u00e1xima de los colores en el bucle.",
+                    "name": "Saturaci\u00f3n m\u00e1xima"
+                },
+                "saturation_min": {
+                    "description": "Porcentaje que indica la saturaci\u00f3n m\u00ednima de los colores en el bucle.",
+                    "name": "Saturaci\u00f3n m\u00ednima"
+                },
+                "spread": {
+                    "description": "Diferencia m\u00e1xima de tono entre las luces participantes, en grados en una rueda de colores.",
+                    "name": "Propagar"
+                },
+                "transition": {
+                    "description": "Duraci\u00f3n de la transici\u00f3n entre colores.",
+                    "name": "Transici\u00f3n"
+                }
+            },
+            "name": "Efecto de bucle de color"
+        },
+        "effect_flame": {
+            "description": "Inicia el efecto Flame basado en firmware en LIFX Tiles o Candle.",
+            "fields": {
+                "power_on": {
+                    "description": "Las luces apagadas se encender\u00e1n antes de iniciar el efecto.",
+                    "name": "Encender"
+                },
+                "speed": {
+                    "description": "C\u00f3mo de r\u00e1pido se mover\u00e1n las llamas.",
+                    "name": "Velocidad"
+                }
+            },
+            "name": "Efecto llama"
+        },
+        "effect_morph": {
+            "description": "Inicia el efecto Morph basado en firmware en LIFX Tiles o LIFX Candle.",
+            "fields": {
+                "palette": {
+                    "description": "Lista de al menos 2 y como m\u00e1ximo 16 colores como valores de tono (0-360), saturaci\u00f3n (0-100), brillo (0-100) y Kelvin (1500-9000) que se utilizar\u00e1n para este efecto. Anula el atributo 'Tema'.",
+                    "name": "Paleta"
+                },
+                "power_on": {
+                    "description": "Las luces apagadas se encender\u00e1n antes de iniciar el efecto.",
+                    "name": "Encender"
+                },
+                "speed": {
+                    "description": "A qu\u00e9 velocidad se mover\u00e1n los colores.",
+                    "name": "Velocidad"
+                },
+                "theme": {
+                    "description": "Tema de color predefinido para usar en el efecto. Se reemplaza por el atributo 'Paleta'.",
+                    "name": "Tema"
+                }
+            },
+            "name": "Efecto de transformaci\u00f3n"
+        },
+        "effect_move": {
+            "description": "Inicia el efecto Move basado en firmware en un LIFX Z, Lightstrip o Beam.",
+            "fields": {
+                "direction": {
+                    "description": "Direcci\u00f3n en la que se mover\u00e1 el efecto a trav\u00e9s del dispositivo.",
+                    "name": "Direcci\u00f3n"
+                },
+                "power_on": {
+                    "description": "Las luces apagadas se encender\u00e1n antes de iniciar el efecto.",
+                    "name": "Encender"
+                },
+                "speed": {
+                    "description": "Tiempo en segundos que tarda el efecto en desplazarse a lo largo de la longitud de la luz.",
+                    "name": "Velocidad"
+                },
+                "theme": {
+                    "description": "(Opcional) configura uno de los temas predefinidos en el dispositivo antes de iniciar el efecto.",
+                    "name": "Tema"
+                }
+            },
+            "name": "Efecto de movimiento"
+        },
+        "effect_pulse": {
+            "description": "Ejecuta un efecto de flash cambiando a un color y viceversa.",
+            "fields": {
+                "brightness": {
+                    "description": "N\u00famero que indica el brillo del color temporal, donde 1 es el brillo m\u00ednimo y 255 es el brillo m\u00e1ximo que admite la luz.",
+                    "name": "Valor de brillo"
+                },
+                "brightness_pct": {
+                    "description": "Porcentaje que indica el brillo del color temporal, donde 1 es el brillo m\u00ednimo y 100 es el brillo m\u00e1ximo que soporta la luz.",
+                    "name": "Brillo"
+                },
+                "color_name": {
+                    "description": "Un nombre de color legible por humanos.",
+                    "name": "Nombre del color"
+                },
+                "cycles": {
+                    "description": "N\u00famero de veces que debe ejecutarse el efecto.",
+                    "name": "Ciclos"
+                },
+                "mode": {
+                    "description": "Decide c\u00f3mo se cambian los colores.",
+                    "name": "Modo"
+                },
+                "period": {
+                    "description": "Duraci\u00f3n del efecto.",
+                    "name": "Periodo"
+                },
+                "power_on": {
+                    "description": "Las luces apagadas se encienden temporalmente durante el efecto.",
+                    "name": "Encender"
+                },
+                "rgb_color": {
+                    "description": "El color temporal en formato RGB.",
+                    "name": "Color RGB"
+                }
+            },
+            "name": "Efecto de pulso"
+        },
+        "effect_sky": {
+            "description": "Inicia un efecto basado en firmware en las luces de techo LIFX que anima una escena del cielo en todo el dispositivo.",
+            "fields": {
+                "cloud_saturation_max": {
+                    "description": "La m\u00e1xima saturaci\u00f3n de nubes para el tipo de cielo Nubes.",
+                    "name": "Saturaci\u00f3n de nubes m\u00e1xima"
+                },
+                "cloud_saturation_min": {
+                    "description": "La saturaci\u00f3n m\u00ednima de nubes para el tipo de cielo Nubes.",
+                    "name": "Saturaci\u00f3n de nubes m\u00ednima"
+                },
+                "palette": {
+                    "description": "Lista de 1 a 6 colores como valores de tono (0-360), saturaci\u00f3n (0-100), brillo (0-100) y Kelvin (1500-9000) para usar para este efecto.",
+                    "name": "Paleta"
+                },
+                "power_on": {
+                    "description": "Las luces apagadas se encender\u00e1n antes de iniciar el efecto.",
+                    "name": "Encender"
+                },
+                "sky_type": {
+                    "description": "El estilo de cielo que ser\u00e1 animado por el efecto.",
+                    "name": "Tipo de cielo"
+                },
+                "speed": {
+                    "description": "Cu\u00e1nto tardar\u00e1n en completarse los tipos de cielo Amanecer y Atardecer. En el tipo de cielo Nubes, es la velocidad de las nubes por el dispositivo. Con 0 el efecto se reproduce una sola vez a lo largo de la duraci\u00f3n, que entonces debe establecerse.",
+                    "name": "Velocidad"
+                }
+            },
+            "name": "Efecto cielo"
+        },
+        "effect_stop": {
+            "description": "Detiene un efecto en ejecuci\u00f3n.",
+            "name": "Detener efecto"
+        },
+        "paint_theme": {
+            "description": "Pinta un tema proporcionado o una paleta personalizada en una o m\u00e1s luces LIFX.",
+            "fields": {
+                "palette": {
+                    "description": "Lista de al menos 2 y como m\u00e1ximo 16 colores como valores de tono (0-360), saturaci\u00f3n (0-100), brillo (0-100) y Kelvin (1500-9000) para pintar sobre las luces de destino. Anula el atributo 'Tema'.",
+                    "name": "Paleta"
+                },
+                "power_on": {
+                    "description": "Las luces apagadas se encender\u00e1n antes de pintar el tema.",
+                    "name": "Encender"
+                },
+                "theme": {
+                    "description": "Tema de color predefinido para pintar. Se reemplaza por el atributo 'Paleta'.",
+                    "name": "Tema"
+                },
+                "transition": {
+                    "description": "Duraci\u00f3n en segundos para pintar el tema.",
+                    "name": "Transici\u00f3n"
+                }
+            },
+            "name": "Tema de pintura"
+        },
+        "set_hev_cycle_state": {
+            "description": "Controla los LED HEV en una bombilla LIFX Clean.",
+            "fields": {
+                "duration": {
+                    "description": "Cu\u00e1nto tiempo permanecer\u00e1n encendidos los LED HEV. Utiliza la duraci\u00f3n predeterminada configurada si no se especifica.",
+                    "name": "Duraci\u00f3n"
+                },
+                "power": {
+                    "description": "Inicia o detiene un ciclo de limpieza.",
+                    "name": "Habilitar"
+                }
+            },
+            "name": "Establecer el estado del ciclo HEV"
+        },
+        "set_state": {
+            "description": "Establece un color/brillo y posiblemente enciende/apaga la luz.",
+            "fields": {
+                "infrared": {
+                    "description": "Nivel de infrarrojos autom\u00e1tico cuando el brillo de la luz es bajo.",
+                    "name": "Infrarrojos"
+                },
+                "power": {
+                    "description": "Enciende o apaga la luz. Dejar fuera para mantener la potencia tal cual.",
+                    "name": "Potencia"
+                },
+                "transition": {
+                    "description": "Duraci\u00f3n necesaria para llegar al estado final.",
+                    "name": "Transici\u00f3n"
+                },
+                "zones": {
+                    "description": "Lista de n\u00fameros de zona a afectar (8 por LIFX Z, comienza en 0).",
+                    "name": "Zonas"
+                }
+            },
+            "name": "Establecer estado"
+        }
+    }
+}

@@ -1,0 +1,570 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Enheten \u00e4r redan konfigurerad",
+            "no_ups_found": "Det finns inga tillg\u00e4ngliga UPS-enheter p\u00e5 NUT-servern.",
+            "unique_id_mismatch": "Enhetens identifierare f\u00f6r tillverkare, modell och serienummer st\u00e4mmer inte \u00f6verens med tidigare identifierare."
+        },
+        "error": {
+            "cannot_connect": "Anslutningsfel: {error}",
+            "invalid_auth": "Ogiltig autentisering",
+            "unknown": "Ov\u00e4ntat fel"
+        },
+        "step": {
+            "reauth_confirm": {
+                "data": {
+                    "password": "L\u00f6senord",
+                    "username": "Anv\u00e4ndarnamn"
+                },
+                "data_description": {
+                    "password": "L\u00f6senordet f\u00f6r att logga in p\u00e5 din NUT-server. L\u00f6senordet \u00e4r valfritt.",
+                    "username": "Anv\u00e4ndarnamnet f\u00f6r att logga in p\u00e5 din NUT-server. Anv\u00e4ndarnamnet \u00e4r valfritt."
+                },
+                "description": "\u00c5terautentisera NUT-server p\u00e5 {host}:{port}"
+            },
+            "reconfigure": {
+                "data": {
+                    "host": "V\u00e4rd",
+                    "password": "L\u00f6senord",
+                    "port": "Port",
+                    "username": "Anv\u00e4ndarnamn"
+                },
+                "data_description": {
+                    "host": "IP-adressen eller v\u00e4rdnamnet f\u00f6r din NUT-server.",
+                    "password": "L\u00f6senordet f\u00f6r att logga in p\u00e5 din NUT-server. L\u00f6senordet \u00e4r valfritt.",
+                    "port": "N\u00e4tverksporten f\u00f6r din NUT-server. NUT-serverns standardport \u00e4r '3493'.",
+                    "username": "Anv\u00e4ndarnamnet f\u00f6r att logga in p\u00e5 din NUT-server. Anv\u00e4ndarnamnet \u00e4r valfritt."
+                },
+                "description": "Anslut till NUT-servern"
+            },
+            "reconfigure_ups": {
+                "data": {
+                    "alias": "NUT-serverns UPS-namn"
+                },
+                "data_description": {
+                    "alias": "UPS-namnet som har konfigurerats p\u00e5 NUT-servern."
+                },
+                "title": "V\u00e4lj UPS:en p\u00e5 NUT-servern som ska \u00f6vervakas"
+            },
+            "ups": {
+                "data": {
+                    "alias": "NUT-serverns UPS-namn"
+                },
+                "data_description": {
+                    "alias": "UPS-namnet som har konfigurerats p\u00e5 NUT-servern."
+                },
+                "title": "V\u00e4lj UPS:en p\u00e5 NUT-servern som ska \u00f6vervakas"
+            },
+            "user": {
+                "data": {
+                    "host": "V\u00e4rd",
+                    "password": "L\u00f6senord",
+                    "port": "Port",
+                    "username": "Anv\u00e4ndarnamn"
+                },
+                "data_description": {
+                    "host": "IP-adressen eller v\u00e4rdnamnet f\u00f6r din NUT-server.",
+                    "password": "L\u00f6senordet f\u00f6r att logga in p\u00e5 din NUT-server. L\u00f6senordet \u00e4r valfritt.",
+                    "port": "N\u00e4tverksporten f\u00f6r din NUT-server. NUT-serverns standardport \u00e4r '3493'.",
+                    "username": "Anv\u00e4ndarnamnet f\u00f6r att logga in p\u00e5 din NUT-server. Anv\u00e4ndarnamnet \u00e4r valfritt."
+                },
+                "description": "Anslut till NUT-servern"
+            }
+        }
+    },
+    "device_automation": {
+        "action_type": {
+            "beeper_disable": "Inaktivera UPS-ljudsignal/summer",
+            "beeper_enable": "Aktivera UPS-ljudsignal/summer",
+            "beeper_mute": "Tysta tillf\u00e4lligt UPS-ljudsignal/summer",
+            "beeper_toggle": "V\u00e4xla UPS-ljudsignal/summer",
+            "bypass_start": "S\u00e4tt UPS:en i f\u00f6rbikopplingsl\u00e4ge",
+            "bypass_stop": "Ta UPS:en ur f\u00f6rbikopplingsl\u00e4ge",
+            "calibrate_start": "Starta k\u00f6rtidskalibrering",
+            "calibrate_stop": "Stoppa k\u00f6rtidskalibrering",
+            "load_off": "St\u00e4ng av lasten omedelbart",
+            "load_on": "Sl\u00e5 p\u00e5 lasten omedelbart",
+            "reset_input_minmax": "\u00c5terst\u00e4ll status f\u00f6r l\u00e4gsta och h\u00f6gsta ing\u00e5ngssp\u00e4nning",
+            "reset_watchdog": "\u00c5terst\u00e4ll vakthundstimer (tvingad omstart av lasten)",
+            "shutdown_reboot": "St\u00e4ng av lasten tillf\u00e4lligt medan UPS:en startas om",
+            "shutdown_reboot_graceful": "Efter en f\u00f6rdr\u00f6jning, st\u00e4ng av lasten tillf\u00e4lligt medan UPS:en startas om",
+            "shutdown_return": "St\u00e4ng av lasten, eventuellt efter en f\u00f6rdr\u00f6jning, och \u00e5terst\u00e4ll n\u00e4r str\u00f6mmen \u00e4r tillbaka",
+            "shutdown_stayoff": "St\u00e4ng av lasten, eventuellt efter en f\u00f6rdr\u00f6jning, och f\u00f6rbli avst\u00e4ngd \u00e4ven om str\u00f6mmen kommer tillbaka",
+            "shutdown_stop": "Stoppa en p\u00e5g\u00e5ende avst\u00e4ngning",
+            "test_battery_start": "Starta ett batteritest",
+            "test_battery_start_deep": "Starta ett djupt batteritest",
+            "test_battery_start_quick": "Starta ett snabbt batteritest",
+            "test_battery_stop": "Stoppa batteritestet",
+            "test_failure_start": "Starta ett simulerat str\u00f6mavbrott",
+            "test_failure_stop": "Stoppa simulering av str\u00f6mavbrott",
+            "test_panel_start": "B\u00f6rja testa UPS-panelen",
+            "test_panel_stop": "Stoppa ett UPS-paneltest",
+            "test_system_start": "Starta ett systemtest"
+        }
+    },
+    "entity": {
+        "button": {
+            "outlet_number_load_cycle": {
+                "name": "Str\u00f6mcykla uttag {outlet_name}"
+            }
+        },
+        "sensor": {
+            "ambient_humidity": {
+                "name": "Omgivande luftfuktighet"
+            },
+            "ambient_humidity_status": {
+                "name": "Status f\u00f6r omgivande luftfuktighet",
+                "state": {
+                    "critical-high": "Kritiskt h\u00f6g",
+                    "critical-low": "Kritiskt l\u00e5g",
+                    "good": "Bra",
+                    "warning-high": "Varning h\u00f6g",
+                    "warning-low": "Varning l\u00e5g"
+                }
+            },
+            "ambient_temperature": {
+                "name": "Omgivningstemperatur"
+            },
+            "ambient_temperature_status": {
+                "name": "Status f\u00f6r omgivningstemperatur",
+                "state": {
+                    "critical-high": "Kritiskt h\u00f6g",
+                    "critical-low": "Kritiskt l\u00e5g",
+                    "good": "Bra",
+                    "warning-high": "Varning h\u00f6g",
+                    "warning-low": "Varning l\u00e5g"
+                }
+            },
+            "battery_alarm_threshold": {
+                "name": "Tr\u00f6skelv\u00e4rde f\u00f6r batterilarm"
+            },
+            "battery_capacity": {
+                "name": "Batterikapacitet"
+            },
+            "battery_charge": {
+                "name": "Batteriladdning"
+            },
+            "battery_charge_low": {
+                "name": "L\u00e5gt batteri tr\u00f6skelv\u00e4rde"
+            },
+            "battery_charge_restart": {
+                "name": "Minsta batteri f\u00f6r att starta"
+            },
+            "battery_charge_warning": {
+                "name": "Batterivarning tr\u00f6skelv\u00e4rde"
+            },
+            "battery_charger_status": {
+                "name": "Laddningsstatus",
+                "state": {
+                    "charging": "Laddar",
+                    "disabled": "Inaktiverad",
+                    "discharging": "Laddar ur",
+                    "floating": "Flytande",
+                    "off": "Av",
+                    "resting": "Vilande",
+                    "unknown": "Ok\u00e4nd"
+                }
+            },
+            "battery_current": {
+                "name": "Batteristr\u00f6m"
+            },
+            "battery_current_total": {
+                "name": "Total batteristr\u00f6m"
+            },
+            "battery_date": {
+                "name": "Batteri datum"
+            },
+            "battery_mfr_date": {
+                "name": "Batteriets tillverkningsdatum"
+            },
+            "battery_packs": {
+                "name": "Antal batterier",
+                "unit_of_measurement": "paket"
+            },
+            "battery_packs_bad": {
+                "name": "Antal d\u00e5liga batterier",
+                "unit_of_measurement": "paket"
+            },
+            "battery_runtime": {
+                "name": "Batteritid"
+            },
+            "battery_runtime_low": {
+                "name": "L\u00e5g batteritid"
+            },
+            "battery_runtime_restart": {
+                "name": "Minsta batteritid f\u00f6r start"
+            },
+            "battery_temperature": {
+                "name": "Batteritemperatur"
+            },
+            "battery_type": {
+                "name": "Batterikemi"
+            },
+            "battery_voltage": {
+                "name": "Batterisp\u00e4nning"
+            },
+            "battery_voltage_high": {
+                "name": "H\u00f6g batterisp\u00e4nning"
+            },
+            "battery_voltage_low": {
+                "name": "L\u00e5g batterisp\u00e4nning"
+            },
+            "battery_voltage_nominal": {
+                "name": "Nominell batterisp\u00e4nning"
+            },
+            "input_bypass_current": {
+                "name": "F\u00f6rbikopplingsing\u00e5ng str\u00f6m"
+            },
+            "input_bypass_frequency": {
+                "name": "F\u00f6rbikopplingsing\u00e5ng frekvens"
+            },
+            "input_bypass_l1_current": {
+                "name": "F\u00f6rbikopplingsing\u00e5ng L1 str\u00f6m"
+            },
+            "input_bypass_l1_n_voltage": {
+                "name": "F\u00f6rbikopplingsing\u00e5ng L1-N sp\u00e4nning"
+            },
+            "input_bypass_l1_realpower": {
+                "name": "F\u00f6rbikopplingsing\u00e5ng L1 aktiv effekt"
+            },
+            "input_bypass_l2_current": {
+                "name": "F\u00f6rbikopplingsing\u00e5ng L2 str\u00f6m"
+            },
+            "input_bypass_l2_n_voltage": {
+                "name": "F\u00f6rbikopplingsing\u00e5ng L2-N sp\u00e4nning"
+            },
+            "input_bypass_l2_realpower": {
+                "name": "F\u00f6rbikopplingsing\u00e5ng L2 aktiv effekt"
+            },
+            "input_bypass_l3_current": {
+                "name": "F\u00f6rbikopplingsing\u00e5ng L3 str\u00f6m"
+            },
+            "input_bypass_l3_n_voltage": {
+                "name": "F\u00f6rbikopplingsing\u00e5ng L3-N sp\u00e4nning"
+            },
+            "input_bypass_l3_realpower": {
+                "name": "F\u00f6rbikopplingsing\u00e5ng L3 aktiv effekt"
+            },
+            "input_bypass_phases": {
+                "name": "F\u00f6rbikopplingsing\u00e5ng faser",
+                "unit_of_measurement": "fas"
+            },
+            "input_bypass_realpower": {
+                "name": "F\u00f6rbikopplingsing\u00e5ng aktiv effekt"
+            },
+            "input_bypass_voltage": {
+                "name": "F\u00f6rbikopplingsing\u00e5ng sp\u00e4nning"
+            },
+            "input_current": {
+                "name": "Ing\u00e5ngsstr\u00f6m"
+            },
+            "input_current_status": {
+                "name": "Status f\u00f6r ing\u00e5ngsstr\u00f6m",
+                "state": {
+                    "critical-high": "Kritiskt h\u00f6g",
+                    "critical-low": "Kritiskt l\u00e5g",
+                    "good": "Bra",
+                    "warning-high": "Varning h\u00f6g",
+                    "warning-low": "Varning l\u00e5g"
+                }
+            },
+            "input_frequency": {
+                "name": "Ing\u00e5ngsfrekvens"
+            },
+            "input_frequency_nominal": {
+                "name": "Nominell ing\u00e5ngsfrekvens"
+            },
+            "input_frequency_status": {
+                "name": "Status f\u00f6r ing\u00e5ngsfrekvens",
+                "state": {
+                    "good": "Bra",
+                    "out-of-range": "Utanf\u00f6r intervallet"
+                }
+            },
+            "input_l1_current": {
+                "name": "Ing\u00e5ng L1 str\u00f6m"
+            },
+            "input_l1_frequency": {
+                "name": "Ing\u00e5ng L1 n\u00e4tfrekvens"
+            },
+            "input_l1_n_voltage": {
+                "name": "Ing\u00e5ng L1 sp\u00e4nning"
+            },
+            "input_l1_realpower": {
+                "name": "Ing\u00e5ng L1 aktiv effekt"
+            },
+            "input_l2_current": {
+                "name": "Ing\u00e5ng L2 str\u00f6m"
+            },
+            "input_l2_frequency": {
+                "name": "Ing\u00e5ng L2 n\u00e4tfrekvens"
+            },
+            "input_l2_n_voltage": {
+                "name": "Ing\u00e5ng L2 sp\u00e4nning"
+            },
+            "input_l2_realpower": {
+                "name": "Ing\u00e5ng L2 aktiv effekt"
+            },
+            "input_l3_current": {
+                "name": "Ing\u00e5ng L3 str\u00f6m"
+            },
+            "input_l3_frequency": {
+                "name": "Ing\u00e5ng L3 n\u00e4tfrekvens"
+            },
+            "input_l3_n_voltage": {
+                "name": "Ing\u00e5ng L3 sp\u00e4nning"
+            },
+            "input_l3_realpower": {
+                "name": "Ing\u00e5ng L3 aktiv effekt"
+            },
+            "input_load": {
+                "name": "Ing\u00e5ngsbelastning"
+            },
+            "input_phases": {
+                "name": "Ing\u00e5ngsfaser",
+                "unit_of_measurement": "fas"
+            },
+            "input_power": {
+                "name": "Ing\u00e5ngseffekt"
+            },
+            "input_realpower": {
+                "name": "Ing\u00e5ng aktiv effekt"
+            },
+            "input_sensitivity": {
+                "name": "Ing\u00e5ngseffekt k\u00e4nslighet"
+            },
+            "input_transfer_high": {
+                "name": "H\u00f6g sp\u00e4nnings\u00f6verf\u00f6ring"
+            },
+            "input_transfer_low": {
+                "name": "L\u00e5g sp\u00e4nnings\u00f6verf\u00f6ring"
+            },
+            "input_transfer_reason": {
+                "name": "Sk\u00e4l till sp\u00e4nnings\u00f6verf\u00f6ring"
+            },
+            "input_voltage": {
+                "name": "Ing\u00e5ngssp\u00e4nning"
+            },
+            "input_voltage_nominal": {
+                "name": "Nominell ing\u00e5ngssp\u00e4nning"
+            },
+            "input_voltage_status": {
+                "name": "Status f\u00f6r ing\u00e5ngssp\u00e4nning"
+            },
+            "outlet_current": {
+                "name": "Uttagsstr\u00f6m"
+            },
+            "outlet_number_current": {
+                "name": "Uttag {outlet_name} str\u00f6m"
+            },
+            "outlet_number_current_status": {
+                "name": "Uttag {outlet_name} aktuell status"
+            },
+            "outlet_number_desc": {
+                "name": "Uttag {outlet_name} beskrivning"
+            },
+            "outlet_number_power": {
+                "name": "Uttag {outlet_name} effekt"
+            },
+            "outlet_number_realpower": {
+                "name": "Uttag {outlet_name} aktiv effekt"
+            },
+            "outlet_power": {
+                "name": "Uttag skenbar effekt"
+            },
+            "outlet_realpower": {
+                "name": "Uttag aktiv effekt"
+            },
+            "outlet_voltage": {
+                "name": "Uttagssp\u00e4nning"
+            },
+            "output_current": {
+                "name": "Utg\u00e5ngsstr\u00f6m"
+            },
+            "output_current_nominal": {
+                "name": "Nominell utg\u00e5ngsstr\u00f6m"
+            },
+            "output_frequency": {
+                "name": "Utg\u00e5ngsfrekvens"
+            },
+            "output_frequency_nominal": {
+                "name": "Nominell utg\u00e5ngsfrekvens"
+            },
+            "output_l1_current": {
+                "name": "Utg\u00e5ng L1 str\u00f6m"
+            },
+            "output_l1_n_voltage": {
+                "name": "Utg\u00e5ng L1-N sp\u00e4nning"
+            },
+            "output_l1_power_percent": {
+                "name": "Utg\u00e5ng L1 str\u00f6mf\u00f6rbrukning"
+            },
+            "output_l1_realpower": {
+                "name": "Utg\u00e5ng L1 aktiv effekt"
+            },
+            "output_l2_current": {
+                "name": "Utg\u00e5ng L2 str\u00f6m"
+            },
+            "output_l2_n_voltage": {
+                "name": "Utg\u00e5ng L2-N sp\u00e4nning"
+            },
+            "output_l2_power_percent": {
+                "name": "Utg\u00e5ng L2 str\u00f6mf\u00f6rbrukning"
+            },
+            "output_l2_realpower": {
+                "name": "Utg\u00e5ng L2 aktiv effekt"
+            },
+            "output_l3_current": {
+                "name": "Utg\u00e5ng L3 str\u00f6m"
+            },
+            "output_l3_n_voltage": {
+                "name": "Utg\u00e5ng L3-N sp\u00e4nning"
+            },
+            "output_l3_power_percent": {
+                "name": "Utg\u00e5ng L3 str\u00f6mf\u00f6rbrukning"
+            },
+            "output_l3_realpower": {
+                "name": "Utg\u00e5ng L3 aktiv effekt"
+            },
+            "output_phases": {
+                "name": "Utg\u00e5ngsfaser",
+                "unit_of_measurement": "fas"
+            },
+            "output_power": {
+                "name": "Skenbar utg\u00e5ngseffekt"
+            },
+            "output_power_nominal": {
+                "name": "Nominell utg\u00e5ngseffekt"
+            },
+            "output_realpower": {
+                "name": "Aktiv utg\u00e5ngseffekt"
+            },
+            "output_realpower_nominal": {
+                "name": "Nominell aktiv utg\u00e5ngseffekt"
+            },
+            "output_voltage": {
+                "name": "Utg\u00e5ngssp\u00e4nning"
+            },
+            "output_voltage_nominal": {
+                "name": "Nominell utg\u00e5ngssp\u00e4nning"
+            },
+            "ups_alarm": {
+                "name": "Larm"
+            },
+            "ups_beeper_status": {
+                "name": "Ljudsignal status",
+                "state": {
+                    "disabled": "Inaktiverad",
+                    "enabled": "Aktiverad",
+                    "muted": "Tystad"
+                }
+            },
+            "ups_contacts": {
+                "name": "Externa kontakter"
+            },
+            "ups_delay_reboot": {
+                "name": "UPS omstartsf\u00f6rdr\u00f6jning"
+            },
+            "ups_delay_shutdown": {
+                "name": "UPS avst\u00e4ngningsf\u00f6rdr\u00f6jning"
+            },
+            "ups_delay_start": {
+                "name": "Last omstartsf\u00f6rdr\u00f6jning"
+            },
+            "ups_display_language": {
+                "name": "Spr\u00e5k"
+            },
+            "ups_efficiency": {
+                "name": "Effektivitet"
+            },
+            "ups_id": {
+                "name": "Systemidentifierare"
+            },
+            "ups_load": {
+                "name": "Last"
+            },
+            "ups_load_high": {
+                "name": "\u00d6verbelastningsinst\u00e4llning"
+            },
+            "ups_power": {
+                "name": "Skenbar effekt"
+            },
+            "ups_power_nominal": {
+                "name": "Nominell effekt"
+            },
+            "ups_realpower": {
+                "name": "Aktiv effekt"
+            },
+            "ups_realpower_nominal": {
+                "name": "Nominell aktiv effekt"
+            },
+            "ups_shutdown": {
+                "name": "Avst\u00e4ngningsf\u00f6rm\u00e5ga"
+            },
+            "ups_start_auto": {
+                "name": "Starta p\u00e5 eln\u00e4t"
+            },
+            "ups_start_battery": {
+                "name": "Starta p\u00e5 batteri"
+            },
+            "ups_start_reboot": {
+                "name": "Starta om p\u00e5 batteri"
+            },
+            "ups_status": {
+                "name": "Statusdata"
+            },
+            "ups_status_display": {
+                "name": "Status"
+            },
+            "ups_temperature": {
+                "name": "UPS-temperatur"
+            },
+            "ups_test_date": {
+                "name": "Sj\u00e4lvtestdatum"
+            },
+            "ups_test_interval": {
+                "name": "Sj\u00e4lvtestintervall"
+            },
+            "ups_test_result": {
+                "name": "Sj\u00e4lvtestresultat"
+            },
+            "ups_timer_reboot": {
+                "name": "Last omstartstimer"
+            },
+            "ups_timer_shutdown": {
+                "name": "Last avst\u00e4ngningstimer"
+            },
+            "ups_timer_start": {
+                "name": "Last starttimer"
+            },
+            "ups_type": {
+                "name": "UPS-typ"
+            },
+            "ups_watchdog_status": {
+                "name": "Vakthundsstatus"
+            }
+        },
+        "switch": {
+            "outlet_number_load_poweronoff": {
+                "name": "Kraft uttag {outlet_name}"
+            }
+        }
+    },
+    "exceptions": {
+        "config_invalid": {
+            "message": "Ogiltiga konfigurationsposter f\u00f6r NUT-enhet med ID {device_id}"
+        },
+        "data_fetch_error": {
+            "message": "Fel vid h\u00e4mtning av UPS-tillst\u00e5nd: {err}"
+        },
+        "device_authentication": {
+            "message": "Fel vid enhetsautentisering: {err}"
+        },
+        "device_not_found": {
+            "message": "Det gick inte att hitta en NUT-enhet med ID {device_id}"
+        },
+        "nut_command_error": {
+            "message": "Fel vid k\u00f6rning av kommando {command_name}, {err}"
+        }
+    }
+}

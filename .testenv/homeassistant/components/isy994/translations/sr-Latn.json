@@ -1,0 +1,193 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Ure\u0111aj je ve\u0107 pode\u0161en"
+        },
+        "error": {
+            "cannot_connect": "Povezivanje nije uspelo",
+            "invalid_auth": "Neva\u017ee\u0107i podaci za prijavu",
+            "invalid_host": "Unos hosta nije u punom URL formatu, npr. {sample_ip}",
+            "ssl_error": "TLS uspostavljanje veze nije uspelo. Kontroleru je mo\u017eda potrebna novija TLS verzija,ili SSL verifikacija ne uspeva zbog samopotpisanog uverenja.",
+            "unknown": "Neo\u010dekivana gre\u0161ka"
+        },
+        "flow_title": "{name} ({host})",
+        "step": {
+            "reauth_confirm": {
+                "data": {
+                    "password": "Lozinka",
+                    "username": "Korisni\u010dko ime"
+                },
+                "description": "Pristupni podaci za {host} vi\u0161e nisu ispravni.",
+                "title": "Ponovna prijava na va\u0161 ISY nalog"
+            },
+            "user": {
+                "data": {
+                    "host": "URL adresa",
+                    "password": "Lozinka",
+                    "username": "Korisni\u010dko ime",
+                    "verify_ssl": "Proveri SSL potvrde"
+                },
+                "data_description": {
+                    "verify_ssl": "Verifikujte TLS uverenje kontrolera. Ostavite onemogu\u0107eno za kontrolere koji koriste svoje podrazumevano samopotpisano uverenje."
+                },
+                "description": "Unos hosta mora biti u punom URL formatu, npr. {sample_ip}",
+                "title": "Povezivanje sa va\u0161im ISY kontrolerom"
+            }
+        }
+    },
+    "entity": {
+        "event": {
+            "button": {
+                "state_attributes": {
+                    "direction": {
+                        "name": "Smer",
+                        "state": {
+                            "down": "Dole",
+                            "up": "Gore"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "ignore_string": "Ignori\u0161i tekst",
+                    "restore_light_state": "Vrati intenzitet svetlosti",
+                    "sensor_string": "Tekstualni niz senzora \u010dvora",
+                    "variable_sensor_string": "Tekstualni niz senzora promenljive"
+                },
+                "description": "Podesite opcije za ISY integraciju:\n\u2022 Zapis senzora \u010dvora: Svaki ure\u0111aj ili fascikla koji u nazivu sadr\u017ee ovaj tekst bi\u0107e tretirani kao senzor ili binarni senzor.\n\u2022 Zanemari tekst: Svaki ure\u0111aj koji u nazivu sadr\u017ei ovaj tekst bi\u0107e zanemaren.\n\u2022 Zapis senzora promenljive: Svaka promenljiva koja sadr\u017ei ovaj tekst bi\u0107e dodata kao senzor.\n\u2022 Vrati intenzitet svetlosti: Ako je omogu\u0107eno, prethodni intenzitet \u0107e biti vra\u0107en prilikom uklju\u010divanja svetla umesto fabri\u010dki pode\u0161ene ja\u010dine ure\u0111aja.",
+                "title": "Opcije ISY"
+            }
+        }
+    },
+    "services": {
+        "delete_zwave_lock_user_code": {
+            "description": "Bri\u0161e korisni\u010dki kod za Z\u2011Wave bravu preko ISY kontrolera.",
+            "fields": {
+                "user_num": {
+                    "description": "Broj korisni\u010dkog slota na bravi.",
+                    "name": "Broj korisnika"
+                }
+            },
+            "name": "Obri\u0161i korisni\u010dki kod sa Z\u2011Wave brave"
+        },
+        "get_zwave_parameter": {
+            "description": "Zahteva Z-Wave parametar ure\u0111aja preko ISY sistema. Vrednost parametra bi\u0107e vra\u0107ena kao dodatni atribut stanja entiteta sa nazivom \u201eZW_#\u201e\u201c gde \u201e#\u201c predstavlja broj parametra.",
+            "fields": {
+                "parameter": {
+                    "description": "Broj parametra koji treba preuzeti sa ure\u0111aja.",
+                    "name": "Parametar"
+                }
+            },
+            "name": "Preuzmi Z-Wave parametar"
+        },
+        "rename_node": {
+            "description": "Menja naziv \u010dvora ili grupe (scene) na ISY sistemu. Napomena: ovo ne\u0107e automatski promeniti naziv entiteta ili entity ID u Home Assistant-u. Naziv entiteta i ID bi\u0107e a\u017eurirani tek nakon ponovnog u\u010ditavanja integracije ili ponovnog pokretanja Home Assistant-a, i SAMO ako prethodno niste prilagodili naziv unutar Home Assistant-a.",
+            "fields": {
+                "name": {
+                    "description": "Novi naziv koji treba koristiti u ISY sistemu.",
+                    "name": "Novi naziv"
+                }
+            },
+            "name": "Preimenuj \u010dvor na ISY"
+        },
+        "send_node_command": {
+            "description": "\u0160alje komandu ISY ure\u0111aju koriste\u0107i njegov Home Assistant entity ID. Va\u017ee\u0107e komande su: beep, brighten, dim, disable, enable, fade_down, fade_stop, fade_up, fast_off, fast_on i query.",
+            "fields": {
+                "command": {
+                    "description": "Komanda koja treba da se po\u0161alje ure\u0111aju.",
+                    "name": "Komanda"
+                }
+            },
+            "name": "Po\u0161alji komandu \u010dvoru"
+        },
+        "send_program_command": {
+            "description": "\u0160alje komandu za upravljanje ISY programom ili fasciklom. Va\u017ee\u0107e komande su: run, run_then, run_else, stop, enable, disable, enable_run_at_startup i disable_run_at_startup.",
+            "fields": {
+                "address": {
+                    "description": "Adresa programa kojim treba upravljati (koristite adresu ili naziv).",
+                    "name": "Adresa"
+                },
+                "command": {
+                    "description": "ISY programska komanda koja treba da se po\u0161alje.",
+                    "name": "Komanda"
+                },
+                "isy": {
+                    "description": "Ako imate vi\u0161e od jednog povezanog ISY ure\u0111aja, navedite naziv ISY-ja za slanje upita (kao \u0161to je prikazano u Registru ure\u0111aja ili kao prvi glavni \u010dvor u ISY administratorskoj konzoli). Ako imate isti naziv programa ili adresu na vi\u0161e ISY-ja, izostavljanje ovog polja pokrenu\u0107e komandu na svima njima.",
+                    "name": "ISY"
+                },
+                "name": {
+                    "description": "Naziv programa kojim treba upravljati (koristite adresu ili naziv).",
+                    "name": "Naziv"
+                }
+            },
+            "name": "Po\u0161alji programsku komandu"
+        },
+        "send_raw_node_command": {
+            "description": "\u0160alje \u201esirovu\u201c (npr. DON, DOF) ISY REST komandu ure\u0111aju (\u010dvoru) koriste\u0107i njegov Home Assistant entity ID. Ovo je korisno za ure\u0111aje koji jo\u0161 nisu u potpunosti podr\u017eani u Home Assistant-u, kao \u0161to su kontrole za mnoge NodeServer \u010dvorove.",
+            "fields": {
+                "command": {
+                    "description": "ISY REST komanda koja treba da se po\u0161alje ure\u0111aju.",
+                    "name": "Komanda"
+                },
+                "parameters": {
+                    "description": "Re\u010dnik parametara koji se \u0161alju u URL adresi upita (npr. za kontrolu sijalica u boji).",
+                    "name": "Parametri"
+                },
+                "unit_of_measurement": {
+                    "description": "ISY jedinica mere (UOM) koja treba da se po\u0161alje uz komandu, ako je potrebno.",
+                    "name": "Jedinica mere"
+                },
+                "value": {
+                    "description": "Ceo broj koji treba poslati uz komandu.",
+                    "name": "Vrednost"
+                }
+            },
+            "name": "Po\u0161alji neobra\u0111enu komandu \u010dvoru"
+        },
+        "set_zwave_lock_user_code": {
+            "description": "Postavlja korisni\u010dki kod za Z-Wave bravu putem ISY sistema.",
+            "fields": {
+                "code": {
+                    "description": "Kod koji treba postaviti za korisnika.",
+                    "name": "Kod"
+                },
+                "user_num": {
+                    "description": "Broj korisni\u010dkog slota na bravi.",
+                    "name": "Broj korisnika"
+                }
+            },
+            "name": "Podesi korisni\u010dki kod za Z-Wave bravu"
+        },
+        "set_zwave_parameter": {
+            "description": "Broj parametra koji se postavlja na krajnjem ure\u0111aju. A\u017eurira Z-Wave parametar ure\u0111aja putem ISY sistema. Vrednost parametra \u0107e tako\u0111e biti vra\u0107ena kao dodatni atribut stanja entiteta sa nazivom \u201eZW_#\u201c, gde \u201e#\u201c predstavlja broj parametra.",
+            "fields": {
+                "parameter": {
+                    "description": "Broj parametra koji se postavlja na krajnjem ure\u0111aju.",
+                    "name": "Parametar"
+                },
+                "size": {
+                    "description": "Veli\u010dina parametra, bilo 1, 2 ili 4 bajta.",
+                    "name": "Veli\u010dina"
+                },
+                "value": {
+                    "description": "Vrednost koju treba postaviti za parametar. Mo\u017ee biti ceo broj ili bajtni zapis (npr. \u201e0xFFFF\u201d).",
+                    "name": "Vrednost"
+                }
+            },
+            "name": "Podesi Z-Wave parametar"
+        }
+    },
+    "system_health": {
+        "info": {
+            "device_connected": "ISY povezan",
+            "host_reachable": "Doma\u0107in dostupan",
+            "last_heartbeat": "Vreme poslednjeg otkucaja",
+            "websocket_status": "Status priklju\u010dka doga\u0111aja"
+        }
+    }
+}

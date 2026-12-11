@@ -1,0 +1,156 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "El servicio ya est\u00e1 configurado",
+            "unknown": "Error inesperado"
+        },
+        "error": {
+            "cannot_connect": "No se pudo conectar",
+            "invalid_auth": "Autenticaci\u00f3n no v\u00e1lida"
+        },
+        "flow_title": "{name}",
+        "step": {
+            "reauth_confirm": {
+                "description": "La integraci\u00f3n Sonarr debe volver a autenticarse manualmente con la API de Sonarr alojada en: {url}",
+                "title": "Autenticaci\u00f3n caducada para {name}"
+            },
+            "user": {
+                "data": {
+                    "api_key": "Clave API",
+                    "url": "URL"
+                },
+                "sections": {
+                    "more_options": {
+                        "data": {
+                            "verify_ssl": "Verificar el certificado SSL"
+                        },
+                        "name": "M\u00e1s opciones"
+                    }
+                }
+            }
+        }
+    },
+    "entity": {
+        "sensor": {
+            "commands": {
+                "name": "Comandos",
+                "unit_of_measurement": "comandos"
+            },
+            "diskspace": {
+                "name": "Espacio en disco"
+            },
+            "queue": {
+                "name": "Cola",
+                "unit_of_measurement": "episodios"
+            },
+            "series": {
+                "name": "Shows",
+                "unit_of_measurement": "series"
+            },
+            "upcoming": {
+                "name": "Pr\u00f3ximamente",
+                "unit_of_measurement": "episodios"
+            },
+            "wanted": {
+                "name": "Buscado",
+                "unit_of_measurement": "episodios"
+            }
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "upcoming_days": "N\u00famero de d\u00edas pr\u00f3ximos a mostrar",
+                    "wanted_max_items": "N\u00famero m\u00e1ximo de elementos a mostrar"
+                }
+            }
+        }
+    },
+    "services": {
+        "get_diskspace": {
+            "description": "Obtiene informaci\u00f3n sobre el espacio en disco de todas las rutas configuradas.",
+            "fields": {
+                "entry_id": {
+                    "description": "ID de la entrada de configuraci\u00f3n a utilizar.",
+                    "name": "Entrada de Sonarr"
+                },
+                "space_unit": {
+                    "description": "Unidad para valores de espacio. Utiliza unidades binarias (KiB, MiB, GiB, TiB, PiB) para valores de 1024 o unidades decimales (KB, MB, GB, TB, PB) para valores de 1000. El valor predeterminado es bytes.",
+                    "name": "Unidad de espacio"
+                }
+            },
+            "name": "Obtener espacio en disco"
+        },
+        "get_episodes": {
+            "description": "Obtener los episodios de una serie concreta.",
+            "fields": {
+                "entry_id": {
+                    "description": "ID de la entrada de configuraci\u00f3n a utilizar.",
+                    "name": "Entrada de Sonarr"
+                },
+                "season_number": {
+                    "description": "N\u00famero de temporada opcional por el que filtrar los episodios.",
+                    "name": "N\u00famero de temporada"
+                },
+                "series_id": {
+                    "description": "El ID de la serie para obtener episodios.",
+                    "name": "ID de la serie"
+                }
+            },
+            "name": "Obtener episodios"
+        },
+        "get_queue": {
+            "description": "Obtener todos los episodios actualmente en la cola de descarga con su progreso y detalles.",
+            "fields": {
+                "entry_id": {
+                    "description": "ID de la entrada de configuraci\u00f3n a utilizar.",
+                    "name": "Entrada de Sonarr"
+                },
+                "max_items": {
+                    "description": "N\u00famero m\u00e1ximo de elementos a devolver (0 = sin l\u00edmite).",
+                    "name": "M\u00e1ximo de elementos"
+                }
+            },
+            "name": "Obtener cola"
+        },
+        "get_series": {
+            "description": "Obtener todas las series en Sonarr con sus detalles y estad\u00edsticas.",
+            "fields": {
+                "entry_id": {
+                    "description": "ID de la entrada de configuraci\u00f3n a utilizar.",
+                    "name": "Entrada de Sonarr"
+                }
+            },
+            "name": "Obtener series"
+        },
+        "get_upcoming": {
+            "description": "Obtiene los pr\u00f3ximos episodios del calendario.",
+            "fields": {
+                "days": {
+                    "description": "N\u00famero de d\u00edas para buscar los pr\u00f3ximos episodios.",
+                    "name": "D\u00edas"
+                },
+                "entry_id": {
+                    "description": "ID de la entrada de configuraci\u00f3n a utilizar.",
+                    "name": "Entrada de Sonarr"
+                }
+            },
+            "name": "Obtener lo pr\u00f3ximo"
+        },
+        "get_wanted": {
+            "description": "Obtiene los episodios buscados/faltantes que se est\u00e1n buscando.",
+            "fields": {
+                "entry_id": {
+                    "description": "ID de la entrada de configuraci\u00f3n a utilizar.",
+                    "name": "Entrada de Sonarr"
+                },
+                "max_items": {
+                    "description": "N\u00famero m\u00e1ximo de elementos a devolver (0 = sin l\u00edmite).",
+                    "name": "M\u00e1ximo de elementos"
+                }
+            },
+            "name": "Obtener deseados"
+        }
+    }
+}

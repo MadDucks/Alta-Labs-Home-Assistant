@@ -1,0 +1,89 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Slu\u017eba je ji\u017e nastavena"
+        },
+        "error": {
+            "cannot_connect": "Nepoda\u0159ilo se p\u0159ipojit k rozhran\u00ed API Green Planet Energy",
+            "invalid_auth": "Neplatn\u00e9 ov\u011b\u0159en\u00ed",
+            "unknown": "Do\u0161lo k neo\u010dek\u00e1van\u00e9 chyb\u011b"
+        },
+        "step": {
+            "user": {
+                "description": "Nastaven\u00ed integrace cen elekt\u0159iny pro Green Planet Energy"
+            }
+        }
+    },
+    "entity": {
+        "sensor": {
+            "current_price": {
+                "name": "Aktu\u00e1ln\u00ed cena"
+            },
+            "highest_price_time": {
+                "name": "\u010cas nejvy\u0161\u0161\u00ed ceny"
+            },
+            "highest_price_today": {
+                "name": "Nejvy\u0161\u0161\u00ed cena dnes"
+            },
+            "lowest_price_day": {
+                "name": "Nejni\u017e\u0161\u00ed cena za den {time_range}"
+            },
+            "lowest_price_day_time": {
+                "name": "Nejni\u017e\u0161\u00ed denn\u00ed cena {time_range}"
+            },
+            "lowest_price_night": {
+                "name": "Nejni\u017e\u0161\u00ed cena za noc {time_range}"
+            },
+            "lowest_price_night_time": {
+                "name": "Nejni\u017e\u0161\u00ed no\u010dn\u00ed cena {time_range}"
+            }
+        }
+    },
+    "exceptions": {
+        "api_error": {
+            "message": "Chyba API: {error}"
+        },
+        "config_entry_not_loaded": {
+            "message": "Tato instance integrace nen\u00ed nyn\u00ed na\u010dtena"
+        },
+        "connection_error": {
+            "message": "Chyba p\u0159ipojen\u00ed: {error}"
+        },
+        "no_config_entry": {
+            "message": "Nebyla nalezena \u017e\u00e1dn\u00e1 odpov\u00eddaj\u00edc\u00ed instance integrace"
+        },
+        "no_data_available": {
+            "message": "Pro po\u017eadovanou dobu trv\u00e1n\u00ed a \u010dasov\u00fd rozsah nejsou dostupn\u00e9 \u017e\u00e1dn\u00e9 cenov\u00e9 \u00fadaje"
+        }
+    },
+    "services": {
+        "get_cheapest_duration": {
+            "description": "Na\u010dte data o cen\u00e1ch elekt\u0159iny a najde nejlevn\u011bj\u0161\u00ed po sob\u011b jdouc\u00ed \u010dasov\u00e9 okno pro danou dobu trv\u00e1n\u00ed.",
+            "fields": {
+                "duration": {
+                    "description": "Doba trv\u00e1n\u00ed v hodin\u00e1ch, pro kterou se m\u00e1 naj\u00edt nejlevn\u011bj\u0161\u00ed \u010dasov\u00e9 okno.",
+                    "name": "Doba trv\u00e1n\u00ed"
+                },
+                "time_range": {
+                    "description": "\u010casov\u00fd rozsah, ve kter\u00e9m se m\u00e1 vyhled\u00e1vat.",
+                    "name": "\u010casov\u00fd rozsah"
+                }
+            },
+            "name": "Z\u00edskat nejlevn\u011bj\u0161\u00ed \u010dasov\u00e9 okno"
+        },
+        "get_prices": {
+            "description": "Vr\u00e1t\u00ed nezpracovan\u00e9 15minutov\u00e9 \u010dasov\u00e9 \u00faseky cen elekt\u0159iny pro n\u00e1sleduj\u00edc\u00edch N hodin. \u010casov\u00e9 \u00faseky za horizontem API jsou vynech\u00e1ny.",
+            "fields": {
+                "config_entry_id": {
+                    "description": "Instance integrace Green Planet Energy, kter\u00e1 se m\u00e1 pou\u017e\u00edt.",
+                    "name": "Polo\u017eka nastaven\u00ed"
+                },
+                "hours": {
+                    "description": "Kolik hodin cenov\u00fdch dat se m\u00e1 vr\u00e1tit, po\u010d\u00ednaje aktu\u00e1ln\u00edm 15minutov\u00fdm intervalem. Minim\u00e1ln\u011b 0.25, maxim\u00e1ln\u011b 24.",
+                    "name": "Hodiny"
+                }
+            },
+            "name": "Z\u00edskat ceny energi\u00ed"
+        }
+    }
+}

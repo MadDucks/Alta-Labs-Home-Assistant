@@ -1,0 +1,141 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "L'appareil est d\u00e9j\u00e0 configur\u00e9"
+        },
+        "error": {
+            "already_configured": "L'appareil est d\u00e9j\u00e0 configur\u00e9",
+            "cannot_connect": "\u00c9chec de la connexion",
+            "no_modules": "Aucun module Velbus trouv\u00e9, veuillez v\u00e9rifier votre fichier VLP."
+        },
+        "step": {
+            "network": {
+                "data": {
+                    "host": "H\u00f4te",
+                    "password": "Mot de passe",
+                    "port": "Port",
+                    "tls": "Utiliser TLS (connexion s\u00e9curis\u00e9e)"
+                },
+                "data_description": {
+                    "host": "L'adresse IP ou le nom d'h\u00f4te de l'interface Velbus.",
+                    "password": "Le mot de passe de l'interface Velbus, requis uniquement si l'interface est prot\u00e9g\u00e9e par mot de passe.",
+                    "port": "Le num\u00e9ro de port de l'interface Velbus.",
+                    "tls": "Activez ceci si vous utilisez une connexion s\u00e9curis\u00e9e vers votre interface Velbus, comme un Signum."
+                },
+                "description": "Configuration TCP/IP, si vous utilisez un Signum, VelServ, velbus-tcp ou toute autre interface Velbus vers TCP/IP.",
+                "title": "Configuration TCP/IP"
+            },
+            "usbselect": {
+                "data": {
+                    "port": "Port"
+                },
+                "data_description": {
+                    "port": "S\u00e9lectionnez le port s\u00e9rie de votre interface USB Velbus."
+                },
+                "description": "S\u00e9lectionnez le port s\u00e9rie de votre interface USB Velbus.",
+                "title": "Configuration USB"
+            },
+            "user": {
+                "description": "Comment voulez-vous configurer le hub Velbus\u00a0?",
+                "menu_options": {
+                    "network": "Via une connexion r\u00e9seau",
+                    "usbselect": "Via un appareil USB"
+                },
+                "title": "D\u00e9finir la connexion Velbus"
+            },
+            "vlp": {
+                "data": {
+                    "vlp_file": "Chemin du fichier VLP"
+                },
+                "data_description": {
+                    "vlp_file": "S\u00e9lectionnez le fichier VLP sur votre syst\u00e8me de fichiers."
+                },
+                "description": "Vous pouvez \u00e9ventuellement fournir un fichier VLP pour am\u00e9liorer la d\u00e9tection des modules. Le fichier VLP est le fichier de configuration de VelbusLink qui contient toutes les informations sur les modules. Si vous ne le fournissez pas maintenant, vous pourrez toujours l'ajouter ult\u00e9rieurement dans les options de l'int\u00e9gration. Sans ce fichier, Home Assistant tentera de d\u00e9tecter les modules automatiquement, mais cela peut prendre plus de temps et certains modules pourraient ne pas \u00eatre d\u00e9tect\u00e9s correctement.",
+                "title": "Fichier VLP facultatif"
+            }
+        }
+    },
+    "exceptions": {
+        "api_call_failed": {
+            "message": "\u00c9chec de l'ex\u00e9cution de l'action pour {entity}."
+        },
+        "connection_failed": {
+            "message": "Impossible de se connecter \u00e0 Velbus."
+        },
+        "invalid_hvac_mode": {
+            "message": "Le mode de climatisation {hvac_mode} n'est pas pris en charge."
+        },
+        "module_not_found": {
+            "message": "Module avec l'adresse {address} introuvable."
+        },
+        "scan_failed": {
+            "message": "Service de scan\u00a0: {error}."
+        },
+        "set_memo_text_failed": {
+            "message": "\u00c9chec de la d\u00e9finition du texte du m\u00e9mo sur le module Velbus\u00a0: {error}."
+        },
+        "sync_clock_failed": {
+            "message": "\u00c9chec de la synchronisation de l'horloge Velbus\u00a0: {error}."
+        }
+    },
+    "issues": {
+        "deprecated_interface_parameter": {
+            "description": "Le param\u00e8tre \u00ab\u00a0interface\u00a0\u00bb dans les actions Velbus est obsol\u00e8te. Le param\u00e8tre \u00ab\u00a0config_entry\u00a0\u00bb doit \u00eatre utilis\u00e9 \u00e0 l'avenir.\n\nVeuillez ajuster vos automatisations ou scripts pour corriger ce probl\u00e8me.",
+            "title": "Param\u00e8tre \u00ab\u00a0interface\u00a0\u00bb obsol\u00e8te"
+        }
+    },
+    "services": {
+        "clear_cache": {
+            "description": "Vide le cache Velbus puis d\u00e9marre une nouvelle analyse.",
+            "fields": {
+                "address": {
+                    "description": "L'adresse du module au format d\u00e9cimal\u00a0; si elle est fournie, seul ce module est vid\u00e9, sinon tout le r\u00e9pertoire du cache (tous les modules) est vid\u00e9. Les adresses d\u00e9cimales sont affich\u00e9es devant les modules list\u00e9s sur la page de l'int\u00e9gration.",
+                    "name": "Adresse"
+                },
+                "config_entry": {
+                    "description": "L'entr\u00e9e de configuration de l'int\u00e9gration Velbus.",
+                    "name": "Entr\u00e9e de configuration"
+                }
+            },
+            "name": "Vider le cache"
+        },
+        "scan": {
+            "description": "Analyse les modules Velbus\u00a0; cela est n\u00e9cessaire si vous voyez des avertissements de module inconnu dans les journaux, ou lorsque vous avez ajout\u00e9 de nouveaux modules.",
+            "fields": {
+                "config_entry": {
+                    "description": "L'entr\u00e9e de configuration de l'int\u00e9gration Velbus.",
+                    "name": "Entr\u00e9e de configuration"
+                }
+            },
+            "name": "Scanner"
+        },
+        "set_memo_text": {
+            "description": "D\u00e9finit le texte m\u00e9mo sur l'\u00e9cran de modules comme les VMBGPO, VMBGPOD. Assurez-vous que les pages des modules sont configur\u00e9es pour afficher le texte m\u00e9mo.",
+            "fields": {
+                "address": {
+                    "description": "L'adresse du module au format d\u00e9cimal. Les adresses d\u00e9cimales sont affich\u00e9es devant les modules list\u00e9s sur la page de l'int\u00e9gration.",
+                    "name": "Adresse"
+                },
+                "config_entry": {
+                    "description": "L'entr\u00e9e de configuration de l'int\u00e9gration Velbus.",
+                    "name": "Entr\u00e9e de configuration"
+                },
+                "memo_text": {
+                    "description": "Le texte \u00e0 afficher. Le texte est limit\u00e9 \u00e0 64 caract\u00e8res.",
+                    "name": "Texte m\u00e9mo"
+                }
+            },
+            "name": "D\u00e9finir le texte m\u00e9mo"
+        },
+        "sync_clock": {
+            "description": "Synchronise l'horloge des modules Velbus avec celle de Home Assistant\u00a0; cela \u00e9quivaut \u00e0 la fonction \u00ab sync clock \u00bb de VelbusLink.",
+            "fields": {
+                "config_entry": {
+                    "description": "L'entr\u00e9e de configuration de l'int\u00e9gration Velbus.",
+                    "name": "Entr\u00e9e de configuration"
+                }
+            },
+            "name": "Synchroniser l'horloge"
+        }
+    }
+}

@@ -1,0 +1,125 @@
+{
+    "config": {
+        "abort": {
+            "already_configured_device": "Enheten \u00e4r redan konfigurerad",
+            "cannot_connect": "Det gick inte att ansluta",
+            "unique_id_mismatch": "Kontrollera att du konfigurerar om mot samma enhet."
+        },
+        "error": {
+            "cannot_connect": "Det gick inte att ansluta",
+            "cannot_determine_port": "Kunde inte fastst\u00e4lla SmartCast API-porten f\u00f6r den h\u00e4r enheten. Kontrollera att v\u00e4rdnamnet eller IP-adressen \u00e4r korrekt och att enheten \u00e4r p\u00e5slagen, eller ange adressen som host:port om du k\u00e4nner till porten.",
+            "complete_pairing_failed": "Det gick inte att slutf\u00f6ra parkopplingen. Se till att PIN-koden du angav \u00e4r korrekt och att TV:n fortfarande \u00e4r str\u00f6msatt och ansluten till n\u00e4tverket innan du skickar in igen.",
+            "existing_config_entry_found": "En befintlig VIZIO SmartCast konfigurationspost med samma serienummer har redan konfigurerats. Du m\u00e5ste ta bort den befintliga posten f\u00f6r att kunna konfigurera denna."
+        },
+        "step": {
+            "pair_tv": {
+                "data": {
+                    "pin": "PIN-kod"
+                },
+                "data_description": {
+                    "pin": "Parkopplingskoden som just nu visas p\u00e5 TV-sk\u00e4rmen."
+                },
+                "description": "Din TV borde visa en kod. Skriv koden i formul\u00e4ret och forts\u00e4tt sedan till n\u00e4sta steg f\u00f6r att slutf\u00f6ra parkopplingen.",
+                "title": "Slutf\u00f6r parkopplingsprocessen"
+            },
+            "pairing_complete": {
+                "description": "Din VIZIO SmartCast-enhet \u00e4r nu ansluten till Home Assistant.",
+                "title": "Parkopplingen slutf\u00f6rd"
+            },
+            "reauth_confirm": {
+                "description": "Den sparade \u00e5tkomsttokenen \u00e4r inte l\u00e4ngre giltig, s\u00e5 enheten m\u00e5ste parkopplas igen. Kontrollera att TV:n \u00e4r p\u00e5slagen och ansluten till n\u00e4tverket och forts\u00e4tt d\u00e4refter f\u00f6r att visa en parkopplingskod p\u00e5 TV-sk\u00e4rmen.",
+                "title": "Autentiseringen har upph\u00f6rt att g\u00e4lla f\u00f6r {name}"
+            },
+            "reconfigure": {
+                "data": {
+                    "host": "V\u00e4rd"
+                },
+                "data_description": {
+                    "host": "V\u00e4rdnamn eller IP-adress f\u00f6r din VIZIO SmartCast-enhet. Du kan \u00e4ven inkludera porten som host:port; annars testas standardportarna f\u00f6r SmartCast."
+                },
+                "description": "Uppdatera adressen f\u00f6r din VIZIO SmartCast-enhet. Om TV:n beh\u00f6ver en ny \u00e5tkomsttoken leds du genom parkopplingsprocessen igen."
+            },
+            "user": {
+                "data": {
+                    "access_token": "\u00c5tkomsttoken",
+                    "host": "V\u00e4rd",
+                    "name": "Namn"
+                },
+                "data_description": {
+                    "access_token": "Den \u00e5tkomsttoken som anv\u00e4nds f\u00f6r att autentisera med din TV. L\u00e4mna tomt f\u00f6r att starta en parkopplingsprocess som kommer att generera en.",
+                    "host": "V\u00e4rdnamn eller IP-adress f\u00f6r din VIZIO SmartCast-enhet. Du kan \u00e4ven inkludera porten som host:port; annars testas standardportarna f\u00f6r SmartCast.",
+                    "name": "Namnet som anv\u00e4nds f\u00f6r enheten och dess entiteter i Home Assistant."
+                },
+                "description": "En \u00e5tkomsttoken beh\u00f6vs endast f\u00f6r TV-apparater. Om du konfigurerar en TV och \u00e4nnu inte har en \u00e5tkomsttoken kan du l\u00e4mna f\u00e4ltet blankt f\u00f6r att p\u00e5b\u00f6rja en parkopplingsprocess."
+            }
+        }
+    },
+    "exceptions": {
+        "cannot_determine_port": {
+            "message": "Kunde inte fastst\u00e4lla SmartCast API-porten f\u00f6r {host}. Om enheten \u00e4r n\u00e5bar, konfigurera om den med hj\u00e4lp av host:port."
+        },
+        "command_error": {
+            "message": "Misslyckades med att skicka kommando till enheten: {error}"
+        },
+        "invalid_sound_mode": {
+            "message": "Ljudl\u00e4get \u201d{sound_mode}\u201d \u00e4r ogiltigt. Giltiga ljudl\u00e4gen anges i attributet sound_mode_list."
+        },
+        "invalid_source": {
+            "message": "K\u00e4llan \u201d{source}\u201d \u00e4r ogiltig. Giltiga k\u00e4llor anges i attributet source_list."
+        },
+        "unknown_command": {
+            "message": "Ok\u00e4nt fj\u00e4rrkommando `{command}`. Giltiga kommandon f\u00f6r den h\u00e4r enheten anges i integrationens dokumentation."
+        },
+        "update_failed": {
+            "message": "Det g\u00e5r inte att ansluta till {host}"
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "apps_to_include_or_exclude": "Appar som ska inkluderas eller exkluderas",
+                    "include_or_exclude": "Inkludera eller exkludera appar?",
+                    "volume_step": "Storlek p\u00e5 volymsteg"
+                },
+                "data_description": {
+                    "apps_to_include_or_exclude": "De appar som ska inkluderas i eller exkluderas fr\u00e5n k\u00e4llistan.",
+                    "include_or_exclude": "Om de valda apparna ska inkluderas i eller exkluderas fr\u00e5n k\u00e4llistan.",
+                    "volume_step": "Antalet volymsteg som volymen \u00e4ndras med vid varje kommando f\u00f6r volym upp/ner."
+                },
+                "description": "Om du har en Smart TV kan du valfritt filtrera din k\u00e4lllista genom att v\u00e4lja vilka appar som ska inkluderas eller uteslutas i din k\u00e4lllista.",
+                "title": "Uppdatera Vizo SmartCast-alternativ"
+            }
+        }
+    },
+    "services": {
+        "send_text": {
+            "description": "Skriver text i det fokuserade f\u00e4ltet p\u00e5 sk\u00e4rmen, till exempel en s\u00f6kruta eller PIN-kod. Endast ASCII-tecken st\u00f6ds.",
+            "fields": {
+                "text": {
+                    "description": "Text att skriva.",
+                    "name": "Text"
+                }
+            },
+            "name": "Skicka text"
+        },
+        "update_setting": {
+            "description": "Uppdaterar v\u00e4rdet f\u00f6r en inst\u00e4llning p\u00e5 en Vizio media player-enhet.",
+            "fields": {
+                "new_value": {
+                    "description": "Inst\u00e4llningens nya v\u00e4rde.",
+                    "name": "Nytt v\u00e4rde"
+                },
+                "setting_name": {
+                    "description": "Namnet p\u00e5 den inst\u00e4llning som ska \u00e4ndras. Tillg\u00e4ngliga inst\u00e4llningar f\u00f6r en viss setting_type listas i egenskapen '[setting_type]_settings'.",
+                    "name": "Inst\u00e4llningens namn"
+                },
+                "setting_type": {
+                    "description": "Typ av inst\u00e4llning som ska \u00e4ndras. Tillg\u00e4ngliga typer listas i egenskapen \"setting_types\".",
+                    "name": "Typ av inst\u00e4llning"
+                }
+            },
+            "name": "Uppdatera inst\u00e4llning"
+        }
+    }
+}

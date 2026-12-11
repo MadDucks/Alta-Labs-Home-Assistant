@@ -1,0 +1,84 @@
+{
+    "application_credentials": {
+        "description": "Podle [pokyn\u016f]({more_info_url}) na [obrazovce souhlasu s OAuth]({oauth_consent_url}) ud\u011blte Home Assistantovi p\u0159\u00edstup k va\u0161im Tabulk\u00e1m Google. Mus\u00edte tak\u00e9 vytvo\u0159it p\u0159ihla\u0161ovac\u00ed \u00fadaje aplikace propojen\u00e9 s va\u0161\u00edm \u00fa\u010dtem:\n1. P\u0159ejd\u011bte na [Credentials]({oauth_creds_url}) a klepn\u011bte na **Create Credentials**.\n2. Z rozev\u00edrac\u00edho seznamu vyberte **OAuth client ID**.\n3. Jako Application Type vyberte **Web application**."
+    },
+    "config": {
+        "abort": {
+            "already_configured": "\u00da\u010det je ji\u017e nastaven",
+            "create_spreadsheet_failure": "P\u0159i vytv\u00e1\u0159en\u00ed tabulky do\u0161lo k chyb\u011b, podrobnosti naleznete v protokolu",
+            "missing_configuration": "Komponenta nen\u00ed nastavena. Postupujte podle dokumentace.",
+            "open_spreadsheet_failure": "Chyba p\u0159i otev\u00edr\u00e1n\u00ed tabulky, podrobnosti naleznete v protokolu"
+        },
+        "create_entry": {
+            "default": "\u00dasp\u011b\u0161n\u011b ov\u011b\u0159eno a vytvo\u0159ena tabulka na adrese: {url}"
+        },
+        "step": {
+            "auth": {
+                "title": "Propojit \u00fa\u010det Google"
+            },
+            "pick_implementation": {
+                "data": {
+                    "implementation": "P\u0159ihla\u0161ovac\u00ed \u00fadaje aplikace"
+                },
+                "data_description": {
+                    "implementation": "P\u0159ihla\u0161ovac\u00ed \u00fadaje, kter\u00e9 chcete pou\u017e\u00edt k ov\u011b\u0159en\u00ed."
+                },
+                "title": "Vybrat metodu ov\u011b\u0159en\u00ed"
+            },
+            "reauth_confirm": {
+                "description": "Integrace Tabulek Google pot\u0159ebuje znovu ov\u011b\u0159it v\u00e1\u0161 \u00fa\u010det",
+                "title": "Platnost ov\u011b\u0159en\u00ed pro {name} vypr\u0161ela"
+            }
+        }
+    },
+    "exceptions": {
+        "append_failed": {
+            "message": "Nepoda\u0159ilo se zapsat data do dokumentu Tabulek Google"
+        },
+        "get_failed": {
+            "message": "Nepoda\u0159ilo se na\u010d\u00edst data z dokumentu Tabulek Google"
+        }
+    },
+    "services": {
+        "append_sheet": {
+            "description": "P\u0159ipoj\u00ed data k listu v Tabulk\u00e1ch Google.",
+            "fields": {
+                "add_created_column": {
+                    "description": "K p\u0159ipojen\u00fdm dat\u016fm p\u0159id\u00e1 sloupec \"vytvo\u0159eno\" s aktu\u00e1ln\u00edm datem a \u010dasem.",
+                    "name": "P\u0159idat vytvo\u0159en\u00fd sloupec"
+                },
+                "config_entry": {
+                    "description": "List, do kter\u00e9ho se maj\u00ed p\u0159idat data.",
+                    "name": "Se\u0161it"
+                },
+                "data": {
+                    "description": "Data, kter\u00e1 maj\u00ed b\u00fdt p\u0159ipojena k listu. T\u00edm se hodnoty um\u00edst\u00ed na nov\u00e9 \u0159\u00e1dky pod odpov\u00eddaj\u00edc\u00ed sloupec (kl\u00ed\u010d). Ka\u017ed\u00fd nov\u00fd kl\u00ed\u010d se um\u00edst\u00ed do horn\u00ed \u010d\u00e1sti nov\u00e9ho sloupce.",
+                    "name": "Data"
+                },
+                "worksheet": {
+                    "description": "N\u00e1zev pracovn\u00edho listu. V\u00fdchoz\u00ed hodnota je prvn\u00ed v dokumentu.",
+                    "name": "Pracovn\u00ed list"
+                }
+            },
+            "name": "P\u0159idat data do tabulky Google"
+        },
+        "get_sheet": {
+            "description": "Z\u00edsk\u00e1 data ze se\u0161itu v Tabulk\u00e1ch Google.",
+            "fields": {
+                "config_entry": {
+                    "description": "Se\u0161it, ze kter\u00e9ho se maj\u00ed z\u00edskat data.",
+                    "name": "Se\u0161it"
+                },
+                "rows": {
+                    "description": "Maxim\u00e1ln\u00ed po\u010det \u0159\u00e1dk\u016f od konce se\u0161itu, kter\u00fd se m\u00e1 vr\u00e1tit.",
+                    "name": "\u0158\u00e1dky"
+                },
+                "worksheet": {
+                    "description": "N\u00e1zev pracovn\u00edho listu. V\u00fdchoz\u00ed hodnota je prvn\u00ed v dokumentu.",
+                    "name": "Pracovn\u00ed list"
+                }
+            },
+            "name": "Z\u00edskejte data z tabulky Google"
+        }
+    }
+}

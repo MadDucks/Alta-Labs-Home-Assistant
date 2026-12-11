@@ -1,0 +1,94 @@
+{
+    "config": {
+        "step": {
+            "user": {
+                "data": {
+                    "encryption": "Sicurezza della connessione"
+                },
+                "sections": {
+                    "options": {
+                        "data": {
+                            "reply_to": "Indirizzo email di risposta",
+                            "reply_to_name": "Nome per la risposta"
+                        },
+                        "data_description": {
+                            "reply_to": "Indirizzo email da utilizzare per le risposte del destinatario. Se non specificato, verr\u00e0 utilizzato l'indirizzo email del mittente."
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "exceptions": {
+        "media_source_missing_filename": {
+            "message": "Impossibile allegare {media_content_id}. Questa fonte multimediale non fornisce un nome file; \u00e8 necessario specificarne uno in modo esplicito."
+        },
+        "media_source_not_supported": {
+            "message": "La fonte multimediale {media_content_id} non \u00e8 supportata."
+        },
+        "remote_path_not_allowed": {
+            "message": "Impossibile inviare e-mail con allegato \"{file_name}\" dalla cartella \"{file_path}\" da cui non \u00e8 sicuro caricare i dati. Solo le cartelle aggiunte a `{allow_list}` sono accessibili. Vedere {url} per maggiori informazioni."
+        }
+    },
+    "issues": {
+        "deprecated_notify_action": {
+            "description": "L\u2019azione `{action}` \u00e8 obsoleta e verr\u00e0 rimossa in una versione futura.\n\nAggiorna le tue automazioni e i tuoi script per usare invece le entit\u00e0 di notifica con le azioni `{new_action_1}` o `{new_action_2}`.\n\n## Esempio di automazione che usa l\u2019azione `{new_action_1}`:\n\n{example_yaml_1}\n\n## Esempio di automazione che usa l\u2019azione `{new_action_2}`:\n\n{example_yaml_2}",
+            "title": "Rilevato l'uso di un'azione obsoleta {action}"
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "reply_to": "Indirizzo email di risposta",
+                    "reply_to_name": "Nome per la risposta"
+                },
+                "data_description": {
+                    "reply_to": "Indirizzo email da utilizzare per le risposte del destinatario. Se non specificato, verr\u00e0 utilizzato l'indirizzo email del mittente."
+                }
+            }
+        }
+    },
+    "selector": {
+        "attachments": {
+            "fields": {
+                "content_id": {
+                    "description": "Un identificatore univoco utilizzato per incorporare questa immagine direttamente nel corpo di un'e-mail in formato HTML.",
+                    "name": "ID contenuto"
+                },
+                "filename": {
+                    "description": "Specificare il nome del file per l'allegato. Questo campo \u00e8 obbligatorio per le sorgenti multimediali di fotocamera, immagine e sintesi vocale (TTS), mentre \u00e8 facoltativo per le sorgenti multimediali locali.",
+                    "name": "Nome file"
+                },
+                "media_source": {
+                    "description": "Seleziona una fotocamera, un'immagine, un sistema di sintesi vocale (TTS) o una sorgente multimediale locale da allegare. Le sorgenti video vengono acquisite come istantanea dell'immagine al momento dell'invio dell'e-mail.",
+                    "name": "Sorgente multimediale"
+                }
+            }
+        }
+    },
+    "services": {
+        "send_message": {
+            "description": "Invia una notifica via e-mail",
+            "fields": {
+                "attachments": {
+                    "description": "Allega immagini o altri file dalla fotocamera, da un'immagine, da un sistema di sintesi vocale o da una sorgente multimediale locale. Quando selezioni un'entit\u00e0 fotocamera, verr\u00e0 acquisita un'istantanea della visualizzazione corrente e allegata all'e-mail.",
+                    "name": "Allegati"
+                },
+                "html": {
+                    "description": "Il corpo HTML della notifica via e-mail. Utilizza l'HTML per creare contenuti e-mail avanzati con formattazione, immagini, link, tabelle e stili personalizzati.",
+                    "name": "Messaggio HTML"
+                },
+                "message": {
+                    "description": "Il corpo del messaggio in testo semplice della notifica via e-mail.",
+                    "name": "Messaggio"
+                },
+                "title": {
+                    "description": "Oggetto della tua notifica via e-mail.",
+                    "name": "Titolo"
+                }
+            },
+            "name": "Invia messaggio"
+        }
+    }
+}

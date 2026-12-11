@@ -1,0 +1,89 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Paslauga jau sukonfig\u016bruota"
+        },
+        "error": {
+            "cannot_connect": "Nepavyko prisijungti prie Green Planet Energy API",
+            "invalid_auth": "Neteisingas autentifikavimas",
+            "unknown": "\u012evyko netik\u0117ta klaida"
+        },
+        "step": {
+            "user": {
+                "description": "Green Planet Energy elektros energijos kain\u0173 integravimo s\u0105ranka"
+            }
+        }
+    },
+    "entity": {
+        "sensor": {
+            "current_price": {
+                "name": "Dabartin\u0117 kaina"
+            },
+            "highest_price_time": {
+                "name": "Auk\u0161\u010diausios kainos laikas"
+            },
+            "highest_price_today": {
+                "name": "Auk\u0161\u010diausia kaina \u0161iandien"
+            },
+            "lowest_price_day": {
+                "name": "\u017demiausios kainos diena {time_range}"
+            },
+            "lowest_price_day_time": {
+                "name": "\u017demiausia kaina dienos metu {time_range}"
+            },
+            "lowest_price_night": {
+                "name": "\u017demiausia kaina nak\u010diai {time_range}"
+            },
+            "lowest_price_night_time": {
+                "name": "\u017demiausia kaina nakt\u012f {time_range}"
+            }
+        }
+    },
+    "exceptions": {
+        "api_error": {
+            "message": "API klaida: {error}"
+        },
+        "config_entry_not_loaded": {
+            "message": "\u0160is integracijos egzempliorius \u0161iuo metu ne\u012fkeltas"
+        },
+        "connection_error": {
+            "message": "Ry\u0161io klaida: {error}"
+        },
+        "no_config_entry": {
+            "message": "Nerasta atitinkamo integracijos egzemplioriaus"
+        },
+        "no_data_available": {
+            "message": "Kain\u0173 duomen\u0173 apie pra\u0161om\u0105 trukm\u0119 ir laikotarp\u012f n\u0117ra"
+        }
+    },
+    "services": {
+        "get_cheapest_duration": {
+            "description": "Nuskaito elektros energijos kain\u0173 duomenis ir randa pigiausi\u0105 i\u0161 eil\u0117s einant\u012f laiko lang\u0105 tam tikram laikotarpiui.",
+            "fields": {
+                "duration": {
+                    "description": "Trukm\u0117 valandomis, kuriai reikia rasti pigiausi\u0105 laiko lang\u0105.",
+                    "name": "Trukm\u0117"
+                },
+                "time_range": {
+                    "description": "Laiko intervalas, kuriame reikia ie\u0161koti.",
+                    "name": "Laiko intervalas"
+                }
+            },
+            "name": "Gaukite pigiausi\u0105 laiko lang\u0105"
+        },
+        "get_prices": {
+            "description": "Gr\u0105\u017eina neapdorotus 15 minu\u010di\u0173 elektros energijos kain\u0173 intervalus kitoms N valandoms. Laikotarpiai u\u017e API horizonto praleid\u017eiami.",
+            "fields": {
+                "config_entry_id": {
+                    "description": "Green Planet Energy integracijos instancija, kuri\u0105 reikia naudoti.",
+                    "name": "Konfig\u016bracijos \u012fra\u0161as"
+                },
+                "hours": {
+                    "description": "Kiek valand\u0173 kain\u0173 duomen\u0173 gr\u0105\u017einti, pradedant nuo dabartinio 15 minu\u010di\u0173 intervalo. Ma\u017eiausiai 0.25, daugiausiai 24.",
+                    "name": "Valandos"
+                }
+            },
+            "name": "Gaukite energijos kainas"
+        }
+    }
+}

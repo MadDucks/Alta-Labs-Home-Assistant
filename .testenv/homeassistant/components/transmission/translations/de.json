@@ -1,0 +1,250 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Ger\u00e4t ist bereits konfiguriert"
+        },
+        "error": {
+            "cannot_connect": "Verbindung fehlgeschlagen",
+            "invalid_auth": "Ung\u00fcltige Authentifizierung",
+            "transmission_version": "Die erforderliche Mindestversion ist 4.0.0. Bitte aktualisiere Transmission und versuche es dann erneut."
+        },
+        "step": {
+            "reauth_confirm": {
+                "data": {
+                    "password": "Passwort"
+                },
+                "data_description": {
+                    "password": "Das Passwort zur Authentifizierung bei der Transmission-Instanz, falls festgelegt."
+                },
+                "description": "Das Passwort f\u00fcr {username} ist ung\u00fcltig.",
+                "title": "Authentifizierung f\u00fcr {name} abgelaufen"
+            },
+            "user": {
+                "data": {
+                    "host": "Host",
+                    "password": "Passwort",
+                    "path": "Pfad",
+                    "port": "Port",
+                    "ssl": "Verwendet ein SSL-Zertifikat",
+                    "username": "Benutzername"
+                },
+                "data_description": {
+                    "host": "Der Hostname oder die IP-Adresse der Transmission-Instanz.",
+                    "password": "Das Passwort zur Authentifizierung bei der Transmission-Instanz, falls festgelegt.",
+                    "path": "Der Zielpfad der RPC-Anfrage, zum Beispiel `/transmission/rpc`.",
+                    "port": "Die Portnummer der Transmission-Instanz.",
+                    "ssl": "\u00dcber HTTPS eine Verbindung zur Transmission-RPC-Schnittstelle herstellen.",
+                    "username": "Der Benutzername zur Authentifizierung bei der Transmission-Instanz, falls festgelegt."
+                },
+                "title": "Transmission-Client einrichten"
+            }
+        }
+    },
+    "entity": {
+        "event": {
+            "torrent": {
+                "name": "Torrent",
+                "state_attributes": {
+                    "event_type": {
+                        "state": {
+                            "downloaded": "Heruntergeladen",
+                            "removed": "Entfernt",
+                            "started": "Gestartet"
+                        }
+                    }
+                }
+            }
+        },
+        "sensor": {
+            "active_torrents": {
+                "name": "Aktive Torrents",
+                "unit_of_measurement": "Torrents"
+            },
+            "completed_torrents": {
+                "name": "Abgeschlossene Torrents",
+                "unit_of_measurement": "Torrents"
+            },
+            "download_dir_free_space": {
+                "name": "Verf\u00fcgbarer Speicherplatz"
+            },
+            "download_speed": {
+                "name": "Download-Geschwindigkeit"
+            },
+            "paused_torrents": {
+                "name": "Pausierte Torrents",
+                "unit_of_measurement": "Torrents"
+            },
+            "session_download": {
+                "name": "Sitzungsdownload"
+            },
+            "session_ratio": {
+                "name": "Sitzungsverh\u00e4ltnis"
+            },
+            "session_upload": {
+                "name": "Sitzungsupload"
+            },
+            "started_torrents": {
+                "name": "Gestartete Torrents",
+                "unit_of_measurement": "Torrents"
+            },
+            "total_download": {
+                "name": "Gesamtdownload"
+            },
+            "total_ratio": {
+                "name": "Gesamtverh\u00e4ltnis"
+            },
+            "total_torrents": {
+                "name": "Torrents insgesamt",
+                "unit_of_measurement": "Torrents"
+            },
+            "total_upload": {
+                "name": "Gesamtupload"
+            },
+            "transmission_status": {
+                "name": "Status",
+                "state": {
+                    "downloading": "Laden",
+                    "idle": "Leerlauf",
+                    "seeding": "Seeding",
+                    "up_down": "Up/Down"
+                }
+            },
+            "upload_speed": {
+                "name": "Upload-Geschwindigkeit"
+            }
+        },
+        "switch": {
+            "on_off": {
+                "name": "Schalter"
+            },
+            "turtle_mode": {
+                "name": "Schildkr\u00f6ten-Modus"
+            }
+        }
+    },
+    "exceptions": {
+        "could_not_add_torrent": {
+            "message": "Torrent konnte nicht hinzugef\u00fcgt werden: nicht unterst\u00fctzter Typ oder keine Berechtigung."
+        },
+        "version_error": {
+            "message": "Du f\u00fchrst Transmission {transmission_version} aus. Die erforderliche Mindestversion ist {min_version}. Bitte aktualisiere Transmission und starte anschlie\u00dfend Home Assistant neu."
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "limit": "Limit",
+                    "order": "Reihenfolge"
+                },
+                "data_description": {
+                    "limit": "Maximale Anzahl von Torrents, die in den Torrent-Infoattributen angezeigt werden sollen.",
+                    "order": "Reihenfolge, in der die Torrents in den Torrent-Info-Attributen aufgelistet werden."
+                }
+            }
+        }
+    },
+    "selector": {
+        "order": {
+            "options": {
+                "best_ratio_first": "Bestes Verh\u00e4ltnis zuerst",
+                "newest_first": "Neueste zuerst",
+                "oldest_first": "\u00c4lteste zuerst",
+                "worst_ratio_first": "Schlechtestes Verh\u00e4ltnis zuerst"
+            }
+        },
+        "torrent_filter": {
+            "options": {
+                "active": "Aktiv",
+                "all": "Alle",
+                "completed": "Abgeschlossen",
+                "paused": "Angehalten",
+                "started": "Gestartet"
+            }
+        }
+    },
+    "services": {
+        "add_torrent": {
+            "description": "F\u00fcgt einen neuen Torrent zum Herunterladen hinzu (URL, Magnet-Link oder Base64-codiert).",
+            "fields": {
+                "download_path": {
+                    "description": "Optionaler Pfad, wohin der Torrent heruntergeladen werden soll. Wird kein Pfad angegeben, wird das Standard-Download-Verzeichnis verwendet.",
+                    "name": "Download-Pfad"
+                },
+                "entry_id": {
+                    "description": "ID des zu verwendenden Konfigurationseintrags.",
+                    "name": "Transmission-Eintrag"
+                },
+                "labels": {
+                    "description": "Optionale kommagetrennte Liste von Labels, die dem Torrent zugewiesen werden sollen.",
+                    "name": "Labels"
+                },
+                "torrent": {
+                    "description": "URL, Magnet-Link oder Base64-codierte Datei.",
+                    "name": "Torrent"
+                }
+            },
+            "name": "Torrent hinzuf\u00fcgen"
+        },
+        "get_torrents": {
+            "description": "Ruft eine Liste der aktuellen Torrents ab",
+            "fields": {
+                "entry_id": {
+                    "description": "ID des zu verwendenden Konfigurationseintrags.",
+                    "name": "Transmission-Eintrag"
+                },
+                "torrent_filter": {
+                    "description": "Welche Art von Torrents zur\u00fcckgegeben werden sollen, z. B. \u201eAlle\u201c oder \u201eAktiv\u201c.",
+                    "name": "Torrent-Filter"
+                }
+            },
+            "name": "Torrents abrufen"
+        },
+        "remove_torrent": {
+            "description": "Entfernt einen Torrent.",
+            "fields": {
+                "delete_data": {
+                    "description": "Torrent-Daten l\u00f6schen.",
+                    "name": "Daten l\u00f6schen"
+                },
+                "entry_id": {
+                    "description": "ID des zu verwendenden Konfigurationseintrags.",
+                    "name": "Transmission-Eintrag"
+                },
+                "id": {
+                    "description": "ID eines Torrents.",
+                    "name": "ID"
+                }
+            },
+            "name": "Torrent entfernen"
+        },
+        "start_torrent": {
+            "description": "Startet einen Torrent.",
+            "fields": {
+                "entry_id": {
+                    "description": "ID des zu verwendenden Konfigurationseintrags.",
+                    "name": "Transmission-Eintrag"
+                },
+                "id": {
+                    "description": "ID eines Torrents.",
+                    "name": "ID"
+                }
+            },
+            "name": "Torrent starten"
+        },
+        "stop_torrent": {
+            "description": "Stoppt einen Torrent.",
+            "fields": {
+                "entry_id": {
+                    "description": "ID des zu verwendenden Konfigurationseintrags.",
+                    "name": "Transmission-Eintrag"
+                },
+                "id": {
+                    "description": "ID eines Torrents.",
+                    "name": "ID"
+                }
+            },
+            "name": "Torrent stoppen"
+        }
+    }
+}

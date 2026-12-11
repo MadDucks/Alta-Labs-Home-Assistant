@@ -1,0 +1,86 @@
+{
+    "application_credentials": {
+        "description": "Sigue las [instrucciones]({more_info_url}) de la [pantalla de consentimiento de OAuth]({oauth_consent_url}) para dar acceso a Home Assistant a tu Google Fotos. Tambi\u00e9n debes crear Credenciales de aplicaci\u00f3n vinculadas a tu cuenta:\n1. Ve a [Credenciales]({oauth_creds_url}) y selecciona **Crear credenciales**.\n1. En la lista desplegable, selecciona **ID de cliente de OAuth**.\n1. Selecciona **Aplicaci\u00f3n web** para el Tipo de aplicaci\u00f3n."
+    },
+    "config": {
+        "abort": {
+            "access_not_configured": "No se puede acceder a la API de Google: \n\n{message}",
+            "already_configured": "La cuenta ya est\u00e1 configurada",
+            "missing_configuration": "El componente no est\u00e1 configurado. Por favor, sigue la documentaci\u00f3n.",
+            "unknown": "Error inesperado",
+            "wrong_account": "Cuenta incorrecta: por favor, autent\u00edcate con la cuenta correcta."
+        },
+        "create_entry": {
+            "default": "Autenticado correctamente"
+        },
+        "step": {
+            "auth": {
+                "title": "Vincular cuenta de Google"
+            },
+            "pick_implementation": {
+                "data": {
+                    "implementation": "Credenciales de la aplicaci\u00f3n"
+                },
+                "data_description": {
+                    "implementation": "Las credenciales que quieres utilizar para autenticarte."
+                },
+                "title": "Selecciona el m\u00e9todo de autenticaci\u00f3n"
+            },
+            "reauth_confirm": {
+                "description": "La integraci\u00f3n de Google Photos necesita volver a autenticar tu cuenta",
+                "title": "Autenticaci\u00f3n caducada para {name}"
+            }
+        }
+    },
+    "exceptions": {
+        "albums_failed": {
+            "message": "No se pudieron obtener \u00e1lbumes de la API de Google Photos"
+        },
+        "api_error": {
+            "message": "La API de Google Fotos respondi\u00f3 con el error: {message}"
+        },
+        "create_album_error": {
+            "message": "No se pudo crear el \u00e1lbum: {message}"
+        },
+        "file_too_large": {
+            "message": "` {filename} ` es demasiado grande ({size} > {limit})"
+        },
+        "filename_does_not_exist": {
+            "message": "`{filename}` no existe"
+        },
+        "filename_is_not_image": {
+            "message": "`{filename}` no es una imagen"
+        },
+        "missing_upload_permission": {
+            "message": "Home Assistant no tiene permiso para subir a Google Fotos"
+        },
+        "no_access_to_path": {
+            "message": "No se puede leer {filename}, no hay acceso a la ruta; es posible que sea necesario ajustar `allowlist_external_dirs` en `configuration.yaml`"
+        },
+        "upload_error": {
+            "message": "No se pudo subir el contenido: {message}"
+        }
+    },
+    "services": {
+        "upload": {
+            "description": "Sube im\u00e1genes o v\u00eddeos a Google Photos.",
+            "fields": {
+                "album": {
+                    "description": "Nombre del \u00e1lbum que es el destino del contenido cargado.",
+                    "example": "Fotos de familia",
+                    "name": "\u00c1lbum"
+                },
+                "config_entry_id": {
+                    "description": "El ID de integraci\u00f3n de Google Photos.",
+                    "name": "ID de integraci\u00f3n"
+                },
+                "filename": {
+                    "description": "Ruta a la imagen o v\u00eddeo a subir.",
+                    "example": "{example_image_path}",
+                    "name": "Nombre de archivo"
+                }
+            },
+            "name": "Subir archivos multimedia a Google Fotos"
+        }
+    }
+}

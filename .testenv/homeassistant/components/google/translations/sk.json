@@ -1,0 +1,136 @@
+{
+    "application_credentials": {
+        "description": "Postupujte pod\u013ea [pokynov]({more_info_url}) pre [obrazovku s\u00fahlasu OAuth]({oauth_consent_url}), aby ste poskytli asistentovi Home Assistant pr\u00edstup k v\u00e1\u0161mu Kalend\u00e1ru Google. Mus\u00edte tie\u017e vytvori\u0165 aplika\u010dn\u00e9 poverenia prepojen\u00e9 s va\u0161\u00edm \u00fa\u010dtom: \n1. Prejdite na str\u00e1nku [Credentials]({oauth_creds_url}) a vyberte mo\u017enos\u0165 **Vytvori\u0165 poverenia**. \n1. V rozba\u013eovacom zozname vyberte polo\u017eku **OAuth client ID**. \n1. Kliknite na tla\u010didlo OK. Pre typ aplik\u00e1cie vyberte **Webov\u00e1 aplik\u00e1cia**."
+    },
+    "config": {
+        "abort": {
+            "already_configured": "\u00da\u010det je u\u017e nakonfigurovan\u00fd",
+            "calendar_api_disabled": "Mus\u00edte [povoli\u0165 Google Calendar API]( {calendar_api_url} ) v Google Cloud Console",
+            "cannot_connect": "Nepodarilo sa pripoji\u0165",
+            "code_expired": "Platnos\u0165 overovacieho k\u00f3du vypr\u0161ala alebo nastavenie poveren\u00ed je neplatn\u00e9, sk\u00faste to znova.",
+            "missing_configuration": "Komponent nie je nakonfigurovan\u00fd. Postupujte pod\u013ea dokument\u00e1cie.",
+            "timeout_connect": "\u010casov\u00fd limit pri nadv\u00e4zovan\u00ed pripojenia"
+        },
+        "create_entry": {
+            "default": "\u00daspe\u0161ne overen\u00e9"
+        },
+        "progress": {
+            "exchange": "Ak chcete prepoji\u0165 svoj \u00fa\u010det Google, nav\u0161t\u00edvte [{url}]({url}) a zadajte k\u00f3d: \n\n {user_code}"
+        },
+        "step": {
+            "auth": {
+                "title": "Prepojenie konta Google"
+            },
+            "pick_implementation": {
+                "data": {
+                    "implementation": "Prihlasovacie \u00fadaje aplik\u00e1cie"
+                },
+                "data_description": {
+                    "implementation": "Poverenia, ktor\u00e9 chcete pou\u017ei\u0165 na overenie."
+                },
+                "title": "Vyberte met\u00f3du overenia"
+            },
+            "reauth_confirm": {
+                "description": "Integr\u00e1cia Kalend\u00e1ra Google vy\u017eaduje op\u00e4tovn\u00e9 overenie v\u00e1\u0161ho \u00fa\u010dtu",
+                "title": "Vypr\u0161ala platnos\u0165 overenia pre {name}"
+            }
+        }
+    },
+    "entity": {
+        "calendar": {
+            "birthdays": {
+                "name": "Narodeniny"
+            },
+            "working_location": {
+                "name": "Pracovn\u00e9 miesto"
+            }
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "calendar_access": "Pr\u00edstup Home Assistant ku kalend\u00e1ru Google"
+                }
+            }
+        }
+    },
+    "services": {
+        "add_event": {
+            "description": "Prid\u00e1 nov\u00fa udalos\u0165 kalend\u00e1ra.",
+            "fields": {
+                "calendar_id": {
+                    "description": "Id po\u017eadovan\u00e9ho kalend\u00e1ra.",
+                    "name": "ID kalend\u00e1ra"
+                },
+                "description": {
+                    "description": "Popis udalosti. Volite\u013en\u00e9.",
+                    "name": "Popis"
+                },
+                "end_date": {
+                    "description": "D\u00e1tum ukon\u010denia celodennej akcie.",
+                    "name": "D\u00e1tum konca"
+                },
+                "end_date_time": {
+                    "description": "D\u00e1tum a \u010das ukon\u010denia udalosti.",
+                    "name": "\u010cas ukon\u010denia"
+                },
+                "in": {
+                    "description": "Dni alebo t\u00fd\u017edne, v ktor\u00fdch chcete vytvori\u0165 udalos\u0165.",
+                    "name": "V"
+                },
+                "start_date": {
+                    "description": "D\u00e1tum za\u010diatku celodenn\u00e9ho podujatia.",
+                    "name": "D\u00e1tum za\u010diatku"
+                },
+                "start_date_time": {
+                    "description": "D\u00e1tum a \u010das za\u010diatku udalosti.",
+                    "name": "Doba spustenia"
+                },
+                "summary": {
+                    "description": "Sl\u00fa\u017ei ako n\u00e1zov udalosti.",
+                    "name": "Zhrnutie"
+                }
+            },
+            "name": "Prida\u0165 udalos\u0165"
+        },
+        "create_event": {
+            "description": "Prid\u00e1 nov\u00fa udalos\u0165 do Kalend\u00e1ra Google.",
+            "fields": {
+                "description": {
+                    "description": "Popis udalosti. Volite\u013en\u00e9.",
+                    "name": "Popis"
+                },
+                "end_date": {
+                    "description": "D\u00e1tum ukon\u010denia celodennej akcie.",
+                    "name": "D\u00e1tum konca"
+                },
+                "end_date_time": {
+                    "description": "D\u00e1tum a \u010das ukon\u010denia udalosti.",
+                    "name": "\u010cas ukon\u010denia"
+                },
+                "in": {
+                    "description": "Dni alebo t\u00fd\u017edne, v ktor\u00fdch chcete vytvori\u0165 udalos\u0165.",
+                    "name": "V"
+                },
+                "location": {
+                    "description": "Miesto udalosti. Volite\u013en\u00e9.",
+                    "name": "Umiestnenie"
+                },
+                "start_date": {
+                    "description": "D\u00e1tum za\u010diatku celodenn\u00e9ho podujatia.",
+                    "name": "D\u00e1tum za\u010diatku"
+                },
+                "start_date_time": {
+                    "description": "D\u00e1tum a \u010das za\u010diatku udalosti.",
+                    "name": "Doba spustenia"
+                },
+                "summary": {
+                    "description": "Sl\u00fa\u017ei ako n\u00e1zov udalosti.",
+                    "name": "Zhrnutie"
+                }
+            },
+            "name": "Vytvori\u0165 udalos\u0165 v Kalend\u00e1ri Google"
+        }
+    }
+}

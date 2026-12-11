@@ -1,0 +1,2446 @@
+{
+    "application_credentials": {
+        "description": "O in\u00edcio de sess\u00e3o na Home Connect requer um ID de cliente e um segredo. Para os adquirir, siga os passos seguintes.\n\n1. Visite o [site do Programa para Programadores da Home Connect] ({developer_dashboard_url}) e inscreva-se para obter uma conta de desenvolvimento.\n1. Introduza o e-mail do seu in\u00edcio de sess\u00e3o para a aplica\u00e7\u00e3o Home Connect original em **Conta de utilizador Home Connect predefinida para testes** no processo de inscri\u00e7\u00e3o.\n1. Aceda \u00e0 p\u00e1gina [Aplica\u00e7\u00f5es]({applications_url}) e selecione [Registar aplica\u00e7\u00e3o]({register_application_url}) e defina os campos com os seguintes valores:\n* **ID da aplica\u00e7\u00e3o**: Home Assistant (ou qualquer outro nome que fa\u00e7a sentido)\n* **OAuth Flow**: Fluxo de concess\u00e3o do c\u00f3digo de autoriza\u00e7\u00e3o\n* **Redirect URI**: `{redirect_url}`\n\nNos detalhes da aplica\u00e7\u00e3o rec\u00e9m-criada, encontrar\u00e1 o **Client ID** e o **Client Secret**."
+    },
+    "common": {
+        "confirmed": "Confirmado",
+        "present": "Presente"
+    },
+    "config": {
+        "abort": {
+            "already_configured": "Conta j\u00e1 configurada",
+            "missing_configuration": "O componente n\u00e3o est\u00e1 configurado. Por favor, siga a documenta\u00e7\u00e3o.",
+            "wrong_account": "Certifique-se de que efetua a reconfigura\u00e7\u00e3o com a mesma conta."
+        },
+        "create_entry": {
+            "default": "Autenticado com sucesso"
+        },
+        "step": {
+            "oauth_discovery": {
+                "description": "O Home Assistant encontrou um dispositivo Home Connect na sua rede. Tenha em aten\u00e7\u00e3o que a configura\u00e7\u00e3o da Home Connect \u00e9 mais complicada do que muitas outras integra\u00e7\u00f5es. Prima **Enviar** para continuar a configurar a Home Connect."
+            },
+            "pick_implementation": {
+                "data": {
+                    "implementation": "Credenciais aplicacionais"
+                },
+                "data_description": {
+                    "implementation": "As credenciais que pretende utilizar para autenticar."
+                },
+                "title": "Escolha o m\u00e9todo de autentica\u00e7\u00e3o"
+            },
+            "reauth_confirm": {
+                "description": "A integra\u00e7\u00e3o Home Connect precisa de autenticar novamente a sua conta",
+                "title": "A autentica\u00e7\u00e3o expirou para {name}"
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "battery_charging_state": {
+                "name": "Estado de carregamento da bateria"
+            },
+            "bottle_cooler_door": {
+                "name": "Porta do refrigerador de garrafas"
+            },
+            "charging_connection": {
+                "name": "Liga\u00e7\u00e3o de carregamento"
+            },
+            "chiller_door": {
+                "name": "Porta do chiller"
+            },
+            "common_chiller_door": {
+                "name": "Porta comum do frigor\u00edfico"
+            },
+            "dust_box_inserted": {
+                "name": "Caixa de p\u00f3",
+                "state": {
+                    "off": "N\u00e3o inserido",
+                    "on": "Inserido"
+                }
+            },
+            "flex_compartment_door": {
+                "name": "Porta do compartimento flex\u00edvel"
+            },
+            "freezer_door": {
+                "name": "Porta do congelador"
+            },
+            "interior_illumination_active": {
+                "name": "Ilumina\u00e7\u00e3o interior ativa"
+            },
+            "left_chiller_door": {
+                "name": "Porta esquerda do frigor\u00edfico"
+            },
+            "lifted": {
+                "name": "Levantado"
+            },
+            "local_control": {
+                "name": "Controlo local"
+            },
+            "lost": {
+                "name": "Perdido"
+            },
+            "refrigerator_door": {
+                "name": "Porta do frigor\u00edfico"
+            },
+            "remote_control": {
+                "name": "Controlo remoto"
+            },
+            "remote_start": {
+                "name": "In\u00edcio remoto"
+            },
+            "right_chiller_door": {
+                "name": "Porta direita do frigor\u00edfico"
+            },
+            "wine_compartment_door": {
+                "name": "Porta do compartimento do vinho"
+            }
+        },
+        "button": {
+            "open_door": {
+                "name": "Porta aberta"
+            },
+            "partly_open_door": {
+                "name": "Porta parcialmente aberta"
+            },
+            "pause_program": {
+                "name": "Pausar programa"
+            },
+            "resume_program": {
+                "name": "Retomar o programa"
+            },
+            "stop_program": {
+                "name": "Parar programa"
+            }
+        },
+        "climate": {
+            "air_conditioner": {
+                "state_attributes": {
+                    "fan_mode": {
+                        "state": {
+                            "auto": "Auto",
+                            "manual": "Manual"
+                        }
+                    },
+                    "preset_mode": {
+                        "state": {
+                            "active_clean": "Limpeza ativa"
+                        }
+                    }
+                }
+            }
+        },
+        "fan": {
+            "air_conditioner": {
+                "state_attributes": {
+                    "preset_mode": {
+                        "state": {
+                            "auto": "Auto",
+                            "manual": "Manual"
+                        }
+                    }
+                }
+            }
+        },
+        "light": {
+            "ambient_light": {
+                "name": "Luz ambiente"
+            },
+            "cooking_lighting": {
+                "name": "Luz funcional"
+            },
+            "external_light": {
+                "name": "Luz externa"
+            },
+            "internal_light": {
+                "name": "Luz interna"
+            }
+        },
+        "number": {
+            "alarm_clock": {
+                "name": "Rel\u00f3gio de alarme"
+            },
+            "bottle_cooler_setpoint_temperature": {
+                "name": "Temperatura do frigor\u00edfico de garrafas"
+            },
+            "chiller_left_setpoint_temperature": {
+                "name": "Chiller temperatura esquerda"
+            },
+            "chiller_right_setpoint_temperature": {
+                "name": "Chiller temperatura direita"
+            },
+            "chiller_setpoint_temperature": {
+                "name": "Temperatura do chiller"
+            },
+            "color_temperature_percent": {
+                "name": "Temperatura de cor da luz funcional em percentagem"
+            },
+            "duration": {
+                "name": "Dura\u00e7\u00e3o"
+            },
+            "fill_quantity": {
+                "name": "Quantidade de enchimento"
+            },
+            "finish_in_relative": {
+                "name": "Terminar em relativo"
+            },
+            "freezer_setpoint_temperature": {
+                "name": "Temperatura do congelador"
+            },
+            "refrigerator_setpoint_temperature": {
+                "name": "Temperatura do frigor\u00edfico"
+            },
+            "setpoint_temperature": {
+                "name": "Temperatura de refer\u00eancia"
+            },
+            "start_in_relative": {
+                "name": "In\u00edcio em relativo"
+            },
+            "washer_i_dos_1_base_level": {
+                "name": "i-Dos 1 n\u00edvel de base"
+            },
+            "washer_i_dos_2_base_level": {
+                "name": "i-Dos 2 n\u00edvel de base"
+            },
+            "wine_compartment_2_setpoint_temperature": {
+                "name": "Temperatura do compartimento de vinhos 2"
+            },
+            "wine_compartment_3_setpoint_temperature": {
+                "name": "Temperatura do compartimento de vinhos 3"
+            },
+            "wine_compartment_setpoint_temperature": {
+                "name": "Temperatura do compartimento de vinhos"
+            }
+        },
+        "select": {
+            "active_program": {
+                "name": "Programa ativo",
+                "state": {
+                    "consumer_products_cleaning_robot_program_basic_go_home": "Ir para casa",
+                    "consumer_products_cleaning_robot_program_cleaning_clean_all": "Limpar tudo",
+                    "consumer_products_cleaning_robot_program_cleaning_clean_map": "Limpar mapa",
+                    "consumer_products_coffee_maker_program_beverage_caffe_grande": "Caf\u00e9 grande",
+                    "consumer_products_coffee_maker_program_beverage_caffe_latte": "Caf\u00e9 com leite",
+                    "consumer_products_coffee_maker_program_beverage_cappuccino": "Cappuccino",
+                    "consumer_products_coffee_maker_program_beverage_coffee": "Caf\u00e9",
+                    "consumer_products_coffee_maker_program_beverage_coffee_pot": "Cafeteira",
+                    "consumer_products_coffee_maker_program_beverage_espresso": "Expresso",
+                    "consumer_products_coffee_maker_program_beverage_espresso_doppio": "Expresso duplo",
+                    "consumer_products_coffee_maker_program_beverage_espresso_macchiato": "Expresso macchiato",
+                    "consumer_products_coffee_maker_program_beverage_hot_water": "\u00c1gua quente",
+                    "consumer_products_coffee_maker_program_beverage_latte_macchiato": "Latte macchiato",
+                    "consumer_products_coffee_maker_program_beverage_milk_froth": "Leite espumado",
+                    "consumer_products_coffee_maker_program_beverage_ristretto": "",
+                    "consumer_products_coffee_maker_program_beverage_warm_milk": "Leite morno",
+                    "consumer_products_coffee_maker_program_beverage_x_l_coffee": "Caf\u00e9 XL",
+                    "consumer_products_coffee_maker_program_cleaning_modes_appliance_off_rinsing": "Aparelho parou de enxaguar",
+                    "consumer_products_coffee_maker_program_cleaning_modes_appliance_on_rinsing": "Aparelho a enxaguar",
+                    "consumer_products_coffee_maker_program_cleaning_modes_auto_clean": "Auto limpeza",
+                    "consumer_products_coffee_maker_program_cleaning_modes_auto_descale": "Auto descalcifica\u00e7\u00e3o",
+                    "consumer_products_coffee_maker_program_cleaning_modes_calc_n_clean": "",
+                    "consumer_products_coffee_maker_program_cleaning_modes_clean": "Limpar",
+                    "consumer_products_coffee_maker_program_cleaning_modes_clean_brewing_unit_manually": "Limpar manualmente a unidade de fermenta\u00e7\u00e3o",
+                    "consumer_products_coffee_maker_program_cleaning_modes_clean_brewing_unit_manually_detailed": "Unidade de fermenta\u00e7\u00e3o limpa, com descri\u00e7\u00e3o detalhada do processo manual",
+                    "consumer_products_coffee_maker_program_cleaning_modes_clean_outlet_manually": "Limpar a sa\u00edda manualmente",
+                    "consumer_products_coffee_maker_program_cleaning_modes_descale": "Descalcificar",
+                    "consumer_products_coffee_maker_program_cleaning_modes_frost_protection": "Prote\u00e7\u00e3o contra o gelo",
+                    "consumer_products_coffee_maker_program_cleaning_modes_remove_water_filter": "Retirar o filtro de \u00e1gua",
+                    "consumer_products_coffee_maker_program_cleaning_modes_replace_water_filter": "Substituir o filtro de \u00e1gua",
+                    "consumer_products_coffee_maker_program_cleaning_modes_rinse_milk_system": "Sistema de enxaguamento do leite",
+                    "consumer_products_coffee_maker_program_coffee_world_americano": "Americano",
+                    "consumer_products_coffee_maker_program_coffee_world_black_eye": "",
+                    "consumer_products_coffee_maker_program_coffee_world_cafe_au_lait": "Caf\u00e9 com leite",
+                    "consumer_products_coffee_maker_program_coffee_world_cafe_con_leche": "Caf\u00e9 com leite",
+                    "consumer_products_coffee_maker_program_coffee_world_cafe_cortado": "Caf\u00e9 cortado",
+                    "consumer_products_coffee_maker_program_coffee_world_cold_brew": "Infus\u00e3o fria",
+                    "consumer_products_coffee_maker_program_coffee_world_cold_brew_macchiato": "Macchiato infus\u00e3o fria",
+                    "consumer_products_coffee_maker_program_coffee_world_cortado": "Cortado",
+                    "consumer_products_coffee_maker_program_coffee_world_dead_eye": "",
+                    "consumer_products_coffee_maker_program_coffee_world_doppio": "Duplo",
+                    "consumer_products_coffee_maker_program_coffee_world_flat_white": "",
+                    "consumer_products_coffee_maker_program_coffee_world_galao": "Gal\u00e3o",
+                    "consumer_products_coffee_maker_program_coffee_world_garoto": "Garoto",
+                    "consumer_products_coffee_maker_program_coffee_world_grosser_brauner": "",
+                    "consumer_products_coffee_maker_program_coffee_world_kaapi": "",
+                    "consumer_products_coffee_maker_program_coffee_world_kleiner_brauner": "",
+                    "consumer_products_coffee_maker_program_coffee_world_koffie_verkeerd": "",
+                    "consumer_products_coffee_maker_program_coffee_world_red_eye": "",
+                    "consumer_products_coffee_maker_program_coffee_world_slow_brew": "Infus\u00e3o lenta",
+                    "consumer_products_coffee_maker_program_coffee_world_verlaengerter": "",
+                    "consumer_products_coffee_maker_program_coffee_world_verlaengerter_braun": "",
+                    "consumer_products_coffee_maker_program_coffee_world_wiener_melange": "",
+                    "consumer_products_coffee_maker_program_my_coffee_my_coffee_1": "O meu caf\u00e9 1",
+                    "consumer_products_coffee_maker_program_my_coffee_my_coffee_2": "O meu caf\u00e9 2",
+                    "consumer_products_coffee_maker_program_my_coffee_my_coffee_3": "O meu caf\u00e9 3",
+                    "consumer_products_coffee_maker_program_my_coffee_my_coffee_4": "O meu caf\u00e9 4",
+                    "consumer_products_coffee_maker_program_my_coffee_my_coffee_5": "O meu caf\u00e9 5",
+                    "consumer_products_coffee_maker_program_my_coffee_my_coffee_6": "O meu caf\u00e9 6",
+                    "consumer_products_coffee_maker_program_my_coffee_my_coffee_7": "O meu caf\u00e9 7",
+                    "consumer_products_coffee_maker_program_my_coffee_my_coffee_8": "O meu caf\u00e9 8",
+                    "cooking_common_program_hood_automatic": "Autom\u00e1tico",
+                    "cooking_common_program_hood_delayed_shut_off": "Desligar diferido",
+                    "cooking_common_program_hood_interval": "Intervalo",
+                    "cooking_common_program_hood_venting": "Ventila\u00e7\u00e3o",
+                    "cooking_hob_program_frying_sensor_mode": "Modo do sensor de fritura",
+                    "cooking_hob_program_power_level_mode": "Modo de n\u00edvel de pot\u00eancia",
+                    "cooking_hob_program_power_move_mode": "Modo Power Move",
+                    "cooking_oven_program_cleaning_draining": "Drenagem",
+                    "cooking_oven_program_cleaning_drying": "Secagem",
+                    "cooking_oven_program_cleaning_ecolysis": "Ecolise",
+                    "cooking_oven_program_cleaning_modes_auto_steam_calibration": "Calibra\u00e7\u00e3o autom\u00e1tica a vapor",
+                    "cooking_oven_program_cleaning_pyrolysis": "Pir\u00f3lise",
+                    "cooking_oven_program_dish_automatic_conv_steam_boneless_pork_neck_joint": "Peda\u00e7o de pesco\u00e7o de porco desossado",
+                    "cooking_oven_program_dish_automatic_microwave_gefluegelteile_auftauen": "Descongelamento de aves",
+                    "cooking_oven_program_dish_automatic_microwave_haehnchenteile": "Peda\u00e7os de frango",
+                    "cooking_oven_program_dish_automatic_microwave_pommes_frites": "Batatas fritas",
+                    "cooking_oven_program_dish_recommendation_conv_meat_probe_goose_breast": "Peito de ganso",
+                    "cooking_oven_program_dish_recommendation_conv_steam_meat_probe_boneless_pork_neck_joint": "Peda\u00e7o de pesco\u00e7o de porco desossado",
+                    "cooking_oven_program_dish_recommendation_conv_steam_meat_probe_turkey_breast": "Peito de peru",
+                    "cooking_oven_program_dish_recommendation_conv_steam_part_cooked_bread_rolls_or_baguette": "P\u00e3ezinhos ou baguete parcialmente cozidos",
+                    "cooking_oven_program_dish_recommendation_full_steam_broccoli": "Br\u00f3colos",
+                    "cooking_oven_program_dish_subsequent_cooking": "Cozedura posterior",
+                    "cooking_oven_program_heating_mode_2_d_hot_air": "Ar quente 2D",
+                    "cooking_oven_program_heating_mode_3_d_hot_air": "Ar quente 3D",
+                    "cooking_oven_program_heating_mode_air_fry": "Fritar a ar",
+                    "cooking_oven_program_heating_mode_bottom_heating": "Aquecimento do fundo",
+                    "cooking_oven_program_heating_mode_bread_baking": "Cozimento de p\u00e3o",
+                    "cooking_oven_program_heating_mode_defrost": "Descongelar",
+                    "cooking_oven_program_heating_mode_desiccation": "Desseca\u00e7\u00e3o",
+                    "cooking_oven_program_heating_mode_dough_proving": "Fermenta\u00e7\u00e3o da massa",
+                    "cooking_oven_program_heating_mode_frozen_heatup_special": "Aquecimento especial para produtos congelados",
+                    "cooking_oven_program_heating_mode_full_surface_grill": "Superf\u00edcie totalmente grelhada",
+                    "cooking_oven_program_heating_mode_grill_large_area": "Grelhador (grande \u00e1rea)",
+                    "cooking_oven_program_heating_mode_grill_small_area": "Grelhador (pequena \u00e1rea)",
+                    "cooking_oven_program_heating_mode_hot_air": "Ar quente",
+                    "cooking_oven_program_heating_mode_hot_air_100_steam": "Ar quente + 100 RH",
+                    "cooking_oven_program_heating_mode_hot_air_30_steam": "Ar quente + 30 RH",
+                    "cooking_oven_program_heating_mode_hot_air_60_steam": "Ar quente + 60 RH",
+                    "cooking_oven_program_heating_mode_hot_air_80_steam": "Ar quente + 80 RH",
+                    "cooking_oven_program_heating_mode_hot_air_eco": "Ar quente eco",
+                    "cooking_oven_program_heating_mode_hot_air_gentle": "Ar quente suave",
+                    "cooking_oven_program_heating_mode_hot_air_grilling": "Grelhar com ar quente",
+                    "cooking_oven_program_heating_mode_intensive_heat": "Aquecimento intensivo",
+                    "cooking_oven_program_heating_mode_keep_warm": "Manter quente",
+                    "cooking_oven_program_heating_mode_let_rest": "Deixar repousar",
+                    "cooking_oven_program_heating_mode_pizza_setting": "Defini\u00e7\u00e3o para piza",
+                    "cooking_oven_program_heating_mode_pre_heating": "Pr\u00e9 aquecimento",
+                    "cooking_oven_program_heating_mode_preheat_ovenware": "Pr\u00e9-aquecer o forno",
+                    "cooking_oven_program_heating_mode_proof": "Modo de fermenta\u00e7\u00e3o",
+                    "cooking_oven_program_heating_mode_sabbath_programme": "Programa Sabbath",
+                    "cooking_oven_program_heating_mode_slow_cook": "Cozedura lenta",
+                    "cooking_oven_program_heating_mode_top_bottom_heating": "Aquecer fundo e topo",
+                    "cooking_oven_program_heating_mode_top_bottom_heating_eco": "Aquecer fundo e topo eco",
+                    "cooking_oven_program_heating_mode_warming_drawer": "Gaveta de aquecimento",
+                    "cooking_oven_program_microwave_1000_watt": "1000 Watt",
+                    "cooking_oven_program_microwave_180_watt": "180 Watt",
+                    "cooking_oven_program_microwave_360_watt": "360 Watt",
+                    "cooking_oven_program_microwave_450_watt": "450 Watt",
+                    "cooking_oven_program_microwave_600_watt": "600 Watt",
+                    "cooking_oven_program_microwave_900_watt": "900 Watt",
+                    "cooking_oven_program_microwave_90_watt": "90 Watt",
+                    "cooking_oven_program_microwave_max": "M\u00e1x",
+                    "cooking_oven_program_steam_modes_dough_proving": "Fermenta\u00e7\u00e3o da massa",
+                    "cooking_oven_program_steam_modes_reheat": "Reaquecer",
+                    "cooking_oven_program_steam_modes_steam": "Modo de vapor",
+                    "cooking_oven_program_subsequent_mode_continue_cooking": "Continuar a cozinhar",
+                    "cooking_oven_program_subsequent_mode_keep_warm": "Manter quente",
+                    "cooking_oven_program_subsequent_mode_leave_to_rest": "Deixar repousar",
+                    "cooking_oven_program_subsequent_mode_microwave": "Micro-ondas",
+                    "dishcare_dishwasher_program_auto_1": "Auto 1",
+                    "dishcare_dishwasher_program_auto_2": "Auto 2",
+                    "dishcare_dishwasher_program_auto_3": "Auto 3",
+                    "dishcare_dishwasher_program_auto_half_load": "Meia carga auto",
+                    "dishcare_dishwasher_program_eco_50": "Eco 50\u00b0C",
+                    "dishcare_dishwasher_program_express_sparkle_65": "Brilho expresso 65\u00b0C",
+                    "dishcare_dishwasher_program_glas_40": "Copos 40\u00b0C",
+                    "dishcare_dishwasher_program_glass_care": "Cuidado de vidros",
+                    "dishcare_dishwasher_program_glass_shine": "Vidro brilhante",
+                    "dishcare_dishwasher_program_intensiv_45": "Intensivo 45\u00b0C",
+                    "dishcare_dishwasher_program_intensiv_70": "Intensivo 70\u00b0C",
+                    "dishcare_dishwasher_program_intensiv_power": "Pot\u00eancia intensiva",
+                    "dishcare_dishwasher_program_intensive_fixed_zone": "Zona fixa intensiva",
+                    "dishcare_dishwasher_program_kurz_60": "Velocidade 60\u00b0C",
+                    "dishcare_dishwasher_program_learning_dishwasher": "Inteligente",
+                    "dishcare_dishwasher_program_machine_care": "Cuidado da m\u00e1quina",
+                    "dishcare_dishwasher_program_magic_daily": "Magia di\u00e1ria",
+                    "dishcare_dishwasher_program_max_efficient": "M\u00e1xima efici\u00eancia",
+                    "dishcare_dishwasher_program_maximum_cleaning": "Limpeza m\u00e1xima",
+                    "dishcare_dishwasher_program_mixed_load": "Carga mista",
+                    "dishcare_dishwasher_program_night_wash": "Lavagem noturna",
+                    "dishcare_dishwasher_program_normal_45": "Normal 45\u00b0C",
+                    "dishcare_dishwasher_program_normal_65": "Normal 65\u00b0C",
+                    "dishcare_dishwasher_program_pre_rinse": "Pr\u00e9 enxaguamento",
+                    "dishcare_dishwasher_program_quick_45": "R\u00e1pido 45\u00b0C",
+                    "dishcare_dishwasher_program_quick_65": "R\u00e1pido 65\u00b0C",
+                    "dishcare_dishwasher_program_quick_d": "R\u00e1pido d",
+                    "dishcare_dishwasher_program_steam_fresh": "Vapor fresco",
+                    "dishcare_dishwasher_program_super_60": "Super 60\u00b0C",
+                    "heating_ventilation_air_conditioning_air_conditioner_program_active_clean": "Limpeza ativa",
+                    "heating_ventilation_air_conditioning_air_conditioner_program_auto": "Auto",
+                    "heating_ventilation_air_conditioning_air_conditioner_program_cool": "Arrefecer",
+                    "heating_ventilation_air_conditioning_air_conditioner_program_dry": "Secar",
+                    "heating_ventilation_air_conditioning_air_conditioner_program_fan": "Ventoinha",
+                    "heating_ventilation_air_conditioning_air_conditioner_program_heat": "Aquecer",
+                    "laundry_care_dryer_program_anti_shrink": "Anti encolhimento",
+                    "laundry_care_dryer_program_bedlinens": "Roupa de cama",
+                    "laundry_care_dryer_program_blankets": "Cobertores",
+                    "laundry_care_dryer_program_business_shirts": "Camisas de fato",
+                    "laundry_care_dryer_program_business_shirts_easy_iron": "Camisas formais - Engomar f\u00e1cil",
+                    "laundry_care_dryer_program_cold_refresh_1_piece": "Refrescamento a frio - 1 pe\u00e7a",
+                    "laundry_care_dryer_program_cold_refresh_5_piece": "Refrescamento a frio - 5 pe\u00e7as",
+                    "laundry_care_dryer_program_cold_refresh_business": "Refrescamento a frio - Formal",
+                    "laundry_care_dryer_program_cold_refresh_cold_refresh_cold_refresh": "Refrescamento a frio",
+                    "laundry_care_dryer_program_connected_dry": "Conectado seco",
+                    "laundry_care_dryer_program_cotton": "Algod\u00e3o",
+                    "laundry_care_dryer_program_cotton_cotton_eco": "Algod\u00e3o eco",
+                    "laundry_care_dryer_program_cotton_eco_4060": "Algod\u00e3o eco 40/60\u00b0C",
+                    "laundry_care_dryer_program_delicates": "Delicadas",
+                    "laundry_care_dryer_program_dessous": "Roupa interior",
+                    "laundry_care_dryer_program_down_feathers": "Penugem",
+                    "laundry_care_dryer_program_easy_care_easy_care": "Tratamento suave",
+                    "laundry_care_dryer_program_hygiene": "Higiene",
+                    "laundry_care_dryer_program_in_basket": "No cesto",
+                    "laundry_care_dryer_program_in_basket_wool_basket": "Cesto de l\u00e3",
+                    "laundry_care_dryer_program_jeans": "Jeans",
+                    "laundry_care_dryer_program_maintenance_care_1_maintenance_care_1_quick_care": "Tratamento r\u00e1pido",
+                    "laundry_care_dryer_program_maintenance_care_2_maintenance_care_2_depth_care": "Tratamento profundo",
+                    "laundry_care_dryer_program_mix": "Mix",
+                    "laundry_care_dryer_program_my_time_my_drying_time": "O meu tempo de secagem",
+                    "laundry_care_dryer_program_outdoor": "Exterior",
+                    "laundry_care_dryer_program_outdoor_sportswear": "Roupa de desporto",
+                    "laundry_care_dryer_program_pillow": "Almofada",
+                    "laundry_care_dryer_program_shirts_15": "Camisas 15\u00b0C",
+                    "laundry_care_dryer_program_super_40": "Super 40\u00b0C",
+                    "laundry_care_dryer_program_synthetic": "Sint\u00e9ticos",
+                    "laundry_care_dryer_program_synthetic_refresh": "Refrescar sint\u00e9ticos",
+                    "laundry_care_dryer_program_time_cold": "Frio (tempo vari\u00e1vel)",
+                    "laundry_care_dryer_program_time_cold_air_fluff": "Ar fofo",
+                    "laundry_care_dryer_program_time_cold_fix_time_cold_20": "Frio (20 min)",
+                    "laundry_care_dryer_program_time_cold_fix_time_cold_30": "Frio (30 min)",
+                    "laundry_care_dryer_program_time_cold_fix_time_cold_60": "Frio (60 min)",
+                    "laundry_care_dryer_program_time_warm": "Morno (tempo vari\u00e1vel)",
+                    "laundry_care_dryer_program_time_warm_fix_time_warm_30": "Morno (30 min)",
+                    "laundry_care_dryer_program_time_warm_fix_time_warm_40": "Morno (40 min)",
+                    "laundry_care_dryer_program_time_warm_fix_time_warm_60": "Morno (60 min)",
+                    "laundry_care_dryer_program_towels": "Toalhas",
+                    "laundry_care_dryer_program_wool_finish": "Acabamento em l\u00e3",
+                    "laundry_care_washer_dryer_program_cotton": "Algod\u00e3o",
+                    "laundry_care_washer_dryer_program_cotton_eco_4060": "Algod\u00e3o eco 40/60\u00b0C",
+                    "laundry_care_washer_dryer_program_delicates_silk": "Seda delicada",
+                    "laundry_care_washer_dryer_program_drum_clean_and_dry_drum_care": "Tratamento do tambor",
+                    "laundry_care_washer_dryer_program_easy_care": "Cuidado f\u00e1cil",
+                    "laundry_care_washer_dryer_program_mix": "Mix",
+                    "laundry_care_washer_dryer_program_rinse": "Enxaguar",
+                    "laundry_care_washer_dryer_program_sensitive": "Sens\u00edvel",
+                    "laundry_care_washer_dryer_program_spin": "Centrifuga\u00e7\u00e3o",
+                    "laundry_care_washer_dryer_program_wash_and_dry_60": "Lavar e secar (60 min)",
+                    "laundry_care_washer_dryer_program_wash_and_dry_90": "Lavar e secar (90 min)",
+                    "laundry_care_washer_dryer_program_wool": "L\u00e3",
+                    "laundry_care_washer_program_auto_30": "Auto 30\u00b0C",
+                    "laundry_care_washer_program_auto_40": "Auto 40\u00b0C",
+                    "laundry_care_washer_program_auto_60": "Auto 60\u00b0C",
+                    "laundry_care_washer_program_chiffon": "Chiffon",
+                    "laundry_care_washer_program_cotton": "Algod\u00e3o",
+                    "laundry_care_washer_program_cotton_colour": "Algod\u00e3o com cor",
+                    "laundry_care_washer_program_cotton_cotton_eco": "Algod\u00e3o eco",
+                    "laundry_care_washer_program_cotton_eco_4060": "Algod\u00e3o eco 40/60\u00b0C",
+                    "laundry_care_washer_program_curtains": "Cortinados",
+                    "laundry_care_washer_program_dark_wash": "Roupa escura",
+                    "laundry_care_washer_program_delicates_silk": "Seda delicada",
+                    "laundry_care_washer_program_dessous": "Roupa interior",
+                    "laundry_care_washer_program_down_duvet_duvet": "Edred\u00e3o de penugem",
+                    "laundry_care_washer_program_drum_clean": "Limpeza do tambor",
+                    "laundry_care_washer_program_easy_care": "Cuidado f\u00e1cil",
+                    "laundry_care_washer_program_hygiene_plus": "Higiene",
+                    "laundry_care_washer_program_mix": "Mix",
+                    "laundry_care_washer_program_mix_night_wash": "Mix de lavagem noturna",
+                    "laundry_care_washer_program_monsoon": "Mon\u00e7\u00e3o",
+                    "laundry_care_washer_program_my_time": "Meu hor\u00e1rio",
+                    "laundry_care_washer_program_outdoor": "Exterior",
+                    "laundry_care_washer_program_plush_toy": "Brinquedo de pel\u00facia",
+                    "laundry_care_washer_program_power_speed_59": "Velocidade de pot\u00eancia <59 min",
+                    "laundry_care_washer_program_rinse": "Enxaguar",
+                    "laundry_care_washer_program_rinse_rinse_spin_drain": "Enxaguar, centrifugar, drenar",
+                    "laundry_care_washer_program_sensitive": "Sens\u00edvel",
+                    "laundry_care_washer_program_shirts_blouses": "Camisas/blusas",
+                    "laundry_care_washer_program_spin_spin_drain": "Centrifugar/drenar",
+                    "laundry_care_washer_program_sport_fitness": "Desporto/fitness",
+                    "laundry_care_washer_program_sport_shoes": "Cal\u00e7ado desportivo",
+                    "laundry_care_washer_program_steaming_steaming": "Vapor",
+                    "laundry_care_washer_program_super_153045_super_15": "Super 15 min",
+                    "laundry_care_washer_program_super_153045_super_1530": "Super 15/30 min",
+                    "laundry_care_washer_program_super_153045_super_30": "Super 30 min",
+                    "laundry_care_washer_program_towels": "Toalhas",
+                    "laundry_care_washer_program_wash_and_dry_60": "Lavar e secar 60 minutos",
+                    "laundry_care_washer_program_wash_and_dry_90": "Lavar e secar 90 minutos",
+                    "laundry_care_washer_program_water_proof": "\u00c0 prova de \u00e1gua",
+                    "laundry_care_washer_program_wool": "L\u00e3"
+                }
+            },
+            "ambient_light_color": {
+                "name": "Cor da luz ambiente",
+                "state": {
+                    "b_s_h_common_enum_type_ambient_light_color_custom_color": "Personalizado"
+                }
+            },
+            "auto_stain": {
+                "name": "Mancha autom\u00e1tica",
+                "state": {
+                    "laundry_care_washer_enum_type_stains_off": "Desligado"
+                }
+            },
+            "bean_amount": {
+                "name": "Quantidade de gr\u00e3o",
+                "state": {
+                    "consumer_products_coffee_maker_enum_type_bean_amount_coffee_ground": "Caf\u00e9 mo\u00eddo",
+                    "consumer_products_coffee_maker_enum_type_bean_amount_double_shot": "Dose dupla",
+                    "consumer_products_coffee_maker_enum_type_bean_amount_double_shot_plus": "Dose dupla +",
+                    "consumer_products_coffee_maker_enum_type_bean_amount_double_shot_plus_plus": "Dose dupla ++",
+                    "consumer_products_coffee_maker_enum_type_bean_amount_extra_strong": "Extra forte",
+                    "consumer_products_coffee_maker_enum_type_bean_amount_mild": "Ligeiro",
+                    "consumer_products_coffee_maker_enum_type_bean_amount_mild_plus": "Ligeiro +",
+                    "consumer_products_coffee_maker_enum_type_bean_amount_normal": "Normal",
+                    "consumer_products_coffee_maker_enum_type_bean_amount_normal_plus": "Normal +",
+                    "consumer_products_coffee_maker_enum_type_bean_amount_strong": "Forte",
+                    "consumer_products_coffee_maker_enum_type_bean_amount_strong_plus": "Forte +",
+                    "consumer_products_coffee_maker_enum_type_bean_amount_triple_shot": "Dose tripla",
+                    "consumer_products_coffee_maker_enum_type_bean_amount_triple_shot_plus": "Dose tripla +",
+                    "consumer_products_coffee_maker_enum_type_bean_amount_very_mild": "Muito ligeiro",
+                    "consumer_products_coffee_maker_enum_type_bean_amount_very_strong": "Muito forte",
+                    "consumer_products_coffee_maker_enum_type_bean_amount_very_strong_plus": "Muito forte +"
+                }
+            },
+            "bean_container": {
+                "name": "Recipiente para gr\u00e3os",
+                "state": {
+                    "consumer_products_coffee_maker_enum_type_bean_container_selection_left": "Esquerda",
+                    "consumer_products_coffee_maker_enum_type_bean_container_selection_right": "Direita"
+                }
+            },
+            "cleaning_mode": {
+                "name": "Modo de limpeza",
+                "state": {
+                    "consumer_products_cleaning_robot_enum_type_cleaning_mode_intelligent_mode": "Modo inteligente",
+                    "consumer_products_cleaning_robot_enum_type_cleaning_mode_mop_after_vacuum": "Usar mopa depois de aspirar",
+                    "consumer_products_cleaning_robot_enum_type_cleaning_mode_mop_only": "Apenas mopa",
+                    "consumer_products_cleaning_robot_enum_type_cleaning_mode_vacuum_and_mop": "Aspira\u00e7\u00e3o e mopa",
+                    "consumer_products_cleaning_robot_enum_type_cleaning_mode_vacuum_only": "Apenas aspira\u00e7\u00e3o",
+                    "consumer_products_cleaning_robot_enum_type_cleaning_modes_power": "Ligar",
+                    "consumer_products_cleaning_robot_enum_type_cleaning_modes_silent": "Silencioso",
+                    "consumer_products_cleaning_robot_enum_type_cleaning_modes_standard": "Padr\u00e3o"
+                }
+            },
+            "coffee_milk_ratio": {
+                "name": "R\u00e1cio caf\u00e9-leite",
+                "state": {
+                    "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_10_percent": "10%",
+                    "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_20_percent": "20%",
+                    "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_25_percent": "25%",
+                    "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_30_percent": "30%",
+                    "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_40_percent": "40%",
+                    "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_50_percent": "50%",
+                    "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_55_percent": "55%",
+                    "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_60_percent": "60%",
+                    "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_65_percent": "65%",
+                    "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_67_percent": "67%",
+                    "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_70_percent": "70%",
+                    "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_75_percent": "75%",
+                    "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_80_percent": "80%",
+                    "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_85_percent": "85%",
+                    "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_90_percent": "90%"
+                }
+            },
+            "coffee_temperature": {
+                "name": "Temperatura do Caf\u00e9",
+                "state": {
+                    "consumer_products_coffee_maker_enum_type_coffee_temperature_88_c": "88\u00b0C",
+                    "consumer_products_coffee_maker_enum_type_coffee_temperature_90_c": "90\u00b0C",
+                    "consumer_products_coffee_maker_enum_type_coffee_temperature_92_c": "92\u00b0C",
+                    "consumer_products_coffee_maker_enum_type_coffee_temperature_94_c": "94\u00b0C",
+                    "consumer_products_coffee_maker_enum_type_coffee_temperature_95_c": "95\u00b0C",
+                    "consumer_products_coffee_maker_enum_type_coffee_temperature_96_c": "96\u00b0C",
+                    "consumer_products_coffee_maker_enum_type_coffee_temperature_98_c": ""
+                }
+            },
+            "current_map": {
+                "name": "Mapa atual",
+                "state": {
+                    "consumer_products_cleaning_robot_enum_type_available_maps_map_1": "Mapa 1",
+                    "consumer_products_cleaning_robot_enum_type_available_maps_map_2": "Mapa 2",
+                    "consumer_products_cleaning_robot_enum_type_available_maps_map_3": "Mapa 3",
+                    "consumer_products_cleaning_robot_enum_type_available_maps_temp_map": "Mapa tempor\u00e1rio"
+                }
+            },
+            "drying_target": {
+                "name": "Objetivo de secagem",
+                "state": {
+                    "laundry_care_dryer_enum_type_drying_target_cupboard_dry": "Arm\u00e1rio seco",
+                    "laundry_care_dryer_enum_type_drying_target_cupboard_dry_plus": "Arm\u00e1rio seco +",
+                    "laundry_care_dryer_enum_type_drying_target_extra_dry": "Extra seco",
+                    "laundry_care_dryer_enum_type_drying_target_gentle_dry": "Secagem suave",
+                    "laundry_care_dryer_enum_type_drying_target_iron_dry": "Engomar a seco"
+                }
+            },
+            "fan_speed_mode": {
+                "name": "Modo de velocidade da ventoinha",
+                "state": {
+                    "heating_ventilation_air_conditioning_air_conditioner_enum_type_fan_speed_mode_automatic": "Auto",
+                    "heating_ventilation_air_conditioning_air_conditioner_enum_type_fan_speed_mode_manual": "Manual"
+                }
+            },
+            "flow_rate": {
+                "name": "Caudal",
+                "state": {
+                    "consumer_products_coffee_maker_enum_type_flow_rate_intense": "Intenso",
+                    "consumer_products_coffee_maker_enum_type_flow_rate_intense_plus": "Intenso +",
+                    "consumer_products_coffee_maker_enum_type_flow_rate_normal": "Normal"
+                }
+            },
+            "functional_light_color_temperature": {
+                "name": "Temperatura de cor da luz funcional",
+                "state": {
+                    "cooking_hood_enum_type_color_temperature_cold": "Frio",
+                    "cooking_hood_enum_type_color_temperature_custom": "Personalizado",
+                    "cooking_hood_enum_type_color_temperature_neutral": "Neutro",
+                    "cooking_hood_enum_type_color_temperature_neutral_to_cold": "Neutro a frio",
+                    "cooking_hood_enum_type_color_temperature_warm": "Quente",
+                    "cooking_hood_enum_type_color_temperature_warm_to_neutral": "Quente a neutro"
+                }
+            },
+            "hot_water_temperature": {
+                "name": "Temperatura da \u00e1gua quente",
+                "state": {
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_122_f": "122\u00b0F",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_131_f": "131\u00b0F",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_140_f": "140\u00b0F",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_149_f": "149\u00b0F",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_158_f": "158\u00b0F",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_167_f": "167\u00b0F",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_176_f": "176\u00b0F",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_185_f": "185\u00b0F",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_194_f": "194\u00b0F",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_203_f": "203\u00b0F",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_50_c": "Eco 50\u00b0C",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_55_c": "55\u00b0C",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_60_c": "60\u00b0C",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_65_c": "65\u00b0C",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_70_c": "70\u00b0C",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_75_c": "75\u00b0C",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_80_c": "80\u00b0C",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_85_c": "85\u00b0C",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_90_c": "90\u00b0C",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_95_c": "95\u00b0C",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_97_c": "97\u00b0C",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_black_tea": "Ch\u00e1 preto",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_green_tea": "Ch\u00e1 verde",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_max": "M\u00e1x",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_white_tea": "Ch\u00e1 branco"
+                }
+            },
+            "intensive_level": {
+                "name": "N\u00edvel intensivo",
+                "state": {
+                    "cooking_hood_enum_type_intensive_stage_intensive_stage_1": "Fase intensiva 1",
+                    "cooking_hood_enum_type_intensive_stage_intensive_stage_2": "Fase intensiva 2",
+                    "cooking_hood_enum_type_intensive_stage_intensive_stage_off": "Fase intensiva desligada"
+                }
+            },
+            "reference_map_id": {
+                "name": "ID do mapa de refer\u00eancia",
+                "state": {
+                    "consumer_products_cleaning_robot_enum_type_available_maps_map_1": "Mapa 1",
+                    "consumer_products_cleaning_robot_enum_type_available_maps_map_2": "Mapa 2",
+                    "consumer_products_cleaning_robot_enum_type_available_maps_map_3": "Mapa 3",
+                    "consumer_products_cleaning_robot_enum_type_available_maps_temp_map": "Mapa tempor\u00e1rio"
+                }
+            },
+            "rinse_plus": {
+                "name": "Enxaguamento extra",
+                "state": {
+                    "laundry_care_washer_enum_type_rinse_plus_off": "Desligado"
+                }
+            },
+            "selected_program": {
+                "name": "Programa selecionado",
+                "state": {
+                    "consumer_products_cleaning_robot_program_basic_go_home": "Ir para casa",
+                    "consumer_products_cleaning_robot_program_cleaning_clean_all": "Limpar tudo",
+                    "consumer_products_cleaning_robot_program_cleaning_clean_map": "Limpar mapa",
+                    "consumer_products_coffee_maker_program_beverage_caffe_grande": "Caf\u00e9 grande",
+                    "consumer_products_coffee_maker_program_beverage_caffe_latte": "Caf\u00e9 com leite",
+                    "consumer_products_coffee_maker_program_beverage_cappuccino": "Cappuccino",
+                    "consumer_products_coffee_maker_program_beverage_coffee": "Caf\u00e9",
+                    "consumer_products_coffee_maker_program_beverage_coffee_pot": "Cafeteira",
+                    "consumer_products_coffee_maker_program_beverage_espresso": "Expresso",
+                    "consumer_products_coffee_maker_program_beverage_espresso_doppio": "Expresso duplo",
+                    "consumer_products_coffee_maker_program_beverage_espresso_macchiato": "Expresso macchiato",
+                    "consumer_products_coffee_maker_program_beverage_hot_water": "\u00c1gua quente",
+                    "consumer_products_coffee_maker_program_beverage_latte_macchiato": "Latte macchiato",
+                    "consumer_products_coffee_maker_program_beverage_milk_froth": "Leite espumado",
+                    "consumer_products_coffee_maker_program_beverage_ristretto": "",
+                    "consumer_products_coffee_maker_program_beverage_warm_milk": "Leite morno",
+                    "consumer_products_coffee_maker_program_beverage_x_l_coffee": "Caf\u00e9 XL",
+                    "consumer_products_coffee_maker_program_cleaning_modes_appliance_off_rinsing": "Aparelho parou de enxaguar",
+                    "consumer_products_coffee_maker_program_cleaning_modes_appliance_on_rinsing": "Aparelho a enxaguar",
+                    "consumer_products_coffee_maker_program_cleaning_modes_auto_clean": "Auto limpeza",
+                    "consumer_products_coffee_maker_program_cleaning_modes_auto_descale": "Auto descalcifica\u00e7\u00e3o",
+                    "consumer_products_coffee_maker_program_cleaning_modes_calc_n_clean": "",
+                    "consumer_products_coffee_maker_program_cleaning_modes_clean": "Limpar",
+                    "consumer_products_coffee_maker_program_cleaning_modes_clean_brewing_unit_manually": "Limpar manualmente a unidade de fermenta\u00e7\u00e3o",
+                    "consumer_products_coffee_maker_program_cleaning_modes_clean_brewing_unit_manually_detailed": "Unidade de fermenta\u00e7\u00e3o limpa, com descri\u00e7\u00e3o detalhada do processo manual",
+                    "consumer_products_coffee_maker_program_cleaning_modes_clean_outlet_manually": "Limpar a sa\u00edda manualmente",
+                    "consumer_products_coffee_maker_program_cleaning_modes_descale": "Descalcificar",
+                    "consumer_products_coffee_maker_program_cleaning_modes_frost_protection": "Prote\u00e7\u00e3o contra o gelo",
+                    "consumer_products_coffee_maker_program_cleaning_modes_remove_water_filter": "Retirar o filtro de \u00e1gua",
+                    "consumer_products_coffee_maker_program_cleaning_modes_replace_water_filter": "Substituir o filtro de \u00e1gua",
+                    "consumer_products_coffee_maker_program_cleaning_modes_rinse_milk_system": "Sistema de enxaguamento do leite",
+                    "consumer_products_coffee_maker_program_coffee_world_americano": "Americano",
+                    "consumer_products_coffee_maker_program_coffee_world_black_eye": "",
+                    "consumer_products_coffee_maker_program_coffee_world_cafe_au_lait": "Caf\u00e9 com leite",
+                    "consumer_products_coffee_maker_program_coffee_world_cafe_con_leche": "Caf\u00e9 com leite",
+                    "consumer_products_coffee_maker_program_coffee_world_cafe_cortado": "Caf\u00e9 cortado",
+                    "consumer_products_coffee_maker_program_coffee_world_cold_brew": "Infus\u00e3o fria",
+                    "consumer_products_coffee_maker_program_coffee_world_cold_brew_macchiato": "Macchiato infus\u00e3o fria",
+                    "consumer_products_coffee_maker_program_coffee_world_cortado": "Cortado",
+                    "consumer_products_coffee_maker_program_coffee_world_dead_eye": "",
+                    "consumer_products_coffee_maker_program_coffee_world_doppio": "Duplo",
+                    "consumer_products_coffee_maker_program_coffee_world_flat_white": "",
+                    "consumer_products_coffee_maker_program_coffee_world_galao": "Gal\u00e3o",
+                    "consumer_products_coffee_maker_program_coffee_world_garoto": "Garoto",
+                    "consumer_products_coffee_maker_program_coffee_world_grosser_brauner": "",
+                    "consumer_products_coffee_maker_program_coffee_world_kaapi": "",
+                    "consumer_products_coffee_maker_program_coffee_world_kleiner_brauner": "",
+                    "consumer_products_coffee_maker_program_coffee_world_koffie_verkeerd": "",
+                    "consumer_products_coffee_maker_program_coffee_world_red_eye": "",
+                    "consumer_products_coffee_maker_program_coffee_world_slow_brew": "Infus\u00e3o lenta",
+                    "consumer_products_coffee_maker_program_coffee_world_verlaengerter": "",
+                    "consumer_products_coffee_maker_program_coffee_world_verlaengerter_braun": "",
+                    "consumer_products_coffee_maker_program_coffee_world_wiener_melange": "",
+                    "consumer_products_coffee_maker_program_my_coffee_my_coffee_1": "O meu caf\u00e9 1",
+                    "consumer_products_coffee_maker_program_my_coffee_my_coffee_2": "O meu caf\u00e9 2",
+                    "consumer_products_coffee_maker_program_my_coffee_my_coffee_3": "O meu caf\u00e9 3",
+                    "consumer_products_coffee_maker_program_my_coffee_my_coffee_4": "O meu caf\u00e9 4",
+                    "consumer_products_coffee_maker_program_my_coffee_my_coffee_5": "O meu caf\u00e9 5",
+                    "consumer_products_coffee_maker_program_my_coffee_my_coffee_6": "O meu caf\u00e9 6",
+                    "consumer_products_coffee_maker_program_my_coffee_my_coffee_7": "O meu caf\u00e9 7",
+                    "consumer_products_coffee_maker_program_my_coffee_my_coffee_8": "O meu caf\u00e9 8",
+                    "cooking_common_program_hood_automatic": "Autom\u00e1tico",
+                    "cooking_common_program_hood_delayed_shut_off": "Desligar diferido",
+                    "cooking_common_program_hood_interval": "Intervalo",
+                    "cooking_common_program_hood_venting": "Ventila\u00e7\u00e3o",
+                    "cooking_hob_program_frying_sensor_mode": "Modo do sensor de fritura",
+                    "cooking_hob_program_power_level_mode": "Modo de n\u00edvel de pot\u00eancia",
+                    "cooking_hob_program_power_move_mode": "Modo Power Move",
+                    "cooking_oven_program_cleaning_draining": "Drenagem",
+                    "cooking_oven_program_cleaning_drying": "Secagem",
+                    "cooking_oven_program_cleaning_ecolysis": "Ecolise",
+                    "cooking_oven_program_cleaning_modes_auto_steam_calibration": "Calibra\u00e7\u00e3o autom\u00e1tica a vapor",
+                    "cooking_oven_program_cleaning_pyrolysis": "Pir\u00f3lise",
+                    "cooking_oven_program_dish_automatic_conv_steam_boneless_pork_neck_joint": "Peda\u00e7o de pesco\u00e7o de porco desossado",
+                    "cooking_oven_program_dish_automatic_microwave_gefluegelteile_auftauen": "Descongelamento de aves",
+                    "cooking_oven_program_dish_automatic_microwave_haehnchenteile": "Peda\u00e7os de frango",
+                    "cooking_oven_program_dish_automatic_microwave_pommes_frites": "Batatas fritas",
+                    "cooking_oven_program_dish_recommendation_conv_meat_probe_goose_breast": "Peito de ganso",
+                    "cooking_oven_program_dish_recommendation_conv_steam_meat_probe_boneless_pork_neck_joint": "Peda\u00e7o de pesco\u00e7o de porco desossado",
+                    "cooking_oven_program_dish_recommendation_conv_steam_meat_probe_turkey_breast": "Peito de peru",
+                    "cooking_oven_program_dish_recommendation_conv_steam_part_cooked_bread_rolls_or_baguette": "P\u00e3ezinhos ou baguete parcialmente cozidos",
+                    "cooking_oven_program_dish_recommendation_full_steam_broccoli": "Br\u00f3colos",
+                    "cooking_oven_program_dish_subsequent_cooking": "Cozedura posterior",
+                    "cooking_oven_program_heating_mode_2_d_hot_air": "Ar quente 2D",
+                    "cooking_oven_program_heating_mode_3_d_hot_air": "Ar quente 3D",
+                    "cooking_oven_program_heating_mode_air_fry": "Fritar a ar",
+                    "cooking_oven_program_heating_mode_bottom_heating": "Aquecimento do fundo",
+                    "cooking_oven_program_heating_mode_bread_baking": "Cozimento de p\u00e3o",
+                    "cooking_oven_program_heating_mode_defrost": "Descongelar",
+                    "cooking_oven_program_heating_mode_desiccation": "Desseca\u00e7\u00e3o",
+                    "cooking_oven_program_heating_mode_dough_proving": "Fermenta\u00e7\u00e3o da massa",
+                    "cooking_oven_program_heating_mode_frozen_heatup_special": "Aquecimento especial para produtos congelados",
+                    "cooking_oven_program_heating_mode_full_surface_grill": "Superf\u00edcie totalmente grelhada",
+                    "cooking_oven_program_heating_mode_grill_large_area": "Grelhador (grande \u00e1rea)",
+                    "cooking_oven_program_heating_mode_grill_small_area": "Grelhador (pequena \u00e1rea)",
+                    "cooking_oven_program_heating_mode_hot_air": "Ar quente",
+                    "cooking_oven_program_heating_mode_hot_air_100_steam": "Ar quente + 100 RH",
+                    "cooking_oven_program_heating_mode_hot_air_30_steam": "Ar quente + 30 RH",
+                    "cooking_oven_program_heating_mode_hot_air_60_steam": "Ar quente + 60 RH",
+                    "cooking_oven_program_heating_mode_hot_air_80_steam": "Ar quente + 80 RH",
+                    "cooking_oven_program_heating_mode_hot_air_eco": "Ar quente eco",
+                    "cooking_oven_program_heating_mode_hot_air_gentle": "Ar quente suave",
+                    "cooking_oven_program_heating_mode_hot_air_grilling": "Grelhar com ar quente",
+                    "cooking_oven_program_heating_mode_intensive_heat": "Aquecimento intensivo",
+                    "cooking_oven_program_heating_mode_keep_warm": "Manter quente",
+                    "cooking_oven_program_heating_mode_let_rest": "Deixar repousar",
+                    "cooking_oven_program_heating_mode_pizza_setting": "Defini\u00e7\u00e3o para piza",
+                    "cooking_oven_program_heating_mode_pre_heating": "Pr\u00e9 aquecimento",
+                    "cooking_oven_program_heating_mode_preheat_ovenware": "Pr\u00e9-aquecer o forno",
+                    "cooking_oven_program_heating_mode_proof": "Modo de fermenta\u00e7\u00e3o",
+                    "cooking_oven_program_heating_mode_sabbath_programme": "Programa Sabbath",
+                    "cooking_oven_program_heating_mode_slow_cook": "Cozedura lenta",
+                    "cooking_oven_program_heating_mode_top_bottom_heating": "Aquecer fundo e topo",
+                    "cooking_oven_program_heating_mode_top_bottom_heating_eco": "Aquecer fundo e topo eco",
+                    "cooking_oven_program_heating_mode_warming_drawer": "Gaveta de aquecimento",
+                    "cooking_oven_program_microwave_1000_watt": "1000 Watt",
+                    "cooking_oven_program_microwave_180_watt": "180 Watt",
+                    "cooking_oven_program_microwave_360_watt": "360 Watt",
+                    "cooking_oven_program_microwave_450_watt": "450 Watt",
+                    "cooking_oven_program_microwave_600_watt": "600 Watt",
+                    "cooking_oven_program_microwave_900_watt": "900 Watt",
+                    "cooking_oven_program_microwave_90_watt": "90 Watt",
+                    "cooking_oven_program_microwave_max": "M\u00e1x",
+                    "cooking_oven_program_steam_modes_dough_proving": "Fermenta\u00e7\u00e3o da massa",
+                    "cooking_oven_program_steam_modes_reheat": "Reaquecer",
+                    "cooking_oven_program_steam_modes_steam": "Modo de vapor",
+                    "cooking_oven_program_subsequent_mode_continue_cooking": "Continuar a cozinhar",
+                    "cooking_oven_program_subsequent_mode_keep_warm": "Manter quente",
+                    "cooking_oven_program_subsequent_mode_leave_to_rest": "Deixar repousar",
+                    "cooking_oven_program_subsequent_mode_microwave": "Micro-ondas",
+                    "dishcare_dishwasher_program_auto_1": "Auto 1",
+                    "dishcare_dishwasher_program_auto_2": "Auto 2",
+                    "dishcare_dishwasher_program_auto_3": "Auto 3",
+                    "dishcare_dishwasher_program_auto_half_load": "Meia carga auto",
+                    "dishcare_dishwasher_program_eco_50": "Eco 50\u00b0C",
+                    "dishcare_dishwasher_program_express_sparkle_65": "Brilho expresso 65\u00b0C",
+                    "dishcare_dishwasher_program_glas_40": "Copos 40\u00b0C",
+                    "dishcare_dishwasher_program_glass_care": "Cuidado de vidros",
+                    "dishcare_dishwasher_program_glass_shine": "Vidro brilhante",
+                    "dishcare_dishwasher_program_intensiv_45": "Intensivo 45\u00b0C",
+                    "dishcare_dishwasher_program_intensiv_70": "Intensivo 70\u00b0C",
+                    "dishcare_dishwasher_program_intensiv_power": "Pot\u00eancia intensiva",
+                    "dishcare_dishwasher_program_intensive_fixed_zone": "Zona fixa intensiva",
+                    "dishcare_dishwasher_program_kurz_60": "Velocidade 60\u00b0C",
+                    "dishcare_dishwasher_program_learning_dishwasher": "Inteligente",
+                    "dishcare_dishwasher_program_machine_care": "Cuidado da m\u00e1quina",
+                    "dishcare_dishwasher_program_magic_daily": "Magia di\u00e1ria",
+                    "dishcare_dishwasher_program_max_efficient": "M\u00e1xima efici\u00eancia",
+                    "dishcare_dishwasher_program_maximum_cleaning": "Limpeza m\u00e1xima",
+                    "dishcare_dishwasher_program_mixed_load": "Carga mista",
+                    "dishcare_dishwasher_program_night_wash": "Lavagem noturna",
+                    "dishcare_dishwasher_program_normal_45": "Normal 45\u00b0C",
+                    "dishcare_dishwasher_program_normal_65": "Normal 65\u00b0C",
+                    "dishcare_dishwasher_program_pre_rinse": "Pr\u00e9 enxaguamento",
+                    "dishcare_dishwasher_program_quick_45": "R\u00e1pido 45\u00b0C",
+                    "dishcare_dishwasher_program_quick_65": "R\u00e1pido 65\u00b0C",
+                    "dishcare_dishwasher_program_quick_d": "R\u00e1pido d",
+                    "dishcare_dishwasher_program_steam_fresh": "Vapor fresco",
+                    "dishcare_dishwasher_program_super_60": "Super 60\u00b0C",
+                    "heating_ventilation_air_conditioning_air_conditioner_program_active_clean": "Limpeza ativa",
+                    "heating_ventilation_air_conditioning_air_conditioner_program_auto": "Auto",
+                    "heating_ventilation_air_conditioning_air_conditioner_program_cool": "Arrefecer",
+                    "heating_ventilation_air_conditioning_air_conditioner_program_dry": "Secar",
+                    "heating_ventilation_air_conditioning_air_conditioner_program_fan": "Ventoinha",
+                    "heating_ventilation_air_conditioning_air_conditioner_program_heat": "Aquecer",
+                    "laundry_care_dryer_program_anti_shrink": "Anti encolhimento",
+                    "laundry_care_dryer_program_bedlinens": "Roupa de cama",
+                    "laundry_care_dryer_program_blankets": "Cobertores",
+                    "laundry_care_dryer_program_business_shirts": "Camisas de fato",
+                    "laundry_care_dryer_program_business_shirts_easy_iron": "Camisas formais - Engomar f\u00e1cil",
+                    "laundry_care_dryer_program_cold_refresh_1_piece": "Refrescamento a frio - 1 pe\u00e7a",
+                    "laundry_care_dryer_program_cold_refresh_5_piece": "Refrescamento a frio - 5 pe\u00e7as",
+                    "laundry_care_dryer_program_cold_refresh_business": "Refrescamento a frio - Formal",
+                    "laundry_care_dryer_program_cold_refresh_cold_refresh_cold_refresh": "Refrescamento a frio",
+                    "laundry_care_dryer_program_connected_dry": "Conectado seco",
+                    "laundry_care_dryer_program_cotton": "Algod\u00e3o",
+                    "laundry_care_dryer_program_cotton_cotton_eco": "Algod\u00e3o eco",
+                    "laundry_care_dryer_program_cotton_eco_4060": "Algod\u00e3o eco 40/60\u00b0C",
+                    "laundry_care_dryer_program_delicates": "Delicadas",
+                    "laundry_care_dryer_program_dessous": "Roupa interior",
+                    "laundry_care_dryer_program_down_feathers": "Penugem",
+                    "laundry_care_dryer_program_easy_care_easy_care": "Tratamento suave",
+                    "laundry_care_dryer_program_hygiene": "Higiene",
+                    "laundry_care_dryer_program_in_basket": "No cesto",
+                    "laundry_care_dryer_program_in_basket_wool_basket": "Cesto de l\u00e3",
+                    "laundry_care_dryer_program_jeans": "Jeans",
+                    "laundry_care_dryer_program_maintenance_care_1_maintenance_care_1_quick_care": "Tratamento r\u00e1pido",
+                    "laundry_care_dryer_program_maintenance_care_2_maintenance_care_2_depth_care": "Tratamento profundo",
+                    "laundry_care_dryer_program_mix": "Mix",
+                    "laundry_care_dryer_program_my_time_my_drying_time": "O meu tempo de secagem",
+                    "laundry_care_dryer_program_outdoor": "Exterior",
+                    "laundry_care_dryer_program_outdoor_sportswear": "Roupa de desporto",
+                    "laundry_care_dryer_program_pillow": "Almofada",
+                    "laundry_care_dryer_program_shirts_15": "Camisas 15\u00b0C",
+                    "laundry_care_dryer_program_super_40": "Super 40\u00b0C",
+                    "laundry_care_dryer_program_synthetic": "Sint\u00e9ticos",
+                    "laundry_care_dryer_program_synthetic_refresh": "Refrescar sint\u00e9ticos",
+                    "laundry_care_dryer_program_time_cold": "Frio (tempo vari\u00e1vel)",
+                    "laundry_care_dryer_program_time_cold_air_fluff": "Ar fofo",
+                    "laundry_care_dryer_program_time_cold_fix_time_cold_20": "Frio (20 min)",
+                    "laundry_care_dryer_program_time_cold_fix_time_cold_30": "Frio (30 min)",
+                    "laundry_care_dryer_program_time_cold_fix_time_cold_60": "Frio (60 min)",
+                    "laundry_care_dryer_program_time_warm": "Morno (tempo vari\u00e1vel)",
+                    "laundry_care_dryer_program_time_warm_fix_time_warm_30": "Morno (30 min)",
+                    "laundry_care_dryer_program_time_warm_fix_time_warm_40": "Morno (40 min)",
+                    "laundry_care_dryer_program_time_warm_fix_time_warm_60": "Morno (60 min)",
+                    "laundry_care_dryer_program_towels": "Toalhas",
+                    "laundry_care_dryer_program_wool_finish": "Acabamento em l\u00e3",
+                    "laundry_care_washer_dryer_program_cotton": "Algod\u00e3o",
+                    "laundry_care_washer_dryer_program_cotton_eco_4060": "Algod\u00e3o eco 40/60\u00b0C",
+                    "laundry_care_washer_dryer_program_delicates_silk": "Seda delicada",
+                    "laundry_care_washer_dryer_program_drum_clean_and_dry_drum_care": "Tratamento do tambor",
+                    "laundry_care_washer_dryer_program_easy_care": "Cuidado f\u00e1cil",
+                    "laundry_care_washer_dryer_program_mix": "Mix",
+                    "laundry_care_washer_dryer_program_rinse": "Enxaguar",
+                    "laundry_care_washer_dryer_program_sensitive": "Sens\u00edvel",
+                    "laundry_care_washer_dryer_program_spin": "Centrifuga\u00e7\u00e3o",
+                    "laundry_care_washer_dryer_program_wash_and_dry_60": "Lavar e secar (60 min)",
+                    "laundry_care_washer_dryer_program_wash_and_dry_90": "Lavar e secar (90 min)",
+                    "laundry_care_washer_dryer_program_wool": "L\u00e3",
+                    "laundry_care_washer_program_auto_30": "Auto 30\u00b0C",
+                    "laundry_care_washer_program_auto_40": "Auto 40\u00b0C",
+                    "laundry_care_washer_program_auto_60": "Auto 60\u00b0C",
+                    "laundry_care_washer_program_chiffon": "Chiffon",
+                    "laundry_care_washer_program_cotton": "Algod\u00e3o",
+                    "laundry_care_washer_program_cotton_colour": "Algod\u00e3o com cor",
+                    "laundry_care_washer_program_cotton_cotton_eco": "Algod\u00e3o eco",
+                    "laundry_care_washer_program_cotton_eco_4060": "Algod\u00e3o eco 40/60\u00b0C",
+                    "laundry_care_washer_program_curtains": "Cortinados",
+                    "laundry_care_washer_program_dark_wash": "Roupa escura",
+                    "laundry_care_washer_program_delicates_silk": "Seda delicada",
+                    "laundry_care_washer_program_dessous": "Roupa interior",
+                    "laundry_care_washer_program_down_duvet_duvet": "Edred\u00e3o de penugem",
+                    "laundry_care_washer_program_drum_clean": "Limpeza do tambor",
+                    "laundry_care_washer_program_easy_care": "Cuidado f\u00e1cil",
+                    "laundry_care_washer_program_hygiene_plus": "Higiene",
+                    "laundry_care_washer_program_mix": "Mix",
+                    "laundry_care_washer_program_mix_night_wash": "Mix de lavagem noturna",
+                    "laundry_care_washer_program_monsoon": "Mon\u00e7\u00e3o",
+                    "laundry_care_washer_program_my_time": "Meu hor\u00e1rio",
+                    "laundry_care_washer_program_outdoor": "Exterior",
+                    "laundry_care_washer_program_plush_toy": "Brinquedo de pel\u00facia",
+                    "laundry_care_washer_program_power_speed_59": "Velocidade de pot\u00eancia <59 min",
+                    "laundry_care_washer_program_rinse": "Enxaguar",
+                    "laundry_care_washer_program_rinse_rinse_spin_drain": "Enxaguar, centrifugar, drenar",
+                    "laundry_care_washer_program_sensitive": "Sens\u00edvel",
+                    "laundry_care_washer_program_shirts_blouses": "Camisas/blusas",
+                    "laundry_care_washer_program_spin_spin_drain": "Centrifugar/drenar",
+                    "laundry_care_washer_program_sport_fitness": "Desporto/fitness",
+                    "laundry_care_washer_program_sport_shoes": "Cal\u00e7ado desportivo",
+                    "laundry_care_washer_program_steaming_steaming": "Vapor",
+                    "laundry_care_washer_program_super_153045_super_15": "Super 15 min",
+                    "laundry_care_washer_program_super_153045_super_1530": "Super 15/30 min",
+                    "laundry_care_washer_program_super_153045_super_30": "Super 30 min",
+                    "laundry_care_washer_program_towels": "Toalhas",
+                    "laundry_care_washer_program_wash_and_dry_60": "Lavar e secar 60 minutos",
+                    "laundry_care_washer_program_wash_and_dry_90": "Lavar e secar 90 minutos",
+                    "laundry_care_washer_program_water_proof": "\u00c0 prova de \u00e1gua",
+                    "laundry_care_washer_program_wool": "L\u00e3"
+                }
+            },
+            "spin_speed": {
+                "name": "Velocidade de centrifuga\u00e7\u00e3o",
+                "state": {
+                    "laundry_care_washer_enum_type_spin_speed_off": "Desligado",
+                    "laundry_care_washer_enum_type_spin_speed_r_p_m_1000": "",
+                    "laundry_care_washer_enum_type_spin_speed_r_p_m_1200": "",
+                    "laundry_care_washer_enum_type_spin_speed_r_p_m_1400": "",
+                    "laundry_care_washer_enum_type_spin_speed_r_p_m_1600": "",
+                    "laundry_care_washer_enum_type_spin_speed_r_p_m_400": "",
+                    "laundry_care_washer_enum_type_spin_speed_r_p_m_600": "",
+                    "laundry_care_washer_enum_type_spin_speed_r_p_m_700": "",
+                    "laundry_care_washer_enum_type_spin_speed_r_p_m_800": "",
+                    "laundry_care_washer_enum_type_spin_speed_r_p_m_900": "",
+                    "laundry_care_washer_enum_type_spin_speed_ul_high": "Alto",
+                    "laundry_care_washer_enum_type_spin_speed_ul_low": "Baixo",
+                    "laundry_care_washer_enum_type_spin_speed_ul_medium": "M\u00e9dio",
+                    "laundry_care_washer_enum_type_spin_speed_ul_off": "Desligado"
+                }
+            },
+            "suction_power": {
+                "name": "Pot\u00eancia de aspira\u00e7\u00e3o",
+                "state": {
+                    "consumer_products_cleaning_robot_enum_type_suction_power_max": "M\u00e1x",
+                    "consumer_products_cleaning_robot_enum_type_suction_power_silent": "Silencioso",
+                    "consumer_products_cleaning_robot_enum_type_suction_power_standard": "Padr\u00e3o"
+                }
+            },
+            "vario_perfect": {
+                "name": "Vario perfeito",
+                "state": {
+                    "laundry_care_common_enum_type_vario_perfect_eco_perfect": "Eco perfeito",
+                    "laundry_care_common_enum_type_vario_perfect_off": "Desligado",
+                    "laundry_care_common_enum_type_vario_perfect_speed_perfect": "Velocidade perfeita"
+                }
+            },
+            "venting_level": {
+                "name": "N\u00edvel de ventila\u00e7\u00e3o",
+                "state": {
+                    "cooking_hood_enum_type_stage_fan_off": "Ventoinha desligada",
+                    "cooking_hood_enum_type_stage_fan_stage_01": "Fase 1 da ventoinha",
+                    "cooking_hood_enum_type_stage_fan_stage_02": "Fase 2 da ventoinha",
+                    "cooking_hood_enum_type_stage_fan_stage_03": "Fase 3 da ventoinha",
+                    "cooking_hood_enum_type_stage_fan_stage_04": "Fase 4 da ventoinha",
+                    "cooking_hood_enum_type_stage_fan_stage_05": "Fase 5 da ventoinha"
+                }
+            },
+            "warming_level": {
+                "name": "N\u00edvel de aquecimento",
+                "state": {
+                    "cooking_oven_enum_type_warming_level_high": "Alto",
+                    "cooking_oven_enum_type_warming_level_low": "Baixo",
+                    "cooking_oven_enum_type_warming_level_medium": "M\u00e9dio"
+                }
+            },
+            "washer_temperature": {
+                "name": "Temperatura",
+                "state": {
+                    "laundry_care_washer_enum_type_temperature_cold": "Frio",
+                    "laundry_care_washer_enum_type_temperature_g_c_20": "Roupa a 20\u00b0C",
+                    "laundry_care_washer_enum_type_temperature_g_c_30": "Roupa a 30\u00b0C",
+                    "laundry_care_washer_enum_type_temperature_g_c_40": "Roupa a 40\u00b0C",
+                    "laundry_care_washer_enum_type_temperature_g_c_50": "Roupa a 50\u00b0C",
+                    "laundry_care_washer_enum_type_temperature_g_c_60": "Roupa a 60\u00b0C",
+                    "laundry_care_washer_enum_type_temperature_g_c_70": "Roupa a 70\u00b0C",
+                    "laundry_care_washer_enum_type_temperature_g_c_80": "Roupa a 80\u00b0C",
+                    "laundry_care_washer_enum_type_temperature_g_c_90": "Roupa a 90\u00b0C",
+                    "laundry_care_washer_enum_type_temperature_ul_cold": "Frio",
+                    "laundry_care_washer_enum_type_temperature_ul_extra_hot": "Extra quente",
+                    "laundry_care_washer_enum_type_temperature_ul_hot": "Quente",
+                    "laundry_care_washer_enum_type_temperature_ul_warm": "Morno"
+                }
+            }
+        },
+        "sensor": {
+            "alarm_clock_elapsed": {
+                "name": "Despertador esgotado",
+                "state": {
+                    "confirmed": "Confirmado",
+                    "off": "Desligado",
+                    "present": "Presente"
+                }
+            },
+            "bean_container_empty": {
+                "name": "Contentor de feij\u00f5es vazio",
+                "state": {
+                    "confirmed": "Confirmado",
+                    "off": "Desligado",
+                    "present": "Presente"
+                }
+            },
+            "calc_n_clean_in10cups": {
+                "name": "Calc'N'Clean em 10 ch\u00e1venas",
+                "state": {
+                    "confirmed": "Confirmado",
+                    "off": "Desligado",
+                    "present": "Presente"
+                }
+            },
+            "calc_n_clean_in15cups": {
+                "name": "Calc'N'Clean em 15 ch\u00e1venas",
+                "state": {
+                    "confirmed": "Confirmado",
+                    "off": "Desligado",
+                    "present": "Presente"
+                }
+            },
+            "calc_n_clean_in20cups": {
+                "name": "Calc'N'Clean em 20 ch\u00e1venas",
+                "state": {
+                    "confirmed": "Confirmado",
+                    "off": "Desligado",
+                    "present": "Presente"
+                }
+            },
+            "calc_n_clean_in5cups": {
+                "name": "Calc'N'Clean em 5 ch\u00e1venas",
+                "state": {
+                    "confirmed": "Confirmado",
+                    "off": "Desligado",
+                    "present": "Presente"
+                }
+            },
+            "camera_state": {
+                "name": "Estado da c\u00e2mara",
+                "state": {
+                    "disabled": "Desativado",
+                    "error": "Erro",
+                    "ready": "Pronto",
+                    "sleeping": "A dormir",
+                    "streamingcloud": "Streaming na nuvem",
+                    "streaminglocal": "Streaming local",
+                    "streaminglocal_and_cloud": "Streaming local e na nuvem"
+                }
+            },
+            "coffee_and_milk_counter": {
+                "name": "Ch\u00e1venas de caf\u00e9 e leite",
+                "unit_of_measurement": "ch\u00e1venas"
+            },
+            "coffee_counter": {
+                "name": "Caf\u00e9s",
+                "unit_of_measurement": "caf\u00e9s"
+            },
+            "descaling_in_10_cups": {
+                "name": "Descalcifica\u00e7\u00e3o em 10 ch\u00e1venas",
+                "state": {
+                    "confirmed": "Confirmado",
+                    "off": "Desligado",
+                    "present": "Presente"
+                }
+            },
+            "descaling_in_15_cups": {
+                "name": "Descalcifica\u00e7\u00e3o em 15 ch\u00e1venas",
+                "state": {
+                    "confirmed": "Confirmado",
+                    "off": "Desligado",
+                    "present": "Presente"
+                }
+            },
+            "descaling_in_20_cups": {
+                "name": "Descalcifica\u00e7\u00e3o em 20 ch\u00e1venas",
+                "state": {
+                    "confirmed": "Confirmado",
+                    "off": "Desligado",
+                    "present": "Presente"
+                }
+            },
+            "descaling_in_5_cups": {
+                "name": "Descalcifica\u00e7\u00e3o em 5 ch\u00e1venas",
+                "state": {
+                    "confirmed": "Confirmado",
+                    "off": "Desligado",
+                    "present": "Presente"
+                }
+            },
+            "device_calc_n_clean_blockage": {
+                "name": "Bloqueio Calc'N'Clean do dispositivo",
+                "state": {
+                    "confirmed": "Confirmado",
+                    "off": "Desligado",
+                    "present": "Presente"
+                }
+            },
+            "device_calc_n_clean_overdue": {
+                "name": "Calc'N'Clean do dispositivo em atraso",
+                "state": {
+                    "confirmed": "Confirmado",
+                    "off": "Desligado",
+                    "present": "Presente"
+                }
+            },
+            "device_cleaning_overdue": {
+                "name": "Limpeza do dispositivo em atraso",
+                "state": {
+                    "confirmed": "Confirmado",
+                    "off": "Desligado",
+                    "present": "Presente"
+                }
+            },
+            "device_descaling_blockage": {
+                "name": "Bloqueio de descalcifica\u00e7\u00e3o do aparelho",
+                "state": {
+                    "confirmed": "Confirmado",
+                    "off": "Desligado",
+                    "present": "Presente"
+                }
+            },
+            "device_descaling_overdue": {
+                "name": "Descalcifica\u00e7\u00e3o do aparelho em atraso",
+                "state": {
+                    "confirmed": "Confirmado",
+                    "off": "Desligado",
+                    "present": "Presente"
+                }
+            },
+            "device_should_be_calc_n_cleaned": {
+                "name": "O dispositivo deve ser Calc'N'Cleaned",
+                "state": {
+                    "confirmed": "Confirmado",
+                    "off": "Desligado",
+                    "present": "Presente"
+                }
+            },
+            "device_should_be_cleaned": {
+                "name": "O dispositivo deve ser limpo",
+                "state": {
+                    "confirmed": "Confirmado",
+                    "off": "Desligado",
+                    "present": "Presente"
+                }
+            },
+            "device_should_be_descaled": {
+                "name": "O aparelho deve ser descalcificado",
+                "state": {
+                    "confirmed": "Confirmado",
+                    "off": "Desligado",
+                    "present": "Presente"
+                }
+            },
+            "docking_station_not_found": {
+                "name": "Esta\u00e7\u00e3o de ancoragem n\u00e3o encontrada",
+                "state": {
+                    "confirmed": "Confirmado",
+                    "off": "Desligado",
+                    "present": "Presente"
+                }
+            },
+            "door": {
+                "name": "Porta",
+                "state": {
+                    "closed": "Fechada",
+                    "locked": "Trancada",
+                    "open": "Aberto"
+                }
+            },
+            "drip_tray_full": {
+                "name": "Tabuleiro de escoamento cheio",
+                "state": {
+                    "confirmed": "Confirmado",
+                    "off": "Desligado",
+                    "present": "Presente"
+                }
+            },
+            "drying_process_finished": {
+                "name": "Processo de secagem conclu\u00eddo",
+                "state": {
+                    "confirmed": "Confirmado",
+                    "off": "Desligado",
+                    "present": "Presente"
+                }
+            },
+            "empty_dust_box_and_clean_filter": {
+                "name": "Esvaziar a caixa de p\u00f3 e limpar o filtro",
+                "state": {
+                    "confirmed": "Confirmado",
+                    "off": "Desligado",
+                    "present": "Presente"
+                }
+            },
+            "favorite_long_press": {
+                "name": "Press\u00e3o prolongada favorita",
+                "state": {
+                    "confirmed": "Confirmado",
+                    "off": "Desligado",
+                    "present": "Presente"
+                }
+            },
+            "favorite_short_press": {
+                "name": "Imprensa curta favorita",
+                "state": {
+                    "confirmed": "Confirmado",
+                    "off": "Desligado",
+                    "present": "Presente"
+                }
+            },
+            "freezer_door_alarm": {
+                "name": "Alarme da porta do congelador",
+                "state": {
+                    "confirmed": "Confirmado",
+                    "off": "Desligado",
+                    "present": "Presente"
+                }
+            },
+            "freezer_temperature_alarm": {
+                "name": "Alarme de temperatura do congelador",
+                "state": {
+                    "confirmed": "Confirmado",
+                    "off": "Desligado",
+                    "present": "Presente"
+                }
+            },
+            "frothy_milk_counter": {
+                "name": "Ch\u00e1venas de leite espumado",
+                "unit_of_measurement": "ch\u00e1venas"
+            },
+            "grease_filter_max_saturation_nearly_reached": {
+                "name": "A satura\u00e7\u00e3o m\u00e1xima do filtro de gorduras foi quase atingida",
+                "state": {
+                    "confirmed": "Confirmado",
+                    "off": "Desligado",
+                    "present": "Presente"
+                }
+            },
+            "grease_filter_max_saturation_reached": {
+                "name": "A satura\u00e7\u00e3o m\u00e1xima do filtro de gorduras foi atingida",
+                "state": {
+                    "confirmed": "Confirmado",
+                    "off": "Desligado",
+                    "present": "Presente"
+                }
+            },
+            "hot_milk_counter": {
+                "name": "Ch\u00e1venas de leite quente",
+                "unit_of_measurement": "ch\u00e1venas"
+            },
+            "hot_water_counter": {
+                "name": "\u00c1gua quente"
+            },
+            "hot_water_cups_counter": {
+                "name": "Ch\u00e1venas de \u00e1gua quente",
+                "unit_of_measurement": "ch\u00e1venas"
+            },
+            "keep_milk_tank_cool": {
+                "name": "Manter o tanque de leite fresco",
+                "state": {
+                    "confirmed": "Confirmado",
+                    "off": "Desligado",
+                    "present": "Presente"
+                }
+            },
+            "last_selected_map": {
+                "name": "\u00daltimo mapa selecionado",
+                "state": {
+                    "map1": "Mapa 1",
+                    "map2": "Mapa 2",
+                    "map3": "Mapa 3",
+                    "tempmap": "Mapa tempor\u00e1rio"
+                }
+            },
+            "machine_care_and_filter_cleaning_reminder": {
+                "name": "Lembrete sobre a manuten\u00e7\u00e3o da m\u00e1quina e a limpeza do filtro",
+                "state": {
+                    "confirmed": "Confirmado",
+                    "off": "Desligado",
+                    "present": "Presente"
+                }
+            },
+            "machine_care_and_low_maintenance_filter_cleaning_reminder": {
+                "name": "Cuidados com a m\u00e1quina e lembrete para a limpeza do filtro, que requer pouca manuten\u00e7\u00e3o",
+                "state": {
+                    "confirmed": "Confirmado",
+                    "off": "Desligado",
+                    "present": "Presente"
+                }
+            },
+            "machine_care_reminder": {
+                "name": "Lembrete sobre a manuten\u00e7\u00e3o da m\u00e1quina",
+                "state": {
+                    "confirmed": "Confirmado",
+                    "off": "Desligado",
+                    "present": "Presente"
+                }
+            },
+            "milk_counter": {
+                "name": "Copos de leite",
+                "unit_of_measurement": "ch\u00e1venas"
+            },
+            "operation_state": {
+                "name": "Estado da opera\u00e7\u00e3o",
+                "state": {
+                    "aborting": "A abortar",
+                    "actionrequired": "A\u00e7\u00e3o necess\u00e1ria",
+                    "delayedstart": "In\u00edcio diferido",
+                    "error": "Erro",
+                    "finished": "Terminado",
+                    "inactive": "Inativo",
+                    "pause": "Em pausa",
+                    "ready": "Pronto",
+                    "run": "Em funcionamento"
+                }
+            },
+            "oven_current_cavity_temperature": {
+                "name": "Temperatura atual da cavidade do forno"
+            },
+            "poor_i_dos_1_fill_level": {
+                "name": "N\u00edvel de enchimento baixo da i-Dos 1",
+                "state": {
+                    "confirmed": "Confirmado",
+                    "off": "Desligado",
+                    "present": "Presente"
+                }
+            },
+            "poor_i_dos_2_fill_level": {
+                "name": "N\u00edvel de enchimento baixo da i-Dos 2",
+                "state": {
+                    "confirmed": "Confirmado",
+                    "off": "Desligado",
+                    "present": "Presente"
+                }
+            },
+            "powder_coffee_counter": {
+                "name": "Caf\u00e9s em p\u00f3",
+                "unit_of_measurement": "caf\u00e9s"
+            },
+            "preheat_finished": {
+                "name": "Pr\u00e9-aquecimento acabado",
+                "state": {
+                    "confirmed": "Confirmado",
+                    "off": "Desligado",
+                    "present": "Presente"
+                }
+            },
+            "program_aborted": {
+                "name": "Programa abortado",
+                "state": {
+                    "confirmed": "Confirmado",
+                    "off": "Desligado",
+                    "present": "Presente"
+                }
+            },
+            "program_blocked_salt_lack": {
+                "name": "Programa bloqueado - falta de sal",
+                "state": {
+                    "confirmed": "Confirmado",
+                    "off": "Desligado",
+                    "present": "Presente"
+                }
+            },
+            "program_finish_time": {
+                "name": "Hora de fim do programa"
+            },
+            "program_finished": {
+                "name": "Programa conclu\u00eddo",
+                "state": {
+                    "confirmed": "Confirmado",
+                    "off": "Desligado",
+                    "present": "Presente"
+                }
+            },
+            "program_progress": {
+                "name": "Progresso do programa"
+            },
+            "refrigerator_door_alarm": {
+                "name": "Alarme da porta do frigor\u00edfico",
+                "state": {
+                    "confirmed": "Confirmado",
+                    "off": "Desligado",
+                    "present": "Presente"
+                }
+            },
+            "regular_preheat_finished": {
+                "name": "Pr\u00e9-aquecimento normal terminado",
+                "state": {
+                    "confirmed": "Confirmado",
+                    "off": "Desligado",
+                    "present": "Presente"
+                }
+            },
+            "rinse_aid_lack": {
+                "name": "Falta de abrilhantador",
+                "state": {
+                    "confirmed": "Confirmado",
+                    "off": "Desligado",
+                    "present": "Presente"
+                }
+            },
+            "rinse_aid_nearly_empty": {
+                "name": "O abrilhantador est\u00e1 quase vazio",
+                "state": {
+                    "confirmed": "Confirmado",
+                    "off": "Desligado",
+                    "present": "Presente"
+                }
+            },
+            "ristretto_espresso_counter": {
+                "name": "Ch\u00e1venas de expresso Ristretto",
+                "unit_of_measurement": "ch\u00e1venas"
+            },
+            "robot_is_stuck": {
+                "name": "O rob\u00f4 est\u00e1 preso",
+                "state": {
+                    "confirmed": "Confirmado",
+                    "off": "Desligado",
+                    "present": "Presente"
+                }
+            },
+            "salt_lack": {
+                "name": "Falta de sal",
+                "state": {
+                    "confirmed": "Confirmado",
+                    "off": "Desligado",
+                    "present": "Presente"
+                }
+            },
+            "salt_nearly_empty": {
+                "name": "Quase sem sal",
+                "state": {
+                    "confirmed": "Confirmado",
+                    "off": "Desligado",
+                    "present": "Presente"
+                }
+            },
+            "smart_filter_cleaning_reminder": {
+                "name": "Lembrete inteligente para a limpeza do filtro",
+                "state": {
+                    "confirmed": "Confirmado",
+                    "off": "Desligado",
+                    "present": "Presente"
+                }
+            },
+            "water_tank_empty": {
+                "name": "Tanque da \u00e1gua vazio",
+                "state": {
+                    "confirmed": "Confirmado",
+                    "off": "Desligado",
+                    "present": "Presente"
+                }
+            }
+        },
+        "switch": {
+            "brilliance_dry": {
+                "name": "Seco brilhante"
+            },
+            "child_lock": {
+                "name": "Bloqueio infantil"
+            },
+            "cup_warmer": {
+                "name": "Aquecedor de ch\u00e1venas"
+            },
+            "dispenser_enabled": {
+                "name": "Dispensador",
+                "state": {
+                    "off": "Desativado",
+                    "on": "Ativo"
+                }
+            },
+            "door_assistant_freezer": {
+                "name": "Assistente da porta do congelador"
+            },
+            "door_assistant_fridge": {
+                "name": "Assistente da porta do frigor\u00edfico"
+            },
+            "eco_dry": {
+                "name": "Eco seco"
+            },
+            "eco_mode": {
+                "name": "Modo Eco"
+            },
+            "extra_dry": {
+                "name": "Extra seco"
+            },
+            "fast_pre_heat": {
+                "name": "Pr\u00e9-aquecimento r\u00e1pido"
+            },
+            "freezer_super_mode": {
+                "name": "Modo de super congela\u00e7\u00e3o"
+            },
+            "fresh_mode": {
+                "name": "Modo fresco"
+            },
+            "half_load": {
+                "name": "Meia carga"
+            },
+            "hygiene_plus": {
+                "name": "Higiene +"
+            },
+            "i_dos1_active": {
+                "name": "i-Dos 1 Ativo"
+            },
+            "i_dos2_active": {
+                "name": "i-Dos 2 Ativo"
+            },
+            "intensiv_zone": {
+                "name": "Zona intensiva"
+            },
+            "intensive_plus": {
+                "name": "Intensivo +"
+            },
+            "less_ironing": {
+                "name": "Engomar menos"
+            },
+            "mini_load": {
+                "name": "Mini carga"
+            },
+            "multiple_beverages": {
+                "name": "V\u00e1rias bebidas"
+            },
+            "power": {
+                "name": "Pot\u00eancia"
+            },
+            "prewash": {
+                "name": "Pr\u00e9-lavagem"
+            },
+            "refrigerator_super_mode": {
+                "name": "Modo super do frigor\u00edfico"
+            },
+            "rinse_hold": {
+                "name": "Reten\u00e7\u00e3o do enxaguamento"
+            },
+            "sabbath_mode": {
+                "name": "Modo Sabbath"
+            },
+            "silence_on_demand": {
+                "name": "Sil\u00eancio a pedido"
+            },
+            "silent_mode": {
+                "name": "Modo silencioso"
+            },
+            "soaking": {
+                "name": "Imers\u00e3o"
+            },
+            "vacation_mode": {
+                "name": "Modo de f\u00e9rias"
+            },
+            "vario_speed_plus": {
+                "name": "Vario speed +"
+            },
+            "water_plus": {
+                "name": "\u00c1gua +"
+            },
+            "zeolite_dry": {
+                "name": "Ze\u00f3lito seco"
+            }
+        }
+    },
+    "exceptions": {
+        "appliance_disconnected": {
+            "message": "O aparelho {appliance_name} ({ha_id}) est\u00e1 desligado"
+        },
+        "appliance_not_found": {
+            "message": "Dispositivo para ID de dispositivo {device_id} n\u00e3o encontrado"
+        },
+        "auth_error": {
+            "message": "Erro de autentica\u00e7\u00e3o: {error}. Por favor, volte a autenticar a sua conta"
+        },
+        "execute_command": {
+            "message": "Erro ao executar o comando {command}: {error}"
+        },
+        "fetch_api_error": {
+            "message": "Erro na obten\u00e7\u00e3o de dados da API: {error}"
+        },
+        "fetch_program_error": {
+            "message": "Erro na obten\u00e7\u00e3o do programa selecionado ou ativo: {error}"
+        },
+        "no_program_to_start": {
+            "message": "Nenhum programa para iniciar"
+        },
+        "pause_program": {
+            "message": "Erro ao pausar o programa: {error}"
+        },
+        "power_off": {
+            "message": "Erro ao desligar {appliance_name} com o valor \"{value}\": {error}."
+        },
+        "power_on": {
+            "message": "Erro ao ligar {appliance_name}: {error}."
+        },
+        "required_program_or_one_option_at_least": {
+            "message": "Deve ser especificado um programa ou pelo menos uma das op\u00e7\u00f5es poss\u00edveis para um programa"
+        },
+        "select_light_custom_color": {
+            "message": "Erro ao selecionar a cor personalizada de {entity_id}: {error}."
+        },
+        "select_program": {
+            "message": "Erro ao selecionar programa {program}: {error}"
+        },
+        "set_light_brightness": {
+            "message": "Erro ao definir o brilho de {entity_id}: {error}."
+        },
+        "set_light_color": {
+            "message": "Erro ao definir a cor de {entity_id}: {error}."
+        },
+        "set_option": {
+            "message": "Erro ao definir a op\u00e7\u00e3o para o programa: {error}"
+        },
+        "set_options_active_program": {
+            "message": "Erro ao definir op\u00e7\u00f5es para o programa ativo: {error}"
+        },
+        "set_options_selected_program": {
+            "message": "Erro ao definir op\u00e7\u00f5es para o programa selecionado: {error}"
+        },
+        "set_setting": {
+            "message": "Erro ao atribuir o valor \"{value}\" \u00e0 defini\u00e7\u00e3o \"{key}\": {error}."
+        },
+        "set_setting_entity": {
+            "message": "Erro ao atribuir o valor \"{value}\" \u00e0 defini\u00e7\u00e3o \"{key}\" para {entity_id}: {error}"
+        },
+        "start_program": {
+            "message": "Erro ao iniciar o programa {program}: {error}."
+        },
+        "start_program_option_not_writable": {
+            "message": "A op\u00e7\u00e3o {option} n\u00e3o pode ser escrita pelo programa {program}"
+        },
+        "stop_program": {
+            "message": "Erro ao parar o programa: {error}."
+        },
+        "turn_off": {
+            "message": "Erro ao desligar {entity_id} ({key}): {error}."
+        },
+        "turn_off_light": {
+            "message": "Erro ao desligar {entity_id}: {error}."
+        },
+        "turn_off_not_supported": {
+            "message": "{appliance_name} n\u00e3o suporta desligar ou entrar em modo de espera."
+        },
+        "turn_on": {
+            "message": "Erro ao ligar {entity_id} ({key}): {error}."
+        },
+        "turn_on_light": {
+            "message": "Erro ao ligar {entity_id}: {error}"
+        },
+        "unable_to_retrieve_turn_off": {
+            "message": "N\u00e3o foi poss\u00edvel desligar {appliance_name} porque n\u00e3o foi poss\u00edvel determinar se suporta desligar ou entrar no modo de espera."
+        }
+    },
+    "issues": {
+        "deprecated_time_alarm_clock": {
+            "fix_flow": {
+                "step": {
+                    "confirm": {
+                        "description": "A entidade despertador `{entity_id}` est\u00e1 obsoleta porque est\u00e1 a ser transferida para a plataforma `number`.\n\nPor favor, utilize a nova entidade `number`.",
+                        "title": "Entidade rel\u00f3gio despertador obsoleta"
+                    }
+                }
+            },
+            "title": "Entidade rel\u00f3gio despertador obsoleta"
+        },
+        "deprecated_time_alarm_clock_in_automations_scripts": {
+            "fix_flow": {
+                "step": {
+                    "confirm": {
+                        "description": "A entidade de despertador `{entity_id}`, que est\u00e1 obsoleta porque est\u00e1 a ser movida para a plataforma `number`, \u00e9 utilizada nas seguintes automatiza\u00e7\u00f5es ou scripts:\n{items}\n\nPor favor, corrija este problema atualizando as suas automatiza\u00e7\u00f5es ou scripts para utilizar a nova entidade `number`.",
+                        "title": "Foi detetada entidade de despertador obsoleta em algumas automatiza\u00e7\u00f5es ou scripts"
+                    }
+                }
+            },
+            "title": "Foi detetada entidade de despertador obsoleta em algumas automatiza\u00e7\u00f5es ou scripts"
+        }
+    },
+    "selector": {
+        "affects_to": {
+            "options": {
+                "active_program": "Programa ativo",
+                "selected_program": "Programa selecionado"
+            }
+        },
+        "available_maps": {
+            "options": {
+                "consumer_products_cleaning_robot_enum_type_available_maps_map_1": "Mapa 1",
+                "consumer_products_cleaning_robot_enum_type_available_maps_map_2": "Mapa 2",
+                "consumer_products_cleaning_robot_enum_type_available_maps_map_3": "Mapa 3",
+                "consumer_products_cleaning_robot_enum_type_available_maps_temp_map": "Mapa tempor\u00e1rio"
+            }
+        },
+        "bean_amount": {
+            "options": {
+                "consumer_products_coffee_maker_enum_type_bean_amount_coffee_ground": "Caf\u00e9 mo\u00eddo",
+                "consumer_products_coffee_maker_enum_type_bean_amount_double_shot": "Dose dupla",
+                "consumer_products_coffee_maker_enum_type_bean_amount_double_shot_plus": "Dose dupla +",
+                "consumer_products_coffee_maker_enum_type_bean_amount_double_shot_plus_plus": "Dose dupla ++",
+                "consumer_products_coffee_maker_enum_type_bean_amount_extra_strong": "Extra forte",
+                "consumer_products_coffee_maker_enum_type_bean_amount_mild": "Ligeiro",
+                "consumer_products_coffee_maker_enum_type_bean_amount_mild_plus": "Ligeiro +",
+                "consumer_products_coffee_maker_enum_type_bean_amount_normal": "Normal",
+                "consumer_products_coffee_maker_enum_type_bean_amount_normal_plus": "Normal +",
+                "consumer_products_coffee_maker_enum_type_bean_amount_strong": "Forte",
+                "consumer_products_coffee_maker_enum_type_bean_amount_strong_plus": "Forte +",
+                "consumer_products_coffee_maker_enum_type_bean_amount_triple_shot": "Dose tripla",
+                "consumer_products_coffee_maker_enum_type_bean_amount_triple_shot_plus": "Dose tripla +",
+                "consumer_products_coffee_maker_enum_type_bean_amount_very_mild": "Muito ligeiro",
+                "consumer_products_coffee_maker_enum_type_bean_amount_very_strong": "Muito forte",
+                "consumer_products_coffee_maker_enum_type_bean_amount_very_strong_plus": "Muito forte +"
+            }
+        },
+        "bean_container": {
+            "options": {
+                "consumer_products_coffee_maker_enum_type_bean_container_selection_left": "Esquerda",
+                "consumer_products_coffee_maker_enum_type_bean_container_selection_right": "Direita"
+            }
+        },
+        "cleaning_mode": {
+            "options": {
+                "consumer_products_cleaning_robot_enum_type_cleaning_mode_intelligent_mode": "Modo inteligente",
+                "consumer_products_cleaning_robot_enum_type_cleaning_mode_mop_after_vacuum": "Usar mopa depois de aspirar",
+                "consumer_products_cleaning_robot_enum_type_cleaning_mode_mop_only": "Apenas mopa",
+                "consumer_products_cleaning_robot_enum_type_cleaning_mode_vacuum_and_mop": "Aspira\u00e7\u00e3o e mopa",
+                "consumer_products_cleaning_robot_enum_type_cleaning_mode_vacuum_only": "Apenas aspira\u00e7\u00e3o",
+                "consumer_products_cleaning_robot_enum_type_cleaning_modes_power": "Ligar",
+                "consumer_products_cleaning_robot_enum_type_cleaning_modes_silent": "Silencioso",
+                "consumer_products_cleaning_robot_enum_type_cleaning_modes_standard": "Padr\u00e3o"
+            }
+        },
+        "coffee_milk_ratio": {
+            "options": {
+                "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_10_percent": "10%",
+                "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_20_percent": "20%",
+                "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_25_percent": "25%",
+                "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_30_percent": "30%",
+                "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_40_percent": "40%",
+                "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_50_percent": "50%",
+                "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_55_percent": "55%",
+                "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_60_percent": "60%",
+                "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_65_percent": "65%",
+                "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_67_percent": "67%",
+                "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_70_percent": "70%",
+                "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_75_percent": "75%",
+                "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_80_percent": "80%",
+                "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_85_percent": "85%",
+                "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_90_percent": "90%"
+            }
+        },
+        "coffee_temperature": {
+            "options": {
+                "consumer_products_coffee_maker_enum_type_coffee_temperature_88_c": "88\u00b0C",
+                "consumer_products_coffee_maker_enum_type_coffee_temperature_90_c": "90\u00b0C",
+                "consumer_products_coffee_maker_enum_type_coffee_temperature_92_c": "92\u00b0C",
+                "consumer_products_coffee_maker_enum_type_coffee_temperature_94_c": "94\u00b0C",
+                "consumer_products_coffee_maker_enum_type_coffee_temperature_95_c": "95\u00b0C",
+                "consumer_products_coffee_maker_enum_type_coffee_temperature_96_c": "96\u00b0C",
+                "consumer_products_coffee_maker_enum_type_coffee_temperature_98_c": ""
+            }
+        },
+        "drying_target": {
+            "options": {
+                "laundry_care_dryer_enum_type_drying_target_cupboard_dry": "Arm\u00e1rio seco",
+                "laundry_care_dryer_enum_type_drying_target_cupboard_dry_plus": "Arm\u00e1rio seco +",
+                "laundry_care_dryer_enum_type_drying_target_extra_dry": "Extra seco",
+                "laundry_care_dryer_enum_type_drying_target_gentle_dry": "Secagem suave",
+                "laundry_care_dryer_enum_type_drying_target_iron_dry": "Engomar a seco"
+            }
+        },
+        "fan_speed_mode": {
+            "options": {
+                "heating_ventilation_air_conditioning_air_conditioner_enum_type_fan_speed_mode_automatic": "Auto",
+                "heating_ventilation_air_conditioning_air_conditioner_enum_type_fan_speed_mode_manual": "Manual"
+            }
+        },
+        "flow_rate": {
+            "options": {
+                "consumer_products_coffee_maker_enum_type_flow_rate_intense": "Intenso",
+                "consumer_products_coffee_maker_enum_type_flow_rate_intense_plus": "Intenso +",
+                "consumer_products_coffee_maker_enum_type_flow_rate_normal": "Normal"
+            }
+        },
+        "hot_water_temperature": {
+            "options": {
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_122_f": "122\u00b0F",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_131_f": "131\u00b0F",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_140_f": "140\u00b0F",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_149_f": "149\u00b0F",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_158_f": "158\u00b0F",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_167_f": "167\u00b0F",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_176_f": "176\u00b0F",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_185_f": "185\u00b0F",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_194_f": "194\u00b0F",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_203_f": "203\u00b0F",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_50_c": "Eco 50\u00b0C",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_55_c": "55\u00b0C",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_60_c": "60\u00b0C",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_65_c": "65\u00b0C",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_70_c": "70\u00b0C",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_75_c": "75\u00b0C",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_80_c": "80\u00b0C",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_85_c": "85\u00b0C",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_90_c": "90\u00b0C",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_95_c": "95\u00b0C",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_97_c": "97\u00b0C",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_black_tea": "Ch\u00e1 preto",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_green_tea": "Ch\u00e1 verde",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_max": "M\u00e1x",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_white_tea": "Ch\u00e1 branco"
+            }
+        },
+        "intensive_level": {
+            "options": {
+                "cooking_hood_enum_type_intensive_stage_intensive_stage_1": "Fase intensiva 1",
+                "cooking_hood_enum_type_intensive_stage_intensive_stage_2": "Fase intensiva 2",
+                "cooking_hood_enum_type_intensive_stage_intensive_stage_off": "Fase intensiva desligada"
+            }
+        },
+        "programs": {
+            "options": {
+                "consumer_products_cleaning_robot_program_basic_go_home": "Ir para casa",
+                "consumer_products_cleaning_robot_program_cleaning_clean_all": "Limpar tudo",
+                "consumer_products_cleaning_robot_program_cleaning_clean_map": "Limpar mapa",
+                "consumer_products_coffee_maker_program_beverage_caffe_grande": "Caf\u00e9 grande",
+                "consumer_products_coffee_maker_program_beverage_caffe_latte": "Caf\u00e9 com leite",
+                "consumer_products_coffee_maker_program_beverage_cappuccino": "Cappuccino",
+                "consumer_products_coffee_maker_program_beverage_coffee": "Caf\u00e9",
+                "consumer_products_coffee_maker_program_beverage_coffee_pot": "Cafeteira",
+                "consumer_products_coffee_maker_program_beverage_espresso": "Expresso",
+                "consumer_products_coffee_maker_program_beverage_espresso_doppio": "Expresso duplo",
+                "consumer_products_coffee_maker_program_beverage_espresso_macchiato": "Expresso macchiato",
+                "consumer_products_coffee_maker_program_beverage_hot_water": "\u00c1gua quente",
+                "consumer_products_coffee_maker_program_beverage_latte_macchiato": "Latte macchiato",
+                "consumer_products_coffee_maker_program_beverage_milk_froth": "Leite espumado",
+                "consumer_products_coffee_maker_program_beverage_ristretto": "",
+                "consumer_products_coffee_maker_program_beverage_warm_milk": "Leite morno",
+                "consumer_products_coffee_maker_program_beverage_x_l_coffee": "Caf\u00e9 XL",
+                "consumer_products_coffee_maker_program_cleaning_modes_appliance_off_rinsing": "Aparelho parou de enxaguar",
+                "consumer_products_coffee_maker_program_cleaning_modes_appliance_on_rinsing": "Aparelho a enxaguar",
+                "consumer_products_coffee_maker_program_cleaning_modes_auto_clean": "Auto limpeza",
+                "consumer_products_coffee_maker_program_cleaning_modes_auto_descale": "Auto descalcifica\u00e7\u00e3o",
+                "consumer_products_coffee_maker_program_cleaning_modes_calc_n_clean": "",
+                "consumer_products_coffee_maker_program_cleaning_modes_clean": "Limpar",
+                "consumer_products_coffee_maker_program_cleaning_modes_clean_brewing_unit_manually": "Limpar manualmente a unidade de fermenta\u00e7\u00e3o",
+                "consumer_products_coffee_maker_program_cleaning_modes_clean_brewing_unit_manually_detailed": "Unidade de fermenta\u00e7\u00e3o limpa, com descri\u00e7\u00e3o detalhada do processo manual",
+                "consumer_products_coffee_maker_program_cleaning_modes_clean_outlet_manually": "Limpar a sa\u00edda manualmente",
+                "consumer_products_coffee_maker_program_cleaning_modes_descale": "Descalcificar",
+                "consumer_products_coffee_maker_program_cleaning_modes_frost_protection": "Prote\u00e7\u00e3o contra o gelo",
+                "consumer_products_coffee_maker_program_cleaning_modes_remove_water_filter": "Retirar o filtro de \u00e1gua",
+                "consumer_products_coffee_maker_program_cleaning_modes_replace_water_filter": "Substituir o filtro de \u00e1gua",
+                "consumer_products_coffee_maker_program_cleaning_modes_rinse_milk_system": "Sistema de enxaguamento do leite",
+                "consumer_products_coffee_maker_program_coffee_world_americano": "Americano",
+                "consumer_products_coffee_maker_program_coffee_world_black_eye": "",
+                "consumer_products_coffee_maker_program_coffee_world_cafe_au_lait": "Caf\u00e9 com leite",
+                "consumer_products_coffee_maker_program_coffee_world_cafe_con_leche": "Caf\u00e9 com leite",
+                "consumer_products_coffee_maker_program_coffee_world_cafe_cortado": "Caf\u00e9 cortado",
+                "consumer_products_coffee_maker_program_coffee_world_cold_brew": "Infus\u00e3o fria",
+                "consumer_products_coffee_maker_program_coffee_world_cold_brew_macchiato": "Macchiato infus\u00e3o fria",
+                "consumer_products_coffee_maker_program_coffee_world_cortado": "Cortado",
+                "consumer_products_coffee_maker_program_coffee_world_dead_eye": "",
+                "consumer_products_coffee_maker_program_coffee_world_doppio": "Duplo",
+                "consumer_products_coffee_maker_program_coffee_world_flat_white": "",
+                "consumer_products_coffee_maker_program_coffee_world_galao": "Gal\u00e3o",
+                "consumer_products_coffee_maker_program_coffee_world_garoto": "Garoto",
+                "consumer_products_coffee_maker_program_coffee_world_grosser_brauner": "",
+                "consumer_products_coffee_maker_program_coffee_world_kaapi": "",
+                "consumer_products_coffee_maker_program_coffee_world_kleiner_brauner": "",
+                "consumer_products_coffee_maker_program_coffee_world_koffie_verkeerd": "",
+                "consumer_products_coffee_maker_program_coffee_world_red_eye": "",
+                "consumer_products_coffee_maker_program_coffee_world_slow_brew": "Infus\u00e3o lenta",
+                "consumer_products_coffee_maker_program_coffee_world_verlaengerter": "",
+                "consumer_products_coffee_maker_program_coffee_world_verlaengerter_braun": "",
+                "consumer_products_coffee_maker_program_coffee_world_wiener_melange": "",
+                "consumer_products_coffee_maker_program_my_coffee_my_coffee_1": "O meu caf\u00e9 1",
+                "consumer_products_coffee_maker_program_my_coffee_my_coffee_2": "O meu caf\u00e9 2",
+                "consumer_products_coffee_maker_program_my_coffee_my_coffee_3": "O meu caf\u00e9 3",
+                "consumer_products_coffee_maker_program_my_coffee_my_coffee_4": "O meu caf\u00e9 4",
+                "consumer_products_coffee_maker_program_my_coffee_my_coffee_5": "O meu caf\u00e9 5",
+                "consumer_products_coffee_maker_program_my_coffee_my_coffee_6": "O meu caf\u00e9 6",
+                "consumer_products_coffee_maker_program_my_coffee_my_coffee_7": "O meu caf\u00e9 7",
+                "consumer_products_coffee_maker_program_my_coffee_my_coffee_8": "O meu caf\u00e9 8",
+                "cooking_common_program_hood_automatic": "Autom\u00e1tico",
+                "cooking_common_program_hood_delayed_shut_off": "Desligar diferido",
+                "cooking_common_program_hood_interval": "Intervalo",
+                "cooking_common_program_hood_venting": "Ventila\u00e7\u00e3o",
+                "cooking_hob_program_frying_sensor_mode": "Modo do sensor de fritura",
+                "cooking_hob_program_power_level_mode": "Modo de n\u00edvel de pot\u00eancia",
+                "cooking_hob_program_power_move_mode": "Modo Power Move",
+                "cooking_oven_program_cleaning_draining": "Drenagem",
+                "cooking_oven_program_cleaning_drying": "Secagem",
+                "cooking_oven_program_cleaning_ecolysis": "Ecolise",
+                "cooking_oven_program_cleaning_modes_auto_steam_calibration": "Calibra\u00e7\u00e3o autom\u00e1tica a vapor",
+                "cooking_oven_program_cleaning_pyrolysis": "Pir\u00f3lise",
+                "cooking_oven_program_dish_automatic_conv_steam_boneless_pork_neck_joint": "Peda\u00e7o de pesco\u00e7o de porco desossado",
+                "cooking_oven_program_dish_automatic_microwave_gefluegelteile_auftauen": "Descongelamento de aves",
+                "cooking_oven_program_dish_automatic_microwave_haehnchenteile": "Peda\u00e7os de frango",
+                "cooking_oven_program_dish_automatic_microwave_pommes_frites": "Batatas fritas",
+                "cooking_oven_program_dish_recommendation_conv_meat_probe_goose_breast": "Peito de ganso",
+                "cooking_oven_program_dish_recommendation_conv_steam_meat_probe_boneless_pork_neck_joint": "Peda\u00e7o de pesco\u00e7o de porco desossado",
+                "cooking_oven_program_dish_recommendation_conv_steam_meat_probe_turkey_breast": "Peito de peru",
+                "cooking_oven_program_dish_recommendation_conv_steam_part_cooked_bread_rolls_or_baguette": "P\u00e3ezinhos ou baguete parcialmente cozidos",
+                "cooking_oven_program_dish_recommendation_full_steam_broccoli": "Br\u00f3colos",
+                "cooking_oven_program_dish_subsequent_cooking": "Cozedura posterior",
+                "cooking_oven_program_heating_mode_2_d_hot_air": "Ar quente 2D",
+                "cooking_oven_program_heating_mode_3_d_hot_air": "Ar quente 3D",
+                "cooking_oven_program_heating_mode_air_fry": "Fritar a ar",
+                "cooking_oven_program_heating_mode_bottom_heating": "Aquecimento do fundo",
+                "cooking_oven_program_heating_mode_bread_baking": "Cozimento de p\u00e3o",
+                "cooking_oven_program_heating_mode_defrost": "Descongelar",
+                "cooking_oven_program_heating_mode_desiccation": "Desseca\u00e7\u00e3o",
+                "cooking_oven_program_heating_mode_dough_proving": "Fermenta\u00e7\u00e3o da massa",
+                "cooking_oven_program_heating_mode_frozen_heatup_special": "Aquecimento especial para produtos congelados",
+                "cooking_oven_program_heating_mode_full_surface_grill": "Superf\u00edcie totalmente grelhada",
+                "cooking_oven_program_heating_mode_grill_large_area": "Grelhador (grande \u00e1rea)",
+                "cooking_oven_program_heating_mode_grill_small_area": "Grelhador (pequena \u00e1rea)",
+                "cooking_oven_program_heating_mode_hot_air": "Ar quente",
+                "cooking_oven_program_heating_mode_hot_air_100_steam": "Ar quente + 100 RH",
+                "cooking_oven_program_heating_mode_hot_air_30_steam": "Ar quente + 30 RH",
+                "cooking_oven_program_heating_mode_hot_air_60_steam": "Ar quente + 60 RH",
+                "cooking_oven_program_heating_mode_hot_air_80_steam": "Ar quente + 80 RH",
+                "cooking_oven_program_heating_mode_hot_air_eco": "Ar quente eco",
+                "cooking_oven_program_heating_mode_hot_air_gentle": "Ar quente suave",
+                "cooking_oven_program_heating_mode_hot_air_grilling": "Grelhar com ar quente",
+                "cooking_oven_program_heating_mode_intensive_heat": "Aquecimento intensivo",
+                "cooking_oven_program_heating_mode_keep_warm": "Manter quente",
+                "cooking_oven_program_heating_mode_let_rest": "Deixar repousar",
+                "cooking_oven_program_heating_mode_pizza_setting": "Defini\u00e7\u00e3o para piza",
+                "cooking_oven_program_heating_mode_pre_heating": "Pr\u00e9 aquecimento",
+                "cooking_oven_program_heating_mode_preheat_ovenware": "Pr\u00e9-aquecer o forno",
+                "cooking_oven_program_heating_mode_proof": "Modo de fermenta\u00e7\u00e3o",
+                "cooking_oven_program_heating_mode_sabbath_programme": "Programa Sabbath",
+                "cooking_oven_program_heating_mode_slow_cook": "Cozedura lenta",
+                "cooking_oven_program_heating_mode_top_bottom_heating": "Aquecer fundo e topo",
+                "cooking_oven_program_heating_mode_top_bottom_heating_eco": "Aquecer fundo e topo eco",
+                "cooking_oven_program_heating_mode_warming_drawer": "Gaveta de aquecimento",
+                "cooking_oven_program_microwave_1000_watt": "1000 Watt",
+                "cooking_oven_program_microwave_180_watt": "180 Watt",
+                "cooking_oven_program_microwave_360_watt": "360 Watt",
+                "cooking_oven_program_microwave_450_watt": "450 Watt",
+                "cooking_oven_program_microwave_600_watt": "600 Watt",
+                "cooking_oven_program_microwave_900_watt": "900 Watt",
+                "cooking_oven_program_microwave_90_watt": "90 Watt",
+                "cooking_oven_program_microwave_max": "M\u00e1x",
+                "cooking_oven_program_steam_modes_dough_proving": "Fermenta\u00e7\u00e3o da massa",
+                "cooking_oven_program_steam_modes_reheat": "Reaquecer",
+                "cooking_oven_program_steam_modes_steam": "Modo de vapor",
+                "cooking_oven_program_subsequent_mode_continue_cooking": "Continuar a cozinhar",
+                "cooking_oven_program_subsequent_mode_keep_warm": "Manter quente",
+                "cooking_oven_program_subsequent_mode_leave_to_rest": "Deixar repousar",
+                "cooking_oven_program_subsequent_mode_microwave": "Micro-ondas",
+                "dishcare_dishwasher_program_auto_1": "Auto 1",
+                "dishcare_dishwasher_program_auto_2": "Auto 2",
+                "dishcare_dishwasher_program_auto_3": "Auto 3",
+                "dishcare_dishwasher_program_auto_half_load": "Meia carga auto",
+                "dishcare_dishwasher_program_eco_50": "Eco 50\u00b0C",
+                "dishcare_dishwasher_program_express_sparkle_65": "Brilho expresso 65\u00b0C",
+                "dishcare_dishwasher_program_glas_40": "Copos 40\u00b0C",
+                "dishcare_dishwasher_program_glass_care": "Cuidado de vidros",
+                "dishcare_dishwasher_program_glass_shine": "Vidro brilhante",
+                "dishcare_dishwasher_program_intensiv_45": "Intensivo 45\u00b0C",
+                "dishcare_dishwasher_program_intensiv_70": "Intensivo 70\u00b0C",
+                "dishcare_dishwasher_program_intensiv_power": "Pot\u00eancia intensiva",
+                "dishcare_dishwasher_program_intensive_fixed_zone": "Zona fixa intensiva",
+                "dishcare_dishwasher_program_kurz_60": "Velocidade 60\u00b0C",
+                "dishcare_dishwasher_program_learning_dishwasher": "Inteligente",
+                "dishcare_dishwasher_program_machine_care": "Cuidado da m\u00e1quina",
+                "dishcare_dishwasher_program_magic_daily": "Magia di\u00e1ria",
+                "dishcare_dishwasher_program_max_efficient": "M\u00e1xima efici\u00eancia",
+                "dishcare_dishwasher_program_maximum_cleaning": "Limpeza m\u00e1xima",
+                "dishcare_dishwasher_program_mixed_load": "Carga mista",
+                "dishcare_dishwasher_program_night_wash": "Lavagem noturna",
+                "dishcare_dishwasher_program_normal_45": "Normal 45\u00b0C",
+                "dishcare_dishwasher_program_normal_65": "Normal 65\u00b0C",
+                "dishcare_dishwasher_program_pre_rinse": "Pr\u00e9 enxaguamento",
+                "dishcare_dishwasher_program_quick_45": "R\u00e1pido 45\u00b0C",
+                "dishcare_dishwasher_program_quick_65": "R\u00e1pido 65\u00b0C",
+                "dishcare_dishwasher_program_quick_d": "R\u00e1pido d",
+                "dishcare_dishwasher_program_steam_fresh": "Vapor fresco",
+                "dishcare_dishwasher_program_super_60": "Super 60\u00b0C",
+                "heating_ventilation_air_conditioning_air_conditioner_program_active_clean": "Limpeza ativa",
+                "heating_ventilation_air_conditioning_air_conditioner_program_auto": "Auto",
+                "heating_ventilation_air_conditioning_air_conditioner_program_cool": "Arrefecer",
+                "heating_ventilation_air_conditioning_air_conditioner_program_dry": "Secar",
+                "heating_ventilation_air_conditioning_air_conditioner_program_fan": "Ventoinha",
+                "heating_ventilation_air_conditioning_air_conditioner_program_heat": "Aquecer",
+                "laundry_care_dryer_program_anti_shrink": "Anti encolhimento",
+                "laundry_care_dryer_program_bedlinens": "Roupa de cama",
+                "laundry_care_dryer_program_blankets": "Cobertores",
+                "laundry_care_dryer_program_business_shirts": "Camisas de fato",
+                "laundry_care_dryer_program_business_shirts_easy_iron": "Camisas formais - Engomar f\u00e1cil",
+                "laundry_care_dryer_program_cold_refresh_1_piece": "Refrescamento a frio - 1 pe\u00e7a",
+                "laundry_care_dryer_program_cold_refresh_5_piece": "Refrescamento a frio - 5 pe\u00e7as",
+                "laundry_care_dryer_program_cold_refresh_business": "Refrescamento a frio - Formal",
+                "laundry_care_dryer_program_cold_refresh_cold_refresh_cold_refresh": "Refrescamento a frio",
+                "laundry_care_dryer_program_connected_dry": "Conectado seco",
+                "laundry_care_dryer_program_cotton": "Algod\u00e3o",
+                "laundry_care_dryer_program_cotton_cotton_eco": "Algod\u00e3o eco",
+                "laundry_care_dryer_program_cotton_eco_4060": "Algod\u00e3o eco 40/60\u00b0C",
+                "laundry_care_dryer_program_delicates": "Delicadas",
+                "laundry_care_dryer_program_dessous": "Roupa interior",
+                "laundry_care_dryer_program_down_feathers": "Penugem",
+                "laundry_care_dryer_program_easy_care_easy_care": "Tratamento suave",
+                "laundry_care_dryer_program_hygiene": "Higiene",
+                "laundry_care_dryer_program_in_basket": "No cesto",
+                "laundry_care_dryer_program_in_basket_wool_basket": "Cesto de l\u00e3",
+                "laundry_care_dryer_program_jeans": "Jeans",
+                "laundry_care_dryer_program_maintenance_care_1_maintenance_care_1_quick_care": "Tratamento r\u00e1pido",
+                "laundry_care_dryer_program_maintenance_care_2_maintenance_care_2_depth_care": "Tratamento profundo",
+                "laundry_care_dryer_program_mix": "Mix",
+                "laundry_care_dryer_program_my_time_my_drying_time": "O meu tempo de secagem",
+                "laundry_care_dryer_program_outdoor": "Exterior",
+                "laundry_care_dryer_program_outdoor_sportswear": "Roupa de desporto",
+                "laundry_care_dryer_program_pillow": "Almofada",
+                "laundry_care_dryer_program_shirts_15": "Camisas 15\u00b0C",
+                "laundry_care_dryer_program_super_40": "Super 40\u00b0C",
+                "laundry_care_dryer_program_synthetic": "Sint\u00e9ticos",
+                "laundry_care_dryer_program_synthetic_refresh": "Refrescar sint\u00e9ticos",
+                "laundry_care_dryer_program_time_cold": "Frio (tempo vari\u00e1vel)",
+                "laundry_care_dryer_program_time_cold_air_fluff": "Ar fofo",
+                "laundry_care_dryer_program_time_cold_fix_time_cold_20": "Frio (20 min)",
+                "laundry_care_dryer_program_time_cold_fix_time_cold_30": "Frio (30 min)",
+                "laundry_care_dryer_program_time_cold_fix_time_cold_60": "Frio (60 min)",
+                "laundry_care_dryer_program_time_warm": "Morno (tempo vari\u00e1vel)",
+                "laundry_care_dryer_program_time_warm_fix_time_warm_30": "Morno (30 min)",
+                "laundry_care_dryer_program_time_warm_fix_time_warm_40": "Morno (40 min)",
+                "laundry_care_dryer_program_time_warm_fix_time_warm_60": "Morno (60 min)",
+                "laundry_care_dryer_program_towels": "Toalhas",
+                "laundry_care_dryer_program_wool_finish": "Acabamento em l\u00e3",
+                "laundry_care_washer_dryer_program_cotton": "Algod\u00e3o",
+                "laundry_care_washer_dryer_program_cotton_eco_4060": "Algod\u00e3o eco 40/60\u00b0C",
+                "laundry_care_washer_dryer_program_delicates_silk": "Seda delicada",
+                "laundry_care_washer_dryer_program_drum_clean_and_dry_drum_care": "Tratamento do tambor",
+                "laundry_care_washer_dryer_program_easy_care": "Cuidado f\u00e1cil",
+                "laundry_care_washer_dryer_program_mix": "Mix",
+                "laundry_care_washer_dryer_program_rinse": "Enxaguar",
+                "laundry_care_washer_dryer_program_sensitive": "Sens\u00edvel",
+                "laundry_care_washer_dryer_program_spin": "Centrifuga\u00e7\u00e3o",
+                "laundry_care_washer_dryer_program_wash_and_dry_60": "Lavar e secar (60 min)",
+                "laundry_care_washer_dryer_program_wash_and_dry_90": "Lavar e secar (90 min)",
+                "laundry_care_washer_dryer_program_wool": "L\u00e3",
+                "laundry_care_washer_program_auto_30": "Auto 30\u00b0C",
+                "laundry_care_washer_program_auto_40": "Auto 40\u00b0C",
+                "laundry_care_washer_program_auto_60": "Auto 60\u00b0C",
+                "laundry_care_washer_program_chiffon": "Chiffon",
+                "laundry_care_washer_program_cotton": "Algod\u00e3o",
+                "laundry_care_washer_program_cotton_colour": "Algod\u00e3o com cor",
+                "laundry_care_washer_program_cotton_cotton_eco": "Algod\u00e3o eco",
+                "laundry_care_washer_program_cotton_eco_4060": "Algod\u00e3o eco 40/60\u00b0C",
+                "laundry_care_washer_program_curtains": "Cortinados",
+                "laundry_care_washer_program_dark_wash": "Roupa escura",
+                "laundry_care_washer_program_delicates_silk": "Seda delicada",
+                "laundry_care_washer_program_dessous": "Roupa interior",
+                "laundry_care_washer_program_down_duvet_duvet": "Edred\u00e3o de penugem",
+                "laundry_care_washer_program_drum_clean": "Limpeza do tambor",
+                "laundry_care_washer_program_easy_care": "Cuidado f\u00e1cil",
+                "laundry_care_washer_program_hygiene_plus": "Higiene",
+                "laundry_care_washer_program_mix": "Mix",
+                "laundry_care_washer_program_mix_night_wash": "Mix de lavagem noturna",
+                "laundry_care_washer_program_monsoon": "Mon\u00e7\u00e3o",
+                "laundry_care_washer_program_my_time": "Meu hor\u00e1rio",
+                "laundry_care_washer_program_outdoor": "Exterior",
+                "laundry_care_washer_program_plush_toy": "Brinquedo de pel\u00facia",
+                "laundry_care_washer_program_power_speed_59": "Velocidade de pot\u00eancia <59 min",
+                "laundry_care_washer_program_rinse": "Enxaguar",
+                "laundry_care_washer_program_rinse_rinse_spin_drain": "Enxaguar, centrifugar, drenar",
+                "laundry_care_washer_program_sensitive": "Sens\u00edvel",
+                "laundry_care_washer_program_shirts_blouses": "Camisas/blusas",
+                "laundry_care_washer_program_spin_spin_drain": "Centrifugar/drenar",
+                "laundry_care_washer_program_sport_fitness": "Desporto/fitness",
+                "laundry_care_washer_program_sport_shoes": "Cal\u00e7ado desportivo",
+                "laundry_care_washer_program_steaming_steaming": "Vapor",
+                "laundry_care_washer_program_super_153045_super_15": "Super 15 min",
+                "laundry_care_washer_program_super_153045_super_1530": "Super 15/30 min",
+                "laundry_care_washer_program_super_153045_super_30": "Super 30 min",
+                "laundry_care_washer_program_towels": "Toalhas",
+                "laundry_care_washer_program_wash_and_dry_60": "Lavar e secar 60 minutos",
+                "laundry_care_washer_program_wash_and_dry_90": "Lavar e secar 90 minutos",
+                "laundry_care_washer_program_water_proof": "\u00c0 prova de \u00e1gua",
+                "laundry_care_washer_program_wool": "L\u00e3"
+            }
+        },
+        "rinse_plus": {
+            "options": {
+                "laundry_care_washer_enum_type_rinse_plus_off": "Desligado"
+            }
+        },
+        "spin_speed": {
+            "options": {
+                "laundry_care_washer_enum_type_spin_speed_off": "Desligado",
+                "laundry_care_washer_enum_type_spin_speed_r_p_m_1000": "",
+                "laundry_care_washer_enum_type_spin_speed_r_p_m_1200": "",
+                "laundry_care_washer_enum_type_spin_speed_r_p_m_1400": "",
+                "laundry_care_washer_enum_type_spin_speed_r_p_m_1600": "",
+                "laundry_care_washer_enum_type_spin_speed_r_p_m_400": "",
+                "laundry_care_washer_enum_type_spin_speed_r_p_m_600": "",
+                "laundry_care_washer_enum_type_spin_speed_r_p_m_700": "",
+                "laundry_care_washer_enum_type_spin_speed_r_p_m_800": "",
+                "laundry_care_washer_enum_type_spin_speed_r_p_m_900": "",
+                "laundry_care_washer_enum_type_spin_speed_ul_high": "Alto",
+                "laundry_care_washer_enum_type_spin_speed_ul_low": "Baixo",
+                "laundry_care_washer_enum_type_spin_speed_ul_medium": "M\u00e9dio",
+                "laundry_care_washer_enum_type_spin_speed_ul_off": "Desligado"
+            }
+        },
+        "stains": {
+            "options": {
+                "laundry_care_washer_enum_type_stains_off": "Desligado"
+            }
+        },
+        "suction_power": {
+            "options": {
+                "consumer_products_cleaning_robot_enum_type_suction_power_max": "M\u00e1x",
+                "consumer_products_cleaning_robot_enum_type_suction_power_silent": "Silencioso",
+                "consumer_products_cleaning_robot_enum_type_suction_power_standard": "Padr\u00e3o"
+            }
+        },
+        "vario_perfect": {
+            "options": {
+                "laundry_care_common_enum_type_vario_perfect_eco_perfect": "Eco perfeito",
+                "laundry_care_common_enum_type_vario_perfect_off": "Desligado",
+                "laundry_care_common_enum_type_vario_perfect_speed_perfect": "Velocidade perfeita"
+            }
+        },
+        "venting_level": {
+            "options": {
+                "cooking_hood_enum_type_stage_fan_off": "Ventoinha desligada",
+                "cooking_hood_enum_type_stage_fan_stage_01": "Fase 1 da ventoinha",
+                "cooking_hood_enum_type_stage_fan_stage_02": "Fase 2 da ventoinha",
+                "cooking_hood_enum_type_stage_fan_stage_03": "Fase 3 da ventoinha",
+                "cooking_hood_enum_type_stage_fan_stage_04": "Fase 4 da ventoinha",
+                "cooking_hood_enum_type_stage_fan_stage_05": "Fase 5 da ventoinha"
+            }
+        },
+        "warming_level": {
+            "options": {
+                "cooking_oven_enum_type_warming_level_high": "Alto",
+                "cooking_oven_enum_type_warming_level_low": "Baixo",
+                "cooking_oven_enum_type_warming_level_medium": "M\u00e9dio"
+            }
+        },
+        "washer_temperature": {
+            "options": {
+                "laundry_care_washer_enum_type_temperature_cold": "Frio",
+                "laundry_care_washer_enum_type_temperature_g_c_20": "Roupa a 20\u00b0C",
+                "laundry_care_washer_enum_type_temperature_g_c_30": "Roupa a 30\u00b0C",
+                "laundry_care_washer_enum_type_temperature_g_c_40": "Roupa a 40\u00b0C",
+                "laundry_care_washer_enum_type_temperature_g_c_50": "Roupa a 50\u00b0C",
+                "laundry_care_washer_enum_type_temperature_g_c_60": "Roupa a 60\u00b0C",
+                "laundry_care_washer_enum_type_temperature_g_c_70": "Roupa a 70\u00b0C",
+                "laundry_care_washer_enum_type_temperature_g_c_80": "Roupa a 80\u00b0C",
+                "laundry_care_washer_enum_type_temperature_g_c_90": "Roupa a 90\u00b0C",
+                "laundry_care_washer_enum_type_temperature_ul_cold": "Frio",
+                "laundry_care_washer_enum_type_temperature_ul_extra_hot": "Extra quente",
+                "laundry_care_washer_enum_type_temperature_ul_hot": "Quente",
+                "laundry_care_washer_enum_type_temperature_ul_warm": "Morno"
+            }
+        }
+    },
+    "services": {
+        "change_setting": {
+            "description": "Altera uma defini\u00e7\u00e3o.",
+            "fields": {
+                "device_id": {
+                    "description": "ID do dispositivo",
+                    "name": "ID do dispositivo"
+                },
+                "key": {
+                    "description": "Chave da configura\u00e7\u00e3o.",
+                    "name": "Chave"
+                },
+                "value": {
+                    "description": "Valor da defini\u00e7\u00e3o.",
+                    "name": "Valor"
+                }
+            },
+            "name": "Alterar a defini\u00e7\u00e3o"
+        },
+        "set_program_and_options": {
+            "description": "Inicia ou seleciona um programa com op\u00e7\u00f5es ou define as op\u00e7\u00f5es para o programa ativo ou selecionado.",
+            "fields": {
+                "affects_to": {
+                    "description": "Seleciona se o programa afetado pela a\u00e7\u00e3o deve ser o programa ativo ou o programa selecionado.",
+                    "name": "Afeta a"
+                },
+                "b_s_h_common_option_duration": {
+                    "description": "Define o tempo de execu\u00e7\u00e3o do programa. Depois disso, o aparelho \u00e9 parado.",
+                    "name": "Dura\u00e7\u00e3o"
+                },
+                "b_s_h_common_option_finish_in_relative": {
+                    "description": "Define quando o programa deve terminar em segundos.",
+                    "name": "Terminar em relativo"
+                },
+                "b_s_h_common_option_start_in_relative": {
+                    "description": "Define em quantas vezes o programa deve iniciar.",
+                    "name": "In\u00edcio em relativo"
+                },
+                "consumer_products_cleaning_robot_option_cleaning_mode": {
+                    "description": "Define o modo de limpeza preferido.",
+                    "name": "Modo de limpeza"
+                },
+                "consumer_products_cleaning_robot_option_reference_map_id": {
+                    "description": "Define o mapa de refer\u00eancia a ser utilizado.",
+                    "name": "ID do mapa de refer\u00eancia"
+                },
+                "consumer_products_cleaning_robot_option_suction_power": {
+                    "description": "Define a pot\u00eancia de suc\u00e7\u00e3o.",
+                    "name": "Pot\u00eancia de aspira\u00e7\u00e3o"
+                },
+                "consumer_products_coffee_maker_option_bean_amount": {
+                    "description": "Descreve a quantidade de gr\u00e3os de caf\u00e9 utilizados num programa de m\u00e1quina de caf\u00e9.",
+                    "name": "Quantidade de gr\u00e3o"
+                },
+                "consumer_products_coffee_maker_option_bean_container_selection": {
+                    "description": "Define o contentor de gr\u00e3os preferido.",
+                    "name": "Recipiente para gr\u00e3os"
+                },
+                "consumer_products_coffee_maker_option_coffee_milk_ratio": {
+                    "description": "Define a quantidade de leite.",
+                    "name": "R\u00e1cio caf\u00e9-leite"
+                },
+                "consumer_products_coffee_maker_option_coffee_temperature": {
+                    "description": "Descreve a temperatura do caf\u00e9 utilizada num programa de m\u00e1quina de caf\u00e9.",
+                    "name": "Temperatura do Caf\u00e9"
+                },
+                "consumer_products_coffee_maker_option_fill_quantity": {
+                    "description": "Descreve a quantidade de \u00e1gua (em ml) utilizada num programa de m\u00e1quina de caf\u00e9.",
+                    "name": "Quantidade de enchimento"
+                },
+                "consumer_products_coffee_maker_option_flow_rate": {
+                    "description": "Define o tempo de contacto entre a \u00e1gua e o caf\u00e9. A dura\u00e7\u00e3o estende-se \u00e0 intensidade do caf\u00e9.",
+                    "name": "Caudal"
+                },
+                "consumer_products_coffee_maker_option_hot_water_temperature": {
+                    "description": "Define a temperatura adequada para o tipo de ch\u00e1.",
+                    "name": "Temperatura da \u00e1gua quente"
+                },
+                "consumer_products_coffee_maker_option_multiple_beverages": {
+                    "description": "Define se a distribui\u00e7\u00e3o dupla est\u00e1 ativada.",
+                    "name": "V\u00e1rias bebidas"
+                },
+                "cooking_common_option_hood_intensive_level": {
+                    "description": "Define a configura\u00e7\u00e3o intensiva.",
+                    "name": "N\u00edvel intensivo"
+                },
+                "cooking_common_option_hood_venting_level": {
+                    "description": "Define a configura\u00e7\u00e3o necess\u00e1ria da ventoinha.",
+                    "name": "N\u00edvel de ventila\u00e7\u00e3o"
+                },
+                "cooking_oven_option_fast_pre_heat": {
+                    "description": "Define se o compartimento de cozedura \u00e9 aquecido rapidamente. Note que a temperatura de refer\u00eancia deve ser igual ou superior a 100\u00b0C ou 212\u00b0F. Caso contr\u00e1rio, a op\u00e7\u00e3o de pr\u00e9-aquecimento r\u00e1pido n\u00e3o \u00e9 ativada.",
+                    "name": "Pr\u00e9-aquecimento r\u00e1pido"
+                },
+                "cooking_oven_option_setpoint_temperature": {
+                    "description": "Define a temperatura alvo da cavidade, que ser\u00e1 mantida pela c\u00e2mara de cozimento.",
+                    "name": "Temperatura de refer\u00eancia"
+                },
+                "cooking_oven_option_warming_level": {
+                    "description": "Define o n\u00edvel da gaveta de aquecimento.",
+                    "name": "N\u00edvel de aquecimento"
+                },
+                "device_id": {
+                    "description": "ID do dispositivo",
+                    "name": "ID do dispositivo"
+                },
+                "dishcare_dishwasher_option_brilliance_dry": {
+                    "description": "Define se a sequ\u00eancia do programa \u00e9 optimizada com um ciclo de secagem especial para garantir mais brilho em copos e artigos de pl\u00e1stico.",
+                    "name": "Seco brilhante"
+                },
+                "dishcare_dishwasher_option_eco_dry": {
+                    "description": "Define se a porta \u00e9 aberta automaticamente para uma secagem mais eficiente e eficaz em termos energ\u00e9ticos.",
+                    "name": "Eco seco"
+                },
+                "dishcare_dishwasher_option_extra_dry": {
+                    "description": "Define se a secagem melhorada para copos e objetos de pl\u00e1stico est\u00e1 ativada.",
+                    "name": "Extra seco"
+                },
+                "dishcare_dishwasher_option_half_load": {
+                    "description": "Define se a limpeza econ\u00f3mica est\u00e1 ativada para cargas mais pequenas. Isto reduz o consumo de energia e de \u00e1gua e tamb\u00e9m poupa tempo. Os utens\u00edlios podem ser colocados nos cestos superior e inferior.",
+                    "name": "Meia carga"
+                },
+                "dishcare_dishwasher_option_hygiene_plus": {
+                    "description": "Define se a limpeza \u00e9 efetuada a uma temperatura mais elevada. Isto garante a m\u00e1xima limpeza higi\u00e9nica para uma utiliza\u00e7\u00e3o regular.",
+                    "name": "Higiene +"
+                },
+                "dishcare_dishwasher_option_intensiv_zone": {
+                    "description": "Define se a limpeza \u00e9 efetuada com maior press\u00e3o de pulveriza\u00e7\u00e3o no cesto inferior para tachos e panelas muito sujos.",
+                    "name": "Zona intensiva"
+                },
+                "dishcare_dishwasher_option_silence_on_demand": {
+                    "description": "Define se o modo extra-silencioso \u00e9 ativado durante um per\u00edodo de tempo selecionado.",
+                    "name": "Sil\u00eancio a pedido"
+                },
+                "dishcare_dishwasher_option_vario_speed_plus": {
+                    "description": "Define se o tempo de execu\u00e7\u00e3o do programa \u00e9 reduzido at\u00e9 66% com a limpeza e secagem \u00f3ptimas habituais.",
+                    "name": "Vario speed +"
+                },
+                "dishcare_dishwasher_option_zeolite_dry": {
+                    "description": "Define se a sequ\u00eancia do programa \u00e9 optimizada com um ciclo de secagem especial que assegura uma secagem melhorada para copos, pratos e artigos de pl\u00e1stico.",
+                    "name": "Ze\u00f3lito seco"
+                },
+                "heating_ventilation_air_conditioning_air_conditioner_option_fan_speed_mode": {
+                    "description": "Defini\u00e7\u00e3o para ajustar o modo de velocidade da ventoinha para Manual ou Auto.",
+                    "name": "Modo de velocidade da ventoinha"
+                },
+                "heating_ventilation_air_conditioning_air_conditioner_option_fan_speed_percentage": {
+                    "description": "Defini\u00e7\u00e3o para ajustar o n\u00edvel de ventila\u00e7\u00e3o do ar condicionado como uma percentagem.",
+                    "name": "Percentagem da velocidade da ventoinha"
+                },
+                "heating_ventilation_air_conditioning_air_conditioner_option_setpoint_temperature": {
+                    "description": "Define a temperatura pretendida, que ser\u00e1 mantida pelo ar condicionado.",
+                    "name": "Temperatura de refer\u00eancia"
+                },
+                "laundry_care_common_option_silent_mode": {
+                    "description": "Define se o modo silencioso est\u00e1 ativado.",
+                    "name": "Modo silencioso"
+                },
+                "laundry_care_common_option_vario_perfect": {
+                    "description": "Define se um ciclo poupa energia (Eco Perfect) ou tempo (Speed Perfect).",
+                    "name": "Vario perfeito"
+                },
+                "laundry_care_dryer_option_drying_target": {
+                    "description": "Descreve o objetivo de secagem para um programa de secagem.",
+                    "name": "Objetivo de secagem"
+                },
+                "laundry_care_washer_option_i_dos_1_active": {
+                    "description": "Define se a alimenta\u00e7\u00e3o de detergente est\u00e1 ativada / desativada. (Conte\u00fado i-Dos 1)",
+                    "name": "i-Dos 1 Ativo"
+                },
+                "laundry_care_washer_option_i_dos_2_active": {
+                    "description": "Define se a alimenta\u00e7\u00e3o de detergente est\u00e1 ativada / desativada. (Conte\u00fado i-Dos 2)",
+                    "name": "i-Dos 2 Ativo"
+                },
+                "laundry_care_washer_option_intensive_plus": {
+                    "description": "Define se a lavagem intensiva \u00e9 ativada para roupa muito suja.",
+                    "name": "Intensivo +"
+                },
+                "laundry_care_washer_option_less_ironing": {
+                    "description": "Define se a roupa \u00e9 tratada com cuidado para reduzir os vincos e facilitar a passagem a ferro.",
+                    "name": "Engomar menos"
+                },
+                "laundry_care_washer_option_mini_load": {
+                    "description": "Define se a op\u00e7\u00e3o de mini carga est\u00e1 ativada.",
+                    "name": "Mini carga"
+                },
+                "laundry_care_washer_option_prewash": {
+                    "description": "Define se um ciclo de pr\u00e9-lavagem adicional \u00e9 adicionado ao programa.",
+                    "name": "Pr\u00e9-lavagem"
+                },
+                "laundry_care_washer_option_rinse_hold": {
+                    "description": "Define se a op\u00e7\u00e3o de reten\u00e7\u00e3o de enxaguamento est\u00e1 ativada.",
+                    "name": "Reten\u00e7\u00e3o do enxaguamento"
+                },
+                "laundry_care_washer_option_rinse_plus": {
+                    "description": "Define se um ciclo de enxaguamento adicional \u00e9 adicionado ao programa.",
+                    "name": "Enxaguamento extra"
+                },
+                "laundry_care_washer_option_soak": {
+                    "description": "Define se a imers\u00e3o est\u00e1 ativada.",
+                    "name": "Imers\u00e3o"
+                },
+                "laundry_care_washer_option_spin_speed": {
+                    "description": "Define a velocidade de centrifuga\u00e7\u00e3o de um programa da m\u00e1quina de lavar.",
+                    "name": "Velocidade de centrifuga\u00e7\u00e3o"
+                },
+                "laundry_care_washer_option_stains": {
+                    "description": "Define o tipo de n\u00f3doas a serem tratadas.",
+                    "name": "Mancha autom\u00e1tica"
+                },
+                "laundry_care_washer_option_temperature": {
+                    "description": "Define a temperatura do programa de lavagem.",
+                    "name": "Temperatura"
+                },
+                "laundry_care_washer_option_water_plus": {
+                    "description": "Define se a op\u00e7\u00e3o \"\u00e1gua mais\" est\u00e1 ativada.",
+                    "name": "\u00c1gua +"
+                },
+                "program": {
+                    "description": "Programa a selecionar",
+                    "name": "Programa"
+                }
+            },
+            "name": "Definir programa e op\u00e7\u00f5es",
+            "sections": {
+                "air_conditioner_options": {
+                    "description": "Regula\u00e7\u00f5es espec\u00edficas para aparelhos de ar condicionado.",
+                    "name": "Op\u00e7\u00f5es de ar condicionado"
+                },
+                "cleaning_robot_options": {
+                    "description": "Op\u00e7\u00f5es para robots de limpeza.",
+                    "name": "Op\u00e7\u00f5es de robots de limpeza"
+                },
+                "coffee_maker_options": {
+                    "description": "Op\u00e7\u00f5es para m\u00e1quinas de caf\u00e9.",
+                    "name": "Op\u00e7\u00f5es de m\u00e1quina de caf\u00e9"
+                },
+                "dish_washer_options": {
+                    "description": "Op\u00e7\u00f5es para m\u00e1quinas de lavar loi\u00e7a.",
+                    "name": "Op\u00e7\u00f5es para a m\u00e1quina de lavar loi\u00e7a"
+                },
+                "dryer_options": {
+                    "description": "Op\u00e7\u00f5es para secadoras (e m\u00e1quinas de lavar e secar).",
+                    "name": "Op\u00e7\u00f5es da secadora"
+                },
+                "hood_options": {
+                    "description": "Op\u00e7\u00f5es para exaustores",
+                    "name": "Op\u00e7\u00f5es de exaustor"
+                },
+                "oven_options": {
+                    "description": "Op\u00e7\u00f5es para fornos.",
+                    "name": "Op\u00e7\u00f5es de forno"
+                },
+                "warming_drawer_options": {
+                    "description": "Op\u00e7\u00f5es para gavetas de aquecimento.",
+                    "name": "Op\u00e7\u00f5es de gaveta de aquecimento"
+                },
+                "washer_options": {
+                    "description": "Op\u00e7\u00f5es para m\u00e1quinas de lavar roupa (e m\u00e1quinas de lavar e secar).",
+                    "name": "Op\u00e7\u00f5es de m\u00e1quina de lavar"
+                }
+            }
+        },
+        "start_selected_program": {
+            "description": "Inicia o programa j\u00e1 selecionado. Pode atualizar as op\u00e7\u00f5es s\u00f3 de in\u00edcio para iniciar o programa com elas ou modific\u00e1-las num programa que j\u00e1 esteja ativo com um in\u00edcio diferido.",
+            "fields": {
+                "b_s_h_common_option_finish_in_relative": {
+                    "description": "Define quando o programa deve terminar em segundos.",
+                    "name": "Terminar em relativo"
+                },
+                "b_s_h_common_option_start_in_relative": {
+                    "description": "Define em quantas vezes o programa deve iniciar.",
+                    "name": "In\u00edcio em relativo"
+                },
+                "device_id": {
+                    "description": "ID do dispositivo",
+                    "name": "ID do dispositivo"
+                }
+            },
+            "name": "Iniciar o programa selecionado"
+        }
+    }
+}

@@ -1,0 +1,121 @@
+{
+    "common": {
+        "data_description_password": "Lozinka za va\u0161 Schlage nalog.",
+        "data_description_username": "E-mail adresa za va\u0161 Schlage nalog."
+    },
+    "config": {
+        "abort": {
+            "already_configured": "Ure\u0111aj je ve\u0107 pode\u0161en",
+            "wrong_account": "Pristupni podaci se ne podudaraju sa ovim Schlage nalogom."
+        },
+        "error": {
+            "invalid_auth": "Neva\u017ee\u0107i podaci za prijavu",
+            "unknown": "Neo\u010dekivana gre\u0161ka"
+        },
+        "step": {
+            "reauth_confirm": {
+                "data": {
+                    "password": "Lozinka"
+                },
+                "data_description": {
+                    "password": "Lozinka za va\u0161 Schlage nalog."
+                },
+                "description": "Schlage integracija mora ponovo da prijavi va\u0161 nalog",
+                "title": "Prijava je istekla za {name}"
+            },
+            "user": {
+                "data": {
+                    "password": "Lozinka",
+                    "username": "Korisni\u010dko ime"
+                },
+                "data_description": {
+                    "password": "Lozinka za va\u0161 Schlage nalog.",
+                    "username": "E-mail adresa za va\u0161 Schlage nalog."
+                }
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "keypad_disabled": {
+                "name": "Tastatura je onemogu\u0107ena"
+            }
+        },
+        "select": {
+            "auto_lock_time": {
+                "name": "Vreme automatskog zaklju\u010davanja",
+                "state": {
+                    "0": "Onemogu\u0107eno",
+                    "120": "2 minuta",
+                    "15": "15 sekundi",
+                    "240": "4 minuta",
+                    "30": "30 sekundi",
+                    "300": "5 minuta",
+                    "360": "6 minuta",
+                    "5": "5 sekundi",
+                    "60": "1 minut",
+                    "600": "10 minuta"
+                }
+            }
+        },
+        "switch": {
+            "beeper": {
+                "name": "Zvu\u010dni signal tastera"
+            },
+            "lock_and_leave": {
+                "name": "Zaklju\u010davanje jednim dodirom"
+            }
+        }
+    },
+    "exceptions": {
+        "schlage_add_code_failed": {
+            "message": "Dodavanje PIN koda na bravu nije uspelo."
+        },
+        "schlage_code_exists": {
+            "message": "PIN kod sa ovom vredno\u0161\u0107u ve\u0107 postoji na bravi."
+        },
+        "schlage_delete_code_failed": {
+            "message": "Brisanje PIN koda sa brave nije uspelo."
+        },
+        "schlage_name_exists": {
+            "message": "PIN kod sa imenom \u201e{name}\u201c ve\u0107 postoji na bravi."
+        },
+        "schlage_refresh_failed": {
+            "message": "Nije uspelo osve\u017eavanje Schlage podataka."
+        }
+    },
+    "services": {
+        "add_code": {
+            "description": "Dodaje PIN kod na bravu.",
+            "fields": {
+                "code": {
+                    "description": "PIN kod koji se dodaje. Mora biti jedinstven za ovu bravu i imati izme\u0111u 4 i 8 cifara.",
+                    "name": "PIN kod"
+                },
+                "name": {
+                    "description": "Naziv PIN koda. Mora biti jedinstven za ovu bravu (velika i mala slova se ne razlikuju).",
+                    "name": "Naziv PIN koda"
+                },
+                "notify_on_use": {
+                    "description": "Da li treba poslati izvornu Schlage notifikaciju kada se koristi ovaj PIN.",
+                    "name": "Obavesti kada se koristi PIN"
+                }
+            },
+            "name": "Dodajte PIN kod"
+        },
+        "delete_code": {
+            "description": "Bri\u0161e PIN kod sa brave.",
+            "fields": {
+                "name": {
+                    "description": "Naziv PIN koda za brisanje.",
+                    "name": "Naziv PIN koda"
+                }
+            },
+            "name": "Obri\u0161ite PIN kod"
+        },
+        "get_codes": {
+            "description": "Preuzima sve PIN kodove sa brave.",
+            "name": "Preuzmite PIN kodove"
+        }
+    }
+}

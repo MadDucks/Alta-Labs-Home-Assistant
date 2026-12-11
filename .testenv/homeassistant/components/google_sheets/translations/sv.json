@@ -1,0 +1,84 @@
+{
+    "application_credentials": {
+        "description": "F\u00f6lj [instruktionerna]({more_info_url}) f\u00f6r [OAuth-samtyckessk\u00e4rmen]({oauth_consent_url}) f\u00f6r att ge Home Assistant \u00e5tkomst till dina Google Kalkylark. Du m\u00e5ste ocks\u00e5 skapa applikationsuppgifter kopplade till ditt konto:\n 1. G\u00e5 till [Inloggningsuppgifter]({oauth_creds_url}) och v\u00e4lj **Skapa inloggningsuppgifter**.\n 1. V\u00e4lj **OAuth-klient-ID** i rullgardinsmenyn.\n 1. V\u00e4lj **Webbapplikation** f\u00f6r applikationstyp."
+    },
+    "config": {
+        "abort": {
+            "already_configured": "Kontot \u00e4r redan konfigurerat",
+            "create_spreadsheet_failure": "Fel vid skapande av kalkylark, se fellogg f\u00f6r mer information",
+            "missing_configuration": "Komponenten har inte konfigurerats. F\u00f6lj dokumentationen.",
+            "open_spreadsheet_failure": "Fel vid \u00f6ppning av kalkylark, se fellogg f\u00f6r detaljer"
+        },
+        "create_entry": {
+            "default": "Framg\u00e5ngsrikt autentiserat och kalkylark skapat p\u00e5: {url}"
+        },
+        "step": {
+            "auth": {
+                "title": "L\u00e4nka Google-konto"
+            },
+            "pick_implementation": {
+                "data": {
+                    "implementation": "Autentiseringsuppgifter f\u00f6r applikation"
+                },
+                "data_description": {
+                    "implementation": "Uppgifterna du vill anv\u00e4nda f\u00f6r autentisering."
+                },
+                "title": "V\u00e4lj autentiseringsmetod"
+            },
+            "reauth_confirm": {
+                "description": "Google Sheets-integrationen m\u00e5ste autentisera ditt konto p\u00e5 nytt",
+                "title": "Autentiseringen har upph\u00f6rt att g\u00e4lla f\u00f6r {name}"
+            }
+        }
+    },
+    "exceptions": {
+        "append_failed": {
+            "message": "Det gick inte att skriva data till Google Sheets-dokumentet"
+        },
+        "get_failed": {
+            "message": "Det gick inte att h\u00e4mta data fr\u00e5n Google Sheets-dokumentet"
+        }
+    },
+    "services": {
+        "append_sheet": {
+            "description": "L\u00e4gger till data till ett kalkylark i Google Sheets.",
+            "fields": {
+                "add_created_column": {
+                    "description": "L\u00e4gg till en \"skapad\"-kolumn med aktuellt datum och tid till de tillagda uppgifterna.",
+                    "name": "L\u00e4gg till skapad kolumn"
+                },
+                "config_entry": {
+                    "description": "Det kalkylark som data ska l\u00e4ggas till i.",
+                    "name": "Kalkylark"
+                },
+                "data": {
+                    "description": "Data som ska l\u00e4ggas till i kalkylarket. Detta placerar v\u00e4rdena p\u00e5 en ny rad under den matchande kolumnen (nyckeln). Varje ny nyckel placeras \u00f6verst i en ny kolumn.",
+                    "name": "Data"
+                },
+                "worksheet": {
+                    "description": "Namn p\u00e5 kalkylarket. Standard \u00e4r det f\u00f6rsta i dokumentet.",
+                    "name": "Kalkylark"
+                }
+            },
+            "name": "L\u00e4gg till data i ett Google-kalkylark"
+        },
+        "get_sheet": {
+            "description": "H\u00e4mtar data fr\u00e5n ett kalkylark i Google Sheets.",
+            "fields": {
+                "config_entry": {
+                    "description": "Det kalkylark att h\u00e4mta data fr\u00e5n.",
+                    "name": "Kalkylark"
+                },
+                "rows": {
+                    "description": "Maximalt antal rader fr\u00e5n slutet av kalkylarket som ska returneras.",
+                    "name": "Rader"
+                },
+                "worksheet": {
+                    "description": "Namn p\u00e5 kalkylarket. Standard \u00e4r det f\u00f6rsta i dokumentet.",
+                    "name": "Kalkylark"
+                }
+            },
+            "name": "H\u00e4mta data fr\u00e5n ett Google-kalkylark"
+        }
+    }
+}

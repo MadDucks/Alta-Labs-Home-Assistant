@@ -1,0 +1,230 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Konto ist bereits konfiguriert",
+            "cannot_connect": "Verbindung fehlgeschlagen",
+            "missing_configuration": "Die Komponente ist nicht konfiguriert. Bitte der Dokumentation folgen.",
+            "no_gateways": "F\u00fcr dein Konto wurden keine Gateways gefunden.",
+            "reauth_wrong_account": "Du kannst diesen Eintrag nur mit demselben Overkiz Konto und Hub erneut authentifizieren",
+            "reconfigure_wrong_account": "Dieser Eintrag kann nur mit demselben Overkiz-Konto und -Hub neu konfiguriert werden."
+        },
+        "error": {
+            "application_not_allowed": "Auf deine Konfiguration kann \u00fcber diese Anwendung nicht zugegriffen werden.",
+            "cannot_connect": "Verbindung fehlgeschlagen",
+            "certificate_verify_failed": "Es kann keine Verbindung zum Host hergestellt werden, die Zertifikats\u00fcberpr\u00fcfung ist fehlgeschlagen.",
+            "developer_mode_disabled": "Entwicklermodus deaktiviert. Aktiviere zun\u00e4chst den Entwicklermodus deiner Somfy TaHoma-Box.",
+            "invalid_auth": "Ung\u00fcltige Authentifizierung",
+            "no_such_token": "F\u00fcr dieses Gateway kann kein Token erstellt werden. Bitte pr\u00fcfe, ob das Konto mit diesem Gateway verkn\u00fcpft ist.",
+            "server_in_maintenance": "Server ist wegen Wartungsarbeiten au\u00dfer Betrieb",
+            "too_many_attempts": "Zu viele Versuche mit einem ung\u00fcltigen Token, vor\u00fcbergehend gesperrt",
+            "too_many_requests": "Zu viele Anfragen, versuche es sp\u00e4ter erneut.",
+            "unknown": "Unerwarteter Fehler",
+            "unsupported_hardware": "Deine {unsupported_device}-Hardware verwendet nicht die Overkiz-Plattform und kann von dieser Integration nicht unterst\u00fctzt werden."
+        },
+        "flow_title": "Gateway: {gateway_id}",
+        "step": {
+            "cloud": {
+                "data": {
+                    "password": "Passwort",
+                    "username": "Benutzername"
+                },
+                "data_description": {
+                    "password": "Das Passwort deines Cloud-Kontos (App).",
+                    "username": "Der Benutzername deines Cloud-Kontos (App)."
+                },
+                "description": "Gib deine Anmeldedaten ein."
+            },
+            "local": {
+                "data": {
+                    "host": "Host",
+                    "token": "API-Token",
+                    "verify_ssl": "SSL-Zertifikat \u00fcberpr\u00fcfen"
+                },
+                "data_description": {
+                    "host": "Der Hostname oder die IP-Adresse deines Overkiz-Hubs.",
+                    "token": "Von der App generiertes Token, das zur Steuerung deines Ger\u00e4ts verwendet wird.",
+                    "verify_ssl": "Das SSL-Zertifikat \u00fcberpr\u00fcfen. W\u00e4hle diese Option nur aus, wenn die Verbindung \u00fcber den Hostnamen hergestellt wird."
+                },
+                "description": "F\u00fcr eine lokale Verbindung ben\u00f6tigst du ein [kompatibles Gateway]({local_api_docs} und ein API-Token. Wie du das Token generierst, h\u00e4ngt von deinem Gateway ab; siehe die [Overkiz-Dokumentation]({token_docs}) f\u00fcr Anweisungen.\n\nGib anschlie\u00dfend das generierte Token unten ein und stelle den Host auf deine Gateway-PIN oder die IP-Adresse deines Gateways ein."
+            },
+            "local_or_cloud": {
+                "data": {
+                    "api_type": "API-Typ"
+                },
+                "data_description": {
+                    "api_type": "Die lokale API ist nur auf [bestimmten Gateways]({local_api_docs}) verf\u00fcgbar. Klimager\u00e4te und Szenarien sind \u00fcber die lokale API **nicht** verf\u00fcgbar."
+                },
+                "description": "W\u00e4hle aus, wie du eine Verbindung zu deinem Gateway herstellen m\u00f6chtest."
+            },
+            "pick_implementation": {
+                "title": "Authentifizierungsmethode w\u00e4hlen"
+            },
+            "select_gateway": {
+                "data": {
+                    "gateway_id": "Gateway"
+                },
+                "data_description": {
+                    "gateway_id": "W\u00e4hle das Gateway aus, das du hinzuf\u00fcgen m\u00f6chtest."
+                },
+                "description": "W\u00e4hle das Gateway aus, das du mit Home Assistant steuern m\u00f6chtest."
+            },
+            "user": {
+                "data": {
+                    "hub": "Server"
+                },
+                "data_description": {
+                    "hub": "W\u00e4hle die mobile App aus, die du zur Steuerung deiner Ger\u00e4te verwendest."
+                },
+                "description": "W\u00e4hle deinen Server aus. Die Overkiz-Plattform wird von verschiedenen Anbietern wie Somfy (Connexoon / TaHoma), Hitachi (Hi Kumo) und Atlantic (Cozytouch) genutzt."
+            }
+        }
+    },
+    "entity": {
+        "climate": {
+            "overkiz": {
+                "state_attributes": {
+                    "fan_mode": {
+                        "state": {
+                            "away": "Abwesend",
+                            "bypass_boost": "Bypass-Boost",
+                            "home_boost": "Home-Boost",
+                            "kitchen_boost": "K\u00fcchen-Boost"
+                        }
+                    },
+                    "preset_mode": {
+                        "state": {
+                            "auto": "Auto",
+                            "comfort-1": "Komfort -1 \u00b0C",
+                            "comfort-2": "Komfort -2 \u00b0C",
+                            "drying": "Trocknen",
+                            "external": "Extern",
+                            "freeze": "K\u00fchlen",
+                            "frost_protection": "Frostschutz",
+                            "manual": "Manuell",
+                            "night": "Nacht",
+                            "prog": "Prog"
+                        }
+                    }
+                }
+            }
+        },
+        "select": {
+            "memorized_simple_volume": {
+                "state": {
+                    "highest": "H\u00f6chste",
+                    "standard": "Standard"
+                }
+            },
+            "open_closed_partial": {
+                "state": {
+                    "closed": "Geschlossen",
+                    "open": "Ge\u00f6ffnet",
+                    "partial": "Teilweise"
+                }
+            },
+            "open_closed_pedestrian": {
+                "state": {
+                    "closed": "Geschlossen",
+                    "open": "Ge\u00f6ffnet",
+                    "pedestrian": "Fu\u00dfg\u00e4nger"
+                }
+            },
+            "operating_mode": {
+                "state": {
+                    "cooling": "K\u00fchlbetrieb",
+                    "heating": "Heizbetrieb"
+                }
+            }
+        },
+        "sensor": {
+            "battery": {
+                "state": {
+                    "absence": "Fehlend",
+                    "critical": "Kritisch",
+                    "full": "Voll",
+                    "good": "Gut",
+                    "low": "Niedrig",
+                    "medium": "Mittel",
+                    "normal": "Normal",
+                    "verylow": "Sehr niedrig"
+                }
+            },
+            "discrete_rssi_level": {
+                "state": {
+                    "good": "Gut",
+                    "low": "Niedrig",
+                    "normal": "Normal",
+                    "verylow": "Sehr niedrig"
+                }
+            },
+            "priority_lock_originator": {
+                "state": {
+                    "external_gateway": "Externes Gateway",
+                    "local_user": "Lokaler Benutzer",
+                    "lsc": "LSC",
+                    "myself": "Ich selbst",
+                    "rain": "Regen",
+                    "saac": "SAAC",
+                    "security": "Sicherheit",
+                    "sfc": "SFC",
+                    "temperature": "Temperatur",
+                    "timer": "Timer",
+                    "ups": "USV",
+                    "user": "Benutzer",
+                    "wind": "Wind"
+                }
+            },
+            "sensor_defect": {
+                "state": {
+                    "dead": "Nicht erreichbar",
+                    "low_battery": "Niedriger Batteriestatus",
+                    "maintenance_required": "Wartung erforderlich",
+                    "no_defect": "Kein Fehler"
+                }
+            },
+            "sensor_room": {
+                "state": {
+                    "clean": "Sauber",
+                    "dirty": "Schmutzig"
+                }
+            },
+            "three_way_handle_direction": {
+                "state": {
+                    "closed": "Geschlossen",
+                    "open": "Ge\u00f6ffnet",
+                    "tilt": "Gekippt"
+                }
+            }
+        },
+        "water_heater": {
+            "overkiz": {
+                "state": {
+                    "auto": "Auto",
+                    "manual": "Manuell",
+                    "performance": "Boost"
+                }
+            }
+        }
+    },
+    "exceptions": {
+        "unsupported_set_position_and_tilt": {
+            "message": "Dieses Ger\u00e4t unterst\u00fctzt keine gleichzeitige Einstellung von Position und Kippstellung."
+        }
+    },
+    "services": {
+        "set_cover_position_and_tilt": {
+            "description": "Bewegt die Abdeckung und ihre Kippstellung gleichzeitig in die Sollposition und verhindert so, dass der Motor zwischen den Bewegungen anh\u00e4lt.",
+            "fields": {
+                "position": {
+                    "description": "Sollwert f\u00fcr die vertikale Position. 0 bedeutet geschlossen, 100 bedeutet vollst\u00e4ndig ge\u00f6ffnet.",
+                    "name": "Position"
+                },
+                "tilt_position": {
+                    "description": "Sollwert f\u00fcr die Kippstellung. 0 bedeutet geschlossen, 100 bedeutet vollst\u00e4ndig ge\u00f6ffnet.",
+                    "name": "Kippstellung"
+                }
+            },
+            "name": "Position und Kippstellung einer Abdeckung einstellen"
+        }
+    }
+}

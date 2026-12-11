@@ -1,0 +1,165 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Hesap zaten yap\u0131land\u0131r\u0131lm\u0131\u015f",
+            "api_rate_limit_reached": "Tado API kullan\u0131m limiti a\u015f\u0131ld\u0131. L\u00fctfen bekleyin ve daha sonra tekrar deneyin.",
+            "cannot_connect": "Ba\u011flanma hatas\u0131",
+            "could_not_authenticate": "Tado ile kimlik do\u011frulama ba\u015far\u0131s\u0131z oldu.",
+            "no_homes": "Bu Tado hesab\u0131na ba\u011fl\u0131 ev bulunmamaktad\u0131r."
+        },
+        "progress": {
+            "wait_for_device": "Kimlik do\u011frulamas\u0131 i\u00e7in a\u015fa\u011f\u0131daki URL'yi a\u00e7\u0131n ve Tado'ya giri\u015f yap\u0131n:\n{url}\nKod otomatik olarak \n, entegrasyonu yetkilendirmek i\u00e7in \n kodu yap\u0131\u015ft\u0131r\u0131n: \n ``{code}``` \n \n \n Giri\u015f denemesi be\u015f dakika sonra zaman a\u015f\u0131m\u0131na u\u011frayacakt\u0131r."
+        },
+        "step": {
+            "homekit": {
+                "description": "Cihaz\u0131n\u0131z ke\u015ffedildi ve Tado ile kimlik do\u011frulamas\u0131 yap\u0131lmas\u0131 gerekiyor. Kimlik do\u011frulama i\u015flemini ba\u015flatmak i\u00e7in `G\u00f6nder`e bas\u0131n.",
+                "title": "Tado ile kimlik do\u011frulamas\u0131 yap\u0131n"
+            },
+            "reauth_confirm": {
+                "description": "Tado ile yeniden kimlik do\u011frulamas\u0131 yapman\u0131z gerekiyor. Kimlik do\u011frulama i\u015flemini ba\u015flatmak i\u00e7in `G\u00f6nder` d\u00fc\u011fmesine bas\u0131n.",
+                "title": "Tado ile kimlik do\u011frulamas\u0131 yap\u0131n"
+            },
+            "timeout": {
+                "description": "Kimlik do\u011frulama i\u015flemi zaman a\u015f\u0131m\u0131na u\u011frad\u0131. L\u00fctfen tekrar deneyin."
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "connection_state": {
+                "name": "Ba\u011flant\u0131 durumu"
+            },
+            "early_start": {
+                "name": "Erken ba\u015flang\u0131\u00e7"
+            },
+            "overlay": {
+                "name": "Kaplama"
+            }
+        },
+        "climate": {
+            "tado": {
+                "state_attributes": {
+                    "preset_mode": {
+                        "state": {
+                            "auto": "Otomatik"
+                        }
+                    }
+                }
+            }
+        },
+        "select": {
+            "heating_circuit": {
+                "name": "Is\u0131tma devresi",
+                "state": {
+                    "no_heating_circuit": "Devre yok"
+                }
+            }
+        },
+        "sensor": {
+            "ac": {
+                "name": "AC"
+            },
+            "automatic_geofencing": {
+                "name": "Otomatik co\u011frafi s\u0131n\u0131rlama"
+            },
+            "geofencing_mode": {
+                "name": "Co\u011frafi s\u0131n\u0131rlama modu"
+            },
+            "heating": {
+                "name": "Is\u0131t\u0131l\u0131yor"
+            },
+            "outdoor_temperature": {
+                "name": "D\u0131\u015f ortam s\u0131cakl\u0131\u011f\u0131"
+            },
+            "solar_percentage": {
+                "name": "G\u00fcne\u015f y\u00fczdesi"
+            },
+            "tado_mode": {
+                "name": "Tado modu"
+            },
+            "weather_condition": {
+                "name": "Hava durumu"
+            }
+        },
+        "switch": {
+            "child_lock": {
+                "name": "\u00c7ocuk kilidi"
+            }
+        }
+    },
+    "issues": {
+        "water_heater_fallback": {
+            "description": "Su \u0131s\u0131t\u0131c\u0131lar\u0131 varl\u0131klar\u0131 i\u00e7in eklenen destek nedeniyle, bu varl\u0131klar farkl\u0131 bir kaplama kullanabilir. L\u00fctfen entegrasyon varl\u0131\u011f\u0131n\u0131 ve Tado uygulamas\u0131 su \u0131s\u0131t\u0131c\u0131s\u0131 b\u00f6lge kaplamas\u0131 se\u00e7eneklerini yap\u0131land\u0131r\u0131n (Ayarlar -> Odalar ve Cihazlar -> S\u0131cak Su alt\u0131nda).",
+            "title": "Tado su \u0131s\u0131t\u0131c\u0131s\u0131 varl\u0131klar\u0131 art\u0131k yedek se\u00e7enekleri destekliyor"
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "fallback": "Geri d\u00f6n\u00fc\u015f modunu se\u00e7in."
+                },
+                "description": "Geri d\u00f6n\u00fc\u015f modu, manuel b\u00f6lge kaplaman\u0131zdan Ak\u0131ll\u0131 Programa ne zaman geri d\u00f6nece\u011finizi se\u00e7menize olanak tan\u0131r. (NEXT_TIME_BLOCK:= Sonraki Ak\u0131ll\u0131 Program de\u011fi\u015fikli\u011finde de\u011fi\u015ftir; MANUAL:= \u0130ptal edene kadar de\u011fi\u015ftirme; TADO_DEFAULT:= Tado uygulamas\u0131ndaki ayar\u0131n\u0131za g\u00f6re de\u011fi\u015ftir).",
+                "title": "Tado se\u00e7eneklerini ayarlay\u0131n."
+            }
+        }
+    },
+    "services": {
+        "add_meter_reading": {
+            "description": "Tado Energy IQ'ya saya\u00e7 okuma \u00f6zelli\u011fi ekler.",
+            "fields": {
+                "config_entry": {
+                    "description": "Saya\u00e7 okumas\u0131n\u0131n eklenece\u011fi yap\u0131land\u0131rma giri\u015fi.",
+                    "name": "Yap\u0131land\u0131rma giri\u015fi"
+                },
+                "reading": {
+                    "description": "Ondal\u0131k say\u0131lar olmadan m\u00b3 veya kWh cinsinden okuma.",
+                    "name": "Okunuyor"
+                }
+            },
+            "name": "Saya\u00e7 okumay\u0131 ekle"
+        },
+        "set_climate_temperature_offset": {
+            "description": "Klima \u00f6\u011felerinin s\u0131cakl\u0131k telafisini ayarlar.",
+            "fields": {
+                "offset": {
+                    "description": "\u0130stedi\u011finiz telafi (cihaz\u0131n\u0131za ba\u011fl\u0131 olarak).",
+                    "name": "Telafi"
+                }
+            },
+            "name": "Klima s\u0131cakl\u0131\u011f\u0131 telafisini ayarlama"
+        },
+        "set_climate_timer": {
+            "description": "Belirli bir s\u00fcre i\u00e7in klima varl\u0131klar\u0131n\u0131 a\u00e7ar.",
+            "fields": {
+                "requested_overlay": {
+                    "description": "Bunu veya 'Zaman periyodu'nu se\u00e7in. Bir kaplama se\u00e7menize olanak tan\u0131r. MANUAL:=Kullan\u0131c\u0131 kald\u0131rana kadar kaplama; NEXT_TIME_BLOCK:=Bir sonraki zaman blo\u011funa kadar kaplama; TADO_DEFAULT:=Tado uygulama ayar\u0131na g\u00f6re kaplama.",
+                    "name": "Kaplama"
+                },
+                "temperature": {
+                    "description": "Klima varl\u0131\u011f\u0131n\u0131n ayarlanaca\u011f\u0131 s\u0131cakl\u0131k.",
+                    "name": "S\u0131cakl\u0131k"
+                },
+                "time_period": {
+                    "description": "Bunu veya 'Kaplama'y\u0131 se\u00e7in. Belirli olmak istiyorsan\u0131z de\u011fi\u015fiklik i\u00e7in zaman aral\u0131\u011f\u0131n\u0131 ayarlay\u0131n.",
+                    "name": "Zaman aral\u0131\u011f\u0131"
+                }
+            },
+            "name": "Klima zamanlay\u0131c\u0131s\u0131n\u0131 ayarlama"
+        },
+        "set_water_heater_timer": {
+            "description": "Belirli bir s\u00fcre i\u00e7in su \u0131s\u0131t\u0131c\u0131s\u0131n\u0131 a\u00e7ar.",
+            "fields": {
+                "temperature": {
+                    "description": "Is\u0131t\u0131c\u0131n\u0131n ayarlanaca\u011f\u0131 s\u0131cakl\u0131k.",
+                    "name": "S\u0131cakl\u0131k"
+                },
+                "time_period": {
+                    "description": "H\u0131zland\u0131rma i\u00e7in zaman aral\u0131\u011f\u0131n\u0131 ayarlay\u0131n.",
+                    "name": "Zaman aral\u0131\u011f\u0131"
+                }
+            },
+            "name": "Su \u0131s\u0131t\u0131c\u0131 zamanlay\u0131c\u0131s\u0131n\u0131 ayarlama"
+        }
+    }
+}

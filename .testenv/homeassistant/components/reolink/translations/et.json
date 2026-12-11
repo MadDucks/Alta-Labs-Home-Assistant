@@ -1,0 +1,1045 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Seade on juba h\u00e4\u00e4lestatud",
+            "unique_id_mismatch": "Seadme MAC-aadress ei \u00fchti eelmise MAC-aadressiga"
+        },
+        "error": {
+            "api_error": "Ilmnes API t\u00f5rge",
+            "cannot_connect": "\u00dchenduse loomine nurjus, kontrolli kaamera IP-aadressi",
+            "invalid_auth": "Tuvastamine nurjus",
+            "not_admin": "Kasutaja peab olema administraator, kasutajal ''{username}'' on volituste tase ''{userlevel}''.",
+            "password_incompatible": "Salas\u00f5na sisaldab \u00fchildumatut erim\u00e4rki v\u00f5i on liiga pikk, maksimaalselt 31 t\u00e4hem\u00e4rki ja lubatud on ainult need m\u00e4rgid: a-z, A-Z, 0-9 v\u00f5i {special_chars}. Voogedastuse protokollid n\u00f5uavad neid t\u00e4iendavaid piiranguid.",
+            "unknown": "Ootamatu t\u00f5rge",
+            "update_needed": "Sisselogimine nurjus aegunud p\u00fcsivara t\u00f5ttu, v\u00e4rskenda p\u00fcsivara versioonile {needed_firmware} kasutades Reolinki allalaadimiskeskust: {download_center_url} , praegu on installitud versioon {current_firmware}",
+            "webhook_exception": "Home Assistanti URL ei ole saadaval, mine valikusse Seaded > S\u00fcsteem > V\u00f5rk >Home Assistanti URL ja paranda URL-d, vt {more_info}"
+        },
+        "flow_title": "{hostname} ({ip_address})",
+        "step": {
+            "privacy": {
+                "description": "Privaatsusre\u017eiim on Reolinki seadmes lubatud {host}. Vajutades nuppu ESITA, keelatakse privaatsusre\u017eiim Reolinki seadmest vajaliku teabe hankimiseks. Seadistuse saad katkestada, vajutades X ja korrates seadistust ajal, mil privaatsusre\u017eiimi saab keelata. P\u00e4rast seda konfigureerimist saad privaatsusre\u017eiimi uuesti lubada, kasutades privaatsusre\u017eiimi l\u00fcliti olemit. Tavalise k\u00e4ivitamise ajal ei ole privaatsusre\u017eiim keelatud. Pane t\u00e4hele, et k\u00f5ik olemid m\u00e4rgitakse k\u00e4ttesaamatuks seni, kuni privaatsusre\u017eiim on aktiivne.",
+                "title": "Reolinki privaatsusre\u017eiimi keelamise luba"
+            },
+            "user": {
+                "data": {
+                    "baichuan_port": "P\u00f5hiteenuse port",
+                    "host": "Host",
+                    "password": "Salas\u00f5na",
+                    "port": "Port",
+                    "use_https": "Luba HTTPS",
+                    "username": "Kasutajanimi"
+                },
+                "data_description": {
+                    "baichuan_port": "P\u00f5hiteenuse port, mille kaudu saab Reolink-seadmega TCP kaudu \u00fchendust v\u00f5tta. Tavaliselt '9000' kui seda ei ole Reolinki t\u00f6\u00f6lauakliendis k\u00e4sitsi muudetud.",
+                    "host": "Reolink-seadme hostinimi v\u00f5i IP-aadress. N\u00e4iteks: \"192.168.1.25\".",
+                    "password": "Salas\u00f5na Reolinki seadmesse sisselogimiseks. Mitte Reolinki pilvekonto oma.",
+                    "port": "HTTP(S) port Reolinki seadmega \u00fchendamiseks. HTTP puhul tavaliselt: '80', HTTPS-i puhul tavaliselt '443'.",
+                    "use_https": "Kasuta REOLINK-seadmega HTTPS-\u00fchendust (SSL-\u00fchendust).",
+                    "username": "Kasutajanimi Reolinki seadmesse sisselogimiseks. Mitte Reolinki pilvekonto oma."
+                },
+                "description": "Probleemide ilmnemisel vaata [t\u00f5rkeotsingu samme]( {troubleshooting_link} ). {error}"
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "animal": {
+                "name": "Loom",
+                "state": {
+                    "off": "Puudub",
+                    "on": "Tuvastatud"
+                }
+            },
+            "crossline_dog_cat": {
+                "name": "{zone_name} l\u00e4binud loom",
+                "state": {
+                    "off": "Puudub",
+                    "on": "Tuvastatud"
+                }
+            },
+            "crossline_person": {
+                "name": "{zone_name} l\u00e4binud inimene",
+                "state": {
+                    "off": "Puudub",
+                    "on": "Tuvastatud"
+                }
+            },
+            "crossline_vehicle": {
+                "name": "{zone_name} l\u00e4binud s\u00f5iduk",
+                "state": {
+                    "off": "Puudub",
+                    "on": "Tuvastatud"
+                }
+            },
+            "cry": {
+                "name": "Imiku nutt",
+                "state": {
+                    "off": "Puudub",
+                    "on": "Tuvastatud"
+                }
+            },
+            "face": {
+                "name": "N\u00e4otuvastus",
+                "state": {
+                    "off": "Puudub",
+                    "on": "Tuvastatud"
+                }
+            },
+            "forgotten_item": {
+                "name": "Unustatud objekt {zone_name}",
+                "state": {
+                    "off": "Puudub",
+                    "on": "Tuvastatud"
+                }
+            },
+            "intrusion_dog_cat": {
+                "name": "{zone_name} sisenenud loom",
+                "state": {
+                    "off": "Puudub",
+                    "on": "Tuvastatud"
+                }
+            },
+            "intrusion_person": {
+                "name": "{zone_name} sisenenud isik",
+                "state": {
+                    "off": "Puudub",
+                    "on": "Tuvastatud"
+                }
+            },
+            "intrusion_vehicle": {
+                "name": "{zone_name} sisenenud s\u00f5iduk",
+                "state": {
+                    "off": "Puudub",
+                    "on": "Tuvastatud"
+                }
+            },
+            "io_input": {
+                "name": "IO sisend {index}",
+                "state": {
+                    "off": "Lahti \u00fchendatud",
+                    "on": "\u00dchendatud"
+                }
+            },
+            "linger_dog_cat": {
+                "name": "J\u00e4lgi {zone_name} looma",
+                "state": {
+                    "off": "Puudub",
+                    "on": "Tuvastatud"
+                }
+            },
+            "linger_person": {
+                "name": "J\u00e4lgi {zone_name} isikut",
+                "state": {
+                    "off": "Puudub",
+                    "on": "Tuvastatud"
+                }
+            },
+            "linger_vehicle": {
+                "name": "J\u00e4lgi {zone_name} s\u00f5idukit",
+                "state": {
+                    "off": "Puudub",
+                    "on": "Tuvastatud"
+                }
+            },
+            "non-motor_vehicle": {
+                "name": "Jalgratas",
+                "state": {
+                    "off": "Puudub",
+                    "on": "Tuvastatud"
+                }
+            },
+            "package": {
+                "name": "Pakett",
+                "state": {
+                    "off": "Puudub",
+                    "on": "Tuvastatud"
+                }
+            },
+            "person": {
+                "name": "Isik",
+                "state": {
+                    "off": "Puudub",
+                    "on": "Tuvastatud"
+                }
+            },
+            "pet": {
+                "name": "Lemmikloomad",
+                "state": {
+                    "off": "Puudub",
+                    "on": "Tuvastatud"
+                }
+            },
+            "sleep": {
+                "name": "Unere\u017eiimi olek",
+                "state": {
+                    "off": "\u00c4rkvel",
+                    "on": "Unere\u017eiimil"
+                }
+            },
+            "taken_item": {
+                "name": "M\u00e4rgatud objekt {zone_name}",
+                "state": {
+                    "off": "Puudub",
+                    "on": "Tuvastatud"
+                }
+            },
+            "vehicle": {
+                "name": "S\u00f5iduk",
+                "state": {
+                    "off": "Puudub",
+                    "on": "Tuvastatud"
+                }
+            },
+            "visitor": {
+                "name": "K\u00fclastaja"
+            }
+        },
+        "button": {
+            "guard_go_to": {
+                "name": "Valve liigutamine"
+            },
+            "guard_set": {
+                "name": "Sea valve praegusesse asendisse"
+            },
+            "pre_siren": {
+                "name": "Eelsireen"
+            },
+            "ptz_auto": {
+                "name": "PTZ pidev p\u00f6\u00f6ramine"
+            },
+            "ptz_calibrate": {
+                "name": "PTZ kalibreerimine"
+            },
+            "ptz_down": {
+                "name": "PTZ alla"
+            },
+            "ptz_left": {
+                "name": "PTZ vasakule"
+            },
+            "ptz_left_down": {
+                "name": "PTZ vasakule alla"
+            },
+            "ptz_left_up": {
+                "name": "PTZ vasakule \u00fcles"
+            },
+            "ptz_right": {
+                "name": "PTZ paremale"
+            },
+            "ptz_right_down": {
+                "name": "PTZ paremale alla"
+            },
+            "ptz_right_up": {
+                "name": "PTZ paremale \u00fcles"
+            },
+            "ptz_stop": {
+                "name": "PTZ seiskamine"
+            },
+            "ptz_up": {
+                "name": "PTZ \u00fcles"
+            },
+            "ptz_zoom_in": {
+                "name": "PTZ suumimine sisse"
+            },
+            "ptz_zoom_out": {
+                "name": "PTZ suumimine v\u00e4lja"
+            },
+            "sync_time": {
+                "name": "Aja s\u00fcnkroonimine"
+            }
+        },
+        "camera": {
+            "ext": {
+                "name": "Tasakaalustatud"
+            },
+            "ext_lens_0": {
+                "name": "Tasakaalustatud objektiiv 0"
+            },
+            "ext_lens_1": {
+                "name": "Tasakaalustatud objektiiv 1"
+            },
+            "main": {
+                "name": "Selge"
+            },
+            "main_lens_0": {
+                "name": "Selge objektiiv 0"
+            },
+            "main_lens_1": {
+                "name": "Selge objektiiv 1"
+            },
+            "snapshots_main": {
+                "name": "Hetkt\u00f5mmised selge objektiiviga"
+            },
+            "snapshots_main_lens_0": {
+                "name": "Hetkt\u00f5mmised selge objektiiviga 0"
+            },
+            "snapshots_main_lens_1": {
+                "name": "Hetkt\u00f5mmised selge objektiiviga 1"
+            },
+            "snapshots_sub": {
+                "name": "Sujuva objektiivi hetkt\u00f5mmised"
+            },
+            "snapshots_sub_lens_0": {
+                "name": "Sujuva objektiivi 0 hetkt\u00f5mmised"
+            },
+            "snapshots_sub_lens_1": {
+                "name": "Sujuva objektiivi 1 hetkt\u00f5mmised"
+            },
+            "sub": {
+                "name": "Sujuv"
+            },
+            "sub_lens_0": {
+                "name": "Sujuv objektiiv 0"
+            },
+            "sub_lens_1": {
+                "name": "Sujuv objektiiv 1"
+            },
+            "telephoto_main": {
+                "name": "Telefoto selge"
+            },
+            "telephoto_snapshots_main": {
+                "name": "Telefoto hetkt\u00f5mmised selged"
+            },
+            "telephoto_snapshots_sub": {
+                "name": "Telefoto hetkt\u00f5mmised sujuvad"
+            },
+            "telephoto_sub": {
+                "name": "Telefoto sujuv"
+            }
+        },
+        "light": {
+            "floodlight": {
+                "name": "Pro\u017eektor"
+            },
+            "status_led": {
+                "name": "Oleku LED"
+            }
+        },
+        "number": {
+            "ai_animal_delay": {
+                "name": "AI loomade tuvastamise viivitus"
+            },
+            "ai_animal_sensitivity": {
+                "name": "AI loomade tuvastamise tundlikkus"
+            },
+            "ai_face_delay": {
+                "name": "AI n\u00e4o tuvastamise viivitus"
+            },
+            "ai_face_sensitivity": {
+                "name": "AI n\u00e4o tuvastamise tundlikkus"
+            },
+            "ai_non_motor_vehicle_delay": {
+                "name": "AI jalgratta viivitus"
+            },
+            "ai_non_motor_vehicle_sensitivity": {
+                "name": "AI jalgratta tundlikkus"
+            },
+            "ai_package_delay": {
+                "name": "AI paketi viivitus"
+            },
+            "ai_package_sensitivity": {
+                "name": "AI paketi tundlikkus"
+            },
+            "ai_person_delay": {
+                "name": "AI isiku tuvastamise viivitus"
+            },
+            "ai_person_sensitivity": {
+                "name": "AI isiku tuvastamise tundlikkus"
+            },
+            "ai_pet_delay": {
+                "name": "AI lemmikloomade tuvastamise viivitus"
+            },
+            "ai_pet_sensitivity": {
+                "name": "AI lemmikloomade tuvastamise tundlikkus"
+            },
+            "ai_vehicle_delay": {
+                "name": "AI s\u00f5iduki tuvastamise viivitus"
+            },
+            "ai_vehicle_sensitivity": {
+                "name": "AI s\u00f5iduki tuvastamise tundlikkus"
+            },
+            "alarm_volume": {
+                "name": "H\u00e4ire helitugevus"
+            },
+            "audio_noise_reduction": {
+                "name": "Heli m\u00fcra v\u00e4hendamine"
+            },
+            "auto_quick_reply_time": {
+                "name": "Automaatne kiire vastamise aeg"
+            },
+            "auto_track_disappear_time": {
+                "name": "Automaatse j\u00e4lgimise l\u00f5pu viivitus"
+            },
+            "auto_track_limit_left": {
+                "name": "Automaatj\u00e4lgimise piirang vasakule"
+            },
+            "auto_track_limit_right": {
+                "name": "Automaatj\u00e4lgimise piirang paremale"
+            },
+            "auto_track_stop_time": {
+                "name": "Automaatse j\u00e4lgimise peatumisaeg"
+            },
+            "crossline_sensitivity": {
+                "name": "AI joone\u00fcletuse {zone_name} tundlikkus"
+            },
+            "cry_sensitivity": {
+                "name": "Imiku nutu tundlikkus"
+            },
+            "day_night_switch_threshold": {
+                "name": "P\u00e4eva-\u00f6\u00f6 l\u00fclitusl\u00e4vi"
+            },
+            "floodlight_brightness": {
+                "name": "Valgusti heledus sissel\u00fclitamisel"
+            },
+            "floodlight_event_brightness": {
+                "name": "Pro\u017eektori heledus"
+            },
+            "floodlight_event_flash_time": {
+                "name": "Pro\u017eektori vilkumise aeg"
+            },
+            "floodlight_event_on_time": {
+                "name": "Pro\u017eektori t\u00f6\u00f6aeg"
+            },
+            "focus": {
+                "name": "Fookus"
+            },
+            "forgotten_item_delay": {
+                "name": "AI \u00fcksus unustatud {zone_name} viivitus"
+            },
+            "forgotten_item_sensitivity": {
+                "name": "AI \u00fcksus unustatud {zone_name} tundlikkus"
+            },
+            "guard_return_time": {
+                "name": "Valvesse naasmise aeg"
+            },
+            "image_brightness": {
+                "name": "Pildi heledus"
+            },
+            "image_contrast": {
+                "name": "Pildi kontrastsus"
+            },
+            "image_hue": {
+                "name": "Pildi v\u00e4rvustoon"
+            },
+            "image_saturation": {
+                "name": "Pildi v\u00e4rvik\u00fcllastus"
+            },
+            "image_sharpness": {
+                "name": "Pildi teravus"
+            },
+            "intrusion_delay": {
+                "name": "AI sissetungi {zone_name} viivitus"
+            },
+            "intrusion_sensitivity": {
+                "name": "AI sissetungi tundlikkus {zone_name}"
+            },
+            "ir_brightness": {
+                "name": "Infrapunavalguse heledus"
+            },
+            "linger_delay": {
+                "name": "AI viivituse ooteaeg {zone_name}"
+            },
+            "linger_sensitivity": {
+                "name": "AI viivituse tundlikkus {zone_name}"
+            },
+            "message_volume": {
+                "name": "Teavituse helitugevus"
+            },
+            "motion_sensitivity": {
+                "name": "Liikumistuvastuse tundlikkus"
+            },
+            "pir_interval": {
+                "name": "PIR-intervall"
+            },
+            "pir_sensitivity": {
+                "name": "PIR tundlikkus"
+            },
+            "pre_record_battery_stop": {
+                "name": "Eelsalvestamine peatamine: aku laetuse tase"
+            },
+            "pre_record_time": {
+                "name": "Eelsalvestuse aeg"
+            },
+            "silent_time": {
+                "name": "Vaikne aeg"
+            },
+            "taken_item_delay": {
+                "name": "Tehisintellekti \u00fcksuse viivitus {zone_name}"
+            },
+            "taken_item_sensitivity": {
+                "name": "Tehisintellekti \u00fcksuse tundlikkus {zone_name}"
+            },
+            "volume": {
+                "name": "Helitugevus"
+            },
+            "volume_doorbell": {
+                "name": "Uksekella helitugevus"
+            },
+            "volume_speak": {
+                "name": "K\u00f5ne helitugevus"
+            },
+            "zoom": {
+                "name": "Suumi"
+            }
+        },
+        "select": {
+            "anti_flicker": {
+                "name": "Virvendusvastane",
+                "state": {
+                    "f50": "50 Hz",
+                    "f60": "60 Hz",
+                    "off": "V\u00e4ljas",
+                    "other": "Muu"
+                }
+            },
+            "auto_quick_reply_message": {
+                "name": "Automaatne kiirvastuse s\u00f5num",
+                "state": {
+                    "off": "V\u00e4ljas"
+                }
+            },
+            "auto_track_method": {
+                "name": "Automaatse j\u00e4lgimise meetod",
+                "state": {
+                    "digital": "Digitaalne",
+                    "digitalfirst": "Esmalt digitaalne",
+                    "pantiltfirst": "Esmalt keera/kalluta"
+                }
+            },
+            "binning_mode": {
+                "name": "Liitmisre\u017eiim",
+                "state": {
+                    "auto": "Automaatne",
+                    "off": "V\u00e4ljas",
+                    "on": "Sees"
+                }
+            },
+            "day_night_mode": {
+                "name": "P\u00e4eva-\u00f6\u00f6 re\u017eiim",
+                "state": {
+                    "auto": "Automaatne",
+                    "blackwhite": "Mustvalge",
+                    "color": "V\u00e4rviline"
+                }
+            },
+            "doorbell_led": {
+                "name": "Uksekella LED",
+                "state": {
+                    "always": "Alati sisse l\u00fclitatud",
+                    "alwayson": "Alati sisse l\u00fclitatud",
+                    "alwaysonatnight": "Automaatne ja alati \u00f6\u00f6sel sisse l\u00fclitatud",
+                    "auto": "Automaatne",
+                    "stayoff": "J\u00e4\u00e4 v\u00e4ljal\u00fclitatuks"
+                }
+            },
+            "exposure": {
+                "name": "Pildi s\u00e4ritusre\u017eiim",
+                "state": {
+                    "antismearing": "H\u00e4gustusvastane",
+                    "auto": "Automaatne",
+                    "lownoise": "Madal m\u00fcratase",
+                    "manual": "K\u00e4sitsi"
+                }
+            },
+            "floodlight_event_mode": {
+                "name": "Pro\u017eektori re\u017eiim",
+                "state": {
+                    "flash": "V\u00e4lk",
+                    "off": "V\u00e4ljas",
+                    "on": "Sees"
+                }
+            },
+            "floodlight_mode": {
+                "name": "Pro\u017eektori re\u017eiim",
+                "state": {
+                    "adaptive": "Kohanduv",
+                    "auto": "Automaatne",
+                    "autoadaptive": "Automaatselt kohanduv",
+                    "off": "V\u00e4ljas",
+                    "onatnight": "\u00d6\u00f6sel sees",
+                    "schedule": "Ajakava",
+                    "scheduleplus": "Ajakava pluss"
+                }
+            },
+            "hdr": {
+                "name": "K\u00f5rglahutus",
+                "state": {
+                    "auto": "Automaatne",
+                    "off": "V\u00e4ljas",
+                    "on": "Sees"
+                }
+            },
+            "hub_alarm_ringtone": {
+                "name": "Keskuse alarmi helisignaal",
+                "state": {
+                    "alarm": "Alarm",
+                    "attraction": "Attraction",
+                    "citybird": "City bird",
+                    "goodday": "Good day",
+                    "hophop": "Hop hop",
+                    "loop": "Loop",
+                    "moonlight": "Moonlight",
+                    "operetta": "Operetta",
+                    "originaltune": "Original tune",
+                    "pianokey": "Piano key",
+                    "waybackhome": "Way back home"
+                }
+            },
+            "hub_visitor_ringtone": {
+                "name": "Keskuse k\u00fclastaja helin",
+                "state": {
+                    "alarm": "Alarm",
+                    "attraction": "Attraction",
+                    "citybird": "City bird",
+                    "goodday": "Good day",
+                    "hophop": "Hop hop",
+                    "loop": "Loop",
+                    "moonlight": "Moonlight",
+                    "operetta": "Operetta",
+                    "originaltune": "Original tune",
+                    "pianokey": "Piano key",
+                    "waybackhome": "Way back home"
+                }
+            },
+            "main_bit_rate": {
+                "name": "Kustuta bitikiirus"
+            },
+            "main_encoding": {
+                "name": "Selge kodeerimine"
+            },
+            "main_frame_rate": {
+                "name": "Kustuta kaadrisagedus"
+            },
+            "motion_tone": {
+                "name": "Liikumise helisignaal",
+                "state": {
+                    "attraction": "Attraction",
+                    "citybird": "City bird",
+                    "goodday": "Good day",
+                    "hophop": "Hop hop",
+                    "loop": "Loop",
+                    "moonlight": "Moonlight",
+                    "off": "V\u00e4ljas",
+                    "operetta": "Operetta",
+                    "originaltune": "Original tune",
+                    "pianokey": "Piano key",
+                    "waybackhome": "Way back home"
+                }
+            },
+            "package_tone": {
+                "name": "Paketi helin",
+                "state": {
+                    "attraction": "Attraction",
+                    "citybird": "City bird",
+                    "goodday": "Good day",
+                    "hophop": "Hop hop",
+                    "loop": "Loop",
+                    "moonlight": "Moonlight",
+                    "off": "V\u00e4ljas",
+                    "operetta": "Operetta",
+                    "originaltune": "Original tune",
+                    "pianokey": "Piano key",
+                    "waybackhome": "Way back home"
+                }
+            },
+            "packing_time": {
+                "name": "Salvestuse tihendamisaeg"
+            },
+            "people_tone": {
+                "name": "Isiku helisignaal",
+                "state": {
+                    "attraction": "Attraction",
+                    "citybird": "City bird",
+                    "goodday": "Good day",
+                    "hophop": "Hop hop",
+                    "loop": "Loop",
+                    "moonlight": "Moonlight",
+                    "off": "V\u00e4ljas",
+                    "operetta": "Operetta",
+                    "originaltune": "Original tune",
+                    "pianokey": "Piano key",
+                    "waybackhome": "Way back home"
+                }
+            },
+            "pet_tone": {
+                "name": "Lemmiklooma helin",
+                "state": {
+                    "attraction": "Attraction",
+                    "citybird": "City bird",
+                    "goodday": "Good day",
+                    "hophop": "Hop hop",
+                    "loop": "Loop",
+                    "moonlight": "Moonlight",
+                    "off": "V\u00e4ljas",
+                    "operetta": "Operetta",
+                    "originaltune": "Original tune",
+                    "pianokey": "Piano key",
+                    "waybackhome": "Way back home"
+                }
+            },
+            "play_quick_reply_message": {
+                "name": "Esita kiirvastuss\u00f5num"
+            },
+            "post_rec_time": {
+                "name": "Salvestusj\u00e4rgne aeg"
+            },
+            "pre_record_fps": {
+                "name": "Eelsalvestamise kaadrisagedus"
+            },
+            "ptz_preset": {
+                "name": "PTZ eelseadistus"
+            },
+            "scene_mode": {
+                "name": "Stseenire\u017eiim",
+                "state": {
+                    "away": "Eemal",
+                    "disarm": "Valveta",
+                    "home": "Kodus",
+                    "off": "V\u00e4ljas"
+                }
+            },
+            "sub_bit_rate": {
+                "name": "Sujuv bitikiirus"
+            },
+            "sub_encoding": {
+                "name": "Sujuv kodeerimine"
+            },
+            "sub_frame_rate": {
+                "name": "Sujuv kaadrisagedus"
+            },
+            "vehicle_tone": {
+                "name": "S\u00f5iduki helisignaal",
+                "state": {
+                    "attraction": "Attraction",
+                    "citybird": "City bird",
+                    "goodday": "Good day",
+                    "hophop": "Hop hop",
+                    "loop": "Loop",
+                    "moonlight": "Moonlight",
+                    "off": "V\u00e4ljas",
+                    "operetta": "Operetta",
+                    "originaltune": "Original tune",
+                    "pianokey": "Piano key",
+                    "waybackhome": "Way back home"
+                }
+            },
+            "visitor_tone": {
+                "name": "K\u00fclastaja helin",
+                "state": {
+                    "attraction": "Attraction",
+                    "citybird": "City bird",
+                    "goodday": "Good day",
+                    "hophop": "Hop hop",
+                    "loop": "Loop",
+                    "moonlight": "Moonlight",
+                    "off": "V\u00e4ljas",
+                    "operetta": "Operetta",
+                    "originaltune": "Original tune",
+                    "pianokey": "Piano key",
+                    "waybackhome": "Way back home"
+                }
+            }
+        },
+        "sensor": {
+            "animal_type": {
+                "name": "Loomaliik",
+                "state": {
+                    "bear": "Karu",
+                    "cat": "Kass",
+                    "cow": "Lehm",
+                    "dog": "Koer",
+                    "fox": "Rebane",
+                    "squirrel": "Orav"
+                }
+            },
+            "battery_state": {
+                "name": "Aku olek",
+                "state": {
+                    "chargecomplete": "Laadimine on l\u00f5petatud",
+                    "charging": "Laadimine",
+                    "discharging": "T\u00fchjenemine"
+                }
+            },
+            "battery_temperature": {
+                "name": "Aku temperatuur"
+            },
+            "cpu_usage": {
+                "name": "CPU h\u00f5ivatus"
+            },
+            "day_night_state": {
+                "name": "P\u00e4ev-\u00f6\u00f6 olek",
+                "state": {
+                    "day": "V\u00e4rviline",
+                    "led_day": "V\u00e4rv pro\u017eektorivalgel",
+                    "night": "Mustvalge"
+                }
+            },
+            "hdd_storage": {
+                "name": "HDD {hdd_index} salvestusruum"
+            },
+            "person_type": {
+                "name": "Isiku t\u00fc\u00fcp",
+                "state": {
+                    "child": "Laps",
+                    "man": "Mees",
+                    "woman": "Naine"
+                }
+            },
+            "ptz_pan_position": {
+                "name": "PTZ panoraamimise asend"
+            },
+            "ptz_tilt_position": {
+                "name": "PTZ kallutusasend"
+            },
+            "sd_storage": {
+                "name": "SD {hdd_index} salvestusruum"
+            },
+            "vehicle_type": {
+                "name": "S\u00f5iduki t\u00fc\u00fcp",
+                "state": {
+                    "bus": "Buss",
+                    "motorcycle": "Mootorratas",
+                    "pickup_truck": "Kastiauto",
+                    "sedan": "Sedaan",
+                    "suv": "Maastur",
+                    "truck": "Veoauto",
+                    "van": "Kaubik"
+                }
+            },
+            "wifi_signal": {
+                "name": "Wi-Fi signaal"
+            }
+        },
+        "siren": {
+            "siren": {
+                "name": "Sireen"
+            }
+        },
+        "switch": {
+            "auto_focus": {
+                "name": "Autofookus"
+            },
+            "auto_tracking": {
+                "name": "Automaatne j\u00e4lgimine"
+            },
+            "doorbell_button_sound": {
+                "name": "Uksekella helin"
+            },
+            "email": {
+                "name": "E-kiri s\u00fcndmuse kohta"
+            },
+            "ftp_upload": {
+                "name": "FTP \u00fcleslaadimine"
+            },
+            "guard_return": {
+                "name": "Valvesse naasmine"
+            },
+            "hardwired_chime_enabled": {
+                "name": "Juhtmega \u00fchendatud sumisti on lubatud"
+            },
+            "hdr": {
+                "name": "K\u00f5rglahutus"
+            },
+            "hub_ringtone_on_event": {
+                "name": "Keskuse helisignaal s\u00fcndmuse korral"
+            },
+            "ir_lights": {
+                "name": "Infrapuna valgus \u00f6\u00f6re\u017eiimis"
+            },
+            "led": {
+                "name": "LED"
+            },
+            "manual_record": {
+                "name": "K\u00e4sitsi salvestamine"
+            },
+            "pir_enabled": {
+                "name": "PIR lubatud"
+            },
+            "pir_reduce_alarm": {
+                "name": "PIR v\u00e4hendab valeh\u00e4ireid"
+            },
+            "pre_record": {
+                "name": "Eelsalvestus"
+            },
+            "pre_siren_on_event": {
+                "name": "Eelsireen s\u00fcndmuse ajal"
+            },
+            "privacy_mask": {
+                "name": "Privaatsusmask"
+            },
+            "privacy_mask_lens": {
+                "name": "Privaatsusmaski l\u00e4\u00e4ts {channel}"
+            },
+            "privacy_mode": {
+                "name": "Privaatsusre\u017eiim"
+            },
+            "ptz_patrol": {
+                "name": "PTZ-ga j\u00e4lgimine"
+            },
+            "push_notifications": {
+                "name": "T\u00f5uketeavitused"
+            },
+            "record": {
+                "name": "Salvesta"
+            },
+            "record_audio": {
+                "name": "Salvesta heli"
+            },
+            "rule": {
+                "name": "J\u00e4relevalve reegel {name}"
+            },
+            "siren_on_event": {
+                "name": "Sireen s\u00fcndmuse puhul"
+            },
+            "tamper_enabled": {
+                "name": "Avamiskaitse h\u00e4ire"
+            }
+        },
+        "time": {
+            "floodlight_schedule_end": {
+                "name": "Pro\u017eektori ajakava l\u00f5pp"
+            },
+            "floodlight_schedule_start": {
+                "name": "Pro\u017eektori ajakava algus"
+            }
+        }
+    },
+    "exceptions": {
+        "api_error": {
+            "message": "Seade vastas veateatega: {err}"
+        },
+        "config_entry_not_ready": {
+            "message": "T\u00f5rge {host} seadistamisel: {err}"
+        },
+        "connection_error": {
+            "message": "Seadmega ei saanud \u00fchendust luua: {err}"
+        },
+        "firmware_install_error": {
+            "message": "T\u00f5rge Reolinki p\u00fcsivara v\u00e4rskendamisel: {err}"
+        },
+        "firmware_rate_limit": {
+            "message": "Reolinki p\u00fcsivara v\u00e4rskendusserver saavutas tunnipiirangu limiidi: v\u00e4rskendamist saab uuesti proovida 1 tunni p\u00e4rast"
+        },
+        "invalid_content_type": {
+            "message": "Saadi oodatust erinevat t\u00fc\u00fcpi sisu: {err}"
+        },
+        "invalid_credentials": {
+            "message": "V\u00e4\u00e4rad volitused: {err}"
+        },
+        "invalid_parameter": {
+            "message": "Sobimatu sisendparameeter: {err}"
+        },
+        "login_error": {
+            "message": "T\u00f5rge sisselogimiskatse ajal: {err}"
+        },
+        "no_data": {
+            "message": "Seade ei tagastanud andmeid: {err}"
+        },
+        "not_supported": {
+            "message": "See seade ei toeta seda funktsiooni: {err}"
+        },
+        "service_not_chime": {
+            "message": "Reolink play_chime viga: {device_name} ei ole Chime seade"
+        },
+        "subscription_error": {
+            "message": "T\u00f5rge ONVIF-i tellimuse ajal: {err}"
+        },
+        "timeout": {
+            "message": "Vastuse ootamise ajal\u00f5pp: {err}"
+        },
+        "uid_mismatch": {
+            "message": "Reolink-kaamera \u201e{name}\u201c UID {uid} ei vastanud salvestatud konfiguratsiooni UID-le {conf_uid}. Kontrolli \u00fchenduse andmeid."
+        },
+        "unexpected": {
+            "message": "Ootamatu Reolinki t\u00f5rge: {err}"
+        },
+        "unexpected_data": {
+            "message": "Seade tagastas ootamatud andmed: {err}"
+        },
+        "update_already_running": {
+            "message": "Reolini p\u00fcsivara v\u00e4rskendus juba t\u00f6\u00f6tab, oota enne uue k\u00e4ivitamist kuni see on l\u00f5pule viidud"
+        },
+        "webhook_no_url": {
+            "message": "Viga veebihaagi URL-i registreerimisel {event_id}: Home Assistant URL ei ole k\u00e4ttesaadav"
+        }
+    },
+    "issues": {
+        "enable_port": {
+            "description": "{ports}port(ide) automaatne lubamine urjus seadmes {name}. Kasuta [Reolink klienti]({info_link}), et see k\u00e4sitsi sisse l\u00fclitada.",
+            "title": "Reolinki port pole lubatud"
+        },
+        "firmware_update": {
+            "description": "\"{name}\" mudeliga \"{model}\" ja riistvara versiooniga \"{hw_version}\" t\u00f6\u00f6tab vana p\u00fcsivara versiooniga \"{current_firmware}\", samas kui Reolinki integratsiooni n\u00f5uetekohaseks toimimiseks on vaja v\u00e4hemalt p\u00fcsivara versiooni \"{required_firmware}\". Firmware saab uuendada, vajutades Home Assistant'ist l\u00e4htuvalt uuendamis\u00fcksuse \"{name}\" lisainfo dialoogiaknas \"install\". Alternatiivselt saab uusima p\u00fcsivara alla laadida [Reolink'i allalaadimiskeskusest] ({download_link}).",
+            "title": "Vajalik on Reolinki p\u00fcsivara v\u00e4rskendus"
+        },
+        "https_webhook": {
+            "description": "Reolinki tooted ei saa liikumiss\u00fcndmusi HTTPS-aadressile (SSL) suunata, palun konfigureerige (kohalik) HTTP-aadress [v\u00f5rguseadetes] jaotises \"Home Assistant URL\".{network_link}). Praegune (kohalik) aadress on: `{base_url}`, kehtiv aadress v\u00f5iks olla n\u00e4iteks `{example_url}`kus`{example_ip}`on Home Assistant seadme IP-aadress",
+            "title": "Reolini veebihaagi URL kasutab HTTPS-i (SSL)"
+        },
+        "password_too_long": {
+            "description": "Salas\u00f5na \"{name}\" on \u00fcle 31 t\u00e4hem\u00e4rgi pikk, see ei \u00fchildu enam Reolink APIga. Muutda salas\u00f5nal Reolinki rakenduse/kliendi abil salas\u00f5naks mille pikkus on l\u00fchem kui 32 m\u00e4rki. P\u00e4rast salas\u00f5na muutmist t\u00e4ida uus salas\u00f5na Reolinki taasautentimise voos, et j\u00e4tkata selle integratsiooni kasutamist. Reolinki rakenduse/kliendi viimases versioonis on ka salas\u00f5na piiranguks 31 t\u00e4hem\u00e4rki.",
+            "title": "Reolinki salas\u00f5na on liiga pikk"
+        },
+        "ssl": {
+            "description": "Globaalne SSL-sertifikaat on konfigureeritud failis [configuration.yaml all http]( {ssl_link} ), samas kui kohalik HTTP-aadress ` {base_url} ` on konfigureeritud jaotises [v\u00f5rguseaded]( {network_link} ) jaotises \"Home Assistant URL\". Seet\u00f5ttu ei saa Reolinki seade \u00fchendust Home Assistantiga, et oma liikumis-/AI-s\u00fcndmusi edasi l\u00fckata. Veenduge, et kohalik HTTP-aadress ei oleks SSL-sertifikaadiga kaetud, kasutades n\u00e4iteks globaalselt j\u00f5ustatud SSL-sertifikaadi asemel [NGINX-i Home Assistanti rakendust]( {nginx_link} ).",
+            "title": "Reolink ei \u00fchildu globaalse SSL-sertifikaadiga"
+        },
+        "webhook_url": {
+            "description": "Ei saanud algset ONVIF-olekut {name}. T\u00f5en\u00e4oliselt ei saa Reolinki kaamera praeguse (kohaliku) Home Assistant URL-iga \u00fchendust.{base_url}`, palun konfigureerige [v\u00f5rguseadetes] jaotises \"Home Assistant URL\" (kohalik) HTTP-aadress.{network_link}), mis osutab Home Assistantile. N\u00e4iteks `{example_url}`kus`{example_ip}`on Home Assistant seadme IP-aadress. Samuti veenduge, et Reolinki kaamera p\u00e4\u00e4seb sellele URL-ile ligi. Kasutage kiirenduse/tehisintellekti oleku k\u00fcsitlust, kuni esimene ONVIF-s\u00f5num on vastu v\u00f5etud.",
+            "title": "Reolinki webhook URL ei ole k\u00e4ttesaadav"
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "protocol": "Protokoll"
+                },
+                "data_description": {
+                    "protocol": "Kaamera olemite jaoks kasutatav voogesitusprotokoll. RTSP toetab 4K vooge (H.265 kodeering), samas kui RTMP ja FLV mitte. FLV on kaamera suhtes k\u00f5ige v\u00e4hem n\u00f5udlik."
+                }
+            }
+        }
+    },
+    "selector": {
+        "ringtone": {
+            "options": {
+                "attraction": "Attraction",
+                "citybird": "City bird",
+                "goodday": "Good day",
+                "hophop": "Hop hop",
+                "loop": "Loop",
+                "moonlight": "Moonlight",
+                "operetta": "Operetta",
+                "originaltune": "Original tune",
+                "pianokey": "Piano key",
+                "waybackhome": "Way back home"
+            }
+        }
+    },
+    "services": {
+        "play_chime": {
+            "description": "Esitab helina Reolink Chime's.",
+            "fields": {
+                "device_id": {
+                    "description": "Reolink Chime helina esitamiseks.",
+                    "name": "Helisev seade"
+                },
+                "ringtone": {
+                    "description": "Esitatav helin",
+                    "name": "Helin"
+                }
+            },
+            "name": "Esita helisignaal"
+        },
+        "ptz_move": {
+            "description": "Liigutab kaamerat etteantud kiirusega.",
+            "fields": {
+                "speed": {
+                    "description": "PTZ liikumise kiirus.",
+                    "name": "Kiirus"
+                }
+            },
+            "name": "PTZ liikumine"
+        }
+    }
+}

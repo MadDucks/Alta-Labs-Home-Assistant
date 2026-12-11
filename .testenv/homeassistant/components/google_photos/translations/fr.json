@@ -1,0 +1,86 @@
+{
+    "application_credentials": {
+        "description": "Suivez les [instructions]({more_info_url}) de [l'\u00e9cran de consentement OAuth]({oauth_consent_url}) pour donner \u00e0 Home Assistant l'acc\u00e8s \u00e0 vos Google Photos. Vous devez \u00e9galement cr\u00e9er des identifiants d'application li\u00e9s \u00e0 votre compte\u00a0:\n1. Acc\u00e9dez \u00e0 [Identifiants]({oauth_creds_url}) et cliquez sur **Cr\u00e9er des identifiants**.\n1. Dans la liste d\u00e9roulante, s\u00e9lectionnez **ID client OAuth**.\n1. S\u00e9lectionnez **Application Web** pour le type d'application."
+    },
+    "config": {
+        "abort": {
+            "access_not_configured": "Impossible d'acc\u00e9der \u00e0 l'API Google\u00a0:\n\n{message}",
+            "already_configured": "Le compte est d\u00e9j\u00e0 configur\u00e9",
+            "missing_configuration": "Le composant n'est pas configur\u00e9. Veuillez suivre la documentation.",
+            "unknown": "Erreur inattendue",
+            "wrong_account": "Mauvais compte\u00a0: veuillez vous authentifier avec le bon compte."
+        },
+        "create_entry": {
+            "default": "Authentification r\u00e9ussie"
+        },
+        "step": {
+            "auth": {
+                "title": "Associer un compte Google"
+            },
+            "pick_implementation": {
+                "data": {
+                    "implementation": "Identifiants d'application"
+                },
+                "data_description": {
+                    "implementation": "Les identifiants que vous souhaitez utiliser pour vous authentifier."
+                },
+                "title": "Choisir la m\u00e9thode d'authentification"
+            },
+            "reauth_confirm": {
+                "description": "L'int\u00e9gration Google Photos doit r\u00e9authentifier votre compte",
+                "title": "L'authentification a expir\u00e9 pour {name}"
+            }
+        }
+    },
+    "exceptions": {
+        "albums_failed": {
+            "message": "Impossible de r\u00e9cup\u00e9rer les albums depuis l'API Google Photos"
+        },
+        "api_error": {
+            "message": "L'API Google Photos a r\u00e9pondu avec une erreur\u00a0: {message}"
+        },
+        "create_album_error": {
+            "message": "\u00c9chec de la cr\u00e9ation de l'album\u00a0: {message}"
+        },
+        "file_too_large": {
+            "message": "`{filename}` est trop gros ({size} > {limit})"
+        },
+        "filename_does_not_exist": {
+            "message": "`{filename}` n'existe pas"
+        },
+        "filename_is_not_image": {
+            "message": "`{filename}` n'est pas une image"
+        },
+        "missing_upload_permission": {
+            "message": "Home Assistant n'a pas \u00e9t\u00e9 autoris\u00e9 \u00e0 t\u00e9l\u00e9verser vers Google Photos"
+        },
+        "no_access_to_path": {
+            "message": "Impossible de lire {filename}, aucun acc\u00e8s au chemin\u00a0; `allowlist_external_dirs` peut n\u00e9cessiter un ajustement dans `configuration.yaml`"
+        },
+        "upload_error": {
+            "message": "\u00c9chec du t\u00e9l\u00e9versement du contenu\u00a0: {message}"
+        }
+    },
+    "services": {
+        "upload": {
+            "description": "T\u00e9l\u00e9verse des images ou des vid\u00e9os vers Google Photos.",
+            "fields": {
+                "album": {
+                    "description": "Nom de l'album de destination pour le contenu t\u00e9l\u00e9vers\u00e9.",
+                    "example": "Photos de famille",
+                    "name": "Album"
+                },
+                "config_entry_id": {
+                    "description": "L'ID d'int\u00e9gration de Google Photos.",
+                    "name": "ID d'int\u00e9gration"
+                },
+                "filename": {
+                    "description": "Chemin vers l'image ou la vid\u00e9o \u00e0 t\u00e9l\u00e9verser.",
+                    "example": "{example_image_path}",
+                    "name": "Nom du fichier"
+                }
+            },
+            "name": "T\u00e9l\u00e9verser un m\u00e9dia sur Google Photos"
+        }
+    }
+}

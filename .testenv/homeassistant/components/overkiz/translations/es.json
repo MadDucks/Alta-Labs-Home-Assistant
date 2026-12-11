@@ -1,0 +1,230 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "La cuenta ya est\u00e1 configurada",
+            "cannot_connect": "No se pudo conectar",
+            "missing_configuration": "El componente no est\u00e1 configurado. Por favor, sigue la documentaci\u00f3n.",
+            "no_gateways": "No se encontraron puertas de enlace para tu cuenta.",
+            "reauth_wrong_account": "Solo puedes volver a autenticar esta entrada con la misma cuenta y concentrador de Overkiz",
+            "reconfigure_wrong_account": "Solo puedes volver a configurar esta entrada con la misma cuenta y el mismo hub de Overkiz."
+        },
+        "error": {
+            "application_not_allowed": "No es posible acceder a tu configuraci\u00f3n a trav\u00e9s de esta aplicaci\u00f3n.",
+            "cannot_connect": "No se pudo conectar",
+            "certificate_verify_failed": "No se pudo conectar con el host, fall\u00f3 la verificaci\u00f3n del certificado.",
+            "developer_mode_disabled": "Modo Desarrollador deshabilitado. Activa primero el Modo Desarrollador de tu Somfy TaHoma box.",
+            "invalid_auth": "Autenticaci\u00f3n no v\u00e1lida",
+            "no_such_token": "No se puede crear un token para esta puerta de enlace. Por favor, verifica si la cuenta est\u00e1 vinculada a esta puerta de enlace.",
+            "server_in_maintenance": "El servidor est\u00e1 ca\u00eddo por mantenimiento",
+            "too_many_attempts": "Demasiados intentos con un token no v\u00e1lido, prohibido temporalmente",
+            "too_many_requests": "Demasiadas solicitudes, int\u00e9ntalo de nuevo m\u00e1s tarde",
+            "unknown": "Error inesperado",
+            "unsupported_hardware": "Tu hardware {unsupported_device} no utiliza la plataforma Overkiz y no puede ser compatible con esta integraci\u00f3n."
+        },
+        "flow_title": "Puerta de enlace: {gateway_id}",
+        "step": {
+            "cloud": {
+                "data": {
+                    "password": "Contrase\u00f1a",
+                    "username": "Nombre de usuario"
+                },
+                "data_description": {
+                    "password": "La contrase\u00f1a de tu cuenta en la nube (aplicaci\u00f3n).",
+                    "username": "El nombre de usuario de tu cuenta en la nube (aplicaci\u00f3n)."
+                },
+                "description": "Introduce tus credenciales."
+            },
+            "local": {
+                "data": {
+                    "host": "Host",
+                    "token": "Token API",
+                    "verify_ssl": "Verificar el certificado SSL"
+                },
+                "data_description": {
+                    "host": "El nombre de host o la direcci\u00f3n IP de tu concentrador Overkiz.",
+                    "token": "Token generado por la aplicaci\u00f3n utilizada para controlar tu dispositivo.",
+                    "verify_ssl": "Verificar el certificado SSL. Selecciona esta opci\u00f3n solo si te conectas a trav\u00e9s del nombre de host."
+                },
+                "description": "Para conectarse localmente, necesitas una [puerta de enlace compatible]({local_api_docs}) y un token de API. La forma de generar el token depende de tu puerta de enlace, consulta la [documentaci\u00f3n de Overkiz]({token_docs}) para obtener instrucciones.\n\nA continuaci\u00f3n, introduce el token generado que aparece a continuaci\u00f3n y configura el host con tu PIN de puerta de enlace o la direcci\u00f3n IP de tu puerta de enlace."
+            },
+            "local_or_cloud": {
+                "data": {
+                    "api_type": "Tipo de API"
+                },
+                "data_description": {
+                    "api_type": "La API local solo est\u00e1 disponible en [ciertas puertas de enlace]({local_api_docs}). Los dispositivos y escenarios de climatizaci\u00f3n **no** est\u00e1n disponibles a trav\u00e9s de la API local."
+                },
+                "description": "Elige c\u00f3mo quieres conectarte a tu puerta de enlace."
+            },
+            "pick_implementation": {
+                "title": "Selecciona el m\u00e9todo de autenticaci\u00f3n"
+            },
+            "select_gateway": {
+                "data": {
+                    "gateway_id": "Puerta de enlace"
+                },
+                "data_description": {
+                    "gateway_id": "Selecciona la puerta de enlace que quieras a\u00f1adir."
+                },
+                "description": "Selecciona la puerta de enlace que quieras controlar con Home Assistant."
+            },
+            "user": {
+                "data": {
+                    "hub": "Servidor"
+                },
+                "data_description": {
+                    "hub": "Selecciona la aplicaci\u00f3n m\u00f3vil que utilizas para controlar tus dispositivos."
+                },
+                "description": "Selecciona tu servidor. La plataforma Overkiz es utilizada por varios proveedores como Somfy (Connexoon / TaHoma), Hitachi (Hi Kumo) y Atlantic (Cozytouch)."
+            }
+        }
+    },
+    "entity": {
+        "climate": {
+            "overkiz": {
+                "state_attributes": {
+                    "fan_mode": {
+                        "state": {
+                            "away": "Fuera",
+                            "bypass_boost": "Anulaci\u00f3n de impulso",
+                            "home_boost": "Impulso en casa",
+                            "kitchen_boost": "Impulso de cocina"
+                        }
+                    },
+                    "preset_mode": {
+                        "state": {
+                            "auto": "Auto",
+                            "comfort-1": "Confort -1 \u00b0C",
+                            "comfort-2": "Confort -2 \u00b0C",
+                            "drying": "Secando",
+                            "external": "Externo",
+                            "freeze": "Congelar",
+                            "frost_protection": "Protecci\u00f3n contra las heladas",
+                            "manual": "Manual",
+                            "night": "Noche",
+                            "prog": "Prog"
+                        }
+                    }
+                }
+            }
+        },
+        "select": {
+            "memorized_simple_volume": {
+                "state": {
+                    "highest": "El m\u00e1s alto",
+                    "standard": "Est\u00e1ndar"
+                }
+            },
+            "open_closed_partial": {
+                "state": {
+                    "closed": "Cerrado",
+                    "open": "Abierto",
+                    "partial": "Parcial"
+                }
+            },
+            "open_closed_pedestrian": {
+                "state": {
+                    "closed": "Cerrado",
+                    "open": "Abierto",
+                    "pedestrian": "Peatonal"
+                }
+            },
+            "operating_mode": {
+                "state": {
+                    "cooling": "Refrigeraci\u00f3n",
+                    "heating": "Calefacci\u00f3n"
+                }
+            }
+        },
+        "sensor": {
+            "battery": {
+                "state": {
+                    "absence": "Ausente",
+                    "critical": "Cr\u00edtica",
+                    "full": "Completa",
+                    "good": "Buena",
+                    "low": "Bajo",
+                    "medium": "Medio",
+                    "normal": "Normal",
+                    "verylow": "Muy bajo"
+                }
+            },
+            "discrete_rssi_level": {
+                "state": {
+                    "good": "Bueno",
+                    "low": "Bajo",
+                    "normal": "Normal",
+                    "verylow": "Muy bajo"
+                }
+            },
+            "priority_lock_originator": {
+                "state": {
+                    "external_gateway": "Puerta de enlace externa",
+                    "local_user": "Usuario local",
+                    "lsc": "LSC",
+                    "myself": "Yo mismo",
+                    "rain": "Lluvia",
+                    "saac": "SAAC",
+                    "security": "Seguridad",
+                    "sfc": "SFC",
+                    "temperature": "Temperatura",
+                    "timer": "Temporizador",
+                    "ups": "SAI",
+                    "user": "Usuario",
+                    "wind": "Viento"
+                }
+            },
+            "sensor_defect": {
+                "state": {
+                    "dead": "Muerto",
+                    "low_battery": "Bater\u00eda baja",
+                    "maintenance_required": "Requiere mantenimiento",
+                    "no_defect": "Sin defectos"
+                }
+            },
+            "sensor_room": {
+                "state": {
+                    "clean": "Limpio",
+                    "dirty": "Sucio"
+                }
+            },
+            "three_way_handle_direction": {
+                "state": {
+                    "closed": "Cerrado",
+                    "open": "Abierto",
+                    "tilt": "Inclinaci\u00f3n"
+                }
+            }
+        },
+        "water_heater": {
+            "overkiz": {
+                "state": {
+                    "auto": "Auto",
+                    "manual": "Manual",
+                    "performance": "Impulso"
+                }
+            }
+        }
+    },
+    "exceptions": {
+        "unsupported_set_position_and_tilt": {
+            "message": "Este dispositivo no permite ajustar la posici\u00f3n y la inclinaci\u00f3n simult\u00e1neamente."
+        }
+    },
+    "services": {
+        "set_cover_position_and_tilt": {
+            "description": "Mueve la persiana y la inclinaci\u00f3n a la posici\u00f3n deseada simult\u00e1neamente, evitando que el motor se detenga entre movimientos.",
+            "fields": {
+                "position": {
+                    "description": "Posici\u00f3n vertical objetivo. 0 significa cerrado, 100 significa completamente abierto.",
+                    "name": "Posici\u00f3n"
+                },
+                "tilt_position": {
+                    "description": "Posici\u00f3n de inclinaci\u00f3n objetivo. 0 significa cerrado, 100 significa completamente abierto.",
+                    "name": "Posici\u00f3n inclinada"
+                }
+            },
+            "name": "Establecer la posici\u00f3n e inclinaci\u00f3n de la cubierta."
+        }
+    }
+}

@@ -1,0 +1,92 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Naprava je \u017ee konfigurirana",
+            "not_xiaomi_aqara": "Ni prehod Xiaomi Aqara, odkrita naprava se ne ujema z znanimi prehodi"
+        },
+        "error": {
+            "discovery_error": "Prehoda Xiaomi Aqara ni bilo mogo\u010de najti, poskusite kot vmesnik uporabiti IP naslov naprave, na kateri se izvaja Home Assistant.",
+            "invalid_interface": "Neveljaven omre\u017eni vmesnik",
+            "invalid_key": "Neveljaven klju\u010d prehoda",
+            "invalid_mac": "Neveljaven naslov MAC"
+        },
+        "flow_title": "{name}",
+        "step": {
+            "select": {
+                "data": {
+                    "select_ip": "IP naslov"
+                },
+                "description": "Izberite prehod Xiaomi Aqara, s katerim se \u017eelite povezati"
+            },
+            "settings": {
+                "data": {
+                    "key": "Klju\u010d va\u0161ega prehoda",
+                    "name": "Ime prehoda"
+                },
+                "title": "Izbirne nastavitve"
+            },
+            "user": {
+                "data": {
+                    "host": "IP naslov (neobvezno)",
+                    "interface": "Omre\u017eni vmesnik, ki naj se uporabi",
+                    "mac": "MAC naslov (neobvezno)"
+                },
+                "description": "\u010ce polji IP in MAC pustite prazna, se uporabi samodejno odkrivanje."
+            }
+        }
+    },
+    "services": {
+        "add_device": {
+            "description": "Omogo\u010di dovoljenje za pridru\u017eitev prehodu Xiaomi Aqara za 30 sekund. Novo napravo lahko dodate pozneje z enkratnim pritiskom gumba za seznanjanje.",
+            "fields": {
+                "gw_mac": {
+                    "description": "MAC naslov prehoda Xiaomi Aqara.",
+                    "name": "MAC naslov prehoda"
+                }
+            },
+            "name": "Dodaj napravo"
+        },
+        "play_ringtone": {
+            "description": "Predvaja dolo\u010deno melodijo zvonjenja. Razli\u010dica vdelane programske opreme prehoda mora biti vsaj 1.4.1_145.",
+            "fields": {
+                "gw_mac": {
+                    "description": "MAC naslov prehoda Xiaomi Aqara.",
+                    "name": "MAC naslov prehoda"
+                },
+                "ringtone_id": {
+                    "description": "Eden od dovoljenih ID-jev melodij zvonjenja.",
+                    "name": "ID melodije zvonjenja"
+                },
+                "ringtone_vol": {
+                    "description": "Glasnost v odstotkih.",
+                    "name": "Glasnost zvonjenja"
+                }
+            },
+            "name": "Predvajaj melodijo zvonjenja"
+        },
+        "remove_device": {
+            "description": "Odstrani dolo\u010deno napravo. Odstranitev je potrebna, \u010de bo naprava seznanjena z drugim prehodom.",
+            "fields": {
+                "device_id": {
+                    "description": "Strojni naslov naprave, ki jo \u017eelite odstraniti.",
+                    "name": "ID naprave"
+                },
+                "gw_mac": {
+                    "description": "MAC naslov prehoda Xiaomi Aqara.",
+                    "name": "MAC naslov prehoda"
+                }
+            },
+            "name": "Odstrani napravo"
+        },
+        "stop_ringtone": {
+            "description": "Takoj ustavi predvajanje melodije zvonjenja.",
+            "fields": {
+                "gw_mac": {
+                    "description": "MAC naslov prehoda Xiaomi Aqara.",
+                    "name": "MAC naslov prehoda"
+                }
+            },
+            "name": "Ustavi zvonjenje"
+        }
+    }
+}

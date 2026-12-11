@@ -1,0 +1,267 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Dispositivo j\u00e1 configurado",
+            "connection_aborted": "A liga\u00e7\u00e3o falhou",
+            "unknown": "Erro inesperado"
+        },
+        "error": {
+            "connection_aborted": "O registo falhou, tente novamente.",
+            "invalid_sgtin_or_pin": "C\u00f3digo SGTIN ou PIN inv\u00e1lido. Por favor, tente novamente.",
+            "press_the_button": "Por favor, pressione o bot\u00e3o azul.",
+            "register_failed": "Falha ao registar. Por favor, tente novamente.",
+            "timeout_button": "Ultrapassado tempo limite para pressionar o bot\u00e3o azul, por favor, tente novamente."
+        },
+        "step": {
+            "init": {
+                "data": {
+                    "hapid": "ID do ponto de acesso (SGTIN)",
+                    "name": "Nome (opcional, usado como prefixo de nome para todos os dispositivos)",
+                    "pin": "C\u00f3digo PIN"
+                },
+                "description": "Se est\u00e1 prestes a registar uma **Homematic IP HCU1**, prima o bot\u00e3o na parte superior do dispositivo antes de continuar.\n\nO processo de registo deve estar conclu\u00eddo no prazo de 5 minutos.",
+                "title": "Escolher ponto de acesso HomematicIP"
+            },
+            "link": {
+                "description": "Prima o bot\u00e3o azul no ponto de acesso e o bot\u00e3o **Enviar** para registar HomematicIP com o Home Assistant.\n\n![Localiza\u00e7\u00e3o do bot\u00e3o na bridge](/ static/images/config_flows/config_homematicip_cloud.png)",
+                "title": "Associar ponto de acesso"
+            },
+            "reauth_confirm": {
+                "data": {
+                    "pin": "C\u00f3digo PIN"
+                },
+                "description": "O token de autentica\u00e7\u00e3o do seu ponto de acesso HomematicIP j\u00e1 n\u00e3o \u00e9 v\u00e1lido. Prima **Enviar** e, de seguida, prima o bot\u00e3o azul no seu ponto de acesso para se registar novamente.",
+                "title": "Reautenticar o ponto de acesso HomematicIP"
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "chamber_degraded": {
+                "name": "C\u00e2mara degradada"
+            },
+            "cloud_connection": {
+                "name": "Liga\u00e7\u00e3o \u00e0 nuvem"
+            },
+            "raining": {
+                "name": "A chover"
+            }
+        },
+        "event": {
+            "button": {
+                "name": "Bot\u00e3o {channel}",
+                "state_attributes": {
+                    "event_type": {
+                        "state": {
+                            "long_press": "Premir prolongadamente",
+                            "long_release": "Liberta\u00e7\u00e3o longa",
+                            "short_release": "Liberta\u00e7\u00e3o curta"
+                        }
+                    }
+                }
+            }
+        },
+        "light": {
+            "optical_signal_light": {
+                "state_attributes": {
+                    "effect": {
+                        "state": {
+                            "billow": "Billow",
+                            "blinking": "A piscar",
+                            "flash": "Pisca",
+                            "on": "Ligado"
+                        }
+                    }
+                }
+            }
+        },
+        "sensor": {
+            "channel_1_temperature": {
+                "name": "Temperatura do Canal 1"
+            },
+            "channel_2_temperature": {
+                "name": "Temperatura do Canal 2"
+            },
+            "delta_temperature": {
+                "name": "Diferen\u00e7a de temperatura"
+            },
+            "duty_cycle": {
+                "name": "Ciclo de trabalho"
+            },
+            "heating": {
+                "name": "A aquecer"
+            },
+            "smoke_detector_alarm_counter": {
+                "name": "Contador de alarmes"
+            },
+            "smoke_detector_dirt_level": {
+                "name": "N\u00edvel de sujidade"
+            },
+            "smoke_detector_last_alarm": {
+                "name": "\u00daltimo alarme"
+            },
+            "smoke_detector_last_test": {
+                "name": "\u00daltimo teste"
+            },
+            "smoke_detector_test_counter": {
+                "name": "Contador de teste"
+            },
+            "tilt_angle": {
+                "name": "\u00c2ngulo de inclina\u00e7\u00e3o"
+            },
+            "tilt_state": {
+                "state": {
+                    "neutral": "Neutro",
+                    "non_neutral": "N\u00e3o neutro",
+                    "tilted": "Inclinado"
+                }
+            },
+            "today_rain": {
+                "name": "Hoje chove"
+            },
+            "window_state": {
+                "name": "Estado da janela",
+                "state": {
+                    "closed": "Fechada",
+                    "open": "Aberto",
+                    "tilted": "Inclinado"
+                }
+            }
+        }
+    },
+    "exceptions": {
+        "access_point_not_found": {
+            "message": "N\u00e3o foi encontrado nenhum ponto de acesso correspondente para o ID do ponto de acesso {id}"
+        },
+        "alarm_activation_blocked": {
+            "message": "O sistema de alarme n\u00e3o foi ativado porque os seguintes dispositivos indicam um problema: {devices}"
+        },
+        "alarm_activation_failed": {
+            "message": "O sistema de alarme n\u00e3o aceitou o estado solicitado"
+        }
+    },
+    "services": {
+        "activate_eco_mode_with_duration": {
+            "description": "Ativa o modo eco durante um per\u00edodo de tempo especificado.",
+            "fields": {
+                "accesspoint_id": {
+                    "description": "O ID do ponto de acesso IP Homematic.",
+                    "name": "ID do ponto de acesso"
+                },
+                "duration": {
+                    "description": "A dura\u00e7\u00e3o do modo eco em minutos.",
+                    "name": "Dura\u00e7\u00e3o"
+                }
+            },
+            "name": "Ativar o modo eco com dura\u00e7\u00e3o"
+        },
+        "activate_eco_mode_with_period": {
+            "description": "Ativa o modo eco at\u00e9 \u00e0 hora indicada.",
+            "fields": {
+                "accesspoint_id": {
+                    "description": "O ID do ponto de acesso IP Homematic.",
+                    "name": "ID do ponto de acesso"
+                },
+                "endtime": {
+                    "description": "O momento em que o modo eco deve ser automaticamente desativado.",
+                    "name": "Hora de fim"
+                }
+            },
+            "name": "Ativar o eco mais com o per\u00edodo"
+        },
+        "activate_vacation": {
+            "description": "Ativa o modo de f\u00e9rias at\u00e9 \u00e0 hora indicada.",
+            "fields": {
+                "accesspoint_id": {
+                    "description": "O ID do ponto de acesso IP Homematic.",
+                    "name": "ID do ponto de acesso"
+                },
+                "endtime": {
+                    "description": "A hora em que o modo de f\u00e9rias deve ser automaticamente desativado.",
+                    "name": "Hora de fim"
+                },
+                "temperature": {
+                    "description": "A temperatura definida durante o modo de f\u00e9rias.",
+                    "name": "Temperatura"
+                }
+            },
+            "name": "Ativar f\u00e9rias"
+        },
+        "deactivate_eco_mode": {
+            "description": "Desativa imediatamente o modo Eco.",
+            "fields": {
+                "accesspoint_id": {
+                    "description": "O ID do ponto de acesso IP Homematic.",
+                    "name": "ID do ponto de acesso"
+                }
+            },
+            "name": "Desativar o modo eco"
+        },
+        "deactivate_vacation": {
+            "description": "Desativa imediatamente o modo de f\u00e9rias.",
+            "fields": {
+                "accesspoint_id": {
+                    "description": "O ID do ponto de acesso IP Homematic.",
+                    "name": "ID do ponto de acesso"
+                }
+            },
+            "name": "Desativar f\u00e9rias"
+        },
+        "dump_hap_config": {
+            "description": "Descarrega a configura\u00e7\u00e3o do(s) ponto(s) de acesso IP Homematic.",
+            "fields": {
+                "anonymize": {
+                    "description": "A configura\u00e7\u00e3o deve ser anonimizada?",
+                    "name": "Anonimizar"
+                },
+                "config_output_file_prefix": {
+                    "description": "Nome do ficheiro de configura\u00e7\u00e3o. O SGTIN do HAP ser\u00e1 sempre anexado.",
+                    "name": "Prefixo do ficheiro de sa\u00edda de configura\u00e7\u00e3o"
+                },
+                "config_output_path": {
+                    "description": "Caminho para guardar a configura\u00e7\u00e3o. A predefini\u00e7\u00e3o \u00e9 'A pasta de configura\u00e7\u00e3o do seu Home Assistant'.",
+                    "name": "Configurar o caminho de sa\u00edda"
+                }
+            },
+            "name": "Descarregar a configura\u00e7\u00e3o do HAP"
+        },
+        "reset_energy_counter": {
+            "description": "Rep\u00f5e o contador de energia de uma entidade de medi\u00e7\u00e3o.",
+            "fields": {
+                "entity_id": {
+                    "description": "O ID da entidade de medi\u00e7\u00e3o. Utilizar a palavra-chave \"todos\" para repor todos os contadores de energia.",
+                    "name": "Entidade"
+                }
+            },
+            "name": "Repor o contador de energia"
+        },
+        "set_active_climate_profile": {
+            "description": "Define o \u00edndice do perfil clim\u00e1tico ativo.",
+            "fields": {
+                "climate_profile_index": {
+                    "description": "O \u00edndice do perfil clim\u00e1tico.",
+                    "name": "\u00cdndice do perfil clim\u00e1tico"
+                },
+                "entity_id": {
+                    "description": "O ID da entidade clim\u00e1tica. Utilizar a palavra-chave \"all\" para mudar o perfil para todas as entidades.",
+                    "name": "Entidade"
+                }
+            },
+            "name": "Definir perfil clim\u00e1tico ativo"
+        },
+        "set_home_cooling_mode": {
+            "description": "Define o modo de aquecimento/arrefecimento para toda a casa",
+            "fields": {
+                "accesspoint_id": {
+                    "description": "O ID do ponto de acesso IP Homematic.",
+                    "name": "ID do ponto de acesso"
+                },
+                "cooling": {
+                    "description": "Ativar para o modo de arrefecimento, desativar para o modo de aquecimento",
+                    "name": "Arrefecimento"
+                }
+            },
+            "name": "Definir o modo de arrefecimento dom\u00e9stico"
+        }
+    }
+}

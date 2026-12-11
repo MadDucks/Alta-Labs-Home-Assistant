@@ -1,0 +1,846 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Prietaisas jau sukonfig\u016bruotas",
+            "reauth_successful": "Pakartotinis autentifikavimas buvo s\u0117kmingas",
+            "unique_id_mismatch": "Prietaiso serijos numeris nesutampa su ankstesniu serijos numeriu"
+        },
+        "error": {
+            "cannot_connect": "Nepavyksta prisijungti: {reason}",
+            "invalid_auth": "Neteisingas autentifikavimas: {reason}",
+            "unknown": "Netik\u0117ta klaida"
+        },
+        "flow_title": "{serial} ({host})",
+        "step": {
+            "reauth_confirm": {
+                "data": {
+                    "password": "Slapta\u017eodis",
+                    "token": "Envoy prieigos \u017eetonas",
+                    "use_manual_token": "Rankiniu b\u016bdu \u012fveskite Envoy prieigos rakt\u0105",
+                    "username": "Naudotojo vardas"
+                },
+                "data_description": {
+                    "password": "Tu\u0161\u010dias arba Enphase Cloud slapta\u017eodis",
+                    "token": "Eikite \u012f [Enphase prisijungim\u0105]({enphase_url}), kad gautum\u0117te nauj\u0105 prieigos rakt\u0105. Dabartinis prieigos rakto galiojimo laikas: {token_life} dien\u0173.",
+                    "use_manual_token": "Jei j\u016bs\u0173 Enphase Cloud paskyroje \u012fjungtas daugiafaktoris autentifikavimas, pa\u017eym\u0117kite \u0161i\u0105 parinkt\u012f, kad rankiniu b\u016bdu prid\u0117tum\u0117te arba atnaujintum\u0117te prieigos rakt\u0105.",
+                    "username": "Diegimo programos arba Enphase Cloud naudotojo vardas"
+                },
+                "description": "Jei naudojate 7.0 ir naujesn\u0117s versijos programin\u0119-technin\u0119 \u012frang\u0105, \u012fveskite Enphase debesijos kredencialus, senesniems modeliams \u012fveskite naudotojo vard\u0105 \u201einstaller\u201c be slapta\u017eod\u017eio."
+            },
+            "reconfigure": {
+                "data": {
+                    "host": "Host",
+                    "password": "Slapta\u017eodis",
+                    "token": "Envoy prieigos \u017eetonas",
+                    "use_manual_token": "Rankiniu b\u016bdu \u012fveskite Envoy prieigos rakt\u0105",
+                    "username": "Naudotojo vardas"
+                },
+                "data_description": {
+                    "host": "\u201eEnphase Envoy\u201c prieigos vart\u0173 pagrindinio kompiuterio pavadinimas arba IP adresas.",
+                    "password": "Tu\u0161\u010dias arba Enphase Cloud slapta\u017eodis",
+                    "token": "Eikite \u012f [Enphase prisijungim\u0105]({enphase_url}), kad gautum\u0117te nauj\u0105 prieigos rakt\u0105. Dabartinis prieigos rakto galiojimo laikas: {token_life} dien\u0173.",
+                    "use_manual_token": "Jei j\u016bs\u0173 Enphase Cloud paskyroje \u012fjungtas daugiafaktoris autentifikavimas, pa\u017eym\u0117kite \u0161i\u0105 parinkt\u012f, kad rankiniu b\u016bdu prid\u0117tum\u0117te arba atnaujintum\u0117te prieigos rakt\u0105.",
+                    "username": "Diegimo programos arba Enphase Cloud naudotojo vardas"
+                },
+                "description": "Jei naudojate 7.0 ir naujesn\u0117s versijos programin\u0119-technin\u0119 \u012frang\u0105, \u012fveskite Enphase debesijos kredencialus, senesniems modeliams \u012fveskite naudotojo vard\u0105 \u201einstaller\u201c be slapta\u017eod\u017eio."
+            },
+            "user": {
+                "data": {
+                    "host": "Host",
+                    "password": "Slapta\u017eodis",
+                    "token": "Envoy prieigos \u017eetonas",
+                    "use_manual_token": "Rankiniu b\u016bdu \u012fveskite Envoy prieigos rakt\u0105",
+                    "username": "Naudotojo vardas"
+                },
+                "data_description": {
+                    "host": "\u201eEnphase Envoy\u201c prieigos vart\u0173 pagrindinio kompiuterio pavadinimas arba IP adresas.",
+                    "password": "Tu\u0161\u010dias arba Enphase Cloud slapta\u017eodis",
+                    "token": "Eikite \u012f [Enphase prisijungim\u0105]({enphase_url}), kad gautum\u0117te nauj\u0105 prieigos rakt\u0105. Dabartinis prieigos rakto galiojimo laikas: {token_life} dien\u0173.",
+                    "use_manual_token": "Jei j\u016bs\u0173 Enphase Cloud paskyroje \u012fjungtas daugiafaktoris autentifikavimas, pa\u017eym\u0117kite \u0161i\u0105 parinkt\u012f, kad rankiniu b\u016bdu prid\u0117tum\u0117te arba atnaujintum\u0117te prieigos rakt\u0105.",
+                    "username": "Diegimo programos arba Enphase Cloud naudotojo vardas"
+                },
+                "description": "Jei naudojate 7.0 ir naujesn\u0117s versijos programin\u0119-technin\u0119 \u012frang\u0105, \u012fveskite Enphase debesijos kredencialus, senesniems modeliams \u012fveskite naudotojo vard\u0105 \u201einstaller\u201c be slapta\u017eod\u017eio."
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "communicating": {
+                "name": "Bendrauti"
+            },
+            "dc_switch": {
+                "name": "Nuolatin\u0117s srov\u0117s jungiklis"
+            },
+            "grid_status": {
+                "name": "Tinklo b\u016bsena"
+            },
+            "operating": {
+                "name": "Veikiantis"
+            },
+            "producing": {
+                "name": "Gamyba"
+            }
+        },
+        "button": {
+            "acb_sleep": {
+                "name": "Miegas"
+            },
+            "acb_wake": {
+                "name": "Pabudimas"
+            }
+        },
+        "number": {
+            "cutoff_battery_level": {
+                "name": "Nutraukite akumuliatoriaus lyg\u012f"
+            },
+            "reserve_soc": {
+                "name": "Rezervin\u0117s baterijos lygis"
+            },
+            "restore_battery_level": {
+                "name": "Atkurkite akumuliatoriaus lyg\u012f"
+            }
+        },
+        "select": {
+            "acb_sleep_soc": {
+                "name": "Akumuliatoriaus miego re\u017eimo tikslinis lygis",
+                "state": {
+                    "0-5": "0 - 5%",
+                    "10-15": "10 - 15%",
+                    "15-20": "15 - 20%",
+                    "20-25": "20 - 25%",
+                    "25-30": "25 - 30%",
+                    "30-35": "30 - 35%",
+                    "35-40": "35 - 40%",
+                    "40-45": "40 - 45%",
+                    "45-50": "45 - 50%",
+                    "5-10": "5 - 10%",
+                    "50-55": "50 - 55%",
+                    "55-60": "55 - 60%",
+                    "60-65": "60 - 65%",
+                    "65-70": "65 - 70%",
+                    "70-75": "70 - 75%",
+                    "75-80": "75 - 80%",
+                    "80-85": "80 - 85%",
+                    "85-90": "85 - 90%",
+                    "90-95": "90 - 95%",
+                    "95-100": "95 - 100%"
+                }
+            },
+            "relay_generator_action": {
+                "name": "Generatoriaus veiksmas",
+                "state": {
+                    "none": "N\u0117 vienas",
+                    "not_powered": "Nemaitinamas",
+                    "powered": "Maitinamas",
+                    "schedule": "Laikykit\u0117s tvarkara\u0161\u010dio"
+                }
+            },
+            "relay_grid_action": {
+                "name": "Tinklo veiksmas",
+                "state": {
+                    "none": "N\u0117 vienas",
+                    "not_powered": "Nemaitinamas",
+                    "powered": "Maitinamas",
+                    "schedule": "Laikykit\u0117s tvarkara\u0161\u010dio"
+                }
+            },
+            "relay_microgrid_action": {
+                "name": "Mikrotinklo veiksmai",
+                "state": {
+                    "none": "N\u0117 vienas",
+                    "not_powered": "Nemaitinamas",
+                    "powered": "Maitinamas",
+                    "schedule": "Laikykit\u0117s tvarkara\u0161\u010dio"
+                }
+            },
+            "relay_mode": {
+                "name": "Re\u017eimas",
+                "state": {
+                    "battery": "Akumuliatoriaus lygis",
+                    "standard": "Standartinis"
+                }
+            },
+            "storage_mode": {
+                "name": "Saugojimo re\u017eimas",
+                "state": {
+                    "backup": "Pilna atsargin\u0117 kopija",
+                    "savings": "Taupymo re\u017eimas",
+                    "self_consumption": "Savaranki\u0161kas vartojimas"
+                }
+            }
+        },
+        "sensor": {
+            "ac_current": {
+                "name": "Kintamoji srov\u0117"
+            },
+            "ac_voltage": {
+                "name": "Kintamoji \u012ftampa"
+            },
+            "acb_aggregate_sleep_state": {
+                "name": "Miego b\u016bsena",
+                "state": {
+                    "asleep": "Miegantis",
+                    "awake": "Pabudimas",
+                    "going_to_sleep": "Einu miegoti",
+                    "mixed": "Mi\u0161rus",
+                    "waking": "Pabudimas"
+                }
+            },
+            "acb_available_energy": {
+                "name": "Galima ACB akumuliatoriaus energija"
+            },
+            "acb_battery_charge_status": {
+                "name": "\u012ekrovimo b\u016bsena",
+                "state": {
+                    "charging": "\u012ekrovimas",
+                    "discharging": "I\u0161sikrovimas",
+                    "idle": "Nedaroma nieko"
+                }
+            },
+            "acb_battery_sleep_soc_target": {
+                "name": "Miego SOC tikslas"
+            },
+            "acb_battery_sleep_state": {
+                "name": "Miego b\u016bsena",
+                "state": {
+                    "asleep": "Miegantis",
+                    "awake": "Pabudimas",
+                    "going_to_sleep": "Einu miegoti",
+                    "waking": "Pabudimas"
+                }
+            },
+            "acb_battery_soc": {
+                "name": "\u012ekrovimo b\u016bsena"
+            },
+            "acb_battery_state": {
+                "name": "Baterijos b\u016bsena",
+                "state": {
+                    "charging": "\u012ekrovimas",
+                    "discharging": "I\u0161sikrovimas",
+                    "full": "Pilnas",
+                    "idle": "Nedaroma nieko"
+                }
+            },
+            "acb_max_capacity": {
+                "name": "ACB Baterijos talpa"
+            },
+            "admin_state": {
+                "name": "Administratoriaus b\u016bsena",
+                "state": {
+                    "off_grid": "Ne tinkle",
+                    "on_grid": "Tinklelyje"
+                }
+            },
+            "aggregated_available_energy": {
+                "name": "Bendra galima akumuliatoriaus energija"
+            },
+            "aggregated_max_capacity": {
+                "name": "Bendra akumuliatoriaus talpa"
+            },
+            "aggregated_soc": {
+                "name": "Apibendrintas akumuliatoriaus SOC"
+            },
+            "available_energy": {
+                "name": "Galima akumuliatoriaus energija"
+            },
+            "backfeed_ct_current": {
+                "name": "Atgalinio tiekimo CT srov\u0117"
+            },
+            "backfeed_ct_current_phase": {
+                "name": "Atgalinio tiekimo CT srov\u0117 {phase_name}"
+            },
+            "backfeed_ct_energy_delivered": {
+                "name": "Tiekiama atgalinio maitinimo CT energija"
+            },
+            "backfeed_ct_energy_delivered_phase": {
+                "name": "Tiekiama atgalinio maitinimo CT energija {phase_name}"
+            },
+            "backfeed_ct_energy_received": {
+                "name": "Gauta atgalinio CT energija"
+            },
+            "backfeed_ct_energy_received_phase": {
+                "name": "Gauta atgalinio CT energija {phase_name}"
+            },
+            "backfeed_ct_frequency": {
+                "name": "Da\u017enio atgalinio perdavimo CT"
+            },
+            "backfeed_ct_frequency_phase": {
+                "name": "Da\u017enio atgalinio perdavimo CT {phase_name}"
+            },
+            "backfeed_ct_metering_status": {
+                "name": "Matavimo b\u016bsena atgalinio tiekimo CT"
+            },
+            "backfeed_ct_metering_status_phase": {
+                "name": "Matavimo b\u016bsena atgalinio tiekimo CT {phase_name}"
+            },
+            "backfeed_ct_power": {
+                "name": "Atgalinio maitinimo CT galia"
+            },
+            "backfeed_ct_power_phase": {
+                "name": "Atgalinio maitinimo CT galia {phase_name}"
+            },
+            "backfeed_ct_powerfactor": {
+                "name": "Galios koeficientas atgalinio maitinimo CT"
+            },
+            "backfeed_ct_powerfactor_phase": {
+                "name": "Galios koeficientas atgalinio maitinimo CT {phase_name}"
+            },
+            "backfeed_ct_status_flags": {
+                "name": "Skaitiklio b\u016bsenos \u017eym\u0117s aktyvios atgalinio tiekimo CT"
+            },
+            "backfeed_ct_status_flags_phase": {
+                "name": "Skaitiklio b\u016bsenos \u017eym\u0117s aktyvios atgalinio tiekimo CT {phase_name}"
+            },
+            "backfeed_ct_voltage": {
+                "name": "\u012etampos atgalinio maitinimo CT"
+            },
+            "backfeed_ct_voltage_phase": {
+                "name": "\u012etampos atgalinio maitinimo CT {phase_name}"
+            },
+            "balanced_net_consumption": {
+                "name": "Subalansuotas grynosios energijos suvartojimas"
+            },
+            "balanced_net_consumption_phase": {
+                "name": "Subalansuotas grynasis energijos suvartojimas {phase_name}"
+            },
+            "battery_discharge": {
+                "name": "Dabartinis akumuliatoriaus i\u0161sikrovimas"
+            },
+            "battery_discharge_phase": {
+                "name": "Dabartinis akumuliatoriaus i\u0161sikrovimas {phase_name}"
+            },
+            "configured_reserve_soc": {
+                "name": "Sukonfig\u016bruotas rezervinis akumuliatoriaus lygis"
+            },
+            "current_power_consumption": {
+                "name": "Dabartinis energijos suvartojimas"
+            },
+            "current_power_consumption_phase": {
+                "name": "Dabartinis energijos suvartojimas {phase_name}"
+            },
+            "current_power_production": {
+                "name": "Dabartin\u0117 elektros gamyba"
+            },
+            "current_power_production_phase": {
+                "name": "Dabartin\u0117 energijos gamyba {phase_name}"
+            },
+            "daily_consumption": {
+                "name": "Energijos suvartojimas \u0161iandien"
+            },
+            "daily_consumption_phase": {
+                "name": "Energijos suvartojimas \u0161iandien {phase_name}"
+            },
+            "daily_production": {
+                "name": "Energijos gamyba \u0161iandien"
+            },
+            "daily_production_phase": {
+                "name": "Energijos gamyba \u0161iandien {phase_name}"
+            },
+            "dc_current": {
+                "name": "Nuolatin\u0117 srov\u0117"
+            },
+            "dc_voltage": {
+                "name": "Nuolatin\u0117 \u012ftampa"
+            },
+            "energy_produced": {
+                "name": "Energijos gamyba nuo ankstesn\u0117s ataskaitos"
+            },
+            "energy_today": {
+                "name": "Energijos gamyba \u0161iandien"
+            },
+            "evse_ct_current": {
+                "name": "EVSE CT srov\u0117"
+            },
+            "evse_ct_current_phase": {
+                "name": "EVSE CT srov\u0117 {phase_name}"
+            },
+            "evse_ct_energy_delivered": {
+                "name": "EVSE CT tiekiama energija"
+            },
+            "evse_ct_energy_delivered_phase": {
+                "name": "EVSE CT tiekiama energija {phase_name}"
+            },
+            "evse_ct_energy_received": {
+                "name": "EVSE KT gauta energija"
+            },
+            "evse_ct_energy_received_phase": {
+                "name": "EVSE KT gauta energija {phase_name}"
+            },
+            "evse_ct_frequency": {
+                "name": "Da\u017enis EVSE CT"
+            },
+            "evse_ct_frequency_phase": {
+                "name": "Da\u017enis EVSE CT {phase_name}"
+            },
+            "evse_ct_metering_status": {
+                "name": "Matavimo b\u016bsena EVSE CT"
+            },
+            "evse_ct_metering_status_phase": {
+                "name": "Matavimo b\u016bsena EVSE CT {phase_name}"
+            },
+            "evse_ct_power": {
+                "name": "EVSE CT galia"
+            },
+            "evse_ct_power_phase": {
+                "name": "EVSE CT galia {phase_name}"
+            },
+            "evse_ct_powerfactor": {
+                "name": "Galios koeficientas EVSE CT"
+            },
+            "evse_ct_powerfactor_phase": {
+                "name": "Galios koeficientas EVSE CT {phase_name}"
+            },
+            "evse_ct_status_flags": {
+                "name": "Skaitiklio b\u016bsenos \u017eym\u0117s aktyvios EVSE CT"
+            },
+            "evse_ct_status_flags_phase": {
+                "name": "Skaitiklio b\u016bsenos \u017eym\u0117s aktyvios EVSE CT {phase_name}"
+            },
+            "evse_ct_voltage": {
+                "name": "\u012etampa EVSE CT"
+            },
+            "evse_ct_voltage_phase": {
+                "name": "\u012etampa EVSE CT {phase_name}"
+            },
+            "grid_status": {
+                "name": "Tinklo b\u016bsena",
+                "state": {
+                    "off_grid": "Ne tinkle",
+                    "on_grid": "Tinklelyje",
+                    "synchronizing": "Sinchronizavimas su tinkleliu"
+                }
+            },
+            "last_report_duration": {
+                "name": "Paskutin\u0117s ataskaitos trukm\u0117"
+            },
+            "last_reported": {
+                "name": "Paskutin\u012f kart\u0105 prane\u0161ta"
+            },
+            "lifetime_balanced_net_consumption": {
+                "name": "Vis\u0105 gyvenim\u0105 subalansuotas grynasis energijos suvartojimas"
+            },
+            "lifetime_balanced_net_consumption_phase": {
+                "name": "Vis\u0105 gyvenim\u0105 subalansuotas grynasis energijos suvartojimas {phase_name}"
+            },
+            "lifetime_battery_charged": {
+                "name": "Vis\u0105 laik\u0105 \u012fkrauta baterijos energija"
+            },
+            "lifetime_battery_charged_phase": {
+                "name": "Vis\u0105 gyvenim\u0105 trunkan\u010dio akumuliatoriaus energija \u012fkrauta {phase_name}"
+            },
+            "lifetime_battery_discharged": {
+                "name": "Vis\u0105 gyvenim\u0105 trunkan\u010dio akumuliatoriaus energija i\u0161sikrovusi"
+            },
+            "lifetime_battery_discharged_phase": {
+                "name": "Vis\u0105 gyvenim\u0105 trunkan\u010dio akumuliatoriaus energija i\u0161sikrov\u0117 {phase_name}"
+            },
+            "lifetime_consumption": {
+                "name": "Viso gyvenimo energijos suvartojimas"
+            },
+            "lifetime_consumption_phase": {
+                "name": "Energijos suvartojimas per vis\u0105 gyvenim\u0105 {phase_name}"
+            },
+            "lifetime_energy": {
+                "name": "Viso gyvenimo energijos gamyba"
+            },
+            "lifetime_net_consumption": {
+                "name": "Neto energijos suvartojimas vis\u0105 gyvenim\u0105"
+            },
+            "lifetime_net_consumption_phase": {
+                "name": "Viso naudojimo grynasis energijos suvartojimas {phase_name}"
+            },
+            "lifetime_net_production": {
+                "name": "Grynosios energijos gamyba vis\u0105 gyvenim\u0105"
+            },
+            "lifetime_net_production_phase": {
+                "name": "Per vis\u0105 gyvavimo laikotarp\u012f grynosios energijos gamyba {phase_name}"
+            },
+            "lifetime_production": {
+                "name": "Viso gyvenimo energijos gamyba"
+            },
+            "lifetime_production_phase": {
+                "name": "Energijos gamyba vis\u0105 gyvenim\u0105 {phase_name}"
+            },
+            "load_ct_current": {
+                "name": "Apkrovos CT srov\u0117"
+            },
+            "load_ct_current_phase": {
+                "name": "Apkrovos CT srov\u0117 {phase_name}"
+            },
+            "load_ct_energy_delivered": {
+                "name": "Tiekiamos CT energijos apkrova"
+            },
+            "load_ct_energy_delivered_phase": {
+                "name": "Tiekiamos CT energijos apkrova {phase_name}"
+            },
+            "load_ct_energy_received": {
+                "name": "Gauta apkrovos CT energija"
+            },
+            "load_ct_energy_received_phase": {
+                "name": "Gauta apkrovos CT energija {phase_name}"
+            },
+            "load_ct_frequency": {
+                "name": "Da\u017enio apkrova CT"
+            },
+            "load_ct_frequency_phase": {
+                "name": "Da\u017enio apkrova CT {phase_name}"
+            },
+            "load_ct_metering_status": {
+                "name": "Matavimo b\u016bsenos apkrovos CT"
+            },
+            "load_ct_metering_status_phase": {
+                "name": "Matavimo b\u016bsenos apkrovos CT {phase_name}"
+            },
+            "load_ct_power": {
+                "name": "Apkrovos CT galia"
+            },
+            "load_ct_power_phase": {
+                "name": "Apkrovos CT galia {phase_name}"
+            },
+            "load_ct_powerfactor": {
+                "name": "Galios koeficiento apkrova CT"
+            },
+            "load_ct_powerfactor_phase": {
+                "name": "Galios koeficiento apkrova CT {phase_name}"
+            },
+            "load_ct_status_flags": {
+                "name": "Skaitiklio b\u016bsenos \u017eym\u0117s aktyvios apkrovos CT"
+            },
+            "load_ct_status_flags_phase": {
+                "name": "Skaitiklio b\u016bsenos \u017eym\u0117s aktyvios apkrovos CT {phase_name}"
+            },
+            "load_ct_voltage": {
+                "name": "\u012etampos apkrovos CT"
+            },
+            "load_ct_voltage_phase": {
+                "name": "\u012etampos apkrovos CT {phase_name}"
+            },
+            "max_capacity": {
+                "name": "Baterijos talpa"
+            },
+            "max_reported": {
+                "name": "Did\u017eiausia galia per vis\u0105 eksploatavimo laikotarp\u012f"
+            },
+            "mid_state": {
+                "name": "MID b\u016bsena",
+                "state": {
+                    "close": "U\u017edaryta",
+                    "open": "Atidaryta"
+                }
+            },
+            "net_consumption": {
+                "name": "Dabartinis grynosios energijos suvartojimas"
+            },
+            "net_consumption_phase": {
+                "name": "Dabartinis grynosios energijos suvartojimas {phase_name}"
+            },
+            "net_ct_current": {
+                "name": "Grynasis suvartojimas CT srov\u0117"
+            },
+            "net_ct_current_phase": {
+                "name": "Grynasis suvartojimas CT srov\u0117 {phase_name}"
+            },
+            "net_ct_frequency": {
+                "name": "Da\u017enio grynasis suvartojimas CT"
+            },
+            "net_ct_frequency_phase": {
+                "name": "Da\u017enio grynasis suvartojimas CT {phase_name}"
+            },
+            "net_ct_metering_status": {
+                "name": "Matavimo b\u016bsena grynasis suvartojimas CT"
+            },
+            "net_ct_metering_status_phase": {
+                "name": "Matavimo b\u016bsena grynasis suvartojimas CT {phase_name}"
+            },
+            "net_ct_powerfactor": {
+                "name": "Galios koeficientas grynasis suvartojimas CT"
+            },
+            "net_ct_powerfactor_phase": {
+                "name": "Galios koeficiento grynasis suvartojimas CT {phase_name}"
+            },
+            "net_ct_status_flags": {
+                "name": "Skaitiklio b\u016bsena rodo aktyv\u0173 grynojo suvartojimo CT"
+            },
+            "net_ct_status_flags_phase": {
+                "name": "Skaitiklio b\u016bsenos v\u0117liav\u0117l\u0117s aktyvus neto suvartojimas CT {phase_name}"
+            },
+            "net_ct_voltage": {
+                "name": "\u012etampos grynasis suvartojimas CT"
+            },
+            "net_ct_voltage_phase": {
+                "name": "Neto suvartojamos \u012ftampos CT {phase_name}"
+            },
+            "production_ct_current": {
+                "name": "Gamybos CT srov\u0117"
+            },
+            "production_ct_current_phase": {
+                "name": "Gamybos CT srov\u0117 {phase_name}"
+            },
+            "production_ct_energy_delivered": {
+                "name": "Gamybos CT tiekiama energija"
+            },
+            "production_ct_energy_delivered_phase": {
+                "name": "Gamybos CT tiekiama energija {phase_name}"
+            },
+            "production_ct_energy_received": {
+                "name": "Gamybos CT gauta energija"
+            },
+            "production_ct_energy_received_phase": {
+                "name": "Gamybos CT gauta energija {phase_name}"
+            },
+            "production_ct_frequency": {
+                "name": "Da\u017enio gamybos KT"
+            },
+            "production_ct_frequency_phase": {
+                "name": "Da\u017enio gamybos CT {phase_name}"
+            },
+            "production_ct_metering_status": {
+                "name": "Matavimo b\u016bsenos gamybos CT"
+            },
+            "production_ct_metering_status_phase": {
+                "name": "Matavimo b\u016bsenos gamybos CT {phase_name}"
+            },
+            "production_ct_power": {
+                "name": "Gamybos CT galia"
+            },
+            "production_ct_power_phase": {
+                "name": "Gamybos CT galia {phase_name}"
+            },
+            "production_ct_powerfactor": {
+                "name": "Galios faktoriaus gamybos CT"
+            },
+            "production_ct_powerfactor_phase": {
+                "name": "Galios faktoriaus gamybos CT {phase_name}"
+            },
+            "production_ct_status_flags": {
+                "name": "Skaitiklio b\u016bsenos v\u0117liav\u0117l\u0117s aktyvios gamybos CT"
+            },
+            "production_ct_status_flags_phase": {
+                "name": "Skaitiklio b\u016bsenos \u017eymos aktyvios gamybos CT {phase_name}"
+            },
+            "production_ct_voltage": {
+                "name": "\u012etampos gamybos CT"
+            },
+            "production_ct_voltage_phase": {
+                "name": "\u012etampos gamybos CT {phase_name}"
+            },
+            "pv3p_ct_current": {
+                "name": "PV3P CT srov\u0117"
+            },
+            "pv3p_ct_current_phase": {
+                "name": "PV3P CT srov\u0117 {phase_name}"
+            },
+            "pv3p_ct_energy_delivered": {
+                "name": "PV3P CT tiekiama energija"
+            },
+            "pv3p_ct_energy_delivered_phase": {
+                "name": "PV3P CT tiekiama energija {phase_name}"
+            },
+            "pv3p_ct_energy_received": {
+                "name": "Gauta PV3P CT energija"
+            },
+            "pv3p_ct_energy_received_phase": {
+                "name": "Gauta PV3P CT energija {phase_name}"
+            },
+            "pv3p_ct_frequency": {
+                "name": "Da\u017enis PV3P CT"
+            },
+            "pv3p_ct_frequency_phase": {
+                "name": "Da\u017enis PV3P CT {phase_name}"
+            },
+            "pv3p_ct_metering_status": {
+                "name": "Matavimo b\u016bsena PV3P CT"
+            },
+            "pv3p_ct_metering_status_phase": {
+                "name": "Matavimo b\u016bsena PV3P CT {phase_name}"
+            },
+            "pv3p_ct_power": {
+                "name": "PV3P CT galia"
+            },
+            "pv3p_ct_power_phase": {
+                "name": "PV3P CT galia {phase_name}"
+            },
+            "pv3p_ct_powerfactor": {
+                "name": "Galios koeficientas PV3P CT"
+            },
+            "pv3p_ct_powerfactor_phase": {
+                "name": "Galios koeficientas PV3P CT {phase_name}"
+            },
+            "pv3p_ct_status_flags": {
+                "name": "Skaitiklio b\u016bsenos \u017eym\u0117s aktyvios PV3P CT"
+            },
+            "pv3p_ct_status_flags_phase": {
+                "name": "Skaitiklio b\u016bsenos \u017eym\u0117s aktyvios PV3P CT {phase_name}"
+            },
+            "pv3p_ct_voltage": {
+                "name": "\u012etampa PV3P CT"
+            },
+            "pv3p_ct_voltage_phase": {
+                "name": "\u012etampa PV3P CT {phase_name}"
+            },
+            "reserve_energy": {
+                "name": "Rezervuokite akumuliatoriaus energij\u0105"
+            },
+            "reserve_soc": {
+                "name": "Rezervinis akumuliatoriaus lygis"
+            },
+            "seven_days_consumption": {
+                "name": "Energijos suvartojimas per paskutines septynias dienas"
+            },
+            "seven_days_consumption_phase": {
+                "name": "Energijos suvartojimas pastar\u0105sias septynias dienas {phase_name}"
+            },
+            "seven_days_production": {
+                "name": "Energijos gamyba per paskutines septynias dienas"
+            },
+            "seven_days_production_phase": {
+                "name": "Energijos gamyba pastarosios septynios dienos {phase_name}"
+            },
+            "storage_ct_current": {
+                "name": "Saugojimo CT srov\u0117"
+            },
+            "storage_ct_current_phase": {
+                "name": "Saugojimo CT srov\u0117 {phase_name}"
+            },
+            "storage_ct_frequency": {
+                "name": "Da\u017enio saugojimo KT"
+            },
+            "storage_ct_frequency_phase": {
+                "name": "Da\u017enio saugojimo CT {phase_name}"
+            },
+            "storage_ct_metering_status": {
+                "name": "Matavimo b\u016bsenos saugojimo CT"
+            },
+            "storage_ct_metering_status_phase": {
+                "name": "Matavimo b\u016bsenos saugykla CT {phase_name}"
+            },
+            "storage_ct_powerfactor": {
+                "name": "Galios koeficiento saugojimo CT"
+            },
+            "storage_ct_powerfactor_phase": {
+                "name": "Galios koeficiento saugykla CT {phase_name}"
+            },
+            "storage_ct_status_flags": {
+                "name": "Matuoklio b\u016bsenos v\u0117liav\u0117l\u0117s aktyvios saugyklos CT"
+            },
+            "storage_ct_status_flags_phase": {
+                "name": "Matuoklio b\u016bsenos \u017eymos aktyvios saugyklos CT {phase_name}"
+            },
+            "storage_ct_voltage": {
+                "name": "\u012etampos saugojimo CT"
+            },
+            "storage_ct_voltage_phase": {
+                "name": "\u012etampos saugojimo CT {phase_name}"
+            },
+            "total_consumption_ct_current": {
+                "name": "Bendras CT srov\u0117s suvartojimas"
+            },
+            "total_consumption_ct_current_phase": {
+                "name": "Bendras CT srov\u0117s suvartojimas {phase_name}"
+            },
+            "total_consumption_ct_energy_delivered": {
+                "name": "Bendras CT tiekiamos energijos suvartojimas"
+            },
+            "total_consumption_ct_energy_delivered_phase": {
+                "name": "Bendras CT tiekiamos energijos suvartojimas {phase_name}"
+            },
+            "total_consumption_ct_energy_received": {
+                "name": "Bendras CT gautos energijos suvartojimas"
+            },
+            "total_consumption_ct_energy_received_phase": {
+                "name": "Bendras CT gautos energijos suvartojimas {phase_name}"
+            },
+            "total_consumption_ct_frequency": {
+                "name": "Bendras CT suvartojimo da\u017enis"
+            },
+            "total_consumption_ct_frequency_phase": {
+                "name": "Bendras CT suvartojimo da\u017enis {phase_name}"
+            },
+            "total_consumption_ct_metering_status": {
+                "name": "Bendro suvartojimo matavimo b\u016bsena CT"
+            },
+            "total_consumption_ct_metering_status_phase": {
+                "name": "Bendro suvartojimo matavimo b\u016bsena CT {phase_name}"
+            },
+            "total_consumption_ct_power": {
+                "name": "Bendras CT galios suvartojimas"
+            },
+            "total_consumption_ct_power_phase": {
+                "name": "Bendras CT galios suvartojimas {phase_name}"
+            },
+            "total_consumption_ct_powerfactor": {
+                "name": "Bendras CT suvartojimo galios koeficientas"
+            },
+            "total_consumption_ct_powerfactor_phase": {
+                "name": "Bendras CT suvartojimo galios koeficientas {phase_name}"
+            },
+            "total_consumption_ct_status_flags": {
+                "name": "Skaitiklio b\u016bsenos \u017eym\u0117s aktyvios bendro suvartojimo CT"
+            },
+            "total_consumption_ct_status_flags_phase": {
+                "name": "Skaitiklio b\u016bsenos \u017eym\u0117s aktyvios bendro suvartojimo CT {phase_name}"
+            },
+            "total_consumption_ct_voltage": {
+                "name": "Bendras \u012ftampos suvartojimas CT"
+            },
+            "total_consumption_ct_voltage_phase": {
+                "name": "Bendras \u012ftampos suvartojimas CT {phase_name}"
+            }
+        },
+        "switch": {
+            "charge_from_grid": {
+                "name": "\u012ekrovimas i\u0161 tinklo"
+            },
+            "grid_enabled": {
+                "name": "\u012ejungtas tinklas"
+            }
+        }
+    },
+    "exceptions": {
+        "action_error": {
+            "message": "Nepavyko \u012fvykdyti {action} skirto {entity}, priegloba: {host} : {args}"
+        },
+        "authentication_error": {
+            "message": "\"Envoy\" autentifikavimo klaida {host}: {args}"
+        },
+        "envoy_error": {
+            "message": "Klaida bendraujant su Envoy API {host} : {args}"
+        },
+        "envoy_token_lifetime_service_envoy_not_found": {
+            "message": "\u012erenginio ID pagal \u017eetono gyvavimo trukm\u0117s veiksm\u0105 nerastas pasiuntinys {device_id}."
+        },
+        "envoy_token_lifetime_service_no_device_id": {
+            "message": "Pagal prieigos rakto gyvavimo laik\u0105 nerastas siunt\u0117jas. Sukonfig\u016bruokite siunt\u0117j\u0105 arba nurodykite 'device_id', jei sukonfig\u016bruotas daugiau nei vienas siunt\u0117jas."
+        },
+        "no_token_auth": {
+            "message": "{service} Envoy prieigos rakto autorizavimas naudojamas tik su 7.0 ir naujesn\u0117mis programin\u0117s \u012frangos versijomis."
+        },
+        "not_initialized": {
+            "message": "{service} Enphase Envoy dar n\u0117ra inicializuotas"
+        },
+        "unexpected_device": {
+            "message": "Netik\u0117tas Envoy serijos numeris rastas {host} ; tik\u0117tasi {expected_serial}, rasta {actual_serial}"
+        }
+    },
+    "issues": {
+        "token_expiry": {
+            "description": "The {name} prieigos raktas galioja iki {token_lifetime} dien\u0173 ir yra sukonfig\u016bruotas rankiniam prieigos rakto \u012fvedimui. B\u016btinai \u012fveskite nauj\u0105 prieigos rakt\u0105 iki galutin\u0117s galiojimo pabaigos dienos. Nor\u0117dami atnaujinti prieigos rakt\u0105, eikite \u012f Home Assistant Enphase Envoy integracijos puslap\u012f ir naudokite meniu parinkt\u012f perkonfig\u016bruoti.",
+            "title": "{name} prieigos raktas galioja iki {token_lifetime} dien\u0173."
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "diagnostics_include_fixtures": "\u012e diagnostikos ataskait\u0105 \u012ftraukite bandymo \u012frangos duomenis. Naudokite, kai bus papra\u0161yta pateikti bandymo duomenis trik\u010di\u0173 \u0161alinimo arba k\u016brimo veiklai. \u012ejungus \u0161i\u0105 parinkt\u012f, diagnostikos ataskaitos atsisiuntimas gali u\u017etrukti ilgiau. Suk\u016brus ataskait\u0105 geriausia dar kart\u0105 i\u0161jungti \u0161i\u0105 parinkt\u012f.",
+                    "disable_keep_alive": "Visada naudokite nauj\u0105 ry\u0161\u012f, kai pra\u0161ote duomen\u0173 i\u0161 pasiuntinio. Gali i\u0161spr\u0119sti ry\u0161io problemas su kai kuriomis \u201eEnvoy\u201c programin\u0117mis-technin\u0117mis \u012frangomis."
+                },
+                "data_description": {
+                    "diagnostics_include_fixtures": "\u012etraukite \u0161viestuvus \u012f diagnostikos ataskait\u0105",
+                    "disable_keep_alive": "Gali i\u0161spr\u0119sti ry\u0161io problemas su kai kuriomis Envoy programin\u0117mis \u012frangomis."
+                },
+                "title": "Pasiuntinio {serial} {host} parinktys"
+            }
+        }
+    }
+}

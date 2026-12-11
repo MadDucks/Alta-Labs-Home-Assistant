@@ -1,0 +1,141 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "\u00da\u010det je u\u017e nakonfigurovan\u00fd",
+            "missing_configuration": "Komponent nie je nakonfigurovan\u00fd. Postupujte pod\u013ea dokument\u00e1cie.",
+            "wrong_account": "Nespr\u00e1vny \u00fa\u010det: Zadan\u00e9 poverenia sa nezhoduj\u00fa s t\u00fdmto \u00fa\u010dtom Monzo."
+        },
+        "create_entry": {
+            "default": "\u00daspe\u0161ne overen\u00e9"
+        },
+        "progress": {
+            "wait_for_approval": "Otvorte Monzo a schv\u00e1lte \u017eiados\u0165 od Home Assistant. Po schv\u00e1len\u00ed pr\u00edstupu sa nastavenie automaticky dokon\u010d\u00ed."
+        },
+        "step": {
+            "approval_timeout": {
+                "description": "Od Monzo nepri\u0161lo schv\u00e1lenie. Schv\u00e1lte \u017eiados\u0165 v aplik\u00e1cii Monzo a potom to sk\u00faste znova.",
+                "title": "\u010casov\u00fd limit schv\u00e1lenia vypr\u0161al"
+            },
+            "connection_error": {
+                "description": "Home Assistant nedok\u00e1zal overi\u0165, \u010di bol pr\u00edstup schv\u00e1len\u00fd. Skontrolujte si pripojenie k internetu a sk\u00faste to znova.",
+                "title": "Chyba pripojenia"
+            },
+            "pick_implementation": {
+                "data": {
+                    "implementation": "Prihlasovacie \u00fadaje aplik\u00e1cie"
+                },
+                "data_description": {
+                    "implementation": "Poverenia, ktor\u00e9 chcete pou\u017ei\u0165 na overenie."
+                },
+                "title": "Vyberte met\u00f3du overenia"
+            },
+            "reauth_confirm": {
+                "description": "Integr\u00e1cia Monzo potrebuje znovu overi\u0165 v\u00e1\u0161 \u00fa\u010det",
+                "title": "Vypr\u0161ala platnos\u0165 overenia pre {name}"
+            }
+        }
+    },
+    "entity": {
+        "event": {
+            "transaction": {
+                "name": "Transakcia"
+            }
+        },
+        "sensor": {
+            "balance": {
+                "name": "Zostatok"
+            },
+            "pot_balance": {
+                "name": "Zostatok"
+            },
+            "spend_today": {
+                "name": "Dnes utraten\u00e9"
+            },
+            "total_balance": {
+                "name": "Celkov\u00fd zostatok"
+            }
+        }
+    },
+    "exceptions": {
+        "account_selected_as_pot": {
+            "message": "{device_name} je to \u00fa\u010det, nie fond. V poli \u201eFond\u201c vyberte fond Monzo."
+        },
+        "authentication_expired": {
+            "message": "Platnos\u0165 overenia v Monzo vypr\u0161ala. Spustilo sa op\u00e4tovn\u00e9 overenie."
+        },
+        "different_entries": {
+            "message": "Vybran\u00fd \u00fa\u010det a fond musia patri\u0165 k rovnak\u00e9mu prepojeniu s Monzo."
+        },
+        "invalid_account": {
+            "message": "Vybran\u00e9 zariadenie ({device_name}) nie je \u00fa\u010dtom patriacim k tomuto prepojeniu s Monzo."
+        },
+        "invalid_api_response": {
+            "message": "API Monzo vr\u00e1tilo neplatn\u00fa odpove\u010f."
+        },
+        "invalid_api_response_with_details": {
+            "message": "API Monzo vr\u00e1tilo neplatn\u00fa odpove\u010f. Podrobnosti n\u00e1jdete v protokolovan\u00ed ladenia."
+        },
+        "invalid_device": {
+            "message": "Vybran\u00e9 zariadenie Monzo sa nepodarilo n\u00e1js\u0165."
+        },
+        "invalid_pot": {
+            "message": "Vybran\u00e9 zariadenie ({device_name}) nie je zariaden\u00edm priraden\u00fdm k tomuto pripojeniu Monzo."
+        },
+        "invalid_transfer_account": {
+            "message": "{device_name} nepodporuje prevody prostredn\u00edctvom \u201epot\u201c. Vyberte si in\u00fd \u00fa\u010det Monzo."
+        },
+        "pot_account_mismatch": {
+            "message": "{pot_name} patr\u00ed k adrese {pot_account_name}, nie k adrese {account_name}. Vyberte pr\u00edslu\u0161n\u00fd \u00fa\u010det Monzo alebo vyberte fond patriaci k adrese {account_name}."
+        },
+        "pot_selected_as_account": {
+            "message": "{device_name} je bank, nie \u00fa\u010det. V poli \u00da\u010det vyberte \u00fa\u010det Monzo."
+        },
+        "transfer_failed": {
+            "message": "Peniaze sa nepodarilo previes\u0165. Sk\u00faste to nesk\u00f4r."
+        },
+        "transfer_rejected": {
+            "message": "Monzo zamietlo prevod na \u00fa\u010det {account_name} (typ \u00fa\u010dtu: {account_type}): {reason}. Ak z uveden\u00e9ho d\u00f4vodu nie je jasn\u00e9, pre\u010do tento \u00fa\u010det nie je mo\u017en\u00e9 pou\u017ei\u0165 na prevody z \u201epotu\u201c, nahl\u00e1ste probl\u00e9m s integr\u00e1ciou Monzo a uve\u010fte tieto podrobnosti."
+        },
+        "transfer_status_unknown": {
+            "message": "Home Assistant nedok\u00e1zal potvrdi\u0165, \u010di sa prevod \u00faspe\u0161ne dokon\u010dil. Skontrolujte si zostatok na \u00fa\u010dte Monzo, ne\u017e to sk\u00fasite znova."
+        }
+    },
+    "services": {
+        "deposit_into_pot": {
+            "description": "Prenesie peniaze z \u00fa\u010dtu Monzo do fondu.",
+            "fields": {
+                "account": {
+                    "description": "\u00da\u010det, z ktor\u00e9ho sa maj\u00fa peniaze previes\u0165.",
+                    "name": "Z \u00fa\u010dtu"
+                },
+                "amount": {
+                    "description": "Suma pe\u0148az\u00ed, ktor\u00fa treba previes\u0165.",
+                    "name": "Mno\u017estvo"
+                },
+                "pot": {
+                    "description": "\u00da\u010det, na ktor\u00fd sa maj\u00fa previes\u0165 peniaze.",
+                    "name": "Na \u00fa\u010det"
+                }
+            },
+            "name": "Vklad na \u00fa\u010det"
+        },
+        "withdraw_from_pot": {
+            "description": "Pres\u00fava peniaze z Monzo bank na \u00fa\u010det.",
+            "fields": {
+                "account": {
+                    "description": "\u00da\u010det, na ktor\u00fd sa maj\u00fa peniaze previes\u0165.",
+                    "name": "Na \u00fa\u010det"
+                },
+                "amount": {
+                    "description": "Suma pe\u0148az\u00ed, ktor\u00fa treba previes\u0165.",
+                    "name": "Mno\u017estvo"
+                },
+                "pot": {
+                    "description": "\u00da\u010det, z ktor\u00e9ho sa maj\u00fa previes\u0165 peniaze.",
+                    "name": "Z \u00fa\u010dtu"
+                }
+            },
+            "name": "V\u00fdber z \u00fa\u010dtu"
+        }
+    }
+}

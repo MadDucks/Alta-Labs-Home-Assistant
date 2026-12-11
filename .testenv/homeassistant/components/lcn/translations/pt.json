@@ -1,0 +1,348 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "A liga\u00e7\u00e3o PCHK que utiliza o mesmo endere\u00e7o IP/porta j\u00e1 est\u00e1 configurada."
+        },
+        "error": {
+            "authentication_error": "A autentica\u00e7\u00e3o falhou. Nome de utilizador ou palavra-passe errados.",
+            "connection_refused": "N\u00e3o foi poss\u00edvel conectar ao PCHK. Verifique o IP e a porta.",
+            "license_error": "O n\u00famero m\u00e1ximo de conex\u00f5es foi atingido. \u00c9 necess\u00e1ria uma chave de licen\u00e7a adicional."
+        },
+        "step": {
+            "reconfigure": {
+                "data": {
+                    "acknowledge": "Solicitar confirma\u00e7\u00e3o dos m\u00f3dulos",
+                    "dim_mode": "Modo dimmer",
+                    "ip_address": "Endere\u00e7o IP",
+                    "password": "Palavra-passe",
+                    "port": "Porta",
+                    "sk_num_tries": "Tentativas de varredura do acoplador de segmento",
+                    "username": "Nome de Utilizador"
+                },
+                "data_description": {
+                    "acknowledge": "Repetir o envio de comandos se n\u00e3o for recebida uma resposta esperada dos m\u00f3dulos (aumenta o tr\u00e1fego no barramento).",
+                    "dim_mode": "O n\u00famero de passos utilizados para dimar as sa\u00eddas de todos os m\u00f3dulos LCN.",
+                    "ip_address": "Endere\u00e7o IP ou nome de anfitri\u00e3o do servidor PCHK.",
+                    "password": "Palavra-passe para autoriza\u00e7\u00e3o no servidor PCHK.",
+                    "port": "Porta utilizada pelo servidor PCHK.",
+                    "sk_num_tries": "Se tiver um acoplador de segmentos na sua instala\u00e7\u00e3o LCN, aumente este n\u00famero para pelo menos 3, para que todos os acopladores de segmentos sejam corretamente identificados.",
+                    "username": "Nome de utilizador para autoriza\u00e7\u00e3o no servidor PCHK."
+                },
+                "description": "Reconfigurar liga\u00e7\u00e3o ao anfitri\u00e3o LCN",
+                "title": "Reconfigurar o anfitri\u00e3o LCN"
+            },
+            "user": {
+                "data": {
+                    "acknowledge": "Solicitar confirma\u00e7\u00e3o dos m\u00f3dulos",
+                    "dim_mode": "Modo dimmer",
+                    "host": "Nome",
+                    "ip_address": "Endere\u00e7o IP",
+                    "password": "Palavra-passe",
+                    "port": "Porta",
+                    "sk_num_tries": "Tentativas de varredura do acoplador de segmento",
+                    "username": "Nome de Utilizador"
+                },
+                "data_description": {
+                    "acknowledge": "Repetir o envio de comandos se n\u00e3o for recebida uma resposta esperada dos m\u00f3dulos (aumenta o tr\u00e1fego no barramento).",
+                    "dim_mode": "O n\u00famero de passos utilizados para dimar as sa\u00eddas de todos os m\u00f3dulos LCN.",
+                    "host": "Nome da entrada de integra\u00e7\u00e3o LCN.",
+                    "ip_address": "Endere\u00e7o IP ou nome de anfitri\u00e3o do servidor PCHK.",
+                    "password": "Palavra-passe para autoriza\u00e7\u00e3o no servidor PCHK.",
+                    "port": "Porta utilizada pelo servidor PCHK.",
+                    "sk_num_tries": "Se tiver um acoplador de segmentos na sua instala\u00e7\u00e3o LCN, aumente este n\u00famero para pelo menos 3, para que todos os acopladores de segmentos sejam corretamente identificados.",
+                    "username": "Nome de utilizador para autoriza\u00e7\u00e3o no servidor PCHK."
+                },
+                "description": "Estabelecer uma nova liga\u00e7\u00e3o ao anfitri\u00e3o LCN.",
+                "title": "Configurar o anfitri\u00e3o LCN"
+            }
+        }
+    },
+    "device_automation": {
+        "extra_fields": {
+            "action": "A\u00e7\u00e3o",
+            "code": "C\u00f3digo",
+            "key": "Chave",
+            "level": "N\u00edvel"
+        },
+        "trigger_type": {
+            "codelock": "C\u00f3digo de bloqueio recebido",
+            "fingerprint": "C\u00f3digo de impress\u00e3o digital recebido",
+            "send_keys": "Enviar chaves recebidas",
+            "transmitter": "C\u00f3digo do transmissor recebido",
+            "transponder": "C\u00f3digo do transponder recebido"
+        }
+    },
+    "exceptions": {
+        "cannot_connect": {
+            "message": "N\u00e3o \u00e9 poss\u00edvel estabelecer liga\u00e7\u00e3o a {config_entry_title}."
+        },
+        "invalid_domain": {
+            "message": "Dom\u00ednio inv\u00e1lido {domain}."
+        },
+        "invalid_length_of_states_string": {
+            "message": "Comprimento inv\u00e1lido da cadeia de estados. Esperavam-se 8 carateres."
+        },
+        "invalid_lock_keys_table": {
+            "message": "Tabela inv\u00e1lida para chaves de bloqueio. Apenas a tabela A \u00e9 permitida quando o bloqueio \u00e9 efetuado durante um per\u00edodo de tempo espec\u00edfico."
+        },
+        "invalid_send_keys_action": {
+            "message": "Estado inv\u00e1lido para o envio de chaves. Apenas \"hit\" \u00e9 permitido para o envio diferido."
+        }
+    },
+    "services": {
+        "dyn_text": {
+            "description": "Envia texto din\u00e2mico para os ecr\u00e3s LCN-GTxD.",
+            "fields": {
+                "device_id": {
+                    "description": "O ID do dispositivo do m\u00f3dulo ou grupo LCN.",
+                    "name": "Dispositivo"
+                },
+                "row": {
+                    "description": "Linha de texto.",
+                    "name": "Linha"
+                },
+                "text": {
+                    "description": "Texto a enviar (at\u00e9 60 caracteres codificados em UTF-8).",
+                    "name": "Texto"
+                }
+            },
+            "name": "Texto din\u00e2mico"
+        },
+        "led": {
+            "description": "Define o estado do LED.",
+            "fields": {
+                "device_id": {
+                    "description": "O ID do dispositivo do m\u00f3dulo ou grupo LCN.",
+                    "name": "Dispositivo"
+                },
+                "led": {
+                    "description": "A porta LED do dispositivo.",
+                    "name": "LED"
+                },
+                "state": {
+                    "description": "O estado do LED a ser definido.",
+                    "name": "Estado"
+                }
+            },
+            "name": "LED"
+        },
+        "lock_keys": {
+            "description": "Define os estados da chave da fechadura.",
+            "fields": {
+                "device_id": {
+                    "description": "O ID do dispositivo do m\u00f3dulo ou grupo LCN.",
+                    "name": "Dispositivo"
+                },
+                "state": {
+                    "description": "Estados do bloqueio de teclas como cadeia (1=ligado, 2=desligado, T=alternar, -=n\u00e3o mudar).",
+                    "name": "Estado"
+                },
+                "table": {
+                    "description": "Mesa com chaves para fechar (deve ser A para o intervalo).",
+                    "name": "Tabela"
+                },
+                "time": {
+                    "description": "Intervalo de bloqueio.",
+                    "name": "Hora"
+                },
+                "time_unit": {
+                    "description": "Unidade de tempo do intervalo de bloqueio.",
+                    "name": "Unidade de tempo"
+                }
+            },
+            "name": "Chaves de bloqueio"
+        },
+        "lock_regulator": {
+            "description": "Bloqueia um ponto de regula\u00e7\u00e3o do regulador.",
+            "fields": {
+                "device_id": {
+                    "description": "O ID do dispositivo do m\u00f3dulo ou grupo LCN.",
+                    "name": "Dispositivo"
+                },
+                "setpoint": {
+                    "description": "Nome do ponto de regula\u00e7\u00e3o.",
+                    "name": "Defini\u00e7\u00e3o"
+                },
+                "state": {
+                    "description": "Novo estado do ponto de regula\u00e7\u00e3o.",
+                    "name": "Estado"
+                }
+            },
+            "name": "Regulador de bloqueio"
+        },
+        "output_abs": {
+            "description": "Define o brilho absoluto da porta de sa\u00edda em percentagem.",
+            "fields": {
+                "brightness": {
+                    "description": "Brilho absoluto.",
+                    "name": "Brilho"
+                },
+                "device_id": {
+                    "description": "O ID do dispositivo do m\u00f3dulo ou grupo LCN.",
+                    "name": "Dispositivo"
+                },
+                "output": {
+                    "description": "Porta de sa\u00edda.",
+                    "name": "Sa\u00edda"
+                },
+                "transition": {
+                    "description": "Tempo de transi\u00e7\u00e3o.",
+                    "name": "Transi\u00e7\u00e3o"
+                }
+            },
+            "name": "Brilho absoluto de sa\u00edda"
+        },
+        "output_rel": {
+            "description": "Define a luminosidade relativa da porta de sa\u00edda em percentagem.",
+            "fields": {
+                "brightness": {
+                    "description": "Brilho relativo.",
+                    "name": "Brilho"
+                },
+                "device_id": {
+                    "description": "O ID do dispositivo do m\u00f3dulo ou grupo LCN.",
+                    "name": "Dispositivo"
+                },
+                "output": {
+                    "description": "Porta de sa\u00edda.",
+                    "name": "Sa\u00edda"
+                }
+            },
+            "name": "Brilho relativo de sa\u00edda"
+        },
+        "output_toggle": {
+            "description": "Alterna a porta de sa\u00edda.",
+            "fields": {
+                "device_id": {
+                    "description": "O ID do dispositivo do m\u00f3dulo ou grupo LCN.",
+                    "name": "Dispositivo"
+                },
+                "output": {
+                    "description": "Porta de sa\u00edda.",
+                    "name": "Sa\u00edda"
+                },
+                "transition": {
+                    "description": "Tempo de transi\u00e7\u00e3o.",
+                    "name": "Transi\u00e7\u00e3o"
+                }
+            },
+            "name": "Sa\u00edda de altern\u00e2ncia"
+        },
+        "pck": {
+            "description": "Envia comando PCK arbitr\u00e1rio.",
+            "fields": {
+                "device_id": {
+                    "description": "O ID do dispositivo do m\u00f3dulo ou grupo LCN.",
+                    "name": "Dispositivo"
+                },
+                "pck": {
+                    "description": "Comando PCK (sem cabe\u00e7alho de endere\u00e7o).",
+                    "name": "PCK"
+                }
+            },
+            "name": "PCK"
+        },
+        "relays": {
+            "description": "Define os estados do rel\u00e9.",
+            "fields": {
+                "device_id": {
+                    "description": "O ID do dispositivo do m\u00f3dulo ou grupo LCN.",
+                    "name": "Dispositivo"
+                },
+                "state": {
+                    "description": "Os estados dos rel\u00e9s s\u00e3o apresentados em cadeia (1=ligado, 2=desligado, t=alternar, -=sem altera\u00e7\u00e3o).",
+                    "name": "Estado"
+                }
+            },
+            "name": "Rel\u00e9s"
+        },
+        "send_keys": {
+            "description": "Envia chaves (que executam comandos vinculados).",
+            "fields": {
+                "device_id": {
+                    "description": "O ID do dispositivo do m\u00f3dulo ou grupo LCN.",
+                    "name": "Dispositivo"
+                },
+                "keys": {
+                    "description": "Teclas a enviar.",
+                    "name": "Teclas"
+                },
+                "state": {
+                    "description": "Estado da tecla aquando do envio (deve ser atingido para ser diferido).",
+                    "name": "Estado"
+                },
+                "time": {
+                    "description": "Enviar atraso.",
+                    "name": "Tempo"
+                },
+                "time_unit": {
+                    "description": "Unidade de tempo do atraso de envio.",
+                    "name": "Unidade de tempo"
+                }
+            },
+            "name": "Enviar teclas"
+        },
+        "var_abs": {
+            "description": "Define o valor absoluto de uma vari\u00e1vel ou ponto de regula\u00e7\u00e3o.",
+            "fields": {
+                "device_id": {
+                    "description": "O ID do dispositivo do m\u00f3dulo ou grupo LCN.",
+                    "name": "Dispositivo"
+                },
+                "unit_of_measurement": {
+                    "description": "Unidade de valor.",
+                    "name": "Unidade de medida"
+                },
+                "value": {
+                    "description": "Valor a definir.",
+                    "name": "Valor"
+                },
+                "variable": {
+                    "description": "Nome da vari\u00e1vel ou do ponto de regula\u00e7\u00e3o.",
+                    "name": "Vari\u00e1vel"
+                }
+            },
+            "name": "Definir vari\u00e1vel absoluta"
+        },
+        "var_rel": {
+            "description": "Valor de desloca\u00e7\u00e3o de uma vari\u00e1vel, ponto de regula\u00e7\u00e3o ou limiar.",
+            "fields": {
+                "device_id": {
+                    "description": "O ID do dispositivo do m\u00f3dulo ou grupo LCN.",
+                    "name": "Dispositivo"
+                },
+                "unit_of_measurement": {
+                    "description": "Unidade de valor.",
+                    "name": "Unidade de medida"
+                },
+                "value": {
+                    "description": "Valor de desloca\u00e7\u00e3o.",
+                    "name": "Valor"
+                },
+                "value_reference": {
+                    "description": "Valor de refer\u00eancia para o ponto de regula\u00e7\u00e3o e o limiar.",
+                    "name": "Valor de refer\u00eancia"
+                },
+                "variable": {
+                    "description": "Nome da vari\u00e1vel ou do ponto de regula\u00e7\u00e3o.",
+                    "name": "Vari\u00e1vel"
+                }
+            },
+            "name": "Vari\u00e1vel de desloca\u00e7\u00e3o"
+        },
+        "var_reset": {
+            "description": "Rep\u00f5e o valor da vari\u00e1vel ou do ponto de regula\u00e7\u00e3o.",
+            "fields": {
+                "device_id": {
+                    "description": "O ID do dispositivo do m\u00f3dulo ou grupo LCN.",
+                    "name": "Dispositivo"
+                },
+                "variable": {
+                    "description": "Nome da vari\u00e1vel ou do ponto de regula\u00e7\u00e3o.",
+                    "name": "Vari\u00e1vel"
+                }
+            },
+            "name": "Redefinir vari\u00e1vel"
+        }
+    }
+}

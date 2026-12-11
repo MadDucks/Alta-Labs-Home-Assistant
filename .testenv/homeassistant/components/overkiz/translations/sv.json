@@ -1,0 +1,230 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Kontot \u00e4r redan konfigurerat",
+            "cannot_connect": "Det gick inte att ansluta",
+            "missing_configuration": "Komponenten har inte konfigurerats. F\u00f6lj dokumentationen.",
+            "no_gateways": "Inga gateways hittades f\u00f6r ditt konto.",
+            "reauth_wrong_account": "Du kan bara \u00e5terautentisera denna post med samma Overkiz-konto och hub",
+            "reconfigure_wrong_account": "Du kan bara omkonfigurera den h\u00e4r posten med samma Overkiz-konto och hubb."
+        },
+        "error": {
+            "application_not_allowed": "Det g\u00e5r inte att komma \u00e5t din konfiguration via den h\u00e4r applikationen.",
+            "cannot_connect": "Det gick inte att ansluta",
+            "certificate_verify_failed": "Kan inte ansluta till v\u00e4rden, certifikatverifieringen misslyckades.",
+            "developer_mode_disabled": "Utvecklarl\u00e4get \u00e4r inaktiverat. Aktivera f\u00f6rst utvecklingsl\u00e4get f\u00f6r din Somfy TaHoma-box.",
+            "invalid_auth": "Ogiltig autentisering",
+            "no_such_token": "Det g\u00e5r inte att skapa en token f\u00f6r den h\u00e4r gatewayen. V\u00e4nligen bekr\u00e4fta om kontot \u00e4r l\u00e4nkat till denna gateway.",
+            "server_in_maintenance": "Servern ligger nere f\u00f6r underh\u00e5ll",
+            "too_many_attempts": "F\u00f6r m\u00e5nga f\u00f6rs\u00f6k med en ogiltig token, tillf\u00e4lligt avst\u00e4ngd",
+            "too_many_requests": "F\u00f6r m\u00e5nga f\u00f6rfr\u00e5gningar, f\u00f6rs\u00f6k igen senare",
+            "unknown": "Ov\u00e4ntat fel",
+            "unsupported_hardware": "Din {unsupported_device} h\u00e5rdvara st\u00f6ds inte av den h\u00e4r integrationen."
+        },
+        "flow_title": "Gateway: {gateway_id}",
+        "step": {
+            "cloud": {
+                "data": {
+                    "password": "L\u00f6senord",
+                    "username": "Anv\u00e4ndarnamn"
+                },
+                "data_description": {
+                    "password": "L\u00f6senordet f\u00f6r ditt molnkonto (app).",
+                    "username": "Anv\u00e4ndarnamnet f\u00f6r ditt molnkonto (app)."
+                },
+                "description": "Ange dina autentiseringsuppgifter f\u00f6r applikationen."
+            },
+            "local": {
+                "data": {
+                    "host": "V\u00e4rd",
+                    "token": "API-token",
+                    "verify_ssl": "Verifiera SSL-certifikat"
+                },
+                "data_description": {
+                    "host": "V\u00e4rdnamnet eller IP-adressen f\u00f6r din Overkiz-hub.",
+                    "token": "Token genererad av den app som anv\u00e4nds f\u00f6r att styra din enhet.",
+                    "verify_ssl": "Verifiera SSL-certifikatet. V\u00e4lj detta endast om du ansluter via v\u00e4rdnamnet."
+                },
+                "description": "F\u00f6r att ansluta lokalt beh\u00f6ver du en [kompatibel gateway]({local_api_docs}) och en API-token. Hur du genererar token beror p\u00e5 vilken gateway du anv\u00e4nder. Se [Overkiz-dokumentationen]({token_docs}) f\u00f6r instruktioner.\n\nAnge sedan den genererade token nedan och st\u00e4ll in v\u00e4rden p\u00e5 din gateway-PIN eller IP-adress f\u00f6r din gateway."
+            },
+            "local_or_cloud": {
+                "data": {
+                    "api_type": "API-typ"
+                },
+                "data_description": {
+                    "api_type": "Det lokala API:et \u00e4r bara tillg\u00e4ngligt p\u00e5 [vissa gatewayenheter]({local_api_docs}). Klimatenheter och scenarier \u00e4r **inte** tillg\u00e4ngliga via det lokala API:et."
+                },
+                "description": "V\u00e4lj hur du vill ansluta till din gateway."
+            },
+            "pick_implementation": {
+                "title": "V\u00e4lj autentiseringsmetod"
+            },
+            "select_gateway": {
+                "data": {
+                    "gateway_id": "Gateway"
+                },
+                "data_description": {
+                    "gateway_id": "V\u00e4lj den gateway du vill l\u00e4gga till."
+                },
+                "description": "V\u00e4lj den gateway som du vill styra med Home Assistant."
+            },
+            "user": {
+                "data": {
+                    "hub": "Hubb"
+                },
+                "data_description": {
+                    "hub": "V\u00e4lj den mobilapp som du anv\u00e4nder f\u00f6r att styra dina enheter."
+                },
+                "description": "V\u00e4lj din server. Overkiz-plattformen anv\u00e4nds av olika leverant\u00f6rer som Somfy (Connexoon / TaHoma), Hitachi (Hi Kumo) och Atlantic (Cozytouch)."
+            }
+        }
+    },
+    "entity": {
+        "climate": {
+            "overkiz": {
+                "state_attributes": {
+                    "fan_mode": {
+                        "state": {
+                            "away": "Borta",
+                            "bypass_boost": "Boost f\u00f6rbikoppling",
+                            "home_boost": "Boost hemma",
+                            "kitchen_boost": "Boost k\u00f6k"
+                        }
+                    },
+                    "preset_mode": {
+                        "state": {
+                            "auto": "Auto",
+                            "comfort-1": "Komfort -1 \u00b0C",
+                            "comfort-2": "Komfort -2 \u00b0C",
+                            "drying": "Torkar",
+                            "external": "Extern",
+                            "freeze": "Frost",
+                            "frost_protection": "Frostskydd",
+                            "manual": "Manuell",
+                            "night": "Natt",
+                            "prog": "Prog"
+                        }
+                    }
+                }
+            }
+        },
+        "select": {
+            "memorized_simple_volume": {
+                "state": {
+                    "highest": "H\u00f6gsta",
+                    "standard": "Standard"
+                }
+            },
+            "open_closed_partial": {
+                "state": {
+                    "closed": "St\u00e4ngd",
+                    "open": "\u00d6ppen",
+                    "partial": "Delvis"
+                }
+            },
+            "open_closed_pedestrian": {
+                "state": {
+                    "closed": "St\u00e4ngd",
+                    "open": "\u00d6ppen",
+                    "pedestrian": "G\u00e5ende"
+                }
+            },
+            "operating_mode": {
+                "state": {
+                    "cooling": "Kyler",
+                    "heating": "V\u00e4rmer"
+                }
+            }
+        },
+        "sensor": {
+            "battery": {
+                "state": {
+                    "absence": "Fr\u00e5nvarande",
+                    "critical": "Kritisk",
+                    "full": "Full",
+                    "good": "Bra",
+                    "low": "L\u00e5g",
+                    "medium": "Medel",
+                    "normal": "Normal",
+                    "verylow": "V\u00e4ldigt l\u00e5g"
+                }
+            },
+            "discrete_rssi_level": {
+                "state": {
+                    "good": "God",
+                    "low": "L\u00e5g",
+                    "normal": "Normal",
+                    "verylow": "V\u00e4ldigt l\u00e5g"
+                }
+            },
+            "priority_lock_originator": {
+                "state": {
+                    "external_gateway": "Extern gateway",
+                    "local_user": "Lokal anv\u00e4ndare",
+                    "lsc": "LSC",
+                    "myself": "Jag sj\u00e4lv",
+                    "rain": "Regn",
+                    "saac": "SAAC",
+                    "security": "S\u00e4kerhet",
+                    "sfc": "SFC",
+                    "temperature": "Temperatur",
+                    "timer": "Timer",
+                    "ups": "UPS",
+                    "user": "Anv\u00e4ndare",
+                    "wind": "Vind"
+                }
+            },
+            "sensor_defect": {
+                "state": {
+                    "dead": "D\u00f6d",
+                    "low_battery": "L\u00e5g batteriniv\u00e5",
+                    "maintenance_required": "Service kr\u00e4vs",
+                    "no_defect": "Ingen defekt"
+                }
+            },
+            "sensor_room": {
+                "state": {
+                    "clean": "Rent",
+                    "dirty": "Smutsigt"
+                }
+            },
+            "three_way_handle_direction": {
+                "state": {
+                    "closed": "St\u00e4ngd",
+                    "open": "\u00d6ppen",
+                    "tilt": "Lutning"
+                }
+            }
+        },
+        "water_heater": {
+            "overkiz": {
+                "state": {
+                    "auto": "Auto",
+                    "manual": "Manuell",
+                    "performance": "Boost"
+                }
+            }
+        }
+    },
+    "exceptions": {
+        "unsupported_set_position_and_tilt": {
+            "message": "Den h\u00e4r enheten st\u00f6der inte samtidig inst\u00e4llning av position och lutning."
+        }
+    },
+    "services": {
+        "set_cover_position_and_tilt": {
+            "description": "F\u00f6rflyttar enheten och lutar det samtidigt till m\u00e5lpositionen, vilket f\u00f6rhindrar att motorn stannar mellan r\u00f6relserna.",
+            "fields": {
+                "position": {
+                    "description": "M\u00e5l f\u00f6r vertikal position. 0 betyder st\u00e4ngt, 100 betyder helt \u00f6ppet.",
+                    "name": "Position"
+                },
+                "tilt_position": {
+                    "description": "Lutningsposition. 0 betyder st\u00e4ngd, 100 betyder helt \u00f6ppen.",
+                    "name": "Lutningsl\u00e4ge"
+                }
+            },
+            "name": "St\u00e4ll in skyddets position och lutning"
+        }
+    }
+}

@@ -1,0 +1,1068 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Zariadenie u\u017e je nakonfigurovan\u00e9",
+            "unique_id_mismatch": "Adresa MAC zariadenia sa nezhoduje s predch\u00e1dzaj\u00facou adresou MAC"
+        },
+        "error": {
+            "api_error": "Vyskytla sa chyba API",
+            "cannot_connect": "Nepodarilo sa pripoji\u0165, skontrolujte IP adresu kamery",
+            "invalid_auth": "Neplatn\u00e9 overenie",
+            "not_admin": "Pou\u017e\u00edvate\u013e mus\u00ed by\u0165 administr\u00e1tor, pou\u017e\u00edvate\u013e \"{username}\" m\u00e1 \u00farove\u0148 opr\u00e1vnenia \"{userlevel}\"",
+            "password_incompatible": "Heslo obsahuje nekompatibiln\u00fd \u0161peci\u00e1lny znak alebo je pr\u00edli\u0161 dlh\u00e9, maxim\u00e1lne 31 znakov a povolen\u00e9 s\u00fa len tieto znaky: a-z, A-Z, 0-9 alebo {special_chars}. Streamingov\u00e9 protokoly si vy\u017eaduj\u00fa tieto dodato\u010dn\u00e9 obmedzenia hesla.",
+            "unknown": "Neo\u010dak\u00e1van\u00e1 chyba",
+            "update_needed": "Nepodarilo sa prihl\u00e1si\u0165 z d\u00f4vodu zastaran\u00e9ho firmv\u00e9ru, aktualizujte firmv\u00e9r na verziu {needed_firmware} pomocou Centra s\u0165ahovania Reolink: {download_center_url}, v s\u00fa\u010dasnosti je nain\u0161talovan\u00e1 verzia {current_firmware}",
+            "webhook_exception": "Adresa URL Home Assistant nie je k dispoz\u00edcii, prejdite do Nastavenia &gt; Syst\u00e9m &gt; Sie\u0165 &gt; Adresa URL Home Assistant a opravte adresy URL, pozri {more_info}"
+        },
+        "flow_title": "{hostname} ({ip_address})",
+        "step": {
+            "privacy": {
+                "description": "Re\u017eim ochrany osobn\u00fdch \u00fadajov je povolen\u00fd na zariaden\u00ed Reolink {host}. Stla\u010den\u00edm tla\u010didla SUBMIT sa re\u017eim ochrany osobn\u00fdch \u00fadajov vypne, aby bolo mo\u017en\u00e9 z\u00edska\u0165 potrebn\u00e9 inform\u00e1cie zo zariadenia Reolink. Nastavenie m\u00f4\u017eete preru\u0161i\u0165 stla\u010den\u00edm tla\u010didla X a zopakova\u0165 nastavenie v \u010dase, v ktorom je mo\u017en\u00e9 re\u017eim s\u00fakromia vypn\u00fa\u0165. Po tomto nastaven\u00ed m\u00f4\u017eete re\u017eim s\u00fakromia op\u00e4\u0165 povoli\u0165 pomocou entity prep\u00edna\u010da re\u017eimu s\u00fakromia. Po\u010das be\u017en\u00e9ho spustenia nebude re\u017eim s\u00fakromia vypnut\u00fd. V\u0161imnite si v\u0161ak, \u017ee v\u0161etky entity bud\u00fa ozna\u010den\u00e9 ako nedostupn\u00e9, pokia\u013e je re\u017eim s\u00fakromia akt\u00edvny.",
+                "title": "Povolenie na vypnutie re\u017eimu ochrany osobn\u00fdch \u00fadajov Reolink"
+            },
+            "user": {
+                "data": {
+                    "baichuan_port": "Z\u00e1kladn\u00fd servisn\u00fd port",
+                    "host": "Hostite\u013e",
+                    "password": "Heslo",
+                    "port": "Port",
+                    "use_https": "Povoli\u0165 HTTPS",
+                    "username": "Pou\u017e\u00edvate\u013esk\u00e9 meno"
+                },
+                "data_description": {
+                    "baichuan_port": "Z\u00e1kladn\u00fd servisn\u00fd port na pripojenie k zariadeniu Reolink cez TCP. Zvy\u010dajne \"9000\", pokia\u013e sa manu\u00e1lne nezmen\u00ed v desktopovom klientovi Reolink.",
+                    "host": "N\u00e1zov hostite\u013ea alebo IP adresa v\u00e1\u0161ho zariadenia Reolink. Napr\u00edklad: \"192.168.1.25\".",
+                    "password": "Heslo na prihl\u00e1senie do samotn\u00e9ho zariadenia Reolink. Nie do cloudov\u00e9ho konta Reolink.",
+                    "port": "Port HTTP(s) na pripojenie k API zariadenia Reolink. Pre HTTP zvy\u010dajne: \"80\", pre HTTPS zvy\u010dajne '443'.",
+                    "use_https": "Pou\u017eite pripojenie HTTPS (SSL) k zariadeniu Reolink.",
+                    "username": "Pou\u017e\u00edvate\u013esk\u00e9 meno na prihl\u00e1senie do samotn\u00e9ho zariadenia Reolink. Nie do cloudov\u00e9ho \u00fa\u010dtu Reolink."
+                },
+                "description": "Ak sa vyskytn\u00fa probl\u00e9my, pozrite si [kroky na rie\u0161enie probl\u00e9mov]({troubleshooting_link}). {error}"
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "animal": {
+                "name": "Zviera",
+                "state": {
+                    "off": "\u010cist\u00e9",
+                    "on": "Zisten\u00e9"
+                }
+            },
+            "crossline_dog_cat": {
+                "name": "Crossline {zone_name} zviera",
+                "state": {
+                    "off": "\u010cist\u00e9",
+                    "on": "Zisten\u00e9"
+                }
+            },
+            "crossline_person": {
+                "name": "Crossline {zone_name} osoba",
+                "state": {
+                    "off": "\u010cist\u00e9",
+                    "on": "Zisten\u00e9"
+                }
+            },
+            "crossline_vehicle": {
+                "name": "Crossline {zone_name} vozidlo",
+                "state": {
+                    "off": "\u010cist\u00e9",
+                    "on": "Zisten\u00e9"
+                }
+            },
+            "cry": {
+                "name": "Detsk\u00fd pla\u010d",
+                "state": {
+                    "off": "\u010cist\u00e9",
+                    "on": "Zisten\u00e9"
+                }
+            },
+            "face": {
+                "name": "Tv\u00e1r",
+                "state": {
+                    "off": "\u010cist\u00e9",
+                    "on": "Zisten\u00e9"
+                }
+            },
+            "forgotten_item": {
+                "name": "Polo\u017eka zabudnut\u00e1 {zone_name}",
+                "state": {
+                    "off": "\u010cist\u00e9",
+                    "on": "Zisten\u00e9"
+                }
+            },
+            "intrusion_dog_cat": {
+                "name": "Vniknutie {zone_name} zviera",
+                "state": {
+                    "off": "\u010cist\u00e9",
+                    "on": "Zisten\u00e9"
+                }
+            },
+            "intrusion_person": {
+                "name": "Vniknutie {zone_name} osoba",
+                "state": {
+                    "off": "\u010cist\u00e9",
+                    "on": "Zisten\u00e9"
+                }
+            },
+            "intrusion_vehicle": {
+                "name": "Vniknutie {zone_name} vozidlo",
+                "state": {
+                    "off": "\u010cist\u00e9",
+                    "on": "Zisten\u00e9"
+                }
+            },
+            "io_input": {
+                "name": "Vstup IO {index}",
+                "state": {
+                    "off": "Odpojen\u00fd",
+                    "on": "Pripojen\u00fd"
+                }
+            },
+            "linger_dog_cat": {
+                "name": "Pretrv\u00e1vaj\u00fa {zone_name} zviera",
+                "state": {
+                    "off": "\u010cist\u00e9",
+                    "on": "Zisten\u00e9"
+                }
+            },
+            "linger_person": {
+                "name": "Pretrv\u00e1vaj\u00fa {zone_name} osoba",
+                "state": {
+                    "off": "\u010cist\u00e9",
+                    "on": "Zisten\u00e9"
+                }
+            },
+            "linger_vehicle": {
+                "name": "Pretrv\u00e1vaj\u00fa {zone_name} vozidlo",
+                "state": {
+                    "off": "\u010cist\u00e9",
+                    "on": "Zisten\u00e9"
+                }
+            },
+            "non-motor_vehicle": {
+                "name": "Bicykel",
+                "state": {
+                    "off": "\u010cist\u00e9",
+                    "on": "Zisten\u00e9"
+                }
+            },
+            "package": {
+                "name": "Bal\u00edk",
+                "state": {
+                    "off": "\u010cist\u00e9",
+                    "on": "Zisten\u00e9"
+                }
+            },
+            "person": {
+                "name": "Osoba",
+                "state": {
+                    "off": "\u010cist\u00e9",
+                    "on": "Zisten\u00e9"
+                }
+            },
+            "pet": {
+                "name": "Dom\u00e1ce zviera",
+                "state": {
+                    "off": "\u010cist\u00e9",
+                    "on": "Zisten\u00e9"
+                }
+            },
+            "sleep": {
+                "name": "Stav sp\u00e1nku",
+                "state": {
+                    "off": "Prebudi\u0165",
+                    "on": "\u00dasporn\u00fd re\u017eim"
+                }
+            },
+            "taken_item": {
+                "name": "Polo\u017eka odobrat\u00e1 {zone_name}",
+                "state": {
+                    "off": "\u010cist\u00e9",
+                    "on": "Zisten\u00e9"
+                }
+            },
+            "vehicle": {
+                "name": "Vozidlo",
+                "state": {
+                    "off": "\u010cist\u00e9",
+                    "on": "Zisten\u00e9"
+                }
+            },
+            "visitor": {
+                "name": "N\u00e1v\u0161tevn\u00edk"
+            }
+        },
+        "button": {
+            "guard_go_to": {
+                "name": "Str\u00e1\u017eca prejs\u0165 na"
+            },
+            "guard_set": {
+                "name": "Str\u00e1\u017eca nastavil aktu\u00e1lnu polohu"
+            },
+            "pre_siren": {
+                "name": "Predsir\u00e9na"
+            },
+            "ptz_auto": {
+                "name": "Plynul\u00e9 ot\u00e1\u010danie PTZ"
+            },
+            "ptz_calibrate": {
+                "name": "PTZ kalibr\u00e1cia"
+            },
+            "ptz_down": {
+                "name": "PTZ dole"
+            },
+            "ptz_left": {
+                "name": "PTZ v\u013eavo"
+            },
+            "ptz_left_down": {
+                "name": "PTZ v\u013eavo dole"
+            },
+            "ptz_left_up": {
+                "name": "PTZ v\u013eavo hore"
+            },
+            "ptz_right": {
+                "name": "PTZ vpravo"
+            },
+            "ptz_right_down": {
+                "name": "PTZ vpravo dole"
+            },
+            "ptz_right_up": {
+                "name": "PTZ vpravo hore"
+            },
+            "ptz_stop": {
+                "name": "PTZ zastavenie"
+            },
+            "ptz_up": {
+                "name": "PTZ hore"
+            },
+            "ptz_zoom_in": {
+                "name": "PTZ pribl\u00ed\u017eenie"
+            },
+            "ptz_zoom_out": {
+                "name": "PTZ oddialenie"
+            },
+            "sync_time": {
+                "name": "Synchronizova\u0165 \u010das"
+            }
+        },
+        "camera": {
+            "ext": {
+                "name": "Vyv\u00e1\u017een\u00e9"
+            },
+            "ext_lens_0": {
+                "name": "Vyv\u00e1\u017een\u00fd objekt\u00edv 0"
+            },
+            "ext_lens_1": {
+                "name": "Vyv\u00e1\u017een\u00fd objekt\u00edv 1"
+            },
+            "main": {
+                "name": "Vymaza\u0165"
+            },
+            "main_lens_0": {
+                "name": "\u010c\u00edra \u0161o\u0161ovka 0"
+            },
+            "main_lens_1": {
+                "name": "Prieh\u013eadn\u00e1 \u0161o\u0161ovka 1"
+            },
+            "snapshots_main": {
+                "name": "Sn\u00edmky jasn\u00e9"
+            },
+            "snapshots_main_lens_0": {
+                "name": "Sn\u00edmky \u010d\u00edry objekt\u00edv 0"
+            },
+            "snapshots_main_lens_1": {
+                "name": "Sn\u00edmky \u010d\u00edry objekt\u00edv 1"
+            },
+            "snapshots_sub": {
+                "name": "Sn\u00edmky plynul\u00e9"
+            },
+            "snapshots_sub_lens_0": {
+                "name": "Sn\u00edmky plynul\u00fd objekt\u00edv 0"
+            },
+            "snapshots_sub_lens_1": {
+                "name": "Sn\u00edmky plynul\u00fd objekt\u00edv 1"
+            },
+            "sub": {
+                "name": "Plynule"
+            },
+            "sub_lens_0": {
+                "name": "Plynul\u00fd objekt\u00edv 0"
+            },
+            "sub_lens_1": {
+                "name": "Plynul\u00fd objekt\u00edv 1"
+            },
+            "telephoto_main": {
+                "name": "Teleobjekt\u00edv jasn\u00fd"
+            },
+            "telephoto_snapshots_main": {
+                "name": "Jasn\u00e9 sn\u00edmky teleobjekt\u00edvom"
+            },
+            "telephoto_snapshots_sub": {
+                "name": "Plynul\u00e9 sn\u00edmanie teleobjekt\u00edvom"
+            },
+            "telephoto_sub": {
+                "name": "Plynul\u00fd teleobjekt\u00edv"
+            }
+        },
+        "light": {
+            "floodlight": {
+                "name": "Reflektor"
+            },
+            "status_led": {
+                "name": "Stavov\u00e1 LED"
+            }
+        },
+        "number": {
+            "ai_animal_delay": {
+                "name": "AI zvieracie oneskorenie"
+            },
+            "ai_animal_sensitivity": {
+                "name": "AI zvieracia citlivos\u0165"
+            },
+            "ai_face_delay": {
+                "name": "AI oneskorenie tv\u00e1re"
+            },
+            "ai_face_sensitivity": {
+                "name": "AI citlivos\u0165 na tv\u00e1re"
+            },
+            "ai_non_motor_vehicle_delay": {
+                "name": "AI oneskorenie bicykla"
+            },
+            "ai_non_motor_vehicle_sensitivity": {
+                "name": "AI citlivos\u0165 bicykla"
+            },
+            "ai_package_delay": {
+                "name": "Oneskorenie bal\u00edka AI"
+            },
+            "ai_package_sensitivity": {
+                "name": "Citlivos\u0165 bal\u00edka AI"
+            },
+            "ai_person_delay": {
+                "name": "AI oneskorenie osoby"
+            },
+            "ai_person_sensitivity": {
+                "name": "AI citlivos\u0165 na osoby"
+            },
+            "ai_pet_delay": {
+                "name": "Oneskorenie dom\u00e1ceho mazn\u00e1\u010dika AI"
+            },
+            "ai_pet_sensitivity": {
+                "name": "Citlivos\u0165 AI na dom\u00e1ce zvierat\u00e1"
+            },
+            "ai_vehicle_delay": {
+                "name": "Oneskorenie vozidla AI"
+            },
+            "ai_vehicle_sensitivity": {
+                "name": "AI citlivos\u0165 vozidla"
+            },
+            "alarm_volume": {
+                "name": "Hlasitos\u0165 alarmu"
+            },
+            "audio_noise_reduction": {
+                "name": "Redukcia zvukov\u00e9ho \u0161umu"
+            },
+            "auto_quick_reply_time": {
+                "name": "\u010cas automatickej r\u00fdchlej odpovede"
+            },
+            "auto_track_disappear_time": {
+                "name": "Automatick\u00e9 sledovanie \u010das zmiznutia"
+            },
+            "auto_track_limit_left": {
+                "name": "Automaticky sledova\u0165 limit v\u013eavo"
+            },
+            "auto_track_limit_right": {
+                "name": "Automaticky sledova\u0165 limit vpravo"
+            },
+            "auto_track_stop_time": {
+                "name": "\u010cas zastavenia automatick\u00e9ho sledovania"
+            },
+            "crossline_sensitivity": {
+                "name": "Citlivos\u0165 AI crossline {zone_name}"
+            },
+            "cry_sensitivity": {
+                "name": "Citlivos\u0165 na detsk\u00fd pla\u010d"
+            },
+            "day_night_switch_threshold": {
+                "name": "Prahov\u00e1 hodnota prep\u00edna\u010da de\u0148 noc"
+            },
+            "floodlight_brightness": {
+                "name": "Zapnutie jasu reflektora"
+            },
+            "floodlight_event_brightness": {
+                "name": "Jas udalosti Floodlight"
+            },
+            "floodlight_event_flash_time": {
+                "name": "\u010cas z\u00e1blesku udalosti Floodlight"
+            },
+            "floodlight_event_on_time": {
+                "name": "Udalos\u0165 Floodlight na\u010das"
+            },
+            "focus": {
+                "name": "Zaostrenie"
+            },
+            "forgotten_item_delay": {
+                "name": "Polo\u017eka AI zabudnut\u00e1 {zone_name} oneskorenie"
+            },
+            "forgotten_item_sensitivity": {
+                "name": "Citlivos\u0165 polo\u017eky AI {zone_name}"
+            },
+            "guard_return_time": {
+                "name": "\u010cas n\u00e1vratu str\u00e1\u017ee"
+            },
+            "image_brightness": {
+                "name": "Svetlos\u0165 obr\u00e1zku"
+            },
+            "image_contrast": {
+                "name": "Kontrast obr\u00e1zku"
+            },
+            "image_hue": {
+                "name": "Odtie\u0148 obr\u00e1zku"
+            },
+            "image_saturation": {
+                "name": "S\u00fdtos\u0165 obr\u00e1zku"
+            },
+            "image_sharpness": {
+                "name": "Ostros\u0165 obr\u00e1zku"
+            },
+            "intrusion_delay": {
+                "name": "Oneskorenie prieniku AI {zone_name}"
+            },
+            "intrusion_sensitivity": {
+                "name": "Citlivos\u0165 na naru\u0161enie AI {zone_name}"
+            },
+            "ir_brightness": {
+                "name": "Jas infra\u010derven\u00e9ho svetla"
+            },
+            "linger_delay": {
+                "name": "AI me\u0161kanie {zone_name}"
+            },
+            "linger_sensitivity": {
+                "name": "Citlivos\u0165 AI zdr\u017euje {zone_name}"
+            },
+            "message_volume": {
+                "name": "Hlasitos\u0165 spr\u00e1vy"
+            },
+            "motion_sensitivity": {
+                "name": "Citlivos\u0165 na pohyb"
+            },
+            "pir_interval": {
+                "name": "Interval PIR"
+            },
+            "pir_sensitivity": {
+                "name": "Citlivos\u0165 PIR"
+            },
+            "pre_record_battery_stop": {
+                "name": "\u00darove\u0148 nabitia bat\u00e9rie pred zastaven\u00edm nahr\u00e1vania"
+            },
+            "pre_record_time": {
+                "name": "\u010cas pred nahr\u00e1van\u00edm"
+            },
+            "silent_time": {
+                "name": "Tich\u00fd \u010das"
+            },
+            "taken_item_delay": {
+                "name": "Polo\u017eka AI nabrala oneskorenie {zone_name}"
+            },
+            "taken_item_sensitivity": {
+                "name": "Polo\u017eka AI bola citliv\u00e1 na {zone_name}"
+            },
+            "volume": {
+                "name": "Hlasitos\u0165"
+            },
+            "volume_doorbell": {
+                "name": "Hlasitos\u0165 zvon\u010deka"
+            },
+            "volume_speak": {
+                "name": "Hlasitos\u0165 re\u010di"
+            },
+            "zoom": {
+                "name": "Pribl\u00ed\u017eenie"
+            }
+        },
+        "select": {
+            "anti_flicker": {
+                "name": "Ochrana proti blikaniu",
+                "state": {
+                    "f50": "50 Hz",
+                    "f60": "60 Hz",
+                    "off": "Neakt\u00edvny",
+                    "other": "In\u00e9"
+                }
+            },
+            "auto_quick_reply_message": {
+                "name": "Automatick\u00e1 r\u00fdchla odpove\u010f",
+                "state": {
+                    "off": "Neakt\u00edvny"
+                }
+            },
+            "auto_track_method": {
+                "name": "Met\u00f3da automatick\u00e9ho sledovania",
+                "state": {
+                    "digital": "Digit\u00e1lne",
+                    "digitalfirst": "Najsk\u00f4r digit\u00e1lne",
+                    "pantiltfirst": "Najsk\u00f4r ot\u00e1\u010danie/nakl\u00e1\u0148anie"
+                }
+            },
+            "binning_mode": {
+                "name": "Re\u017eim binning",
+                "state": {
+                    "auto": "Auto",
+                    "off": "Neakt\u00edvny",
+                    "on": "Akt\u00edvny"
+                }
+            },
+            "day_night_mode": {
+                "name": "Denn\u00fd no\u010dn\u00fd re\u017eim",
+                "state": {
+                    "auto": "Auto",
+                    "blackwhite": "\u010cierna a biela",
+                    "color": "Farba"
+                }
+            },
+            "doorbell_led": {
+                "name": "Zvon\u010dek LED",
+                "state": {
+                    "always": "V\u017edy zapnut\u00e9",
+                    "alwayson": "V\u017edy zapnut\u00e9",
+                    "alwaysonatnight": "Automatick\u00e9 a v\u017edy zapnut\u00e9 v noci",
+                    "auto": "Auto",
+                    "stayoff": "Zosta\u0165 vypnut\u00fd"
+                }
+            },
+            "exposure": {
+                "name": "Re\u017eim expoz\u00edcie obrazu",
+                "state": {
+                    "antismearing": "Ochrana proti rozmaz\u00e1vaniu",
+                    "auto": "Auto",
+                    "lownoise": "N\u00edzka hlu\u010dnos\u0165",
+                    "manual": "Manu\u00e1lne"
+                }
+            },
+            "floodlight_event_mode": {
+                "name": "Re\u017eim udalosti Floodlight",
+                "state": {
+                    "flash": "Blesk",
+                    "off": "Neakt\u00edvny",
+                    "on": "Akt\u00edvny"
+                }
+            },
+            "floodlight_mode": {
+                "name": "Re\u017eim Floodlight",
+                "state": {
+                    "adaptive": "Prisp\u00f4sobiv\u00e9",
+                    "auto": "Auto",
+                    "auto_pir": "Auto PIR",
+                    "autoadaptive": "Automatick\u00e9 prisp\u00f4sobenie",
+                    "off": "Neakt\u00edvny",
+                    "onatnight": "Zapnut\u00e9 v noci",
+                    "schedule": "Pl\u00e1novanie",
+                    "scheduleplus": "Pl\u00e1n plus"
+                }
+            },
+            "hdr": {
+                "name": "HDR",
+                "state": {
+                    "auto": "Auto",
+                    "off": "Neakt\u00edvny",
+                    "on": "Akt\u00edvny"
+                }
+            },
+            "hub_alarm_ringtone": {
+                "name": "Vyzv\u00e1\u0148ac\u00ed t\u00f3n bud\u00edka rozbo\u010dova\u010da",
+                "state": {
+                    "alarm": "Alarm",
+                    "attraction": "Pr\u00ed\u0165a\u017elivos\u0165",
+                    "citybird": "Mestsk\u00fd vt\u00e1k",
+                    "goodday": "Dobr\u00fd de\u0148",
+                    "hophop": "Hop hop",
+                    "loop": "Slu\u010dka",
+                    "moonlight": "Mesa\u010dn\u00fd svit",
+                    "operetta": "Opereta",
+                    "originaltune": "P\u00f4vodn\u00e1 mel\u00f3dia",
+                    "pianokey": "Kl\u00e1ves klav\u00edra",
+                    "waybackhome": "Cesta sp\u00e4\u0165 domov"
+                }
+            },
+            "hub_visitor_ringtone": {
+                "name": "Zvonenie n\u00e1v\u0161tevn\u00edka hubu",
+                "state": {
+                    "alarm": "Alarm",
+                    "attraction": "Pr\u00ed\u0165a\u017elivos\u0165",
+                    "citybird": "Mestsk\u00fd vt\u00e1k",
+                    "goodday": "Dobr\u00fd de\u0148",
+                    "hophop": "Hop hop",
+                    "loop": "Slu\u010dka",
+                    "moonlight": "Mesa\u010dn\u00fd svit",
+                    "operetta": "Opereta",
+                    "originaltune": "P\u00f4vodn\u00e1 mel\u00f3dia",
+                    "pianokey": "Kl\u00e1ves klav\u00edra",
+                    "waybackhome": "Cesta sp\u00e4\u0165 domov"
+                }
+            },
+            "main_bit_rate": {
+                "name": "Jasn\u00e1 prenosov\u00e1 r\u00fdchlos\u0165"
+            },
+            "main_encoding": {
+                "name": "Vymaza\u0165 k\u00f3dovanie"
+            },
+            "main_frame_rate": {
+                "name": "Jasn\u00e1 sn\u00edmkov\u00e1 frekvencia"
+            },
+            "motion_tone": {
+                "name": "Vyzv\u00e1\u0148ac\u00ed t\u00f3n pohybu",
+                "state": {
+                    "attraction": "Pr\u00ed\u0165a\u017elivos\u0165",
+                    "citybird": "Mestsk\u00fd vt\u00e1k",
+                    "goodday": "Dobr\u00fd de\u0148",
+                    "hophop": "Hop hop",
+                    "loop": "Slu\u010dka",
+                    "moonlight": "Mesa\u010dn\u00fd svit",
+                    "off": "Neakt\u00edvny",
+                    "operetta": "Opereta",
+                    "originaltune": "P\u00f4vodn\u00e1 mel\u00f3dia",
+                    "pianokey": "Kl\u00e1ves klav\u00edra",
+                    "waybackhome": "Cesta sp\u00e4\u0165 domov"
+                }
+            },
+            "package_tone": {
+                "name": "Vyzv\u00e1\u0148ac\u00ed t\u00f3n balenia",
+                "state": {
+                    "attraction": "Pr\u00ed\u0165a\u017elivos\u0165",
+                    "citybird": "Mestsk\u00fd vt\u00e1k",
+                    "goodday": "Dobr\u00fd de\u0148",
+                    "hophop": "Hop hop",
+                    "loop": "Slu\u010dka",
+                    "moonlight": "Mesa\u010dn\u00fd svit",
+                    "off": "Neakt\u00edvny",
+                    "operetta": "Opereta",
+                    "originaltune": "P\u00f4vodn\u00e1 mel\u00f3dia",
+                    "pianokey": "Kl\u00e1ves klav\u00edra",
+                    "waybackhome": "Cesta sp\u00e4\u0165 domov"
+                }
+            },
+            "packing_time": {
+                "name": "Zaznamen\u00e1vanie \u010dasu balenia"
+            },
+            "people_tone": {
+                "name": "Vyzv\u00e1\u0148ac\u00ed t\u00f3n osoby",
+                "state": {
+                    "attraction": "Pr\u00ed\u0165a\u017elivos\u0165",
+                    "citybird": "Mestsk\u00fd vt\u00e1k",
+                    "goodday": "Dobr\u00fd de\u0148",
+                    "hophop": "Hop hop",
+                    "loop": "Slu\u010dka",
+                    "moonlight": "Mesa\u010dn\u00fd svit",
+                    "off": "Neakt\u00edvny",
+                    "operetta": "Opereta",
+                    "originaltune": "P\u00f4vodn\u00e1 mel\u00f3dia",
+                    "pianokey": "Kl\u00e1ves klav\u00edra",
+                    "waybackhome": "Cesta sp\u00e4\u0165 domov"
+                }
+            },
+            "pet_tone": {
+                "name": "Zvonenie pre dom\u00e1ce zvierat\u00e1",
+                "state": {
+                    "attraction": "Pr\u00ed\u0165a\u017elivos\u0165",
+                    "citybird": "Mestsk\u00fd vt\u00e1k",
+                    "goodday": "Dobr\u00fd de\u0148",
+                    "hophop": "Hop hop",
+                    "loop": "Slu\u010dka",
+                    "moonlight": "Mesa\u010dn\u00fd svit",
+                    "off": "Neakt\u00edvny",
+                    "operetta": "Opereta",
+                    "originaltune": "P\u00f4vodn\u00e1 mel\u00f3dia",
+                    "pianokey": "Kl\u00e1ves klav\u00edra",
+                    "waybackhome": "Cesta sp\u00e4\u0165 domov"
+                }
+            },
+            "play_quick_reply_message": {
+                "name": "Prehra\u0165 r\u00fdchlu odpove\u010f"
+            },
+            "post_rec_time": {
+                "name": "\u010cas po nahr\u00e1van\u00ed"
+            },
+            "pre_record_fps": {
+                "name": "Sn\u00edmkov\u00e1 frekvencia pred nahr\u00e1van\u00edm"
+            },
+            "ptz_preset": {
+                "name": "PTZ predvo\u013eba"
+            },
+            "scene_mode": {
+                "name": "Re\u017eim sc\u00e9ny",
+                "state": {
+                    "away": "Nepr\u00edtomnos\u0165",
+                    "disarm": "Deaktivovan\u00e9",
+                    "home": "Doma",
+                    "off": "Neakt\u00edvny"
+                }
+            },
+            "sub_bit_rate": {
+                "name": "Plynul\u00e1 bitov\u00e1 r\u00fdchlos\u0165"
+            },
+            "sub_encoding": {
+                "name": "Plynul\u00e9 k\u00f3dovanie"
+            },
+            "sub_frame_rate": {
+                "name": "Plynul\u00e1 sn\u00edmkov\u00e1 frekvencia"
+            },
+            "vehicle_tone": {
+                "name": "Zvonenie vozidla",
+                "state": {
+                    "attraction": "Pr\u00ed\u0165a\u017elivos\u0165",
+                    "citybird": "Mestsk\u00fd vt\u00e1k",
+                    "goodday": "Dobr\u00fd de\u0148",
+                    "hophop": "Hop hop",
+                    "loop": "Slu\u010dka",
+                    "moonlight": "Mesa\u010dn\u00fd svit",
+                    "off": "Neakt\u00edvny",
+                    "operetta": "Opereta",
+                    "originaltune": "P\u00f4vodn\u00e1 mel\u00f3dia",
+                    "pianokey": "Kl\u00e1ves klav\u00edra",
+                    "waybackhome": "Cesta sp\u00e4\u0165 domov"
+                }
+            },
+            "visitor_tone": {
+                "name": "Vyzv\u00e1\u0148ac\u00ed t\u00f3n n\u00e1v\u0161tevn\u00edka",
+                "state": {
+                    "attraction": "Pr\u00ed\u0165a\u017elivos\u0165",
+                    "citybird": "Mestsk\u00fd vt\u00e1k",
+                    "goodday": "Dobr\u00fd de\u0148",
+                    "hophop": "Hop hop",
+                    "loop": "Slu\u010dka",
+                    "moonlight": "Mesa\u010dn\u00fd svit",
+                    "off": "Neakt\u00edvny",
+                    "operetta": "Opereta",
+                    "originaltune": "P\u00f4vodn\u00e1 mel\u00f3dia",
+                    "pianokey": "Kl\u00e1ves klav\u00edra",
+                    "waybackhome": "Cesta sp\u00e4\u0165 domov"
+                }
+            },
+            "work_mode_battery": {
+                "name": "Bat\u00e9ria v pracovnom re\u017eime",
+                "state": {
+                    "always_on_custom": "V\u017edy na mieru",
+                    "continuous_recording": "V\u017edy zapnut\u00e9 nepretr\u017eit\u00e9 nahr\u00e1vanie",
+                    "custom": "Vlastn\u00e9",
+                    "detection_priority": "Priorita detekcie",
+                    "extended_recording": "Roz\u0161\u00edren\u00e9 nahr\u00e1vanie s umelou inteligenciou",
+                    "optimal_surveillance": "Optim\u00e1lny doh\u013ead",
+                    "power_saving": "\u00daspora energie",
+                    "pre_recording": "V\u017edy v re\u017eime prednahr\u00e1vania",
+                    "smart": "Inteligentn\u00e1 energia"
+                }
+            },
+            "work_mode_powered": {
+                "name": "Re\u017eim prev\u00e1dzky s nap\u00e1jan\u00edm",
+                "state": {
+                    "alarm_based": "Nahr\u00e1vanie alarmu",
+                    "continuous": "Nepretr\u017eit\u00e9 nahr\u00e1vanie",
+                    "custom": "Vlastn\u00e9"
+                }
+            }
+        },
+        "sensor": {
+            "animal_type": {
+                "name": "Typ zviera\u0165a",
+                "state": {
+                    "bear": "Medve\u010f",
+                    "cat": "Ma\u010dka",
+                    "cow": "Krava",
+                    "dog": "Pes",
+                    "fox": "L\u00ed\u0161ka",
+                    "squirrel": "Veveri\u010dka"
+                }
+            },
+            "battery_state": {
+                "name": "Stav bat\u00e9rie",
+                "state": {
+                    "chargecomplete": "Nab\u00edjanie dokon\u010den\u00e9",
+                    "charging": "Nab\u00edja sa",
+                    "discharging": "Vyb\u00edjanie"
+                }
+            },
+            "battery_temperature": {
+                "name": "Teplota bat\u00e9rie"
+            },
+            "cpu_usage": {
+                "name": "CPU vyu\u017eitie"
+            },
+            "day_night_state": {
+                "name": "Stav de\u0148 noc",
+                "state": {
+                    "day": "Farba",
+                    "led_day": "Farba s reflektorom",
+                    "night": "\u010cierna a biela"
+                }
+            },
+            "hdd_storage": {
+                "name": "HDD \u00falo\u017eisko {hdd_index}"
+            },
+            "person_type": {
+                "name": "Typ osoby",
+                "state": {
+                    "child": "Die\u0165a",
+                    "man": "Mu\u017e",
+                    "woman": "\u017dena"
+                }
+            },
+            "ptz_pan_position": {
+                "name": "Poloha oto\u010denia PTZ"
+            },
+            "ptz_tilt_position": {
+                "name": "Poloha sklonu PTZ"
+            },
+            "sd_storage": {
+                "name": "\u00dalo\u017eisko SD {hdd_index}"
+            },
+            "vehicle_type": {
+                "name": "Typ vozidla",
+                "state": {
+                    "bus": "Autobus",
+                    "motorcycle": "Motocykel",
+                    "pickup_truck": "N\u00e1kladn\u00e9 vozidlo Pickup",
+                    "sedan": "Sedan",
+                    "suv": "SUV",
+                    "truck": "N\u00e1kladn\u00e9 auto",
+                    "van": "Dod\u00e1vka"
+                }
+            },
+            "wifi_signal": {
+                "name": "Wifi sign\u00e1l"
+            }
+        },
+        "siren": {
+            "siren": {
+                "name": "Sir\u00e9na"
+            }
+        },
+        "switch": {
+            "auto_focus": {
+                "name": "Automatick\u00e9 zaostrovanie"
+            },
+            "auto_tracking": {
+                "name": "Automatick\u00e9 sledovanie"
+            },
+            "doorbell_button_sound": {
+                "name": "Zvuk tla\u010didla zvon\u010deka"
+            },
+            "email": {
+                "name": "Email pri udalosti"
+            },
+            "ftp_upload": {
+                "name": "Nahr\u00e1vanie na FTP"
+            },
+            "guard_return": {
+                "name": "N\u00e1vrat str\u00e1\u017ecu"
+            },
+            "hardwired_chime_enabled": {
+                "name": "Pevn\u00fd k\u00e1blov\u00fd zvon\u010dek je povolen\u00fd"
+            },
+            "hdr": {
+                "name": "HDR"
+            },
+            "hub_ringtone_on_event": {
+                "name": "Vyzv\u00e1\u0148ac\u00ed t\u00f3n rozbo\u010dova\u010da pri udalosti"
+            },
+            "ir_lights": {
+                "name": "Infra\u010derven\u00e9 svetl\u00e1 v no\u010dnom re\u017eime"
+            },
+            "led": {
+                "name": "LED"
+            },
+            "manual_record": {
+                "name": "Manu\u00e1lne nahr\u00e1vanie"
+            },
+            "pir_enabled": {
+                "name": "PIR aktivovan\u00e9"
+            },
+            "pir_reduce_alarm": {
+                "name": "PIR zn\u00ed\u017ei\u0165 falo\u0161n\u00fd poplach"
+            },
+            "pre_record": {
+                "name": "Predbe\u017en\u00e9 nahr\u00e1vanie"
+            },
+            "pre_siren_on_event": {
+                "name": "Predbe\u017en\u00e9 zapnutie sir\u00e9ny pri udalosti"
+            },
+            "privacy_mask": {
+                "name": "Maska na ochranu s\u00fakromia"
+            },
+            "privacy_mask_lens": {
+                "name": "Objekt\u00edv masky s\u00fakromia {channel}"
+            },
+            "privacy_mode": {
+                "name": "Re\u017eim s\u00fakromia"
+            },
+            "ptz_patrol": {
+                "name": "PTZ hliadka"
+            },
+            "push_notifications": {
+                "name": "Push upozornenia"
+            },
+            "record": {
+                "name": "Z\u00e1znam"
+            },
+            "record_audio": {
+                "name": "Nahr\u00e1vanie zvuku"
+            },
+            "rule": {
+                "name": "Pravidlo doh\u013eadu {name}"
+            },
+            "siren_on_event": {
+                "name": "Sir\u00e9na pri udalosti"
+            },
+            "tamper_enabled": {
+                "name": "Alarm proti neopr\u00e1vnenej manipul\u00e1cii"
+            }
+        },
+        "time": {
+            "floodlight_schedule_end": {
+                "name": "Koniec harmonogramu Floodlight"
+            },
+            "floodlight_schedule_start": {
+                "name": "Spustenie pl\u00e1nu Floodlight"
+            }
+        }
+    },
+    "exceptions": {
+        "api_error": {
+            "message": "Zariadenie odpovedalo chybou: {err}"
+        },
+        "config_entry_not_ready": {
+            "message": "Chyba pri pokuse o nastavenie {host} : {err}"
+        },
+        "connection_error": {
+            "message": "Nepodarilo sa pripoji\u0165 k zariadeniu: {err}"
+        },
+        "firmware_install_error": {
+            "message": "Chyba pri pokuse o aktualiz\u00e1ciu firmv\u00e9ru Reolink: {err}"
+        },
+        "firmware_rate_limit": {
+            "message": "Aktualiza\u010dn\u00fd server firmv\u00e9ru Reolink dosiahol hodinov\u00fd limit: aktualiz\u00e1ciu mo\u017eno sk\u00fasi\u0165 znova za 1 hodinu"
+        },
+        "invalid_content_type": {
+            "message": "Prijat\u00fd in\u00fd typ obsahu, ako sa o\u010dak\u00e1valo: {err}"
+        },
+        "invalid_credentials": {
+            "message": "Neplatn\u00e9 poverenia: {err}"
+        },
+        "invalid_parameter": {
+            "message": "Neplatn\u00fd vstupn\u00fd parameter: {err}"
+        },
+        "login_error": {
+            "message": "Chyba pri pokuse o prihl\u00e1senie: {err}"
+        },
+        "no_data": {
+            "message": "Zariadenie nevr\u00e1tilo \u017eiadne \u00fadaje: {err}"
+        },
+        "not_supported": {
+            "message": "Funkcia nie je podporovan\u00e1 t\u00fdmto zariaden\u00edm: {err}"
+        },
+        "service_not_chime": {
+            "message": "Reolink play_chime chyba: {device_name} nie je gong"
+        },
+        "subscription_error": {
+            "message": "Chyba po\u010das odberu ONVIF: {err}"
+        },
+        "timeout": {
+            "message": "\u010casov\u00fd limit \u010dakania na odpove\u010f: {err}"
+        },
+        "uid_mismatch": {
+            "message": "{uid} UID kamery Reolink \"{name}\" sa nezhoduje s UID ulo\u017een\u00e9ho nastavenia {conf_uid}. Skontrolujte pros\u00edm \u00fadaje o pripojen\u00ed."
+        },
+        "unexpected": {
+            "message": "Neo\u010dak\u00e1van\u00e1 chyba Reolink: {err}"
+        },
+        "unexpected_data": {
+            "message": "Zariadenie vr\u00e1tilo neo\u010dak\u00e1van\u00e9 \u00fadaje: {err}"
+        },
+        "update_already_running": {
+            "message": "Aktualiz\u00e1cia firmv\u00e9ru Reolink u\u017e prebieha, pred spusten\u00edm \u010fal\u0161ej aktualiz\u00e1cie po\u010dkajte na jej dokon\u010denie"
+        },
+        "webhook_no_url": {
+            "message": "Chyba pri registr\u00e1cii URL pre webhook {event_id}: URL slu\u017eby Home Assistant nie je k dispoz\u00edcii"
+        }
+    },
+    "issues": {
+        "enable_port": {
+            "description": "Nepodarilo sa automaticky povoli\u0165 port(y) {ports} na {name}. Pomocou [klienta Reolink]({info_link}) ho manu\u00e1lne nastavte na ZAPNUT\u00c9",
+            "title": "Port Reolink nie je povolen\u00fd"
+        },
+        "firmware_update": {
+            "description": "\"{name}\" s modelom \"{model}\" a verziou hardv\u00e9ru \"{hw_version}\" pou\u017e\u00edva star\u00fa verziu firmv\u00e9ru \"{current_firmware}\", pri\u010dom na spr\u00e1vnu prev\u00e1dzku integr\u00e1cie Reolink je potrebn\u00e1 aspo\u0148 verzia firmv\u00e9ru \"{required_firmware}\". Firmv\u00e9r je mo\u017en\u00e9 aktualizova\u0165 stla\u010den\u00edm tla\u010didla \"nain\u0161talova\u0165\" v dial\u00f3govom okne viac inform\u00e1ci\u00ed o aktualiza\u010dnej entite \"{name}\" z Home Assistant. Alternat\u00edvne si m\u00f4\u017eete najnov\u0161\u00ed firmv\u00e9r stiahnu\u0165 z [Reolink download center]({download_link}).",
+            "title": "Vy\u017eaduje sa aktualiz\u00e1cia firmv\u00e9ru Reolink"
+        },
+        "https_webhook": {
+            "description": "Produkty Reolink nem\u00f4\u017eu odosiela\u0165 udalosti pohybu na HTTPS (SSL), nakonfigurujte (miestnu) adresu HTTP v polo\u017eke \"Home Assistant URL\" v [sie\u0165ov\u00e9 nastavenia]({network_link}). Aktu\u00e1lna (miestna) adresa je:{base_url}`, platn\u00e1 adresa by mohla by\u0165 napr\u00edklad `{example_url}`, kde `{example_ip}` je IP adresa zariadenia Home Assistant",
+            "title": "Webov\u00e1 adresa webhooku na op\u00e4tovn\u00e9 prepojenie pou\u017e\u00edva protokol HTTPS (SSL)"
+        },
+        "password_too_long": {
+            "description": "Heslo pre \"{name}\" je dlh\u0161ie ako 31 znakov, nie je u\u017e kompatibiln\u00e9 s Reolink API. Pros\u00edm, zme\u0148te heslo pomocou aplik\u00e1cie/klienta Reolink na heslo krat\u0161ie ako 32 znakov. Po zmene hesla vypl\u0148te nov\u00e9 heslo v toku op\u00e4tovn\u00e9ho overovania Reolink, aby ste mohli pokra\u010dova\u0165 v pou\u017e\u00edvan\u00ed tejto integr\u00e1cie. Najnov\u0161ia verzia aplik\u00e1cie/klienta Reolink m\u00e1 tie\u017e limit hesla 31 znakov.",
+            "title": "Pr\u00edli\u0161 dlh\u00e9 heslo Reolink"
+        },
+        "ssl": {
+            "description": "Glob\u00e1lny certifik\u00e1t SSL nakonfigurovan\u00fd v [configuration.yaml pod http]({ssl_link}), zatia\u013e \u010do lok\u00e1lna adresa HTTP `{base_url}` je nakonfigurovan\u00e1 pod \"Home Assistant URL\" v [nastaveniach siete]({network_link}). Zariadenie Reolink preto nem\u00f4\u017ee dosiahnu\u0165 Home Assistant, aby odoslala svoje udalosti pohybu/AI. Uistite sa, \u017ee miestna adresa HTTP nie je pokryt\u00e1 certifik\u00e1tom SSL, napr\u00edklad pou\u017eit\u00edm [NGINX app for Home Assistant]({nginx_link}) namiesto glob\u00e1lne vyn\u00faten\u00e9ho certifik\u00e1tu SSL.",
+            "title": "Reolink nekompatibiln\u00fd s glob\u00e1lnym certifik\u00e1tom SSL"
+        },
+        "webhook_url": {
+            "description": "Neobdr\u017eal po\u010diato\u010dn\u00fd stav ONVIF zo str\u00e1nky {name}. S najv\u00e4\u010d\u0161ou pravdepodobnos\u0165ou kamera Reolink nedosiahne aktu\u00e1lnu (miestnu) adresu URL Home Assistant `{base_url}`, nakonfigurujte (miestnu) adresu HTTP v polo\u017eke \"Home Assistant URL\" v [sie\u0165ov\u00fdch nastaveniach]({network_link}), ktor\u00e1 ukazuje na Home Assistant. Napr\u00edklad `{example_url}`, kde `{example_ip}` je IP adresa zariadenia Home Assistant. Tie\u017e sa uistite, \u017ee kamera Reolink m\u00f4\u017ee dosiahnu\u0165 t\u00fato adresu URL. Pou\u017e\u00edvanie r\u00fdchleho opytovania stavu pohybu/AI a\u017e do prijatia prv\u00e9ho tla\u010didla ONVIF.",
+            "title": "Adresa URL webhooku Reolink je nedostupn\u00e1"
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "protocol": "Protokol"
+                },
+                "data_description": {
+                    "protocol": "Protokol streamovania, ktor\u00fd sa m\u00e1 pou\u017ei\u0165 pre entity kamery. RTSP podporuje 4K streamy (k\u00f3dovanie H.265), zatia\u013e \u010do RTMP a FLV nie. FLV je najmenej n\u00e1ro\u010dn\u00fd na kameru."
+                }
+            }
+        }
+    },
+    "selector": {
+        "ringtone": {
+            "options": {
+                "attraction": "Pr\u00ed\u0165a\u017elivos\u0165",
+                "citybird": "Mestsk\u00fd vt\u00e1k",
+                "goodday": "Dobr\u00fd de\u0148",
+                "hophop": "Hop hop",
+                "loop": "Slu\u010dka",
+                "moonlight": "Mesa\u010dn\u00fd svit",
+                "operetta": "Opereta",
+                "originaltune": "P\u00f4vodn\u00e1 mel\u00f3dia",
+                "pianokey": "Kl\u00e1ves klav\u00edra",
+                "waybackhome": "Cesta sp\u00e4\u0165 domov"
+            }
+        }
+    },
+    "services": {
+        "play_chime": {
+            "description": "Prehr\u00e1 vyzv\u00e1\u0148ac\u00ed t\u00f3n na zvon\u010deku Reolink.",
+            "fields": {
+                "device_id": {
+                    "description": "Reolink Chime na prehr\u00e1vanie zvonenia.",
+                    "name": "Cie\u013eov\u00fd gong"
+                },
+                "ringtone": {
+                    "description": "Vyzv\u00e1\u0148ac\u00ed t\u00f3n na prehr\u00e1vanie.",
+                    "name": "Vyzv\u00e1\u0148ac\u00ed t\u00f3n"
+                }
+            },
+            "name": "Prehra\u0165 zvon\u010dek"
+        },
+        "ptz_move": {
+            "description": "Pohybuje fotoapar\u00e1tom ur\u010ditou r\u00fdchlos\u0165ou.",
+            "fields": {
+                "speed": {
+                    "description": "PTZ r\u00fdchlos\u0165 pohybu.",
+                    "name": "R\u00fdchlos\u0165"
+                }
+            },
+            "name": "PTZ pohyb"
+        }
+    }
+}

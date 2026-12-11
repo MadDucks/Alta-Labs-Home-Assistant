@@ -1,0 +1,126 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Kasutaja on juba seadistatud"
+        },
+        "error": {
+            "column_invalid": "P\u00e4ring ei tagasta veergu {column}",
+            "db_url_invalid": "Andmebaasi URL on vigane",
+            "multiple_queries": "Mitut SQL-p\u00e4ringut ei toetata",
+            "query_invalid": "SQL-p\u00e4ring on kehtetu",
+            "query_no_read_only": "SQL-p\u00e4ring ei ole kirjutuskaitstud SELECT-p\u00e4ring v\u00f5i on tundmatut t\u00fc\u00fcpi"
+        },
+        "step": {
+            "options": {
+                "data": {
+                    "column": "Veerg",
+                    "query": "Vali p\u00e4ring"
+                },
+                "data_description": {
+                    "column": "Tagastatud p\u00e4ringu veerg olekuna esitamiseks",
+                    "query": "K\u00e4ivitatav p\u00e4ring peab algama 'SELECT'-iga."
+                },
+                "sections": {
+                    "additional_options": {
+                        "data": {
+                            "device_class": "Seadmeklass",
+                            "state_class": "Olekuklass",
+                            "unit_of_measurement": "M\u00f5\u00f5t\u00fchik",
+                            "value_template": "V\u00e4\u00e4rtuse mall"
+                        },
+                        "data_description": {
+                            "device_class": "Anduri t\u00fc\u00fcp/klass ikooni seadmiseks kasutajaliideses",
+                            "state_class": "Anduri olekuklass",
+                            "unit_of_measurement": "Anduri m\u00f5\u00f5t\u00fchik (valikuline)",
+                            "value_template": "V\u00e4\u00e4rtuse mall (valikuline)"
+                        },
+                        "description": "Anduri lisaseadistused",
+                        "name": "Lisavalikud"
+                    }
+                }
+            },
+            "user": {
+                "data": {
+                    "db_url": "Andmebaasi URL",
+                    "name": "Nimi"
+                },
+                "data_description": {
+                    "db_url": "Andmebaasi URL, j\u00e4ta HA salvesti andmebaasi kasutamiseks t\u00fchjaks",
+                    "name": "Nimi, mida kasutatakse config entry ja ka anduri jaoks"
+                }
+            }
+        }
+    },
+    "exceptions": {
+        "db_connection_failed": {
+            "message": "Andmebaasiga \u00fchenduse loomine nurjus: {db_url}"
+        },
+        "query_execution_error": {
+            "message": "P\u00e4ringu k\u00e4ivitamisel ilmnes t\u00f5rge: {error}"
+        },
+        "query_not_allowed": {
+            "message": "Esitatud p\u00e4ring pole lubatud: {error}"
+        }
+    },
+    "issues": {
+        "entity_id_query_does_full_table_scan": {
+            "description": "P\u00e4ring `{query}` sisaldab v\u00f5tmes\u00f5na `entity_id`, kuid ei viita tabelile `states_meta`. See p\u00f5hjustab t\u00e4ieliku tabeli skaneerimise ja andmebaasi ebastabiilsuse. Palun vaadake dokumentatsiooni ja kasutage selle asemel `states_meta.entity_id`.",
+            "title": "SQL-p\u00e4ring kontrollib kogu tabelit"
+        }
+    },
+    "options": {
+        "error": {
+            "column_invalid": "P\u00e4ring ei tagasta veergu {column}",
+            "db_url_invalid": "Andmebaasi URL on vigane",
+            "multiple_queries": "Mitut SQL-p\u00e4ringut ei toetata",
+            "query_invalid": "V\u00e4\u00e4rtuse mall on kehtetu",
+            "query_no_read_only": "SQL-p\u00e4ring ei ole kirjutuskaitstud SELECT-p\u00e4ring v\u00f5i on tundmatut t\u00fc\u00fcpi"
+        },
+        "step": {
+            "init": {
+                "data": {
+                    "column": "Veerg",
+                    "query": "Vali p\u00e4ring"
+                },
+                "data_description": {
+                    "column": "Tagastatud p\u00e4ringu veerg olekuna esitamiseks",
+                    "query": "K\u00e4ivitatav p\u00e4ring peab algama 'SELECT'-iga."
+                },
+                "sections": {
+                    "additional_options": {
+                        "data": {
+                            "device_class": "Seadmeklass",
+                            "state_class": "Olekuklass",
+                            "unit_of_measurement": "M\u00f5\u00f5t\u00fchik",
+                            "value_template": "V\u00e4\u00e4rtuse mall"
+                        },
+                        "data_description": {
+                            "device_class": "Anduri t\u00fc\u00fcp/klass ikooni seadmiseks kasutajaliideses",
+                            "state_class": "Anduri olekuklass",
+                            "unit_of_measurement": "Anduri m\u00f5\u00f5t\u00fchik (valikuline)",
+                            "value_template": "V\u00e4\u00e4rtuse mall (valikuline)"
+                        },
+                        "description": "Lisavalikud",
+                        "name": "Lisavalikud"
+                    }
+                }
+            }
+        }
+    },
+    "services": {
+        "query": {
+            "description": "K\u00e4ivitab SQL-p\u00e4ringu ja tagastab tulemuse.",
+            "fields": {
+                "db_url": {
+                    "description": "Andmebaasi URL millega \u00fchenduda. Kui seda ei ole antud, kasutatakse vaikimisi Home Assistant'i salvestusandmebaasi.",
+                    "name": "Andmebaasi URL"
+                },
+                "query": {
+                    "description": "K\u00e4ivitatav SELECT-p\u00e4ring.",
+                    "name": "P\u00e4ring"
+                }
+            },
+            "name": "P\u00e4ring"
+        }
+    }
+}

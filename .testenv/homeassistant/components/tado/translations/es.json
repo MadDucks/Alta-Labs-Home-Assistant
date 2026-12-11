@@ -1,0 +1,165 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "La cuenta ya est\u00e1 configurada",
+            "api_rate_limit_reached": "Se ha alcanzado el l\u00edmite de solicitudes de la API de Tado. Por favor, espera e int\u00e9ntelo de nuevo m\u00e1s tarde.",
+            "cannot_connect": "No se pudo conectar",
+            "could_not_authenticate": "No se pudo autenticar con Tado.",
+            "no_homes": "No hay casas vinculadas a esta cuenta de Tado."
+        },
+        "progress": {
+            "wait_for_device": "Para autenticarte, abre la siguiente URL e inicia sesi\u00f3n en Tado: \n{url}\nSi el c\u00f3digo no se copia autom\u00e1ticamente, pega el siguiente c\u00f3digo para autorizar la integraci\u00f3n: \n \n ```{code}``` \n \n \nEl intento de inicio de sesi\u00f3n expirar\u00e1 despu\u00e9s de cinco minutos."
+        },
+        "step": {
+            "homekit": {
+                "description": "Tu dispositivo ha sido encontrado y necesita autenticarse con Tado. Pulsa \"Enviar\" para iniciar el proceso de autenticaci\u00f3n.",
+                "title": "Autenticar con Tado"
+            },
+            "reauth_confirm": {
+                "description": "Necesitas volver a autenticarte con Tado. Pulsa \"Enviar\" para iniciar el proceso de autenticaci\u00f3n.",
+                "title": "Autenticar con Tado"
+            },
+            "timeout": {
+                "description": "Se agot\u00f3 el tiempo de autenticaci\u00f3n. Por favor, int\u00e9ntalo de nuevo."
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "connection_state": {
+                "name": "Estado de la conexi\u00f3n"
+            },
+            "early_start": {
+                "name": "Inicio temprano"
+            },
+            "overlay": {
+                "name": "Superposici\u00f3n"
+            }
+        },
+        "climate": {
+            "tado": {
+                "state_attributes": {
+                    "preset_mode": {
+                        "state": {
+                            "auto": "Auto"
+                        }
+                    }
+                }
+            }
+        },
+        "select": {
+            "heating_circuit": {
+                "name": "Circuito de calefacci\u00f3n",
+                "state": {
+                    "no_heating_circuit": "Sin circuito"
+                }
+            }
+        },
+        "sensor": {
+            "ac": {
+                "name": "AA"
+            },
+            "automatic_geofencing": {
+                "name": "Geofencing autom\u00e1tico"
+            },
+            "geofencing_mode": {
+                "name": "Modo Geofencing"
+            },
+            "heating": {
+                "name": "Calefacci\u00f3n"
+            },
+            "outdoor_temperature": {
+                "name": "Temperatura exterior"
+            },
+            "solar_percentage": {
+                "name": "Porcentaje solar"
+            },
+            "tado_mode": {
+                "name": "Modo Tado"
+            },
+            "weather_condition": {
+                "name": "Condici\u00f3n meteorol\u00f3gica"
+            }
+        },
+        "switch": {
+            "child_lock": {
+                "name": "Bloqueo infantil"
+            }
+        }
+    },
+    "issues": {
+        "water_heater_fallback": {
+            "description": "Debido a que se a\u00f1adi\u00f3 compatibilidad con las entidades de calentadores de agua, estas entidades pueden usar una superposici\u00f3n diferente. Por favor, configura la entidad de integraci\u00f3n y las opciones de superposici\u00f3n de la zona del calentador de agua de la aplicaci\u00f3n Tado (en Configuraci\u00f3n -> Habitaciones y dispositivos -> Agua caliente).",
+            "title": "Las entidades del calentador de agua Tado ahora admiten opciones de respaldo"
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "fallback": "Elige el modo de respaldo."
+                },
+                "description": "El modo de respaldo te permite elegir cu\u00e1ndo volver al Programa inteligente desde tu superposici\u00f3n de zona manual. (NEXT_TIME_BLOCK:= Cambiar en el pr\u00f3ximo cambio del Programa inteligente; MANUAL:= No cambiar hasta que cancele; TADO_DEFAULT:= Cambiar seg\u00fan tu configuraci\u00f3n en la aplicaci\u00f3n Tado).",
+                "title": "Ajustar las opciones de Tado"
+            }
+        }
+    },
+    "services": {
+        "add_meter_reading": {
+            "description": "A\u00f1ade una lectura de contador a Tado Energy IQ.",
+            "fields": {
+                "config_entry": {
+                    "description": "Entrada de configuraci\u00f3n para a\u00f1adir la lectura del medidor.",
+                    "name": "Entrada de configuraci\u00f3n"
+                },
+                "reading": {
+                    "description": "Lectura en m\u00b3 o kWh sin decimales.",
+                    "name": "Lectura"
+                }
+            },
+            "name": "A\u00f1adir lectura del contador"
+        },
+        "set_climate_temperature_offset": {
+            "description": "Establece el desfase de temperatura de las entidades de clima.",
+            "fields": {
+                "offset": {
+                    "description": "Compensaci\u00f3n que te gustar\u00eda (dependiendo de su dispositivo).",
+                    "name": "Desfase"
+                }
+            },
+            "name": "Ajustar el desfase de temperatura de clima"
+        },
+        "set_climate_timer": {
+            "description": "Enciende las entidades de clima durante un tiempo determinado.",
+            "fields": {
+                "requested_overlay": {
+                    "description": "Selecciona esta opci\u00f3n o \"Per\u00edodo de tiempo\". Te permite elegir una superposici\u00f3n. MANUAL:=Superposici\u00f3n hasta que el usuario la elimine; NEXT_TIME_BLOCK:=Superposici\u00f3n hasta el pr\u00f3ximo bloque de tiempo; TADO_DEFAULT:=Superposici\u00f3n seg\u00fan la configuraci\u00f3n de la aplicaci\u00f3n Tado.",
+                    "name": "Superposici\u00f3n"
+                },
+                "temperature": {
+                    "description": "Temperatura a la que se ajusta la entidad de clima.",
+                    "name": "Temperatura"
+                },
+                "time_period": {
+                    "description": "Selecciona esta opci\u00f3n o \"Superposici\u00f3n\". Establece el per\u00edodo de tiempo para el cambio si quieres ser espec\u00edfico.",
+                    "name": "Periodo de tiempo"
+                }
+            },
+            "name": "Establecer temporizador de clima"
+        },
+        "set_water_heater_timer": {
+            "description": "Enciende el calentador de agua durante un tiempo determinado.",
+            "fields": {
+                "temperature": {
+                    "description": "Temperatura a la que ajustar el calentador.",
+                    "name": "Temperatura"
+                },
+                "time_period": {
+                    "description": "Establece el periodo de tiempo para el refuerzo.",
+                    "name": "Periodo de tiempo"
+                }
+            },
+            "name": "Configurar el temporizador del calentador de agua"
+        }
+    }
+}

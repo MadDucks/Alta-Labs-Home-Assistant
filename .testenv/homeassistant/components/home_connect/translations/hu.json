@@ -1,0 +1,2446 @@
+{
+    "application_credentials": {
+        "description": "A Home Connect bejelentkez\u00e9shez sz\u00fcks\u00e9g van egy kliensazonos\u00edt\u00f3ra (Client ID) \u00e9s egy titkos kulcsra (Client Secret). Ezek megszerz\u00e9s\u00e9hez k\u00f6vesse az al\u00e1bbi l\u00e9p\u00e9seket:\n\n1. L\u00e1togasson el a [Home Connect fejleszt\u0151i program weboldal\u00e1ra]({developer_dashboard_url}), \u00e9s regisztr\u00e1ljon egy fejleszt\u0151i fi\u00f3kot.\n2. A regisztr\u00e1ci\u00f3 sor\u00e1n a **Default Home Connect User Account for Testing** mez\u0151be \u00edrja be annak az e-mail c\u00edm\u00e9t, amellyel az eredeti Home Connect alkalmaz\u00e1sba be szokott jelentkezni.\n3. Nyissa meg az [Alkalmaz\u00e1sok]({applications_url}) oldalt, majd v\u00e1lassza a [Regisztr\u00e1lja az alkalmaz\u00e1st]({register_application_url}) lehet\u0151s\u00e9get, \u00e9s adja meg a k\u00f6vetkez\u0151 \u00e9rt\u00e9keket:\n\n   * **Application ID**: Home Assistant (vagy b\u00e1rmilyen m\u00e1s \u00e9rtelmes n\u00e9v)\n   * **OAuth Flow**: Authorization Code Grant Flow\n   * **Redirect URI**: `{redirect_url}`\n\nA frissen l\u00e9trehozott alkalmaz\u00e1s r\u00e9szletein\u00e9l megtal\u00e1lja a **Client ID** \u00e9s **Client Secret** \u00e9rt\u00e9keket."
+    },
+    "common": {
+        "confirmed": "Meger\u0151s\u00edtve",
+        "present": "Jelen van"
+    },
+    "config": {
+        "abort": {
+            "already_configured": "A fi\u00f3k m\u00e1r konfigur\u00e1lva van",
+            "missing_configuration": "A komponens nincs konfigur\u00e1lva. K\u00e9rem, k\u00f6vesse a dokument\u00e1ci\u00f3t.",
+            "wrong_account": "Gy\u0151z\u0151dj\u00f6n meg r\u00f3la, hogy ugyanazzal a fi\u00f3kkal konfigur\u00e1lja \u00fajra."
+        },
+        "create_entry": {
+            "default": "Sikeres hiteles\u00edt\u00e9s"
+        },
+        "step": {
+            "oauth_discovery": {
+                "description": "A Home Assistant tal\u00e1lt egy Home Connect eszk\u00f6zt a h\u00e1l\u00f3zat\u00e1n. Vegye figyelembe, hogy a Home Connect be\u00e1ll\u00edt\u00e1sa bonyolultabb lehet, mint sok m\u00e1s integr\u00e1ci\u00f3\u00e9. A folytat\u00e1shoz nyomja meg a **Mehet** gombot."
+            },
+            "pick_implementation": {
+                "data": {
+                    "implementation": "Alkalmaz\u00e1s hiteles\u00edt\u0151 adatai"
+                },
+                "data_description": {
+                    "implementation": "A hiteles\u00edt\u00e9shez haszn\u00e1land\u00f3 hiteles\u00edt\u0151 adatok"
+                },
+                "title": "V\u00e1lasszon egy hiteles\u00edt\u00e9si m\u00f3dszert"
+            },
+            "reauth_confirm": {
+                "description": "A Home Connect integr\u00e1ci\u00f3nak \u00fajra kell hiteles\u00edtenie a fi\u00f3kj\u00e1t",
+                "title": "A(z) {name} hiteles\u00edt\u00e9se lej\u00e1rt"
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "battery_charging_state": {
+                "name": "Akkumul\u00e1tor t\u00f6lt\u00e9si \u00e1llapota"
+            },
+            "bottle_cooler_door": {
+                "name": "Palackh\u0171t\u0151 ajt\u00f3"
+            },
+            "charging_connection": {
+                "name": "T\u00f6lt\u00e9si kapcsolat"
+            },
+            "chiller_door": {
+                "name": "H\u0171t\u0151rekesz ajt\u00f3"
+            },
+            "common_chiller_door": {
+                "name": "K\u00f6z\u00f6s h\u0171t\u0151ajt\u00f3"
+            },
+            "dust_box_inserted": {
+                "name": "Porgy\u0171jt\u0151",
+                "state": {
+                    "off": "Nincs behelyezve",
+                    "on": "Behelyezve"
+                }
+            },
+            "flex_compartment_door": {
+                "name": "Flex rekesz ajt\u00f3"
+            },
+            "freezer_door": {
+                "name": "Fagyaszt\u00f3 ajt\u00f3"
+            },
+            "interior_illumination_active": {
+                "name": "Bels\u0151 vil\u00e1g\u00edt\u00e1s akt\u00edv"
+            },
+            "left_chiller_door": {
+                "name": "Bal oldali h\u0171t\u0151ajt\u00f3"
+            },
+            "lifted": {
+                "name": "Megemelve"
+            },
+            "local_control": {
+                "name": "Helyi vez\u00e9rl\u00e9s"
+            },
+            "lost": {
+                "name": "Elveszett"
+            },
+            "refrigerator_door": {
+                "name": "H\u0171t\u0151szekr\u00e9ny ajt\u00f3"
+            },
+            "remote_control": {
+                "name": "T\u00e1voli vez\u00e9rl\u00e9s"
+            },
+            "remote_start": {
+                "name": "T\u00e1voli ind\u00edt\u00e1s"
+            },
+            "right_chiller_door": {
+                "name": "Jobb oldali h\u0171t\u0151ajt\u00f3"
+            },
+            "wine_compartment_door": {
+                "name": "Bort\u00e1rol\u00f3 ajt\u00f3"
+            }
+        },
+        "button": {
+            "open_door": {
+                "name": "Ajt\u00f3 kinyit\u00e1sa"
+            },
+            "partly_open_door": {
+                "name": "Ajt\u00f3 r\u00e9szleges kinyit\u00e1sa"
+            },
+            "pause_program": {
+                "name": "Program sz\u00fcneteltet\u00e9se"
+            },
+            "resume_program": {
+                "name": "Program folytat\u00e1sa"
+            },
+            "stop_program": {
+                "name": "Program le\u00e1ll\u00edt\u00e1sa"
+            }
+        },
+        "climate": {
+            "air_conditioner": {
+                "state_attributes": {
+                    "fan_mode": {
+                        "state": {
+                            "auto": "Automatikus",
+                            "manual": "K\u00e9zi"
+                        }
+                    },
+                    "preset_mode": {
+                        "state": {
+                            "active_clean": "Akt\u00edv tiszt\u00edt\u00e1s"
+                        }
+                    }
+                }
+            }
+        },
+        "fan": {
+            "air_conditioner": {
+                "state_attributes": {
+                    "preset_mode": {
+                        "state": {
+                            "auto": "Automatikus",
+                            "manual": "K\u00e9zi"
+                        }
+                    }
+                }
+            }
+        },
+        "light": {
+            "ambient_light": {
+                "name": "Hangulatvil\u00e1g\u00edt\u00e1s"
+            },
+            "cooking_lighting": {
+                "name": "Munkater\u00fclet vil\u00e1g\u00edt\u00e1s"
+            },
+            "external_light": {
+                "name": "K\u00fcls\u0151 vil\u00e1g\u00edt\u00e1s"
+            },
+            "internal_light": {
+                "name": "Bels\u0151 vil\u00e1g\u00edt\u00e1s"
+            }
+        },
+        "number": {
+            "alarm_clock": {
+                "name": "\u00c9breszt\u0151\u00f3ra"
+            },
+            "bottle_cooler_setpoint_temperature": {
+                "name": "Palackh\u0171t\u0151 h\u0151m\u00e9rs\u00e9klete"
+            },
+            "chiller_left_setpoint_temperature": {
+                "name": "Bal oldali h\u0171t\u0151rekesz h\u0151m\u00e9rs\u00e9klete"
+            },
+            "chiller_right_setpoint_temperature": {
+                "name": "Jobb oldali h\u0171t\u0151rekesz h\u0151m\u00e9rs\u00e9klete"
+            },
+            "chiller_setpoint_temperature": {
+                "name": "H\u0171t\u0151rekesz h\u0151m\u00e9rs\u00e9klete"
+            },
+            "color_temperature_percent": {
+                "name": "Funkcion\u00e1lis vil\u00e1g\u00edt\u00e1s sz\u00ednh\u0151m\u00e9rs\u00e9klete (%)"
+            },
+            "duration": {
+                "name": "Id\u0151tartam"
+            },
+            "fill_quantity": {
+                "name": "T\u00f6lt\u00e9si mennyis\u00e9g"
+            },
+            "finish_in_relative": {
+                "name": "Befejez\u00e9si id\u0151"
+            },
+            "freezer_setpoint_temperature": {
+                "name": "Fagyaszt\u00f3 h\u0151m\u00e9rs\u00e9klete"
+            },
+            "refrigerator_setpoint_temperature": {
+                "name": "H\u0171t\u0151szekr\u00e9ny h\u0151m\u00e9rs\u00e9klete"
+            },
+            "setpoint_temperature": {
+                "name": "Be\u00e1ll\u00edtott h\u0151m\u00e9rs\u00e9klet"
+            },
+            "start_in_relative": {
+                "name": "Ind\u00edt\u00e1si k\u00e9sleltet\u00e9s"
+            },
+            "washer_i_dos_1_base_level": {
+                "name": "i-Dos 1 alap szint"
+            },
+            "washer_i_dos_2_base_level": {
+                "name": "i-Dos 2 alap szint"
+            },
+            "wine_compartment_2_setpoint_temperature": {
+                "name": "2. bort\u00e1rol\u00f3 h\u0151m\u00e9rs\u00e9klete"
+            },
+            "wine_compartment_3_setpoint_temperature": {
+                "name": "3. bort\u00e1rol\u00f3 h\u0151m\u00e9rs\u00e9klete"
+            },
+            "wine_compartment_setpoint_temperature": {
+                "name": "Bort\u00e1rol\u00f3 h\u0151m\u00e9rs\u00e9klete"
+            }
+        },
+        "select": {
+            "active_program": {
+                "name": "Akt\u00edv program",
+                "state": {
+                    "consumer_products_cleaning_robot_program_basic_go_home": "Vissza a dokkol\u00f3hoz",
+                    "consumer_products_cleaning_robot_program_cleaning_clean_all": "Teljes tiszt\u00edt\u00e1s",
+                    "consumer_products_cleaning_robot_program_cleaning_clean_map": "Tiszt\u00edt\u00e1si t\u00e9rk\u00e9p",
+                    "consumer_products_coffee_maker_program_beverage_caffe_grande": "Caff\u00e8 grande",
+                    "consumer_products_coffee_maker_program_beverage_caffe_latte": "Caff\u00e8 latte",
+                    "consumer_products_coffee_maker_program_beverage_cappuccino": "Cappuccino",
+                    "consumer_products_coffee_maker_program_beverage_coffee": "K\u00e1v\u00e9",
+                    "consumer_products_coffee_maker_program_beverage_coffee_pot": "K\u00e1v\u00e9skanna",
+                    "consumer_products_coffee_maker_program_beverage_espresso": "Eszpressz\u00f3",
+                    "consumer_products_coffee_maker_program_beverage_espresso_doppio": "Dupla eszpressz\u00f3",
+                    "consumer_products_coffee_maker_program_beverage_espresso_macchiato": "Eszpressz\u00f3 macchiato",
+                    "consumer_products_coffee_maker_program_beverage_hot_water": "Melegv\u00edz",
+                    "consumer_products_coffee_maker_program_beverage_latte_macchiato": "Latte macchiato",
+                    "consumer_products_coffee_maker_program_beverage_milk_froth": "Tejhab",
+                    "consumer_products_coffee_maker_program_beverage_ristretto": "Ristretto",
+                    "consumer_products_coffee_maker_program_beverage_warm_milk": "Meleg tej",
+                    "consumer_products_coffee_maker_program_beverage_x_l_coffee": "XL k\u00e1v\u00e9",
+                    "consumer_products_coffee_maker_program_cleaning_modes_appliance_off_rinsing": "\u00d6bl\u00edt\u00e9s kikapcsol\u00e1skor",
+                    "consumer_products_coffee_maker_program_cleaning_modes_appliance_on_rinsing": "\u00d6bl\u00edt\u00e9s bekapcsol\u00e1skor",
+                    "consumer_products_coffee_maker_program_cleaning_modes_auto_clean": "Automatikus tiszt\u00edt\u00e1s",
+                    "consumer_products_coffee_maker_program_cleaning_modes_auto_descale": "Automatikus v\u00edzk\u0151mentes\u00edt\u00e9s",
+                    "consumer_products_coffee_maker_program_cleaning_modes_calc_n_clean": "Calc'N'Clean",
+                    "consumer_products_coffee_maker_program_cleaning_modes_clean": "Tiszt\u00edt\u00e1s",
+                    "consumer_products_coffee_maker_program_cleaning_modes_clean_brewing_unit_manually": "F\u0151z\u0151egys\u00e9g k\u00e9zi tiszt\u00edt\u00e1sa",
+                    "consumer_products_coffee_maker_program_cleaning_modes_clean_brewing_unit_manually_detailed": "F\u0151z\u0151egys\u00e9g r\u00e9szletes k\u00e9zi tiszt\u00edt\u00e1sa",
+                    "consumer_products_coffee_maker_program_cleaning_modes_clean_outlet_manually": "Kifoly\u00f3 k\u00e9zi tiszt\u00edt\u00e1sa",
+                    "consumer_products_coffee_maker_program_cleaning_modes_descale": "V\u00edzk\u0151mentes\u00edt\u00e9s",
+                    "consumer_products_coffee_maker_program_cleaning_modes_frost_protection": "Fagyv\u00e9delem",
+                    "consumer_products_coffee_maker_program_cleaning_modes_remove_water_filter": "V\u00edzsz\u0171r\u0151 elt\u00e1vol\u00edt\u00e1sa",
+                    "consumer_products_coffee_maker_program_cleaning_modes_replace_water_filter": "V\u00edzsz\u0171r\u0151 cser\u00e9je",
+                    "consumer_products_coffee_maker_program_cleaning_modes_rinse_milk_system": "Tejrendszer \u00f6bl\u00edt\u00e9se",
+                    "consumer_products_coffee_maker_program_coffee_world_americano": "Americano",
+                    "consumer_products_coffee_maker_program_coffee_world_black_eye": "Black Eye",
+                    "consumer_products_coffee_maker_program_coffee_world_cafe_au_lait": "Caf\u00e9 au lait",
+                    "consumer_products_coffee_maker_program_coffee_world_cafe_con_leche": "Caf\u00e9 con leche",
+                    "consumer_products_coffee_maker_program_coffee_world_cafe_cortado": "Caf\u00e9 cortado",
+                    "consumer_products_coffee_maker_program_coffee_world_cold_brew": "Cold brew",
+                    "consumer_products_coffee_maker_program_coffee_world_cold_brew_macchiato": "Cold brew macchiato",
+                    "consumer_products_coffee_maker_program_coffee_world_cortado": "Cortado",
+                    "consumer_products_coffee_maker_program_coffee_world_dead_eye": "Dead Eye",
+                    "consumer_products_coffee_maker_program_coffee_world_doppio": "Dupla",
+                    "consumer_products_coffee_maker_program_coffee_world_flat_white": "Flat White",
+                    "consumer_products_coffee_maker_program_coffee_world_galao": "Gal\u00e3o",
+                    "consumer_products_coffee_maker_program_coffee_world_garoto": "Garoto",
+                    "consumer_products_coffee_maker_program_coffee_world_grosser_brauner": "Nagy barna (Grosser brauner)",
+                    "consumer_products_coffee_maker_program_coffee_world_kaapi": "Kaapi",
+                    "consumer_products_coffee_maker_program_coffee_world_kleiner_brauner": "Kis barna (Kleiner brauner)",
+                    "consumer_products_coffee_maker_program_coffee_world_koffie_verkeerd": "Holland tejesk\u00e1v\u00e9 (Koffie verkeerd)",
+                    "consumer_products_coffee_maker_program_coffee_world_red_eye": "Red eye",
+                    "consumer_products_coffee_maker_program_coffee_world_slow_brew": "Lass\u00fa f\u0151z\u00e9s",
+                    "consumer_products_coffee_maker_program_coffee_world_verlaengerter": "Hossz\u00fak\u00e1v\u00e9",
+                    "consumer_products_coffee_maker_program_coffee_world_verlaengerter_braun": "Hossz\u00fak\u00e1v\u00e9 barna",
+                    "consumer_products_coffee_maker_program_coffee_world_wiener_melange": "B\u00e9csi melange",
+                    "consumer_products_coffee_maker_program_my_coffee_my_coffee_1": "Saj\u00e1t k\u00e1v\u00e9 1",
+                    "consumer_products_coffee_maker_program_my_coffee_my_coffee_2": "Saj\u00e1t k\u00e1v\u00e9 2",
+                    "consumer_products_coffee_maker_program_my_coffee_my_coffee_3": "Saj\u00e1t k\u00e1v\u00e9 3",
+                    "consumer_products_coffee_maker_program_my_coffee_my_coffee_4": "Saj\u00e1t k\u00e1v\u00e9 4",
+                    "consumer_products_coffee_maker_program_my_coffee_my_coffee_5": "Saj\u00e1t k\u00e1v\u00e9 5",
+                    "consumer_products_coffee_maker_program_my_coffee_my_coffee_6": "Saj\u00e1t k\u00e1v\u00e9 6",
+                    "consumer_products_coffee_maker_program_my_coffee_my_coffee_7": "Saj\u00e1t k\u00e1v\u00e9 7",
+                    "consumer_products_coffee_maker_program_my_coffee_my_coffee_8": "Saj\u00e1t k\u00e1v\u00e9 8",
+                    "cooking_common_program_hood_automatic": "Automatikus",
+                    "cooking_common_program_hood_delayed_shut_off": "K\u00e9sleltetett kikapcsol\u00e1s",
+                    "cooking_common_program_hood_interval": "Intervallum",
+                    "cooking_common_program_hood_venting": "Szell\u0151ztet\u00e9s",
+                    "cooking_hob_program_frying_sensor_mode": "S\u00fct\u00e9s\u00e9rz\u00e9kel\u0151 m\u00f3d",
+                    "cooking_hob_program_power_level_mode": "Teljes\u00edtm\u00e9nyszint m\u00f3d",
+                    "cooking_hob_program_power_move_mode": "Power move m\u00f3d",
+                    "cooking_oven_program_cleaning_draining": "Leereszt\u00e9s",
+                    "cooking_oven_program_cleaning_drying": "Sz\u00e1r\u00edt\u00e1s",
+                    "cooking_oven_program_cleaning_ecolysis": "Ecolysis",
+                    "cooking_oven_program_cleaning_modes_auto_steam_calibration": "Automatikus g\u0151zkalibr\u00e1ci\u00f3",
+                    "cooking_oven_program_cleaning_pyrolysis": "Pirol\u00edzis",
+                    "cooking_oven_program_dish_automatic_conv_steam_boneless_pork_neck_joint": "Csont n\u00e9lk\u00fcli sert\u00e9skaraj",
+                    "cooking_oven_program_dish_automatic_microwave_gefluegelteile_auftauen": "Sz\u00e1rnyas felengedtet\u00e9se",
+                    "cooking_oven_program_dish_automatic_microwave_haehnchenteile": "Csirkedarabok",
+                    "cooking_oven_program_dish_automatic_microwave_pommes_frites": "S\u00fclt krumpli",
+                    "cooking_oven_program_dish_recommendation_conv_meat_probe_goose_breast": "Libamell",
+                    "cooking_oven_program_dish_recommendation_conv_steam_meat_probe_boneless_pork_neck_joint": "Csont n\u00e9lk\u00fcli sert\u00e9skaraj",
+                    "cooking_oven_program_dish_recommendation_conv_steam_meat_probe_turkey_breast": "Pulykamell",
+                    "cooking_oven_program_dish_recommendation_conv_steam_part_cooked_bread_rolls_or_baguette": "F\u00e9lig s\u00fclt zsemle vagy bagett",
+                    "cooking_oven_program_dish_recommendation_full_steam_broccoli": "Brokkoli",
+                    "cooking_oven_program_dish_subsequent_cooking": "Ut\u00f3s\u00fct\u00e9s",
+                    "cooking_oven_program_heating_mode_2_d_hot_air": "2D forr\u00f3leveg\u0151",
+                    "cooking_oven_program_heating_mode_3_d_hot_air": "3D forr\u00f3leveg\u0151",
+                    "cooking_oven_program_heating_mode_air_fry": "L\u00e9gs\u00fct\u0151",
+                    "cooking_oven_program_heating_mode_bottom_heating": "Als\u00f3 s\u00fct\u00e9s",
+                    "cooking_oven_program_heating_mode_bread_baking": "Keny\u00e9rs\u00fct\u00e9s",
+                    "cooking_oven_program_heating_mode_defrost": "Kiolvaszt\u00e1s",
+                    "cooking_oven_program_heating_mode_desiccation": "Sz\u00e1r\u00edt\u00e1s",
+                    "cooking_oven_program_heating_mode_dough_proving": "T\u00e9sztakeleszt\u00e9s",
+                    "cooking_oven_program_heating_mode_frozen_heatup_special": "Speci\u00e1lis felmeleg\u00edt\u00e9s fagyasztott term\u00e9kekhez",
+                    "cooking_oven_program_heating_mode_full_surface_grill": "Teljes fel\u00fclet\u0171 grill",
+                    "cooking_oven_program_heating_mode_grill_large_area": "Grill (nagy fel\u00fclet)",
+                    "cooking_oven_program_heating_mode_grill_small_area": "Grill (kis fel\u00fclet)",
+                    "cooking_oven_program_heating_mode_hot_air": "Forr\u00f3 leveg\u0151s s\u00fct\u00e9s",
+                    "cooking_oven_program_heating_mode_hot_air_100_steam": "Forr\u00f3 leveg\u0151 + 100% p\u00e1ratartalom",
+                    "cooking_oven_program_heating_mode_hot_air_30_steam": "Forr\u00f3 leveg\u0151 + 30% p\u00e1ratartalom",
+                    "cooking_oven_program_heating_mode_hot_air_60_steam": "Forr\u00f3 leveg\u0151 + 60% p\u00e1ratartalom",
+                    "cooking_oven_program_heating_mode_hot_air_80_steam": "Forr\u00f3 leveg\u0151 + 80% p\u00e1ratartalom",
+                    "cooking_oven_program_heating_mode_hot_air_eco": "Forr\u00f3 leveg\u0151 ECO",
+                    "cooking_oven_program_heating_mode_hot_air_gentle": "K\u00edm\u00e9letes forr\u00f3leveg\u0151",
+                    "cooking_oven_program_heating_mode_hot_air_grilling": "Forr\u00f3 leveg\u0151s grillez\u00e9s",
+                    "cooking_oven_program_heating_mode_intensive_heat": "Intenz\u00edv s\u00fct\u00e9s",
+                    "cooking_oven_program_heating_mode_keep_warm": "Melegen tart\u00e1s",
+                    "cooking_oven_program_heating_mode_let_rest": "Pihentet\u00e9s",
+                    "cooking_oven_program_heating_mode_pizza_setting": "Pizza be\u00e1ll\u00edt\u00e1s",
+                    "cooking_oven_program_heating_mode_pre_heating": "El\u0151meleg\u00edt\u00e9s",
+                    "cooking_oven_program_heating_mode_preheat_ovenware": "Ed\u00e9ny el\u0151meleg\u00edt\u00e9se",
+                    "cooking_oven_program_heating_mode_proof": "Keleszt\u00e9s",
+                    "cooking_oven_program_heating_mode_sabbath_programme": "Sabbath program",
+                    "cooking_oven_program_heating_mode_slow_cook": "Lass\u00fa f\u0151z\u00e9s",
+                    "cooking_oven_program_heating_mode_top_bottom_heating": "Als\u00f3-fels\u0151 s\u00fct\u00e9s",
+                    "cooking_oven_program_heating_mode_top_bottom_heating_eco": "Als\u00f3-fels\u0151 s\u00fct\u00e9s ECO m\u00f3dban",
+                    "cooking_oven_program_heating_mode_warming_drawer": "Meleg\u00edt\u0151 fi\u00f3k",
+                    "cooking_oven_program_microwave_1000_watt": "1000 Watt",
+                    "cooking_oven_program_microwave_180_watt": "180 Watt",
+                    "cooking_oven_program_microwave_360_watt": "360 Watt",
+                    "cooking_oven_program_microwave_450_watt": "450 watt",
+                    "cooking_oven_program_microwave_600_watt": "600 Watt",
+                    "cooking_oven_program_microwave_900_watt": "900 Watt",
+                    "cooking_oven_program_microwave_90_watt": "90 Watt",
+                    "cooking_oven_program_microwave_max": "Max",
+                    "cooking_oven_program_steam_modes_dough_proving": "T\u00e9szta keleszt\u00e9se",
+                    "cooking_oven_program_steam_modes_reheat": "\u00dajrameleg\u00edt\u00e9s",
+                    "cooking_oven_program_steam_modes_steam": "G\u0151z \u00fczemm\u00f3d",
+                    "cooking_oven_program_subsequent_mode_continue_cooking": "F\u0151z\u00e9s folytat\u00e1sa",
+                    "cooking_oven_program_subsequent_mode_keep_warm": "Melegen tart\u00e1s",
+                    "cooking_oven_program_subsequent_mode_leave_to_rest": "Pihentet\u00e9s",
+                    "cooking_oven_program_subsequent_mode_microwave": "Mikrohull\u00e1m",
+                    "dishcare_dishwasher_program_auto_1": "Automatikus 1",
+                    "dishcare_dishwasher_program_auto_2": "Automatikus 2",
+                    "dishcare_dishwasher_program_auto_3": "Automatikus 3",
+                    "dishcare_dishwasher_program_auto_half_load": "Automatikus f\u00e9lt\u00f6ltet",
+                    "dishcare_dishwasher_program_eco_50": "Eco 50\u00baC",
+                    "dishcare_dishwasher_program_express_sparkle_65": "Expressz csillog\u00e1s 65\u00baC",
+                    "dishcare_dishwasher_program_glas_40": "\u00dcveg 40\u00baC",
+                    "dishcare_dishwasher_program_glass_care": "\u00dcveg\u00e1pol\u00e1s",
+                    "dishcare_dishwasher_program_glass_shine": "\u00dcvegf\u00e9ny",
+                    "dishcare_dishwasher_program_intensiv_45": "Intenz\u00edv 45\u00baC",
+                    "dishcare_dishwasher_program_intensiv_70": "Intenz\u00edv 70\u00baC",
+                    "dishcare_dishwasher_program_intensiv_power": "Intenz\u00edv teljes\u00edtm\u00e9ny",
+                    "dishcare_dishwasher_program_intensive_fixed_zone": "Intenz\u00edv fix z\u00f3na",
+                    "dishcare_dishwasher_program_kurz_60": "Gyors 60\u202f\u00b0C",
+                    "dishcare_dishwasher_program_learning_dishwasher": "Intelligens",
+                    "dishcare_dishwasher_program_machine_care": "G\u00e9ptiszt\u00edt\u00e1s",
+                    "dishcare_dishwasher_program_magic_daily": "M\u00e1gikus napi",
+                    "dishcare_dishwasher_program_max_efficient": "Maxim\u00e1lis hat\u00e9konys\u00e1g",
+                    "dishcare_dishwasher_program_maximum_cleaning": "Maxim\u00e1lis tiszt\u00edt\u00e1s",
+                    "dishcare_dishwasher_program_mixed_load": "Vegyes t\u00f6ltet",
+                    "dishcare_dishwasher_program_night_wash": "\u00c9jszakai mos\u00e1s",
+                    "dishcare_dishwasher_program_normal_45": "Norm\u00e1l 45\u00baC",
+                    "dishcare_dishwasher_program_normal_65": "Norm\u00e1l 65\u00baC",
+                    "dishcare_dishwasher_program_pre_rinse": "El\u0151\u00f6bl\u00edt\u00e9s",
+                    "dishcare_dishwasher_program_quick_45": "Gyors 45\u00baC",
+                    "dishcare_dishwasher_program_quick_65": "Gyors 65\u00baC",
+                    "dishcare_dishwasher_program_quick_d": "Gyors D",
+                    "dishcare_dishwasher_program_steam_fresh": "Friss\u00edt\u0151 g\u0151zprogram",
+                    "dishcare_dishwasher_program_super_60": "Szuper 60\u00baC",
+                    "heating_ventilation_air_conditioning_air_conditioner_program_active_clean": "Akt\u00edv tiszt\u00edt\u00e1s",
+                    "heating_ventilation_air_conditioning_air_conditioner_program_auto": "Automatikus",
+                    "heating_ventilation_air_conditioning_air_conditioner_program_cool": "H\u0171t\u00e9s",
+                    "heating_ventilation_air_conditioning_air_conditioner_program_dry": "Sz\u00e1r\u00edt\u00e1s",
+                    "heating_ventilation_air_conditioning_air_conditioner_program_fan": "Ventil\u00e1tor",
+                    "heating_ventilation_air_conditioning_air_conditioner_program_heat": "F\u0171t\u00e9s",
+                    "laundry_care_dryer_program_anti_shrink": "Zsugorod\u00e1sg\u00e1tl\u00f3",
+                    "laundry_care_dryer_program_bedlinens": "\u00c1gynem\u0171",
+                    "laundry_care_dryer_program_blankets": "Takar\u00f3",
+                    "laundry_care_dryer_program_business_shirts": "\u00dczleti ing",
+                    "laundry_care_dryer_program_business_shirts_easy_iron": "Business ingek - K\u00f6nnyen vasalhat\u00f3",
+                    "laundry_care_dryer_program_cold_refresh_1_piece": "Hideg friss\u00edt\u00e9s - 1 darab",
+                    "laundry_care_dryer_program_cold_refresh_5_piece": "Hideg friss\u00edt\u00e9s \u2013 5 darabos",
+                    "laundry_care_dryer_program_cold_refresh_business": "Hideg friss\u00edt\u00e9s \u2013 \u00fczleti",
+                    "laundry_care_dryer_program_cold_refresh_cold_refresh_cold_refresh": "Hideg friss\u00edt\u00e9s",
+                    "laundry_care_dryer_program_connected_dry": "\u00d6sszekapcsolt sz\u00e1r\u00edt\u00e1s",
+                    "laundry_care_dryer_program_cotton": "Pamut",
+                    "laundry_care_dryer_program_cotton_cotton_eco": "Pamut eco",
+                    "laundry_care_dryer_program_cotton_eco_4060": "Pamut eco 40/60 \u00baC",
+                    "laundry_care_dryer_program_delicates": "K\u00edm\u00e9l\u0151",
+                    "laundry_care_dryer_program_dessous": "Feh\u00e9rnem\u0171",
+                    "laundry_care_dryer_program_down_feathers": "Pehelytollas ruha",
+                    "laundry_care_dryer_program_easy_care_easy_care": "Easy care (k\u00f6nnyen kezelhet\u0151)",
+                    "laundry_care_dryer_program_hygiene": "Higi\u00e9niai program",
+                    "laundry_care_dryer_program_in_basket": "Kos\u00e1rban sz\u00e1r\u00edt\u00e1s",
+                    "laundry_care_dryer_program_in_basket_wool_basket": "Gyapj\u00fakos\u00e1r",
+                    "laundry_care_dryer_program_jeans": "Farmer",
+                    "laundry_care_dryer_program_maintenance_care_1_maintenance_care_1_quick_care": "Gyors \u00e1pol\u00e1s",
+                    "laundry_care_dryer_program_maintenance_care_2_maintenance_care_2_depth_care": "M\u00e9ly\u00e1pol\u00e1s",
+                    "laundry_care_dryer_program_mix": "Vegyes",
+                    "laundry_care_dryer_program_my_time_my_drying_time": "Saj\u00e1t sz\u00e1r\u00edt\u00e1si id\u0151",
+                    "laundry_care_dryer_program_outdoor": "K\u00fclt\u00e9ri",
+                    "laundry_care_dryer_program_outdoor_sportswear": "Sportruh\u00e1zat",
+                    "laundry_care_dryer_program_pillow": "P\u00e1rna",
+                    "laundry_care_dryer_program_shirts_15": "Ing 15\u00baC",
+                    "laundry_care_dryer_program_super_40": "Szuper 40\u00baC",
+                    "laundry_care_dryer_program_synthetic": "M\u0171sz\u00e1las",
+                    "laundry_care_dryer_program_synthetic_refresh": "M\u0171sz\u00e1las friss\u00edt\u00e9s",
+                    "laundry_care_dryer_program_time_cold": "Hideg (v\u00e1ltoz\u00f3 id\u0151)",
+                    "laundry_care_dryer_program_time_cold_air_fluff": "Leveg\u0151s bolyhos\u00edt\u00e1s",
+                    "laundry_care_dryer_program_time_cold_fix_time_cold_20": "Hideg (20 perc)",
+                    "laundry_care_dryer_program_time_cold_fix_time_cold_30": "Hideg (30 perc)",
+                    "laundry_care_dryer_program_time_cold_fix_time_cold_60": "Hideg (60 perc)",
+                    "laundry_care_dryer_program_time_warm": "Meleg (v\u00e1ltoz\u00f3 id\u0151)",
+                    "laundry_care_dryer_program_time_warm_fix_time_warm_30": "Meleg (30 perc)",
+                    "laundry_care_dryer_program_time_warm_fix_time_warm_40": "Meleg (40 perc)",
+                    "laundry_care_dryer_program_time_warm_fix_time_warm_60": "Meleg (60 perc)",
+                    "laundry_care_dryer_program_towels": "T\u00f6r\u00f6lk\u00f6z\u0151",
+                    "laundry_care_dryer_program_wool_finish": "Gyapj\u00fa kik\u00e9sz\u00edt\u00e9s",
+                    "laundry_care_washer_dryer_program_cotton": "Pamut",
+                    "laundry_care_washer_dryer_program_cotton_eco_4060": "Pamut ECO 40/60\u00baC",
+                    "laundry_care_washer_dryer_program_delicates_silk": "K\u00e9nyes text\u00edli\u00e1k \u2013 selyem",
+                    "laundry_care_washer_dryer_program_drum_clean_and_dry_drum_care": "Dob\u00e1pol\u00e1s",
+                    "laundry_care_washer_dryer_program_easy_care": "K\u00edm\u00e9l\u0151 \u00e1pol\u00e1s",
+                    "laundry_care_washer_dryer_program_mix": "Vegyes",
+                    "laundry_care_washer_dryer_program_rinse": "\u00d6bl\u00edt\u00e9s",
+                    "laundry_care_washer_dryer_program_sensitive": "\u00c9rz\u00e9keny",
+                    "laundry_care_washer_dryer_program_spin": "Centrifug\u00e1l\u00e1s",
+                    "laundry_care_washer_dryer_program_wash_and_dry_60": "Mos\u00e1s \u00e9s sz\u00e1r\u00edt\u00e1s (60 perc)",
+                    "laundry_care_washer_dryer_program_wash_and_dry_90": "Mos\u00e1s \u00e9s sz\u00e1r\u00edt\u00e1s (90 perc)",
+                    "laundry_care_washer_dryer_program_wool": "Gyapj\u00fa",
+                    "laundry_care_washer_program_auto_30": "Automatikus 30\u00baC",
+                    "laundry_care_washer_program_auto_40": "Automatikus 40\u00baC",
+                    "laundry_care_washer_program_auto_60": "Automatikus 60\u00baC",
+                    "laundry_care_washer_program_chiffon": "K\u00edm\u00e9l\u0151 - sifon",
+                    "laundry_care_washer_program_cotton": "Pamut",
+                    "laundry_care_washer_program_cotton_colour": "Sz\u00ednes pamut",
+                    "laundry_care_washer_program_cotton_cotton_eco": "Pamut ECO",
+                    "laundry_care_washer_program_cotton_eco_4060": "Pamut ECO 40/60\u00baC",
+                    "laundry_care_washer_program_curtains": "F\u00fcgg\u00f6ny",
+                    "laundry_care_washer_program_dark_wash": "S\u00f6t\u00e9t mos\u00e1s",
+                    "laundry_care_washer_program_delicates_silk": "K\u00edm\u00e9l\u0151 - selyem",
+                    "laundry_care_washer_program_dessous": "Feh\u00e9rnem\u0171",
+                    "laundry_care_washer_program_down_duvet_duvet": "Pehelypaplan",
+                    "laundry_care_washer_program_drum_clean": "Dob tiszt\u00edt\u00e1s",
+                    "laundry_care_washer_program_easy_care": "K\u00edm\u00e9l\u0151 \u00e1pol\u00e1s",
+                    "laundry_care_washer_program_hygiene_plus": "Higi\u00e9nia",
+                    "laundry_care_washer_program_mix": "Vegyes",
+                    "laundry_care_washer_program_mix_night_wash": "\u00c9jszakai vegyes mos\u00e1s",
+                    "laundry_care_washer_program_monsoon": "Monszun",
+                    "laundry_care_washer_program_my_time": "Saj\u00e1t id\u0151",
+                    "laundry_care_washer_program_outdoor": "K\u00fclt\u00e9ri",
+                    "laundry_care_washer_program_plush_toy": "Pl\u00fcss j\u00e1t\u00e9k",
+                    "laundry_care_washer_program_power_speed_59": "Gyorsmos\u00e1s <59 perc",
+                    "laundry_care_washer_program_rinse": "\u00d6bl\u00edt\u00e9s",
+                    "laundry_care_washer_program_rinse_rinse_spin_drain": "\u00d6bl\u00edt\u00e9s, centrifug\u00e1l\u00e1s \u00e9s leereszt\u00e9s",
+                    "laundry_care_washer_program_sensitive": "\u00c9rz\u00e9keny",
+                    "laundry_care_washer_program_shirts_blouses": "Ingek/bl\u00fazok",
+                    "laundry_care_washer_program_spin_spin_drain": "Centrifuga/v\u00edzelvezet\u00e9s",
+                    "laundry_care_washer_program_sport_fitness": "Sport/fitness",
+                    "laundry_care_washer_program_sport_shoes": "Sportcip\u0151",
+                    "laundry_care_washer_program_steaming_steaming": "G\u0151z\u00f6l\u00e9s",
+                    "laundry_care_washer_program_super_153045_super_15": "Szuper 15 perc",
+                    "laundry_care_washer_program_super_153045_super_1530": "Szuper 15/30 perc",
+                    "laundry_care_washer_program_super_153045_super_30": "Szuper 30 perc",
+                    "laundry_care_washer_program_towels": "T\u00f6r\u00f6lk\u00f6z\u0151",
+                    "laundry_care_washer_program_wash_and_dry_60": "Mos\u00e1s \u00e9s sz\u00e1r\u00edt\u00e1s 60 perc",
+                    "laundry_care_washer_program_wash_and_dry_90": "Mos\u00e1s \u00e9s sz\u00e1r\u00edt\u00e1s 90 perc",
+                    "laundry_care_washer_program_water_proof": "V\u00edz\u00e1ll\u00f3",
+                    "laundry_care_washer_program_wool": "Gyapj\u00fa"
+                }
+            },
+            "ambient_light_color": {
+                "name": "Hangulatvil\u00e1g\u00edt\u00e1s sz\u00edne",
+                "state": {
+                    "b_s_h_common_enum_type_ambient_light_color_custom_color": "Egy\u00e9ni"
+                }
+            },
+            "auto_stain": {
+                "name": "Automatikus foltkezel\u00e9s",
+                "state": {
+                    "laundry_care_washer_enum_type_stains_off": "Ki"
+                }
+            },
+            "bean_amount": {
+                "name": "K\u00e1v\u00e9bab mennyis\u00e9g",
+                "state": {
+                    "consumer_products_coffee_maker_enum_type_bean_amount_coffee_ground": "\u0150r\u00f6lt k\u00e1v\u00e9",
+                    "consumer_products_coffee_maker_enum_type_bean_amount_double_shot": "Dupla adag",
+                    "consumer_products_coffee_maker_enum_type_bean_amount_double_shot_plus": "Dupla adag +",
+                    "consumer_products_coffee_maker_enum_type_bean_amount_double_shot_plus_plus": "Dupla adag ++",
+                    "consumer_products_coffee_maker_enum_type_bean_amount_extra_strong": "Extra er\u0151s",
+                    "consumer_products_coffee_maker_enum_type_bean_amount_mild": "Enyhe",
+                    "consumer_products_coffee_maker_enum_type_bean_amount_mild_plus": "Enyhe +",
+                    "consumer_products_coffee_maker_enum_type_bean_amount_normal": "Norm\u00e1l",
+                    "consumer_products_coffee_maker_enum_type_bean_amount_normal_plus": "Norm\u00e1l +",
+                    "consumer_products_coffee_maker_enum_type_bean_amount_strong": "Er\u0151s",
+                    "consumer_products_coffee_maker_enum_type_bean_amount_strong_plus": "Er\u0151s +",
+                    "consumer_products_coffee_maker_enum_type_bean_amount_triple_shot": "Tripla adag",
+                    "consumer_products_coffee_maker_enum_type_bean_amount_triple_shot_plus": "Tripla adag +",
+                    "consumer_products_coffee_maker_enum_type_bean_amount_very_mild": "Nagyon enyhe",
+                    "consumer_products_coffee_maker_enum_type_bean_amount_very_strong": "Nagyon er\u0151s",
+                    "consumer_products_coffee_maker_enum_type_bean_amount_very_strong_plus": "Nagyon er\u0151s +"
+                }
+            },
+            "bean_container": {
+                "name": "Babtart\u00e1ly",
+                "state": {
+                    "consumer_products_coffee_maker_enum_type_bean_container_selection_left": "Bal",
+                    "consumer_products_coffee_maker_enum_type_bean_container_selection_right": "Jobb"
+                }
+            },
+            "cleaning_mode": {
+                "name": "Takar\u00edt\u00e1si m\u00f3d",
+                "state": {
+                    "consumer_products_cleaning_robot_enum_type_cleaning_mode_intelligent_mode": "Intelligens m\u00f3d",
+                    "consumer_products_cleaning_robot_enum_type_cleaning_mode_mop_after_vacuum": "Felmos\u00e1s porsz\u00edv\u00e1s ut\u00e1n",
+                    "consumer_products_cleaning_robot_enum_type_cleaning_mode_mop_only": "Csak felmos\u00e1s",
+                    "consumer_products_cleaning_robot_enum_type_cleaning_mode_vacuum_and_mop": "Porsz\u00edv\u00e1s \u00e9s felmos\u00e1s",
+                    "consumer_products_cleaning_robot_enum_type_cleaning_mode_vacuum_only": "Csak porsz\u00edv\u00e1s",
+                    "consumer_products_cleaning_robot_enum_type_cleaning_modes_power": "Er\u0151teljes",
+                    "consumer_products_cleaning_robot_enum_type_cleaning_modes_silent": "Csendes",
+                    "consumer_products_cleaning_robot_enum_type_cleaning_modes_standard": "Alap\u00e9rtelmezett"
+                }
+            },
+            "coffee_milk_ratio": {
+                "name": "K\u00e1v\u00e9-tej ar\u00e1ny",
+                "state": {
+                    "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_10_percent": "10%",
+                    "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_20_percent": "20%",
+                    "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_25_percent": "25%",
+                    "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_30_percent": "30%",
+                    "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_40_percent": "40%",
+                    "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_50_percent": "50%",
+                    "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_55_percent": "55%",
+                    "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_60_percent": "60%",
+                    "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_65_percent": "65%",
+                    "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_67_percent": "67%",
+                    "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_70_percent": "70%",
+                    "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_75_percent": "75%",
+                    "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_80_percent": "80%",
+                    "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_85_percent": "85%",
+                    "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_90_percent": "90%"
+                }
+            },
+            "coffee_temperature": {
+                "name": "K\u00e1v\u00e9h\u0151m\u00e9rs\u00e9klet",
+                "state": {
+                    "consumer_products_coffee_maker_enum_type_coffee_temperature_88_c": "88\u00baC",
+                    "consumer_products_coffee_maker_enum_type_coffee_temperature_90_c": "90\u00baC",
+                    "consumer_products_coffee_maker_enum_type_coffee_temperature_92_c": "92\u00baC",
+                    "consumer_products_coffee_maker_enum_type_coffee_temperature_94_c": "94\u00baC",
+                    "consumer_products_coffee_maker_enum_type_coffee_temperature_95_c": "95\u00baC",
+                    "consumer_products_coffee_maker_enum_type_coffee_temperature_96_c": "96\u00baC",
+                    "consumer_products_coffee_maker_enum_type_coffee_temperature_98_c": "98 \u00b0C"
+                }
+            },
+            "current_map": {
+                "name": "Jelenlegi t\u00e9rk\u00e9p",
+                "state": {
+                    "consumer_products_cleaning_robot_enum_type_available_maps_map_1": "1. t\u00e9rk\u00e9p",
+                    "consumer_products_cleaning_robot_enum_type_available_maps_map_2": "2. t\u00e9rk\u00e9p",
+                    "consumer_products_cleaning_robot_enum_type_available_maps_map_3": "3. t\u00e9rk\u00e9p",
+                    "consumer_products_cleaning_robot_enum_type_available_maps_temp_map": "Ideiglenes t\u00e9rk\u00e9p"
+                }
+            },
+            "drying_target": {
+                "name": "Sz\u00e1r\u00edt\u00e1si c\u00e9l",
+                "state": {
+                    "laundry_care_dryer_enum_type_drying_target_cupboard_dry": "Szekr\u00e9nysz\u00e1raz",
+                    "laundry_care_dryer_enum_type_drying_target_cupboard_dry_plus": "Szekr\u00e9nysz\u00e1raz +",
+                    "laundry_care_dryer_enum_type_drying_target_extra_dry": "Extra sz\u00e1raz",
+                    "laundry_care_dryer_enum_type_drying_target_gentle_dry": "K\u00edm\u00e9letesen sz\u00e1raz",
+                    "laundry_care_dryer_enum_type_drying_target_iron_dry": "Vasal\u00f3 sz\u00e1raz"
+                }
+            },
+            "fan_speed_mode": {
+                "name": "Ventil\u00e1tor sebess\u00e9g m\u00f3d",
+                "state": {
+                    "heating_ventilation_air_conditioning_air_conditioner_enum_type_fan_speed_mode_automatic": "Automatikus",
+                    "heating_ventilation_air_conditioning_air_conditioner_enum_type_fan_speed_mode_manual": "K\u00e9zi"
+                }
+            },
+            "flow_rate": {
+                "name": "\u00c1tfoly\u00e1si sebess\u00e9g",
+                "state": {
+                    "consumer_products_coffee_maker_enum_type_flow_rate_intense": "Intenz\u00edv",
+                    "consumer_products_coffee_maker_enum_type_flow_rate_intense_plus": "Intenz\u00edv +",
+                    "consumer_products_coffee_maker_enum_type_flow_rate_normal": "Norm\u00e1l"
+                }
+            },
+            "functional_light_color_temperature": {
+                "name": "Funkcion\u00e1lis vil\u00e1g\u00edt\u00e1s sz\u00ednh\u0151m\u00e9rs\u00e9klete",
+                "state": {
+                    "cooking_hood_enum_type_color_temperature_cold": "Hideg",
+                    "cooking_hood_enum_type_color_temperature_custom": "Egy\u00e9ni",
+                    "cooking_hood_enum_type_color_temperature_neutral": "Semleges",
+                    "cooking_hood_enum_type_color_temperature_neutral_to_cold": "Semlegest\u0151l hidegig",
+                    "cooking_hood_enum_type_color_temperature_warm": "Meleg",
+                    "cooking_hood_enum_type_color_temperature_warm_to_neutral": "Melegt\u0151l semlegesig"
+                }
+            },
+            "hot_water_temperature": {
+                "name": "Forr\u00f3 v\u00edz h\u0151m\u00e9rs\u00e9klete",
+                "state": {
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_122_f": "122\u00baF",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_131_f": "131\u00baF",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_140_f": "140\u00baF",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_149_f": "149\u00baF",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_158_f": "158\u00baF",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_167_f": "167\u00baF",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_176_f": "176\u00baF",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_185_f": "185\u00baF",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_194_f": "194\u00baF",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_203_f": "203\u00baF",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_50_c": "50\u00baC",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_55_c": "55\u00baC",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_60_c": "60\u00baC",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_65_c": "65\u00baC",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_70_c": "70\u00baC",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_75_c": "75\u00baC",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_80_c": "80\u00baC",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_85_c": "85\u00baC",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_90_c": "90\u00baC",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_95_c": "95\u00baC",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_97_c": "97\u00baC",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_black_tea": "Fekete tea",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_green_tea": "Z\u00f6ld tea",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_max": "Max",
+                    "consumer_products_coffee_maker_enum_type_hot_water_temperature_white_tea": "Feh\u00e9r tea"
+                }
+            },
+            "intensive_level": {
+                "name": "Intenz\u00edv szint",
+                "state": {
+                    "cooking_hood_enum_type_intensive_stage_intensive_stage_1": "1. intenz\u00edv fokozat",
+                    "cooking_hood_enum_type_intensive_stage_intensive_stage_2": "2. intenz\u00edv fokozat",
+                    "cooking_hood_enum_type_intensive_stage_intensive_stage_off": "Intenz\u00edv fokozat kikapcsolva"
+                }
+            },
+            "reference_map_id": {
+                "name": "Referencia t\u00e9rk\u00e9p azonos\u00edt\u00f3",
+                "state": {
+                    "consumer_products_cleaning_robot_enum_type_available_maps_map_1": "1. t\u00e9rk\u00e9p",
+                    "consumer_products_cleaning_robot_enum_type_available_maps_map_2": "2. t\u00e9rk\u00e9p",
+                    "consumer_products_cleaning_robot_enum_type_available_maps_map_3": "3. t\u00e9rk\u00e9p",
+                    "consumer_products_cleaning_robot_enum_type_available_maps_temp_map": "Ideiglenes t\u00e9rk\u00e9p"
+                }
+            },
+            "rinse_plus": {
+                "name": "Extra \u00f6bl\u00edt\u00e9s",
+                "state": {
+                    "laundry_care_washer_enum_type_rinse_plus_off": "Ki"
+                }
+            },
+            "selected_program": {
+                "name": "Kiv\u00e1lasztott program",
+                "state": {
+                    "consumer_products_cleaning_robot_program_basic_go_home": "Vissza a dokkol\u00f3hoz",
+                    "consumer_products_cleaning_robot_program_cleaning_clean_all": "Teljes tiszt\u00edt\u00e1s",
+                    "consumer_products_cleaning_robot_program_cleaning_clean_map": "Tiszt\u00edt\u00e1si t\u00e9rk\u00e9p",
+                    "consumer_products_coffee_maker_program_beverage_caffe_grande": "Caff\u00e8 grande",
+                    "consumer_products_coffee_maker_program_beverage_caffe_latte": "Caff\u00e8 latte",
+                    "consumer_products_coffee_maker_program_beverage_cappuccino": "Cappuccino",
+                    "consumer_products_coffee_maker_program_beverage_coffee": "K\u00e1v\u00e9",
+                    "consumer_products_coffee_maker_program_beverage_coffee_pot": "K\u00e1v\u00e9skanna",
+                    "consumer_products_coffee_maker_program_beverage_espresso": "Eszpressz\u00f3",
+                    "consumer_products_coffee_maker_program_beverage_espresso_doppio": "Dupla eszpressz\u00f3",
+                    "consumer_products_coffee_maker_program_beverage_espresso_macchiato": "Eszpressz\u00f3 macchiato",
+                    "consumer_products_coffee_maker_program_beverage_hot_water": "Melegv\u00edz",
+                    "consumer_products_coffee_maker_program_beverage_latte_macchiato": "Latte macchiato",
+                    "consumer_products_coffee_maker_program_beverage_milk_froth": "Tejhab",
+                    "consumer_products_coffee_maker_program_beverage_ristretto": "Ristretto",
+                    "consumer_products_coffee_maker_program_beverage_warm_milk": "Meleg tej",
+                    "consumer_products_coffee_maker_program_beverage_x_l_coffee": "XL k\u00e1v\u00e9",
+                    "consumer_products_coffee_maker_program_cleaning_modes_appliance_off_rinsing": "\u00d6bl\u00edt\u00e9s kikapcsol\u00e1skor",
+                    "consumer_products_coffee_maker_program_cleaning_modes_appliance_on_rinsing": "\u00d6bl\u00edt\u00e9s bekapcsol\u00e1skor",
+                    "consumer_products_coffee_maker_program_cleaning_modes_auto_clean": "Automatikus tiszt\u00edt\u00e1s",
+                    "consumer_products_coffee_maker_program_cleaning_modes_auto_descale": "Automatikus v\u00edzk\u0151mentes\u00edt\u00e9s",
+                    "consumer_products_coffee_maker_program_cleaning_modes_calc_n_clean": "Calc'N'Clean",
+                    "consumer_products_coffee_maker_program_cleaning_modes_clean": "Tiszt\u00edt\u00e1s",
+                    "consumer_products_coffee_maker_program_cleaning_modes_clean_brewing_unit_manually": "F\u0151z\u0151egys\u00e9g k\u00e9zi tiszt\u00edt\u00e1sa",
+                    "consumer_products_coffee_maker_program_cleaning_modes_clean_brewing_unit_manually_detailed": "F\u0151z\u0151egys\u00e9g r\u00e9szletes k\u00e9zi tiszt\u00edt\u00e1sa",
+                    "consumer_products_coffee_maker_program_cleaning_modes_clean_outlet_manually": "Kifoly\u00f3 k\u00e9zi tiszt\u00edt\u00e1sa",
+                    "consumer_products_coffee_maker_program_cleaning_modes_descale": "V\u00edzk\u0151mentes\u00edt\u00e9s",
+                    "consumer_products_coffee_maker_program_cleaning_modes_frost_protection": "Fagyv\u00e9delem",
+                    "consumer_products_coffee_maker_program_cleaning_modes_remove_water_filter": "V\u00edzsz\u0171r\u0151 elt\u00e1vol\u00edt\u00e1sa",
+                    "consumer_products_coffee_maker_program_cleaning_modes_replace_water_filter": "V\u00edzsz\u0171r\u0151 cser\u00e9je",
+                    "consumer_products_coffee_maker_program_cleaning_modes_rinse_milk_system": "Tejrendszer \u00f6bl\u00edt\u00e9se",
+                    "consumer_products_coffee_maker_program_coffee_world_americano": "Americano",
+                    "consumer_products_coffee_maker_program_coffee_world_black_eye": "Black Eye",
+                    "consumer_products_coffee_maker_program_coffee_world_cafe_au_lait": "Caf\u00e9 au lait",
+                    "consumer_products_coffee_maker_program_coffee_world_cafe_con_leche": "Caf\u00e9 con leche",
+                    "consumer_products_coffee_maker_program_coffee_world_cafe_cortado": "Caf\u00e9 cortado",
+                    "consumer_products_coffee_maker_program_coffee_world_cold_brew": "Cold brew",
+                    "consumer_products_coffee_maker_program_coffee_world_cold_brew_macchiato": "Cold brew macchiato",
+                    "consumer_products_coffee_maker_program_coffee_world_cortado": "Cortado",
+                    "consumer_products_coffee_maker_program_coffee_world_dead_eye": "Dead Eye",
+                    "consumer_products_coffee_maker_program_coffee_world_doppio": "Dupla",
+                    "consumer_products_coffee_maker_program_coffee_world_flat_white": "Flat White",
+                    "consumer_products_coffee_maker_program_coffee_world_galao": "Gal\u00e3o",
+                    "consumer_products_coffee_maker_program_coffee_world_garoto": "Garoto",
+                    "consumer_products_coffee_maker_program_coffee_world_grosser_brauner": "Nagy barna (Grosser brauner)",
+                    "consumer_products_coffee_maker_program_coffee_world_kaapi": "Kaapi",
+                    "consumer_products_coffee_maker_program_coffee_world_kleiner_brauner": "Kis barna (Kleiner brauner)",
+                    "consumer_products_coffee_maker_program_coffee_world_koffie_verkeerd": "Holland tejesk\u00e1v\u00e9 (Koffie verkeerd)",
+                    "consumer_products_coffee_maker_program_coffee_world_red_eye": "Red eye",
+                    "consumer_products_coffee_maker_program_coffee_world_slow_brew": "Lass\u00fa f\u0151z\u00e9s",
+                    "consumer_products_coffee_maker_program_coffee_world_verlaengerter": "Hossz\u00fak\u00e1v\u00e9",
+                    "consumer_products_coffee_maker_program_coffee_world_verlaengerter_braun": "Hossz\u00fak\u00e1v\u00e9 barna",
+                    "consumer_products_coffee_maker_program_coffee_world_wiener_melange": "B\u00e9csi melange",
+                    "consumer_products_coffee_maker_program_my_coffee_my_coffee_1": "Saj\u00e1t k\u00e1v\u00e9 1",
+                    "consumer_products_coffee_maker_program_my_coffee_my_coffee_2": "Saj\u00e1t k\u00e1v\u00e9 2",
+                    "consumer_products_coffee_maker_program_my_coffee_my_coffee_3": "Saj\u00e1t k\u00e1v\u00e9 3",
+                    "consumer_products_coffee_maker_program_my_coffee_my_coffee_4": "Saj\u00e1t k\u00e1v\u00e9 4",
+                    "consumer_products_coffee_maker_program_my_coffee_my_coffee_5": "Saj\u00e1t k\u00e1v\u00e9 5",
+                    "consumer_products_coffee_maker_program_my_coffee_my_coffee_6": "Saj\u00e1t k\u00e1v\u00e9 6",
+                    "consumer_products_coffee_maker_program_my_coffee_my_coffee_7": "Saj\u00e1t k\u00e1v\u00e9 7",
+                    "consumer_products_coffee_maker_program_my_coffee_my_coffee_8": "Saj\u00e1t k\u00e1v\u00e9 8",
+                    "cooking_common_program_hood_automatic": "Automatikus",
+                    "cooking_common_program_hood_delayed_shut_off": "K\u00e9sleltetett kikapcsol\u00e1s",
+                    "cooking_common_program_hood_interval": "Intervallum",
+                    "cooking_common_program_hood_venting": "Szell\u0151ztet\u00e9s",
+                    "cooking_hob_program_frying_sensor_mode": "S\u00fct\u00e9s\u00e9rz\u00e9kel\u0151 m\u00f3d",
+                    "cooking_hob_program_power_level_mode": "Teljes\u00edtm\u00e9nyszint m\u00f3d",
+                    "cooking_hob_program_power_move_mode": "Power move m\u00f3d",
+                    "cooking_oven_program_cleaning_draining": "Leereszt\u00e9s",
+                    "cooking_oven_program_cleaning_drying": "Sz\u00e1r\u00edt\u00e1s",
+                    "cooking_oven_program_cleaning_ecolysis": "Ecolysis",
+                    "cooking_oven_program_cleaning_modes_auto_steam_calibration": "Automatikus g\u0151zkalibr\u00e1ci\u00f3",
+                    "cooking_oven_program_cleaning_pyrolysis": "Pirol\u00edzis",
+                    "cooking_oven_program_dish_automatic_conv_steam_boneless_pork_neck_joint": "Csont n\u00e9lk\u00fcli sert\u00e9skaraj",
+                    "cooking_oven_program_dish_automatic_microwave_gefluegelteile_auftauen": "Sz\u00e1rnyas felengedtet\u00e9se",
+                    "cooking_oven_program_dish_automatic_microwave_haehnchenteile": "Csirkedarabok",
+                    "cooking_oven_program_dish_automatic_microwave_pommes_frites": "S\u00fclt krumpli",
+                    "cooking_oven_program_dish_recommendation_conv_meat_probe_goose_breast": "Libamell",
+                    "cooking_oven_program_dish_recommendation_conv_steam_meat_probe_boneless_pork_neck_joint": "Csont n\u00e9lk\u00fcli sert\u00e9skaraj",
+                    "cooking_oven_program_dish_recommendation_conv_steam_meat_probe_turkey_breast": "Pulykamell",
+                    "cooking_oven_program_dish_recommendation_conv_steam_part_cooked_bread_rolls_or_baguette": "F\u00e9lig s\u00fclt zsemle vagy bagett",
+                    "cooking_oven_program_dish_recommendation_full_steam_broccoli": "Brokkoli",
+                    "cooking_oven_program_dish_subsequent_cooking": "Ut\u00f3s\u00fct\u00e9s",
+                    "cooking_oven_program_heating_mode_2_d_hot_air": "2D forr\u00f3leveg\u0151",
+                    "cooking_oven_program_heating_mode_3_d_hot_air": "3D forr\u00f3leveg\u0151",
+                    "cooking_oven_program_heating_mode_air_fry": "L\u00e9gs\u00fct\u0151",
+                    "cooking_oven_program_heating_mode_bottom_heating": "Als\u00f3 s\u00fct\u00e9s",
+                    "cooking_oven_program_heating_mode_bread_baking": "Keny\u00e9rs\u00fct\u00e9s",
+                    "cooking_oven_program_heating_mode_defrost": "Kiolvaszt\u00e1s",
+                    "cooking_oven_program_heating_mode_desiccation": "Sz\u00e1r\u00edt\u00e1s",
+                    "cooking_oven_program_heating_mode_dough_proving": "T\u00e9sztakeleszt\u00e9s",
+                    "cooking_oven_program_heating_mode_frozen_heatup_special": "Speci\u00e1lis felmeleg\u00edt\u00e9s fagyasztott term\u00e9kekhez",
+                    "cooking_oven_program_heating_mode_full_surface_grill": "Teljes fel\u00fclet\u0171 grill",
+                    "cooking_oven_program_heating_mode_grill_large_area": "Grill (nagy fel\u00fclet)",
+                    "cooking_oven_program_heating_mode_grill_small_area": "Grill (kis fel\u00fclet)",
+                    "cooking_oven_program_heating_mode_hot_air": "Forr\u00f3 leveg\u0151s s\u00fct\u00e9s",
+                    "cooking_oven_program_heating_mode_hot_air_100_steam": "Forr\u00f3 leveg\u0151 + 100% p\u00e1ratartalom",
+                    "cooking_oven_program_heating_mode_hot_air_30_steam": "Forr\u00f3 leveg\u0151 + 30% p\u00e1ratartalom",
+                    "cooking_oven_program_heating_mode_hot_air_60_steam": "Forr\u00f3 leveg\u0151 + 60% p\u00e1ratartalom",
+                    "cooking_oven_program_heating_mode_hot_air_80_steam": "Forr\u00f3 leveg\u0151 + 80% p\u00e1ratartalom",
+                    "cooking_oven_program_heating_mode_hot_air_eco": "Forr\u00f3 leveg\u0151 ECO",
+                    "cooking_oven_program_heating_mode_hot_air_gentle": "K\u00edm\u00e9letes forr\u00f3leveg\u0151",
+                    "cooking_oven_program_heating_mode_hot_air_grilling": "Forr\u00f3 leveg\u0151s grillez\u00e9s",
+                    "cooking_oven_program_heating_mode_intensive_heat": "Intenz\u00edv s\u00fct\u00e9s",
+                    "cooking_oven_program_heating_mode_keep_warm": "Melegen tart\u00e1s",
+                    "cooking_oven_program_heating_mode_let_rest": "Pihentet\u00e9s",
+                    "cooking_oven_program_heating_mode_pizza_setting": "Pizza be\u00e1ll\u00edt\u00e1s",
+                    "cooking_oven_program_heating_mode_pre_heating": "El\u0151meleg\u00edt\u00e9s",
+                    "cooking_oven_program_heating_mode_preheat_ovenware": "Ed\u00e9ny el\u0151meleg\u00edt\u00e9se",
+                    "cooking_oven_program_heating_mode_proof": "Keleszt\u00e9s",
+                    "cooking_oven_program_heating_mode_sabbath_programme": "Sabbath program",
+                    "cooking_oven_program_heating_mode_slow_cook": "Lass\u00fa f\u0151z\u00e9s",
+                    "cooking_oven_program_heating_mode_top_bottom_heating": "Als\u00f3-fels\u0151 s\u00fct\u00e9s",
+                    "cooking_oven_program_heating_mode_top_bottom_heating_eco": "Als\u00f3-fels\u0151 s\u00fct\u00e9s ECO m\u00f3dban",
+                    "cooking_oven_program_heating_mode_warming_drawer": "Meleg\u00edt\u0151 fi\u00f3k",
+                    "cooking_oven_program_microwave_1000_watt": "1000 Watt",
+                    "cooking_oven_program_microwave_180_watt": "180 Watt",
+                    "cooking_oven_program_microwave_360_watt": "360 Watt",
+                    "cooking_oven_program_microwave_450_watt": "450 watt",
+                    "cooking_oven_program_microwave_600_watt": "600 Watt",
+                    "cooking_oven_program_microwave_900_watt": "900 Watt",
+                    "cooking_oven_program_microwave_90_watt": "90 Watt",
+                    "cooking_oven_program_microwave_max": "Max",
+                    "cooking_oven_program_steam_modes_dough_proving": "T\u00e9szta keleszt\u00e9se",
+                    "cooking_oven_program_steam_modes_reheat": "\u00dajrameleg\u00edt\u00e9s",
+                    "cooking_oven_program_steam_modes_steam": "G\u0151z \u00fczemm\u00f3d",
+                    "cooking_oven_program_subsequent_mode_continue_cooking": "F\u0151z\u00e9s folytat\u00e1sa",
+                    "cooking_oven_program_subsequent_mode_keep_warm": "Melegen tart\u00e1s",
+                    "cooking_oven_program_subsequent_mode_leave_to_rest": "Pihentet\u00e9s",
+                    "cooking_oven_program_subsequent_mode_microwave": "Mikrohull\u00e1m",
+                    "dishcare_dishwasher_program_auto_1": "Automatikus 1",
+                    "dishcare_dishwasher_program_auto_2": "Automatikus 2",
+                    "dishcare_dishwasher_program_auto_3": "Automatikus 3",
+                    "dishcare_dishwasher_program_auto_half_load": "Automatikus f\u00e9lt\u00f6ltet",
+                    "dishcare_dishwasher_program_eco_50": "Eco 50\u00baC",
+                    "dishcare_dishwasher_program_express_sparkle_65": "Expressz csillog\u00e1s 65\u00baC",
+                    "dishcare_dishwasher_program_glas_40": "\u00dcveg 40\u00baC",
+                    "dishcare_dishwasher_program_glass_care": "\u00dcveg\u00e1pol\u00e1s",
+                    "dishcare_dishwasher_program_glass_shine": "\u00dcvegf\u00e9ny",
+                    "dishcare_dishwasher_program_intensiv_45": "Intenz\u00edv 45\u00baC",
+                    "dishcare_dishwasher_program_intensiv_70": "Intenz\u00edv 70\u00baC",
+                    "dishcare_dishwasher_program_intensiv_power": "Intenz\u00edv teljes\u00edtm\u00e9ny",
+                    "dishcare_dishwasher_program_intensive_fixed_zone": "Intenz\u00edv fix z\u00f3na",
+                    "dishcare_dishwasher_program_kurz_60": "Gyors 60\u202f\u00b0C",
+                    "dishcare_dishwasher_program_learning_dishwasher": "Intelligens",
+                    "dishcare_dishwasher_program_machine_care": "G\u00e9ptiszt\u00edt\u00e1s",
+                    "dishcare_dishwasher_program_magic_daily": "M\u00e1gikus napi",
+                    "dishcare_dishwasher_program_max_efficient": "Maxim\u00e1lis hat\u00e9konys\u00e1g",
+                    "dishcare_dishwasher_program_maximum_cleaning": "Maxim\u00e1lis tiszt\u00edt\u00e1s",
+                    "dishcare_dishwasher_program_mixed_load": "Vegyes t\u00f6ltet",
+                    "dishcare_dishwasher_program_night_wash": "\u00c9jszakai mos\u00e1s",
+                    "dishcare_dishwasher_program_normal_45": "Norm\u00e1l 45\u00baC",
+                    "dishcare_dishwasher_program_normal_65": "Norm\u00e1l 65\u00baC",
+                    "dishcare_dishwasher_program_pre_rinse": "El\u0151\u00f6bl\u00edt\u00e9s",
+                    "dishcare_dishwasher_program_quick_45": "Gyors 45\u00baC",
+                    "dishcare_dishwasher_program_quick_65": "Gyors 65\u00baC",
+                    "dishcare_dishwasher_program_quick_d": "Gyors D",
+                    "dishcare_dishwasher_program_steam_fresh": "Friss\u00edt\u0151 g\u0151zprogram",
+                    "dishcare_dishwasher_program_super_60": "Szuper 60\u00baC",
+                    "heating_ventilation_air_conditioning_air_conditioner_program_active_clean": "Akt\u00edv tiszt\u00edt\u00e1s",
+                    "heating_ventilation_air_conditioning_air_conditioner_program_auto": "Automatikus",
+                    "heating_ventilation_air_conditioning_air_conditioner_program_cool": "H\u0171t\u00e9s",
+                    "heating_ventilation_air_conditioning_air_conditioner_program_dry": "Sz\u00e1r\u00edt\u00e1s",
+                    "heating_ventilation_air_conditioning_air_conditioner_program_fan": "Ventil\u00e1tor",
+                    "heating_ventilation_air_conditioning_air_conditioner_program_heat": "F\u0171t\u00e9s",
+                    "laundry_care_dryer_program_anti_shrink": "Zsugorod\u00e1sg\u00e1tl\u00f3",
+                    "laundry_care_dryer_program_bedlinens": "\u00c1gynem\u0171",
+                    "laundry_care_dryer_program_blankets": "Takar\u00f3",
+                    "laundry_care_dryer_program_business_shirts": "\u00dczleti ing",
+                    "laundry_care_dryer_program_business_shirts_easy_iron": "Business ingek - K\u00f6nnyen vasalhat\u00f3",
+                    "laundry_care_dryer_program_cold_refresh_1_piece": "Hideg friss\u00edt\u00e9s - 1 darab",
+                    "laundry_care_dryer_program_cold_refresh_5_piece": "Hideg friss\u00edt\u00e9s \u2013 5 darabos",
+                    "laundry_care_dryer_program_cold_refresh_business": "Hideg friss\u00edt\u00e9s \u2013 \u00fczleti",
+                    "laundry_care_dryer_program_cold_refresh_cold_refresh_cold_refresh": "Hideg friss\u00edt\u00e9s",
+                    "laundry_care_dryer_program_connected_dry": "\u00d6sszekapcsolt sz\u00e1r\u00edt\u00e1s",
+                    "laundry_care_dryer_program_cotton": "Pamut",
+                    "laundry_care_dryer_program_cotton_cotton_eco": "Pamut eco",
+                    "laundry_care_dryer_program_cotton_eco_4060": "Pamut eco 40/60 \u00baC",
+                    "laundry_care_dryer_program_delicates": "K\u00edm\u00e9l\u0151",
+                    "laundry_care_dryer_program_dessous": "Feh\u00e9rnem\u0171",
+                    "laundry_care_dryer_program_down_feathers": "Pehelytollas ruha",
+                    "laundry_care_dryer_program_easy_care_easy_care": "Easy care (k\u00f6nnyen kezelhet\u0151)",
+                    "laundry_care_dryer_program_hygiene": "Higi\u00e9niai program",
+                    "laundry_care_dryer_program_in_basket": "Kos\u00e1rban sz\u00e1r\u00edt\u00e1s",
+                    "laundry_care_dryer_program_in_basket_wool_basket": "Gyapj\u00fakos\u00e1r",
+                    "laundry_care_dryer_program_jeans": "Farmer",
+                    "laundry_care_dryer_program_maintenance_care_1_maintenance_care_1_quick_care": "Gyors \u00e1pol\u00e1s",
+                    "laundry_care_dryer_program_maintenance_care_2_maintenance_care_2_depth_care": "M\u00e9ly\u00e1pol\u00e1s",
+                    "laundry_care_dryer_program_mix": "Vegyes",
+                    "laundry_care_dryer_program_my_time_my_drying_time": "Saj\u00e1t sz\u00e1r\u00edt\u00e1si id\u0151",
+                    "laundry_care_dryer_program_outdoor": "K\u00fclt\u00e9ri",
+                    "laundry_care_dryer_program_outdoor_sportswear": "Sportruh\u00e1zat",
+                    "laundry_care_dryer_program_pillow": "P\u00e1rna",
+                    "laundry_care_dryer_program_shirts_15": "Ing 15\u00baC",
+                    "laundry_care_dryer_program_super_40": "Szuper 40\u00baC",
+                    "laundry_care_dryer_program_synthetic": "M\u0171sz\u00e1las",
+                    "laundry_care_dryer_program_synthetic_refresh": "M\u0171sz\u00e1las friss\u00edt\u00e9s",
+                    "laundry_care_dryer_program_time_cold": "Hideg (v\u00e1ltoz\u00f3 id\u0151)",
+                    "laundry_care_dryer_program_time_cold_air_fluff": "Leveg\u0151s bolyhos\u00edt\u00e1s",
+                    "laundry_care_dryer_program_time_cold_fix_time_cold_20": "Hideg (20 perc)",
+                    "laundry_care_dryer_program_time_cold_fix_time_cold_30": "Hideg (30 perc)",
+                    "laundry_care_dryer_program_time_cold_fix_time_cold_60": "Hideg (60 perc)",
+                    "laundry_care_dryer_program_time_warm": "Meleg (v\u00e1ltoz\u00f3 id\u0151)",
+                    "laundry_care_dryer_program_time_warm_fix_time_warm_30": "Meleg (30 perc)",
+                    "laundry_care_dryer_program_time_warm_fix_time_warm_40": "Meleg (40 perc)",
+                    "laundry_care_dryer_program_time_warm_fix_time_warm_60": "Meleg (60 perc)",
+                    "laundry_care_dryer_program_towels": "T\u00f6r\u00f6lk\u00f6z\u0151",
+                    "laundry_care_dryer_program_wool_finish": "Gyapj\u00fa kik\u00e9sz\u00edt\u00e9s",
+                    "laundry_care_washer_dryer_program_cotton": "Pamut",
+                    "laundry_care_washer_dryer_program_cotton_eco_4060": "Pamut ECO 40/60\u00baC",
+                    "laundry_care_washer_dryer_program_delicates_silk": "K\u00e9nyes text\u00edli\u00e1k \u2013 selyem",
+                    "laundry_care_washer_dryer_program_drum_clean_and_dry_drum_care": "Dob\u00e1pol\u00e1s",
+                    "laundry_care_washer_dryer_program_easy_care": "K\u00edm\u00e9l\u0151 \u00e1pol\u00e1s",
+                    "laundry_care_washer_dryer_program_mix": "Vegyes",
+                    "laundry_care_washer_dryer_program_rinse": "\u00d6bl\u00edt\u00e9s",
+                    "laundry_care_washer_dryer_program_sensitive": "\u00c9rz\u00e9keny",
+                    "laundry_care_washer_dryer_program_spin": "Centrifug\u00e1l\u00e1s",
+                    "laundry_care_washer_dryer_program_wash_and_dry_60": "Mos\u00e1s \u00e9s sz\u00e1r\u00edt\u00e1s (60 perc)",
+                    "laundry_care_washer_dryer_program_wash_and_dry_90": "Mos\u00e1s \u00e9s sz\u00e1r\u00edt\u00e1s (90 perc)",
+                    "laundry_care_washer_dryer_program_wool": "Gyapj\u00fa",
+                    "laundry_care_washer_program_auto_30": "Automatikus 30\u00baC",
+                    "laundry_care_washer_program_auto_40": "Automatikus 40\u00baC",
+                    "laundry_care_washer_program_auto_60": "Automatikus 60\u00baC",
+                    "laundry_care_washer_program_chiffon": "K\u00edm\u00e9l\u0151 - sifon",
+                    "laundry_care_washer_program_cotton": "Pamut",
+                    "laundry_care_washer_program_cotton_colour": "Sz\u00ednes pamut",
+                    "laundry_care_washer_program_cotton_cotton_eco": "Pamut ECO",
+                    "laundry_care_washer_program_cotton_eco_4060": "Pamut ECO 40/60\u00baC",
+                    "laundry_care_washer_program_curtains": "F\u00fcgg\u00f6ny",
+                    "laundry_care_washer_program_dark_wash": "S\u00f6t\u00e9t mos\u00e1s",
+                    "laundry_care_washer_program_delicates_silk": "K\u00edm\u00e9l\u0151 - selyem",
+                    "laundry_care_washer_program_dessous": "Feh\u00e9rnem\u0171",
+                    "laundry_care_washer_program_down_duvet_duvet": "Pehelypaplan",
+                    "laundry_care_washer_program_drum_clean": "Dob tiszt\u00edt\u00e1s",
+                    "laundry_care_washer_program_easy_care": "K\u00edm\u00e9l\u0151 \u00e1pol\u00e1s",
+                    "laundry_care_washer_program_hygiene_plus": "Higi\u00e9nia",
+                    "laundry_care_washer_program_mix": "Vegyes",
+                    "laundry_care_washer_program_mix_night_wash": "\u00c9jszakai vegyes mos\u00e1s",
+                    "laundry_care_washer_program_monsoon": "Monszun",
+                    "laundry_care_washer_program_my_time": "Saj\u00e1t id\u0151",
+                    "laundry_care_washer_program_outdoor": "K\u00fclt\u00e9ri",
+                    "laundry_care_washer_program_plush_toy": "Pl\u00fcss j\u00e1t\u00e9k",
+                    "laundry_care_washer_program_power_speed_59": "Gyorsmos\u00e1s <59 perc",
+                    "laundry_care_washer_program_rinse": "\u00d6bl\u00edt\u00e9s",
+                    "laundry_care_washer_program_rinse_rinse_spin_drain": "\u00d6bl\u00edt\u00e9s, centrifug\u00e1l\u00e1s \u00e9s leereszt\u00e9s",
+                    "laundry_care_washer_program_sensitive": "\u00c9rz\u00e9keny",
+                    "laundry_care_washer_program_shirts_blouses": "Ingek/bl\u00fazok",
+                    "laundry_care_washer_program_spin_spin_drain": "Centrifuga/v\u00edzelvezet\u00e9s",
+                    "laundry_care_washer_program_sport_fitness": "Sport/fitness",
+                    "laundry_care_washer_program_sport_shoes": "Sportcip\u0151",
+                    "laundry_care_washer_program_steaming_steaming": "G\u0151z\u00f6l\u00e9s",
+                    "laundry_care_washer_program_super_153045_super_15": "Szuper 15 perc",
+                    "laundry_care_washer_program_super_153045_super_1530": "Szuper 15/30 perc",
+                    "laundry_care_washer_program_super_153045_super_30": "Szuper 30 perc",
+                    "laundry_care_washer_program_towels": "T\u00f6r\u00f6lk\u00f6z\u0151",
+                    "laundry_care_washer_program_wash_and_dry_60": "Mos\u00e1s \u00e9s sz\u00e1r\u00edt\u00e1s 60 perc",
+                    "laundry_care_washer_program_wash_and_dry_90": "Mos\u00e1s \u00e9s sz\u00e1r\u00edt\u00e1s 90 perc",
+                    "laundry_care_washer_program_water_proof": "V\u00edz\u00e1ll\u00f3",
+                    "laundry_care_washer_program_wool": "Gyapj\u00fa"
+                }
+            },
+            "spin_speed": {
+                "name": "Centrifuga sebess\u00e9ge",
+                "state": {
+                    "laundry_care_washer_enum_type_spin_speed_off": "Ki",
+                    "laundry_care_washer_enum_type_spin_speed_r_p_m_1000": "1000 ford./perc",
+                    "laundry_care_washer_enum_type_spin_speed_r_p_m_1200": "1200 ford./perc",
+                    "laundry_care_washer_enum_type_spin_speed_r_p_m_1400": "1400 ford./perc",
+                    "laundry_care_washer_enum_type_spin_speed_r_p_m_1600": "1600 ford./perc",
+                    "laundry_care_washer_enum_type_spin_speed_r_p_m_400": "400 ford./perc",
+                    "laundry_care_washer_enum_type_spin_speed_r_p_m_600": "600 ford./perc",
+                    "laundry_care_washer_enum_type_spin_speed_r_p_m_700": "700 ford./perc",
+                    "laundry_care_washer_enum_type_spin_speed_r_p_m_800": "800 ford./perc",
+                    "laundry_care_washer_enum_type_spin_speed_r_p_m_900": "900 ford./perc",
+                    "laundry_care_washer_enum_type_spin_speed_ul_high": "Magas",
+                    "laundry_care_washer_enum_type_spin_speed_ul_low": "Alacsony",
+                    "laundry_care_washer_enum_type_spin_speed_ul_medium": "K\u00f6zepes",
+                    "laundry_care_washer_enum_type_spin_speed_ul_off": "Ki"
+                }
+            },
+            "suction_power": {
+                "name": "Sz\u00edv\u00f3er\u0151",
+                "state": {
+                    "consumer_products_cleaning_robot_enum_type_suction_power_max": "Maximum",
+                    "consumer_products_cleaning_robot_enum_type_suction_power_silent": "Csendes",
+                    "consumer_products_cleaning_robot_enum_type_suction_power_standard": "Norm\u00e1l"
+                }
+            },
+            "vario_perfect": {
+                "name": "Vario Perfect",
+                "state": {
+                    "laundry_care_common_enum_type_vario_perfect_eco_perfect": "Eco Perfect",
+                    "laundry_care_common_enum_type_vario_perfect_off": "Ki",
+                    "laundry_care_common_enum_type_vario_perfect_speed_perfect": "Speed Perfect"
+                }
+            },
+            "venting_level": {
+                "name": "Szell\u0151z\u00e9si szint",
+                "state": {
+                    "cooking_hood_enum_type_stage_fan_off": "Ventil\u00e1tor kikapcsolva",
+                    "cooking_hood_enum_type_stage_fan_stage_01": "Ventil\u00e1tor 1. fokozat",
+                    "cooking_hood_enum_type_stage_fan_stage_02": "Ventil\u00e1tor 2. fokozat",
+                    "cooking_hood_enum_type_stage_fan_stage_03": "Ventil\u00e1tor 3. fokozat",
+                    "cooking_hood_enum_type_stage_fan_stage_04": "Ventil\u00e1tor 4. fokozat",
+                    "cooking_hood_enum_type_stage_fan_stage_05": "Ventil\u00e1tor 5. fokozat"
+                }
+            },
+            "warming_level": {
+                "name": "Meleg\u00edt\u00e9si szint",
+                "state": {
+                    "cooking_oven_enum_type_warming_level_high": "Magas",
+                    "cooking_oven_enum_type_warming_level_low": "Alacsony",
+                    "cooking_oven_enum_type_warming_level_medium": "K\u00f6zepes"
+                }
+            },
+            "washer_temperature": {
+                "name": "H\u0151m\u00e9rs\u00e9klet",
+                "state": {
+                    "laundry_care_washer_enum_type_temperature_cold": "Hideg",
+                    "laundry_care_washer_enum_type_temperature_g_c_20": "20\u00baC ruh\u00e1k",
+                    "laundry_care_washer_enum_type_temperature_g_c_30": "30\u00baC ruh\u00e1k",
+                    "laundry_care_washer_enum_type_temperature_g_c_40": "40\u00baC ruh\u00e1k",
+                    "laundry_care_washer_enum_type_temperature_g_c_50": "50\u00baC ruh\u00e1k",
+                    "laundry_care_washer_enum_type_temperature_g_c_60": "60\u00baC ruh\u00e1k",
+                    "laundry_care_washer_enum_type_temperature_g_c_70": "70\u00baC ruh\u00e1k",
+                    "laundry_care_washer_enum_type_temperature_g_c_80": "80\u00baC ruh\u00e1k",
+                    "laundry_care_washer_enum_type_temperature_g_c_90": "90\u00baC ruh\u00e1k",
+                    "laundry_care_washer_enum_type_temperature_ul_cold": "Hideg",
+                    "laundry_care_washer_enum_type_temperature_ul_extra_hot": "Extra forr\u00f3",
+                    "laundry_care_washer_enum_type_temperature_ul_hot": "Forr\u00f3",
+                    "laundry_care_washer_enum_type_temperature_ul_warm": "Meleg"
+                }
+            }
+        },
+        "sensor": {
+            "alarm_clock_elapsed": {
+                "name": "Az \u00e9breszt\u0151\u00f3ra lej\u00e1rt",
+                "state": {
+                    "confirmed": "Meger\u0151s\u00edtve",
+                    "off": "Ki",
+                    "present": "Jelen van"
+                }
+            },
+            "bean_container_empty": {
+                "name": "Babtart\u00e1ly \u00fcres",
+                "state": {
+                    "confirmed": "Meger\u0151s\u00edtve",
+                    "off": "Ki",
+                    "present": "Jelen van"
+                }
+            },
+            "calc_n_clean_in10cups": {
+                "name": "Calc'N'Clean tiszt\u00edt\u00e1s 10 cs\u00e9sz\u00e9nyire",
+                "state": {
+                    "confirmed": "Meger\u0151s\u00edtve",
+                    "off": "Ki",
+                    "present": "Jelen van"
+                }
+            },
+            "calc_n_clean_in15cups": {
+                "name": "Calc'N'Clean tiszt\u00edt\u00e1s 15 cs\u00e9sz\u00e9nyire",
+                "state": {
+                    "confirmed": "Meger\u0151s\u00edtve",
+                    "off": "Ki",
+                    "present": "Jelen van"
+                }
+            },
+            "calc_n_clean_in20cups": {
+                "name": "Calc'N'Clean tiszt\u00edt\u00e1s 20 cs\u00e9sz\u00e9nyire",
+                "state": {
+                    "confirmed": "Meger\u0151s\u00edtve",
+                    "off": "Ki",
+                    "present": "Jelen van"
+                }
+            },
+            "calc_n_clean_in5cups": {
+                "name": "Calc'N'Clean tiszt\u00edt\u00e1s 5 cs\u00e9sz\u00e9nyire",
+                "state": {
+                    "confirmed": "Meger\u0151s\u00edtve",
+                    "off": "Ki",
+                    "present": "Jelen van"
+                }
+            },
+            "camera_state": {
+                "name": "Kamera \u00e1llapot",
+                "state": {
+                    "disabled": "Letiltva",
+                    "error": "Hiba",
+                    "ready": "K\u00e9sz",
+                    "sleeping": "Alv\u00f3 \u00e1llapotban",
+                    "streamingcloud": "Felh\u0151be k\u00f6zvet\u00edt\u00e9s",
+                    "streaminglocal": "Helyi k\u00f6zvet\u00edt\u00e9s",
+                    "streaminglocal_and_cloud": "Helyi \u00e9s felh\u0151be k\u00f6zvet\u00edt\u00e9s"
+                }
+            },
+            "coffee_and_milk_counter": {
+                "name": "K\u00e1v\u00e9- \u00e9s tejescs\u00e9sze",
+                "unit_of_measurement": "cs\u00e9sze"
+            },
+            "coffee_counter": {
+                "name": "K\u00e1v\u00e9",
+                "unit_of_measurement": "k\u00e1v\u00e9"
+            },
+            "descaling_in_10_cups": {
+                "name": "V\u00edzk\u0151telen\u00edt\u00e9s 10 cs\u00e9sz\u00e9nyire",
+                "state": {
+                    "confirmed": "Meger\u0151s\u00edtve",
+                    "off": "Ki",
+                    "present": "Jelen van"
+                }
+            },
+            "descaling_in_15_cups": {
+                "name": "V\u00edzk\u0151telen\u00edt\u00e9s 15 cs\u00e9sz\u00e9nyire",
+                "state": {
+                    "confirmed": "Meger\u0151s\u00edtve",
+                    "off": "Ki",
+                    "present": "Jelen van"
+                }
+            },
+            "descaling_in_20_cups": {
+                "name": "V\u00edzk\u0151telen\u00edt\u00e9s 20 cs\u00e9sz\u00e9nyire",
+                "state": {
+                    "confirmed": "Meger\u0151s\u00edtve",
+                    "off": "Ki",
+                    "present": "Jelen van"
+                }
+            },
+            "descaling_in_5_cups": {
+                "name": "V\u00edzk\u0151telen\u00edt\u00e9s 5 cs\u00e9sz\u00e9nyire",
+                "state": {
+                    "confirmed": "Meger\u0151s\u00edtve",
+                    "off": "Ki",
+                    "present": "Jelen van"
+                }
+            },
+            "device_calc_n_clean_blockage": {
+                "name": "Az eszk\u00f6z Calc'N'Clean tiszt\u00edt\u00e1sa akad\u00e1lyba \u00fctk\u00f6z\u00f6tt",
+                "state": {
+                    "confirmed": "Meger\u0151s\u00edtve",
+                    "off": "Ki",
+                    "present": "Jelen van"
+                }
+            },
+            "device_calc_n_clean_overdue": {
+                "name": "Az eszk\u00f6z Calc'N'Clean tiszt\u00edt\u00e1sa esed\u00e9kes",
+                "state": {
+                    "confirmed": "Meger\u0151s\u00edtve",
+                    "off": "Ki",
+                    "present": "Jelen van"
+                }
+            },
+            "device_cleaning_overdue": {
+                "name": "Az eszk\u00f6z tiszt\u00edt\u00e1sa esed\u00e9kes",
+                "state": {
+                    "confirmed": "Meger\u0151s\u00edtve",
+                    "off": "Ki",
+                    "present": "Jelen van"
+                }
+            },
+            "device_descaling_blockage": {
+                "name": "Az eszk\u00f6z v\u00edzk\u0151telen\u00edt\u00e9se akad\u00e1lyba \u00fctk\u00f6z\u00f6tt",
+                "state": {
+                    "confirmed": "Meger\u0151s\u00edtve",
+                    "off": "Ki",
+                    "present": "Jelen van"
+                }
+            },
+            "device_descaling_overdue": {
+                "name": "Az eszk\u00f6z v\u00edzk\u0151telen\u00edt\u00e9se esed\u00e9kes",
+                "state": {
+                    "confirmed": "Meger\u0151s\u00edtve",
+                    "off": "Ki",
+                    "present": "Jelen van"
+                }
+            },
+            "device_should_be_calc_n_cleaned": {
+                "name": "Az eszk\u00f6zt Calc'N'Clean tiszt\u00edt\u00e1snak kell al\u00e1vetni",
+                "state": {
+                    "confirmed": "Meger\u0151s\u00edtve",
+                    "off": "Ki",
+                    "present": "Jelen van"
+                }
+            },
+            "device_should_be_cleaned": {
+                "name": "Az eszk\u00f6zt meg kell tiszt\u00edtani",
+                "state": {
+                    "confirmed": "Meger\u0151s\u00edtve",
+                    "off": "Ki",
+                    "present": "Jelen van"
+                }
+            },
+            "device_should_be_descaled": {
+                "name": "Az eszk\u00f6zt v\u00edzk\u0151telen\u00edteni kell",
+                "state": {
+                    "confirmed": "Meger\u0151s\u00edtve",
+                    "off": "Ki",
+                    "present": "Jelen van"
+                }
+            },
+            "docking_station_not_found": {
+                "name": "A dokkol\u00f3\u00e1llom\u00e1s nem tal\u00e1lhat\u00f3",
+                "state": {
+                    "confirmed": "Meger\u0151s\u00edtve",
+                    "off": "Ki",
+                    "present": "Jelen van"
+                }
+            },
+            "door": {
+                "name": "Ajt\u00f3",
+                "state": {
+                    "closed": "Z\u00e1rva",
+                    "locked": "Z\u00e1rolt",
+                    "open": "Nyitva"
+                }
+            },
+            "drip_tray_full": {
+                "name": "Cseppt\u00e1lca tele",
+                "state": {
+                    "confirmed": "Meger\u0151s\u00edtve",
+                    "off": "Ki",
+                    "present": "Jelen van"
+                }
+            },
+            "drying_process_finished": {
+                "name": "A sz\u00e1r\u00edt\u00e1si folyamat befejez\u0151d\u00f6tt",
+                "state": {
+                    "confirmed": "Meger\u0151s\u00edtve",
+                    "off": "Ki",
+                    "present": "Jelen van"
+                }
+            },
+            "empty_dust_box_and_clean_filter": {
+                "name": "\u00dcr\u00edtse ki a portart\u00e1lyt \u00e9s tiszt\u00edtsa meg a sz\u0171r\u0151t",
+                "state": {
+                    "confirmed": "Meger\u0151s\u00edtve",
+                    "off": "Ki",
+                    "present": "Jelen van"
+                }
+            },
+            "favorite_long_press": {
+                "name": "Kedvenc hossz\u00fa megnyom\u00e1sa",
+                "state": {
+                    "confirmed": "Meger\u0151s\u00edtve",
+                    "off": "Ki",
+                    "present": "Jelen van"
+                }
+            },
+            "favorite_short_press": {
+                "name": "Kedvenc r\u00f6vid megnyom\u00e1sa",
+                "state": {
+                    "confirmed": "Meger\u0151s\u00edtve",
+                    "off": "Ki",
+                    "present": "Jelen van"
+                }
+            },
+            "freezer_door_alarm": {
+                "name": "Fagyaszt\u00f3 ajt\u00f3riaszt\u00e1s",
+                "state": {
+                    "confirmed": "Meger\u0151s\u00edtve",
+                    "off": "Ki",
+                    "present": "Jelen van"
+                }
+            },
+            "freezer_temperature_alarm": {
+                "name": "Fagyaszt\u00f3 h\u0151m\u00e9rs\u00e9klet riaszt\u00e1s",
+                "state": {
+                    "confirmed": "Meger\u0151s\u00edtve",
+                    "off": "Ki",
+                    "present": "Jelen van"
+                }
+            },
+            "frothy_milk_counter": {
+                "name": "Habos tejes cs\u00e9sze",
+                "unit_of_measurement": "cs\u00e9sze"
+            },
+            "grease_filter_max_saturation_nearly_reached": {
+                "name": "A zs\u00edrfilter k\u00f6zel van a maxim\u00e1lis tel\u00edtetts\u00e9ghez",
+                "state": {
+                    "confirmed": "Meger\u0151s\u00edtve",
+                    "off": "Ki",
+                    "present": "Jelen van"
+                }
+            },
+            "grease_filter_max_saturation_reached": {
+                "name": "A zs\u00edrfilter el\u00e9rte a maxim\u00e1lis tel\u00edtetts\u00e9get",
+                "state": {
+                    "confirmed": "Meger\u0151s\u00edtve",
+                    "off": "Ki",
+                    "present": "Jelen van"
+                }
+            },
+            "hot_milk_counter": {
+                "name": "Forr\u00f3 tejes cs\u00e9sze",
+                "unit_of_measurement": "cs\u00e9sze"
+            },
+            "hot_water_counter": {
+                "name": "Melegv\u00edz"
+            },
+            "hot_water_cups_counter": {
+                "name": "Melegvizes poh\u00e1r",
+                "unit_of_measurement": "cs\u00e9sze"
+            },
+            "keep_milk_tank_cool": {
+                "name": "A tejtart\u00e1ly h\u0171t\u00e9se",
+                "state": {
+                    "confirmed": "Meger\u0151s\u00edtve",
+                    "off": "Ki",
+                    "present": "Jelen van"
+                }
+            },
+            "last_selected_map": {
+                "name": "Utolj\u00e1ra kiv\u00e1lasztott t\u00e9rk\u00e9p",
+                "state": {
+                    "map1": "T\u00e9rk\u00e9p 1",
+                    "map2": "T\u00e9rk\u00e9p 2",
+                    "map3": "T\u00e9rk\u00e9p 3",
+                    "tempmap": "Ideiglenes t\u00e9rk\u00e9p"
+                }
+            },
+            "machine_care_and_filter_cleaning_reminder": {
+                "name": "G\u00e9p\u00e1pol\u00e1s \u00e9s sz\u0171r\u0151tiszt\u00edt\u00e1s eml\u00e9keztet\u0151",
+                "state": {
+                    "confirmed": "Meger\u0151s\u00edtve",
+                    "off": "Ki",
+                    "present": "Jelen van"
+                }
+            },
+            "machine_care_and_low_maintenance_filter_cleaning_reminder": {
+                "name": "G\u00e9p\u00e1pol\u00e1s \u00e9s alacsony karbantart\u00e1si ig\u00e9ny\u0171 sz\u0171r\u0151 tiszt\u00edt\u00e1si eml\u00e9keztet\u0151",
+                "state": {
+                    "confirmed": "Meger\u0151s\u00edtve",
+                    "off": "Ki",
+                    "present": "Jelen van"
+                }
+            },
+            "machine_care_reminder": {
+                "name": "G\u00e9p\u00e1pol\u00e1si eml\u00e9keztet\u0151",
+                "state": {
+                    "confirmed": "Meger\u0151s\u00edtve",
+                    "off": "Ki",
+                    "present": "Jelen van"
+                }
+            },
+            "milk_counter": {
+                "name": "Tejes cs\u00e9sze",
+                "unit_of_measurement": "cs\u00e9sze"
+            },
+            "operation_state": {
+                "name": "M\u0171k\u00f6d\u00e9si \u00e1llapot",
+                "state": {
+                    "aborting": "Megszak\u00edt\u00e1s alatt",
+                    "actionrequired": "Beavatkoz\u00e1s sz\u00fcks\u00e9ges",
+                    "delayedstart": "K\u00e9sleltetett ind\u00edt\u00e1s",
+                    "error": "Hiba",
+                    "finished": "Befejezve",
+                    "inactive": "Inakt\u00edv",
+                    "pause": "Sz\u00fcnetel",
+                    "ready": "K\u00e9sz",
+                    "run": "M\u0171k\u00f6d\u00e9s"
+                }
+            },
+            "oven_current_cavity_temperature": {
+                "name": "Jelenlegi s\u00fct\u0151 s\u00fct\u0151t\u00e9r h\u0151m\u00e9rs\u00e9klet"
+            },
+            "poor_i_dos_1_fill_level": {
+                "name": "Alacsony i-Dos 1 t\u00f6lt\u00f6tts\u00e9gi szint",
+                "state": {
+                    "confirmed": "Meger\u0151s\u00edtve",
+                    "off": "Ki",
+                    "present": "Jelen van"
+                }
+            },
+            "poor_i_dos_2_fill_level": {
+                "name": "Alacsony i-Dos 2 t\u00f6lt\u00f6tts\u00e9gi szint",
+                "state": {
+                    "confirmed": "Meger\u0151s\u00edtve",
+                    "off": "Ki",
+                    "present": "Jelen van"
+                }
+            },
+            "powder_coffee_counter": {
+                "name": "\u0150r\u00f6lt k\u00e1v\u00e9",
+                "unit_of_measurement": "k\u00e1v\u00e9"
+            },
+            "preheat_finished": {
+                "name": "Az el\u0151meleg\u00edt\u00e9s befejez\u0151d\u00f6tt",
+                "state": {
+                    "confirmed": "Meger\u0151s\u00edtve",
+                    "off": "Ki",
+                    "present": "Jelen van"
+                }
+            },
+            "program_aborted": {
+                "name": "A program megszakadt",
+                "state": {
+                    "confirmed": "Meger\u0151s\u00edtve",
+                    "off": "Ki",
+                    "present": "Jelen van"
+                }
+            },
+            "program_blocked_salt_lack": {
+                "name": "Program blokkolva \u2013 s\u00f3hi\u00e1ny",
+                "state": {
+                    "confirmed": "Meger\u0151s\u00edtve",
+                    "off": "Ki",
+                    "present": "Jelen van"
+                }
+            },
+            "program_finish_time": {
+                "name": "Program befejez\u00e9si ideje"
+            },
+            "program_finished": {
+                "name": "A program befejez\u0151d\u00f6tt",
+                "state": {
+                    "confirmed": "Meger\u0151s\u00edtve",
+                    "off": "Ki",
+                    "present": "Jelen van"
+                }
+            },
+            "program_progress": {
+                "name": "Program el\u0151rehalad\u00e1sa"
+            },
+            "refrigerator_door_alarm": {
+                "name": "H\u0171t\u0151szekr\u00e9ny ajt\u00f3riaszt\u00e1s",
+                "state": {
+                    "confirmed": "Meger\u0151s\u00edtve",
+                    "off": "Ki",
+                    "present": "Jelen van"
+                }
+            },
+            "regular_preheat_finished": {
+                "name": "A norm\u00e1l el\u0151meleg\u00edt\u00e9s befejez\u0151d\u00f6tt",
+                "state": {
+                    "confirmed": "Meger\u0151s\u00edtve",
+                    "off": "Ki",
+                    "present": "Jelen van"
+                }
+            },
+            "rinse_aid_lack": {
+                "name": "\u00d6bl\u00edt\u0151szer hi\u00e1nya",
+                "state": {
+                    "confirmed": "Meger\u0151s\u00edtve",
+                    "off": "Ki",
+                    "present": "Jelen van"
+                }
+            },
+            "rinse_aid_nearly_empty": {
+                "name": "\u00d6bl\u00edt\u0151szer majdnem elfogyott",
+                "state": {
+                    "confirmed": "Meger\u0151s\u00edtve",
+                    "off": "Ki",
+                    "present": "Jelen van"
+                }
+            },
+            "ristretto_espresso_counter": {
+                "name": "Ristretto eszpressz\u00f3 cs\u00e9sze",
+                "unit_of_measurement": "cs\u00e9sze"
+            },
+            "robot_is_stuck": {
+                "name": "A robot elakadt",
+                "state": {
+                    "confirmed": "Meger\u0151s\u00edtve",
+                    "off": "Ki",
+                    "present": "Jelen van"
+                }
+            },
+            "salt_lack": {
+                "name": "S\u00f3hi\u00e1ny",
+                "state": {
+                    "confirmed": "Meger\u0151s\u00edtve",
+                    "off": "Ki",
+                    "present": "Jelen van"
+                }
+            },
+            "salt_nearly_empty": {
+                "name": "S\u00f3 majdnem elfogyott",
+                "state": {
+                    "confirmed": "Meger\u0151s\u00edtve",
+                    "off": "Ki",
+                    "present": "Jelen van"
+                }
+            },
+            "smart_filter_cleaning_reminder": {
+                "name": "Okos sz\u0171r\u0151 tiszt\u00edt\u00e1si eml\u00e9keztet\u0151",
+                "state": {
+                    "confirmed": "Meger\u0151s\u00edtve",
+                    "off": "Ki",
+                    "present": "Jelen van"
+                }
+            },
+            "water_tank_empty": {
+                "name": "V\u00edztart\u00e1ly \u00fcres",
+                "state": {
+                    "confirmed": "Meger\u0151s\u00edtve",
+                    "off": "Ki",
+                    "present": "Jelen van"
+                }
+            }
+        },
+        "switch": {
+            "brilliance_dry": {
+                "name": "Brilliance sz\u00e1r\u00edt\u00e1s"
+            },
+            "child_lock": {
+                "name": "Gyerekz\u00e1r"
+            },
+            "cup_warmer": {
+                "name": "Cs\u00e9szemeleg\u00edt\u0151"
+            },
+            "dispenser_enabled": {
+                "name": "Adagol\u00f3",
+                "state": {
+                    "off": "Letiltva",
+                    "on": "Enged\u00e9lyezve"
+                }
+            },
+            "door_assistant_freezer": {
+                "name": "Fagyaszt\u00f3ajt\u00f3 asszisztens"
+            },
+            "door_assistant_fridge": {
+                "name": "H\u0171t\u0151ajt\u00f3 asszisztens"
+            },
+            "eco_dry": {
+                "name": "Eco sz\u00e1r\u00edt\u00e1s"
+            },
+            "eco_mode": {
+                "name": "Eco m\u00f3d"
+            },
+            "extra_dry": {
+                "name": "Extra sz\u00e1r\u00edt\u00e1s"
+            },
+            "fast_pre_heat": {
+                "name": "Gyors el\u0151meleg\u00edt\u00e9s"
+            },
+            "freezer_super_mode": {
+                "name": "Fagyaszt\u00f3 szuper m\u00f3d"
+            },
+            "fresh_mode": {
+                "name": "Friss m\u00f3d"
+            },
+            "half_load": {
+                "name": "F\u00e9lt\u00f6ltet"
+            },
+            "hygiene_plus": {
+                "name": "Higi\u00e9nia +"
+            },
+            "i_dos1_active": {
+                "name": "i-Dos 1 akt\u00edv"
+            },
+            "i_dos2_active": {
+                "name": "i-Dos 2 akt\u00edv"
+            },
+            "intensiv_zone": {
+                "name": "Intenz\u00edv z\u00f3na"
+            },
+            "intensive_plus": {
+                "name": "Intenz\u00edv +"
+            },
+            "less_ironing": {
+                "name": "Kevesebb vasal\u00e1s"
+            },
+            "mini_load": {
+                "name": "Mini adag"
+            },
+            "multiple_beverages": {
+                "name": "T\u00f6bb ital egyidej\u0171leg"
+            },
+            "power": {
+                "name": "\u00c1ramell\u00e1t\u00e1s"
+            },
+            "prewash": {
+                "name": "El\u0151mos\u00e1s"
+            },
+            "refrigerator_super_mode": {
+                "name": "H\u0171t\u0151szekr\u00e9ny szuper m\u00f3d"
+            },
+            "rinse_hold": {
+                "name": "\u00d6bl\u00edt\u00e9s sz\u00fcneteltet\u00e9se"
+            },
+            "sabbath_mode": {
+                "name": "Sabbath m\u00f3d"
+            },
+            "silence_on_demand": {
+                "name": "Csendes \u00fczemm\u00f3d ig\u00e9ny szerint"
+            },
+            "silent_mode": {
+                "name": "Csendes m\u00f3d"
+            },
+            "soaking": {
+                "name": "\u00c1ztat\u00e1s"
+            },
+            "vacation_mode": {
+                "name": "Vak\u00e1ci\u00f3 m\u00f3d"
+            },
+            "vario_speed_plus": {
+                "name": "Vario Speed +"
+            },
+            "water_plus": {
+                "name": "V\u00edz +"
+            },
+            "zeolite_dry": {
+                "name": "Zeolit sz\u00e1r\u00edt\u00e1s"
+            }
+        }
+    },
+    "exceptions": {
+        "appliance_disconnected": {
+            "message": "A(z) {appliance_name} k\u00e9sz\u00fcl\u00e9k ({ha_id}) kapcsolata megszakadt"
+        },
+        "appliance_not_found": {
+            "message": "A(z) {device_id} azonos\u00edt\u00f3j\u00fa eszk\u00f6z nem tal\u00e1lhat\u00f3."
+        },
+        "auth_error": {
+            "message": "Hiteles\u00edt\u00e9si hiba: {error}. K\u00e9rj\u00fck, hiteles\u00edtse \u00fajra a fi\u00f3kj\u00e1t"
+        },
+        "execute_command": {
+            "message": "Hiba t\u00f6rt\u00e9nt a(z) {command} parancs v\u00e9grehajt\u00e1sa k\u00f6zben: {error}"
+        },
+        "fetch_api_error": {
+            "message": "Hiba az adatok API-b\u00f3l val\u00f3 lek\u00e9r\u00e9sekor: {error}"
+        },
+        "fetch_program_error": {
+            "message": "Hiba a kiv\u00e1lasztott vagy akt\u00edv program lek\u00e9r\u00e9sekor: {error}"
+        },
+        "no_program_to_start": {
+            "message": "Nincs ind\u00edthat\u00f3 program"
+        },
+        "pause_program": {
+            "message": "Hiba t\u00f6rt\u00e9nt a program sz\u00fcneteltet\u00e9sekor: {error}"
+        },
+        "power_off": {
+            "message": "Hiba t\u00f6rt\u00e9nt a(z) {appliance_name} kikapcsol\u00e1sakor a(z) \"{value}\" \u00e9rt\u00e9kkel: {error}"
+        },
+        "power_on": {
+            "message": "Hiba t\u00f6rt\u00e9nt a(z) {appliance_name} bekapcsol\u00e1sakor: {error}"
+        },
+        "required_program_or_one_option_at_least": {
+            "message": "Meg kell adni egy programot vagy legal\u00e1bb egy lehets\u00e9ges opci\u00f3t a programhoz."
+        },
+        "select_light_custom_color": {
+            "message": "Hiba t\u00f6rt\u00e9nt a(z) {entity_id} egy\u00e9ni sz\u00edn\u00e9nek kiv\u00e1laszt\u00e1sakor: {error}"
+        },
+        "select_program": {
+            "message": "Hiba t\u00f6rt\u00e9nt a(z) {program} program kiv\u00e1laszt\u00e1sa k\u00f6zben: {error}"
+        },
+        "set_light_brightness": {
+            "message": "Hiba t\u00f6rt\u00e9nt a(z) {entity_id} f\u00e9nyerej\u00e9nek be\u00e1ll\u00edt\u00e1sakor: {error}"
+        },
+        "set_light_color": {
+            "message": "Hiba t\u00f6rt\u00e9nt a(z) {entity_id} sz\u00edn\u00e9nek be\u00e1ll\u00edt\u00e1sakor: {error}"
+        },
+        "set_option": {
+            "message": "Hiba t\u00f6rt\u00e9nt a program opci\u00f3j\u00e1nak be\u00e1ll\u00edt\u00e1sa k\u00f6zben: {error}"
+        },
+        "set_options_active_program": {
+            "message": "Hiba t\u00f6rt\u00e9nt az akt\u00edv program be\u00e1ll\u00edt\u00e1sainak megad\u00e1sakor: {error}"
+        },
+        "set_options_selected_program": {
+            "message": "Hiba t\u00f6rt\u00e9nt a kiv\u00e1lasztott program be\u00e1ll\u00edt\u00e1sainak megad\u00e1sakor: {error}"
+        },
+        "set_setting": {
+            "message": "Hiba t\u00f6rt\u00e9nt a(z) \"{key}\" be\u00e1ll\u00edt\u00e1s \u00e9rt\u00e9k\u00e9nek \"{value}\" hozz\u00e1rendel\u00e9sekor: {error}"
+        },
+        "set_setting_entity": {
+            "message": "Hiba t\u00f6rt\u00e9nt a(z) \"{key}\" be\u00e1ll\u00edt\u00e1s \u00e9rt\u00e9k\u00e9nek \"{value}\" hozz\u00e1rendel\u00e9sekor a(z) {entity_id} eszk\u00f6zh\u00f6z: {error}"
+        },
+        "start_program": {
+            "message": "Hiba t\u00f6rt\u00e9nt a(z) {program} program ind\u00edt\u00e1sakor: {error}"
+        },
+        "start_program_option_not_writable": {
+            "message": "A(z) {option} opci\u00f3 nem \u00edrhat\u00f3 a(z) {program} programhoz"
+        },
+        "stop_program": {
+            "message": "Hiba t\u00f6rt\u00e9nt a program le\u00e1ll\u00edt\u00e1sakor: {error}"
+        },
+        "turn_off": {
+            "message": "Hiba t\u00f6rt\u00e9nt a(z) {entity_id} kikapcsol\u00e1sakor ({key}): {error}"
+        },
+        "turn_off_light": {
+            "message": "Hiba t\u00f6rt\u00e9nt a(z) {entity_id} kikapcsol\u00e1sakor: {error}"
+        },
+        "turn_off_not_supported": {
+            "message": "A(z) {appliance_name} nem t\u00e1mogatja a kikapcsol\u00e1st vagy a k\u00e9szenl\u00e9ti m\u00f3dba l\u00e9p\u00e9st."
+        },
+        "turn_on": {
+            "message": "Hiba t\u00f6rt\u00e9nt a(z) {entity_id} bekapcsol\u00e1sakor ({key}): {error}"
+        },
+        "turn_on_light": {
+            "message": "Hiba t\u00f6rt\u00e9nt a(z) {entity_id} bekapcsol\u00e1sa k\u00f6zben: {error}"
+        },
+        "unable_to_retrieve_turn_off": {
+            "message": "Nem siker\u00fclt kikapcsolni a(z) {appliance_name} eszk\u00f6zt, mert nem lehetett meghat\u00e1rozni, hogy t\u00e1mogatja-e a kikapcsol\u00e1st vagy a k\u00e9szenl\u00e9ti m\u00f3dot."
+        }
+    },
+    "issues": {
+        "deprecated_time_alarm_clock": {
+            "fix_flow": {
+                "step": {
+                    "confirm": {
+                        "description": "A(z) `{entity_id}` \u00e9breszt\u0151\u00f3ra entit\u00e1s elavult, mivel \u00e1tker\u00fcl a `number` platformra.  \n\nK\u00e9rj\u00fck, haszn\u00e1lja az \u00faj `number` entit\u00e1st.",
+                        "title": "Elavult \u00e9breszt\u0151\u00f3ra entit\u00e1s"
+                    }
+                }
+            },
+            "title": "Elavult \u00e9breszt\u0151\u00f3ra entit\u00e1s"
+        },
+        "deprecated_time_alarm_clock_in_automations_scripts": {
+            "fix_flow": {
+                "step": {
+                    "confirm": {
+                        "description": "A(z) `{entity_id}` \u00e9breszt\u0151\u00f3ra entit\u00e1s elavult, mivel \u00e1tker\u00fcl a `number` platformra, \u00e9s a k\u00f6vetkez\u0151 automatizmusokban vagy szkriptekben van haszn\u00e1latban:  \n{items}  \n\nK\u00e9rj\u00fck, jav\u00edtsa ezt a probl\u00e9m\u00e1t az automatizmusok vagy szkriptek friss\u00edt\u00e9s\u00e9vel, hogy az \u00faj `number` entit\u00e1st haszn\u00e1lj\u00e1k.",
+                        "title": "Elavult \u00e9breszt\u0151\u00f3ra entit\u00e1s \u00e9szlelve egyes automatizmusokban vagy szkriptekben"
+                    }
+                }
+            },
+            "title": "Elavult \u00e9breszt\u0151\u00f3ra entit\u00e1s \u00e9szlelve egyes automatizmusokban vagy szkriptekben"
+        }
+    },
+    "selector": {
+        "affects_to": {
+            "options": {
+                "active_program": "Akt\u00edv program",
+                "selected_program": "Kiv\u00e1lasztott program"
+            }
+        },
+        "available_maps": {
+            "options": {
+                "consumer_products_cleaning_robot_enum_type_available_maps_map_1": "1. t\u00e9rk\u00e9p",
+                "consumer_products_cleaning_robot_enum_type_available_maps_map_2": "2. t\u00e9rk\u00e9p",
+                "consumer_products_cleaning_robot_enum_type_available_maps_map_3": "3. t\u00e9rk\u00e9p",
+                "consumer_products_cleaning_robot_enum_type_available_maps_temp_map": "Ideiglenes t\u00e9rk\u00e9p"
+            }
+        },
+        "bean_amount": {
+            "options": {
+                "consumer_products_coffee_maker_enum_type_bean_amount_coffee_ground": "\u0150r\u00f6lt k\u00e1v\u00e9",
+                "consumer_products_coffee_maker_enum_type_bean_amount_double_shot": "Dupla adag",
+                "consumer_products_coffee_maker_enum_type_bean_amount_double_shot_plus": "Dupla adag +",
+                "consumer_products_coffee_maker_enum_type_bean_amount_double_shot_plus_plus": "Dupla adag ++",
+                "consumer_products_coffee_maker_enum_type_bean_amount_extra_strong": "Extra er\u0151s",
+                "consumer_products_coffee_maker_enum_type_bean_amount_mild": "Enyhe",
+                "consumer_products_coffee_maker_enum_type_bean_amount_mild_plus": "Enyhe +",
+                "consumer_products_coffee_maker_enum_type_bean_amount_normal": "Norm\u00e1l",
+                "consumer_products_coffee_maker_enum_type_bean_amount_normal_plus": "Norm\u00e1l +",
+                "consumer_products_coffee_maker_enum_type_bean_amount_strong": "Er\u0151s",
+                "consumer_products_coffee_maker_enum_type_bean_amount_strong_plus": "Er\u0151s +",
+                "consumer_products_coffee_maker_enum_type_bean_amount_triple_shot": "Tripla adag",
+                "consumer_products_coffee_maker_enum_type_bean_amount_triple_shot_plus": "Tripla adag +",
+                "consumer_products_coffee_maker_enum_type_bean_amount_very_mild": "Nagyon enyhe",
+                "consumer_products_coffee_maker_enum_type_bean_amount_very_strong": "Nagyon er\u0151s",
+                "consumer_products_coffee_maker_enum_type_bean_amount_very_strong_plus": "Nagyon er\u0151s +"
+            }
+        },
+        "bean_container": {
+            "options": {
+                "consumer_products_coffee_maker_enum_type_bean_container_selection_left": "Bal",
+                "consumer_products_coffee_maker_enum_type_bean_container_selection_right": "Jobb"
+            }
+        },
+        "cleaning_mode": {
+            "options": {
+                "consumer_products_cleaning_robot_enum_type_cleaning_mode_intelligent_mode": "Intelligens m\u00f3d",
+                "consumer_products_cleaning_robot_enum_type_cleaning_mode_mop_after_vacuum": "Felmos\u00e1s porsz\u00edv\u00e1s ut\u00e1n",
+                "consumer_products_cleaning_robot_enum_type_cleaning_mode_mop_only": "Csak felmos\u00e1s",
+                "consumer_products_cleaning_robot_enum_type_cleaning_mode_vacuum_and_mop": "Porsz\u00edv\u00e1s \u00e9s felmos\u00e1s",
+                "consumer_products_cleaning_robot_enum_type_cleaning_mode_vacuum_only": "Csak porsz\u00edv\u00e1s",
+                "consumer_products_cleaning_robot_enum_type_cleaning_modes_power": "Er\u0151teljes",
+                "consumer_products_cleaning_robot_enum_type_cleaning_modes_silent": "Csendes",
+                "consumer_products_cleaning_robot_enum_type_cleaning_modes_standard": "Alap\u00e9rtelmezett"
+            }
+        },
+        "coffee_milk_ratio": {
+            "options": {
+                "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_10_percent": "10%",
+                "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_20_percent": "20%",
+                "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_25_percent": "25%",
+                "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_30_percent": "30%",
+                "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_40_percent": "40%",
+                "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_50_percent": "50%",
+                "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_55_percent": "55%",
+                "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_60_percent": "60%",
+                "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_65_percent": "65%",
+                "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_67_percent": "67%",
+                "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_70_percent": "70%",
+                "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_75_percent": "75%",
+                "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_80_percent": "80%",
+                "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_85_percent": "85%",
+                "consumer_products_coffee_maker_enum_type_coffee_milk_ratio_90_percent": "90%"
+            }
+        },
+        "coffee_temperature": {
+            "options": {
+                "consumer_products_coffee_maker_enum_type_coffee_temperature_88_c": "88\u00baC",
+                "consumer_products_coffee_maker_enum_type_coffee_temperature_90_c": "90\u00baC",
+                "consumer_products_coffee_maker_enum_type_coffee_temperature_92_c": "92\u00baC",
+                "consumer_products_coffee_maker_enum_type_coffee_temperature_94_c": "94\u00baC",
+                "consumer_products_coffee_maker_enum_type_coffee_temperature_95_c": "95\u00baC",
+                "consumer_products_coffee_maker_enum_type_coffee_temperature_96_c": "96\u00baC",
+                "consumer_products_coffee_maker_enum_type_coffee_temperature_98_c": "98 \u00b0C"
+            }
+        },
+        "drying_target": {
+            "options": {
+                "laundry_care_dryer_enum_type_drying_target_cupboard_dry": "Szekr\u00e9nysz\u00e1raz",
+                "laundry_care_dryer_enum_type_drying_target_cupboard_dry_plus": "Szekr\u00e9nysz\u00e1raz +",
+                "laundry_care_dryer_enum_type_drying_target_extra_dry": "Extra sz\u00e1raz",
+                "laundry_care_dryer_enum_type_drying_target_gentle_dry": "K\u00edm\u00e9letesen sz\u00e1raz",
+                "laundry_care_dryer_enum_type_drying_target_iron_dry": "Vasal\u00f3 sz\u00e1raz"
+            }
+        },
+        "fan_speed_mode": {
+            "options": {
+                "heating_ventilation_air_conditioning_air_conditioner_enum_type_fan_speed_mode_automatic": "Automatikus",
+                "heating_ventilation_air_conditioning_air_conditioner_enum_type_fan_speed_mode_manual": "K\u00e9zi"
+            }
+        },
+        "flow_rate": {
+            "options": {
+                "consumer_products_coffee_maker_enum_type_flow_rate_intense": "Intenz\u00edv",
+                "consumer_products_coffee_maker_enum_type_flow_rate_intense_plus": "Intenz\u00edv +",
+                "consumer_products_coffee_maker_enum_type_flow_rate_normal": "Norm\u00e1l"
+            }
+        },
+        "hot_water_temperature": {
+            "options": {
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_122_f": "122\u00baF",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_131_f": "131\u00baF",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_140_f": "140\u00baF",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_149_f": "149\u00baF",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_158_f": "158\u00baF",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_167_f": "167\u00baF",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_176_f": "176\u00baF",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_185_f": "185\u00baF",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_194_f": "194\u00baF",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_203_f": "203\u00baF",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_50_c": "50\u00baC",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_55_c": "55\u00baC",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_60_c": "60\u00baC",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_65_c": "65\u00baC",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_70_c": "70\u00baC",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_75_c": "75\u00baC",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_80_c": "80\u00baC",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_85_c": "85\u00baC",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_90_c": "90\u00baC",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_95_c": "95\u00baC",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_97_c": "97\u00baC",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_black_tea": "Fekete tea",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_green_tea": "Z\u00f6ld tea",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_max": "Max",
+                "consumer_products_coffee_maker_enum_type_hot_water_temperature_white_tea": "Feh\u00e9r tea"
+            }
+        },
+        "intensive_level": {
+            "options": {
+                "cooking_hood_enum_type_intensive_stage_intensive_stage_1": "1. intenz\u00edv fokozat",
+                "cooking_hood_enum_type_intensive_stage_intensive_stage_2": "2. intenz\u00edv fokozat",
+                "cooking_hood_enum_type_intensive_stage_intensive_stage_off": "Intenz\u00edv fokozat kikapcsolva"
+            }
+        },
+        "programs": {
+            "options": {
+                "consumer_products_cleaning_robot_program_basic_go_home": "Vissza a dokkol\u00f3hoz",
+                "consumer_products_cleaning_robot_program_cleaning_clean_all": "Teljes tiszt\u00edt\u00e1s",
+                "consumer_products_cleaning_robot_program_cleaning_clean_map": "Tiszt\u00edt\u00e1si t\u00e9rk\u00e9p",
+                "consumer_products_coffee_maker_program_beverage_caffe_grande": "Caff\u00e8 grande",
+                "consumer_products_coffee_maker_program_beverage_caffe_latte": "Caff\u00e8 latte",
+                "consumer_products_coffee_maker_program_beverage_cappuccino": "Cappuccino",
+                "consumer_products_coffee_maker_program_beverage_coffee": "K\u00e1v\u00e9",
+                "consumer_products_coffee_maker_program_beverage_coffee_pot": "K\u00e1v\u00e9skanna",
+                "consumer_products_coffee_maker_program_beverage_espresso": "Eszpressz\u00f3",
+                "consumer_products_coffee_maker_program_beverage_espresso_doppio": "Dupla eszpressz\u00f3",
+                "consumer_products_coffee_maker_program_beverage_espresso_macchiato": "Eszpressz\u00f3 macchiato",
+                "consumer_products_coffee_maker_program_beverage_hot_water": "Melegv\u00edz",
+                "consumer_products_coffee_maker_program_beverage_latte_macchiato": "Latte macchiato",
+                "consumer_products_coffee_maker_program_beverage_milk_froth": "Tejhab",
+                "consumer_products_coffee_maker_program_beverage_ristretto": "Ristretto",
+                "consumer_products_coffee_maker_program_beverage_warm_milk": "Meleg tej",
+                "consumer_products_coffee_maker_program_beverage_x_l_coffee": "XL k\u00e1v\u00e9",
+                "consumer_products_coffee_maker_program_cleaning_modes_appliance_off_rinsing": "\u00d6bl\u00edt\u00e9s kikapcsol\u00e1skor",
+                "consumer_products_coffee_maker_program_cleaning_modes_appliance_on_rinsing": "\u00d6bl\u00edt\u00e9s bekapcsol\u00e1skor",
+                "consumer_products_coffee_maker_program_cleaning_modes_auto_clean": "Automatikus tiszt\u00edt\u00e1s",
+                "consumer_products_coffee_maker_program_cleaning_modes_auto_descale": "Automatikus v\u00edzk\u0151mentes\u00edt\u00e9s",
+                "consumer_products_coffee_maker_program_cleaning_modes_calc_n_clean": "Calc'N'Clean",
+                "consumer_products_coffee_maker_program_cleaning_modes_clean": "Tiszt\u00edt\u00e1s",
+                "consumer_products_coffee_maker_program_cleaning_modes_clean_brewing_unit_manually": "F\u0151z\u0151egys\u00e9g k\u00e9zi tiszt\u00edt\u00e1sa",
+                "consumer_products_coffee_maker_program_cleaning_modes_clean_brewing_unit_manually_detailed": "F\u0151z\u0151egys\u00e9g r\u00e9szletes k\u00e9zi tiszt\u00edt\u00e1sa",
+                "consumer_products_coffee_maker_program_cleaning_modes_clean_outlet_manually": "Kifoly\u00f3 k\u00e9zi tiszt\u00edt\u00e1sa",
+                "consumer_products_coffee_maker_program_cleaning_modes_descale": "V\u00edzk\u0151mentes\u00edt\u00e9s",
+                "consumer_products_coffee_maker_program_cleaning_modes_frost_protection": "Fagyv\u00e9delem",
+                "consumer_products_coffee_maker_program_cleaning_modes_remove_water_filter": "V\u00edzsz\u0171r\u0151 elt\u00e1vol\u00edt\u00e1sa",
+                "consumer_products_coffee_maker_program_cleaning_modes_replace_water_filter": "V\u00edzsz\u0171r\u0151 cser\u00e9je",
+                "consumer_products_coffee_maker_program_cleaning_modes_rinse_milk_system": "Tejrendszer \u00f6bl\u00edt\u00e9se",
+                "consumer_products_coffee_maker_program_coffee_world_americano": "Americano",
+                "consumer_products_coffee_maker_program_coffee_world_black_eye": "Black Eye",
+                "consumer_products_coffee_maker_program_coffee_world_cafe_au_lait": "Caf\u00e9 au lait",
+                "consumer_products_coffee_maker_program_coffee_world_cafe_con_leche": "Caf\u00e9 con leche",
+                "consumer_products_coffee_maker_program_coffee_world_cafe_cortado": "Caf\u00e9 cortado",
+                "consumer_products_coffee_maker_program_coffee_world_cold_brew": "Cold brew",
+                "consumer_products_coffee_maker_program_coffee_world_cold_brew_macchiato": "Cold brew macchiato",
+                "consumer_products_coffee_maker_program_coffee_world_cortado": "Cortado",
+                "consumer_products_coffee_maker_program_coffee_world_dead_eye": "Dead Eye",
+                "consumer_products_coffee_maker_program_coffee_world_doppio": "Dupla",
+                "consumer_products_coffee_maker_program_coffee_world_flat_white": "Flat White",
+                "consumer_products_coffee_maker_program_coffee_world_galao": "Gal\u00e3o",
+                "consumer_products_coffee_maker_program_coffee_world_garoto": "Garoto",
+                "consumer_products_coffee_maker_program_coffee_world_grosser_brauner": "Nagy barna (Grosser brauner)",
+                "consumer_products_coffee_maker_program_coffee_world_kaapi": "Kaapi",
+                "consumer_products_coffee_maker_program_coffee_world_kleiner_brauner": "Kis barna (Kleiner brauner)",
+                "consumer_products_coffee_maker_program_coffee_world_koffie_verkeerd": "Holland tejesk\u00e1v\u00e9 (Koffie verkeerd)",
+                "consumer_products_coffee_maker_program_coffee_world_red_eye": "Red eye",
+                "consumer_products_coffee_maker_program_coffee_world_slow_brew": "Lass\u00fa f\u0151z\u00e9s",
+                "consumer_products_coffee_maker_program_coffee_world_verlaengerter": "Hossz\u00fak\u00e1v\u00e9",
+                "consumer_products_coffee_maker_program_coffee_world_verlaengerter_braun": "Hossz\u00fak\u00e1v\u00e9 barna",
+                "consumer_products_coffee_maker_program_coffee_world_wiener_melange": "B\u00e9csi melange",
+                "consumer_products_coffee_maker_program_my_coffee_my_coffee_1": "Saj\u00e1t k\u00e1v\u00e9 1",
+                "consumer_products_coffee_maker_program_my_coffee_my_coffee_2": "Saj\u00e1t k\u00e1v\u00e9 2",
+                "consumer_products_coffee_maker_program_my_coffee_my_coffee_3": "Saj\u00e1t k\u00e1v\u00e9 3",
+                "consumer_products_coffee_maker_program_my_coffee_my_coffee_4": "Saj\u00e1t k\u00e1v\u00e9 4",
+                "consumer_products_coffee_maker_program_my_coffee_my_coffee_5": "Saj\u00e1t k\u00e1v\u00e9 5",
+                "consumer_products_coffee_maker_program_my_coffee_my_coffee_6": "Saj\u00e1t k\u00e1v\u00e9 6",
+                "consumer_products_coffee_maker_program_my_coffee_my_coffee_7": "Saj\u00e1t k\u00e1v\u00e9 7",
+                "consumer_products_coffee_maker_program_my_coffee_my_coffee_8": "Saj\u00e1t k\u00e1v\u00e9 8",
+                "cooking_common_program_hood_automatic": "Automatikus",
+                "cooking_common_program_hood_delayed_shut_off": "K\u00e9sleltetett kikapcsol\u00e1s",
+                "cooking_common_program_hood_interval": "Intervallum",
+                "cooking_common_program_hood_venting": "Szell\u0151ztet\u00e9s",
+                "cooking_hob_program_frying_sensor_mode": "S\u00fct\u00e9s\u00e9rz\u00e9kel\u0151 m\u00f3d",
+                "cooking_hob_program_power_level_mode": "Teljes\u00edtm\u00e9nyszint m\u00f3d",
+                "cooking_hob_program_power_move_mode": "Power move m\u00f3d",
+                "cooking_oven_program_cleaning_draining": "Leereszt\u00e9s",
+                "cooking_oven_program_cleaning_drying": "Sz\u00e1r\u00edt\u00e1s",
+                "cooking_oven_program_cleaning_ecolysis": "Ecolysis",
+                "cooking_oven_program_cleaning_modes_auto_steam_calibration": "Automatikus g\u0151zkalibr\u00e1ci\u00f3",
+                "cooking_oven_program_cleaning_pyrolysis": "Pirol\u00edzis",
+                "cooking_oven_program_dish_automatic_conv_steam_boneless_pork_neck_joint": "Csont n\u00e9lk\u00fcli sert\u00e9skaraj",
+                "cooking_oven_program_dish_automatic_microwave_gefluegelteile_auftauen": "Sz\u00e1rnyas felengedtet\u00e9se",
+                "cooking_oven_program_dish_automatic_microwave_haehnchenteile": "Csirkedarabok",
+                "cooking_oven_program_dish_automatic_microwave_pommes_frites": "S\u00fclt krumpli",
+                "cooking_oven_program_dish_recommendation_conv_meat_probe_goose_breast": "Libamell",
+                "cooking_oven_program_dish_recommendation_conv_steam_meat_probe_boneless_pork_neck_joint": "Csont n\u00e9lk\u00fcli sert\u00e9skaraj",
+                "cooking_oven_program_dish_recommendation_conv_steam_meat_probe_turkey_breast": "Pulykamell",
+                "cooking_oven_program_dish_recommendation_conv_steam_part_cooked_bread_rolls_or_baguette": "F\u00e9lig s\u00fclt zsemle vagy bagett",
+                "cooking_oven_program_dish_recommendation_full_steam_broccoli": "Brokkoli",
+                "cooking_oven_program_dish_subsequent_cooking": "Ut\u00f3s\u00fct\u00e9s",
+                "cooking_oven_program_heating_mode_2_d_hot_air": "2D forr\u00f3leveg\u0151",
+                "cooking_oven_program_heating_mode_3_d_hot_air": "3D forr\u00f3leveg\u0151",
+                "cooking_oven_program_heating_mode_air_fry": "L\u00e9gs\u00fct\u0151",
+                "cooking_oven_program_heating_mode_bottom_heating": "Als\u00f3 s\u00fct\u00e9s",
+                "cooking_oven_program_heating_mode_bread_baking": "Keny\u00e9rs\u00fct\u00e9s",
+                "cooking_oven_program_heating_mode_defrost": "Kiolvaszt\u00e1s",
+                "cooking_oven_program_heating_mode_desiccation": "Sz\u00e1r\u00edt\u00e1s",
+                "cooking_oven_program_heating_mode_dough_proving": "T\u00e9sztakeleszt\u00e9s",
+                "cooking_oven_program_heating_mode_frozen_heatup_special": "Speci\u00e1lis felmeleg\u00edt\u00e9s fagyasztott term\u00e9kekhez",
+                "cooking_oven_program_heating_mode_full_surface_grill": "Teljes fel\u00fclet\u0171 grill",
+                "cooking_oven_program_heating_mode_grill_large_area": "Grill (nagy fel\u00fclet)",
+                "cooking_oven_program_heating_mode_grill_small_area": "Grill (kis fel\u00fclet)",
+                "cooking_oven_program_heating_mode_hot_air": "Forr\u00f3 leveg\u0151s s\u00fct\u00e9s",
+                "cooking_oven_program_heating_mode_hot_air_100_steam": "Forr\u00f3 leveg\u0151 + 100% p\u00e1ratartalom",
+                "cooking_oven_program_heating_mode_hot_air_30_steam": "Forr\u00f3 leveg\u0151 + 30% p\u00e1ratartalom",
+                "cooking_oven_program_heating_mode_hot_air_60_steam": "Forr\u00f3 leveg\u0151 + 60% p\u00e1ratartalom",
+                "cooking_oven_program_heating_mode_hot_air_80_steam": "Forr\u00f3 leveg\u0151 + 80% p\u00e1ratartalom",
+                "cooking_oven_program_heating_mode_hot_air_eco": "Forr\u00f3 leveg\u0151 ECO",
+                "cooking_oven_program_heating_mode_hot_air_gentle": "K\u00edm\u00e9letes forr\u00f3leveg\u0151",
+                "cooking_oven_program_heating_mode_hot_air_grilling": "Forr\u00f3 leveg\u0151s grillez\u00e9s",
+                "cooking_oven_program_heating_mode_intensive_heat": "Intenz\u00edv s\u00fct\u00e9s",
+                "cooking_oven_program_heating_mode_keep_warm": "Melegen tart\u00e1s",
+                "cooking_oven_program_heating_mode_let_rest": "Pihentet\u00e9s",
+                "cooking_oven_program_heating_mode_pizza_setting": "Pizza be\u00e1ll\u00edt\u00e1s",
+                "cooking_oven_program_heating_mode_pre_heating": "El\u0151meleg\u00edt\u00e9s",
+                "cooking_oven_program_heating_mode_preheat_ovenware": "Ed\u00e9ny el\u0151meleg\u00edt\u00e9se",
+                "cooking_oven_program_heating_mode_proof": "Keleszt\u00e9s",
+                "cooking_oven_program_heating_mode_sabbath_programme": "Sabbath program",
+                "cooking_oven_program_heating_mode_slow_cook": "Lass\u00fa f\u0151z\u00e9s",
+                "cooking_oven_program_heating_mode_top_bottom_heating": "Als\u00f3-fels\u0151 s\u00fct\u00e9s",
+                "cooking_oven_program_heating_mode_top_bottom_heating_eco": "Als\u00f3-fels\u0151 s\u00fct\u00e9s ECO m\u00f3dban",
+                "cooking_oven_program_heating_mode_warming_drawer": "Meleg\u00edt\u0151 fi\u00f3k",
+                "cooking_oven_program_microwave_1000_watt": "1000 Watt",
+                "cooking_oven_program_microwave_180_watt": "180 Watt",
+                "cooking_oven_program_microwave_360_watt": "360 Watt",
+                "cooking_oven_program_microwave_450_watt": "450 watt",
+                "cooking_oven_program_microwave_600_watt": "600 Watt",
+                "cooking_oven_program_microwave_900_watt": "900 Watt",
+                "cooking_oven_program_microwave_90_watt": "90 Watt",
+                "cooking_oven_program_microwave_max": "Max",
+                "cooking_oven_program_steam_modes_dough_proving": "T\u00e9szta keleszt\u00e9se",
+                "cooking_oven_program_steam_modes_reheat": "\u00dajrameleg\u00edt\u00e9s",
+                "cooking_oven_program_steam_modes_steam": "G\u0151z \u00fczemm\u00f3d",
+                "cooking_oven_program_subsequent_mode_continue_cooking": "F\u0151z\u00e9s folytat\u00e1sa",
+                "cooking_oven_program_subsequent_mode_keep_warm": "Melegen tart\u00e1s",
+                "cooking_oven_program_subsequent_mode_leave_to_rest": "Pihentet\u00e9s",
+                "cooking_oven_program_subsequent_mode_microwave": "Mikrohull\u00e1m",
+                "dishcare_dishwasher_program_auto_1": "Automatikus 1",
+                "dishcare_dishwasher_program_auto_2": "Automatikus 2",
+                "dishcare_dishwasher_program_auto_3": "Automatikus 3",
+                "dishcare_dishwasher_program_auto_half_load": "Automatikus f\u00e9lt\u00f6ltet",
+                "dishcare_dishwasher_program_eco_50": "Eco 50\u00baC",
+                "dishcare_dishwasher_program_express_sparkle_65": "Expressz csillog\u00e1s 65\u00baC",
+                "dishcare_dishwasher_program_glas_40": "\u00dcveg 40\u00baC",
+                "dishcare_dishwasher_program_glass_care": "\u00dcveg\u00e1pol\u00e1s",
+                "dishcare_dishwasher_program_glass_shine": "\u00dcvegf\u00e9ny",
+                "dishcare_dishwasher_program_intensiv_45": "Intenz\u00edv 45\u00baC",
+                "dishcare_dishwasher_program_intensiv_70": "Intenz\u00edv 70\u00baC",
+                "dishcare_dishwasher_program_intensiv_power": "Intenz\u00edv teljes\u00edtm\u00e9ny",
+                "dishcare_dishwasher_program_intensive_fixed_zone": "Intenz\u00edv fix z\u00f3na",
+                "dishcare_dishwasher_program_kurz_60": "Gyors 60\u202f\u00b0C",
+                "dishcare_dishwasher_program_learning_dishwasher": "Intelligens",
+                "dishcare_dishwasher_program_machine_care": "G\u00e9ptiszt\u00edt\u00e1s",
+                "dishcare_dishwasher_program_magic_daily": "M\u00e1gikus napi",
+                "dishcare_dishwasher_program_max_efficient": "Maxim\u00e1lis hat\u00e9konys\u00e1g",
+                "dishcare_dishwasher_program_maximum_cleaning": "Maxim\u00e1lis tiszt\u00edt\u00e1s",
+                "dishcare_dishwasher_program_mixed_load": "Vegyes t\u00f6ltet",
+                "dishcare_dishwasher_program_night_wash": "\u00c9jszakai mos\u00e1s",
+                "dishcare_dishwasher_program_normal_45": "Norm\u00e1l 45\u00baC",
+                "dishcare_dishwasher_program_normal_65": "Norm\u00e1l 65\u00baC",
+                "dishcare_dishwasher_program_pre_rinse": "El\u0151\u00f6bl\u00edt\u00e9s",
+                "dishcare_dishwasher_program_quick_45": "Gyors 45\u00baC",
+                "dishcare_dishwasher_program_quick_65": "Gyors 65\u00baC",
+                "dishcare_dishwasher_program_quick_d": "Gyors D",
+                "dishcare_dishwasher_program_steam_fresh": "Friss\u00edt\u0151 g\u0151zprogram",
+                "dishcare_dishwasher_program_super_60": "Szuper 60\u00baC",
+                "heating_ventilation_air_conditioning_air_conditioner_program_active_clean": "Akt\u00edv tiszt\u00edt\u00e1s",
+                "heating_ventilation_air_conditioning_air_conditioner_program_auto": "Automatikus",
+                "heating_ventilation_air_conditioning_air_conditioner_program_cool": "H\u0171t\u00e9s",
+                "heating_ventilation_air_conditioning_air_conditioner_program_dry": "Sz\u00e1r\u00edt\u00e1s",
+                "heating_ventilation_air_conditioning_air_conditioner_program_fan": "Ventil\u00e1tor",
+                "heating_ventilation_air_conditioning_air_conditioner_program_heat": "F\u0171t\u00e9s",
+                "laundry_care_dryer_program_anti_shrink": "Zsugorod\u00e1sg\u00e1tl\u00f3",
+                "laundry_care_dryer_program_bedlinens": "\u00c1gynem\u0171",
+                "laundry_care_dryer_program_blankets": "Takar\u00f3",
+                "laundry_care_dryer_program_business_shirts": "\u00dczleti ing",
+                "laundry_care_dryer_program_business_shirts_easy_iron": "Business ingek - K\u00f6nnyen vasalhat\u00f3",
+                "laundry_care_dryer_program_cold_refresh_1_piece": "Hideg friss\u00edt\u00e9s - 1 darab",
+                "laundry_care_dryer_program_cold_refresh_5_piece": "Hideg friss\u00edt\u00e9s \u2013 5 darabos",
+                "laundry_care_dryer_program_cold_refresh_business": "Hideg friss\u00edt\u00e9s \u2013 \u00fczleti",
+                "laundry_care_dryer_program_cold_refresh_cold_refresh_cold_refresh": "Hideg friss\u00edt\u00e9s",
+                "laundry_care_dryer_program_connected_dry": "\u00d6sszekapcsolt sz\u00e1r\u00edt\u00e1s",
+                "laundry_care_dryer_program_cotton": "Pamut",
+                "laundry_care_dryer_program_cotton_cotton_eco": "Pamut eco",
+                "laundry_care_dryer_program_cotton_eco_4060": "Pamut eco 40/60 \u00baC",
+                "laundry_care_dryer_program_delicates": "K\u00edm\u00e9l\u0151",
+                "laundry_care_dryer_program_dessous": "Feh\u00e9rnem\u0171",
+                "laundry_care_dryer_program_down_feathers": "Pehelytollas ruha",
+                "laundry_care_dryer_program_easy_care_easy_care": "Easy care (k\u00f6nnyen kezelhet\u0151)",
+                "laundry_care_dryer_program_hygiene": "Higi\u00e9niai program",
+                "laundry_care_dryer_program_in_basket": "Kos\u00e1rban sz\u00e1r\u00edt\u00e1s",
+                "laundry_care_dryer_program_in_basket_wool_basket": "Gyapj\u00fakos\u00e1r",
+                "laundry_care_dryer_program_jeans": "Farmer",
+                "laundry_care_dryer_program_maintenance_care_1_maintenance_care_1_quick_care": "Gyors \u00e1pol\u00e1s",
+                "laundry_care_dryer_program_maintenance_care_2_maintenance_care_2_depth_care": "M\u00e9ly\u00e1pol\u00e1s",
+                "laundry_care_dryer_program_mix": "Vegyes",
+                "laundry_care_dryer_program_my_time_my_drying_time": "Saj\u00e1t sz\u00e1r\u00edt\u00e1si id\u0151",
+                "laundry_care_dryer_program_outdoor": "K\u00fclt\u00e9ri",
+                "laundry_care_dryer_program_outdoor_sportswear": "Sportruh\u00e1zat",
+                "laundry_care_dryer_program_pillow": "P\u00e1rna",
+                "laundry_care_dryer_program_shirts_15": "Ing 15\u00baC",
+                "laundry_care_dryer_program_super_40": "Szuper 40\u00baC",
+                "laundry_care_dryer_program_synthetic": "M\u0171sz\u00e1las",
+                "laundry_care_dryer_program_synthetic_refresh": "M\u0171sz\u00e1las friss\u00edt\u00e9s",
+                "laundry_care_dryer_program_time_cold": "Hideg (v\u00e1ltoz\u00f3 id\u0151)",
+                "laundry_care_dryer_program_time_cold_air_fluff": "Leveg\u0151s bolyhos\u00edt\u00e1s",
+                "laundry_care_dryer_program_time_cold_fix_time_cold_20": "Hideg (20 perc)",
+                "laundry_care_dryer_program_time_cold_fix_time_cold_30": "Hideg (30 perc)",
+                "laundry_care_dryer_program_time_cold_fix_time_cold_60": "Hideg (60 perc)",
+                "laundry_care_dryer_program_time_warm": "Meleg (v\u00e1ltoz\u00f3 id\u0151)",
+                "laundry_care_dryer_program_time_warm_fix_time_warm_30": "Meleg (30 perc)",
+                "laundry_care_dryer_program_time_warm_fix_time_warm_40": "Meleg (40 perc)",
+                "laundry_care_dryer_program_time_warm_fix_time_warm_60": "Meleg (60 perc)",
+                "laundry_care_dryer_program_towels": "T\u00f6r\u00f6lk\u00f6z\u0151",
+                "laundry_care_dryer_program_wool_finish": "Gyapj\u00fa kik\u00e9sz\u00edt\u00e9s",
+                "laundry_care_washer_dryer_program_cotton": "Pamut",
+                "laundry_care_washer_dryer_program_cotton_eco_4060": "Pamut ECO 40/60\u00baC",
+                "laundry_care_washer_dryer_program_delicates_silk": "K\u00e9nyes text\u00edli\u00e1k \u2013 selyem",
+                "laundry_care_washer_dryer_program_drum_clean_and_dry_drum_care": "Dob\u00e1pol\u00e1s",
+                "laundry_care_washer_dryer_program_easy_care": "K\u00edm\u00e9l\u0151 \u00e1pol\u00e1s",
+                "laundry_care_washer_dryer_program_mix": "Vegyes",
+                "laundry_care_washer_dryer_program_rinse": "\u00d6bl\u00edt\u00e9s",
+                "laundry_care_washer_dryer_program_sensitive": "\u00c9rz\u00e9keny",
+                "laundry_care_washer_dryer_program_spin": "Centrifug\u00e1l\u00e1s",
+                "laundry_care_washer_dryer_program_wash_and_dry_60": "Mos\u00e1s \u00e9s sz\u00e1r\u00edt\u00e1s (60 perc)",
+                "laundry_care_washer_dryer_program_wash_and_dry_90": "Mos\u00e1s \u00e9s sz\u00e1r\u00edt\u00e1s (90 perc)",
+                "laundry_care_washer_dryer_program_wool": "Gyapj\u00fa",
+                "laundry_care_washer_program_auto_30": "Automatikus 30\u00baC",
+                "laundry_care_washer_program_auto_40": "Automatikus 40\u00baC",
+                "laundry_care_washer_program_auto_60": "Automatikus 60\u00baC",
+                "laundry_care_washer_program_chiffon": "K\u00edm\u00e9l\u0151 - sifon",
+                "laundry_care_washer_program_cotton": "Pamut",
+                "laundry_care_washer_program_cotton_colour": "Sz\u00ednes pamut",
+                "laundry_care_washer_program_cotton_cotton_eco": "Pamut ECO",
+                "laundry_care_washer_program_cotton_eco_4060": "Pamut ECO 40/60\u00baC",
+                "laundry_care_washer_program_curtains": "F\u00fcgg\u00f6ny",
+                "laundry_care_washer_program_dark_wash": "S\u00f6t\u00e9t mos\u00e1s",
+                "laundry_care_washer_program_delicates_silk": "K\u00edm\u00e9l\u0151 - selyem",
+                "laundry_care_washer_program_dessous": "Feh\u00e9rnem\u0171",
+                "laundry_care_washer_program_down_duvet_duvet": "Pehelypaplan",
+                "laundry_care_washer_program_drum_clean": "Dob tiszt\u00edt\u00e1s",
+                "laundry_care_washer_program_easy_care": "K\u00edm\u00e9l\u0151 \u00e1pol\u00e1s",
+                "laundry_care_washer_program_hygiene_plus": "Higi\u00e9nia",
+                "laundry_care_washer_program_mix": "Vegyes",
+                "laundry_care_washer_program_mix_night_wash": "\u00c9jszakai vegyes mos\u00e1s",
+                "laundry_care_washer_program_monsoon": "Monszun",
+                "laundry_care_washer_program_my_time": "Saj\u00e1t id\u0151",
+                "laundry_care_washer_program_outdoor": "K\u00fclt\u00e9ri",
+                "laundry_care_washer_program_plush_toy": "Pl\u00fcss j\u00e1t\u00e9k",
+                "laundry_care_washer_program_power_speed_59": "Gyorsmos\u00e1s <59 perc",
+                "laundry_care_washer_program_rinse": "\u00d6bl\u00edt\u00e9s",
+                "laundry_care_washer_program_rinse_rinse_spin_drain": "\u00d6bl\u00edt\u00e9s, centrifug\u00e1l\u00e1s \u00e9s leereszt\u00e9s",
+                "laundry_care_washer_program_sensitive": "\u00c9rz\u00e9keny",
+                "laundry_care_washer_program_shirts_blouses": "Ingek/bl\u00fazok",
+                "laundry_care_washer_program_spin_spin_drain": "Centrifuga/v\u00edzelvezet\u00e9s",
+                "laundry_care_washer_program_sport_fitness": "Sport/fitness",
+                "laundry_care_washer_program_sport_shoes": "Sportcip\u0151",
+                "laundry_care_washer_program_steaming_steaming": "G\u0151z\u00f6l\u00e9s",
+                "laundry_care_washer_program_super_153045_super_15": "Szuper 15 perc",
+                "laundry_care_washer_program_super_153045_super_1530": "Szuper 15/30 perc",
+                "laundry_care_washer_program_super_153045_super_30": "Szuper 30 perc",
+                "laundry_care_washer_program_towels": "T\u00f6r\u00f6lk\u00f6z\u0151",
+                "laundry_care_washer_program_wash_and_dry_60": "Mos\u00e1s \u00e9s sz\u00e1r\u00edt\u00e1s 60 perc",
+                "laundry_care_washer_program_wash_and_dry_90": "Mos\u00e1s \u00e9s sz\u00e1r\u00edt\u00e1s 90 perc",
+                "laundry_care_washer_program_water_proof": "V\u00edz\u00e1ll\u00f3",
+                "laundry_care_washer_program_wool": "Gyapj\u00fa"
+            }
+        },
+        "rinse_plus": {
+            "options": {
+                "laundry_care_washer_enum_type_rinse_plus_off": "Ki"
+            }
+        },
+        "spin_speed": {
+            "options": {
+                "laundry_care_washer_enum_type_spin_speed_off": "Ki",
+                "laundry_care_washer_enum_type_spin_speed_r_p_m_1000": "1000 ford./perc",
+                "laundry_care_washer_enum_type_spin_speed_r_p_m_1200": "1200 ford./perc",
+                "laundry_care_washer_enum_type_spin_speed_r_p_m_1400": "1400 ford./perc",
+                "laundry_care_washer_enum_type_spin_speed_r_p_m_1600": "1600 ford./perc",
+                "laundry_care_washer_enum_type_spin_speed_r_p_m_400": "400 ford./perc",
+                "laundry_care_washer_enum_type_spin_speed_r_p_m_600": "600 ford./perc",
+                "laundry_care_washer_enum_type_spin_speed_r_p_m_700": "700 ford./perc",
+                "laundry_care_washer_enum_type_spin_speed_r_p_m_800": "800 ford./perc",
+                "laundry_care_washer_enum_type_spin_speed_r_p_m_900": "900 ford./perc",
+                "laundry_care_washer_enum_type_spin_speed_ul_high": "Magas",
+                "laundry_care_washer_enum_type_spin_speed_ul_low": "Alacsony",
+                "laundry_care_washer_enum_type_spin_speed_ul_medium": "K\u00f6zepes",
+                "laundry_care_washer_enum_type_spin_speed_ul_off": "Ki"
+            }
+        },
+        "stains": {
+            "options": {
+                "laundry_care_washer_enum_type_stains_off": "Ki"
+            }
+        },
+        "suction_power": {
+            "options": {
+                "consumer_products_cleaning_robot_enum_type_suction_power_max": "Maximum",
+                "consumer_products_cleaning_robot_enum_type_suction_power_silent": "Csendes",
+                "consumer_products_cleaning_robot_enum_type_suction_power_standard": "Norm\u00e1l"
+            }
+        },
+        "vario_perfect": {
+            "options": {
+                "laundry_care_common_enum_type_vario_perfect_eco_perfect": "Eco Perfect",
+                "laundry_care_common_enum_type_vario_perfect_off": "Ki",
+                "laundry_care_common_enum_type_vario_perfect_speed_perfect": "Speed Perfect"
+            }
+        },
+        "venting_level": {
+            "options": {
+                "cooking_hood_enum_type_stage_fan_off": "Ventil\u00e1tor kikapcsolva",
+                "cooking_hood_enum_type_stage_fan_stage_01": "Ventil\u00e1tor 1. fokozat",
+                "cooking_hood_enum_type_stage_fan_stage_02": "Ventil\u00e1tor 2. fokozat",
+                "cooking_hood_enum_type_stage_fan_stage_03": "Ventil\u00e1tor 3. fokozat",
+                "cooking_hood_enum_type_stage_fan_stage_04": "Ventil\u00e1tor 4. fokozat",
+                "cooking_hood_enum_type_stage_fan_stage_05": "Ventil\u00e1tor 5. fokozat"
+            }
+        },
+        "warming_level": {
+            "options": {
+                "cooking_oven_enum_type_warming_level_high": "Magas",
+                "cooking_oven_enum_type_warming_level_low": "Alacsony",
+                "cooking_oven_enum_type_warming_level_medium": "K\u00f6zepes"
+            }
+        },
+        "washer_temperature": {
+            "options": {
+                "laundry_care_washer_enum_type_temperature_cold": "Hideg",
+                "laundry_care_washer_enum_type_temperature_g_c_20": "20\u00baC ruh\u00e1k",
+                "laundry_care_washer_enum_type_temperature_g_c_30": "30\u00baC ruh\u00e1k",
+                "laundry_care_washer_enum_type_temperature_g_c_40": "40\u00baC ruh\u00e1k",
+                "laundry_care_washer_enum_type_temperature_g_c_50": "50\u00baC ruh\u00e1k",
+                "laundry_care_washer_enum_type_temperature_g_c_60": "60\u00baC ruh\u00e1k",
+                "laundry_care_washer_enum_type_temperature_g_c_70": "70\u00baC ruh\u00e1k",
+                "laundry_care_washer_enum_type_temperature_g_c_80": "80\u00baC ruh\u00e1k",
+                "laundry_care_washer_enum_type_temperature_g_c_90": "90\u00baC ruh\u00e1k",
+                "laundry_care_washer_enum_type_temperature_ul_cold": "Hideg",
+                "laundry_care_washer_enum_type_temperature_ul_extra_hot": "Extra forr\u00f3",
+                "laundry_care_washer_enum_type_temperature_ul_hot": "Forr\u00f3",
+                "laundry_care_washer_enum_type_temperature_ul_warm": "Meleg"
+            }
+        }
+    },
+    "services": {
+        "change_setting": {
+            "description": "Megv\u00e1ltoztat egy be\u00e1ll\u00edt\u00e1st.",
+            "fields": {
+                "device_id": {
+                    "description": "Az eszk\u00f6z azonos\u00edt\u00f3ja.",
+                    "name": "Eszk\u00f6z azonos\u00edt\u00f3"
+                },
+                "key": {
+                    "description": "A be\u00e1ll\u00edt\u00e1s kulcsa.",
+                    "name": "Kulcs"
+                },
+                "value": {
+                    "description": "A be\u00e1ll\u00edt\u00e1s \u00e9rt\u00e9ke.",
+                    "name": "\u00c9rt\u00e9k"
+                }
+            },
+            "name": "Be\u00e1ll\u00edt\u00e1s m\u00f3dos\u00edt\u00e1sa"
+        },
+        "set_program_and_options": {
+            "description": "Elind\u00edt vagy kiv\u00e1laszt egy programot opci\u00f3kkal, illetve be\u00e1ll\u00edtja az akt\u00edv vagy kiv\u00e1lasztott program opci\u00f3it.",
+            "fields": {
+                "affects_to": {
+                    "description": "Meghat\u00e1rozza, hogy a m\u0171velet az akt\u00edv vagy a kiv\u00e1lasztott programra vonatkozzon.",
+                    "name": "\u00c9rintett program"
+                },
+                "b_s_h_common_option_duration": {
+                    "description": "Meghat\u00e1rozza a program fut\u00e1si idej\u00e9t. Ezt k\u00f6vet\u0151en a k\u00e9sz\u00fcl\u00e9k le\u00e1ll.",
+                    "name": "Id\u0151tartam"
+                },
+                "b_s_h_common_option_finish_in_relative": {
+                    "description": "Meghat\u00e1rozza, hogy a program h\u00e1ny m\u00e1sodperc m\u00falva fejez\u0151dj\u00f6n be.",
+                    "name": "Befejez\u00e9si id\u0151"
+                },
+                "b_s_h_common_option_start_in_relative": {
+                    "description": "Meghat\u00e1rozza, hogy mennyi id\u0151 m\u00falva induljon a program.",
+                    "name": "Ind\u00edt\u00e1si k\u00e9sleltet\u00e9s"
+                },
+                "consumer_products_cleaning_robot_option_cleaning_mode": {
+                    "description": "Meghat\u00e1rozza a k\u00edv\u00e1nt takar\u00edt\u00e1si m\u00f3dot.",
+                    "name": "Takar\u00edt\u00e1si m\u00f3d"
+                },
+                "consumer_products_cleaning_robot_option_reference_map_id": {
+                    "description": "Meghat\u00e1rozza, hogy melyik referencia t\u00e9rk\u00e9pet kell haszn\u00e1lni.",
+                    "name": "Referencia t\u00e9rk\u00e9p azonos\u00edt\u00f3"
+                },
+                "consumer_products_cleaning_robot_option_suction_power": {
+                    "description": "A sz\u00edv\u00f3er\u0151 be\u00e1ll\u00edt\u00e1sa.",
+                    "name": "Sz\u00edv\u00f3er\u0151"
+                },
+                "consumer_products_coffee_maker_option_bean_amount": {
+                    "description": "Meghat\u00e1rozza a k\u00e1v\u00e9f\u0151z\u0151 program sor\u00e1n felhaszn\u00e1lt k\u00e1v\u00e9bab mennyis\u00e9g\u00e9t.",
+                    "name": "K\u00e1v\u00e9bab mennyis\u00e9g"
+                },
+                "consumer_products_coffee_maker_option_bean_container_selection": {
+                    "description": "Meghat\u00e1rozza a prefer\u00e1lt babtart\u00e1lyt.",
+                    "name": "Babtart\u00e1ly"
+                },
+                "consumer_products_coffee_maker_option_coffee_milk_ratio": {
+                    "description": "Meghat\u00e1rozza a tej mennyis\u00e9g\u00e9t.",
+                    "name": "K\u00e1v\u00e9-tej ar\u00e1ny"
+                },
+                "consumer_products_coffee_maker_option_coffee_temperature": {
+                    "description": "Meghat\u00e1rozza a k\u00e1v\u00e9f\u0151z\u0151 program sor\u00e1n haszn\u00e1lt k\u00e1v\u00e9h\u0151m\u00e9rs\u00e9kletet.",
+                    "name": "K\u00e1v\u00e9h\u0151m\u00e9rs\u00e9klet"
+                },
+                "consumer_products_coffee_maker_option_fill_quantity": {
+                    "description": "Meghat\u00e1rozza a k\u00e1v\u00e9f\u0151z\u0151 program sor\u00e1n felhaszn\u00e1lt v\u00edz mennyis\u00e9g\u00e9t (ml-ben).",
+                    "name": "T\u00f6lt\u00e9si mennyis\u00e9g"
+                },
+                "consumer_products_coffee_maker_option_flow_rate": {
+                    "description": "Meghat\u00e1rozza a v\u00edz \u00e9s a k\u00e1v\u00e9 \u00e9rintkez\u00e9si idej\u00e9t. A hosszabb id\u0151tartam er\u0151sebb k\u00e1v\u00e9\u00edzt eredm\u00e9nyez.",
+                    "name": "\u00c1tfoly\u00e1si sebess\u00e9g"
+                },
+                "consumer_products_coffee_maker_option_hot_water_temperature": {
+                    "description": "Meghat\u00e1rozza a tea t\u00edpus\u00e1nak megfelel\u0151 h\u0151m\u00e9rs\u00e9kletet.",
+                    "name": "Forr\u00f3 v\u00edz h\u0151m\u00e9rs\u00e9klete"
+                },
+                "consumer_products_coffee_maker_option_multiple_beverages": {
+                    "description": "Meghat\u00e1rozza, hogy a dupla adagol\u00e1s enged\u00e9lyezve van-e.",
+                    "name": "T\u00f6bb ital egyidej\u0171leg"
+                },
+                "cooking_common_option_hood_intensive_level": {
+                    "description": "Meghat\u00e1rozza az intenz\u00edv be\u00e1ll\u00edt\u00e1st.",
+                    "name": "Intenz\u00edv szint"
+                },
+                "cooking_common_option_hood_venting_level": {
+                    "description": "Meghat\u00e1rozza a sz\u00fcks\u00e9ges ventil\u00e1torbe\u00e1ll\u00edt\u00e1st.",
+                    "name": "Szell\u0151z\u00e9si szint"
+                },
+                "cooking_oven_option_fast_pre_heat": {
+                    "description": "Meghat\u00e1rozza, hogy a s\u00fct\u0151t\u00e9r gyorsan felmelegszik-e. K\u00e9rj\u00fck, vegye figyelembe, hogy a be\u00e1ll\u00edtott h\u0151m\u00e9rs\u00e9kletnek el kell \u00e9rnie vagy meg kell haladnia a 100 \u00b0C-ot vagy 212 \u00b0F-ot. Ellenkez\u0151 esetben a gyors el\u0151meleg\u00edt\u00e9s nem aktiv\u00e1l\u00f3dik.",
+                    "name": "Gyors el\u0151meleg\u00edt\u00e9s"
+                },
+                "cooking_oven_option_setpoint_temperature": {
+                    "description": "Meghat\u00e1rozza a s\u00fct\u0151 kamra c\u00e9lh\u0151m\u00e9rs\u00e9klet\u00e9t, amelyet a s\u00fct\u0151 fenn fog tartani.",
+                    "name": "Be\u00e1ll\u00edtott h\u0151m\u00e9rs\u00e9klet"
+                },
+                "cooking_oven_option_warming_level": {
+                    "description": "Meghat\u00e1rozza a meleg\u00edt\u0151 fi\u00f3k szintj\u00e9t.",
+                    "name": "Meleg\u00edt\u00e9si szint"
+                },
+                "device_id": {
+                    "description": "Az eszk\u00f6z azonos\u00edt\u00f3ja.",
+                    "name": "Eszk\u00f6z azonos\u00edt\u00f3"
+                },
+                "dishcare_dishwasher_option_brilliance_dry": {
+                    "description": "Meghat\u00e1rozza, hogy a program speci\u00e1lis sz\u00e1r\u00edt\u00e1si ciklussal van-e optimaliz\u00e1lva annak \u00e9rdek\u00e9ben, hogy a poharak \u00e9s m\u0171anyag t\u00e1rgyak f\u00e9nyesebbek legyenek.",
+                    "name": "Brilliance sz\u00e1r\u00edt\u00e1s"
+                },
+                "dishcare_dishwasher_option_eco_dry": {
+                    "description": "Meghat\u00e1rozza, hogy az ajt\u00f3 automatikusan kiny\u00edlik-e az energiatakar\u00e9kosabb \u00e9s hat\u00e9konyabb sz\u00e1r\u00edt\u00e1s \u00e9rdek\u00e9ben.",
+                    "name": "Eco sz\u00e1r\u00edt\u00e1s"
+                },
+                "dishcare_dishwasher_option_extra_dry": {
+                    "description": "Meghat\u00e1rozza, hogy a poharak \u00e9s m\u0171anyag ed\u00e9nyek jobb sz\u00e1r\u00edt\u00e1sa enged\u00e9lyezve van-e.",
+                    "name": "Extra sz\u00e1r\u00edt\u00e1s"
+                },
+                "dishcare_dishwasher_option_half_load": {
+                    "description": "Meghat\u00e1rozza, hogy a gazdas\u00e1gos tiszt\u00edt\u00e1s enged\u00e9lyezve van-e kisebb t\u00f6ltetekhez. Ez cs\u00f6kkenti az energia- \u00e9s v\u00edzfogyaszt\u00e1st, valamint id\u0151t takar\u00edt meg. Az ed\u00e9nyek az als\u00f3 \u00e9s fels\u0151 kos\u00e1rba is helyezhet\u0151k.",
+                    "name": "F\u00e9lt\u00f6ltet"
+                },
+                "dishcare_dishwasher_option_hygiene_plus": {
+                    "description": "Meghat\u00e1rozza, hogy a tiszt\u00edt\u00e1s megemelt h\u0151m\u00e9rs\u00e9kleten t\u00f6rt\u00e9nik-e. Ez biztos\u00edtja a maxim\u00e1lis higi\u00e9niai tisztas\u00e1got rendszeres haszn\u00e1lat eset\u00e9n.",
+                    "name": "Higi\u00e9nia +"
+                },
+                "dishcare_dishwasher_option_intensiv_zone": {
+                    "description": "Meghat\u00e1rozza, hogy az als\u00f3 kos\u00e1rban nagyobb v\u00edznyom\u00e1ssal t\u00f6rt\u00e9nik-e a tiszt\u00edt\u00e1s az er\u0151sen szennyezett ed\u00e9nyekhez \u00e9s serpeny\u0151kh\u00f6z.",
+                    "name": "Intenz\u00edv z\u00f3na"
+                },
+                "dishcare_dishwasher_option_silence_on_demand": {
+                    "description": "Meghat\u00e1rozza, hogy az extra csendes m\u00f3d be van-e kapcsolva egy meghat\u00e1rozott id\u0151tartamra.",
+                    "name": "Csendes \u00fczemm\u00f3d ig\u00e9ny szerint"
+                },
+                "dishcare_dishwasher_option_vario_speed_plus": {
+                    "description": "Meghat\u00e1rozza, hogy a program fut\u00e1si ideje ak\u00e1r 66%-kal cs\u00f6kken-e a megszokott optim\u00e1lis tiszt\u00edt\u00e1s \u00e9s sz\u00e1r\u00edt\u00e1s mellett.",
+                    "name": "Vario Speed +"
+                },
+                "dishcare_dishwasher_option_zeolite_dry": {
+                    "description": "Meghat\u00e1rozza, hogy a program speci\u00e1lis sz\u00e1r\u00edt\u00e1si ciklussal van-e optimaliz\u00e1lva, amely jav\u00edtja a poharak, t\u00e1ny\u00e9rok \u00e9s m\u0171anyag ed\u00e9nyek sz\u00e1r\u00edt\u00e1s\u00e1t.",
+                    "name": "Zeolit sz\u00e1r\u00edt\u00e1s"
+                },
+                "heating_ventilation_air_conditioning_air_conditioner_option_fan_speed_mode": {
+                    "description": "A ventil\u00e1tor sebess\u00e9g\u00e9nek manu\u00e1lis vagy automatikus m\u00f3dra \u00e1ll\u00edt\u00e1sa.",
+                    "name": "Ventil\u00e1tor sebess\u00e9g m\u00f3d"
+                },
+                "heating_ventilation_air_conditioning_air_conditioner_option_fan_speed_percentage": {
+                    "description": "A kl\u00edmaberendez\u00e9s szell\u0151z\u00e9si szintj\u00e9nek be\u00e1ll\u00edt\u00e1sa sz\u00e1zal\u00e9kban.",
+                    "name": "Ventil\u00e1tor sebess\u00e9g sz\u00e1zal\u00e9k"
+                },
+                "heating_ventilation_air_conditioning_air_conditioner_option_setpoint_temperature": {
+                    "description": "Megadja a c\u00e9lh\u0151m\u00e9rs\u00e9kletet, amelyet a l\u00e9gkondicion\u00e1l\u00f3 tartani fog.",
+                    "name": "Be\u00e1ll\u00edtott h\u0151m\u00e9rs\u00e9klet"
+                },
+                "laundry_care_common_option_silent_mode": {
+                    "description": "Meghat\u00e1rozza, hogy a csendes m\u00f3d aktiv\u00e1lva van-e.",
+                    "name": "Csendes m\u00f3d"
+                },
+                "laundry_care_common_option_vario_perfect": {
+                    "description": "Meghat\u00e1rozza, hogy a ciklus energi\u00e1t (Eco Perfect) vagy id\u0151t (Speed Perfect) takar\u00edt-e meg.",
+                    "name": "Vario Perfect"
+                },
+                "laundry_care_dryer_option_drying_target": {
+                    "description": "Meghat\u00e1rozza a sz\u00e1r\u00edt\u00e1si c\u00e9lt egy sz\u00e1r\u00edt\u00f3g\u00e9p programhoz.",
+                    "name": "Sz\u00e1r\u00edt\u00e1si c\u00e9l"
+                },
+                "laundry_care_washer_option_i_dos_1_active": {
+                    "description": "Meghat\u00e1rozza, hogy a mos\u00f3szeradagol\u00f3 aktiv\u00e1lva vagy deaktiv\u00e1lva van-e. (i-Dos tartalom 1)",
+                    "name": "i-Dos 1 akt\u00edv"
+                },
+                "laundry_care_washer_option_i_dos_2_active": {
+                    "description": "Meghat\u00e1rozza, hogy a mos\u00f3szeradagol\u00f3 aktiv\u00e1lva vagy deaktiv\u00e1lva van-e. (i-Dos tartalom 2)",
+                    "name": "i-Dos 2 akt\u00edv"
+                },
+                "laundry_care_washer_option_intensive_plus": {
+                    "description": "Meghat\u00e1rozza, hogy az intenz\u00edv mos\u00e1s enged\u00e9lyezve van-e er\u0151sen szennyezett ruhanem\u0171h\u00f6z.",
+                    "name": "Intenz\u00edv +"
+                },
+                "laundry_care_washer_option_less_ironing": {
+                    "description": "Meghat\u00e1rozza, hogy a ruh\u00e1kat k\u00edm\u00e9letesen kezelje-e a gy\u0171r\u0151d\u00e9s cs\u00f6kkent\u00e9se \u00e9s a vasal\u00e1s megk\u00f6nny\u00edt\u00e9se \u00e9rdek\u00e9ben.",
+                    "name": "Kevesebb vasal\u00e1s"
+                },
+                "laundry_care_washer_option_mini_load": {
+                    "description": "Meghat\u00e1rozza, hogy a mini adag opci\u00f3 aktiv\u00e1lva van-e.",
+                    "name": "Mini adag"
+                },
+                "laundry_care_washer_option_prewash": {
+                    "description": "Meghat\u00e1rozza, hogy tov\u00e1bbi el\u0151mos\u00e1si ciklus ker\u00fcl-e hozz\u00e1ad\u00e1sra a programhoz.",
+                    "name": "El\u0151mos\u00e1s"
+                },
+                "laundry_care_washer_option_rinse_hold": {
+                    "description": "Meghat\u00e1rozza, hogy az \u00f6bl\u00edt\u00e9s sz\u00fcneteltet\u00e9se opci\u00f3 aktiv\u00e1lva van-e.",
+                    "name": "\u00d6bl\u00edt\u00e9s sz\u00fcneteltet\u00e9se"
+                },
+                "laundry_care_washer_option_rinse_plus": {
+                    "description": "Meghat\u00e1rozza, hogy tov\u00e1bbi \u00f6bl\u00edt\u00e9si ciklus ker\u00fcl-e hozz\u00e1ad\u00e1sra a programhoz.",
+                    "name": "Extra \u00f6bl\u00edt\u00e9s"
+                },
+                "laundry_care_washer_option_soak": {
+                    "description": "Meghat\u00e1rozza, hogy az \u00e1ztat\u00e1s aktiv\u00e1lva van-e.",
+                    "name": "\u00c1ztat\u00e1s"
+                },
+                "laundry_care_washer_option_spin_speed": {
+                    "description": "Meghat\u00e1rozza a mos\u00e1si program centrifug\u00e1l\u00e1si sebess\u00e9g\u00e9t.",
+                    "name": "Centrifuga sebess\u00e9ge"
+                },
+                "laundry_care_washer_option_stains": {
+                    "description": "Meghat\u00e1rozza a kezelend\u0151 foltok t\u00edpus\u00e1t.",
+                    "name": "Automatikus foltkezel\u00e9s"
+                },
+                "laundry_care_washer_option_temperature": {
+                    "description": "Meghat\u00e1rozza a mos\u00e1si program h\u0151m\u00e9rs\u00e9klet\u00e9t.",
+                    "name": "H\u0151m\u00e9rs\u00e9klet"
+                },
+                "laundry_care_washer_option_water_plus": {
+                    "description": "Meghat\u00e1rozza, hogy a v\u00edz plusz opci\u00f3 aktiv\u00e1lva van-e.",
+                    "name": "V\u00edz +"
+                },
+                "program": {
+                    "description": "Kiv\u00e1lasztand\u00f3 program",
+                    "name": "Program"
+                }
+            },
+            "name": "Program \u00e9s opci\u00f3k be\u00e1ll\u00edt\u00e1sa",
+            "sections": {
+                "air_conditioner_options": {
+                    "description": "Specifikus be\u00e1ll\u00edt\u00e1sok kl\u00edmaberendez\u00e9sekhez.",
+                    "name": "Kl\u00edmaberendez\u00e9s be\u00e1ll\u00edt\u00e1sok"
+                },
+                "cleaning_robot_options": {
+                    "description": "Opci\u00f3k takar\u00edt\u00f3robotokhoz.",
+                    "name": "Takar\u00edt\u00f3robot opci\u00f3k"
+                },
+                "coffee_maker_options": {
+                    "description": "Opci\u00f3k k\u00e1v\u00e9f\u0151z\u0151kh\u00f6z.",
+                    "name": "K\u00e1v\u00e9f\u0151z\u0151 opci\u00f3k"
+                },
+                "dish_washer_options": {
+                    "description": "Opci\u00f3k mosogat\u00f3g\u00e9pekhez.",
+                    "name": "Mosogat\u00f3g\u00e9p opci\u00f3k"
+                },
+                "dryer_options": {
+                    "description": "Opci\u00f3k sz\u00e1r\u00edt\u00f3g\u00e9pekhez (\u00e9s mos\u00f3-sz\u00e1r\u00edt\u00f3g\u00e9pekhez).",
+                    "name": "Sz\u00e1r\u00edt\u00f3g\u00e9p opci\u00f3k"
+                },
+                "hood_options": {
+                    "description": "Opci\u00f3k p\u00e1raelsz\u00edv\u00f3khoz.",
+                    "name": "P\u00e1raelsz\u00edv\u00f3 opci\u00f3k"
+                },
+                "oven_options": {
+                    "description": "Opci\u00f3k s\u00fct\u0151kh\u00f6z.",
+                    "name": "S\u00fct\u0151 opci\u00f3k"
+                },
+                "warming_drawer_options": {
+                    "description": "Opci\u00f3k a meleg\u00edt\u0151 fi\u00f3kokhoz.",
+                    "name": "Meleg\u00edt\u0151 fi\u00f3k opci\u00f3k"
+                },
+                "washer_options": {
+                    "description": "Opci\u00f3k mos\u00f3g\u00e9pekhez (\u00e9s mos\u00f3-sz\u00e1r\u00edt\u00f3g\u00e9pekhez).",
+                    "name": "Mos\u00f3g\u00e9p opci\u00f3k"
+                }
+            }
+        },
+        "start_selected_program": {
+            "description": "Elind\u00edtja a m\u00e1r kiv\u00e1lasztott programot. Friss\u00edtheti az ind\u00edt\u00e1skor be\u00e1ll\u00edthat\u00f3 opci\u00f3kat a program elind\u00edt\u00e1s\u00e1hoz, vagy m\u00f3dos\u00edthatja \u0151ket egy m\u00e1r akt\u00edv, k\u00e9sleltetett ind\u00edt\u00e1s\u00fa programon.",
+            "fields": {
+                "b_s_h_common_option_finish_in_relative": {
+                    "description": "Meghat\u00e1rozza, hogy a program h\u00e1ny m\u00e1sodperc m\u00falva fejez\u0151dj\u00f6n be.",
+                    "name": "Befejez\u00e9si id\u0151"
+                },
+                "b_s_h_common_option_start_in_relative": {
+                    "description": "Meghat\u00e1rozza, hogy mennyi id\u0151 m\u00falva induljon a program.",
+                    "name": "Ind\u00edt\u00e1si k\u00e9sleltet\u00e9s"
+                },
+                "device_id": {
+                    "description": "Az eszk\u00f6z azonos\u00edt\u00f3ja.",
+                    "name": "Eszk\u00f6z azonos\u00edt\u00f3"
+                }
+            },
+            "name": "Kiv\u00e1lasztott program ind\u00edt\u00e1sa"
+        }
+    }
+}

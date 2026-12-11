@@ -1,0 +1,1411 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Dienst ist bereits konfiguriert"
+        },
+        "error": {
+            "bot_logout_failed": "Telegram-Bot konnte nicht abgemeldet werden. Bitte versuche es sp\u00e4ter noch einmal.",
+            "invalid_api_key": "Ung\u00fcltiger API-Schl\u00fcssel",
+            "invalid_proxy_url": "{proxy_url_error}",
+            "invalid_trusted_networks": "Ung\u00fcltiges vertrauensw\u00fcrdiges Netzwerk: {error_message}",
+            "invalid_url": "URL muss mit https beginnen",
+            "no_url_available": "URL ist erforderlich, da du in Home Assistant keine externe URL konfiguriert hast",
+            "telegram_error": "Fehler von Telegram: {error_message}"
+        },
+        "step": {
+            "reauth_confirm": {
+                "data": {
+                    "api_key": "API-Schl\u00fcssel"
+                },
+                "data_description": {
+                    "api_key": "Das API-Token deines Bots."
+                },
+                "title": "Telegram-Bot erneut authentifizieren"
+            },
+            "reconfigure": {
+                "data": {
+                    "platform": "Plattform"
+                },
+                "data_description": {
+                    "platform": "Implementierung des Telegram-Bots"
+                },
+                "description": "Telegram-Bot neu konfigurieren",
+                "sections": {
+                    "additional_settings": {
+                        "data": {
+                            "api_endpoint": "API-Endpunkt",
+                            "proxy_url": "Proxy-URL"
+                        },
+                        "data_description": {
+                            "api_endpoint": "API-Server-Endpunkt des Telegram-Bots.\nDer Bot wird **f\u00fcr 10 Minuten gesperrt**, wenn du zur Standardeinstellung zur\u00fcckkehrst.\nStandard: `{default_api_endpoint}`.",
+                            "proxy_url": "URL des Proxy, wenn hinter einem gearbeitet wird, optional einschlie\u00dflich Benutzername und Passwort.\n({socks_url})"
+                        },
+                        "name": "Weitere Einstellungen"
+                    }
+                },
+                "title": "Einrichtung des Telegram-Bots"
+            },
+            "user": {
+                "data": {
+                    "api_key": "API-Token",
+                    "platform": "Plattform"
+                },
+                "data_description": {
+                    "api_key": "Das API-Token deines Bots.",
+                    "platform": "Implementierung des Telegram-Bots"
+                },
+                "description": "So erstellst du einen Telegram-Bot:\n\n1. \u00d6ffne Telegram und beginne einen Chat mit [{botfather_username}]({botfather_url}).\n1. Sende den Befehl `/newbot`.\n1. Folge den Anweisungen, um deinen Bot zu erstellen und dein API-Token zu erhalten.",
+                "sections": {
+                    "additional_settings": {
+                        "data": {
+                            "api_endpoint": "API-Endpunkt",
+                            "proxy_url": "Proxy-URL"
+                        },
+                        "data_description": {
+                            "api_endpoint": "API-Server-Endpunkt des Telegram-Bots.\nDer Bot wird **f\u00fcr 10 Minuten gesperrt**, wenn du zur Standardeinstellung zur\u00fcckkehrst.\nStandard: `{default_api_endpoint}`.",
+                            "proxy_url": "URL des Proxy, wenn hinter einem gearbeitet wird, optional einschlie\u00dflich Benutzername und Passwort.\n({socks_url})"
+                        },
+                        "name": "Weitere Einstellungen"
+                    }
+                }
+            },
+            "webhooks": {
+                "data": {
+                    "trusted_networks": "Vertrauensw\u00fcrdige Netzwerke",
+                    "url": "URL"
+                },
+                "data_description": {
+                    "trusted_networks": "ACL f\u00fcr Zugriff auf den Telegram-Server als Liste.\nStandard: 149.154.160.0/20, 91.108.4.0/22",
+                    "url": "Erlaubt das \u00dcberschreiben der externen URL aus der Home-Assistant-Konfiguration f\u00fcr verschiedene Setups."
+                },
+                "title": "Webhooks-Netzwerkkonfiguration"
+            }
+        }
+    },
+    "config_subentries": {
+        "allowed_chat_ids": {
+            "abort": {
+                "already_configured": "Chat bereits konfiguriert",
+                "entry_not_loaded": "{telegram_bot} wurde nicht geladen"
+            },
+            "entry_type": "Erlaubte Chat-ID",
+            "error": {
+                "chat_not_found": "Chat nicht gefunden",
+                "telegram_error": "Fehler von Telegram: {error_message}"
+            },
+            "initiate_flow": {
+                "user": "Zul\u00e4ssige Chat-ID hinzuf\u00fcgen"
+            },
+            "step": {
+                "user": {
+                    "data": {
+                        "chat_id": "Chat-ID"
+                    },
+                    "data_description": {
+                        "chat_id": "ID des Benutzer- oder Gruppenchats, an den Nachrichten gesendet werden k\u00f6nnen."
+                    },
+                    "description": "Bevor du fortf\u00e4hrst, sende eine beliebige Nachricht an deinen Bot: [{bot_username}]({bot_url}. Dies ist erforderlich, da Telegram verhindert, dass Bots Chats mit Nutzern initiieren.\n\nDann folge diesen Schritten, um deine Chat-ID zu erhalten:\n\n1. \u00d6ffne Telegram und starte einen Chat mit [{id_bot_username}]({id_bot_url}). \n1. Sende eine beliebige Nachricht an den Bot. \n1. Deine Chat-ID befindet sich im Feld `ID` der Bot-Antwort.\n\nLetzter Chat: {most_recent_chat}",
+                    "title": "Chat hinzuf\u00fcgen"
+                }
+            }
+        }
+    },
+    "entity": {
+        "event": {
+            "update_event": {
+                "name": "Ereignis aktualisieren",
+                "state_attributes": {
+                    "args": {
+                        "name": "Empfangene Befehlsargumente"
+                    },
+                    "chat_id": {
+                        "name": "Chat-ID"
+                    },
+                    "command": {
+                        "name": "Empfangener Befehl"
+                    },
+                    "data": {
+                        "name": "Empfangene R\u00fcckrufabfrage"
+                    },
+                    "date": {
+                        "name": "Empfangener Zeitpunkt"
+                    },
+                    "event_type": {
+                        "state": {
+                            "telegram_attachment": "Anhang empfangen",
+                            "telegram_callback": "R\u00fcckrufanfrage empfangen",
+                            "telegram_command": "Befehl empfangen",
+                            "telegram_sent": "Nachricht gesendet",
+                            "telegram_text": "Textnachricht erhalten"
+                        }
+                    },
+                    "file_id": {
+                        "name": "Empfangene Datei-ID"
+                    },
+                    "file_mime_type": {
+                        "name": "Empfangener Datei-MIME-Typ"
+                    },
+                    "file_name": {
+                        "name": "Empfangener Dateiname"
+                    },
+                    "file_size": {
+                        "name": "Empfangene Dateigr\u00f6\u00dfe (Byte)"
+                    },
+                    "from_first": {
+                        "name": "Empfangen von Vorname"
+                    },
+                    "from_last": {
+                        "name": "Empfangen von Nachname"
+                    },
+                    "id": {
+                        "name": "ID"
+                    },
+                    "message_id": {
+                        "name": "Gesendete Nachrichten-ID"
+                    },
+                    "message_tag": {
+                        "name": "Gesendeter Nachrichten-Tag"
+                    },
+                    "message_thread_id": {
+                        "name": "Empfangene Nachrichten-Thread-ID"
+                    },
+                    "text": {
+                        "name": "Empfangener Text/Bildunterschrift"
+                    },
+                    "user_id": {
+                        "name": "Empfangen von Benutzer-ID"
+                    }
+                }
+            }
+        }
+    },
+    "exceptions": {
+        "action_failed": {
+            "message": "Aktion fehlgeschlagen. {error}"
+        },
+        "allowlist_external_dirs_error": {
+            "message": "Der Dateipfad wurde in allowlist_external_dirs nicht konfiguriert."
+        },
+        "cannot_connect": {
+            "message": "Es konnte keine Verbindung zu Telegram hergestellt werden."
+        },
+        "entry_not_loaded": {
+            "message": "{telegram_bot} wurde nicht geladen"
+        },
+        "failed_to_load_file": {
+            "message": "Die Datei {file_path} konnte nicht geladen werden."
+        },
+        "failed_to_load_url": {
+            "message": "URL konnte nicht geladen werden: {error}"
+        },
+        "invalid_chat_ids": {
+            "message": "Ung\u00fcltige Chat-IDs: {chat_ids}. Bitte konfiguriere die Chat-IDs f\u00fcr {bot_name}."
+        },
+        "invalid_directory_path": {
+            "message": "Ung\u00fcltiger Verzeichnispfad: {directory_path}. Der Pfad darf kein `~` oder `..` enthalten."
+        },
+        "invalid_file_name": {
+            "message": "Ung\u00fcltiger Dateiname: {file_name}. Der Dateiname darf kein `~`, `..`, `/` oder `\\` enthalten."
+        },
+        "invalid_inline_keyboard": {
+            "message": "Ung\u00fcltiger Wert f\u00fcr die Inline-Tastatur. Es werden nur Zeichenfolgen oder Listen akzeptiert."
+        },
+        "invalid_notify_entity": {
+            "message": "Ung\u00fcltige Benachrichtigungsentit\u00e4t: {entity_id}"
+        },
+        "missing_allowed_chat_ids": {
+            "message": "Keine zul\u00e4ssigen Chat-IDs gefunden. Bitte f\u00fcge zul\u00e4ssige Chat-IDs f\u00fcr {bot_name} hinzu."
+        },
+        "missing_input": {
+            "message": "{field} ist erforderlich."
+        },
+        "missing_notify_entities": {
+            "message": "Bitte gib mindestens eine Benachrichtungsentit\u00e4t an."
+        },
+        "multiple_errors": {
+            "message": "Die Aktion ist mit mehreren Fehlern fehlgeschlagen.\n{errors}"
+        }
+    },
+    "issues": {
+        "deprecated_timeout_parameter": {
+            "fix_flow": {
+                "step": {
+                    "confirm": {
+                        "description": "Aktualisiere alle betroffenen Automationen und Skripte, um den `timeout`-Parameter zu entfernen, und w\u00e4hle anschlie\u00dfend **OK**, um dieses Problem zu beheben. \n \nDer veraltete Parameter wurde zuletzt in der `{action}`-Aktion gesehen, die von `{action_origin}` kommt.",
+                        "title": "Der `timeout`-Parameter f\u00fcr {integration_title} wird entfernt"
+                    }
+                }
+            },
+            "title": "Der `timeout`-Parameter f\u00fcr {integration_title} wird entfernt"
+        },
+        "migrate_chat_ids_in_target": {
+            "fix_flow": {
+                "step": {
+                    "confirm": {
+                        "description": "Der Parameter `target` ist veraltet. Aktualisiere alle Automationen und Skripte, die diesen Parameter in Telegram-Bot-Aktionen verwenden. Verwende `entity_id`, um Benachrichtigungsentit\u00e4ten f\u00fcr den Telegram-Bot anzugeben, oder `chat_id` anstelle von `target`.\n\nUm dieses Problem zu beheben:\n1. Gehe zu `{action_origin}`. \n2. Aktualisiere die `{action}`-Aktion mit einer der folgenden Methoden: \n - L\u00f6sche den Parameter `target` und f\u00fcge den neuen Parameter `entity_id` hinzu, um [Telegram-Bot-Benachrichtigungsentit\u00e4ten]({telegram_bot_entities_url}) festzulegen. \n - Ersetze den Parameter `target` durch `chat_id`. \n3. W\u00e4hle **OK**, um dieses Problem zu beheben. \n\n**Beispiel f\u00fcr die alte Aktion:**\n{example_old}\n\n**Beispiel f\u00fcr eine neue Aktion (unter Verwendung von Benachrichtigungsentit\u00e4ten):**\n{example_new_entity_id}\n\n**Beispiel f\u00fcr eine neue Aktion (`target` durch `chat_id` ersetzt):**\n{example_new_chat_id}",
+                        "title": "Der `target`-Parameter f\u00fcr {integration_title} wird entfernt"
+                    }
+                }
+            },
+            "title": "Der `target`-Parameter f\u00fcr {integration_title} wird entfernt"
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "parse_mode": "Parse-Modus"
+                },
+                "data_description": {
+                    "parse_mode": "Standardanalysemodus f\u00fcr Nachrichten, sofern in den Nachrichtendaten nicht explizit angegeben."
+                },
+                "title": "Telegram-Bot konfigurieren"
+            }
+        }
+    },
+    "selector": {
+        "authentication": {
+            "options": {
+                "basic": "Basic",
+                "bearer_token": "Bearer-Token",
+                "digest": "Digest"
+            }
+        },
+        "chat_action": {
+            "options": {
+                "choose_sticker": "Sticker ausw\u00e4hlen",
+                "find_location": "Standort finden",
+                "record_video": "Video aufnehmen",
+                "record_video_note": "Videonotiz aufnehmen",
+                "record_voice": "Sprache aufnehmen",
+                "typing": "Tippt",
+                "upload_document": "Dokument hochladen",
+                "upload_photo": "Foto hochladen",
+                "upload_video": "Video hochladen",
+                "upload_video_note": "Videonotiz hochladen",
+                "upload_voice": "Stimme wird hochgeladen"
+            }
+        },
+        "media": {
+            "fields": {
+                "authentication": "Authentifizierung",
+                "caption": "Untertitel",
+                "file": "Datei",
+                "media_type": "Medientyp",
+                "password": "Passwort",
+                "url": "URL",
+                "username": "Benutzername",
+                "verify_ssl": "SSL \u00fcberpr\u00fcfen"
+            }
+        },
+        "media_type": {
+            "options": {
+                "animation": "Animation",
+                "audio": "Audio",
+                "document": "Dokument",
+                "photo": "Foto",
+                "video": "Video"
+            }
+        },
+        "parse_mode": {
+            "options": {
+                "html": "HTML",
+                "markdown": "Markdown (veraltet)",
+                "markdownv2": "MarkdownV2",
+                "plain_text": "Nur-Text"
+            }
+        },
+        "platforms": {
+            "options": {
+                "broadcast": "Broadcast",
+                "polling": "Polling",
+                "webhooks": "Webhooks"
+            }
+        }
+    },
+    "services": {
+        "answer_callback_query": {
+            "description": "Reagiert auf eine R\u00fcckrufanfrage, die durch Klicken auf einen Onlinetastatur-Knopf ausgel\u00f6st wird. Die Antwort wird dem Benutzer als Benachrichtigung oben im Chat-Bildschirm oder als Alarm angezeigt.",
+            "fields": {
+                "callback_query_id": {
+                    "description": "Eindeutige ID der R\u00fcckrufantwort.",
+                    "name": "R\u00fcckrufanfrage-ID"
+                },
+                "config_entry_id": {
+                    "description": "Der Konfigurationseintrag, der den Telegram-Bot zum Beantworten der R\u00fcckrufanfrage repr\u00e4sentiert.",
+                    "name": "Konfigurationseintrag-ID"
+                },
+                "message": {
+                    "description": "Unformatierter Nachrichtentext der Benachrichtigung.",
+                    "name": "Nachricht"
+                },
+                "show_alert": {
+                    "description": "Zeigt eine permanente Benachrichtigung an.",
+                    "name": "Warnung anzeigen"
+                }
+            },
+            "name": "R\u00fcckrufanfrage beantworten"
+        },
+        "delete_message": {
+            "description": "L\u00f6scht eine zuvor gesendete Nachricht.",
+            "fields": {
+                "chat_id": {
+                    "description": "Die ID des Chats, in dem die Nachricht gel\u00f6scht werden soll.",
+                    "name": "Chat-ID"
+                },
+                "config_entry_id": {
+                    "description": "Der Konfigurationseintrag, der den Telegram-Bot zum L\u00f6schen der Nachricht repr\u00e4sentiert.",
+                    "name": "Konfigurationseintrag-ID"
+                },
+                "entity_id": {
+                    "description": "Benachrichtigungsziele.",
+                    "name": "Benachrichtigungsziel"
+                },
+                "message_id": {
+                    "description": "Die ID der Nachricht, die gel\u00f6scht werden soll.",
+                    "name": "Nachrichten-ID"
+                }
+            },
+            "name": "Nachricht l\u00f6schen",
+            "sections": {
+                "additional_fields": {
+                    "name": "Zus\u00e4tzliche Optionen"
+                }
+            }
+        },
+        "download_file": {
+            "description": "L\u00e4dt die Datei in einen lokalen Pfad herunter.",
+            "fields": {
+                "config_entry_id": {
+                    "description": "Der Konfigurationseintrag, der den Telegram-Bot repr\u00e4sentiert, der die Datei abrufen soll.",
+                    "name": "Konfigurationseintrag-ID"
+                },
+                "directory_path": {
+                    "description": "Lokaler Verzeichnispfad, in dem die Datei gespeichert werden soll. Standardm\u00e4\u00dfig wird das Verzeichnis \u201etelegram_bot\u201c innerhalb deines Home-Assistant-Konfigurationsverzeichnisses verwendet.",
+                    "example": "/config/telegram_bot",
+                    "name": "Verzeichnispfad"
+                },
+                "file_id": {
+                    "description": "ID der abzurufenden Datei.",
+                    "name": "Datei-ID"
+                },
+                "file_name": {
+                    "description": "Name, unter dem die Datei gespeichert werden soll. Falls kein Name angegeben wird, wird der urspr\u00fcngliche Dateiname verwendet.",
+                    "name": "Dateiname"
+                }
+            },
+            "name": "Datei herunterladen"
+        },
+        "edit_caption": {
+            "description": "Bearbeitet die Beschriftung einer zuvor gesendeten Nachricht.",
+            "fields": {
+                "caption": {
+                    "description": "Nachrichtentext der Benachrichtigung.",
+                    "name": "Untertitel"
+                },
+                "chat_id": {
+                    "description": "Die ID des Chats, bei dem die Beschriftung bearbeitet werden soll.",
+                    "name": "Chat-ID"
+                },
+                "config_entry_id": {
+                    "description": "Der Konfigurationseintrag, der den Telegram-Bot zum Bearbeiten der Beschriftung repr\u00e4sentiert.",
+                    "name": "Konfigurationseintrag-ID"
+                },
+                "entity_id": {
+                    "description": "Benachrichtigungsziele.",
+                    "name": "Benachrichtigungsziel"
+                },
+                "inline_keyboard": {
+                    "description": "Liste der durch Kommas getrennten Befehlszeilen zum Erstellen einer benutzerdefinierten Inline-Tastatur mit Kn\u00f6pfen und zugeh\u00f6rigen R\u00fcckrufdaten.",
+                    "name": "Inline-Tastatur"
+                },
+                "message_id": {
+                    "description": "Die ID der Nachricht, die bearbeitet werden soll.",
+                    "name": "Nachrichten-ID"
+                }
+            },
+            "name": "Beschriftung bearbeiten",
+            "sections": {
+                "additional_fields": {
+                    "name": "Zus\u00e4tzliche Optionen"
+                }
+            }
+        },
+        "edit_message": {
+            "description": "Bearbeitet eine zuvor gesendete Nachricht.",
+            "fields": {
+                "chat_id": {
+                    "description": "Die ID des Chats, in dem die Nachricht bearbeitet werden soll.",
+                    "name": "Chat-ID"
+                },
+                "config_entry_id": {
+                    "description": "Der Konfigurationseintrag, der den Telegram-Bot zum Bearbeiten der Nachricht repr\u00e4sentiert.",
+                    "name": "Konfigurationseintrag-ID"
+                },
+                "disable_web_page_preview": {
+                    "description": "Deaktiviert die Linkvorschau f\u00fcr Links in der Nachricht.",
+                    "name": "Webseitenvorschau deaktivieren"
+                },
+                "entity_id": {
+                    "description": "Benachrichtigungsziele.",
+                    "name": "Benachrichtigungsziel"
+                },
+                "inline_keyboard": {
+                    "description": "Liste der durch Kommas getrennten Befehlszeilen zum Erstellen einer benutzerdefinierten Inline-Tastatur mit Kn\u00f6pfen und zugeh\u00f6rigen R\u00fcckrufdaten.",
+                    "name": "Inline-Tastatur"
+                },
+                "message": {
+                    "description": "Nachrichtentext der Benachrichtigung.",
+                    "name": "Nachricht"
+                },
+                "message_id": {
+                    "description": "Die ID der Nachricht, die bearbeitet werden soll.",
+                    "name": "Nachrichten-ID"
+                },
+                "parse_mode": {
+                    "description": "Parser f\u00fcr den Nachrichtentext.\nSiehe [Formatierungsoptionen]({formatting_options_url}) f\u00fcr weitere Einzelheiten.",
+                    "name": "Parse-Modus"
+                },
+                "title": {
+                    "description": "Optionaler Titel f\u00fcr deine Benachrichtigung. Wird verfasst als '%title\n%message'.",
+                    "name": "Titel"
+                }
+            },
+            "name": "Nachricht bearbeiten",
+            "sections": {
+                "additional_fields": {
+                    "name": "Zus\u00e4tzliche Optionen"
+                }
+            }
+        },
+        "edit_message_media": {
+            "description": "Bearbeitet den Medieninhalt einer zuvor gesendeten Nachricht.",
+            "fields": {
+                "authentication": {
+                    "description": "Definiert das verwendete Authentifizierungsverfahren. W\u00e4hle 'Basic' f\u00fcr HTTP-Basic-Authentifizierung, 'Digest' f\u00fcr HTTP-Digest-Authentifizierung oder 'Bearer-Token' f\u00fcr OAuth 2.0-Bearer-Token-Authentifizierung.",
+                    "name": "Authentifizierungsmethode"
+                },
+                "caption": {
+                    "description": "Der Titel der Medien.\nDie Entit\u00e4ten k\u00f6nnen nicht geparst werden? Formatiere deine Nachricht gem\u00e4\u00df den [Formatierungsoptionen]({formatting_options_url}).",
+                    "name": "Untertitel"
+                },
+                "chat_id": {
+                    "description": "Die ID des Chats, in dem die Nachricht bearbeitet werden soll.",
+                    "name": "Chat-ID"
+                },
+                "config_entry_id": {
+                    "description": "Der Konfigurationseintrag, der den Telegram-Bot zum Bearbeiten der Nachrichtenmedien repr\u00e4sentiert.",
+                    "name": "Konfigurationseintrag-ID"
+                },
+                "entity_id": {
+                    "description": "Benachrichtigungsziele.",
+                    "name": "Benachrichtigungsziel"
+                },
+                "file": {
+                    "description": "Lokaler Pfad zu den Medien.",
+                    "name": "Datei"
+                },
+                "inline_keyboard": {
+                    "description": "Liste der durch Kommas getrennten Befehlszeilen zum Erstellen einer benutzerdefinierten Inline-Tastatur mit Kn\u00f6pfen und zugeh\u00f6rigen R\u00fcckrufdaten.",
+                    "name": "Inline-Tastatur"
+                },
+                "media_type": {
+                    "description": "Typ f\u00fcr die neuen Medien.",
+                    "name": "Medientyp"
+                },
+                "message_id": {
+                    "description": "Die ID der Nachricht, die bearbeitet werden soll.",
+                    "name": "Nachrichten-ID"
+                },
+                "password": {
+                    "description": "Passwort (oder Bearer-Token) f\u00fcr eine URL, die eine Authentifizierung erfordert.",
+                    "name": "Passwort"
+                },
+                "url": {
+                    "description": "Entfernter Pfad zu den Medien.",
+                    "name": "URL"
+                },
+                "username": {
+                    "description": "Benutzername f\u00fcr eine URL, die eine 'Basic'- oder 'Digest'-Authentifizierung erfordert.",
+                    "name": "Benutzername"
+                },
+                "verify_ssl": {
+                    "description": "Aktiviert oder deaktiviert die \u00dcberpr\u00fcfung des SSL-Zertifikats. Deaktiviere dies, wenn du die Datei von einer URL herunterladen und das SSL-Zertifikat des Servers nicht validieren m\u00f6chtest.",
+                    "name": "SSL \u00fcberpr\u00fcfen"
+                }
+            },
+            "name": "Nachrichtenmedien bearbeiten",
+            "sections": {
+                "additional_fields": {
+                    "name": "Zus\u00e4tzliche Optionen"
+                },
+                "url_options": {
+                    "name": "URL-Optionen"
+                }
+            }
+        },
+        "edit_replymarkup": {
+            "description": "Bearbeitet die Inline-Tastatur einer zuvor gesendeten Nachricht.",
+            "fields": {
+                "chat_id": {
+                    "description": "Die ID des Chats, in dem das Reply-Markup bearbeitet werden soll.",
+                    "name": "Chat-ID"
+                },
+                "config_entry_id": {
+                    "description": "Der Konfigurationseintrag, der den Telegram-Bot zum Bearbeiten des Antwort-Markup repr\u00e4sentiert.",
+                    "name": "Konfigurationseintrag-ID"
+                },
+                "entity_id": {
+                    "description": "Benachrichtigungsziele.",
+                    "name": "Benachrichtigungsziel"
+                },
+                "inline_keyboard": {
+                    "description": "Liste der durch Kommas getrennten Befehlszeilen zum Erstellen einer benutzerdefinierten Inline-Tastatur mit Kn\u00f6pfen und zugeh\u00f6rigen R\u00fcckrufdaten.",
+                    "name": "Inline-Tastatur"
+                },
+                "message_id": {
+                    "description": "Die ID der Nachricht, die bearbeitet werden soll.",
+                    "name": "Nachrichten-ID"
+                }
+            },
+            "name": "Antwort-Markup bearbeiten",
+            "sections": {
+                "additional_fields": {
+                    "name": "Zus\u00e4tzliche Optionen"
+                }
+            }
+        },
+        "leave_chat": {
+            "description": "Entfernt den Bot aus dem Chat.",
+            "fields": {
+                "chat_id": {
+                    "description": "Chat-ID der Gruppe, aus der der Bot entfernt werden soll.",
+                    "name": "Chat-ID"
+                },
+                "config_entry_id": {
+                    "description": "Der Konfigurationseintrag, der den Telegram-Bot zum Verlassen des Chats repr\u00e4sentiert.",
+                    "name": "Konfigurationseintrag-ID"
+                },
+                "entity_id": {
+                    "description": "Benachrichtigungsziele.",
+                    "name": "Benachrichtigungsziel"
+                }
+            },
+            "name": "Chat verlassen",
+            "sections": {
+                "additional_fields": {
+                    "name": "Zus\u00e4tzliche Optionen"
+                }
+            }
+        },
+        "send_animation": {
+            "description": "Sendet eine Animation.",
+            "fields": {
+                "authentication": {
+                    "description": "Definiert das verwendete Authentifizierungsverfahren. W\u00e4hle 'Basic' f\u00fcr HTTP-Basic-Authentifizierung, 'Digest' f\u00fcr HTTP-Digest-Authentifizierung oder 'Bearer-Token' f\u00fcr OAuth 2.0-Bearer-Token-Authentifizierung.",
+                    "name": "Authentifizierungsmethode"
+                },
+                "caption": {
+                    "description": "Der Titel der Medien.\nDie Entit\u00e4ten k\u00f6nnen nicht geparst werden? Formatiere deine Nachricht gem\u00e4\u00df den [Formatierungsoptionen]({formatting_options_url}).",
+                    "name": "Untertitel"
+                },
+                "chat_id": {
+                    "description": "Ein Array vorab autorisierter Chat-IDs, an die die Benachrichtigung gesendet werden soll. Wenn nicht vorhanden, ist die erste zul\u00e4ssige Chat-ID die Standardeinstellung.",
+                    "name": "Chat-ID"
+                },
+                "config_entry_id": {
+                    "description": "Der Konfigurationseintrag, der den Telegram-Bot zum Senden der Animation repr\u00e4sentiert.",
+                    "name": "Konfigurationseintrag-ID"
+                },
+                "disable_notification": {
+                    "description": "Sendet die Nachricht stillschweigend. iOS-Benutzer und Web-Benutzer erhalten keine Benachrichtigung dazu, Android-Benutzer erhalten eine Benachrichtigung ohne Ton.",
+                    "name": "Benachrichtigung deaktivieren"
+                },
+                "entity_id": {
+                    "description": "Benachrichtigungsziele.",
+                    "name": "Benachrichtigungsziel"
+                },
+                "file": {
+                    "description": "Lokaler Pfad zu einem GIF oder H.264/MPEG-4 AVC-Video ohne Ton.",
+                    "name": "Datei"
+                },
+                "inline_keyboard": {
+                    "description": "Liste der durch Kommas getrennten Befehlszeilen zum Erstellen einer benutzerdefinierten Inline-Tastatur mit Kn\u00f6pfen und zugeh\u00f6rigen R\u00fcckrufdaten.",
+                    "name": "Inline-Tastatur"
+                },
+                "keyboard": {
+                    "description": "Liste der durch Kommas getrennten Befehlszeilen zum Erstellen einer benutzerdefinierten Tastatur.",
+                    "name": "Tastatur"
+                },
+                "message_tag": {
+                    "description": "Tag f\u00fcr gesendete Nachricht.",
+                    "name": "Nachrichten-Tag"
+                },
+                "message_thread_id": {
+                    "description": "Eindeutige Kennung f\u00fcr den Ziel-Nachrichtenthread (Thema) des Forums; nur f\u00fcr Forum-Supergruppen.",
+                    "name": "Nachrichten-Thread-ID"
+                },
+                "parse_mode": {
+                    "description": "Parser f\u00fcr den Nachrichtentext.\nSiehe [Formatierungsoptionen]({formatting_options_url}) f\u00fcr weitere Einzelheiten.",
+                    "name": "Parse-Modus"
+                },
+                "password": {
+                    "description": "Passwort (oder Bearer-Token) f\u00fcr eine URL, die eine Authentifizierung erfordert.",
+                    "name": "Passwort"
+                },
+                "reply_to_message_id": {
+                    "description": "Die Nachricht als Antwort auf eine vorherige Nachricht markieren.",
+                    "name": "Antwort-auf Nachrichten-ID"
+                },
+                "url": {
+                    "description": "Remote-Pfad zu einem GIF oder H.264/MPEG-4 AVC-Video ohne Ton.",
+                    "name": "URL"
+                },
+                "username": {
+                    "description": "Benutzername f\u00fcr eine URL, die eine 'Basic'- oder 'Digest'-Authentifizierung erfordert.",
+                    "name": "Benutzername"
+                },
+                "verify_ssl": {
+                    "description": "Aktiviert oder deaktiviert die \u00dcberpr\u00fcfung des SSL-Zertifikats. Deaktiviere dies, wenn du die Datei von einer URL herunterladen und das SSL-Zertifikat des Servers nicht validieren m\u00f6chtest.",
+                    "name": "SSL \u00fcberpr\u00fcfen"
+                }
+            },
+            "name": "Animation senden",
+            "sections": {
+                "additional_fields": {
+                    "name": "Zus\u00e4tzliche Optionen"
+                },
+                "url_options": {
+                    "name": "URL-Optionen"
+                }
+            }
+        },
+        "send_chat_action": {
+            "description": "Sendet eine Chat-Aktion.",
+            "fields": {
+                "chat_action": {
+                    "description": "Zu sendende Chat-Aktion.",
+                    "name": "Chat-Aktion"
+                },
+                "chat_id": {
+                    "description": "Ein Array vorab autorisierter Chat-IDs, an die die Benachrichtigung gesendet werden soll. Wenn nicht vorhanden, ist die erste zul\u00e4ssige Chat-ID die Standardeinstellung.",
+                    "name": "Chat-ID"
+                },
+                "config_entry_id": {
+                    "description": "Der Konfigurationseintrag, der den Telegram-Bot zum Senden der Chat-Aktion repr\u00e4sentiert.",
+                    "name": "Konfigurationseintrag-ID"
+                },
+                "entity_id": {
+                    "description": "Benachrichtigungsziele.",
+                    "name": "Benachrichtigungsziel"
+                },
+                "message_thread_id": {
+                    "description": "Eindeutige Kennung f\u00fcr den Ziel-Nachrichtenthread (Thema) des Forums; nur f\u00fcr Forum-Supergruppen.",
+                    "name": "Nachrichten-Thread-ID"
+                }
+            },
+            "name": "Chat-Aktion senden",
+            "sections": {
+                "additional_fields": {
+                    "name": "Zus\u00e4tzliche Optionen"
+                }
+            }
+        },
+        "send_document": {
+            "description": "Sendet ein Dokument.",
+            "fields": {
+                "authentication": {
+                    "description": "Definiert das verwendete Authentifizierungsverfahren. W\u00e4hle 'Basic' f\u00fcr HTTP-Basic-Authentifizierung, 'Digest' f\u00fcr HTTP-Digest-Authentifizierung oder 'Bearer-Token' f\u00fcr OAuth 2.0-Bearer-Token-Authentifizierung.",
+                    "name": "Authentifizierungsmethode"
+                },
+                "caption": {
+                    "description": "Der Titel der Medien.\nDie Entit\u00e4ten k\u00f6nnen nicht geparst werden? Formatiere deine Nachricht gem\u00e4\u00df den [Formatierungsoptionen]({formatting_options_url}).",
+                    "name": "Untertitel"
+                },
+                "chat_id": {
+                    "description": "Ein Array vorab autorisierter Chat-IDs, an die die Benachrichtigung gesendet werden soll. Wenn nicht vorhanden, ist die erste zul\u00e4ssige Chat-ID die Standardeinstellung.",
+                    "name": "Chat-ID"
+                },
+                "config_entry_id": {
+                    "description": "Der Konfigurationseintrag, der den Telegram-Bot zum Senden des Dokuments repr\u00e4sentiert.",
+                    "name": "Konfigurationseintrag-ID"
+                },
+                "disable_notification": {
+                    "description": "Sendet die Nachricht stillschweigend. iOS-Benutzer und Web-Benutzer erhalten keine Benachrichtigung dazu, Android-Benutzer erhalten eine Benachrichtigung ohne Ton.",
+                    "name": "Benachrichtigung deaktivieren"
+                },
+                "entity_id": {
+                    "description": "Benachrichtigungsziele.",
+                    "name": "Benachrichtigungsziel"
+                },
+                "file": {
+                    "description": "Lokaler Pfad zu einem Dokument.",
+                    "name": "Datei"
+                },
+                "inline_keyboard": {
+                    "description": "Liste der durch Kommas getrennten Befehlszeilen zum Erstellen einer benutzerdefinierten Inline-Tastatur mit Kn\u00f6pfen und zugeh\u00f6rigen R\u00fcckrufdaten.",
+                    "name": "Inline-Tastatur"
+                },
+                "keyboard": {
+                    "description": "Liste der durch Kommas getrennten Befehlszeilen zum Erstellen einer benutzerdefinierten Tastatur.",
+                    "name": "Tastatur"
+                },
+                "message_tag": {
+                    "description": "Tag f\u00fcr gesendete Nachricht.",
+                    "name": "Nachrichten-Tag"
+                },
+                "message_thread_id": {
+                    "description": "Eindeutige Kennung f\u00fcr den Ziel-Nachrichtenthread (Thema) des Forums; nur f\u00fcr Forum-Supergruppen.",
+                    "name": "Nachrichten-Thread-ID"
+                },
+                "parse_mode": {
+                    "description": "Parser f\u00fcr den Nachrichtentext.\nSiehe [Formatierungsoptionen]({formatting_options_url}) f\u00fcr weitere Einzelheiten.",
+                    "name": "Parse-Modus"
+                },
+                "password": {
+                    "description": "Passwort (oder Bearer-Token) f\u00fcr eine URL, die eine Authentifizierung erfordert.",
+                    "name": "Passwort"
+                },
+                "reply_to_message_id": {
+                    "description": "Die Nachricht als Antwort auf eine vorherige Nachricht markieren.",
+                    "name": "Antwort-auf Nachrichten-ID"
+                },
+                "url": {
+                    "description": "Remote-Pfad zu einem Dokument.",
+                    "name": "URL"
+                },
+                "username": {
+                    "description": "Benutzername f\u00fcr eine URL, die eine 'Basic'- oder 'Digest'-Authentifizierung erfordert.",
+                    "name": "Benutzername"
+                },
+                "verify_ssl": {
+                    "description": "Aktiviert oder deaktiviert die \u00dcberpr\u00fcfung des SSL-Zertifikats. Deaktiviere dies, wenn du die Datei von einer URL herunterladen und das SSL-Zertifikat des Servers nicht validieren m\u00f6chtest.",
+                    "name": "SSL \u00fcberpr\u00fcfen"
+                }
+            },
+            "name": "Dokument senden",
+            "sections": {
+                "additional_fields": {
+                    "name": "Zus\u00e4tzliche Optionen"
+                },
+                "url_options": {
+                    "name": "URL-Optionen"
+                }
+            }
+        },
+        "send_location": {
+            "description": "Sendet einen Standort.",
+            "fields": {
+                "chat_id": {
+                    "description": "Ein Array vorab autorisierter Chat-IDs, an die die Benachrichtigung gesendet werden soll. Wenn nicht vorhanden, ist die erste zul\u00e4ssige Chat-ID die Standardeinstellung.",
+                    "name": "Chat-ID"
+                },
+                "config_entry_id": {
+                    "description": "Der Konfigurationseintrag, der den Telegram-Bot zum Senden des Standorts repr\u00e4sentiert.",
+                    "name": "Konfigurationseintrag-ID"
+                },
+                "disable_notification": {
+                    "description": "Sendet die Nachricht stillschweigend. iOS-Benutzer und Web-Benutzer erhalten keine Benachrichtigung dazu, Android-Benutzer erhalten eine Benachrichtigung ohne Ton.",
+                    "name": "Benachrichtigung deaktivieren"
+                },
+                "entity_id": {
+                    "description": "Benachrichtigungsziele.",
+                    "name": "Benachrichtigungsziel"
+                },
+                "inline_keyboard": {
+                    "description": "Liste der durch Kommas getrennten Befehlszeilen zum Erstellen einer benutzerdefinierten Inline-Tastatur mit Kn\u00f6pfen und zugeh\u00f6rigen R\u00fcckrufdaten.",
+                    "name": "Inline-Tastatur"
+                },
+                "keyboard": {
+                    "description": "Liste der durch Kommas getrennten Befehlszeilen zum Erstellen einer benutzerdefinierten Tastatur.",
+                    "name": "Tastatur"
+                },
+                "latitude": {
+                    "description": "Der zu sendende Breitengrad.",
+                    "name": "Breitengrad"
+                },
+                "longitude": {
+                    "description": "Der zu sendende L\u00e4ngengrad.",
+                    "name": "L\u00e4ngengrad"
+                },
+                "message_tag": {
+                    "description": "Tag f\u00fcr gesendete Nachricht.",
+                    "name": "Nachrichten-Tag"
+                },
+                "message_thread_id": {
+                    "description": "Eindeutige Kennung f\u00fcr den Ziel-Nachrichtenthread (Thema) des Forums; nur f\u00fcr Forum-Supergruppen.",
+                    "name": "Nachrichten-Thread-ID"
+                },
+                "reply_to_message_id": {
+                    "description": "Die Nachricht als Antwort auf eine vorherige Nachricht markieren.",
+                    "name": "Antwort-auf Nachrichten-ID"
+                }
+            },
+            "name": "Standort senden",
+            "sections": {
+                "additional_fields": {
+                    "name": "Zus\u00e4tzliche Optionen"
+                }
+            }
+        },
+        "send_media_group": {
+            "description": "Sendet eine Gruppe von Fotos, Videos, Dokumenten oder Audiodateien als Album. Dokumente und Audiodateien k\u00f6nnen nur mit Nachrichten desselben Typs in einem Album gruppiert werden.",
+            "fields": {
+                "chat_id": {
+                    "description": "Ein Array vorab autorisierter Chat-IDs, an die die Benachrichtigung gesendet werden soll. Wenn nicht vorhanden, ist die erste zul\u00e4ssige Chat-ID die Standardeinstellung.",
+                    "name": "Chat-ID"
+                },
+                "config_entry_id": {
+                    "description": "Der Konfigurationseintrag, der den Telegram-Bot zum Senden der Mediengruppe repr\u00e4sentiert.",
+                    "name": "Konfigurationseintrag-ID"
+                },
+                "disable_notification": {
+                    "description": "Sendet die Nachricht stillschweigend. iOS-Benutzer und Web-Benutzer erhalten keine Benachrichtigung dazu, Android-Benutzer erhalten eine Benachrichtigung ohne Ton.",
+                    "name": "Benachrichtigung deaktivieren"
+                },
+                "entity_id": {
+                    "description": "Benachrichtigungsziele.",
+                    "name": "Benachrichtigungsziel"
+                },
+                "media": {
+                    "description": "Eine Liste der zu sendenden Medien.",
+                    "name": "Medien"
+                },
+                "message_thread_id": {
+                    "description": "Eindeutige Kennung f\u00fcr den Ziel-Nachrichtenthread (Thema) des Forums; nur f\u00fcr Forum-Supergruppen.",
+                    "name": "Nachrichten-Thread-ID"
+                },
+                "parse_mode": {
+                    "description": "Parser f\u00fcr den Nachrichtentext.\nSiehe [Formatierungsoptionen]({formatting_options_url}) f\u00fcr weitere Einzelheiten.",
+                    "name": "Parse-Modus"
+                },
+                "protect_content": {
+                    "description": "Sch\u00fctzt den Inhalt der gesendeten Nachricht vor Weiterleitung und Speicherung.",
+                    "name": "Inhalt sch\u00fctzen"
+                },
+                "reply_to_message_id": {
+                    "description": "Die Nachricht als Antwort auf eine vorherige Nachricht markieren.",
+                    "name": "Antwort-auf Nachrichten-ID"
+                }
+            },
+            "name": "Mediengruppe senden",
+            "sections": {
+                "additional_fields": {
+                    "name": "Zus\u00e4tzliche Optionen"
+                }
+            }
+        },
+        "send_message": {
+            "description": "Sendet eine Benachrichtigung.",
+            "fields": {
+                "chat_id": {
+                    "description": "Ein Array vorab autorisierter Chat-IDs, an die die Benachrichtigung gesendet werden soll. Wenn nicht vorhanden, ist die erste zul\u00e4ssige Chat-ID die Standardeinstellung.",
+                    "name": "Chat-ID"
+                },
+                "config_entry_id": {
+                    "description": "Der Konfigurationseintrag, der den Telegram-Bot zum Senden der Nachricht repr\u00e4sentiert.",
+                    "name": "Konfigurationseintrag-ID"
+                },
+                "disable_notification": {
+                    "description": "Sendet die Nachricht stillschweigend. iOS-Benutzer und Web-Benutzer erhalten keine Benachrichtigung dazu, Android-Benutzer erhalten eine Benachrichtigung ohne Ton.",
+                    "name": "Benachrichtigung deaktivieren"
+                },
+                "disable_web_page_preview": {
+                    "description": "Deaktiviert die Linkvorschau f\u00fcr Links in der Nachricht.",
+                    "name": "Webseitenvorschau deaktivieren"
+                },
+                "entity_id": {
+                    "description": "Benachrichtigungsziele.",
+                    "name": "Benachrichtigungsziel"
+                },
+                "inline_keyboard": {
+                    "description": "Liste der durch Kommas getrennten Befehlszeilen zum Erstellen einer benutzerdefinierten Inline-Tastatur mit Kn\u00f6pfen und zugeh\u00f6rigen R\u00fcckrufdaten.",
+                    "name": "Inline-Tastatur"
+                },
+                "keyboard": {
+                    "description": "Liste der durch Kommas getrennten Befehlszeilen zum Erstellen einer benutzerdefinierten Tastatur. Leere Liste l\u00f6scht eine zuvor eingestellte Tastatur.",
+                    "name": "Tastatur"
+                },
+                "message": {
+                    "description": "Nachrichtentext der Meldung.\nDie Entit\u00e4ten k\u00f6nnen nicht geparst werden? Formatiere deine Nachricht gem\u00e4\u00df den [Formatierungsoptionen]({formatting_options_url}).",
+                    "name": "Nachricht"
+                },
+                "message_tag": {
+                    "description": "Tag f\u00fcr gesendete Nachricht.",
+                    "name": "Nachrichten-Tag"
+                },
+                "message_thread_id": {
+                    "description": "Eindeutige Kennung f\u00fcr den Ziel-Nachrichtenthread (Thema) des Forums; nur f\u00fcr Forum-Supergruppen.",
+                    "name": "Nachrichten-Thread-ID"
+                },
+                "parse_mode": {
+                    "description": "Parser f\u00fcr den Nachrichtentext.\nSiehe [Formatierungsoptionen]({formatting_options_url}) f\u00fcr weitere Einzelheiten.",
+                    "name": "Parse-Modus"
+                },
+                "reply_to_message_id": {
+                    "description": "Die Nachricht als Antwort auf eine vorherige Nachricht markieren.",
+                    "name": "Antwort-auf Nachrichten-ID"
+                },
+                "title": {
+                    "description": "Optionaler Titel f\u00fcr deine Benachrichtigung. Wird verfasst als '%title\n%message'.",
+                    "name": "Titel"
+                }
+            },
+            "name": "Nachricht senden",
+            "sections": {
+                "additional_fields": {
+                    "name": "Zus\u00e4tzliche Optionen"
+                }
+            }
+        },
+        "send_message_draft": {
+            "description": "Zeigt eine Teilnachricht (Entwurf) in Telegram an, w\u00e4hrend die vollst\u00e4ndige Nachricht noch erstellt wird.",
+            "fields": {
+                "chat_id": {
+                    "description": "Eine oder mehrere vorab autorisierte Chat-IDs, an die der Nachrichtenentwurf gesendet werden soll.",
+                    "name": "Chat-ID"
+                },
+                "config_entry_id": {
+                    "description": "Der Konfigurationseintrag, der den Telegram-Bot zum Senden des Nachrichtenentwurfs repr\u00e4sentiert.",
+                    "name": "Konfigurationseintrag-ID"
+                },
+                "draft_id": {
+                    "description": "Eindeutige Kennung des Nachrichtenentwurfs. \u00c4nderungen an Entw\u00fcrfen mit derselben Kennung werden animiert dargestellt.",
+                    "name": "Entwurfs-ID"
+                },
+                "entity_id": {
+                    "description": "Benachrichtigungsziele.",
+                    "name": "Benachrichtigungsziel"
+                },
+                "message": {
+                    "description": "Verf\u00fcgbarer Teil der Nachricht f\u00fcr tempor\u00e4re Benachrichtigungen. \nEntit\u00e4ten k\u00f6nnen nicht analysiert werden? Formatiere deine Nachricht gem\u00e4\u00df den [Formatierungsoptionen]({formatting_options_url}).",
+                    "name": "Nachricht"
+                },
+                "message_thread_id": {
+                    "description": "Eindeutige Kennung f\u00fcr den Ziel-Nachrichtenthread (Thema) des Forums; nur f\u00fcr Forum-Supergruppen.",
+                    "name": "Nachrichten-Thread-ID"
+                },
+                "parse_mode": {
+                    "description": "Parser f\u00fcr den Nachrichtentext.\nSiehe [Formatierungsoptionen]({formatting_options_url}) f\u00fcr weitere Einzelheiten.",
+                    "name": "Parse-Modus"
+                }
+            },
+            "name": "Nachrichtenentwurf senden",
+            "sections": {
+                "additional_fields": {
+                    "name": "Zus\u00e4tzliche Optionen"
+                }
+            }
+        },
+        "send_photo": {
+            "description": "Sendet ein Foto.",
+            "fields": {
+                "authentication": {
+                    "description": "Definiert das verwendete Authentifizierungsverfahren. W\u00e4hle 'Basic' f\u00fcr HTTP-Basic-Authentifizierung, 'Digest' f\u00fcr HTTP-Digest-Authentifizierung oder 'Bearer-Token' f\u00fcr OAuth 2.0-Bearer-Token-Authentifizierung.",
+                    "name": "Authentifizierungsmethode"
+                },
+                "caption": {
+                    "description": "Der Titel der Medien.\nDie Entit\u00e4ten k\u00f6nnen nicht geparst werden? Formatiere deine Nachricht gem\u00e4\u00df den [Formatierungsoptionen]({formatting_options_url}).",
+                    "name": "Untertitel"
+                },
+                "chat_id": {
+                    "description": "Ein Array vorab autorisierter Chat-IDs, an die die Benachrichtigung gesendet werden soll. Wenn nicht vorhanden, ist die erste zul\u00e4ssige Chat-ID die Standardeinstellung.",
+                    "name": "Chat-ID"
+                },
+                "config_entry_id": {
+                    "description": "Der Konfigurationseintrag, der den Telegram-Bot zum Senden des Fotos repr\u00e4sentiert.",
+                    "name": "Konfigurationseintrag-ID"
+                },
+                "disable_notification": {
+                    "description": "Sendet die Nachricht stillschweigend. iOS-Benutzer und Web-Benutzer erhalten keine Benachrichtigung dazu, Android-Benutzer erhalten eine Benachrichtigung ohne Ton.",
+                    "name": "Benachrichtigung deaktivieren"
+                },
+                "entity_id": {
+                    "description": "Benachrichtigungsziele.",
+                    "name": "Benachrichtigungsziel"
+                },
+                "file": {
+                    "description": "Lokaler Pfad zu einem Bild.",
+                    "name": "Datei"
+                },
+                "inline_keyboard": {
+                    "description": "Liste der durch Kommas getrennten Befehlszeilen zum Erstellen einer benutzerdefinierten Inline-Tastatur mit Kn\u00f6pfen und zugeh\u00f6rigen R\u00fcckrufdaten.",
+                    "name": "Inline-Tastatur"
+                },
+                "keyboard": {
+                    "description": "Liste der durch Kommas getrennten Befehlszeilen zum Erstellen einer benutzerdefinierten Tastatur.",
+                    "name": "Tastatur"
+                },
+                "message_tag": {
+                    "description": "Tag f\u00fcr gesendete Nachricht.",
+                    "name": "Nachrichten-Tag"
+                },
+                "message_thread_id": {
+                    "description": "Eindeutige Kennung f\u00fcr den Ziel-Nachrichtenthread (Thema) des Forums; nur f\u00fcr Forum-Supergruppen.",
+                    "name": "Nachrichten-Thread-ID"
+                },
+                "parse_mode": {
+                    "description": "Parser f\u00fcr den Nachrichtentext.\nSiehe [Formatierungsoptionen]({formatting_options_url}) f\u00fcr weitere Einzelheiten.",
+                    "name": "Parse-Modus"
+                },
+                "password": {
+                    "description": "Passwort (oder Bearer-Token) f\u00fcr eine URL, die eine Authentifizierung erfordert.",
+                    "name": "Passwort"
+                },
+                "reply_to_message_id": {
+                    "description": "Die Nachricht als Antwort auf eine vorherige Nachricht markieren.",
+                    "name": "Antwort-auf Nachrichten-ID"
+                },
+                "url": {
+                    "description": "Remote-Pfad zu einem Bild.",
+                    "name": "URL"
+                },
+                "username": {
+                    "description": "Benutzername f\u00fcr eine URL, die eine 'Basic'- oder 'Digest'-Authentifizierung erfordert.",
+                    "name": "Benutzername"
+                },
+                "verify_ssl": {
+                    "description": "Aktiviert oder deaktiviert die \u00dcberpr\u00fcfung des SSL-Zertifikats. Deaktiviere dies, wenn du die Datei von einer URL herunterladen und das SSL-Zertifikat des Servers nicht validieren m\u00f6chtest.",
+                    "name": "SSL \u00fcberpr\u00fcfen"
+                }
+            },
+            "name": "Foto senden",
+            "sections": {
+                "additional_fields": {
+                    "name": "Zus\u00e4tzliche Optionen"
+                },
+                "url_options": {
+                    "name": "URL-Optionen"
+                }
+            }
+        },
+        "send_poll": {
+            "description": "Sendet eine Umfrage.",
+            "fields": {
+                "allows_multiple_answers": {
+                    "description": "Ob die Umfrage mehrere Antworten zul\u00e4sst.",
+                    "name": "Mehrere Antworten zulassen"
+                },
+                "chat_id": {
+                    "description": "Ein Array vorab autorisierter Chat-IDs, an die die Benachrichtigung gesendet werden soll. Wenn nicht vorhanden, ist die erste zul\u00e4ssige Chat-ID die Standardeinstellung.",
+                    "name": "Chat-ID"
+                },
+                "config_entry_id": {
+                    "description": "Der Konfigurationseintrag, der den Telegram-Bot zum Senden der Umfrage repr\u00e4sentiert.",
+                    "name": "Konfigurationseintrag-ID"
+                },
+                "disable_notification": {
+                    "description": "Sendet die Nachricht stillschweigend. iOS-Benutzer und Web-Benutzer erhalten keine Benachrichtigung dazu, Android-Benutzer erhalten eine Benachrichtigung ohne Ton.",
+                    "name": "Benachrichtigung deaktivieren"
+                },
+                "entity_id": {
+                    "description": "Benachrichtigungsziele.",
+                    "name": "Benachrichtigungsziel"
+                },
+                "is_anonymous": {
+                    "description": "Ob die Umfrage anonym sein soll. Das ist die Standardeinstellung.",
+                    "name": "Ist anonym"
+                },
+                "message_thread_id": {
+                    "description": "Eindeutige Kennung f\u00fcr den Ziel-Nachrichtenthread (Thema) des Forums; nur f\u00fcr Forum-Supergruppen.",
+                    "name": "Nachrichten-Thread-ID"
+                },
+                "open_period": {
+                    "description": "Zeit in Sekunden, die die Umfrage nach der Erstellung aktiv ist, 5\u2013600.",
+                    "name": "Offener Zeitraum"
+                },
+                "options": {
+                    "description": "Liste der Antwortm\u00f6glichkeiten, 2\u201310 Zeichenfolgen mit je 1\u2013100 Zeichen.",
+                    "name": "Optionen"
+                },
+                "question": {
+                    "description": "Umfrage, 1\u2013300 Zeichen.",
+                    "name": "Frage"
+                },
+                "reply_to_message_id": {
+                    "description": "Die Nachricht als Antwort auf eine vorherige Nachricht markieren.",
+                    "name": "Antwort-auf Nachrichten-ID"
+                }
+            },
+            "name": "Umfrage senden",
+            "sections": {
+                "additional_fields": {
+                    "name": "Zus\u00e4tzliche Optionen"
+                }
+            }
+        },
+        "send_sticker": {
+            "description": "Sendet einen Sticker.",
+            "fields": {
+                "authentication": {
+                    "description": "Definiert das verwendete Authentifizierungsverfahren. W\u00e4hle 'Basic' f\u00fcr HTTP-Basic-Authentifizierung, 'Digest' f\u00fcr HTTP-Digest-Authentifizierung oder 'Bearer-Token' f\u00fcr OAuth 2.0-Bearer-Token-Authentifizierung.",
+                    "name": "Authentifizierungsmethode"
+                },
+                "chat_id": {
+                    "description": "Ein Array vorab autorisierter Chat-IDs, an die die Benachrichtigung gesendet werden soll. Wenn nicht vorhanden, ist die erste zul\u00e4ssige Chat-ID die Standardeinstellung.",
+                    "name": "Chat-ID"
+                },
+                "config_entry_id": {
+                    "description": "Der Konfigurationseintrag, der den Telegram-Bot zum Senden des Stickers repr\u00e4sentiert.",
+                    "name": "Konfigurationseintrag-ID"
+                },
+                "disable_notification": {
+                    "description": "Sendet die Nachricht stillschweigend. iOS-Benutzer und Web-Benutzer erhalten keine Benachrichtigung dazu, Android-Benutzer erhalten eine Benachrichtigung ohne Ton.",
+                    "name": "Benachrichtigung deaktivieren"
+                },
+                "entity_id": {
+                    "description": "Benachrichtigungsziele.",
+                    "name": "Benachrichtigungsziel"
+                },
+                "file": {
+                    "description": "Lokaler Pfad zu einem statischen .webp- oder animierten .tgs-Sticker.",
+                    "name": "Datei"
+                },
+                "inline_keyboard": {
+                    "description": "Liste der durch Kommas getrennten Befehlszeilen zum Erstellen einer benutzerdefinierten Inline-Tastatur mit Kn\u00f6pfen und zugeh\u00f6rigen R\u00fcckrufdaten.",
+                    "name": "Inline-Tastatur"
+                },
+                "keyboard": {
+                    "description": "Liste der durch Kommas getrennten Befehlszeilen zum Erstellen einer benutzerdefinierten Tastatur.",
+                    "name": "Tastatur"
+                },
+                "message_tag": {
+                    "description": "Tag f\u00fcr gesendete Nachricht.",
+                    "name": "Nachrichten-Tag"
+                },
+                "message_thread_id": {
+                    "description": "Eindeutige Kennung f\u00fcr den Ziel-Nachrichtenthread (Thema) des Forums; nur f\u00fcr Forum-Supergruppen.",
+                    "name": "Nachrichten-Thread-ID"
+                },
+                "password": {
+                    "description": "Passwort (oder Bearer-Token) f\u00fcr eine URL, die eine Authentifizierung erfordert.",
+                    "name": "Passwort"
+                },
+                "reply_to_message_id": {
+                    "description": "Die Nachricht als Antwort auf eine vorherige Nachricht markieren.",
+                    "name": "Antwort-auf Nachrichten-ID"
+                },
+                "sticker_id": {
+                    "description": "ID eines Stickers, der auf Telegram-Servern vorhanden ist.",
+                    "name": "Sticker-ID"
+                },
+                "url": {
+                    "description": "Remote-Pfad zu einem statischen .webp- oder animierten .tgs-Sticker.",
+                    "name": "URL"
+                },
+                "username": {
+                    "description": "Benutzername f\u00fcr eine URL, die eine 'Basic'- oder 'Digest'-Authentifizierung erfordert.",
+                    "name": "Benutzername"
+                },
+                "verify_ssl": {
+                    "description": "Aktiviert oder deaktiviert die \u00dcberpr\u00fcfung des SSL-Zertifikats. Deaktiviere dies, wenn du die Datei von einer URL herunterladen und das SSL-Zertifikat des Servers nicht validieren m\u00f6chtest.",
+                    "name": "SSL \u00fcberpr\u00fcfen"
+                }
+            },
+            "name": "Sticker versenden",
+            "sections": {
+                "additional_fields": {
+                    "name": "Zus\u00e4tzliche Optionen"
+                },
+                "url_options": {
+                    "name": "URL-Optionen"
+                }
+            }
+        },
+        "send_video": {
+            "description": "Sendet ein Video.",
+            "fields": {
+                "authentication": {
+                    "description": "Definiert das verwendete Authentifizierungsverfahren. W\u00e4hle 'Basic' f\u00fcr HTTP-Basic-Authentifizierung, 'Digest' f\u00fcr HTTP-Digest-Authentifizierung oder 'Bearer-Token' f\u00fcr OAuth 2.0-Bearer-Token-Authentifizierung.",
+                    "name": "Authentifizierungsmethode"
+                },
+                "caption": {
+                    "description": "Der Titel der Medien.\nDie Entit\u00e4ten k\u00f6nnen nicht geparst werden? Formatiere deine Nachricht gem\u00e4\u00df den [Formatierungsoptionen]({formatting_options_url}).",
+                    "name": "Untertitel"
+                },
+                "chat_id": {
+                    "description": "Ein Array vorab autorisierter Chat-IDs, an die die Benachrichtigung gesendet werden soll. Wenn nicht vorhanden, ist die erste zul\u00e4ssige Chat-ID die Standardeinstellung.",
+                    "name": "Chat-ID"
+                },
+                "config_entry_id": {
+                    "description": "Der Konfigurationseintrag, der den Telegram-Bot zum Senden des Videos repr\u00e4sentiert.",
+                    "name": "Konfigurationseintrag-ID"
+                },
+                "disable_notification": {
+                    "description": "Sendet die Nachricht stillschweigend. iOS-Benutzer und Web-Benutzer erhalten keine Benachrichtigung dazu, Android-Benutzer erhalten eine Benachrichtigung ohne Ton.",
+                    "name": "Benachrichtigung deaktivieren"
+                },
+                "entity_id": {
+                    "description": "Benachrichtigungsziele.",
+                    "name": "Benachrichtigungsziel"
+                },
+                "file": {
+                    "description": "Lokaler Pfad zu einem Video.",
+                    "name": "Datei"
+                },
+                "inline_keyboard": {
+                    "description": "Liste der durch Kommas getrennten Befehlszeilen zum Erstellen einer benutzerdefinierten Inline-Tastatur mit Kn\u00f6pfen und zugeh\u00f6rigen R\u00fcckrufdaten.",
+                    "name": "Inline-Tastatur"
+                },
+                "keyboard": {
+                    "description": "Liste der durch Kommas getrennten Befehlszeilen zum Erstellen einer benutzerdefinierten Tastatur.",
+                    "name": "Tastatur"
+                },
+                "message_tag": {
+                    "description": "Tag f\u00fcr gesendete Nachricht.",
+                    "name": "Nachrichten-Tag"
+                },
+                "message_thread_id": {
+                    "description": "Eindeutige Kennung f\u00fcr den Ziel-Nachrichtenthread (Thema) des Forums; nur f\u00fcr Forum-Supergruppen.",
+                    "name": "Nachrichten-Thread-ID"
+                },
+                "parse_mode": {
+                    "description": "Parser f\u00fcr den Nachrichtentext.\nSiehe [Formatierungsoptionen]({formatting_options_url}) f\u00fcr weitere Einzelheiten.",
+                    "name": "Parse-Modus"
+                },
+                "password": {
+                    "description": "Passwort (oder Bearer-Token) f\u00fcr eine URL, die eine Authentifizierung erfordert.",
+                    "name": "Passwort"
+                },
+                "reply_to_message_id": {
+                    "description": "Die Nachricht als Antwort auf eine vorherige Nachricht markieren.",
+                    "name": "Antwort-auf Nachrichten-ID"
+                },
+                "url": {
+                    "description": "Remote-Pfad zu einem Video.",
+                    "name": "URL"
+                },
+                "username": {
+                    "description": "Benutzername f\u00fcr eine URL, die eine 'Basic'- oder 'Digest'-Authentifizierung erfordert.",
+                    "name": "Benutzername"
+                },
+                "verify_ssl": {
+                    "description": "Aktiviert oder deaktiviert die \u00dcberpr\u00fcfung des SSL-Zertifikats. Deaktiviere dies, wenn du die Datei von einer URL herunterladen und das SSL-Zertifikat des Servers nicht validieren m\u00f6chtest.",
+                    "name": "SSL \u00fcberpr\u00fcfen"
+                }
+            },
+            "name": "Video senden",
+            "sections": {
+                "additional_fields": {
+                    "name": "Zus\u00e4tzliche Optionen"
+                },
+                "url_options": {
+                    "name": "URL-Optionen"
+                }
+            }
+        },
+        "send_voice": {
+            "description": "Sendet eine Sprachnachricht.",
+            "fields": {
+                "authentication": {
+                    "description": "Definiert das verwendete Authentifizierungsverfahren. W\u00e4hle 'Basic' f\u00fcr HTTP-Basic-Authentifizierung, 'Digest' f\u00fcr HTTP-Digest-Authentifizierung oder 'Bearer-Token' f\u00fcr OAuth 2.0-Bearer-Token-Authentifizierung.",
+                    "name": "Authentifizierungsmethode"
+                },
+                "caption": {
+                    "description": "Der Titel der Medien.\nDie Entit\u00e4ten k\u00f6nnen nicht geparst werden? Formatiere deine Nachricht gem\u00e4\u00df den [Formatierungsoptionen]({formatting_options_url}).",
+                    "name": "Untertitel"
+                },
+                "chat_id": {
+                    "description": "Ein Array vorab autorisierter Chat-IDs, an die die Benachrichtigung gesendet werden soll. Wenn nicht vorhanden, ist die erste zul\u00e4ssige Chat-ID die Standardeinstellung.",
+                    "name": "Chat-ID"
+                },
+                "config_entry_id": {
+                    "description": "Der Konfigurationseintrag, der den Telegram-Bot zum Senden der Sprachnachricht repr\u00e4sentiert.",
+                    "name": "Konfigurationseintrag-ID"
+                },
+                "disable_notification": {
+                    "description": "Sendet die Nachricht stillschweigend. iOS-Benutzer und Web-Benutzer erhalten keine Benachrichtigung dazu, Android-Benutzer erhalten eine Benachrichtigung ohne Ton.",
+                    "name": "Benachrichtigung deaktivieren"
+                },
+                "entity_id": {
+                    "description": "Benachrichtigungsziele.",
+                    "name": "Benachrichtigungsziel"
+                },
+                "file": {
+                    "description": "Lokaler Pfad zu einer Sprachnachricht.",
+                    "name": "Datei"
+                },
+                "inline_keyboard": {
+                    "description": "Liste der durch Kommas getrennten Befehlszeilen zum Erstellen einer benutzerdefinierten Inline-Tastatur mit Kn\u00f6pfen und zugeh\u00f6rigen R\u00fcckrufdaten.",
+                    "name": "Inline-Tastatur"
+                },
+                "keyboard": {
+                    "description": "Liste der durch Kommas getrennten Befehlszeilen zum Erstellen einer benutzerdefinierten Tastatur.",
+                    "name": "Tastatur"
+                },
+                "message_tag": {
+                    "description": "Tag f\u00fcr gesendete Nachricht.",
+                    "name": "Nachrichten-Tag"
+                },
+                "message_thread_id": {
+                    "description": "Eindeutige Kennung f\u00fcr den Ziel-Nachrichtenthread (Thema) des Forums; nur f\u00fcr Forum-Supergruppen.",
+                    "name": "Nachrichten-Thread-ID"
+                },
+                "password": {
+                    "description": "Passwort (oder Bearer-Token) f\u00fcr eine URL, die eine Authentifizierung erfordert.",
+                    "name": "Passwort"
+                },
+                "reply_to_message_id": {
+                    "description": "Die Nachricht als Antwort auf eine vorherige Nachricht markieren.",
+                    "name": "Antwort-auf Nachrichten-ID"
+                },
+                "url": {
+                    "description": "Remote-Pfad zu einer Sprachnachricht.",
+                    "name": "URL"
+                },
+                "username": {
+                    "description": "Benutzername f\u00fcr eine URL, die eine 'Basic'- oder 'Digest'-Authentifizierung erfordert.",
+                    "name": "Benutzername"
+                },
+                "verify_ssl": {
+                    "description": "Aktiviert oder deaktiviert die \u00dcberpr\u00fcfung des SSL-Zertifikats. Deaktiviere dies, wenn du die Datei von einer URL herunterladen und das SSL-Zertifikat des Servers nicht validieren m\u00f6chtest.",
+                    "name": "SSL \u00fcberpr\u00fcfen"
+                }
+            },
+            "name": "Sprachnachricht senden",
+            "sections": {
+                "additional_fields": {
+                    "name": "Zus\u00e4tzliche Optionen"
+                },
+                "url_options": {
+                    "name": "URL-Optionen"
+                }
+            }
+        },
+        "set_message_reaction": {
+            "description": "Legt die Reaktion des Bots auf eine bestimmte Nachricht fest.",
+            "fields": {
+                "chat_id": {
+                    "description": "ID des Chats, der die Nachricht enth\u00e4lt.",
+                    "name": "Chat-ID"
+                },
+                "config_entry_id": {
+                    "description": "Der Konfigurationseintrag, der den Telegram-Bot zum Einstellen der Nachrichtenreaktion repr\u00e4sentiert.",
+                    "name": "Konfigurationseintrag-ID"
+                },
+                "entity_id": {
+                    "description": "Benachrichtigungsziele.",
+                    "name": "Benachrichtigungsziel"
+                },
+                "is_big": {
+                    "description": "Ob die Animation der Reaktion gro\u00df sein soll.",
+                    "name": "Gro\u00dfe Animation"
+                },
+                "message_id": {
+                    "description": "ID der Nachricht, auf die reagiert werden soll.",
+                    "name": "Nachrichten-ID"
+                },
+                "reaction": {
+                    "description": "Die zu verwendende Emoji-Reaktion.",
+                    "name": "Reaktion"
+                }
+            },
+            "name": "Nachrichtenreaktion einstellen",
+            "sections": {
+                "additional_fields": {
+                    "name": "Zus\u00e4tzliche Optionen"
+                }
+            }
+        }
+    }
+}

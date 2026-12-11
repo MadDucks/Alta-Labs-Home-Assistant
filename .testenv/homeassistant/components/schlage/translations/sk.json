@@ -1,0 +1,121 @@
+{
+    "common": {
+        "data_description_password": "Heslo k v\u00e1\u0161mu \u00fa\u010dtu Schlage.",
+        "data_description_username": "E-mailov\u00e1 adresa v\u00e1\u0161ho \u00fa\u010dtu Schlage."
+    },
+    "config": {
+        "abort": {
+            "already_configured": "Zariadenie u\u017e je nakonfigurovan\u00e9",
+            "wrong_account": "Zadan\u00e9 poverenia pou\u017e\u00edvate\u013ea sa nezhoduj\u00fa s t\u00fdmto \u00fa\u010dtom Schlage."
+        },
+        "error": {
+            "invalid_auth": "Neplatn\u00e9 overenie",
+            "unknown": "Neo\u010dak\u00e1van\u00e1 chyba"
+        },
+        "step": {
+            "reauth_confirm": {
+                "data": {
+                    "password": "Heslo"
+                },
+                "data_description": {
+                    "password": "Heslo k v\u00e1\u0161mu \u00fa\u010dtu Schlage."
+                },
+                "description": "Integr\u00e1cia Schlage mus\u00ed znova overi\u0165 v\u00e1\u0161 \u00fa\u010det",
+                "title": "Vypr\u0161ala platnos\u0165 overenia pre {name}"
+            },
+            "user": {
+                "data": {
+                    "password": "Heslo",
+                    "username": "Pou\u017e\u00edvate\u013esk\u00e9 meno"
+                },
+                "data_description": {
+                    "password": "Heslo k v\u00e1\u0161mu \u00fa\u010dtu Schlage.",
+                    "username": "E-mailov\u00e1 adresa v\u00e1\u0161ho \u00fa\u010dtu Schlage."
+                }
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "keypad_disabled": {
+                "name": "Kl\u00e1vesnica je vypnut\u00e1"
+            }
+        },
+        "select": {
+            "auto_lock_time": {
+                "name": "\u010cas automatick\u00e9ho uzamknutia",
+                "state": {
+                    "0": "Zak\u00e1zan\u00e9",
+                    "120": "2 min\u00faty",
+                    "15": "15 sek\u00fand",
+                    "240": "4 min\u00faty",
+                    "30": "30 sek\u00fand",
+                    "300": "5 min\u00fat",
+                    "360": "6 min\u00fat",
+                    "5": "5 sek\u00fand",
+                    "60": "1 min\u00fata",
+                    "600": "10 min\u00fat"
+                }
+            }
+        },
+        "switch": {
+            "beeper": {
+                "name": "P\u00edpnutie pri stla\u010den\u00ed tla\u010didla"
+            },
+            "lock_and_leave": {
+                "name": "Uzamykanie 1-dotykom"
+            }
+        }
+    },
+    "exceptions": {
+        "schlage_add_code_failed": {
+            "message": "Nepodarilo sa prida\u0165 PIN k\u00f3d k z\u00e1mku."
+        },
+        "schlage_code_exists": {
+            "message": "PIN k\u00f3d s touto hodnotou u\u017e na z\u00e1mke existuje."
+        },
+        "schlage_delete_code_failed": {
+            "message": "Nepodarilo sa vymaza\u0165 PIN k\u00f3d zo z\u00e1mky."
+        },
+        "schlage_name_exists": {
+            "message": "PIN k\u00f3d s n\u00e1zvom \"{name}\" u\u017e na z\u00e1mke existuje."
+        },
+        "schlage_refresh_failed": {
+            "message": "Nepodarilo sa obnovi\u0165 \u00fadaje Schlage."
+        }
+    },
+    "services": {
+        "add_code": {
+            "description": "Prid\u00e1 PIN k\u00f3d k z\u00e1mku.",
+            "fields": {
+                "code": {
+                    "description": "PIN k\u00f3d, ktor\u00fd sa m\u00e1 prida\u0165. Mus\u00ed by\u0165 jedine\u010dn\u00fd pre z\u00e1mok a ma\u0165 d\u013a\u017eku 4 a\u017e 8 \u010d\u00edslic.",
+                    "name": "PIN k\u00f3d"
+                },
+                "name": {
+                    "description": "N\u00e1zov pre PIN k\u00f3d. Mus\u00ed by\u0165 jedine\u010dn\u00fd pre dan\u00fd z\u00e1mok bez rozli\u0161ovania ve\u013ek\u00fdch a mal\u00fdch p\u00edsmen.",
+                    "name": "N\u00e1zov PIN"
+                },
+                "notify_on_use": {
+                    "description": "\u010ci sa m\u00e1 pri pou\u017eit\u00ed tohto k\u00f3du PIN odosla\u0165 p\u00f4vodn\u00e9 ozn\u00e1menie Schlage.",
+                    "name": "Upozornenie pri pou\u017eit\u00ed k\u00f3du PIN"
+                }
+            },
+            "name": "Prida\u0165 PIN k\u00f3d"
+        },
+        "delete_code": {
+            "description": "Vyma\u017ee PIN k\u00f3d zo z\u00e1mku.",
+            "fields": {
+                "name": {
+                    "description": "N\u00e1zov PIN k\u00f3du, ktor\u00fd sa m\u00e1 vymaza\u0165.",
+                    "name": "N\u00e1zov PIN"
+                }
+            },
+            "name": "Odstr\u00e1ni\u0165 PIN k\u00f3d"
+        },
+        "get_codes": {
+            "description": "Z\u00edska v\u0161etky PIN k\u00f3dy zo z\u00e1mky.",
+            "name": "Z\u00edskanie k\u00f3dov PIN"
+        }
+    }
+}

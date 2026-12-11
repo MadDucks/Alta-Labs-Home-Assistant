@@ -1,0 +1,250 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Ure\u0111aj je ve\u0107 pode\u0161en"
+        },
+        "error": {
+            "cannot_connect": "Povezivanje nije uspelo",
+            "invalid_auth": "Neva\u017ee\u0107i podaci za prijavu",
+            "transmission_version": "Minimalna zahtevana verzija je 4.0.0. Molimo vas da a\u017eurirate Transmission i poku\u0161ate ponovo."
+        },
+        "step": {
+            "reauth_confirm": {
+                "data": {
+                    "password": "Lozinka"
+                },
+                "data_description": {
+                    "password": "Lozinka za prijavu na Transmission instancu, ako je postavljena."
+                },
+                "description": "Lozinka za korisnika {username} nije ispravna.",
+                "title": "Prijava je istekla za {name}"
+            },
+            "user": {
+                "data": {
+                    "host": "Adresa hosta",
+                    "password": "Lozinka",
+                    "path": "Putanja",
+                    "port": "Port",
+                    "ssl": "Koristi SSL potvrdu",
+                    "username": "Korisni\u010dko ime"
+                },
+                "data_description": {
+                    "host": "Naziv hosta ili IP adresa Transmission instance.",
+                    "password": "Lozinka za prijavu na Transmission instancu, ako je postavljena.",
+                    "path": "Odredi\u0161na putanja RPC zahteva, na primer \u201e/transmission/rpc\u201c.",
+                    "port": "Broj porta instance prenosa.",
+                    "ssl": "Pove\u017eite se na Transmission RPC interfejs koriste\u0107i HTTPS.",
+                    "username": "Korisni\u010dko ime za autentifikaciju sa instancom Transmission, ako je pode\u0161eno."
+                },
+                "title": "Pode\u0161avanje Transmission klijenta"
+            }
+        }
+    },
+    "entity": {
+        "event": {
+            "torrent": {
+                "name": "Torent",
+                "state_attributes": {
+                    "event_type": {
+                        "state": {
+                            "downloaded": "Preuzeto",
+                            "removed": "Uklonjeno",
+                            "started": "Pokrenuto"
+                        }
+                    }
+                }
+            }
+        },
+        "sensor": {
+            "active_torrents": {
+                "name": "Aktivni torenti",
+                "unit_of_measurement": "torenti"
+            },
+            "completed_torrents": {
+                "name": "Zavr\u0161eni torenti",
+                "unit_of_measurement": "torenti"
+            },
+            "download_dir_free_space": {
+                "name": "Slobodan prostor na disku"
+            },
+            "download_speed": {
+                "name": "Brzina preuzimanja"
+            },
+            "paused_torrents": {
+                "name": "Pauzirani torenti",
+                "unit_of_measurement": "torenti"
+            },
+            "session_download": {
+                "name": "Preuzimanje u sesiji"
+            },
+            "session_ratio": {
+                "name": "Odnos u sesiji"
+            },
+            "session_upload": {
+                "name": "Slanje u sesiji"
+            },
+            "started_torrents": {
+                "name": "Pokrenuti torenti",
+                "unit_of_measurement": "torenti"
+            },
+            "total_download": {
+                "name": "Ukupno preuzeto"
+            },
+            "total_ratio": {
+                "name": "Ukupan odnos"
+            },
+            "total_torrents": {
+                "name": "Ukupno torenti",
+                "unit_of_measurement": "torenti"
+            },
+            "total_upload": {
+                "name": "Ukupno poslato"
+            },
+            "transmission_status": {
+                "name": "Status",
+                "state": {
+                    "downloading": "Preuzimanje",
+                    "idle": "Mirovanje",
+                    "seeding": "Deljenje",
+                    "up_down": "Gore/Dole"
+                }
+            },
+            "upload_speed": {
+                "name": "Brzina slanja"
+            }
+        },
+        "switch": {
+            "on_off": {
+                "name": "Prekida\u010d"
+            },
+            "turtle_mode": {
+                "name": "Re\u017eim kornja\u010de"
+            }
+        }
+    },
+    "exceptions": {
+        "could_not_add_torrent": {
+            "message": "Nije mogu\u0107e dodati torent: nepodr\u017ean tip ili nema dozvole."
+        },
+        "version_error": {
+            "message": "Koristite verziju {transmission_version} aplikacije Transmission. Minimalna zahtevana verzija je {min_version}. Molimo vas da a\u017eurirate Transmission, a zatim ponovo pokrenete Home Assistant."
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "limit": "Ograni\u010denje",
+                    "order": "Redosled"
+                },
+                "data_description": {
+                    "limit": "Maksimalan broj torrenta koji se prikazuje u atributima informacija o torrentu.",
+                    "order": "Redosled kojim su torentovi navedeni u atributima informacija o torentima."
+                }
+            }
+        }
+    },
+    "selector": {
+        "order": {
+            "options": {
+                "best_ratio_first": "Prvo najbolji odnos",
+                "newest_first": "Prvo najnovije",
+                "oldest_first": "Prvo najstarije",
+                "worst_ratio_first": "Prvo najlo\u0161iji odnos"
+            }
+        },
+        "torrent_filter": {
+            "options": {
+                "active": "Aktivan",
+                "all": "Sve",
+                "completed": "Zavr\u0161eno",
+                "paused": "Pauzirano",
+                "started": "Pokrenuto"
+            }
+        }
+    },
+    "services": {
+        "add_torrent": {
+            "description": "Dodaje novi torent za preuzimanje (URL, magnet link ili Base64 kodirano).",
+            "fields": {
+                "download_path": {
+                    "description": "Opciona putanja za odre\u0111ivanje mesta gde \u0107e se torrent preuzeti. Ako nije navedena, koristi se podrazumevana fascikla za preuzimanja.",
+                    "name": "Putanja za preuzimanje"
+                },
+                "entry_id": {
+                    "description": "ID konfiguracionog unosa koji \u0107e se koristiti.",
+                    "name": "Unos u Transmission"
+                },
+                "labels": {
+                    "description": "Opcioni spisak oznaka, razdvojenih zarezom, za dodelu torentu.",
+                    "name": "Oznake"
+                },
+                "torrent": {
+                    "description": "URL, magnet link ili Base64 kodirana datoteka.",
+                    "name": "Torent"
+                }
+            },
+            "name": "Dodajte torent"
+        },
+        "get_torrents": {
+            "description": "Dobij listu trenutnih torenata",
+            "fields": {
+                "entry_id": {
+                    "description": "ID konfiguracionog unosa koji \u0107e se koristiti.",
+                    "name": "Unos u Transmission"
+                },
+                "torrent_filter": {
+                    "description": "Izaberite koje torente \u017eelite da prika\u017eete, na primer Sve ili Aktivne.",
+                    "name": "Filter torenata"
+                }
+            },
+            "name": "Preuzmi torente"
+        },
+        "remove_torrent": {
+            "description": "Uklanja torent.",
+            "fields": {
+                "delete_data": {
+                    "description": "Obri\u0161i torrent podatke.",
+                    "name": "Obri\u0161i podatke"
+                },
+                "entry_id": {
+                    "description": "ID konfiguracionog unosa koji \u0107e se koristiti.",
+                    "name": "Unos u Transmission"
+                },
+                "id": {
+                    "description": "ID torenta.",
+                    "name": "ID"
+                }
+            },
+            "name": "Ukloni torent"
+        },
+        "start_torrent": {
+            "description": "Pokre\u0107e torent.",
+            "fields": {
+                "entry_id": {
+                    "description": "ID konfiguracionog unosa koji \u0107e se koristiti.",
+                    "name": "Unos u Transmission"
+                },
+                "id": {
+                    "description": "ID torenta.",
+                    "name": "ID"
+                }
+            },
+            "name": "Pokreni torent"
+        },
+        "stop_torrent": {
+            "description": "Zaustavlja torent.",
+            "fields": {
+                "entry_id": {
+                    "description": "ID konfiguracionog unosa koji \u0107e se koristiti.",
+                    "name": "Unos u Transmission"
+                },
+                "id": {
+                    "description": "ID torenta.",
+                    "name": "ID"
+                }
+            },
+            "name": "Zaustavi torent"
+        }
+    }
+}

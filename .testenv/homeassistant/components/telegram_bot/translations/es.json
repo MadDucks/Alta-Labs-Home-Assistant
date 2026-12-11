@@ -1,0 +1,1411 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "El servicio ya est\u00e1 configurado"
+        },
+        "error": {
+            "bot_logout_failed": "No se pudo cerrar sesi\u00f3n del bot de Telegram. Por favor, int\u00e9ntalo de nuevo m\u00e1s tarde.",
+            "invalid_api_key": "Clave API no v\u00e1lida",
+            "invalid_proxy_url": "{proxy_url_error}",
+            "invalid_trusted_networks": "Red de confianza no v\u00e1lida: {error_message}",
+            "invalid_url": "La URL debe comenzar con https",
+            "no_url_available": "Se requiere una URL ya que no has configurado una URL externa en Home Assistant",
+            "telegram_error": "Error de Telegram: {error_message}"
+        },
+        "step": {
+            "reauth_confirm": {
+                "data": {
+                    "api_key": "Clave API"
+                },
+                "data_description": {
+                    "api_key": "El token API de tu bot."
+                },
+                "title": "Volver a autenticar el bot de Telegram"
+            },
+            "reconfigure": {
+                "data": {
+                    "platform": "Plataforma"
+                },
+                "data_description": {
+                    "platform": "Implementaci\u00f3n de bots de Telegram"
+                },
+                "description": "Volver a configurar el bot de Telegram",
+                "sections": {
+                    "additional_settings": {
+                        "data": {
+                            "api_endpoint": "API endpoint",
+                            "proxy_url": "URL del proxy"
+                        },
+                        "data_description": {
+                            "api_endpoint": "Endpoint del servidor de la API de bots de Telegram. \nEl bot se **bloquear\u00e1 durante 10 minutos** si vuelves al valor predeterminado. \nValor predeterminado: `{default_api_endpoint}`.",
+                            "proxy_url": "URL de proxy si se trabaja detr\u00e1s de uno, incluyendo opcionalmente nombre de usuario y contrase\u00f1a. \n({socks_url})"
+                        },
+                        "name": "Configuraci\u00f3n adicional"
+                    }
+                },
+                "title": "Configuraci\u00f3n del bot de Telegram"
+            },
+            "user": {
+                "data": {
+                    "api_key": "Token API",
+                    "platform": "Plataforma"
+                },
+                "data_description": {
+                    "api_key": "El token API de tu bot.",
+                    "platform": "Implementaci\u00f3n de bots de Telegram"
+                },
+                "description": "Para crear un bot de Telegram, sigue estos pasos: \n \n1. Abre Telegram e inicia un chat con [{botfather_username}]({botfather_url}). \n1. Env\u00eda el comando `/newbot`. \n1. Sigue las instrucciones para crear tu bot y obtener tu token API.",
+                "sections": {
+                    "additional_settings": {
+                        "data": {
+                            "api_endpoint": "API endpoint",
+                            "proxy_url": "URL del proxy"
+                        },
+                        "data_description": {
+                            "api_endpoint": "Endpoint del servidor de la API de bots de Telegram. \nEl bot se **bloquear\u00e1 durante 10 minutos** si vuelves al valor predeterminado. \nValor predeterminado: `{default_api_endpoint}`.",
+                            "proxy_url": "URL de proxy si se trabaja detr\u00e1s de uno, incluyendo opcionalmente nombre de usuario y contrase\u00f1a. \n({socks_url})"
+                        },
+                        "name": "Configuraci\u00f3n adicional"
+                    }
+                }
+            },
+            "webhooks": {
+                "data": {
+                    "trusted_networks": "Redes de confianza",
+                    "url": "URL"
+                },
+                "data_description": {
+                    "trusted_networks": "ACL de acceso al servidor de Telegram como lista. \n Predeterminado: 149.154.160.0/20, 91.108.4.0/22",
+                    "url": "Permite sobrescribir la URL externa de la configuraci\u00f3n de Home Assistant para diferentes configuraciones."
+                },
+                "title": "Configuraci\u00f3n de red de webhooks"
+            }
+        }
+    },
+    "config_subentries": {
+        "allowed_chat_ids": {
+            "abort": {
+                "already_configured": "Chat ya configurado",
+                "entry_not_loaded": "{telegram_bot} no est\u00e1 cargado"
+            },
+            "entry_type": "ID de chat permitido",
+            "error": {
+                "chat_not_found": "Chat no encontrado",
+                "telegram_error": "Error de Telegram: {error_message}"
+            },
+            "initiate_flow": {
+                "user": "A\u00f1adir ID de chat permitido"
+            },
+            "step": {
+                "user": {
+                    "data": {
+                        "chat_id": "ID del Chat"
+                    },
+                    "data_description": {
+                        "chat_id": "ID que representa el usuario o grupo de chat al que se pueden enviar mensajes."
+                    },
+                    "description": "Antes de continuar, env\u00eda cualquier mensaje a tu bot: [{bot_username}]({bot_url}). Esto es necesario porque Telegram impide que los bots inicien chats con los usuarios.\n\nA continuaci\u00f3n, sigue estos pasos para obtener tu ID de chat:\n\n1. Abre Telegram e inicia un chat con [{id_bot_username}]({id_bot_url}).\n1. Env\u00eda cualquier mensaje al bot.\n1. Tu ID de chat est\u00e1 en el campo `ID` de la respuesta del bot. \n\nChat m\u00e1s reciente: {most_recent_chat}",
+                    "title": "A\u00f1adir chat"
+                }
+            }
+        }
+    },
+    "entity": {
+        "event": {
+            "update_event": {
+                "name": "Evento de actualizaci\u00f3n",
+                "state_attributes": {
+                    "args": {
+                        "name": "Argumentos de comando recibidos"
+                    },
+                    "chat_id": {
+                        "name": "ID del Chat"
+                    },
+                    "command": {
+                        "name": "Comando recibido"
+                    },
+                    "data": {
+                        "name": "Consulta de devoluci\u00f3n de llamada recibida"
+                    },
+                    "date": {
+                        "name": "Fecha y hora recibida"
+                    },
+                    "event_type": {
+                        "state": {
+                            "telegram_attachment": "Archivo adjunto recibido",
+                            "telegram_callback": "Se recibi\u00f3 una consulta de devoluci\u00f3n de llamada",
+                            "telegram_command": "Comando recibido",
+                            "telegram_sent": "Mensaje enviado",
+                            "telegram_text": "Mensaje de texto recibido"
+                        }
+                    },
+                    "file_id": {
+                        "name": "ID del archivo recibido"
+                    },
+                    "file_mime_type": {
+                        "name": "Tipo MIME del archivo recibido"
+                    },
+                    "file_name": {
+                        "name": "Nombre del archivo recibido"
+                    },
+                    "file_size": {
+                        "name": "Tama\u00f1o del archivo recibido (bytes)"
+                    },
+                    "from_first": {
+                        "name": "Recibido del nombre"
+                    },
+                    "from_last": {
+                        "name": "Recibido del apellido"
+                    },
+                    "id": {
+                        "name": "ID"
+                    },
+                    "message_id": {
+                        "name": "ID del mensaje enviado"
+                    },
+                    "message_tag": {
+                        "name": "Etiqueta de mensaje enviado"
+                    },
+                    "message_thread_id": {
+                        "name": "ID de hilo de mensajes recibidos"
+                    },
+                    "text": {
+                        "name": "Texto/leyenda recibido"
+                    },
+                    "user_id": {
+                        "name": "Recibido del ID de usuario"
+                    }
+                }
+            }
+        }
+    },
+    "exceptions": {
+        "action_failed": {
+            "message": "Acci\u00f3n fallida. {error}"
+        },
+        "allowlist_external_dirs_error": {
+            "message": "La ruta del archivo no se ha configurado en allowlist_external_dirs."
+        },
+        "cannot_connect": {
+            "message": "No se pudo conectar con Telegram."
+        },
+        "entry_not_loaded": {
+            "message": "{telegram_bot} no est\u00e1 cargado"
+        },
+        "failed_to_load_file": {
+            "message": "No se pudo cargar el archivo {file_path}."
+        },
+        "failed_to_load_url": {
+            "message": "No se pudo cargar la URL: {error}"
+        },
+        "invalid_chat_ids": {
+            "message": "IDs de chat no v\u00e1lidos: {chat_ids}. Por favor, configura los ID de chat para {bot_name}."
+        },
+        "invalid_directory_path": {
+            "message": "Ruta de directorio no v\u00e1lida: {directory_path}. La ruta no debe contener `~` ni `..`."
+        },
+        "invalid_file_name": {
+            "message": "Nombre de archivo no v\u00e1lido: {file_name}. El nombre del archivo no debe contener `~`, `..`, `/` ni `\\`."
+        },
+        "invalid_inline_keyboard": {
+            "message": "Valor no v\u00e1lido para el teclado en l\u00ednea. Solo se aceptan cadenas o listas."
+        },
+        "invalid_notify_entity": {
+            "message": "Entidad de notificaci\u00f3n no v\u00e1lida: {entity_id}"
+        },
+        "missing_allowed_chat_ids": {
+            "message": "No se encontraron IDs de chat permitidos. Por favor, a\u00f1ade los IDs de chat permitidos para {bot_name}."
+        },
+        "missing_input": {
+            "message": "{field} es obligatorio."
+        },
+        "missing_notify_entities": {
+            "message": "Por favor, especifica al menos 1 entidad a la que notificar."
+        },
+        "multiple_errors": {
+            "message": "La acci\u00f3n fall\u00f3 con m\u00faltiples errores.\n{errors}"
+        }
+    },
+    "issues": {
+        "deprecated_timeout_parameter": {
+            "fix_flow": {
+                "step": {
+                    "confirm": {
+                        "description": "Actualiza todas las automatizaciones y scripts afectados para eliminar el par\u00e1metro `timeout` y, a continuaci\u00f3n, selecciona **Enviar** para solucionar este problema. \n\nEl par\u00e1metro obsoleto se vio por \u00faltima vez en la acci\u00f3n `{action}` procedente de `{action_origin}`.",
+                        "title": "El par\u00e1metro `timeout` para {integration_title} se va a eliminar"
+                    }
+                }
+            },
+            "title": "El par\u00e1metro `timeout` para {integration_title} se va a eliminar"
+        },
+        "migrate_chat_ids_in_target": {
+            "fix_flow": {
+                "step": {
+                    "confirm": {
+                        "description": "El par\u00e1metro `target` va a quedar obsoleto. Debes actualizar las automatizaciones y los scripts que usen ese par\u00e1metro en las acciones de Telegram bot. Usa `entity_id` para especificar entidades de notificaci\u00f3n de Telegram bot o `chat_id` para sustituir `target`. \n\nPara solucionar este problema, \n1. Ve a `{action_origin}`. \n2. Actualiza la acci\u00f3n `{action}` con uno de los siguientes m\u00e9todos:    - Elimina el par\u00e1metro `target` y a\u00f1ade el nuevo par\u00e1metro `entity_id` para especificar [entidades de notificaci\u00f3n de Telegram bot]({telegram_bot_entities_url}). \n   - Sustituye el par\u00e1metro `target` por `chat_id`. \n3. Selecciona **Enviar** para solucionar este problema. \n\n**Ejemplo de acci\u00f3n antigua:** \n{example_old} \n\n**Ejemplo de acci\u00f3n nueva (usando entidades de notificaci\u00f3n):** \n{example_new_entity_id} \n\n**Ejemplo de acci\u00f3n nueva (sustituyendo `target` por `chat_id`):** {example_new_chat_id}",
+                        "title": "Se va a eliminar el par\u00e1metro `target` de {integration_title}"
+                    }
+                }
+            },
+            "title": "Se va a eliminar el par\u00e1metro `target` de {integration_title}"
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "parse_mode": "Modo de an\u00e1lisis"
+                },
+                "data_description": {
+                    "parse_mode": "Modo de an\u00e1lisis predeterminado para los mensajes si no es expl\u00edcito en los datos del mensaje."
+                },
+                "title": "Configurar el bot de Telegram"
+            }
+        }
+    },
+    "selector": {
+        "authentication": {
+            "options": {
+                "basic": "Basic",
+                "bearer_token": "Bearer token",
+                "digest": "Digest"
+            }
+        },
+        "chat_action": {
+            "options": {
+                "choose_sticker": "Elecci\u00f3n de pegatina",
+                "find_location": "Encontrar la ubicaci\u00f3n",
+                "record_video": "Grabaci\u00f3n de v\u00eddeo",
+                "record_video_note": "Grabaci\u00f3n de una nota de v\u00eddeo",
+                "record_voice": "Grabaci\u00f3n de voz",
+                "typing": "Escribir",
+                "upload_document": "Subiendo documento",
+                "upload_photo": "Subiendo foto",
+                "upload_video": "Subiendo v\u00eddeo",
+                "upload_video_note": "Subiendo nota de v\u00eddeo",
+                "upload_voice": "Subiendo voz"
+            }
+        },
+        "media": {
+            "fields": {
+                "authentication": "Autenticaci\u00f3n",
+                "caption": "Subt\u00edtulo",
+                "file": "Archivo",
+                "media_type": "Tipo de medio",
+                "password": "Contrase\u00f1a",
+                "url": "URL",
+                "username": "Nombre de usuario",
+                "verify_ssl": "Verificar SSL"
+            }
+        },
+        "media_type": {
+            "options": {
+                "animation": "Animaci\u00f3n",
+                "audio": "Audio",
+                "document": "Documento",
+                "photo": "Foto",
+                "video": "V\u00eddeo"
+            }
+        },
+        "parse_mode": {
+            "options": {
+                "html": "HTML",
+                "markdown": "Markdown (heredado)",
+                "markdownv2": "MarkdownV2",
+                "plain_text": "Texto sin formato"
+            }
+        },
+        "platforms": {
+            "options": {
+                "broadcast": "Difusi\u00f3n",
+                "polling": "Sondeo",
+                "webhooks": "Webhooks"
+            }
+        }
+    },
+    "services": {
+        "answer_callback_query": {
+            "description": "Responde a una consulta de devoluci\u00f3n de llamada originada al hacer clic en un bot\u00f3n del teclado en l\u00ednea. La respuesta se mostrar\u00e1 al usuario como una notificaci\u00f3n en la parte superior de la pantalla de chat o como una alerta.",
+            "fields": {
+                "callback_query_id": {
+                    "description": "ID \u00fanico de la respuesta de devoluci\u00f3n de llamada.",
+                    "name": "ID de consulta de devoluci\u00f3n de llamada"
+                },
+                "config_entry_id": {
+                    "description": "La entrada de configuraci\u00f3n que representa el bot de Telegram para responder a la consulta de devoluci\u00f3n de llamada.",
+                    "name": "ID de entrada de configuraci\u00f3n"
+                },
+                "message": {
+                    "description": "Cuerpo del mensaje de texto sin formato de la notificaci\u00f3n.",
+                    "name": "Mensaje"
+                },
+                "show_alert": {
+                    "description": "Mostrar una notificaci\u00f3n permanente.",
+                    "name": "Mostrar alerta"
+                }
+            },
+            "name": "Responder a la consulta de devoluci\u00f3n de llamada"
+        },
+        "delete_message": {
+            "description": "Borra un mensaje enviado anteriormente.",
+            "fields": {
+                "chat_id": {
+                    "description": "ID del chat donde eliminar el mensaje.",
+                    "name": "ID del Chat"
+                },
+                "config_entry_id": {
+                    "description": "La entrada de configuraci\u00f3n que representa el bot de Telegram para eliminar el mensaje.",
+                    "name": "ID de entrada de configuraci\u00f3n"
+                },
+                "entity_id": {
+                    "description": "Objetivos de notificaci\u00f3n.",
+                    "name": "Notificar al objetivo"
+                },
+                "message_id": {
+                    "description": "ID del mensaje a eliminar.",
+                    "name": "ID del mensaje"
+                }
+            },
+            "name": "Borrar mensaje",
+            "sections": {
+                "additional_fields": {
+                    "name": "Opciones adicionales"
+                }
+            }
+        },
+        "download_file": {
+            "description": "Descarga el archivo en una ruta local.",
+            "fields": {
+                "config_entry_id": {
+                    "description": "La entrada de configuraci\u00f3n que representa el bot de Telegram para obtener el archivo.",
+                    "name": "ID de entrada de configuraci\u00f3n"
+                },
+                "directory_path": {
+                    "description": "Ruta del directorio local donde guardar el archivo. El valor predeterminado es el directorio 'telegram_bot' dentro del directorio de configuraci\u00f3n de Home Assistant.",
+                    "example": "/config/telegram_bot",
+                    "name": "Ruta del directorio"
+                },
+                "file_id": {
+                    "description": "ID del archivo a obtener.",
+                    "name": "ID de archivo"
+                },
+                "file_name": {
+                    "description": "Nombre con el que se guardar\u00e1 el archivo. Si no se indica, se utilizar\u00e1 el nombre del archivo original.",
+                    "name": "Nombre de archivo"
+                }
+            },
+            "name": "Descargar archivo"
+        },
+        "edit_caption": {
+            "description": "Edita el t\u00edtulo de un mensaje enviado anteriormente.",
+            "fields": {
+                "caption": {
+                    "description": "Cuerpo del mensaje de la notificaci\u00f3n.",
+                    "name": "Subt\u00edtulo"
+                },
+                "chat_id": {
+                    "description": "ID del chat donde editar el t\u00edtulo.",
+                    "name": "ID del Chat"
+                },
+                "config_entry_id": {
+                    "description": "La entrada de configuraci\u00f3n que representa el bot de Telegram para editar el t\u00edtulo.",
+                    "name": "ID de entrada de configuraci\u00f3n"
+                },
+                "entity_id": {
+                    "description": "Objetivos de notificaci\u00f3n.",
+                    "name": "Notificar al objetivo"
+                },
+                "inline_keyboard": {
+                    "description": "Lista de filas de comandos, separados por comas, para crear un teclado en l\u00ednea personalizado con botones con datos de devoluci\u00f3n de llamada asociados.",
+                    "name": "Teclado en l\u00ednea"
+                },
+                "message_id": {
+                    "description": "ID del mensaje a editar.",
+                    "name": "ID del mensaje"
+                }
+            },
+            "name": "Editar subt\u00edtulo",
+            "sections": {
+                "additional_fields": {
+                    "name": "Opciones adicionales"
+                }
+            }
+        },
+        "edit_message": {
+            "description": "Edita un mensaje enviado previamente.",
+            "fields": {
+                "chat_id": {
+                    "description": "ID del chat donde editar el mensaje.",
+                    "name": "ID del Chat"
+                },
+                "config_entry_id": {
+                    "description": "La entrada de configuraci\u00f3n que representa el bot de Telegram para editar el mensaje.",
+                    "name": "ID de entrada de configuraci\u00f3n"
+                },
+                "disable_web_page_preview": {
+                    "description": "Deshabilita las vistas previas de enlaces para enlaces en el mensaje.",
+                    "name": "Deshabilitar la vista previa de la p\u00e1gina web"
+                },
+                "entity_id": {
+                    "description": "Objetivos de notificaci\u00f3n.",
+                    "name": "Notificar al objetivo"
+                },
+                "inline_keyboard": {
+                    "description": "Lista de filas de comandos, separados por comas, para crear un teclado en l\u00ednea personalizado con botones con datos de devoluci\u00f3n de llamada asociados.",
+                    "name": "Teclado en l\u00ednea"
+                },
+                "message": {
+                    "description": "Cuerpo del mensaje de la notificaci\u00f3n.",
+                    "name": "Mensaje"
+                },
+                "message_id": {
+                    "description": "ID del mensaje a editar.",
+                    "name": "ID del mensaje"
+                },
+                "parse_mode": {
+                    "description": "Analizador del texto del mensaje. \nConsulta las [opciones de formato]({formatting_options_url}) para m\u00e1s detalles.",
+                    "name": "Modo de an\u00e1lisis"
+                },
+                "title": {
+                    "description": "T\u00edtulo opcional para tu notificaci\u00f3n. Se compondr\u00e1 como '%t\u00edtulo\n %mensaje'.",
+                    "name": "T\u00edtulo"
+                }
+            },
+            "name": "Editar mensaje",
+            "sections": {
+                "additional_fields": {
+                    "name": "Opciones adicionales"
+                }
+            }
+        },
+        "edit_message_media": {
+            "description": "Edita el contenido multimedia de un mensaje enviado previamente.",
+            "fields": {
+                "authentication": {
+                    "description": "Define el m\u00e9todo de autenticaci\u00f3n que se usar\u00e1. Establ\u00e9celo en 'Basic' para la autenticaci\u00f3n HTTP Basic, 'Digest'\" para la autenticaci\u00f3n de HTTP Digest o 'Bearer token' para la autenticaci\u00f3n bearer token de OAuth 2.0.",
+                    "name": "M\u00e9todo de autentificaci\u00f3n"
+                },
+                "caption": {
+                    "description": "El t\u00edtulo del medio. \n\u00bfNo se pueden analizar las entidades? Formatea tu mensaje seg\u00fan las [opciones de formato]({formatting_options_url}).",
+                    "name": "Subt\u00edtulo"
+                },
+                "chat_id": {
+                    "description": "ID del chat donde editar el mensaje.",
+                    "name": "ID del Chat"
+                },
+                "config_entry_id": {
+                    "description": "La entrada de configuraci\u00f3n que representa el bot de Telegram para editar el contenido multimedia del mensaje.",
+                    "name": "ID de entrada de configuraci\u00f3n"
+                },
+                "entity_id": {
+                    "description": "Objetivos de notificaci\u00f3n.",
+                    "name": "Notificar al objetivo"
+                },
+                "file": {
+                    "description": "Ruta local hacia los medios.",
+                    "name": "Archivo"
+                },
+                "inline_keyboard": {
+                    "description": "Lista de filas de comandos, separados por comas, para crear un teclado en l\u00ednea personalizado con botones con datos de devoluci\u00f3n de llamada asociados.",
+                    "name": "Teclado en l\u00ednea"
+                },
+                "media_type": {
+                    "description": "Tipo para los nuevos medios.",
+                    "name": "Tipo de medio"
+                },
+                "message_id": {
+                    "description": "ID del mensaje a editar.",
+                    "name": "ID del mensaje"
+                },
+                "password": {
+                    "description": "Contrase\u00f1a (o bearer token) para una URL que requiere autenticaci\u00f3n.",
+                    "name": "Contrase\u00f1a"
+                },
+                "url": {
+                    "description": "Ruta remota a los medios.",
+                    "name": "URL"
+                },
+                "username": {
+                    "description": "Nombre de usuario para una URL que requiere autenticaci\u00f3n 'Basic' o 'Digest'.",
+                    "name": "Nombre de usuario"
+                },
+                "verify_ssl": {
+                    "description": "Habilita o deshabilita la verificaci\u00f3n del certificado SSL. Deshabil\u00edtala si est\u00e1s descargando el archivo desde una URL y no quieres validar el certificado SSL del servidor.",
+                    "name": "Verificar SSL"
+                }
+            },
+            "name": "Editar medios del mensaje",
+            "sections": {
+                "additional_fields": {
+                    "name": "Opciones adicionales"
+                },
+                "url_options": {
+                    "name": "Opciones de URL"
+                }
+            }
+        },
+        "edit_replymarkup": {
+            "description": "Edita el teclado en l\u00ednea de un mensaje enviado previamente.",
+            "fields": {
+                "chat_id": {
+                    "description": "ID del chat donde editar el marcado de respuesta.",
+                    "name": "ID del Chat"
+                },
+                "config_entry_id": {
+                    "description": "La entrada de configuraci\u00f3n que representa el bot de Telegram para editar el marcado de respuesta.",
+                    "name": "ID de entrada de configuraci\u00f3n"
+                },
+                "entity_id": {
+                    "description": "Objetivos de notificaci\u00f3n.",
+                    "name": "Notificar al objetivo"
+                },
+                "inline_keyboard": {
+                    "description": "Lista de filas de comandos, separados por comas, para crear un teclado en l\u00ednea personalizado con botones con datos de devoluci\u00f3n de llamada asociados.",
+                    "name": "Teclado en l\u00ednea"
+                },
+                "message_id": {
+                    "description": "ID del mensaje a editar.",
+                    "name": "ID del mensaje"
+                }
+            },
+            "name": "Editar marca de respuesta",
+            "sections": {
+                "additional_fields": {
+                    "name": "Opciones adicionales"
+                }
+            }
+        },
+        "leave_chat": {
+            "description": "Elimina el bot del chat.",
+            "fields": {
+                "chat_id": {
+                    "description": "ID de chat del grupo del que se debe eliminar el bot.",
+                    "name": "ID del Chat"
+                },
+                "config_entry_id": {
+                    "description": "La entrada de configuraci\u00f3n que representa el bot de Telegram para abandonar el chat.",
+                    "name": "ID de entrada de configuraci\u00f3n"
+                },
+                "entity_id": {
+                    "description": "Objetivos de notificaci\u00f3n.",
+                    "name": "Notificar al objetivo"
+                }
+            },
+            "name": "Salir del chat",
+            "sections": {
+                "additional_fields": {
+                    "name": "Opciones adicionales"
+                }
+            }
+        },
+        "send_animation": {
+            "description": "Env\u00eda una animaci\u00f3n.",
+            "fields": {
+                "authentication": {
+                    "description": "Define el m\u00e9todo de autenticaci\u00f3n que se usar\u00e1. Establ\u00e9celo en 'Basic' para la autenticaci\u00f3n HTTP Basic, 'Digest'\" para la autenticaci\u00f3n de HTTP Digest o 'Bearer token' para la autenticaci\u00f3n bearer token de OAuth 2.0.",
+                    "name": "M\u00e9todo de autentificaci\u00f3n"
+                },
+                "caption": {
+                    "description": "El t\u00edtulo del medio. \n\u00bfNo se pueden analizar las entidades? Formatea tu mensaje seg\u00fan las [opciones de formato]({formatting_options_url}).",
+                    "name": "Subt\u00edtulo"
+                },
+                "chat_id": {
+                    "description": "Una serie de ID de chat preautorizados a los que enviar la notificaci\u00f3n. Si no est\u00e1 presente, el primer ID de chat permitido es el predeterminado.",
+                    "name": "ID del Chat"
+                },
+                "config_entry_id": {
+                    "description": "La entrada de configuraci\u00f3n que representa el bot de Telegram para enviar la animaci\u00f3n.",
+                    "name": "ID de entrada de configuraci\u00f3n"
+                },
+                "disable_notification": {
+                    "description": "Env\u00eda el mensaje en silencio. Los usuarios de iOS y los usuarios Web no recibir\u00e1n una notificaci\u00f3n, los usuarios de Android recibir\u00e1n una notificaci\u00f3n sin sonido.",
+                    "name": "Deshabilitar notificaci\u00f3n"
+                },
+                "entity_id": {
+                    "description": "Objetivos de notificaci\u00f3n.",
+                    "name": "Notificar al objetivo"
+                },
+                "file": {
+                    "description": "Ruta local a un video GIF o H.264/MPEG-4 AVC sin sonido.",
+                    "name": "Archivo"
+                },
+                "inline_keyboard": {
+                    "description": "Lista de filas de comandos, separados por comas, para crear un teclado en l\u00ednea personalizado con botones con datos de devoluci\u00f3n de llamada asociados.",
+                    "name": "Teclado en l\u00ednea"
+                },
+                "keyboard": {
+                    "description": "Lista de filas de comandos, separados por comas, para hacer un teclado personalizado.",
+                    "name": "Teclado"
+                },
+                "message_tag": {
+                    "description": "Etiqueta para el mensaje enviado.",
+                    "name": "Etiqueta de mensaje"
+                },
+                "message_thread_id": {
+                    "description": "Identificador \u00fanico para el hilo del mensaje de destino (tema) del foro; S\u00f3lo para supergrupos de foros.",
+                    "name": "ID del hilo del mensaje"
+                },
+                "parse_mode": {
+                    "description": "Analizador del texto del mensaje. \nConsulta las [opciones de formato]({formatting_options_url}) para m\u00e1s detalles.",
+                    "name": "Modo de an\u00e1lisis"
+                },
+                "password": {
+                    "description": "Contrase\u00f1a (o bearer token) para una URL que requiere autenticaci\u00f3n.",
+                    "name": "Contrase\u00f1a"
+                },
+                "reply_to_message_id": {
+                    "description": "Marca el mensaje como respuesta a un mensaje anterior.",
+                    "name": "Responder al ID del mensaje"
+                },
+                "url": {
+                    "description": "Ruta remota a un video GIF o H.264/MPEG-4 AVC sin sonido.",
+                    "name": "URL"
+                },
+                "username": {
+                    "description": "Nombre de usuario para una URL que requiere autenticaci\u00f3n 'Basic' o 'Digest'.",
+                    "name": "Nombre de usuario"
+                },
+                "verify_ssl": {
+                    "description": "Habilita o deshabilita la verificaci\u00f3n del certificado SSL. Deshabil\u00edtala si est\u00e1s descargando el archivo desde una URL y no quieres validar el certificado SSL del servidor.",
+                    "name": "Verificar SSL"
+                }
+            },
+            "name": "Enviar animaci\u00f3n",
+            "sections": {
+                "additional_fields": {
+                    "name": "Opciones adicionales"
+                },
+                "url_options": {
+                    "name": "Opciones de URL"
+                }
+            }
+        },
+        "send_chat_action": {
+            "description": "Env\u00eda una acci\u00f3n de chat.",
+            "fields": {
+                "chat_action": {
+                    "description": "Acci\u00f3n de chat a enviar.",
+                    "name": "Acci\u00f3n de chat"
+                },
+                "chat_id": {
+                    "description": "Una serie de ID de chat preautorizados a los que enviar la notificaci\u00f3n. Si no est\u00e1 presente, el primer ID de chat permitido es el predeterminado.",
+                    "name": "ID del Chat"
+                },
+                "config_entry_id": {
+                    "description": "La entrada de configuraci\u00f3n que representa el bot de Telegram para enviar la acci\u00f3n de chat.",
+                    "name": "ID de entrada de configuraci\u00f3n"
+                },
+                "entity_id": {
+                    "description": "Objetivos de notificaci\u00f3n.",
+                    "name": "Notificar al objetivo"
+                },
+                "message_thread_id": {
+                    "description": "Identificador \u00fanico para el hilo del mensaje de destino (tema) del foro; S\u00f3lo para supergrupos de foros.",
+                    "name": "ID del hilo del mensaje"
+                }
+            },
+            "name": "Enviar acci\u00f3n de chat",
+            "sections": {
+                "additional_fields": {
+                    "name": "Opciones adicionales"
+                }
+            }
+        },
+        "send_document": {
+            "description": "Env\u00eda un documento.",
+            "fields": {
+                "authentication": {
+                    "description": "Define el m\u00e9todo de autenticaci\u00f3n que se usar\u00e1. Establ\u00e9celo en 'Basic' para la autenticaci\u00f3n HTTP Basic, 'Digest'\" para la autenticaci\u00f3n de HTTP Digest o 'Bearer token' para la autenticaci\u00f3n bearer token de OAuth 2.0.",
+                    "name": "M\u00e9todo de autentificaci\u00f3n"
+                },
+                "caption": {
+                    "description": "El t\u00edtulo del medio. \n\u00bfNo se pueden analizar las entidades? Formatea tu mensaje seg\u00fan las [opciones de formato]({formatting_options_url}).",
+                    "name": "Subt\u00edtulo"
+                },
+                "chat_id": {
+                    "description": "Una serie de ID de chat preautorizados a los que enviar la notificaci\u00f3n. Si no est\u00e1 presente, el primer ID de chat permitido es el predeterminado.",
+                    "name": "ID del Chat"
+                },
+                "config_entry_id": {
+                    "description": "La entrada de configuraci\u00f3n que representa el bot de Telegram para enviar el documento.",
+                    "name": "ID de entrada de configuraci\u00f3n"
+                },
+                "disable_notification": {
+                    "description": "Env\u00eda el mensaje en silencio. Los usuarios de iOS y los usuarios Web no recibir\u00e1n una notificaci\u00f3n, los usuarios de Android recibir\u00e1n una notificaci\u00f3n sin sonido.",
+                    "name": "Deshabilitar notificaci\u00f3n"
+                },
+                "entity_id": {
+                    "description": "Objetivos de notificaci\u00f3n.",
+                    "name": "Notificar al objetivo"
+                },
+                "file": {
+                    "description": "Ruta local a un documento.",
+                    "name": "Archivo"
+                },
+                "inline_keyboard": {
+                    "description": "Lista de filas de comandos, separados por comas, para crear un teclado en l\u00ednea personalizado con botones con datos de devoluci\u00f3n de llamada asociados.",
+                    "name": "Teclado en l\u00ednea"
+                },
+                "keyboard": {
+                    "description": "Lista de filas de comandos, separados por comas, para hacer un teclado personalizado.",
+                    "name": "Teclado"
+                },
+                "message_tag": {
+                    "description": "Etiqueta para el mensaje enviado.",
+                    "name": "Etiqueta de mensaje"
+                },
+                "message_thread_id": {
+                    "description": "Identificador \u00fanico para el hilo del mensaje de destino (tema) del foro; S\u00f3lo para supergrupos de foros.",
+                    "name": "ID del hilo del mensaje"
+                },
+                "parse_mode": {
+                    "description": "Analizador del texto del mensaje. \nConsulta las [opciones de formato]({formatting_options_url}) para m\u00e1s detalles.",
+                    "name": "Modo de an\u00e1lisis"
+                },
+                "password": {
+                    "description": "Contrase\u00f1a (o bearer token) para una URL que requiere autenticaci\u00f3n.",
+                    "name": "Contrase\u00f1a"
+                },
+                "reply_to_message_id": {
+                    "description": "Marca el mensaje como respuesta a un mensaje anterior.",
+                    "name": "Responder al ID del mensaje"
+                },
+                "url": {
+                    "description": "Ruta remota a un documento.",
+                    "name": "URL"
+                },
+                "username": {
+                    "description": "Nombre de usuario para una URL que requiere autenticaci\u00f3n 'Basic' o 'Digest'.",
+                    "name": "Nombre de usuario"
+                },
+                "verify_ssl": {
+                    "description": "Habilita o deshabilita la verificaci\u00f3n del certificado SSL. Deshabil\u00edtala si est\u00e1s descargando el archivo desde una URL y no quieres validar el certificado SSL del servidor.",
+                    "name": "Verificar SSL"
+                }
+            },
+            "name": "Enviar documento",
+            "sections": {
+                "additional_fields": {
+                    "name": "Opciones adicionales"
+                },
+                "url_options": {
+                    "name": "Opciones de URL"
+                }
+            }
+        },
+        "send_location": {
+            "description": "Env\u00eda una ubicaci\u00f3n.",
+            "fields": {
+                "chat_id": {
+                    "description": "Una serie de ID de chat preautorizados a los que enviar la notificaci\u00f3n. Si no est\u00e1 presente, el primer ID de chat permitido es el predeterminado.",
+                    "name": "ID del Chat"
+                },
+                "config_entry_id": {
+                    "description": "La entrada de configuraci\u00f3n que representa el bot de Telegram para enviar la ubicaci\u00f3n.",
+                    "name": "ID de entrada de configuraci\u00f3n"
+                },
+                "disable_notification": {
+                    "description": "Env\u00eda el mensaje en silencio. Los usuarios de iOS y los usuarios Web no recibir\u00e1n una notificaci\u00f3n, los usuarios de Android recibir\u00e1n una notificaci\u00f3n sin sonido.",
+                    "name": "Deshabilitar notificaci\u00f3n"
+                },
+                "entity_id": {
+                    "description": "Objetivos de notificaci\u00f3n.",
+                    "name": "Notificar al objetivo"
+                },
+                "inline_keyboard": {
+                    "description": "Lista de filas de comandos, separados por comas, para crear un teclado en l\u00ednea personalizado con botones con datos de devoluci\u00f3n de llamada asociados.",
+                    "name": "Teclado en l\u00ednea"
+                },
+                "keyboard": {
+                    "description": "Lista de filas de comandos, separados por comas, para hacer un teclado personalizado.",
+                    "name": "Teclado"
+                },
+                "latitude": {
+                    "description": "La latitud a enviar.",
+                    "name": "Latitud"
+                },
+                "longitude": {
+                    "description": "La longitud a enviar.",
+                    "name": "Longitud"
+                },
+                "message_tag": {
+                    "description": "Etiqueta para el mensaje enviado.",
+                    "name": "Etiqueta de mensaje"
+                },
+                "message_thread_id": {
+                    "description": "Identificador \u00fanico para el hilo del mensaje de destino (tema) del foro; S\u00f3lo para supergrupos de foros.",
+                    "name": "ID del hilo del mensaje"
+                },
+                "reply_to_message_id": {
+                    "description": "Marca el mensaje como respuesta a un mensaje anterior.",
+                    "name": "Responder al ID del mensaje"
+                }
+            },
+            "name": "Enviar ubicaci\u00f3n",
+            "sections": {
+                "additional_fields": {
+                    "name": "Opciones adicionales"
+                }
+            }
+        },
+        "send_media_group": {
+            "description": "Env\u00eda un grupo de fotos, v\u00eddeos, documentos o audios como un \u00e1lbum. Los documentos y archivos de audio solo se pueden agrupar en un \u00e1lbum con mensajes del mismo tipo.",
+            "fields": {
+                "chat_id": {
+                    "description": "Una serie de ID de chat preautorizados a los que enviar la notificaci\u00f3n. Si no est\u00e1 presente, el primer ID de chat permitido es el predeterminado.",
+                    "name": "ID del Chat"
+                },
+                "config_entry_id": {
+                    "description": "La entrada de configuraci\u00f3n que representa al bot de Telegram para enviar el grupo de medios.",
+                    "name": "ID de entrada de configuraci\u00f3n"
+                },
+                "disable_notification": {
+                    "description": "Env\u00eda el mensaje en silencio. Los usuarios de iOS y los usuarios Web no recibir\u00e1n una notificaci\u00f3n, los usuarios de Android recibir\u00e1n una notificaci\u00f3n sin sonido.",
+                    "name": "Deshabilitar notificaci\u00f3n"
+                },
+                "entity_id": {
+                    "description": "Objetivos de notificaci\u00f3n.",
+                    "name": "Notificar al objetivo"
+                },
+                "media": {
+                    "description": "Una lista de los medios que se enviar\u00e1n.",
+                    "name": "Medios"
+                },
+                "message_thread_id": {
+                    "description": "Identificador \u00fanico para el hilo del mensaje de destino (tema) del foro; S\u00f3lo para supergrupos de foros.",
+                    "name": "ID del hilo del mensaje"
+                },
+                "parse_mode": {
+                    "description": "Analizador del texto del mensaje. \nConsulta las [opciones de formato]({formatting_options_url}) para m\u00e1s detalles.",
+                    "name": "Modo de an\u00e1lisis"
+                },
+                "protect_content": {
+                    "description": "Protege el contenido del mensaje enviado para que no se reenv\u00ede ni se guarde.",
+                    "name": "Proteger el contenido"
+                },
+                "reply_to_message_id": {
+                    "description": "Marca el mensaje como respuesta a un mensaje anterior.",
+                    "name": "Responder al ID del mensaje"
+                }
+            },
+            "name": "Enviar grupo de medios",
+            "sections": {
+                "additional_fields": {
+                    "name": "Opciones adicionales"
+                }
+            }
+        },
+        "send_message": {
+            "description": "Env\u00eda una notificaci\u00f3n.",
+            "fields": {
+                "chat_id": {
+                    "description": "Una serie de ID de chat preautorizados a los que enviar la notificaci\u00f3n. Si no est\u00e1 presente, el primer ID de chat permitido es el predeterminado.",
+                    "name": "ID del Chat"
+                },
+                "config_entry_id": {
+                    "description": "La entrada de configuraci\u00f3n que representa el bot de Telegram para enviar el mensaje.",
+                    "name": "ID de entrada de configuraci\u00f3n"
+                },
+                "disable_notification": {
+                    "description": "Env\u00eda el mensaje en silencio. Los usuarios de iOS y los usuarios Web no recibir\u00e1n una notificaci\u00f3n, los usuarios de Android recibir\u00e1n una notificaci\u00f3n sin sonido.",
+                    "name": "Deshabilitar notificaci\u00f3n"
+                },
+                "disable_web_page_preview": {
+                    "description": "Deshabilita las vistas previas de enlaces para enlaces en el mensaje.",
+                    "name": "Deshabilitar la vista previa de la p\u00e1gina web"
+                },
+                "entity_id": {
+                    "description": "Objetivos de notificaci\u00f3n.",
+                    "name": "Notificar al objetivo"
+                },
+                "inline_keyboard": {
+                    "description": "Lista de filas de comandos, separados por comas, para crear un teclado en l\u00ednea personalizado con botones con datos de devoluci\u00f3n de llamada asociados.",
+                    "name": "Teclado en l\u00ednea"
+                },
+                "keyboard": {
+                    "description": "Lista de filas de comandos, separados por comas, para hacer un teclado personalizado. La lista vac\u00eda borra un teclado configurado previamente.",
+                    "name": "Teclado"
+                },
+                "message": {
+                    "description": "Cuerpo del mensaje de la notificaci\u00f3n. \n\u00bfNo se pueden analizar las entidades? Formatea tu mensaje seg\u00fan las [opciones de formato]({formatting_options_url}).",
+                    "name": "Mensaje"
+                },
+                "message_tag": {
+                    "description": "Etiqueta para el mensaje enviado.",
+                    "name": "Etiqueta de mensaje"
+                },
+                "message_thread_id": {
+                    "description": "Identificador \u00fanico para el hilo del mensaje de destino (tema) del foro; S\u00f3lo para supergrupos de foros.",
+                    "name": "ID del hilo del mensaje"
+                },
+                "parse_mode": {
+                    "description": "Analizador del texto del mensaje. \nConsulta las [opciones de formato]({formatting_options_url}) para m\u00e1s detalles.",
+                    "name": "Modo de an\u00e1lisis"
+                },
+                "reply_to_message_id": {
+                    "description": "Marca el mensaje como respuesta a un mensaje anterior.",
+                    "name": "Responder al ID del mensaje"
+                },
+                "title": {
+                    "description": "T\u00edtulo opcional para tu notificaci\u00f3n. Se compondr\u00e1 como '%t\u00edtulo\n %mensaje'.",
+                    "name": "T\u00edtulo"
+                }
+            },
+            "name": "Enviar mensaje",
+            "sections": {
+                "additional_fields": {
+                    "name": "Opciones adicionales"
+                }
+            }
+        },
+        "send_message_draft": {
+            "description": "Muestra un mensaje parcial (borrador) en Telegram mientras se genera el mensaje completo.",
+            "fields": {
+                "chat_id": {
+                    "description": "Uno o m\u00e1s IDs de chat preautorizados a los que enviar el borrador del mensaje.",
+                    "name": "ID del Chat"
+                },
+                "config_entry_id": {
+                    "description": "La entrada de configuraci\u00f3n que representa al bot de Telegram para enviar el borrador del mensaje.",
+                    "name": "ID de entrada de configuraci\u00f3n"
+                },
+                "draft_id": {
+                    "description": "Identificador \u00fanico del borrador del mensaje. Los cambios en los borradores con el mismo identificador se animan.",
+                    "name": "ID de borrador"
+                },
+                "entity_id": {
+                    "description": "Objetivos de notificaci\u00f3n.",
+                    "name": "Notificar al objetivo"
+                },
+                "message": {
+                    "description": "Parte del mensaje disponible para notificaci\u00f3n temporal. \u00bfNo puedes analizar las entidades? Formatea tu mensaje seg\u00fan las [opciones de formato]({formatting_options_url}).",
+                    "name": "Mensaje"
+                },
+                "message_thread_id": {
+                    "description": "Identificador \u00fanico para el hilo del mensaje de destino (tema) del foro; S\u00f3lo para supergrupos de foros.",
+                    "name": "ID del hilo del mensaje"
+                },
+                "parse_mode": {
+                    "description": "Analizador del texto del mensaje. \nConsulta las [opciones de formato]({formatting_options_url}) para m\u00e1s detalles.",
+                    "name": "Modo de an\u00e1lisis"
+                }
+            },
+            "name": "Enviar borrador del mensaje",
+            "sections": {
+                "additional_fields": {
+                    "name": "Opciones adicionales"
+                }
+            }
+        },
+        "send_photo": {
+            "description": "Env\u00eda una foto.",
+            "fields": {
+                "authentication": {
+                    "description": "Define el m\u00e9todo de autenticaci\u00f3n que se usar\u00e1. Establ\u00e9celo en 'Basic' para la autenticaci\u00f3n HTTP Basic, 'Digest'\" para la autenticaci\u00f3n de HTTP Digest o 'Bearer token' para la autenticaci\u00f3n bearer token de OAuth 2.0.",
+                    "name": "M\u00e9todo de autentificaci\u00f3n"
+                },
+                "caption": {
+                    "description": "El t\u00edtulo del medio. \n\u00bfNo se pueden analizar las entidades? Formatea tu mensaje seg\u00fan las [opciones de formato]({formatting_options_url}).",
+                    "name": "Subt\u00edtulo"
+                },
+                "chat_id": {
+                    "description": "Una serie de ID de chat preautorizados a los que enviar la notificaci\u00f3n. Si no est\u00e1 presente, el primer ID de chat permitido es el predeterminado.",
+                    "name": "ID del Chat"
+                },
+                "config_entry_id": {
+                    "description": "La entrada de configuraci\u00f3n que representa el bot de Telegram para enviar la foto.",
+                    "name": "ID de entrada de configuraci\u00f3n"
+                },
+                "disable_notification": {
+                    "description": "Env\u00eda el mensaje en silencio. Los usuarios de iOS y los usuarios Web no recibir\u00e1n una notificaci\u00f3n, los usuarios de Android recibir\u00e1n una notificaci\u00f3n sin sonido.",
+                    "name": "Deshabilitar notificaci\u00f3n"
+                },
+                "entity_id": {
+                    "description": "Objetivos de notificaci\u00f3n.",
+                    "name": "Notificar al objetivo"
+                },
+                "file": {
+                    "description": "Ruta local a una imagen.",
+                    "name": "Archivo"
+                },
+                "inline_keyboard": {
+                    "description": "Lista de filas de comandos, separados por comas, para crear un teclado en l\u00ednea personalizado con botones con datos de devoluci\u00f3n de llamada asociados.",
+                    "name": "Teclado en l\u00ednea"
+                },
+                "keyboard": {
+                    "description": "Lista de filas de comandos, separados por comas, para hacer un teclado personalizado.",
+                    "name": "Teclado"
+                },
+                "message_tag": {
+                    "description": "Etiqueta para el mensaje enviado.",
+                    "name": "Etiqueta de mensaje"
+                },
+                "message_thread_id": {
+                    "description": "Identificador \u00fanico para el hilo del mensaje de destino (tema) del foro; S\u00f3lo para supergrupos de foros.",
+                    "name": "ID del hilo del mensaje"
+                },
+                "parse_mode": {
+                    "description": "Analizador del texto del mensaje. \nConsulta las [opciones de formato]({formatting_options_url}) para m\u00e1s detalles.",
+                    "name": "Modo de an\u00e1lisis"
+                },
+                "password": {
+                    "description": "Contrase\u00f1a (o bearer token) para una URL que requiere autenticaci\u00f3n.",
+                    "name": "Contrase\u00f1a"
+                },
+                "reply_to_message_id": {
+                    "description": "Marca el mensaje como respuesta a un mensaje anterior.",
+                    "name": "Responder al ID del mensaje"
+                },
+                "url": {
+                    "description": "Ruta remota a una imagen.",
+                    "name": "URL"
+                },
+                "username": {
+                    "description": "Nombre de usuario para una URL que requiere autenticaci\u00f3n 'Basic' o 'Digest'.",
+                    "name": "Nombre de usuario"
+                },
+                "verify_ssl": {
+                    "description": "Habilita o deshabilita la verificaci\u00f3n del certificado SSL. Deshabil\u00edtala si est\u00e1s descargando el archivo desde una URL y no quieres validar el certificado SSL del servidor.",
+                    "name": "Verificar SSL"
+                }
+            },
+            "name": "Enviar foto",
+            "sections": {
+                "additional_fields": {
+                    "name": "Opciones adicionales"
+                },
+                "url_options": {
+                    "name": "Opciones de URL"
+                }
+            }
+        },
+        "send_poll": {
+            "description": "Env\u00eda una encuesta.",
+            "fields": {
+                "allows_multiple_answers": {
+                    "description": "Si la encuesta permite m\u00faltiples respuestas.",
+                    "name": "Permitir m\u00faltiples respuestas"
+                },
+                "chat_id": {
+                    "description": "Una serie de ID de chat preautorizados a los que enviar la notificaci\u00f3n. Si no est\u00e1 presente, el primer ID de chat permitido es el predeterminado.",
+                    "name": "ID del Chat"
+                },
+                "config_entry_id": {
+                    "description": "La entrada de configuraci\u00f3n que representa el bot de Telegram para enviar la encuesta.",
+                    "name": "ID de entrada de configuraci\u00f3n"
+                },
+                "disable_notification": {
+                    "description": "Env\u00eda el mensaje en silencio. Los usuarios de iOS y los usuarios Web no recibir\u00e1n una notificaci\u00f3n, los usuarios de Android recibir\u00e1n una notificaci\u00f3n sin sonido.",
+                    "name": "Deshabilitar notificaci\u00f3n"
+                },
+                "entity_id": {
+                    "description": "Objetivos de notificaci\u00f3n.",
+                    "name": "Notificar al objetivo"
+                },
+                "is_anonymous": {
+                    "description": "Si la encuesta debe ser an\u00f3nima, esta es la opci\u00f3n predeterminada.",
+                    "name": "Es an\u00f3nimo"
+                },
+                "message_thread_id": {
+                    "description": "Identificador \u00fanico para el hilo del mensaje de destino (tema) del foro; S\u00f3lo para supergrupos de foros.",
+                    "name": "ID del hilo del mensaje"
+                },
+                "open_period": {
+                    "description": "Cantidad de tiempo en segundos que la encuesta estar\u00e1 activa despu\u00e9s de la creaci\u00f3n, 5-600.",
+                    "name": "Plazo abierto"
+                },
+                "options": {
+                    "description": "Lista de opciones de respuesta, de 2 a 10 cadenas de 1 a 100 caracteres cada una.",
+                    "name": "Opciones"
+                },
+                "question": {
+                    "description": "Pregunta de encuesta, 1-300 caracteres.",
+                    "name": "Pregunta"
+                },
+                "reply_to_message_id": {
+                    "description": "Marca el mensaje como respuesta a un mensaje anterior.",
+                    "name": "Responder al ID del mensaje"
+                }
+            },
+            "name": "Enviar encuesta",
+            "sections": {
+                "additional_fields": {
+                    "name": "Opciones adicionales"
+                }
+            }
+        },
+        "send_sticker": {
+            "description": "Env\u00eda un sticker.",
+            "fields": {
+                "authentication": {
+                    "description": "Define el m\u00e9todo de autenticaci\u00f3n que se usar\u00e1. Establ\u00e9celo en 'Basic' para la autenticaci\u00f3n HTTP Basic, 'Digest'\" para la autenticaci\u00f3n de HTTP Digest o 'Bearer token' para la autenticaci\u00f3n bearer token de OAuth 2.0.",
+                    "name": "M\u00e9todo de autentificaci\u00f3n"
+                },
+                "chat_id": {
+                    "description": "Una serie de ID de chat preautorizados a los que enviar la notificaci\u00f3n. Si no est\u00e1 presente, el primer ID de chat permitido es el predeterminado.",
+                    "name": "ID del Chat"
+                },
+                "config_entry_id": {
+                    "description": "La entrada de configuraci\u00f3n que representa el bot de Telegram para enviar la pegatina.",
+                    "name": "ID de entrada de configuraci\u00f3n"
+                },
+                "disable_notification": {
+                    "description": "Env\u00eda el mensaje en silencio. Los usuarios de iOS y los usuarios Web no recibir\u00e1n una notificaci\u00f3n, los usuarios de Android recibir\u00e1n una notificaci\u00f3n sin sonido.",
+                    "name": "Deshabilitar notificaci\u00f3n"
+                },
+                "entity_id": {
+                    "description": "Objetivos de notificaci\u00f3n.",
+                    "name": "Notificar al objetivo"
+                },
+                "file": {
+                    "description": "Ruta local a un sticker .webp est\u00e1tico o .tgs animado.",
+                    "name": "Archivo"
+                },
+                "inline_keyboard": {
+                    "description": "Lista de filas de comandos, separados por comas, para crear un teclado en l\u00ednea personalizado con botones con datos de devoluci\u00f3n de llamada asociados.",
+                    "name": "Teclado en l\u00ednea"
+                },
+                "keyboard": {
+                    "description": "Lista de filas de comandos, separados por comas, para hacer un teclado personalizado.",
+                    "name": "Teclado"
+                },
+                "message_tag": {
+                    "description": "Etiqueta para el mensaje enviado.",
+                    "name": "Etiqueta de mensaje"
+                },
+                "message_thread_id": {
+                    "description": "Identificador \u00fanico para el hilo del mensaje de destino (tema) del foro; S\u00f3lo para supergrupos de foros.",
+                    "name": "ID del hilo del mensaje"
+                },
+                "password": {
+                    "description": "Contrase\u00f1a (o bearer token) para una URL que requiere autenticaci\u00f3n.",
+                    "name": "Contrase\u00f1a"
+                },
+                "reply_to_message_id": {
+                    "description": "Marca el mensaje como respuesta a un mensaje anterior.",
+                    "name": "Responder al ID del mensaje"
+                },
+                "sticker_id": {
+                    "description": "ID de un sticker que existe en los servidores de Telegram.",
+                    "name": "ID de sticker"
+                },
+                "url": {
+                    "description": "Ruta remota a un sticker est\u00e1tico .webp o animado .tgs.",
+                    "name": "URL"
+                },
+                "username": {
+                    "description": "Nombre de usuario para una URL que requiere autenticaci\u00f3n 'Basic' o 'Digest'.",
+                    "name": "Nombre de usuario"
+                },
+                "verify_ssl": {
+                    "description": "Habilita o deshabilita la verificaci\u00f3n del certificado SSL. Deshabil\u00edtala si est\u00e1s descargando el archivo desde una URL y no quieres validar el certificado SSL del servidor.",
+                    "name": "Verificar SSL"
+                }
+            },
+            "name": "Enviar sticker",
+            "sections": {
+                "additional_fields": {
+                    "name": "Opciones adicionales"
+                },
+                "url_options": {
+                    "name": "Opciones de URL"
+                }
+            }
+        },
+        "send_video": {
+            "description": "Env\u00eda un v\u00eddeo.",
+            "fields": {
+                "authentication": {
+                    "description": "Define el m\u00e9todo de autenticaci\u00f3n que se usar\u00e1. Establ\u00e9celo en 'Basic' para la autenticaci\u00f3n HTTP Basic, 'Digest'\" para la autenticaci\u00f3n de HTTP Digest o 'Bearer token' para la autenticaci\u00f3n bearer token de OAuth 2.0.",
+                    "name": "M\u00e9todo de autentificaci\u00f3n"
+                },
+                "caption": {
+                    "description": "El t\u00edtulo del medio. \n\u00bfNo se pueden analizar las entidades? Formatea tu mensaje seg\u00fan las [opciones de formato]({formatting_options_url}).",
+                    "name": "Subt\u00edtulo"
+                },
+                "chat_id": {
+                    "description": "Una serie de ID de chat preautorizados a los que enviar la notificaci\u00f3n. Si no est\u00e1 presente, el primer ID de chat permitido es el predeterminado.",
+                    "name": "ID del Chat"
+                },
+                "config_entry_id": {
+                    "description": "La entrada de configuraci\u00f3n que representa el bot de Telegram para enviar el v\u00eddeo.",
+                    "name": "ID de entrada de configuraci\u00f3n"
+                },
+                "disable_notification": {
+                    "description": "Env\u00eda el mensaje en silencio. Los usuarios de iOS y los usuarios Web no recibir\u00e1n una notificaci\u00f3n, los usuarios de Android recibir\u00e1n una notificaci\u00f3n sin sonido.",
+                    "name": "Deshabilitar notificaci\u00f3n"
+                },
+                "entity_id": {
+                    "description": "Objetivos de notificaci\u00f3n.",
+                    "name": "Notificar al objetivo"
+                },
+                "file": {
+                    "description": "Ruta local a un v\u00eddeo.",
+                    "name": "Archivo"
+                },
+                "inline_keyboard": {
+                    "description": "Lista de filas de comandos, separados por comas, para crear un teclado en l\u00ednea personalizado con botones con datos de devoluci\u00f3n de llamada asociados.",
+                    "name": "Teclado en l\u00ednea"
+                },
+                "keyboard": {
+                    "description": "Lista de filas de comandos, separados por comas, para hacer un teclado personalizado.",
+                    "name": "Teclado"
+                },
+                "message_tag": {
+                    "description": "Etiqueta para el mensaje enviado.",
+                    "name": "Etiqueta de mensaje"
+                },
+                "message_thread_id": {
+                    "description": "Identificador \u00fanico para el hilo del mensaje de destino (tema) del foro; S\u00f3lo para supergrupos de foros.",
+                    "name": "ID del hilo del mensaje"
+                },
+                "parse_mode": {
+                    "description": "Analizador del texto del mensaje. \nConsulta las [opciones de formato]({formatting_options_url}) para m\u00e1s detalles.",
+                    "name": "Modo de an\u00e1lisis"
+                },
+                "password": {
+                    "description": "Contrase\u00f1a (o bearer token) para una URL que requiere autenticaci\u00f3n.",
+                    "name": "Contrase\u00f1a"
+                },
+                "reply_to_message_id": {
+                    "description": "Marca el mensaje como respuesta a un mensaje anterior.",
+                    "name": "Responder al ID del mensaje"
+                },
+                "url": {
+                    "description": "Ruta remota a un v\u00eddeo.",
+                    "name": "URL"
+                },
+                "username": {
+                    "description": "Nombre de usuario para una URL que requiere autenticaci\u00f3n 'Basic' o 'Digest'.",
+                    "name": "Nombre de usuario"
+                },
+                "verify_ssl": {
+                    "description": "Habilita o deshabilita la verificaci\u00f3n del certificado SSL. Deshabil\u00edtala si est\u00e1s descargando el archivo desde una URL y no quieres validar el certificado SSL del servidor.",
+                    "name": "Verificar SSL"
+                }
+            },
+            "name": "Enviar v\u00eddeo",
+            "sections": {
+                "additional_fields": {
+                    "name": "Opciones adicionales"
+                },
+                "url_options": {
+                    "name": "Opciones de URL"
+                }
+            }
+        },
+        "send_voice": {
+            "description": "Env\u00eda un mensaje de voz.",
+            "fields": {
+                "authentication": {
+                    "description": "Define el m\u00e9todo de autenticaci\u00f3n que se usar\u00e1. Establ\u00e9celo en 'Basic' para la autenticaci\u00f3n HTTP Basic, 'Digest'\" para la autenticaci\u00f3n de HTTP Digest o 'Bearer token' para la autenticaci\u00f3n bearer token de OAuth 2.0.",
+                    "name": "M\u00e9todo de autentificaci\u00f3n"
+                },
+                "caption": {
+                    "description": "El t\u00edtulo del medio. \n\u00bfNo se pueden analizar las entidades? Formatea tu mensaje seg\u00fan las [opciones de formato]({formatting_options_url}).",
+                    "name": "Subt\u00edtulo"
+                },
+                "chat_id": {
+                    "description": "Una serie de ID de chat preautorizados a los que enviar la notificaci\u00f3n. Si no est\u00e1 presente, el primer ID de chat permitido es el predeterminado.",
+                    "name": "ID del Chat"
+                },
+                "config_entry_id": {
+                    "description": "La entrada de configuraci\u00f3n que representa el bot de Telegram para enviar el mensaje de voz.",
+                    "name": "ID de entrada de configuraci\u00f3n"
+                },
+                "disable_notification": {
+                    "description": "Env\u00eda el mensaje en silencio. Los usuarios de iOS y los usuarios Web no recibir\u00e1n una notificaci\u00f3n, los usuarios de Android recibir\u00e1n una notificaci\u00f3n sin sonido.",
+                    "name": "Deshabilitar notificaci\u00f3n"
+                },
+                "entity_id": {
+                    "description": "Objetivos de notificaci\u00f3n.",
+                    "name": "Notificar al objetivo"
+                },
+                "file": {
+                    "description": "Ruta local a un mensaje de voz.",
+                    "name": "Archivo"
+                },
+                "inline_keyboard": {
+                    "description": "Lista de filas de comandos, separados por comas, para crear un teclado en l\u00ednea personalizado con botones con datos de devoluci\u00f3n de llamada asociados.",
+                    "name": "Teclado en l\u00ednea"
+                },
+                "keyboard": {
+                    "description": "Lista de filas de comandos, separados por comas, para hacer un teclado personalizado.",
+                    "name": "Teclado"
+                },
+                "message_tag": {
+                    "description": "Etiqueta para el mensaje enviado.",
+                    "name": "Etiqueta de mensaje"
+                },
+                "message_thread_id": {
+                    "description": "Identificador \u00fanico para el hilo del mensaje de destino (tema) del foro; S\u00f3lo para supergrupos de foros.",
+                    "name": "ID del hilo del mensaje"
+                },
+                "password": {
+                    "description": "Contrase\u00f1a (o bearer token) para una URL que requiere autenticaci\u00f3n.",
+                    "name": "Contrase\u00f1a"
+                },
+                "reply_to_message_id": {
+                    "description": "Marca el mensaje como respuesta a un mensaje anterior.",
+                    "name": "Responder al ID del mensaje"
+                },
+                "url": {
+                    "description": "Ruta remota a un mensaje de voz.",
+                    "name": "URL"
+                },
+                "username": {
+                    "description": "Nombre de usuario para una URL que requiere autenticaci\u00f3n 'Basic' o 'Digest'.",
+                    "name": "Nombre de usuario"
+                },
+                "verify_ssl": {
+                    "description": "Habilita o deshabilita la verificaci\u00f3n del certificado SSL. Deshabil\u00edtala si est\u00e1s descargando el archivo desde una URL y no quieres validar el certificado SSL del servidor.",
+                    "name": "Verificar SSL"
+                }
+            },
+            "name": "Enviar voz",
+            "sections": {
+                "additional_fields": {
+                    "name": "Opciones adicionales"
+                },
+                "url_options": {
+                    "name": "Opciones de URL"
+                }
+            }
+        },
+        "set_message_reaction": {
+            "description": "Establece la reacci\u00f3n del bot ante un mensaje determinado.",
+            "fields": {
+                "chat_id": {
+                    "description": "ID del chat que contiene el mensaje.",
+                    "name": "ID del Chat"
+                },
+                "config_entry_id": {
+                    "description": "La entrada de configuraci\u00f3n que representa el bot de Telegram para establecer la reacci\u00f3n del mensaje.",
+                    "name": "ID de entrada de configuraci\u00f3n"
+                },
+                "entity_id": {
+                    "description": "Objetivos de notificaci\u00f3n.",
+                    "name": "Notificar al objetivo"
+                },
+                "is_big": {
+                    "description": "Si la animaci\u00f3n de reacci\u00f3n debe ser grande.",
+                    "name": "Animaci\u00f3n grande"
+                },
+                "message_id": {
+                    "description": "ID del mensaje al que reaccionar.",
+                    "name": "ID del mensaje"
+                },
+                "reaction": {
+                    "description": "Emoji de reacci\u00f3n a utilizar.",
+                    "name": "Reacci\u00f3n"
+                }
+            },
+            "name": "Establecer la reacci\u00f3n del mensaje",
+            "sections": {
+                "additional_fields": {
+                    "name": "Opciones adicionales"
+                }
+            }
+        }
+    }
+}

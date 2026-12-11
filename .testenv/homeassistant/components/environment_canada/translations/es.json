@@ -1,0 +1,241 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "El servicio ya est\u00e1 configurado"
+        },
+        "error": {
+            "bad_station_id": "El c\u00f3digo de estaci\u00f3n no es v\u00e1lido, falta o no se encuentra en la base de datos de c\u00f3digos de estaci\u00f3n",
+            "cannot_connect": "No se pudo conectar",
+            "error_response": "Error de respuesta de Environment Canada",
+            "too_many_attempts": "Las conexiones con Environment Canada tienen una frecuencia limitada; Int\u00e9ntalo de nuevo en 60 segundos",
+            "unknown": "Error inesperado"
+        },
+        "step": {
+            "user": {
+                "data": {
+                    "language": "Idioma de la informaci\u00f3n meteorol\u00f3gica",
+                    "latitude": "Latitud",
+                    "longitude": "Longitud",
+                    "station": "Estaci\u00f3n meteorol\u00f3gica"
+                },
+                "description": "Selecciona una estaci\u00f3n meteorol\u00f3gica del men\u00fa desplegable o especifica las coordenadas para usar la estaci\u00f3n m\u00e1s cercana. Las coordenadas predeterminadas son las de tu instalaci\u00f3n de Home Assistant. La informaci\u00f3n meteorol\u00f3gica est\u00e1 disponible en ingl\u00e9s o franc\u00e9s.",
+                "title": "Environment Canada: ubicaci\u00f3n meteorol\u00f3gica e idioma"
+            }
+        }
+    },
+    "entity": {
+        "camera": {
+            "radar": {
+                "name": "Radar"
+            }
+        },
+        "sensor": {
+            "advisories": {
+                "name": "Avisos"
+            },
+            "aqhi": {
+                "name": "AQHI"
+            },
+            "condition": {
+                "name": "Condici\u00f3n actual"
+            },
+            "dewpoint": {
+                "name": "Punto de roc\u00edo"
+            },
+            "endings": {
+                "name": "Conclusiones"
+            },
+            "high_temp": {
+                "name": "Alta temperatura"
+            },
+            "humidex": {
+                "name": "Humidex"
+            },
+            "icon_code": {
+                "name": "C\u00f3digo de icono"
+            },
+            "low_temp": {
+                "name": "Baja temperatura"
+            },
+            "normal_high": {
+                "name": "Temperatura alta normal"
+            },
+            "normal_low": {
+                "name": "Temperatura baja normal"
+            },
+            "pop": {
+                "name": "Probabilidad de precipitaci\u00f3n"
+            },
+            "pressure": {
+                "name": "Presi\u00f3n barom\u00e9trica"
+            },
+            "statements": {
+                "name": "Declaraciones"
+            },
+            "tendency": {
+                "name": "Tendencia"
+            },
+            "text_summary": {
+                "name": "Resumen"
+            },
+            "timestamp": {
+                "name": "Tiempo de observaci\u00f3n"
+            },
+            "uv_index": {
+                "name": "\u00cdndice UV"
+            },
+            "visibility": {
+                "name": "Visibilidad"
+            },
+            "warnings": {
+                "name": "Advertencias"
+            },
+            "watches": {
+                "name": "Vigilancias"
+            },
+            "wind_bearing": {
+                "name": "Direcci\u00f3n del viento"
+            },
+            "wind_chill": {
+                "name": "Sensaci\u00f3n t\u00e9rmica"
+            },
+            "wind_dir": {
+                "name": "Direcci\u00f3n del viento"
+            },
+            "wind_gust": {
+                "name": "R\u00e1faga de viento"
+            }
+        },
+        "weather": {
+            "forecast": {
+                "name": "Previsi\u00f3n"
+            }
+        }
+    },
+    "exceptions": {
+        "not_connected": {
+            "message": "Environment Canada no est\u00e1 conectado"
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "sections": {
+                    "image": {
+                        "data": {
+                            "radar_fps": "Velocidad de fotogramas del bucle",
+                            "radar_interpolation": "Suavizar imagen del radar"
+                        },
+                        "data_description": {
+                            "radar_fps": "Velocidad de fotogramas de la animaci\u00f3n del radar",
+                            "radar_interpolation": "Suavizar la imagen del radar en lugar de dejarla pixelada (consume m\u00e1s ancho de banda)"
+                        },
+                        "name": "Imagen"
+                    },
+                    "map": {
+                        "data": {
+                            "radar_radius": "Radio del mapa"
+                        },
+                        "data_description": {
+                            "radar_radius": "Radio del mapa del radar en kil\u00f3metros"
+                        },
+                        "name": "Mapa"
+                    },
+                    "radar": {
+                        "data": {
+                            "radar_colors": "Escala de colores",
+                            "radar_layer": "Tipo de radar",
+                            "radar_legend": "Mostrar leyenda",
+                            "radar_opacity": "Opacidad del radar"
+                        },
+                        "data_description": {
+                            "radar_colors": "N\u00famero de colores de la escala de radar de lluvia/nieve (no afecta a la capa de tipo de precipitaci\u00f3n)",
+                            "radar_opacity": "Opacidad de la superposici\u00f3n de la capa de radar (0-100)"
+                        },
+                        "name": "Radar"
+                    },
+                    "time": {
+                        "data": {
+                            "radar_duration": "Minutos anteriores",
+                            "radar_future_minutes": "Minutos futuros",
+                            "radar_timestamp": "Mostrar marca de tiempo"
+                        },
+                        "data_description": {
+                            "radar_duration": "Hasta cu\u00e1nto tiempo hacia atr\u00e1s se muestra la animaci\u00f3n del radar, en minutos (0 para mostrar todo el historial disponible).",
+                            "radar_future_minutes": "Extender el bucle de radar m\u00e1s all\u00e1 de la hora actual utilizando la capa de pron\u00f3stico a corto plazo (nowcast) de Environment Canada, en minutos (hasta 72, que es el l\u00edmite de los datos disponibles). Solo afecta a Lluvia y Nieve; no tiene ning\u00fan efecto sobre Tipo de precipitaci\u00f3n."
+                        },
+                        "name": "Hora"
+                    }
+                },
+                "title": "Opciones de c\u00e1mara de radar"
+            }
+        }
+    },
+    "selector": {
+        "radar_colors": {
+            "options": {
+                "14": "14 colores",
+                "8": "8 colores"
+            }
+        },
+        "radar_layer": {
+            "options": {
+                "precip_type": "Tipo de precipitaci\u00f3n",
+                "rain": "Lluvia",
+                "snow": "Nieve"
+            }
+        }
+    },
+    "services": {
+        "get_alerts": {
+            "description": "Recupera las alertas del servicio meteorol\u00f3gico seleccionado.",
+            "fields": {
+                "config_entry_id": {
+                    "description": "El servicio de Environment Canada del que se obtienen las alertas.",
+                    "name": "Servicio de Environment Canada"
+                }
+            },
+            "name": "Recibir alertas"
+        },
+        "get_forecasts": {
+            "description": "Recupera el pron\u00f3stico de los servicios meteorol\u00f3gicos seleccionados.",
+            "name": "Obtener pron\u00f3sticos"
+        },
+        "get_precipitation_forecast": {
+            "description": "Obtiene la serie de pron\u00f3stico de precipitaciones del servicio meteorol\u00f3gico seleccionado.",
+            "fields": {
+                "config_entry_id": {
+                    "description": "Servicio de Environment Canada del que se obtiene el pron\u00f3stico de precipitaciones.",
+                    "name": "Servicio de Environment Canada"
+                },
+                "future_minutes": {
+                    "description": "Hasta qu\u00e9 momento futuro llega la serie de intervalos cortos.",
+                    "name": "Minutos futuros"
+                },
+                "hourly_hours": {
+                    "description": "Duraci\u00f3n de la serie horaria. Cero la desactiva.",
+                    "name": "Horas por hora"
+                },
+                "past_minutes": {
+                    "description": "Hasta qu\u00e9 momento anterior llega la serie de intervalos cortos.",
+                    "name": "Minutos anteriores"
+                },
+                "precip_type": {
+                    "description": "Tipo de precipitaci\u00f3n que se debe informar. Se detecta autom\u00e1ticamente desde el radar.",
+                    "name": "Tipo de precipitaci\u00f3n"
+                }
+            },
+            "name": "Obtener pron\u00f3stico de precipitaciones"
+        },
+        "set_radar_type": {
+            "description": "Establece el tipo de imagen de radar a recuperar.",
+            "fields": {
+                "radar_type": {
+                    "description": "El tipo de imagen de radar a mostrar.",
+                    "name": "Tipo de radar"
+                }
+            },
+            "name": "Establecer tipo de radar"
+        }
+    }
+}

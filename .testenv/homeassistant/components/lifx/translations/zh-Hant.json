@@ -1,0 +1,339 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "\u88dd\u7f6e\u5df2\u7d93\u8a2d\u5b9a\u5b8c\u6210",
+            "already_in_progress": "\u8a2d\u5b9a\u5df2\u7d93\u9032\u884c\u4e2d\u3002\u8acb\u5148\u5b8c\u6210\u73fe\u6709\u8a2d\u5b9a\uff0c\u7136\u5f8c\u518d\u91cd\u65b0\u958b\u59cb\u3002",
+            "cannot_connect": "\u9023\u7dda\u5931\u6557",
+            "no_devices_found": "\u7db2\u8def\u4e0a\u627e\u4e0d\u5230\u88dd\u7f6e",
+            "wrong_device": "\u6b64\u4f4d\u5740\u7684\u88dd\u7f6e\u8207\u6b64\u689d\u76ee\u8a2d\u5b9a\u7684\u88dd\u7f6e\u4e0d\u7b26\u3002"
+        },
+        "error": {
+            "cannot_connect": "\u9023\u7dda\u5931\u6557",
+            "invalid_serial": "\u4e0d\u662f\u6709\u6548\u7684 LIFX \u5e8f\u865f\u3002"
+        },
+        "flow_title": "{label} ({group})",
+        "step": {
+            "discovery_confirm": {
+                "description": "\u662f\u5426\u8981\u8a2d\u5b9a{label} ({group})\uff1f"
+            },
+            "pick_device": {
+                "data": {
+                    "device": "\u88dd\u7f6e"
+                },
+                "data_description": {
+                    "device": "\u8981\u65b0\u589e\u7684\u5df2\u63a2\u7d22\u5230\u7684 LIFX \u88dd\u7f6e\u3002"
+                }
+            },
+            "reconfigure": {
+                "data": {
+                    "host": "\u4e3b\u6a5f\u7aef"
+                },
+                "data_description": {
+                    "host": "LIFX \u88dd\u7f6e\u4e4b\u65b0\u4e3b\u6a5f\u540d\u7a31\u6216 IP \u4f4d\u5740\u3002"
+                },
+                "description": "\u66f4\u65b0 Home Assistant \u9023\u7dda\u81f3\u6b64 LIFX \u88dd\u7f6e\u7684\u4f4d\u5740\u3002\u5e8f\u865f\u4e0d\u6703\u8b8a\u66f4\uff0c\u56e0\u6b64\u5fc5\u9808\u662f\u540c\u4e00\u53f0\u88dd\u7f6e\u3002"
+            },
+            "user": {
+                "data": {
+                    "host": "\u4e3b\u6a5f\u7aef",
+                    "serial": "\u5e8f\u865f"
+                },
+                "data_description": {
+                    "host": "LIFX \u88dd\u7f6e\u4e4b\u4e3b\u6a5f\u540d\u7a31\u6216 IP \u4f4d\u5740\u3002",
+                    "serial": "\u5370\u5728 LIFX \u88dd\u7f6e\u4e0a\u7684\u5341\u4e8c\u4f4d\u5b57\u5143\u5e8f\u865f\u3002\u55ae\u7368\u4f7f\u7528\u6642\uff0c\u6703\u900f\u904e\u5ee3\u64ad\u65b9\u5f0f\u89e3\u6790\u81f3\u7db2\u8def\u3002"
+                },
+                "description": "\u8acb\u586b\u5beb\u4e3b\u6a5f\u540d\u7a31\u3001\u5e8f\u865f\u6216\u5169\u8005\u90fd\u586b\u5beb\u3002\u5982\u679c\u5169\u8005\u90fd\u7559\u7a7a\uff0c\u7cfb\u7d71\u5c07\u4f7f\u7528\u8a2d\u5099\u767c\u73fe\u529f\u80fd\u4f86\u5c0b\u627e\u88dd\u7f6e\u3002"
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "clean_cycle": {
+                "name": "\u6e05\u9664\u9031\u671f"
+            }
+        },
+        "select": {
+            "infrared_brightness": {
+                "name": "\u7d05\u5916\u7dda\u4eae\u5ea6"
+            },
+            "theme": {
+                "name": "\u4e3b\u984c"
+            }
+        },
+        "sensor": {
+            "rssi": {
+                "name": "RSSI"
+            }
+        }
+    },
+    "exceptions": {
+        "cannot_connect": {
+            "message": "\u7121\u6cd5\u9023\u7dda\u81f3 {host}\u7684 LIFX \u88dd\u7f6e"
+        },
+        "cannot_read_state": {
+            "message": "\u7121\u6cd5\u8b80\u53d6 LIFX \u88dd\u7f6e\u7684\u76ee\u524d\u72c0\u614b\uff0c\u56e0\u6b64\u672a\u5c07\u8acb\u6c42\u7684\u8b8a\u66f4\u5beb\u5165\u8a72\u88dd\u7f6e"
+        },
+        "device_error": {
+            "message": "\u8207 LIFX \u88dd\u7f6e\u901a\u8a0a\u6642\u767c\u751f\u932f\u8aa4\uff1a{error}"
+        },
+        "invalid_color": {
+            "message": "\u8acb\u6c42\u7684\u984f\u8272\u7121\u6548\uff1a{error}"
+        },
+        "invalid_serial": {
+            "message": "\u7531 {unique_id} \u8b58\u5225\u7684 LIFX \u88dd\u7f6e\u7121\u6cd5\u9077\u79fb\uff0c\u56e0\u70ba\u9019\u4e0d\u662f\u6709\u6548\u7684 LIFX \u5e8f\u865f\u3002\u8acb\u522a\u9664\u8a72\u689d\u76ee\u4e26\u91cd\u65b0\u65b0\u589e\u88dd\u7f6e\u3002"
+        },
+        "no_hev": {
+            "message": "{entity_id} \u6c92\u6709 HEV LED"
+        },
+        "no_infrared": {
+            "message": "{entity_id} \u6c92\u6709\u7d05\u5916\u7dda LED"
+        },
+        "no_lifx_target": {
+            "message": "lifx.{service} \u64cd\u4f5c\u7684\u76ee\u6a19\u4e0d\u5305\u542b\u4efb\u4f55 LIFX \u71c8\u5177"
+        },
+        "no_matrix_target": {
+            "message": "lifx.{service} \u64cd\u4f5c\u7684\u76ee\u6a19\u4e0d\u5305\u542b\u4efb\u4f55 LIFX \u77e9\u9663\u71c8\u5177"
+        },
+        "no_multizone_target": {
+            "message": "lifx.{service} \u64cd\u4f5c\u7684\u76ee\u6a19\u4e0d\u5305\u542b\u4efb\u4f55 LIFX \u591a\u5340\u57df\u71c8\u5177"
+        },
+        "not_loaded": {
+            "message": "LIFX \u672a\u8f09\u5165\uff0c\u56e0\u6b64\u7121\u6cd5\u57f7\u884c\u6b64\u64cd\u4f5c\u3002"
+        },
+        "update_failed": {
+            "message": "\u53d6\u5f97 LIFX \u88dd\u7f6e\u72c0\u614b\u6642\u767c\u751f\u932f\u8aa4\uff1a{error}"
+        }
+    },
+    "services": {
+        "effect_colorloop": {
+            "description": "\u57f7\u884c\u984f\u8272\u5faa\u74b0\u7279\u6548\u3002",
+            "fields": {
+                "brightness": {
+                    "description": "\u4ee5\u6578\u5b57\u8868\u793a\u984f\u8272\u5faa\u74b0\u30021 \u662f\u6700\u5c0f\u4eae\u5ea6\uff0c255 \u662f\u71c8\u5149\u652f\u63f4\u7684\u6700\u9ad8\u4eae\u5ea6\u3002",
+                    "name": "\u4eae\u5ea6\u503c"
+                },
+                "brightness_pct": {
+                    "description": "\u4ee5\u767e\u5206\u6bd4\u8868\u793a\u984f\u8272\u5faa\u74b0\u30021 \u662f\u6700\u5c0f\u4eae\u5ea6\uff0c100 \u662f\u71c8\u5149\u652f\u63f4\u7684\u6700\u9ad8\u4eae\u5ea6\u3002",
+                    "name": "\u4eae\u5ea6"
+                },
+                "change": {
+                    "description": "\u6bcf\u968e\u6bb5\u8272\u8abf\u8b8a\u5316\uff0c\u4ee5\u8272\u5f69\u8f2a\u4e0a\u7684\u5ea6\u6578\u8868\u793a\u3002",
+                    "name": "\u8b8a\u66f4"
+                },
+                "period": {
+                    "description": "\u984f\u8272\u8b8a\u5316\u6301\u7e8c\u6642\u9593\u3002",
+                    "name": "\u9031\u671f"
+                },
+                "power_on": {
+                    "description": "\u5728\u7279\u6548\u671f\u9593\u3001\u5df2\u95dc\u9589\u7684\u71c8\u5149\u6703\u66ab\u6642\u4eae\u8d77\u3002",
+                    "name": "\u958b\u6a5f"
+                },
+                "saturation_max": {
+                    "description": "\u4ee5\u767e\u5206\u6bd4\u986f\u793a\u5faa\u74b0\u4e2d\u984f\u8272\u6700\u9ad8\u98fd\u548c\u5ea6\u3002",
+                    "name": "\u6700\u9ad8\u98fd\u548c\u5ea6"
+                },
+                "saturation_min": {
+                    "description": "\u4ee5\u767e\u5206\u6bd4\u986f\u793a\u5faa\u74b0\u4e2d\u984f\u8272\u6700\u5c0f\u98fd\u548c\u5ea6\u3002",
+                    "name": "\u6700\u4f4e\u98fd\u548c\u5ea6"
+                },
+                "spread": {
+                    "description": "\u53c3\u8207\u71c8\u5149\u9593\u7684\u6700\u5927\u8272\u8abf\u5dee\u7570\u3001\u4ee5\u8272\u5f69\u8f2a\u4e0a\u7684\u5ea6\u6578\u8868\u793a\u3002",
+                    "name": "\u50b3\u64ad"
+                },
+                "transition": {
+                    "description": "\u984f\u8272\u4e4b\u9593\u8f49\u63db\u7684\u6301\u7e8c\u6642\u9593\u3002",
+                    "name": "\u8f49\u63db"
+                }
+            },
+            "name": "\u984f\u8272\u5faa\u74b0\u7279\u6548"
+        },
+        "effect_flame": {
+            "description": "\u5728 Candle \u4e0a\u7684 LIFX Tiles \u4e0a\u555f\u52d5\u57fa\u65bc\u97cc\u9ad4\u7684\u706b\u7130\u7279\u6548\u3002",
+            "fields": {
+                "power_on": {
+                    "description": "\u5728\u7279\u6548\u958b\u59cb\u524d\u3001\u5c07\u958b\u555f\u5df2\u95dc\u9589\u7684\u71c8\u5149\u3002",
+                    "name": "\u958b\u6a5f"
+                },
+                "speed": {
+                    "description": "\u706b\u7130\u79fb\u52d5\u901f\u5ea6\u3002",
+                    "name": "\u901f\u5ea6"
+                }
+            },
+            "name": "\u706b\u7130\u7279\u6548"
+        },
+        "effect_morph": {
+            "description": "\u5728 Candle \u4e0a\u7684 LIFX Tiles \u4e0a\u555f\u52d5\u57fa\u65bc\u97cc\u9ad4\u7684\u8b8a\u5f62\u7279\u6548\u3002",
+            "fields": {
+                "palette": {
+                    "description": "\u7279\u6548\u4f7f\u7528\u6700\u5c11 2 \u7a2e\u3001\u6700\u9ad8 16 \u7a2e\u984f\u8272\u5217\u8868\uff0c\u4ee5\u8272\u8abf\uff080-360\uff09\u3001\u98fd\u548c\u5ea6\uff080-100\uff09\u3001\u4eae\u5ea6\uff080-100\uff09\u548c\u8272\u6eab\uff081500-9000\uff09\u6578\u503c\u8868\u793a\u3002\u8986\u84cb '\u4e3b\u984c' \u5c6c\u6027\u3002",
+                    "name": "\u8abf\u8272\u677f"
+                },
+                "power_on": {
+                    "description": "\u5728\u7279\u6548\u958b\u59cb\u524d\u3001\u5c07\u958b\u555f\u5df2\u95dc\u9589\u7684\u71c8\u5149\u3002",
+                    "name": "\u958b\u6a5f"
+                },
+                "speed": {
+                    "description": "\u984f\u8272\u79fb\u52d5\u901f\u5ea6\u3002",
+                    "name": "\u901f\u5ea6"
+                },
+                "theme": {
+                    "description": "\u7528\u65bc\u7279\u6548\u7684\u9810\u5b9a\u7fa9\u984f\u8272\u4e3b\u984c\u3002\u7531 '\u8abf\u8272\u677f' \u5c6c\u6027\u8986\u84cb\u3002",
+                    "name": "\u4e3b\u984c"
+                }
+            },
+            "name": "\u8b8a\u5f62\u7279\u6548"
+        },
+        "effect_move": {
+            "description": "\u5728 LIFX Z\u3001\u71c8\u5e36\u6216 Beam \u4e0a\u555f\u52d5\u57fa\u65bc\u97cc\u9ad4\u7684\u79fb\u52d5\u7279\u6548\u3002",
+            "fields": {
+                "direction": {
+                    "description": "\u7279\u6548\u5728\u88dd\u7f6e\u4e0a\u79fb\u52d5\u7684\u65b9\u5411\u3002",
+                    "name": "\u65b9\u5411"
+                },
+                "power_on": {
+                    "description": "\u5728\u7279\u6548\u958b\u59cb\u524d\u3001\u5c07\u958b\u555f\u5df2\u95dc\u9589\u7684\u71c8\u5149\u3002",
+                    "name": "\u958b\u6a5f"
+                },
+                "speed": {
+                    "description": "\u7279\u6548\u79fb\u52d5\u81f3\u71c8\u5149\u9577\u5ea6\u6240\u9700\u79d2\u6578\u3002",
+                    "name": "\u901f\u5ea6"
+                },
+                "theme": {
+                    "description": "\uff08\u9078\u586b\uff09\u5728\u958b\u59cb\u7279\u6548\u524d\u3001\u8a2d\u5b9a\u88dd\u7f6e\u9810\u8a2d\u4e3b\u984c\u3002",
+                    "name": "\u4e3b\u984c"
+                }
+            },
+            "name": "\u79fb\u52d5\u7279\u6548"
+        },
+        "effect_pulse": {
+            "description": "\u901a\u904e\u6539\u8b8a\u984f\u8272\u4e26\u8fd4\u56de\u4f86\u57f7\u884c\u9583\u5149\u7279\u6548\u3002",
+            "fields": {
+                "brightness": {
+                    "description": "\u4ee5\u6578\u5b57\u8868\u793a\u66ab\u6642\u984f\u8272\u4eae\u5ea6\u30021 \u662f\u6700\u5c0f\u4eae\u5ea6\uff0c255 \u662f\u71c8\u5149\u652f\u63f4\u7684\u6700\u9ad8\u4eae\u5ea6\u3002",
+                    "name": "\u4eae\u5ea6\u503c"
+                },
+                "brightness_pct": {
+                    "description": "\u4ee5\u767e\u5206\u6bd4\u8868\u793a\u66ab\u6642\u984f\u8272\u4eae\u5ea6\u30021 \u662f\u6700\u5c0f\u4eae\u5ea6\uff0c100 \u662f\u71c8\u5149\u652f\u63f4\u7684\u6700\u9ad8\u4eae\u5ea6\u3002",
+                    "name": "\u4eae\u5ea6"
+                },
+                "color_name": {
+                    "description": "\u5bb9\u6613\u7406\u89e3\u7684\u8272\u5f69\u540d\u7a31\u3002",
+                    "name": "\u984f\u8272\u540d\u7a31"
+                },
+                "cycles": {
+                    "description": "\u7279\u6548\u57f7\u884c\u6b21\u6578\u3002",
+                    "name": "\u5faa\u74b0"
+                },
+                "mode": {
+                    "description": "\u6c7a\u5b9a\u984f\u8272\u5982\u4f55\u8b8a\u5316\u3002",
+                    "name": "\u6a21\u5f0f"
+                },
+                "period": {
+                    "description": "\u7279\u6548\u6301\u7e8c\u6642\u9593\u3002",
+                    "name": "\u9031\u671f"
+                },
+                "power_on": {
+                    "description": "\u5728\u7279\u6548\u671f\u9593\u3001\u5df2\u95dc\u9589\u7684\u71c8\u5149\u6703\u66ab\u6642\u4eae\u8d77\u3002",
+                    "name": "\u958b\u6a5f"
+                },
+                "rgb_color": {
+                    "description": "RGB \u683c\u5f0f\u7684\u66ab\u6642\u984f\u8272\u3002",
+                    "name": "RGB \u984f\u8272"
+                }
+            },
+            "name": "\u8108\u885d\u7279\u6548"
+        },
+        "effect_sky": {
+            "description": "\u958b\u59cb\u65bc LIFX \u71c8\u677f\u4e0a\u7684\u97cc\u9ad4\u57fa\u790e\u7684\u5929\u7a7a\u7279\u6548\u3001\u6a21\u64ec\u5929\u7a7a\u5834\u666f\u3002",
+            "fields": {
+                "cloud_saturation_max": {
+                    "description": "\u96f2\u5c64\u985e\u578b\u6700\u5927\u96f2\u5c64\u98fd\u548c\u5ea6\u3002",
+                    "name": "\u96f2\u5c64\u98fd\u548c\u5ea6\u6700\u5927\u503c"
+                },
+                "cloud_saturation_min": {
+                    "description": "\u96f2\u5c64\u985e\u578b\u6700\u5c0f\u96f2\u5c64\u98fd\u548c\u5ea6\u3002",
+                    "name": "\u96f2\u5c64\u98fd\u548c\u6700\u5c0f\u503c"
+                },
+                "palette": {
+                    "description": "\u7279\u6548\u4f7f\u7528\u7684 1 \u81f3 6 \u7a2e\u984f\u8272\u7684\u5217\u8868\uff0c\u4ee5\u8272\u8abf\uff080-360\uff09\u3001\u98fd\u548c\u5ea6\uff080-100\uff09\u3001\u4eae\u5ea6\uff080-100\uff09\u548c\u8272\u6eab\uff081500-9000\uff09\u503c\u8868\u793a\u3002",
+                    "name": "\u8abf\u8272\u677f"
+                },
+                "power_on": {
+                    "description": "\u5728\u7279\u6548\u958b\u59cb\u524d\u3001\u5c07\u958b\u555f\u5df2\u95dc\u9589\u7684\u71c8\u5149\u3002",
+                    "name": "\u958b\u6a5f"
+                },
+                "sky_type": {
+                    "description": "\u5c07\u7531\u7279\u6548\u52d5\u756b\u5316\u7684\u5929\u7a7a\u98a8\u683c\u3002",
+                    "name": "\u5929\u7a7a\u985e\u578b"
+                },
+                "speed": {
+                    "description": "\u65e5\u51fa\u8207\u65e5\u843d\u7684\u5929\u7a7a\u985e\u578b\u5c07\u9700\u8981\u591a\u9577\u6642\u9593\u5b8c\u6210\u3002\u5c0d\u65bc\u591a\u96f2\u5929\u7a7a\u985e\u578b\uff0c\u5247\u70ba\u96f2\u5c64\u5728\u88dd\u7f6e\u4e0a\u7684\u79fb\u52d5\u901f\u5ea6\u30020 \u8868\u793a\u6548\u679c\u5728\u6301\u7e8c\u6642\u9593\u5167\u57f7\u884c\u4e00\u6b21\uff0c\u4e4b\u5f8c\u9700\u8981\u8a2d\u5b9a\u3002",
+                    "name": "\u901f\u5ea6"
+                }
+            },
+            "name": "\u5929\u7a7a\u7279\u6548"
+        },
+        "effect_stop": {
+            "description": "\u505c\u6b62\u57f7\u884c\u4e2d\u7684\u7279\u6548\u3002",
+            "name": "\u505c\u6b62\u7279\u6548"
+        },
+        "paint_theme": {
+            "description": "\u65bc\u4e00\u500b\u6216\u591a\u500b LIFX \u71c8\u5149\u4e0a\u7e6a\u88fd\u63d0\u4f9b\u7684\u4e3b\u984c\u6216\u81ea\u8a02\u8abf\u8272\u677f\u3002",
+            "fields": {
+                "palette": {
+                    "description": "\u7279\u6548\u4f7f\u7528\u6700\u5c11 2 \u7a2e\u3001\u6700\u9ad8 16 \u7a2e\u984f\u8272\u5217\u8868\uff0c\u4ee5\u8272\u8abf\uff080-360\uff09\u3001\u98fd\u548c\u5ea6\uff080-100\uff09\u3001\u4eae\u5ea6\uff080-100\uff09\u548c\u8272\u6eab\uff081500-9000\uff09\u6578\u503c\u7e6a\u88fd\u76ee\u6a19\u71c8\u5149\u3002\u8986\u84cb '\u4e3b\u984c' \u5c6c\u6027\u3002",
+                    "name": "\u8abf\u8272\u677f"
+                },
+                "power_on": {
+                    "description": "\u5728\u7e6a\u88fd\u4e3b\u984c\u524d\u3001\u5c07\u958b\u555f\u5df2\u95dc\u9589\u7684\u71c8\u5149\u3002",
+                    "name": "\u958b\u6a5f"
+                },
+                "theme": {
+                    "description": "\u7528\u65bc\u7e6a\u88fd\u7684\u9810\u5b9a\u7fa9\u984f\u8272\u4e3b\u984c\u3002\u7531 '\u8abf\u8272\u677f' \u5c6c\u6027\u8986\u84cb\u3002",
+                    "name": "\u4e3b\u984c"
+                },
+                "transition": {
+                    "description": "\u7e6a\u88fd\u4e3b\u984c\u7684\u6301\u7e8c\u6642\u9593\uff08\u79d2\uff09\u3002",
+                    "name": "\u8f49\u63db"
+                }
+            },
+            "name": "\u7e6a\u88fd\u4e3b\u984c"
+        },
+        "set_hev_cycle_state": {
+            "description": "\u63a7\u5236 LIFX Clean \u71c8\u6ce1\u4e0a\u7684 HEV LED \u71c8\u3002",
+            "fields": {
+                "duration": {
+                    "description": "HEV LED \u71c8\u4fdd\u6301\u958b\u555f\u6642\u9593\u3002\u5982\u679c\u672a\u6307\u5b9a\u3001\u5247\u4f7f\u7528\u8a2d\u5b9a\u7684\u9810\u8a2d\u6301\u7e8c\u6642\u9593\u3002",
+                    "name": "\u6301\u7e8c\u6642\u9593"
+                },
+                "power": {
+                    "description": "\u958b\u59cb\u6216\u505c\u6b62\u6d88\u6bd2\u5faa\u74b0\u3002",
+                    "name": "\u555f\u7528"
+                }
+            },
+            "name": "\u8a2d\u5b9a HEV \u5faa\u74b0\u72c0\u614b"
+        },
+        "set_state": {
+            "description": "\u8a2d\u5b9a\u8272\u6eab/\u4eae\u5ea6\u3001\u4e26\u53ef\u80fd\u958b\u555f/\u95dc\u9589\u71c8\u5149\u3002",
+            "fields": {
+                "infrared": {
+                    "description": "\u7576\u5149\u7dda\u4eae\u5ea6\u4f4e\u6642\uff0c\u81ea\u52d5\u8abf\u6574\u7d05\u5916\u7dda\u7b49\u7d1a\u3002",
+                    "name": "\u7d05\u5916\u7dda"
+                },
+                "power": {
+                    "description": "\u958b\u555f\u6216\u95dc\u9589\u71c8\u5149\u3002\u4fdd\u7559\u5247\u4fdd\u6301\u96fb\u6e90\u3002",
+                    "name": "\u96fb\u6e90"
+                },
+                "transition": {
+                    "description": "\u81f3\u6700\u7d42\u72c0\u614b\u7684\u6301\u7e8c\u6642\u9593\u3002",
+                    "name": "\u8f49\u63db"
+                },
+                "zones": {
+                    "description": "\u53d7\u5f71\u97ff\u7684\u5340\u57df\u7de8\u865f\u5217\u8868\uff08\u6bcf\u500b LIFX Z \u67098\u500b\u3001\u5f9e 0 \u958b\u59cb\uff09\u3002",
+                    "name": "\u5340\u57df"
+                }
+            },
+            "name": "\u8a2d\u5b9a\u72c0\u614b"
+        }
+    }
+}

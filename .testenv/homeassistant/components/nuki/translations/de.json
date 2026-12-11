@@ -1,0 +1,81 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Ger\u00e4t ist bereits konfiguriert",
+            "reauth_successful": "Die erneute Authentifizierung war erfolgreich"
+        },
+        "error": {
+            "cannot_connect": "Verbindung fehlgeschlagen",
+            "invalid_auth": "Ung\u00fcltige Authentifizierung",
+            "unknown": "Unerwarteter Fehler"
+        },
+        "step": {
+            "reauth_confirm": {
+                "data": {
+                    "encrypt_token": "Verwende zur Authentifizierung ein verschl\u00fcsseltes Token.",
+                    "token": "Zugriffstoken"
+                },
+                "description": "Die Nuki-Integration muss sich bei deiner Bridge neu authentifizieren.",
+                "title": "Authentifizierung f\u00fcr {name} abgelaufen"
+            },
+            "user": {
+                "data": {
+                    "encrypt_token": "Verwende zur Authentifizierung ein verschl\u00fcsseltes Token.",
+                    "host": "Host",
+                    "port": "Port",
+                    "token": "Zugriffstoken"
+                },
+                "data_description": {
+                    "host": "Der Hostname oder die IP-Adresse deiner Nuki Bridge. Beispiel: {sample_ip}."
+                }
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "ring_action": {
+                "name": "Klingelaktion"
+            }
+        },
+        "lock": {
+            "nuki_lock": {
+                "state_attributes": {
+                    "battery_critical": {
+                        "state": {
+                            "off": "Normal",
+                            "on": "Niedrig"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "issues": {
+        "https_webhook": {
+            "description": "Die Nuki Bridge kann keine Ereignisse an eine HTTPS-Adresse (SSL) pushen, bitte konfiguriere eine (lokale) HTTP-Adresse unter \u201eHome Assistant URL\u201c in den [Netzwerkeinstellungen]({network_link}). Die aktuelle (lokale) Adresse ist: `{base_url}`, eine g\u00fcltige Adresse k\u00f6nnte z. B. `{sample_url}`sein, wobei `{sample_ip}` die IP des Home-Assistant-Ger\u00e4ts ist.",
+            "title": "Nuki Webhook-URL verwendet HTTPS (SSL)"
+        }
+    },
+    "services": {
+        "lock_n_go": {
+            "description": "Entriegelt die T\u00fcr, wartet ein paar Sekunden und verriegelt dann wieder. Die Wartezeit kann \u00fcber die App angepasst werden.",
+            "fields": {
+                "unlatch": {
+                    "description": "Ob die T\u00fcr beim Entriegeln auch ge\u00f6ffnet (die Falle gezogen) werden soll.",
+                    "name": "\u00d6ffnen"
+                }
+            },
+            "name": "Lock 'n' Go"
+        },
+        "set_continuous_mode": {
+            "description": "Aktiviert oder deaktiviert den Dauermodus am Nuki Opener.",
+            "fields": {
+                "enable": {
+                    "description": "Ob die Funktion aktiviert oder deaktiviert werden soll.",
+                    "name": "Aktivieren"
+                }
+            },
+            "name": "Dauermodus einstellen"
+        }
+    }
+}

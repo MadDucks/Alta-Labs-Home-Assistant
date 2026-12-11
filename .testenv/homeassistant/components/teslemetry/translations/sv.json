@@ -1,0 +1,1594 @@
+{
+    "common": {
+        "abort": "Avbryt",
+        "days_of_week": "Veckodagar",
+        "days_of_week_description": "V\u00e4lj vilka dagar detta schema ska vara aktiverat. Du kan v\u00e4lja flera dagar.",
+        "descr_pin": "4-siffrig kod f\u00f6r att aktivera eller inaktivera inst\u00e4llningen",
+        "end_time": "Sluttid",
+        "end_time_description": "Den tid d\u00e5 schemat slutar, t.ex. 01:05 f\u00f6r 1:05 AM.",
+        "location_description": "Den ungef\u00e4rliga plats d\u00e4r fordonet m\u00e5ste befinna sig f\u00f6r att anv\u00e4nda detta schema. Standard \u00e4r den plats som konfigurerats av Home Assistant.",
+        "not_available": "Inte tillg\u00e4nglig",
+        "one_time": "Eng\u00e5ngs",
+        "one_time_description": "Om detta \u00e4r ett eng\u00e5ngsschema.",
+        "precondition_time": "Tid f\u00f6r f\u00f6rkonditionering",
+        "precondition_time_description": "Den tid d\u00e5 fordonet ska slutf\u00f6ra f\u00f6rkonditionering, t.ex. 01:05 f\u00f6r 1:05 AM.",
+        "schedule_enable_description": "Om det h\u00e4r schemat ska \u00f6verv\u00e4gas f\u00f6r k\u00f6rning.",
+        "schedule_id": "Schema-ID",
+        "schedule_id_description": "Schemats ID, anv\u00e4nd ett befintligt ID f\u00f6r att \u00e4ndra.",
+        "schedule_id_remove_description": "ID:t f\u00f6r schemat som ska tas bort.",
+        "schedule_name_description": "Namnet p\u00e5 schemat.",
+        "start_time": "Starttid",
+        "start_time_description": "Den tid d\u00e5 schemat b\u00f6rjar, t.ex. 01:05 f\u00f6r 1:05 AM.",
+        "vehicle": "Fordon",
+        "vehicle_to_remove_schedule": "Fordon att ta bort schema fr\u00e5n.",
+        "vehicle_to_schedule": "Fordon att schemal\u00e4gga.",
+        "wake_up_failed": "Det gick inte att v\u00e4cka fordonet: {message}",
+        "wake_up_timeout": "Timeout vid f\u00f6rs\u00f6k att v\u00e4cka fordonet"
+    },
+    "config": {
+        "abort": {
+            "already_configured": "Kontot \u00e4r redan konfigurerat",
+            "reauth_account_mismatch": "Kontot f\u00f6r omautentisering st\u00e4mmer inte \u00f6verens med det ursprungliga kontot",
+            "reconfigure_account_mismatch": "Omkonfigurationskontot matchar inte det ursprungliga kontot"
+        },
+        "error": {
+            "cannot_connect": "Det gick inte att ansluta",
+            "invalid_access_token": "Ogiltig \u00e5tkomsttoken",
+            "subscription_required": "Prenumeration kr\u00e4vs, bes\u00f6k {short_url}",
+            "unknown": "Ov\u00e4ntat fel"
+        },
+        "step": {
+            "reauth_confirm": {
+                "description": "{name}-integrationen m\u00e5ste autentisera ditt konto igen",
+                "title": "Autentiseringen har upph\u00f6rt att g\u00e4lla f\u00f6r {name}"
+            }
+        }
+    },
+    "config_subentries": {
+        "energy_site": {
+            "abort": {
+                "all_sites_added": "Varje tillg\u00e4nglig energiplats med en Powerwall p\u00e5 ditt Teslemetry-konto har redan lagts till f\u00f6r lokal styrning.",
+                "already_configured": "Enheten \u00e4r redan konfigurerad",
+                "cannot_connect": "Det gick inte att ansluta",
+                "entry_not_loaded": "Teslemetry-kontot m\u00e5ste l\u00e4sas in innan lokal kontroll konfigureras. F\u00f6rs\u00f6k igen n\u00e4r det har l\u00e4sts in.",
+                "no_powerwall": "Lokal styrning kr\u00e4ver en Powerwall, och ingen energiplats med en s\u00e5dan \u00e4r f\u00f6r n\u00e4rvarande tillg\u00e4nglig p\u00e5 ditt Teslemetry-konto.",
+                "reconfigure_successful": "Omkonfigurationen lyckades"
+            },
+            "error": {
+                "cannot_connect": "Det gick inte att ansluta",
+                "invalid_password": "Ogiltig autentisering",
+                "key_expired": "Godk\u00e4nnandef\u00f6nstret p\u00e5 din Powerwall st\u00e4ngdes innan nyckeln godk\u00e4ndes. V\u00e4lj Skicka f\u00f6r att \u00f6ppna ett nytt f\u00f6nster, v\u00e4xla str\u00f6mbrytaren p\u00e5 din prim\u00e4ra Powerwall fr\u00e5n Av till P\u00e5 f\u00f6r att godk\u00e4nna nyckeln och v\u00e4lj sedan Skicka igen.",
+                "key_not_approved": "Ditt Powerwall-system avvisade Home Assistants nyckel eftersom den inte har godk\u00e4nts. V\u00e4xla din prim\u00e4ra Powerwalls str\u00f6mbrytare fr\u00e5n Av till P\u00e5 f\u00f6r att godk\u00e4nna den och v\u00e4lj sedan Skicka igen.",
+                "key_not_registered": "Home Assistants nyckel \u00e4r inte l\u00e4ngre registrerad p\u00e5 ditt Powerwall-system. Starta om installationen f\u00f6r att registrera den igen.",
+                "key_pending": "Home Assistants nyckel har inte godk\u00e4nts \u00e4n. V\u00e4xla din prim\u00e4ra Powerwalls str\u00f6mbrytare fr\u00e5n Av till P\u00e5 f\u00f6r att godk\u00e4nna den och v\u00e4lj sedan Skicka igen."
+            },
+            "initiate_flow": {
+                "reconfigure": "Omkonfigurera energianl\u00e4ggning",
+                "user": "L\u00e4gg till lokal energiplats"
+            },
+            "step": {
+                "credentials": {
+                    "data": {
+                        "host": "V\u00e4rd",
+                        "password": "L\u00f6senord"
+                    },
+                    "description": "Ange ditt Powerwall-systems lokala n\u00e4tverksadress och dess Wi-Fi-l\u00f6senord. Endast de sista 5 tecknen i l\u00f6senordet beh\u00f6vs \u2013 du hittar dem p\u00e5 QR-etiketten bakom framsidan av din Powerwall 3 eller bakom Backup Gateway-luckan p\u00e5 Powerwall 2.",
+                    "title": "Anslut till ditt Powerwall-system"
+                },
+                "pair": {
+                    "description": "Sl\u00e5 av/p\u00e5-knappen p\u00e5 din prim\u00e4ra Powerwall och sl\u00e5 sedan p\u00e5 den igen f\u00f6r att godk\u00e4nna Home Assistants \u00e5tkomst och forts\u00e4tt sedan. Detta beh\u00f6ver bara g\u00f6ras en g\u00e5ng. Att ta bort den h\u00e4r integrationen senare \u00e5terkallar inte \u00e5tkomsten p\u00e5 din Powerwall eller Backup Gateway.",
+                    "title": "Godk\u00e4nn den lokala \u00e5tkomstnyckeln"
+                },
+                "user": {
+                    "data": {
+                        "site_id": "Energiplats"
+                    },
+                    "description": "V\u00e4lj den Teslemetry-energiplats vars Powerwall du vill styra \u00f6ver ditt lokala n\u00e4tverk.",
+                    "title": "L\u00e4gg till lokal energiplats"
+                }
+            }
+        },
+        "vehicle": {
+            "abort": {
+                "all_vehicles_added": "Alla tillg\u00e4ngliga fordon p\u00e5 ditt Teslemetry-konto har redan lagts till som lokala fordon.",
+                "already_configured": "Enheten \u00e4r redan konfigurerad",
+                "bluetooth_not_available": "Att l\u00e4gga till ett fordon via Bluetooth kr\u00e4ver en Bluetooth-adapter p\u00e5 v\u00e4rddatorn som k\u00f6r Home Assistant eller en fj\u00e4rransluten Bluetooth-proxy med st\u00f6d f\u00f6r aktiva anslutningar, till exempel en Bluetooth-proxy fr\u00e5n ESPHome. Shelly-enheter lyssnar bara efter Bluetooth-enheter och kan inte ansluta till ett fordon.",
+                "entry_not_loaded": "Konfigurationsposten f\u00f6r Teslemetry har inte laddats. Se till att den \u00e4r korrekt konfigurerad innan du l\u00e4gger till ett fordon.",
+                "no_supported_vehicles": "Inget av de fordon som \u00e5terst\u00e5r att l\u00e4gga till har st\u00f6d f\u00f6r Bluetooth-kommandon. Fordon utan protokollet f\u00f6r fordonskommandon, till exempel Model S och Model X tillverkade f\u00f6re 2021, kan inte l\u00e4ggas till som lokala fordon."
+            },
+            "error": {
+                "auth_not_started": "Fordonet kunde inte starta beg\u00e4ran om nyckelkort. V\u00e4ck fordonet och v\u00e4lj sedan Skicka f\u00f6r att f\u00f6rs\u00f6ka igen.",
+                "cannot_connect": "Det gick inte att ansluta",
+                "confirm_timeout": "Nyckeln bekr\u00e4ftades inte i tid p\u00e5 fordonets peksk\u00e4rm. V\u00e4lj Skicka, h\u00e5ll fram ett nyckelkort och bekr\u00e4fta sedan uppmaningen p\u00e5 fordonets peksk\u00e4rm.",
+                "key_load_failed": "Bluetooth-nyckelfilen {key_file} kunde inte l\u00e4sas in. Kontrollera att den \u00e4r en giltig privat nyckel och att Home Assistant har beh\u00f6righet att l\u00e4sa den och f\u00f6rs\u00f6k sedan igen.",
+                "key_unverified": "Nyckeln lades till, men fordonets svar kunde inte verifieras. V\u00e4lj Skicka f\u00f6r att f\u00f6rs\u00f6ka igen.",
+                "no_connection_slot": "Alla Bluetooth-adaptrar eller proxyservrar som kan n\u00e5 fordonet saknar lediga anslutningsplatser. Frig\u00f6r en anslutningsplats p\u00e5 en Bluetooth-proxy eller l\u00e4gg till en proxy n\u00e4ra fordonet och f\u00f6rs\u00f6k sedan igen.",
+                "pair_denied": "Nyckeln avvisades p\u00e5 fordonets peksk\u00e4rm. V\u00e4lj Skicka och h\u00e5ll fram ett nyckelkort f\u00f6r att f\u00f6rs\u00f6ka igen.",
+                "pair_failed": "Fordonet avvisade nyckeln. Kontrollera att det inte \u00e4r i betj\u00e4ningsl\u00e4ge och inte redan har det maximala antalet nycklar, f\u00f6rs\u00f6k sedan igen.",
+                "tap_timeout": "Nyckelkortet h\u00f6lls inte fram i tid. V\u00e4lj Skicka och h\u00e5ll fram ett nyckelkort inom 30 sekunder.",
+                "vehicle_busy": "Fordonet \u00e4r upptaget och kan redan ha maximalt antal Bluetooth-anslutningar. Koppla fr\u00e5n andra telefoner eller enheter fr\u00e5n fordonet och f\u00f6rs\u00f6k sedan igen.",
+                "weak_signal": "Fordonets Bluetooth-signal \u00e4r f\u00f6r svag f\u00f6r att ansluta. Flytta fordonet n\u00e4rmare en Bluetooth-adapter eller l\u00e4gg till en Bluetooth-proxy n\u00e4ra det och f\u00f6rs\u00f6k sedan igen."
+            },
+            "initiate_flow": {
+                "user": "L\u00e4gg till lokalt fordon"
+            },
+            "progress": {
+                "pair": "H\u00e5ll ett nyckelkort mot kortl\u00e4saren i mittkonsolen nu. Fordonet slutar v\u00e4nta efter ungef\u00e4r 30 sekunder."
+            },
+            "step": {
+                "instructions": {
+                    "description": "Fordonet {vin} har inte Bluetooth-nyckeln f\u00f6r Home Assistant i sin nyckellista. Det \u00e4r v\u00e4ntat f\u00f6rsta g\u00e5ngen och om nyckeln har tagits bort fr\u00e5n fordonet. F\u00f6r att l\u00e4gga till den v\u00e4ljer du **Skicka** och h\u00e5ller sedan ett nyckelkort mot kortl\u00e4saren i mittkonsolen inom ungef\u00e4r 30 sekunder. Fordonets peksk\u00e4rm visar en uppmaning medan den v\u00e4ntar p\u00e5 kortet."
+                },
+                "scan": {
+                    "description": "Hemassistenten kommer att leta efter fordonet {vin} via Bluetooth. Se till att fordonet \u00e4r inom Bluetooth-r\u00e4ckvidden f\u00f6r en Home Assistant Bluetooth-adapter och har f\u00e4rre \u00e4n tre telefonknappar inom r\u00e4ckh\u00e5ll, forts\u00e4tt sedan.",
+                    "title": "Konfigurera Bluetooth-kontroll"
+                },
+                "user": {
+                    "data": {
+                        "vin": "Fordon"
+                    },
+                    "data_description": {
+                        "vin": "Den enhet som ska anv\u00e4ndas f\u00f6r att m\u00f6jligg\u00f6ra lokal Bluetooth-styrning."
+                    },
+                    "description": "V\u00e4lj vilket av dina ber\u00e4ttigade fordon som du vill konfigurera den lokala Bluetooth-anslutningen f\u00f6r.",
+                    "title": "L\u00e4gg till lokalt fordon"
+                }
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "automatic_blind_spot_camera": {
+                "name": "Automatisk kamera f\u00f6r d\u00f6da vinkeln"
+            },
+            "automatic_emergency_braking_off": {
+                "name": "Automatisk n\u00f6dbromsning av"
+            },
+            "backup_capable": {
+                "name": "Kan s\u00e4kerhetskopieras"
+            },
+            "blind_spot_collision_warning_chime": {
+                "name": "Varningssignal f\u00f6r kollision i d\u00f6da vinkeln"
+            },
+            "bms_full_charge_complete": {
+                "name": "BMS full laddning"
+            },
+            "brake_pedal": {
+                "name": "Bromspedal"
+            },
+            "cellular": {
+                "name": "Mobiln\u00e4t"
+            },
+            "charge_enable_request": {
+                "name": "Beg\u00e4ran om laddningsaktivering"
+            },
+            "charge_port_cold_weather_mode": {
+                "name": "Laddningsportsl\u00e4ge f\u00f6r kallt v\u00e4der"
+            },
+            "charge_state_battery_heater_on": {
+                "name": "Batteriv\u00e4rmare"
+            },
+            "charge_state_charger_phases": {
+                "name": "Laddaren har flera faser"
+            },
+            "charge_state_conn_charge_cable": {
+                "name": "Laddningskabel"
+            },
+            "charge_state_preconditioning_enabled": {
+                "name": "F\u00f6rkonditionering aktiverad"
+            },
+            "charge_state_scheduled_charging_pending": {
+                "name": "Schemalagd laddning v\u00e4ntar"
+            },
+            "charge_state_trip_charging": {
+                "name": "Reseladdning"
+            },
+            "climate_state_cabin_overheat_protection_actively_cooling": {
+                "name": "Skydd mot \u00f6verhettning i kup\u00e9n aktiv"
+            },
+            "climate_state_is_preconditioning": {
+                "name": "F\u00f6rkonditionering"
+            },
+            "climate_state_is_rear_defroster_on": {
+                "name": "Bakre defroster"
+            },
+            "components_grid_services_enabled": {
+                "name": "Grid-tj\u00e4nster aktiverade"
+            },
+            "dc_dc_enable": {
+                "name": "DC till DC-omvandlare"
+            },
+            "defrost_for_preconditioning": {
+                "name": "Avfrostning f\u00f6r f\u00f6rkonditionering"
+            },
+            "drive_rail": {
+                "name": "Drivskena"
+            },
+            "driver_seat_occupied": {
+                "name": "F\u00f6rars\u00e4tet upptaget"
+            },
+            "emergency_lane_departure_avoidance": {
+                "name": "Undvikande av n\u00f6dk\u00f6rningsfil"
+            },
+            "europe_vehicle": {
+                "name": "Europeiskt fordon"
+            },
+            "fast_charger_present": {
+                "name": "Snabbladdare finns"
+            },
+            "gps_state": {
+                "name": "GPS-tillst\u00e5nd"
+            },
+            "grid_services_active": {
+                "name": "Eln\u00e4tstj\u00e4nster aktiva"
+            },
+            "grid_status": {
+                "name": "Eln\u00e4t status"
+            },
+            "guest_mode_enabled": {
+                "name": "G\u00e4stl\u00e4ge aktiverat"
+            },
+            "homelink_nearby": {
+                "name": "Homelink i n\u00e4rheten"
+            },
+            "hvac_auto_mode": {
+                "name": "HVAC autol\u00e4ge"
+            },
+            "hvil": {
+                "name": "Fel i f\u00f6rreglingsslingan f\u00f6r h\u00f6gsp\u00e4nning"
+            },
+            "lights_hazards_active": {
+                "name": "Varningsblinkers"
+            },
+            "lights_high_beams": {
+                "name": "Helljus"
+            },
+            "located_at_favorite": {
+                "name": "P\u00e5 favoritplatsen"
+            },
+            "located_at_home": {
+                "name": "Hemma"
+            },
+            "located_at_work": {
+                "name": "P\u00e5 jobbet"
+            },
+            "offroad_lightbar_present": {
+                "name": "Ljusramp f\u00f6r offroad"
+            },
+            "pin_to_drive_enabled": {
+                "name": "PIN to Drive aktiverad"
+            },
+            "rear_display_hvac_enabled": {
+                "name": "Bakre display HVAC"
+            },
+            "remote_start_enabled": {
+                "name": "Fj\u00e4rrstart"
+            },
+            "right_hand_drive": {
+                "name": "H\u00f6gerstyrd"
+            },
+            "seat_vent_enabled": {
+                "name": "S\u00e4tesventilation aktiverad"
+            },
+            "service_mode": {
+                "name": "Servicel\u00e4ge"
+            },
+            "speed_limit_mode": {
+                "name": "Hastighet begr\u00e4nsad"
+            },
+            "state": {
+                "name": "Status"
+            },
+            "storm_mode_active": {
+                "name": "Stormvarning aktiv"
+            },
+            "supercharger_session_trip_planner": {
+                "name": "Reseplanerare f\u00f6r Supercharger"
+            },
+            "vehicle_state_dashcam_state": {
+                "name": "Dashcam"
+            },
+            "vehicle_state_df": {
+                "name": "F\u00f6rard\u00f6rr"
+            },
+            "vehicle_state_dr": {
+                "name": "V\u00e4nster bakd\u00f6rr"
+            },
+            "vehicle_state_fd_window": {
+                "name": "F\u00f6nster v\u00e4nster fram"
+            },
+            "vehicle_state_fp_window": {
+                "name": "F\u00f6nster h\u00f6ger fram"
+            },
+            "vehicle_state_is_user_present": {
+                "name": "Anv\u00e4ndare n\u00e4rvarande"
+            },
+            "vehicle_state_pf": {
+                "name": "H\u00f6ger framd\u00f6rr"
+            },
+            "vehicle_state_pr": {
+                "name": "H\u00f6ger bakd\u00f6rr"
+            },
+            "vehicle_state_rd_window": {
+                "name": "F\u00f6nster v\u00e4nster bak"
+            },
+            "vehicle_state_rp_window": {
+                "name": "F\u00f6nster h\u00f6ger bak"
+            },
+            "vehicle_state_tpms_soft_warning_fl": {
+                "name": "D\u00e4cktrycksvarning v\u00e4nster fram"
+            },
+            "vehicle_state_tpms_soft_warning_fr": {
+                "name": "D\u00e4cktrycksvarning h\u00f6ger fram"
+            },
+            "vehicle_state_tpms_soft_warning_rl": {
+                "name": "D\u00e4cktrycksvarning v\u00e4nster bak"
+            },
+            "vehicle_state_tpms_soft_warning_rr": {
+                "name": "D\u00e4cktrycksvarning h\u00f6ger bak"
+            },
+            "wifi": {
+                "name": "Wi-Fi"
+            },
+            "wiper_heat_enabled": {
+                "name": "Torkarv\u00e4rme"
+            }
+        },
+        "button": {
+            "boombox": {
+                "name": "Spela prutt"
+            },
+            "enable_keyless_driving": {
+                "name": "Nyckelfri k\u00f6rning"
+            },
+            "flash_lights": {
+                "name": "Blinka med ljusen"
+            },
+            "homelink": {
+                "name": "Homelink"
+            },
+            "honk": {
+                "name": "Tuta"
+            },
+            "wake": {
+                "name": "V\u00e4ck"
+            }
+        },
+        "calendar": {
+            "tariff_content_v2": {
+                "name": "K\u00f6ptariff"
+            },
+            "tariff_content_v2_sell_tariff": {
+                "name": "S\u00e4ljtariff"
+            }
+        },
+        "climate": {
+            "climate_state_cabin_overheat_protection": {
+                "name": "Skydd mot \u00f6verhettning av kup\u00e9n"
+            },
+            "driver_temp": {
+                "name": "Klimat",
+                "state_attributes": {
+                    "fan_mode": {
+                        "state": {
+                            "bioweapon": "F\u00f6rsvar mot biologiska vapen",
+                            "off": "Av"
+                        }
+                    },
+                    "preset_mode": {
+                        "state": {
+                            "camp": "Campingl\u00e4ge",
+                            "keep": "Normal",
+                            "off": "Normal"
+                        }
+                    }
+                }
+            }
+        },
+        "cover": {
+            "charge_state_charge_port_door_open": {
+                "name": "Lucka till laddkontakt"
+            },
+            "tonneau": {
+                "name": "Flaket"
+            },
+            "vehicle_state_ft": {
+                "name": "Frunk (fr\u00e4mre bagageutrymme)"
+            },
+            "vehicle_state_rt": {
+                "name": "Bagage"
+            },
+            "vehicle_state_sun_roof_state": {
+                "name": "Taklucka"
+            }
+        },
+        "device_tracker": {
+            "location": {
+                "name": "Plats"
+            },
+            "origin": {
+                "name": "Startpunkt"
+            },
+            "route": {
+                "name": "Rutt"
+            }
+        },
+        "lock": {
+            "charge_state_charge_port_latch": {
+                "name": "L\u00e5s f\u00f6r laddningskabel"
+            },
+            "vehicle_state_locked": {
+                "name": "L\u00e5s"
+            },
+            "vehicle_state_speed_limit_mode_active": {
+                "name": "Hastighetsbegr\u00e4nsning"
+            }
+        },
+        "media_player": {
+            "media": {
+                "name": "Mediaspelare"
+            }
+        },
+        "number": {
+            "backup_reserve_percent": {
+                "name": "Backup reserv"
+            },
+            "charge_state_charge_current_request": {
+                "name": "Laddstr\u00f6m"
+            },
+            "charge_state_charge_limit_soc": {
+                "name": "Gr\u00e4ns f\u00f6r laddning"
+            },
+            "off_grid_vehicle_charging_reserve_percent": {
+                "name": "\u00d6driftsreserv"
+            }
+        },
+        "select": {
+            "climate_state_seat_fan_front_left": {
+                "name": "S\u00e4teskylare fram v\u00e4nster",
+                "state": {
+                    "high": "H\u00f6g",
+                    "low": "L\u00e5g",
+                    "medium": "Medel",
+                    "off": "Av"
+                }
+            },
+            "climate_state_seat_fan_front_right": {
+                "name": "S\u00e4teskylare fram h\u00f6ger",
+                "state": {
+                    "high": "H\u00f6g",
+                    "low": "L\u00e5g",
+                    "medium": "Medel",
+                    "off": "Av"
+                }
+            },
+            "climate_state_seat_heater_left": {
+                "name": "S\u00e4tesv\u00e4rmare v\u00e4nster fram",
+                "state": {
+                    "high": "H\u00f6g",
+                    "low": "L\u00e5g",
+                    "medium": "Medel",
+                    "off": "Av"
+                }
+            },
+            "climate_state_seat_heater_rear_center": {
+                "name": "S\u00e4tesv\u00e4rmare bakre mitt",
+                "state": {
+                    "high": "H\u00f6g",
+                    "low": "L\u00e5g",
+                    "medium": "Medel",
+                    "off": "Av"
+                }
+            },
+            "climate_state_seat_heater_rear_left": {
+                "name": "S\u00e4tesv\u00e4rmare v\u00e4nster bak",
+                "state": {
+                    "high": "H\u00f6g",
+                    "low": "L\u00e5g",
+                    "medium": "Medel",
+                    "off": "Av"
+                }
+            },
+            "climate_state_seat_heater_rear_right": {
+                "name": "S\u00e4tesv\u00e4rmare h\u00f6ger bak",
+                "state": {
+                    "high": "H\u00f6g",
+                    "low": "L\u00e5g",
+                    "medium": "Medel",
+                    "off": "Av"
+                }
+            },
+            "climate_state_seat_heater_right": {
+                "name": "S\u00e4tesv\u00e4rmare h\u00f6ger fram",
+                "state": {
+                    "high": "H\u00f6g",
+                    "low": "L\u00e5g",
+                    "medium": "Medel",
+                    "off": "Av"
+                }
+            },
+            "climate_state_seat_heater_third_row_left": {
+                "name": "S\u00e4tesv\u00e4rmare tredje raden v\u00e4nster",
+                "state": {
+                    "high": "H\u00f6g",
+                    "low": "L\u00e5g",
+                    "medium": "Medel",
+                    "off": "Av"
+                }
+            },
+            "climate_state_seat_heater_third_row_right": {
+                "name": "S\u00e4tesv\u00e4rmare tredje raden h\u00f6ger",
+                "state": {
+                    "high": "H\u00f6g",
+                    "low": "L\u00e5g",
+                    "medium": "Medel",
+                    "off": "Av"
+                }
+            },
+            "climate_state_steering_wheel_heat_level": {
+                "name": "Rattv\u00e4rme",
+                "state": {
+                    "high": "H\u00f6g",
+                    "low": "L\u00e5g",
+                    "off": "Av"
+                }
+            },
+            "components_customer_preferred_export_rule": {
+                "name": "Till\u00e5t export",
+                "state": {
+                    "battery_ok": "Batteri",
+                    "never": "Aldrig",
+                    "pv_only": "Endast solenergi"
+                }
+            },
+            "default_real_mode": {
+                "name": "Driftl\u00e4ge",
+                "state": {
+                    "autonomous": "Autonom",
+                    "backup": "S\u00e4kerhetskopia",
+                    "self_consumption": "Egenf\u00f6rbrukning"
+                }
+            }
+        },
+        "sensor": {
+            "battery_energy_exported": {
+                "name": "Batteri exporterat"
+            },
+            "battery_energy_imported_from_generator": {
+                "name": "Batteri importerat fr\u00e5n generator"
+            },
+            "battery_energy_imported_from_grid": {
+                "name": "Batteri importerat fr\u00e5n eln\u00e4t"
+            },
+            "battery_energy_imported_from_solar": {
+                "name": "Batteri importerat fr\u00e5n solenergi"
+            },
+            "battery_power": {
+                "name": "Batterikraft"
+            },
+            "bms_state": {
+                "name": "BMS-tillst\u00e5nd",
+                "state": {
+                    "charge": "Laddning",
+                    "clear_fault": "Rensa fel",
+                    "drive": "K\u00f6r",
+                    "fault": "Fel",
+                    "full_electric_in_motion": "Helt elektrisk i r\u00f6relse",
+                    "standby": "Vilol\u00e4ge",
+                    "support": "Support",
+                    "system_not_available": "Systemet \u00e4r inte tillg\u00e4ngligt",
+                    "test": "Test",
+                    "weld": "Svets"
+                }
+            },
+            "brake_pedal_position": {
+                "name": "Bromspedalens l\u00e4ge"
+            },
+            "brick_voltage_max": {
+                "name": "Bricksp\u00e4nning max"
+            },
+            "brick_voltage_min": {
+                "name": "Bricksp\u00e4nning min"
+            },
+            "charge_rate_mile_per_hour": {
+                "name": "Laddningshastighet"
+            },
+            "charge_state_battery_level": {
+                "name": "Batteriniv\u00e5"
+            },
+            "charge_state_battery_range": {
+                "name": "Batteriets r\u00e4ckvidd"
+            },
+            "charge_state_charge_energy_added": {
+                "name": "Tillf\u00f6rd laddningsenergi"
+            },
+            "charge_state_charge_rate": {
+                "name": "Laddningshastighet"
+            },
+            "charge_state_charger_actual_current": {
+                "name": "Laddarens str\u00f6m"
+            },
+            "charge_state_charger_power": {
+                "name": "Laddarens effekt"
+            },
+            "charge_state_charger_voltage": {
+                "name": "Laddarens sp\u00e4nning"
+            },
+            "charge_state_charging_state": {
+                "name": "Laddar",
+                "state": {
+                    "charging": "Laddar",
+                    "complete": "F\u00e4rdig",
+                    "disconnected": "Fr\u00e5nkopplad",
+                    "no_power": "Ingen str\u00f6m",
+                    "starting": "Startar",
+                    "stopped": "Stoppad"
+                }
+            },
+            "charge_state_conn_charge_cable": {
+                "name": "Laddningskabel",
+                "state": {
+                    "gb_ac": "GB/AC",
+                    "gb_dc": "GB/DC",
+                    "iec": "IEC",
+                    "sae": "SAE"
+                }
+            },
+            "charge_state_est_battery_range": {
+                "name": "Uppskatta batteriets r\u00e4ckvidd"
+            },
+            "charge_state_fast_charger_type": {
+                "name": "Typ av snabbladdare"
+            },
+            "charge_state_ideal_battery_range": {
+                "name": "Idealisk batterir\u00e4ckvidd"
+            },
+            "charge_state_minutes_to_full_charge": {
+                "name": "Tid till full laddning"
+            },
+            "charge_state_usable_battery_level": {
+                "name": "Anv\u00e4ndbar batteriniv\u00e5"
+            },
+            "climate_state_driver_temp_setting": {
+                "name": "F\u00f6rarsidans temperaturinst\u00e4llning"
+            },
+            "climate_state_inside_temp": {
+                "name": "Innetemperatur"
+            },
+            "climate_state_outside_temp": {
+                "name": "Utetemperatur"
+            },
+            "climate_state_passenger_temp_setting": {
+                "name": "Passagerarsidans temperaturinst\u00e4llning"
+            },
+            "consumer_energy_imported_from_battery": {
+                "name": "Konsument importerad fr\u00e5n batteri"
+            },
+            "consumer_energy_imported_from_generator": {
+                "name": "Konsument importerad fr\u00e5n generator"
+            },
+            "consumer_energy_imported_from_grid": {
+                "name": "Konsument importerad fr\u00e5n eln\u00e4t"
+            },
+            "consumer_energy_imported_from_solar": {
+                "name": "Konsument importerad fr\u00e5n solenergi"
+            },
+            "credit_balance": {
+                "name": "Teslemetry-kommandopo\u00e4ng",
+                "unit_of_measurement": "po\u00e4ng"
+            },
+            "credit_quota": {
+                "name": "Teslemetry-kommando kvot anv\u00e4nt"
+            },
+            "cruise_follow_distance": {
+                "name": "Farth\u00e5llare avst\u00e5nd till framf\u00f6rvarande"
+            },
+            "cruise_set_speed": {
+                "name": "Farth\u00e5llare inst\u00e4lld hastighet"
+            },
+            "current_limit_mph": {
+                "name": "Nuvarande hastighetsgr\u00e4ns"
+            },
+            "dc_charging_energy_in": {
+                "name": "DC-laddning energi in"
+            },
+            "dc_charging_power": {
+                "name": "DC-laddning effekt"
+            },
+            "di_axle_speed_f": {
+                "name": "Fr\u00e4mre drivning inverterns axelhastighet"
+            },
+            "di_axle_speed_r": {
+                "name": "Bakre drivning inverterns axelhastighet"
+            },
+            "di_axle_speed_rel": {
+                "name": "Bakre v\u00e4nster drivning inverterns axelhastighet"
+            },
+            "di_axle_speed_rer": {
+                "name": "Bakre h\u00f6ger drivning inverterns axelhastighet"
+            },
+            "di_heatsink_tf": {
+                "name": "Fr\u00e4mre drivning inverterns kylfl\u00e4nstemperatur"
+            },
+            "di_heatsink_tr": {
+                "name": "Bakre drivning inverterns kylfl\u00e4nstemperatur"
+            },
+            "di_heatsink_trel": {
+                "name": "Bakre v\u00e4nster drivning inverterns kylfl\u00e4nstemperatur"
+            },
+            "di_heatsink_trer": {
+                "name": "Bakre h\u00f6ger drivning inverterns kylfl\u00e4nstemperatur"
+            },
+            "di_inverter_tf": {
+                "name": "Fr\u00e4mre drivning inverterns temperatur"
+            },
+            "di_inverter_tr": {
+                "name": "Bakre drivning inverterns temperatur"
+            },
+            "di_inverter_trel": {
+                "name": "Bakre v\u00e4nster drivning inverterns temperatur"
+            },
+            "di_inverter_trer": {
+                "name": "Bakre h\u00f6ger drivning inverterns temperatur"
+            },
+            "di_motor_current_f": {
+                "name": "Fr\u00e4mre drivning inverterns motorstr\u00f6m"
+            },
+            "di_motor_current_r": {
+                "name": "Bakre drivning inverterns motorstr\u00f6m"
+            },
+            "di_motor_current_rel": {
+                "name": "Bakre v\u00e4nster drivning inverterns motorstr\u00f6m"
+            },
+            "di_motor_current_rer": {
+                "name": "Bakre h\u00f6ger drivning inverterns motorstr\u00f6m"
+            },
+            "di_slave_torque_cmd": {
+                "name": "Sekund\u00e4r drivenhets vridmoment"
+            },
+            "di_state_f": {
+                "name": "Fr\u00e4mre drivnings inverter",
+                "state": {
+                    "abort": "Avbryt",
+                    "enabled": "Aktiverad",
+                    "fault": "Fel",
+                    "not_available": "Inte tillg\u00e4nglig",
+                    "standby": "Vilol\u00e4ge"
+                }
+            },
+            "di_state_r": {
+                "name": "Bakre drivnings inverter",
+                "state": {
+                    "abort": "Avbryt",
+                    "enabled": "Aktiverad",
+                    "fault": "Fel",
+                    "not_available": "Inte tillg\u00e4nglig",
+                    "standby": "Vilol\u00e4ge"
+                }
+            },
+            "di_state_rel": {
+                "name": "Bakre v\u00e4nster drivnings inverter",
+                "state": {
+                    "abort": "Avbryt",
+                    "enabled": "Aktiverad",
+                    "fault": "Fel",
+                    "not_available": "Inte tillg\u00e4nglig",
+                    "standby": "Vilol\u00e4ge"
+                }
+            },
+            "di_state_rer": {
+                "name": "Bakre h\u00f6ger drivnings inverter",
+                "state": {
+                    "abort": "Avbryt",
+                    "enabled": "Aktiverad",
+                    "fault": "Fel",
+                    "not_available": "Inte tillg\u00e4nglig",
+                    "standby": "Vilol\u00e4ge"
+                }
+            },
+            "di_stator_temp_f": {
+                "name": "Fr\u00e4mre drivenhet statortemperatur"
+            },
+            "di_stator_temp_r": {
+                "name": "Bakre drivenhet statortemperatur"
+            },
+            "di_stator_temp_rel": {
+                "name": "Bakre v\u00e4nster drivenhet statortemperatur"
+            },
+            "di_stator_temp_rer": {
+                "name": "Bakre h\u00f6ger drivenhet statortemperatur"
+            },
+            "di_torque_actual_f": {
+                "name": "Fr\u00e4mre drivenhet faktiskt vridmoment"
+            },
+            "di_torque_actual_r": {
+                "name": "Bakre drivenhet faktiskt vridmoment"
+            },
+            "di_torque_actual_rel": {
+                "name": "Bakre v\u00e4nster drivenhet faktiskt vridmoment"
+            },
+            "di_torque_actual_rer": {
+                "name": "Bakre h\u00f6ger drivenhet faktiskt vridmoment"
+            },
+            "di_torquemotor": {
+                "name": "Drivenhetens vridmoment"
+            },
+            "di_vbat_f": {
+                "name": "Fr\u00e4mre drivning inverterns batterisp\u00e4nning"
+            },
+            "di_vbat_r": {
+                "name": "Bakre drivning inverterns batterisp\u00e4nning"
+            },
+            "di_vbat_rel": {
+                "name": "Bakre v\u00e4nster drivning inverterns batterisp\u00e4nning"
+            },
+            "di_vbat_rer": {
+                "name": "Bakre h\u00f6ger drivning inverterns batterisp\u00e4nning"
+            },
+            "drive_state_active_route_destination": {
+                "name": "Destination"
+            },
+            "drive_state_active_route_energy_at_arrival": {
+                "name": "Laddningsstatus vid ankomst"
+            },
+            "drive_state_active_route_miles_to_arrival": {
+                "name": "Distans till ankomst"
+            },
+            "drive_state_active_route_minutes_to_arrival": {
+                "name": "Ankomsttid"
+            },
+            "drive_state_active_route_traffic_minutes_delay": {
+                "name": "F\u00f6rseningar i trafiken"
+            },
+            "drive_state_power": {
+                "name": "Effekt"
+            },
+            "drive_state_shift_state": {
+                "name": "V\u00e4xell\u00e4ge",
+                "state": {
+                    "d": "Drive",
+                    "n": "Neutral",
+                    "p": "Parkering",
+                    "r": "Back"
+                }
+            },
+            "drive_state_speed": {
+                "name": "Hastighet"
+            },
+            "energy_remaining": {
+                "name": "\u00c5terst\u00e5ende energi"
+            },
+            "estimated_hours_to_charge_termination": {
+                "name": "Ber\u00e4knade timmar innan laddning termineras"
+            },
+            "forward_collision_warning": {
+                "name": "Varning f\u00f6r frontkollision",
+                "state": {
+                    "average": "Genomsnittlig",
+                    "early": "Tidig",
+                    "late": "Sen",
+                    "off": "Av"
+                }
+            },
+            "generator_energy_exported": {
+                "name": "Generator exporterad"
+            },
+            "generator_power": {
+                "name": "Generatorkraft"
+            },
+            "gps_heading": {
+                "name": "GPS-kurs"
+            },
+            "grid_energy_exported_from_battery": {
+                "name": "Eln\u00e4t exporterat fr\u00e5n batteri"
+            },
+            "grid_energy_exported_from_generator": {
+                "name": "Eln\u00e4t exporterat fr\u00e5n generator"
+            },
+            "grid_energy_exported_from_solar": {
+                "name": "Eln\u00e4t exporterat fr\u00e5n solenergi"
+            },
+            "grid_energy_imported": {
+                "name": "Eln\u00e4t importerat"
+            },
+            "grid_power": {
+                "name": "Eln\u00e4tets effekt"
+            },
+            "grid_services_energy_exported": {
+                "name": "Eln\u00e4ttj\u00e4nster exporterat"
+            },
+            "grid_services_energy_imported": {
+                "name": "Eln\u00e4ttj\u00e4nster importerat"
+            },
+            "grid_services_power": {
+                "name": "Eln\u00e4tstj\u00e4nster effekt"
+            },
+            "guest_mode_mobile_access_state": {
+                "name": "Mobil \u00e5tkomst i g\u00e4stl\u00e4ge",
+                "state": {
+                    "aborted_bad_data_received": "Avbr\u00f6t felaktig data mottagen",
+                    "aborted_drive_auth_time_exceeded": "Avbr\u00f6ts till\u00e5ten k\u00f6rtid \u00f6verskriden",
+                    "aborted_driving": "Avbruten k\u00f6rning",
+                    "aborted_fetch_failed": "Avbruten h\u00e4mtning misslyckades",
+                    "aborted_guest_mode_off": "Avbr\u00f6ts g\u00e4stl\u00e4ge av",
+                    "aborted_no_data_received": "Avbr\u00f6ts ingen data mottagen",
+                    "aborted_using_ble_keys": "Avbr\u00f6ts med BLE-nycklar",
+                    "aborted_using_remote_start": "Avbr\u00f6ts med hj\u00e4lp av fj\u00e4rrstart",
+                    "aborted_valet_mode": "Avbr\u00f6ts betj\u00e4ntl\u00e4ge",
+                    "authenticated": "Autentiserad",
+                    "dismissed_qr_code_expired": "Avvisad QR-kod har upph\u00f6rt att g\u00e4lla",
+                    "init": "Initiera",
+                    "not_authenticated": "Inte autentiserad",
+                    "requesting_from_auth_d": "Beg\u00e4ran fr\u00e5n Authd",
+                    "requesting_from_mothership": "Beg\u00e4ran fr\u00e5n moderskeppet",
+                    "showing_qr_code": "Visar QR-kod",
+                    "succeeded_paired_new_ble_key": "Lyckades para ihop ny BLE-nyckel",
+                    "swiped_away": "Bortsvept"
+                }
+            },
+            "homelink_device_count": {
+                "name": "Homelink-enheter",
+                "unit_of_measurement": "enheter"
+            },
+            "hvac_fan_speed": {
+                "name": "HVAC-fl\u00e4kthastighetsinst\u00e4llning"
+            },
+            "hvac_fan_status": {
+                "name": "HVAC-fl\u00e4kthastighet"
+            },
+            "hvac_left_temperature_request": {
+                "name": "V\u00e4nster temperaturf\u00f6rfr\u00e5gan"
+            },
+            "hvac_power_state": {
+                "name": "HVAC-str\u00f6mstatus",
+                "state": {
+                    "off": "Av",
+                    "on": "P\u00e5",
+                    "overheat_protection": "\u00d6verhettningsskydd",
+                    "precondition": "F\u00f6rkonditionering"
+                }
+            },
+            "hvac_right_temperature_request": {
+                "name": "H\u00f6ger temperaturf\u00f6rfr\u00e5gan"
+            },
+            "island_status": {
+                "name": "\u00d6-status",
+                "state": {
+                    "island_status_unknown": "Ok\u00e4nt",
+                    "off_grid": "\u00d6drift",
+                    "off_grid_intentional": "\u00d6drift avsiktligen",
+                    "off_grid_unintentional": "\u00d6drift oavsiktligen",
+                    "on_grid": "N\u00e4tansluten"
+                }
+            },
+            "isolation_resistance": {
+                "name": "Isolationsmotst\u00e5nd"
+            },
+            "lane_departure_avoidance": {
+                "name": "Undvikande av k\u00f6rf\u00e4ltsavvikelse",
+                "state": {
+                    "assist": "Assist",
+                    "off": "Av",
+                    "warning": "Varning"
+                }
+            },
+            "lateral_acceleration": {
+                "name": "Lateral acceleration"
+            },
+            "lifetime_energy_gained_regen": {
+                "name": "Total \u00e5tervunnen energi under livsl\u00e4ngden"
+            },
+            "lifetime_energy_used": {
+                "name": "Total energianv\u00e4ndning"
+            },
+            "lifetime_energy_used_drive": {
+                "name": "Total energianv\u00e4ndning k\u00f6rning"
+            },
+            "lights_turn_signal": {
+                "name": "Blinkers",
+                "state": {
+                    "both": "B\u00e5da",
+                    "left": "V\u00e4nster",
+                    "off": "Av",
+                    "right": "H\u00f6ger"
+                }
+            },
+            "load_power": {
+                "name": "Last effekt"
+            },
+            "longitudinal_acceleration": {
+                "name": "Longitudinell acceleration"
+            },
+            "miles_since_reset": {
+                "name": "Miles sedan \u00e5terst\u00e4llning"
+            },
+            "module_temp_max": {
+                "name": "Modultemperatur maximum"
+            },
+            "module_temp_min": {
+                "name": "Modultemperatur minimum"
+            },
+            "pack_current": {
+                "name": "Packstr\u00f6m"
+            },
+            "pack_voltage": {
+                "name": "Packsp\u00e4nning"
+            },
+            "paired_phone_key_and_key_fob_qty": {
+                "name": "Antal parade telefonnycklar och nyckelbrickor"
+            },
+            "pedal_position": {
+                "name": "Pedalens l\u00e4ge"
+            },
+            "percentage_charged": {
+                "name": "Procent laddat"
+            },
+            "powershare_hours_left": {
+                "name": "Powershare timmar kvar"
+            },
+            "powershare_instantaneous_power_kw": {
+                "name": "Powershare momentan effekt"
+            },
+            "powershare_status": {
+                "name": "Powershare-status",
+                "state": {
+                    "enabled": "Aktiverad",
+                    "handshaking": "Handskakning",
+                    "inactive": "Inaktiv",
+                    "init": "Initierar",
+                    "reconnecting": "\u00c5teransluter",
+                    "stopped": "Stoppad"
+                }
+            },
+            "powershare_stop_reason": {
+                "name": "Orsak till stopp av Powershare",
+                "state": {
+                    "authentication": "Autentisering",
+                    "fault": "Fel",
+                    "reconnecting": "\u00c5teransluter",
+                    "retry": "F\u00f6rs\u00f6k igen",
+                    "soc_too_low": "SOC f\u00f6r l\u00e5g",
+                    "user": "Anv\u00e4ndare"
+                }
+            },
+            "powershare_type": {
+                "name": "Powershare-typ",
+                "state": {
+                    "home": "Hem",
+                    "load": "Last",
+                    "none": "Ingen"
+                }
+            },
+            "rated_range": {
+                "name": "Nominell r\u00e4ckvidd"
+            },
+            "route_last_updated": {
+                "name": "Rutten senast uppdaterad"
+            },
+            "scheduled_charging_mode": {
+                "name": "Schemalagt laddningsl\u00e4ge",
+                "state": {
+                    "departure": "Avg\u00e5ng",
+                    "off": "Av",
+                    "start_at": "B\u00f6rja vid"
+                }
+            },
+            "self_driving_miles_since_reset": {
+                "name": "Sj\u00e4lvk\u00f6rande mil sedan \u00e5terst\u00e4llning"
+            },
+            "sentry_mode": {
+                "name": "Vaktl\u00e4ge",
+                "state": {
+                    "armed": "Larmat",
+                    "aware": "Medveten",
+                    "idle": "Inaktiv",
+                    "off": "Av",
+                    "panic": "Panik",
+                    "quiet": "Tyst"
+                }
+            },
+            "software_update_expected_duration_minutes": {
+                "name": "F\u00f6rv\u00e4ntad tids\u00e5tg\u00e5ng f\u00f6r programuppdatering"
+            },
+            "solar_energy_exported": {
+                "name": "Solenergi exporterad"
+            },
+            "solar_power": {
+                "name": "Solenergi"
+            },
+            "speed_limit_warning": {
+                "name": "Varning f\u00f6r hastighetsgr\u00e4ns",
+                "state": {
+                    "chime": "Ljud",
+                    "display": "Visa",
+                    "none": "Ingen"
+                }
+            },
+            "tonneau_tent_mode": {
+                "name": "L\u00e4ge f\u00f6r Tonneau-t\u00e4lt",
+                "state": {
+                    "active": "Aktiv",
+                    "failed": "Misslyckades",
+                    "inactive": "Inaktiv",
+                    "moving": "R\u00f6r sig"
+                }
+            },
+            "total_battery_charge": {
+                "name": "Laddat batteri"
+            },
+            "total_battery_discharge": {
+                "name": "Urladdat batteri"
+            },
+            "total_grid_energy_exported": {
+                "name": "Exporterat till n\u00e4tet"
+            },
+            "total_home_usage": {
+                "name": "Hemmets anv\u00e4ndning"
+            },
+            "total_solar_generation": {
+                "name": "Solenergi genererad"
+            },
+            "tpms_hard_warnings": {
+                "name": "Varningar f\u00f6r h\u00f6gt d\u00e4cktryck",
+                "unit_of_measurement": "varningar"
+            },
+            "tpms_soft_warnings": {
+                "name": "Varningar f\u00f6r l\u00e5gt d\u00e4cktryck",
+                "unit_of_measurement": "varningar"
+            },
+            "vehicle_state_odometer": {
+                "name": "M\u00e4tarst\u00e4llning"
+            },
+            "vehicle_state_tpms_pressure_fl": {
+                "name": "D\u00e4cktryck v\u00e4nster fram"
+            },
+            "vehicle_state_tpms_pressure_fr": {
+                "name": "D\u00e4cktryck h\u00f6ger fram"
+            },
+            "vehicle_state_tpms_pressure_rl": {
+                "name": "D\u00e4cktryck v\u00e4nster bak"
+            },
+            "vehicle_state_tpms_pressure_rr": {
+                "name": "D\u00e4cktryck h\u00f6ger bak"
+            },
+            "vin": {
+                "name": "Fordon",
+                "state": {
+                    "disconnected": "Fr\u00e5nkopplad"
+                }
+            },
+            "vpp_backup_reserve_percent": {
+                "name": "VPP backup reserv"
+            },
+            "wall_connector_fault_state": {
+                "name": "Felkod"
+            },
+            "wall_connector_power": {
+                "name": "Effekt"
+            },
+            "wall_connector_state": {
+                "name": "Tillst\u00e5ndskod"
+            }
+        },
+        "switch": {
+            "charge_state_charging_state": {
+                "name": "Laddning"
+            },
+            "climate_state_auto_seat_climate_left": {
+                "name": "Automatisk s\u00e4tesklimat v\u00e4nster"
+            },
+            "climate_state_auto_seat_climate_right": {
+                "name": "Automatisk s\u00e4tesklimat h\u00f6ger"
+            },
+            "climate_state_auto_steering_wheel_heat": {
+                "name": "Automatisk rattv\u00e4rmare"
+            },
+            "climate_state_defrost_mode": {
+                "name": "Avfrostning"
+            },
+            "components_disallow_charge_from_grid_with_solar_installed": {
+                "name": "Till\u00e5t laddning fr\u00e5n eln\u00e4tet"
+            },
+            "guest_mode_enabled": {
+                "name": "G\u00e4stl\u00e4ge"
+            },
+            "user_settings_storm_mode_enabled": {
+                "name": "Stormvakt"
+            },
+            "vehicle_state_sentry_mode": {
+                "name": "Vaktl\u00e4ge"
+            },
+            "vehicle_state_valet_mode": {
+                "name": "L\u00e4ge f\u00f6r betj\u00e4nt"
+            }
+        },
+        "update": {
+            "vehicle_state_software_update_status": {
+                "name": "Uppdatering"
+            }
+        }
+    },
+    "exceptions": {
+        "auth_failed": {
+            "message": "Autentisering misslyckades, autentisera igen"
+        },
+        "auth_failed_invalid_token": {
+            "message": "\u00c5tkomsttoken \u00e4r ogiltig, v\u00e4nligen autentisera igen"
+        },
+        "auth_failed_login_required": {
+            "message": "Inloggningen \u00e4r inte l\u00e4ngre giltig. V\u00e4nligen logga in p\u00e5 nytt."
+        },
+        "auth_failed_migration": {
+            "message": "Det gick inte att \u00f6verg\u00e5 till OAuth. V\u00e4nligen autentisera dig p\u00e5 nytt."
+        },
+        "auth_failed_subscription_required": {
+            "message": "Abonnemang p\u00e5 Teslemetry kr\u00e4vs"
+        },
+        "command_connection_error": {
+            "message": "Det gick inte att ansluta till Teslemetry"
+        },
+        "command_error": {
+            "message": "Kommandot returnerade fel: {error}"
+        },
+        "command_exception": {
+            "message": "Kommandot returnerade ett undantag: {message}"
+        },
+        "command_no_response": {
+            "message": "Kommandot gav inget svar"
+        },
+        "command_no_result": {
+            "message": "Kommandot gav inget resultat"
+        },
+        "command_reason": {
+            "message": "Kommandot avvisades: {reason}"
+        },
+        "missing_scope": {
+            "message": "Omfattning saknas: {scope}"
+        },
+        "no_cable": {
+            "message": "S\u00e4tt i kabeln f\u00f6r att l\u00e5sa; laddningskabeln l\u00e5ses automatiskt n\u00e4r den ansluts"
+        },
+        "no_energy_site_data_for_device": {
+            "message": "Inga data om energianl\u00e4ggning f\u00f6r enhets-ID: {device_id}"
+        },
+        "no_vehicle_data_for_device": {
+            "message": "Inga fordonsdata f\u00f6r enhets-ID: {device_id}"
+        },
+        "not_ready_api_error": {
+            "message": "Fel vid kommunikation med Teslemetry API"
+        },
+        "not_ready_connection_error": {
+            "message": "Det gick inte att ansluta till Teslemetry"
+        },
+        "set_scheduled_charging_time": {
+            "message": "Schemalagd laddningstid kr\u00e4vs vid aktivering"
+        },
+        "set_scheduled_departure_off_peak": {
+            "message": "Sluttid f\u00f6r laddning off-peak kr\u00e4vs vid aktivering"
+        },
+        "set_scheduled_departure_preconditioning": {
+            "message": "Avg\u00e5ngstid f\u00f6r f\u00f6rkonditionering m\u00e5ste anges vid aktivering"
+        },
+        "stream_disconnected": {
+            "message": "Fr\u00e5nkopplad fr\u00e5n Teslemetry-str\u00f6mmen"
+        },
+        "token_data_malformed": {
+            "message": "Token-data felformad, f\u00f6rs\u00f6k att autentisera p\u00e5 nytt"
+        },
+        "update_failed": {
+            "message": "Fel vid h\u00e4mtning av data fr\u00e5n Teslemetry API: {message}"
+        },
+        "update_failed_insufficient_credits": {
+            "message": "Det finns inte tillr\u00e4ckligt med kommandokrediter p\u00e5 Teslemetry-kontot, vilket inneb\u00e4r att uppdateringarna pausas tills fler krediter har lagts till"
+        },
+        "wake_up_failed": {
+            "message": "Det gick inte att v\u00e4cka fordonet: {message}"
+        },
+        "wake_up_timeout": {
+            "message": "Timeout vid f\u00f6rs\u00f6k att v\u00e4cka fordonet"
+        }
+    },
+    "issues": {
+        "gateway_not_found": {
+            "fix_flow": {
+                "abort": {
+                    "cannot_connect": "Det gick inte att ansluta",
+                    "entry_not_loaded": "Teslemetry-kontot m\u00e5ste l\u00e4sas in innan lokal styrning konfigureras. F\u00f6rs\u00f6k igen n\u00e4r inl\u00e4sningen \u00e4r klar."
+                },
+                "error": {
+                    "cannot_connect": "Det gick inte att ansluta",
+                    "invalid_auth": "Powerwall-systemet p\u00e5 denna adress accepterade inte det sparade l\u00f6senordet. Kontrollera att adressen tillh\u00f6r Powerwall-systemet f\u00f6r denna energianl\u00e4ggning.",
+                    "key_not_approved": "Powerwall-systemet avvisade Home Assistants nyckel eftersom den inte har godk\u00e4nts. V\u00e4xla str\u00f6mbrytaren p\u00e5 den prim\u00e4ra Powerwall-enheten fr\u00e5n Av till P\u00e5 f\u00f6r att godk\u00e4nna den och v\u00e4lj sedan Skicka igen."
+                },
+                "step": {
+                    "host": {
+                        "data": {
+                            "host": "V\u00e4rd"
+                        },
+                        "data_description": {
+                            "host": "Adressen till Powerwall-systemet i ditt lokala n\u00e4tverk."
+                        },
+                        "description": "Home Assistant kan inte n\u00e5 Powerwall-systemet f\u00f6r {site} p\u00e5 dess sparade adress i det lokala n\u00e4tverket, s\u00e5 lokal styrning \u00e4r inte tillg\u00e4nglig och kommandon skickas via molnet. Ange dess aktuella adress i det lokala n\u00e4tverket.",
+                        "title": "Lokal styrning \u00e4r inte tillg\u00e4nglig f\u00f6r {site}"
+                    }
+                }
+            },
+            "title": "Lokal styrning \u00e4r inte tillg\u00e4nglig f\u00f6r {site}"
+        },
+        "key": {
+            "fix_flow": {
+                "error": {
+                    "not_resolved": "Den virtuella nyckeln verkar fortfarande vara oparad. Slutf\u00f6r parkopplingen p\u00e5 {link}, f\u00f6rs\u00f6k sedan igen."
+                },
+                "step": {
+                    "confirm": {
+                        "description": "Home Assistant kan inte skicka kommandon till {vehicle} eftersom den virtuella nyckeln f\u00f6r Teslemetry inte \u00e4r kopplad till fordonet. Tills den \u00e4r kopplad kommer kommandon som l\u00e5sning, klimatkontroll och laddning inte att fungera.\n\n1. \u00d6ppna {link}.\n2. F\u00f6lj anvisningarna f\u00f6r att l\u00e4gga till den virtuella nyckeln till {vehicle}.\n3. V\u00e4lj **Bekr\u00e4fta** nedan f\u00f6r att kontrollera igen.",
+                        "title": "Koppla den virtuella nyckeln till {vehicle}"
+                    }
+                }
+            },
+            "title": "Koppla den virtuella nyckeln till {vehicle}"
+        },
+        "streaming_toggle": {
+            "fix_flow": {
+                "error": {
+                    "not_resolved": "Datastr\u00f6mning verkar fortfarande vara inaktiverad. Aktivera alternativet \u201dTill\u00e5t datastr\u00f6mning fr\u00e5n tredjepartsappar\u201d i fordonets s\u00e4kerhetsinst\u00e4llningar och f\u00f6rs\u00f6k sedan igen."
+                },
+                "step": {
+                    "confirm": {
+                        "description": "Home Assistant kan inte ta emot str\u00f6mmande data fr\u00e5n {vehicle} eftersom alternativet \u201dTill\u00e5t datastr\u00f6mning fr\u00e5n tredjepartsappar\u201d \u00e4r inaktiverat. Detta alternativ \u00e4r endast tillg\u00e4ngligt p\u00e5 \u00e4ldre Model S- och Model X-fordon med Intel-baserade datorer.\n\n1. I {vehicle}, \u00f6ppna Kontroller > S\u00e4kerhet.\n2. Aktivera **Till\u00e5t datastr\u00f6mning fr\u00e5n tredjepartsappar**.\n3. V\u00e4lj **Bekr\u00e4fta** nedan f\u00f6r att kontrollera igen.",
+                        "title": "Aktivera datastr\u00f6mning f\u00f6r {vehicle}"
+                    }
+                }
+            },
+            "title": "Aktivera datastr\u00f6mning f\u00f6r {vehicle}"
+        }
+    },
+    "selector": {
+        "days_of_week": {
+            "options": {
+                "friday": "Fredag",
+                "monday": "M\u00e5ndag",
+                "saturday": "L\u00f6rdag",
+                "sunday": "S\u00f6ndag",
+                "thursday": "Torsdag",
+                "tuesday": "Tisdag",
+                "wednesday": "Onsdag"
+            }
+        }
+    },
+    "services": {
+        "add_charge_schedule": {
+            "description": "L\u00e4gger till eller \u00e4ndrar ett laddningsschema f\u00f6r ett fordon.",
+            "fields": {
+                "days_of_week": {
+                    "description": "V\u00e4lj vilka dagar detta schema ska vara aktiverat. Du kan v\u00e4lja flera dagar.",
+                    "name": "Veckodagar"
+                },
+                "device_id": {
+                    "description": "Fordon att schemal\u00e4gga.",
+                    "name": "Fordon"
+                },
+                "enable": {
+                    "description": "Om det h\u00e4r schemat ska \u00f6verv\u00e4gas f\u00f6r k\u00f6rning.",
+                    "name": "Aktivera"
+                },
+                "end_time": {
+                    "description": "Den tid d\u00e5 schemat slutar, t.ex. 01:05 f\u00f6r 1:05 AM.",
+                    "name": "Sluttid"
+                },
+                "id": {
+                    "description": "Schemats ID, anv\u00e4nd ett befintligt ID f\u00f6r att \u00e4ndra.",
+                    "name": "Schema-ID"
+                },
+                "location": {
+                    "description": "Den ungef\u00e4rliga plats d\u00e4r fordonet m\u00e5ste befinna sig f\u00f6r att anv\u00e4nda detta schema. Standard \u00e4r den plats som konfigurerats av Home Assistant.",
+                    "name": "Plats"
+                },
+                "name": {
+                    "description": "Namnet p\u00e5 schemat.",
+                    "name": "Namn"
+                },
+                "one_time": {
+                    "description": "Om detta \u00e4r ett eng\u00e5ngsschema.",
+                    "name": "Eng\u00e5ngs"
+                },
+                "start_time": {
+                    "description": "Den tid d\u00e5 schemat b\u00f6rjar, t.ex. 01:05 f\u00f6r 1:05 AM.",
+                    "name": "Starttid"
+                }
+            },
+            "name": "L\u00e4gg till laddningsschema"
+        },
+        "add_precondition_schedule": {
+            "description": "L\u00e4gger till eller \u00e4ndrar ett f\u00f6rkonditioneringsschema f\u00f6r ett fordon.",
+            "fields": {
+                "days_of_week": {
+                    "description": "V\u00e4lj vilka dagar detta schema ska vara aktiverat. Du kan v\u00e4lja flera dagar.",
+                    "name": "Veckodagar"
+                },
+                "device_id": {
+                    "description": "Fordon att schemal\u00e4gga.",
+                    "name": "Fordon"
+                },
+                "enable": {
+                    "description": "Om det h\u00e4r schemat ska \u00f6verv\u00e4gas f\u00f6r k\u00f6rning.",
+                    "name": "Aktivera"
+                },
+                "id": {
+                    "description": "Schemats ID, anv\u00e4nd ett befintligt ID f\u00f6r att \u00e4ndra.",
+                    "name": "Schema-ID"
+                },
+                "location": {
+                    "description": "Den ungef\u00e4rliga plats d\u00e4r fordonet m\u00e5ste befinna sig f\u00f6r att anv\u00e4nda detta schema. Standard \u00e4r den plats som konfigurerats av Home Assistant.",
+                    "name": "Plats"
+                },
+                "name": {
+                    "description": "Namnet p\u00e5 schemat.",
+                    "name": "Namn"
+                },
+                "one_time": {
+                    "description": "Om detta \u00e4r ett eng\u00e5ngsschema.",
+                    "name": "Eng\u00e5ngs"
+                },
+                "precondition_time": {
+                    "description": "Den tid d\u00e5 fordonet ska slutf\u00f6ra f\u00f6rkonditionering, t.ex. 01:05 f\u00f6r 1:05 AM.",
+                    "name": "Tid f\u00f6r f\u00f6rkonditionering"
+                }
+            },
+            "name": "L\u00e4gg till schema f\u00f6r f\u00f6rkonditionering"
+        },
+        "navigation_gps_request": {
+            "description": "St\u00e4ller in fordonsnavigeringen p\u00e5 de angivna latitud/longitud-koordinaterna.",
+            "fields": {
+                "device_id": {
+                    "description": "Fordon att dela till.",
+                    "name": "Fordon"
+                },
+                "gps": {
+                    "description": "Plats att navigera till.",
+                    "name": "Plats"
+                },
+                "order": {
+                    "description": "Ordning f\u00f6r denna destination om flera anges.",
+                    "name": "Ordning"
+                }
+            },
+            "name": "Navigera till koordinater"
+        },
+        "remove_charge_schedule": {
+            "description": "Tar bort ett laddningsschema f\u00f6r ett fordon.",
+            "fields": {
+                "device_id": {
+                    "description": "Fordon att ta bort schema fr\u00e5n.",
+                    "name": "Fordon"
+                },
+                "id": {
+                    "description": "ID:t f\u00f6r schemat som ska tas bort.",
+                    "name": "Schema-ID"
+                }
+            },
+            "name": "Ta bort laddningsschema"
+        },
+        "remove_precondition_schedule": {
+            "description": "Tar bort ett f\u00f6rkonditioneringsschema f\u00f6r ett fordon.",
+            "fields": {
+                "device_id": {
+                    "description": "Fordon att ta bort schema fr\u00e5n.",
+                    "name": "Fordon"
+                },
+                "id": {
+                    "description": "ID:t f\u00f6r schemat som ska tas bort.",
+                    "name": "Schema-ID"
+                }
+            },
+            "name": "Ta bort schema f\u00f6r f\u00f6rkonditionering"
+        },
+        "set_scheduled_charging": {
+            "description": "St\u00e4ller in en tid d\u00e5 laddningen ska p\u00e5b\u00f6rjas.",
+            "fields": {
+                "device_id": {
+                    "description": "Fordon att schemal\u00e4gga.",
+                    "name": "Fordon"
+                },
+                "enable": {
+                    "description": "Aktivera eller inaktivera schemalagt laddning.",
+                    "name": "Aktivera"
+                },
+                "time": {
+                    "description": "Tid att starta laddning.",
+                    "name": "Tid"
+                }
+            },
+            "name": "St\u00e4ll in schemalagt laddning"
+        },
+        "set_scheduled_departure": {
+            "description": "St\u00e4ller in avg\u00e5ngstiden f\u00f6r ett fordon f\u00f6r att schemal\u00e4gga laddning och f\u00f6rkonditionering.",
+            "fields": {
+                "departure_time": {
+                    "description": "Tid att f\u00f6ruts\u00e4ttas av.",
+                    "name": "Avresetid"
+                },
+                "device_id": {
+                    "description": "Fordon att schemal\u00e4gga.",
+                    "name": "Fordon"
+                },
+                "enable": {
+                    "description": "Aktivera eller inaktivera schemalagd avresa.",
+                    "name": "Aktivera"
+                },
+                "end_off_peak_time": {
+                    "description": "Tid som laddningen ska vara klar.",
+                    "name": "Off-peak sluttid"
+                },
+                "off_peak_charging_enabled": {
+                    "description": "Aktivera off peak-laddning.",
+                    "name": "Off peak-laddning aktiverad"
+                },
+                "off_peak_charging_weekdays_only": {
+                    "description": "Aktivera off peak-laddning endast p\u00e5 vardagar.",
+                    "name": "Off peak-laddning endast vardagar"
+                },
+                "preconditioning_enabled": {
+                    "description": "Aktivera f\u00f6rkonditionering.",
+                    "name": "F\u00f6rkonditionering aktiverad"
+                },
+                "preconditioning_weekdays_only": {
+                    "description": "Aktivera f\u00f6rkonditionering endast p\u00e5 vardagar.",
+                    "name": "F\u00f6rkonditionering endast vardagar"
+                }
+            },
+            "name": "St\u00e4ll in planerad avresa"
+        },
+        "speed_limit": {
+            "description": "Aktiverar hastighetsbegr\u00e4nsningen f\u00f6r ett fordon.",
+            "fields": {
+                "device_id": {
+                    "description": "Fordon att begr\u00e4nsa.",
+                    "name": "Fordon"
+                },
+                "enable": {
+                    "description": "Aktivera eller inaktivera hastighetsbegr\u00e4nsning.",
+                    "name": "Aktivera"
+                },
+                "pin": {
+                    "description": "4-siffrig kod f\u00f6r att aktivera eller inaktivera inst\u00e4llningen",
+                    "name": "PIN-kod"
+                }
+            },
+            "name": "St\u00e4ll in hastighetsgr\u00e4ns"
+        },
+        "time_of_use": {
+            "description": "Uppdaterar inst\u00e4llningarna f\u00f6r anv\u00e4ndningstid f\u00f6r en energianl\u00e4ggning.",
+            "fields": {
+                "device_id": {
+                    "description": "Energy Site att konfigurera.",
+                    "name": "Energy Site"
+                },
+                "tou_settings": {
+                    "description": "Se {time_of_use_url} f\u00f6r mer information.",
+                    "name": "Inst\u00e4llningar"
+                }
+            },
+            "name": "Inst\u00e4llningar f\u00f6r anv\u00e4ndningstid"
+        },
+        "valet_mode": {
+            "description": "Aktiverar betj\u00e4ningsl\u00e4get f\u00f6r ett fordon.",
+            "fields": {
+                "device_id": {
+                    "description": "Fordon att begr\u00e4nsa.",
+                    "name": "Fordon"
+                },
+                "enable": {
+                    "description": "Aktivera eller inaktivera betj\u00e4ningsl\u00e4get.",
+                    "name": "Aktivera"
+                },
+                "pin": {
+                    "description": "4-siffrig kod f\u00f6r att aktivera eller inaktivera inst\u00e4llningen",
+                    "name": "PIN-kod"
+                }
+            },
+            "name": "S\u00e4tt l\u00e4ge f\u00f6r betj\u00e4nt"
+        }
+    }
+}

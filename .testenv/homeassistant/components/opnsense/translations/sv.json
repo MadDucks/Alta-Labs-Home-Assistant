@@ -1,0 +1,116 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Enheten \u00e4r redan konfigurerad",
+            "cannot_connect": "Det gick inte att ansluta",
+            "import_failed_missing_interfaces": "F\u00f6ljande OPNsense tracker-gr\u00e4nssnitt hittades inte: {missing}. Hittade gr\u00e4nssnitt var: {found}. Skapa en konfigurationspost manuellt och ta bort YAML-konfigurationen",
+            "invalid_auth": "Ogiltig autentisering",
+            "invalid_url": "URL:en \u00e4r ogiltig eller g\u00e5r inte att n\u00e5",
+            "invalid_version": "OPNsense-firmwareversion som inte st\u00f6ds",
+            "no_unique_id": "Det gick inte att fastst\u00e4lla en unik identifierare f\u00f6r den h\u00e4r OPNsense-routern. Kontrollera att API-nyckeln har tillr\u00e4ckliga beh\u00f6righeter och att din OPNsense-instans har fysiska portar med en MAC-adress.",
+            "privilege_missing": "Den API-nyckel som anv\u00e4nds har inte tillr\u00e4ckliga beh\u00f6righeter. Kontrollera integrationsdokumentationen f\u00f6r att se vilka beh\u00f6righeter som kr\u00e4vs",
+            "ssl_error": "Verifieringen av SSL-certifikatet misslyckades",
+            "unknown": "Ov\u00e4ntat fel",
+            "unknown_version": "OPNsense-firmwareversionen \u00e4r ok\u00e4nd. Se till att du anv\u00e4nder en version av OPNsense som st\u00f6ds och att anv\u00e4ndaren har r\u00e4tt beh\u00f6righeter."
+        },
+        "error": {
+            "cannot_connect": "Det gick inte att ansluta",
+            "invalid_auth": "Ogiltig autentisering",
+            "invalid_interface": "Gr\u00e4nssnittet/gr\u00e4nssnitten finns inte",
+            "invalid_url": "URL:en \u00e4r ogiltig eller g\u00e5r inte att n\u00e5",
+            "invalid_version": "OPNsense-firmwareversion som inte st\u00f6ds",
+            "privilege_missing": "Den API-nyckel som anv\u00e4nds har inte tillr\u00e4ckliga beh\u00f6righeter. Kontrollera integrationsdokumentationen f\u00f6r att se vilka beh\u00f6righeter som kr\u00e4vs",
+            "ssl_error": "Verifieringen av SSL-certifikatet misslyckades",
+            "unknown": "Ov\u00e4ntat fel",
+            "unknown_version": "OPNsense-firmwareversionen \u00e4r ok\u00e4nd. Se till att du anv\u00e4nder en version av OPNsense som st\u00f6ds och att anv\u00e4ndaren har r\u00e4tt beh\u00f6righeter."
+        },
+        "step": {
+            "interfaces": {
+                "data": {
+                    "tracker_interfaces": "Gr\u00e4nssnitt att anv\u00e4nda f\u00f6r sp\u00e5rningsenheter"
+                },
+                "description": "V\u00e4lj de OPNsense-gr\u00e4nssnitt som ska anv\u00e4ndas f\u00f6r sp\u00e5rningsenheter. Om inga gr\u00e4nssnitt v\u00e4ljs kommer alla gr\u00e4nssnitt att anv\u00e4ndas f\u00f6r sp\u00e5rning."
+            },
+            "user": {
+                "data": {
+                    "api_key": "API-nyckel",
+                    "api_secret": "API-hemlighet",
+                    "url": "URL",
+                    "verify_ssl": "Verifiera SSL-certifikat"
+                },
+                "description": "St\u00e4ll in de n\u00f6dv\u00e4ndiga parametrarna f\u00f6r att ansluta till din router. Mer information finns i [integrationens dokumentation]({doc_url})"
+            }
+        }
+    },
+    "exceptions": {
+        "cannot_connect": {
+            "message": "Anslutningsfel vid anslutning till OPNsense API-\u00e4ndpunkt p\u00e5 {url}"
+        },
+        "firmware_too_old": {
+            "message": "OPNsense-firmware p\u00e5 {url} ligger under den l\u00e4gsta version som st\u00f6ds"
+        },
+        "invalid_auth": {
+            "message": "Autentiseringsfel vid anslutning till OPNsense API-\u00e4ndpunkt p\u00e5 {url}"
+        },
+        "invalid_url": {
+            "message": "Ogiltig URL vid anslutning till OPNsense API-\u00e4ndpunkt p\u00e5 {url}"
+        },
+        "privilege_missing": {
+            "message": "API-anv\u00e4ndaren som ansluter till {url} har inte tillr\u00e4ckliga beh\u00f6righeter"
+        },
+        "ssl_error": {
+            "message": "Det gick inte att verifiera SSL-certifikatet vid anslutning till OPNsense API-\u00e4ndpunkten p\u00e5 {url}"
+        },
+        "timeout_connecting": {
+            "message": "Timeout vid anslutning till OPNsense API-slutpunkt p\u00e5 {url}"
+        },
+        "tracker_interface_not_found": {
+            "message": "Det konfigurerade tracker-gr\u00e4nssnittet {interface} finns inte p\u00e5 OPNsense-routern. K\u00e4nda gr\u00e4nssnitt: {known}"
+        },
+        "unknown_firmware": {
+            "message": "Det gick inte att fastst\u00e4lla versionen av OPNsense-firmware p\u00e5 {url}"
+        }
+    },
+    "issues": {
+        "import_failed_cannot_connect": {
+            "description": "Konfigurering av {integration_title} via YAML \u00e4r f\u00f6r\u00e5ldrad och kommer att tas bort i en framtida version. Ett anslutningsfel uppstod n\u00e4r din konfiguration importerades. Korrigera din YAML-konfiguration och starta om Home Assistant, eller ta bort {domain} -nyckeln fr\u00e5n din konfiguration och konfigurera integrationen via anv\u00e4ndargr\u00e4nssnittet.",
+            "title": "YAML-konfigurationen f\u00f6r {integration_title} tas bort"
+        },
+        "import_failed_invalid_auth": {
+            "description": "Konfigurering av {integration_title} via YAML \u00e4r f\u00f6r\u00e5ldrad och kommer att tas bort i en framtida version. Under importen av din konfiguration intr\u00e4ffade ett autentiseringsfel. Korrigera din YAML-konfiguration och starta om Home Assistant, eller ta bort {domain} -nyckeln fr\u00e5n din konfiguration och konfigurera integrationen via anv\u00e4ndargr\u00e4nssnittet.",
+            "title": "YAML-konfigurationen f\u00f6r {integration_title} tas bort"
+        },
+        "import_failed_invalid_url": {
+            "description": "Konfigurering av {integration_title} via YAML \u00e4r f\u00f6r\u00e5ldrad och kommer att tas bort i en framtida version. N\u00e4r du importerade din konfiguration intr\u00e4ffade ett fel som indikerar att den angivna webbadressen \u00e4r ogiltig eller inte kan n\u00e5s. Korrigera din YAML-konfiguration och starta om Home Assistant, eller ta bort {domain} -nyckeln fr\u00e5n din konfiguration och konfigurera integrationen via anv\u00e4ndargr\u00e4nssnittet.",
+            "title": "YAML-konfigurationen f\u00f6r {integration_title} tas bort"
+        },
+        "import_failed_invalid_version": {
+            "description": "Konfigurering av {integration_title} via YAML \u00e4r f\u00f6r\u00e5ldrad och kommer att tas bort i en framtida version. N\u00e4r du importerade din konfiguration intr\u00e4ffade ett fel som indikerar att OPNsense-firmwareversionen inte st\u00f6ds. Korrigera din YAML-konfiguration och starta om Home Assistant, eller ta bort {domain} -nyckeln fr\u00e5n din konfiguration och konfigurera integrationen via anv\u00e4ndargr\u00e4nssnittet.",
+            "title": "YAML-konfigurationen f\u00f6r {integration_title} tas bort"
+        },
+        "import_failed_missing_interfaces": {
+            "description": "F\u00f6ljande OPNsense tracker-gr\u00e4nssnitt hittades inte: {missing}. Hittade gr\u00e4nssnitt var: {found}. Skapa en konfigurationspost manuellt och ta bort YAML-konfigurationen",
+            "title": "Importen av {integration_title} YAML misslyckades: Saknar sp\u00e5rningsgr\u00e4nssnitt"
+        },
+        "import_failed_no_unique_id": {
+            "description": "Konfigurationen av {integration_title} via YAML \u00e4r f\u00f6r\u00e5ldrad och kommer att tas bort i en framtida version. N\u00e4r din konfiguration importerades kunde en unik identifierare f\u00f6r routern inte fastst\u00e4llas. Se till att API-nyckeln har tillr\u00e4ckliga beh\u00f6righeter och att din OPNsense-instans har fysiska portar med en MAC-adress.",
+            "title": "YAML-konfigurationen f\u00f6r {integration_title} tas bort"
+        },
+        "import_failed_privilege_missing": {
+            "description": "Konfigurationen av {integration_title} via YAML \u00e4r f\u00f6r\u00e5ldrad och kommer att tas bort i en framtida version. Under importen av din konfiguration uppstod ett fel som indikerar att den API-nyckel som anv\u00e4nds inte har tillr\u00e4ckliga beh\u00f6righeter. Kontrollera integrationsdokumentationen f\u00f6r n\u00f6dv\u00e4ndiga beh\u00f6righeter, korrigera din YAML-konfiguration och starta om Home Assistant, eller ta bort {domain} -nyckeln fr\u00e5n din konfiguration och konfigurera integrationen via anv\u00e4ndargr\u00e4nssnittet.",
+            "title": "YAML-konfigurationen f\u00f6r {integration_title} tas bort"
+        },
+        "import_failed_ssl_error": {
+            "description": "Konfigurationen av {integration_title} via YAML \u00e4r f\u00f6r\u00e5ldrad och kommer att tas bort i en framtida version. Under importen av din konfiguration intr\u00e4ffade ett SSL-fel. Korrigera din YAML-konfiguration och starta om Home Assistant, eller ta bort {domain} -nyckeln fr\u00e5n din konfiguration och konfigurera integrationen via anv\u00e4ndargr\u00e4nssnittet.",
+            "title": "YAML-konfigurationen f\u00f6r {integration_title} tas bort"
+        },
+        "import_failed_unknown": {
+            "description": "Konfigurationen av {integration_title} via YAML \u00e4r f\u00f6r\u00e5ldrad och kommer att tas bort i en framtida version. Ett ok\u00e4nt fel uppstod n\u00e4r din konfiguration importerades. Korrigera din YAML-konfiguration och starta om Home Assistant, eller ta bort {domain} -nyckeln fr\u00e5n din konfiguration och konfigurera integrationen via anv\u00e4ndargr\u00e4nssnittet.",
+            "title": "YAML-konfigurationen f\u00f6r {integration_title} tas bort"
+        },
+        "import_failed_unknown_version": {
+            "description": "Konfigurering av \u201d {integration_title} \u201d via YAML \u00e4r f\u00f6r\u00e5ldrad och kommer att tas bort i en framtida version. Under importen av din konfiguration uppstod ett fel som indikerade att OPNsense-firmwareversionen \u00e4r ok\u00e4nd. Korrigera din YAML-konfiguration och starta om Home Assistant, eller ta bort nyckeln \u201d{domain}\u201d fr\u00e5n din konfiguration och konfigurera integrationen via anv\u00e4ndargr\u00e4nssnittet.",
+            "title": "YAML-konfigurationen f\u00f6r {integration_title} tas bort"
+        }
+    }
+}

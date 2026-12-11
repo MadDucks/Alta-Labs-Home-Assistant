@@ -1,0 +1,204 @@
+{
+    "config": {
+        "error": {
+            "cannot_connect": "Tilkobling mislyktes",
+            "invalid_individual_address": "Verdien samsvarer ikke med m\u00f8nsteret for individuelle KNX-adresser.\n 'area.line.device'",
+            "invalid_ip_address": "Ugyldig IPv4-adresse.",
+            "keyfile_invalid_signature": "Passordet for \u00e5 dekryptere `.knxkeys`-filen er feil.",
+            "keyfile_no_backbone_key": "`.knxkeys`-filen inneholder ikke en ryggradsn\u00f8kkel for sikker ruting.",
+            "keyfile_no_tunnel_for_host": "`.knxkeys`-filen inneholder ikke legitimasjon for vert ` {host} `.",
+            "keyfile_not_found": "Den angitte `.knxkeys`-filen ble ikke funnet i banen config/.storage/knx/",
+            "no_router_discovered": "Ingen KNXnet/IP-ruter ble oppdaget p\u00e5 nettverket.",
+            "no_tunnel_discovered": "Kunne ikke finne en KNX-tunnelserver p\u00e5 nettverket ditt."
+        },
+        "step": {
+            "connection_type": {
+                "title": "KNX-tilkobling"
+            },
+            "manual_tunnel": {
+                "data": {
+                    "host": "Vert",
+                    "port": "Port",
+                    "route_back": "Rute tilbake / NAT-modus"
+                },
+                "data_description": {
+                    "route_back": "Aktiver hvis KNXnet/IP-tunnelserveren din er bak NAT. Gjelder kun for UDP-tilkoblinger."
+                },
+                "description": "Vennligst skriv inn tilkoblingsinformasjonen til tunnelenheten din.",
+                "title": "Tunnelinnstillinger"
+            },
+            "routing": {
+                "data": {
+                    "individual_address": "Individuell adresse",
+                    "multicast_group": "Multicast gruppe",
+                    "multicast_port": "Multicast port"
+                },
+                "data_description": {
+                    "individual_address": "KNX-adresse som skal brukes av Home Assistant, f.eks. `0.0.4`"
+                },
+                "description": "Vennligst konfigurer rutealternativene.",
+                "title": "Ruting"
+            },
+            "secure_knxkeys": {
+                "data": {
+                    "knxkeys_file": "N\u00f8kkelring fil"
+                },
+                "title": "Importer KNX n\u00f8kkelring"
+            },
+            "secure_routing_manual": {
+                "data": {
+                    "backbone_key": "Ryggraden n\u00f8kkel",
+                    "sync_latency_tolerance": "Toleranse for nettverksventetid"
+                },
+                "title": "Sikker ruting"
+            },
+            "secure_tunnel_manual": {
+                "data": {
+                    "device_authentication": "Enhetsautentiseringspassord",
+                    "user_id": "bruker-ID",
+                    "user_password": "Bruker passord"
+                },
+                "data_description": {
+                    "device_authentication": "Dette settes i 'IP'-panelet til grensesnittet i ETS.",
+                    "user_password": "Passord for den spesifikke tunnelforbindelsen satt i 'Egenskaper'-panelet i tunnelen i ETS."
+                }
+            },
+            "tunnel": {
+                "title": "Tunnel"
+            }
+        }
+    },
+    "config_panel": {
+        "common": {
+            "exposes_count": "Eksponerer: {count}",
+            "group_address": "Gruppeadresse",
+            "group_addresses": "Gruppeadresser",
+            "monitor_x_group_addresses": "Overv\u00e5k {count} gruppeadresser"
+        },
+        "dpt": {
+            "options": {
+                "14_016": "Elektrisk ledningsevne",
+                "14_018": "Elektrisk ladning",
+                "14_019": "Elektrisk str\u00f8m",
+                "14_020": "Elektrisk str\u00f8mtetthet",
+                "14_021": "Elektrisk dipolmoment",
+                "14_022": "Elektrisk forskyvning",
+                "14_023": "Elektrisk feltstyrke",
+                "14_024": "Elektrisk fluks",
+                "14_025": "Elektrisk fluksdensitet",
+                "14_026": "Elektrisk polarisering",
+                "14_027": "Elektrisk potensial",
+                "14_073": "Termoelektrisk effekt"
+            }
+        },
+        "entities": {
+            "create": {
+                "binary_sensor": {
+                    "knx": {
+                        "ga_sensor": {
+                            "description": "Gruppeadresser som representerer en bin\u00e6r tilstand.",
+                            "label": "Tilstand"
+                        }
+                    }
+                },
+                "climate": {
+                    "knx": {
+                        "fan_zero_mode": {
+                            "options": {
+                                "off": "Av"
+                            }
+                        },
+                        "section_activity": {
+                            "title": "Aktivitet"
+                        }
+                    }
+                },
+                "cover": {
+                    "knx": {
+                        "ga_stop": {
+                            "description": "Gruppeadresser som stanser bevegelser."
+                        },
+                        "ga_up_down": {
+                            "description": "Gruppeadresser som utl\u00f8ser en full bevegelse."
+                        },
+                        "invert_position": {
+                            "description": "Inverter telegramnyttelast f\u00f8r behandling. Aktiver hvis KNX rapporterer 0 % som helt lukket."
+                        },
+                        "travelling_time_up": {
+                            "description": "Tid i sekunder det tar \u00e5 \u00e5pne lokket helt."
+                        }
+                    }
+                },
+                "light": {
+                    "knx": {
+                        "color": {
+                            "ga_blue_brightness": {
+                                "description": "Gruppeadresse for \u00e5 kontrollere farvekanalens lysstyrke. P\u00e5krevet."
+                            },
+                            "ga_blue_switch": {
+                                "description": "Gruppeadresse for \u00e5 sl\u00e5 farvekanalen p\u00e5/av."
+                            },
+                            "ga_green_brightness": {
+                                "description": "Gruppeadresse for \u00e5 kontrollere farvekanalens lysstyrke. P\u00e5krevet."
+                            },
+                            "ga_green_switch": {
+                                "description": "Gruppeadresse for \u00e5 sl\u00e5 farvekanalen p\u00e5/av."
+                            },
+                            "ga_red_brightness": {
+                                "description": "Gruppeadresse for \u00e5 kontrollere farvekanalens lysstyrke. P\u00e5krevet."
+                            },
+                            "ga_red_switch": {
+                                "description": "Gruppeadresse for \u00e5 sl\u00e5 farvekanalen p\u00e5/av."
+                            },
+                            "ga_white_brightness": {
+                                "description": "Gruppeadresse for \u00e5 kontrollere farvekanalens lysstyrke."
+                            },
+                            "ga_white_switch": {
+                                "description": "Gruppeadresse for \u00e5 sl\u00e5 farvekanalen p\u00e5/av."
+                            }
+                        },
+                        "ga_brightness": {
+                            "description": "Kontroll\u00e9r absolutt lysstyrke"
+                        },
+                        "ga_switch": {
+                            "description": "Sl\u00e5 p\u00e5/av lyset"
+                        }
+                    }
+                }
+            }
+        },
+        "expose": {
+            "create": {
+                "notes": {
+                    "label": "Notater",
+                    "placeholder": "Legg til notatene dine her ..."
+                }
+            }
+        }
+    },
+    "entity": {
+        "sensor": {
+            "individual_address": {
+                "name": "Individuell adresse"
+            }
+        }
+    },
+    "options": {
+        "error": {
+            "cannot_connect": "Tilkobling mislyktes"
+        },
+        "step": {
+            "communication_settings": {
+                "data": {
+                    "rate_limit": "Satsgrense",
+                    "state_updater": "Statens oppdatering"
+                }
+            }
+        }
+    },
+    "services": {
+        "reload": {
+            "name": "Last p\u00e5 nytt"
+        }
+    }
+}

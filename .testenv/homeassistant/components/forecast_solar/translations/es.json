@@ -1,0 +1,143 @@
+{
+    "config": {
+        "step": {
+            "user": {
+                "data": {
+                    "azimuth": "Azimut (360 grados, 0 = Norte, 90 = Este, 180 = Sur, 270 = Oeste)",
+                    "declination": "Declinaci\u00f3n (0 = Horizontal, 90 = Vertical)",
+                    "latitude": "Latitud",
+                    "longitude": "Longitud",
+                    "modules_power": "Potencia pico total en vatios de tus m\u00f3dulos solares"
+                },
+                "description": "Elige de d\u00f3nde se obtienen la ubicaci\u00f3n y los \u00e1ngulos de los paneles. En el siguiente paso solo se te pedir\u00e1n los datos que elijas aqu\u00ed. Los sensores se leen cada vez que se actualiza la previsi\u00f3n. Los cambios en la ubicaci\u00f3n de Home Assistant provocan una actualizaci\u00f3n, como m\u00e1ximo una vez por intervalo de actualizaci\u00f3n."
+            }
+        }
+    },
+    "config_subentries": {
+        "plane": {
+            "abort": {
+                "api_key_required": "Se requiere una clave API para a\u00f1adir m\u00e1s de un plano. Puedes configurarla en las opciones de integraci\u00f3n.",
+                "max_planes": "Puedes a\u00f1adir un m\u00e1ximo de 4 planos."
+            },
+            "entry_type": "Plano",
+            "initiate_flow": {
+                "user": "A\u00f1adir plano"
+            },
+            "step": {
+                "reconfigure": {
+                    "data": {
+                        "azimuth": "Azimut (360 grados, 0 = Norte, 90 = Este, 180 = Sur, 270 = Oeste)",
+                        "declination": "Declinaci\u00f3n (0 = Horizontal, 90 = Vertical)",
+                        "modules_power": "Potencia pico total en vatios de tus m\u00f3dulos solares"
+                    },
+                    "description": "Elige de d\u00f3nde se obtienen los \u00e1ngulos de este plano."
+                },
+                "user": {
+                    "data": {
+                        "azimuth": "Azimut (360 grados, 0 = Norte, 90 = Este, 180 = Sur, 270 = Oeste)",
+                        "declination": "Declinaci\u00f3n (0 = Horizontal, 90 = Vertical)",
+                        "modules_power": "Potencia pico total en vatios de tus m\u00f3dulos solares"
+                    },
+                    "description": "Elige de d\u00f3nde se obtienen los \u00e1ngulos del nuevo plano. Se admiten varios planos con una suscripci\u00f3n a la API de Forecast.Solar."
+                }
+            }
+        }
+    },
+    "entity": {
+        "sensor": {
+            "energy_current_hour": {
+                "name": "Producci\u00f3n de energ\u00eda estimada - esta hora"
+            },
+            "energy_next_hour": {
+                "name": "Producci\u00f3n de energ\u00eda estimada - pr\u00f3xima hora"
+            },
+            "energy_production_today": {
+                "name": "Producci\u00f3n de energ\u00eda estimada - hoy"
+            },
+            "energy_production_today_remaining": {
+                "name": "Producci\u00f3n de energ\u00eda estimada - restante hoy"
+            },
+            "energy_production_tomorrow": {
+                "name": "Producci\u00f3n de energ\u00eda estimada - ma\u00f1ana"
+            },
+            "power_highest_peak_time_today": {
+                "name": "Hora pico de mayor potencia - hoy"
+            },
+            "power_highest_peak_time_tomorrow": {
+                "name": "Hora pico de mayor potencia - ma\u00f1ana"
+            },
+            "power_production_next_12hours": {
+                "name": "Producci\u00f3n de energ\u00eda estimada - en 12 horas"
+            },
+            "power_production_next_24hours": {
+                "name": "Producci\u00f3n de energ\u00eda estimada - en 24 horas"
+            },
+            "power_production_next_hour": {
+                "name": "Producci\u00f3n de energ\u00eda estimada - en 1 hora"
+            },
+            "power_production_now": {
+                "name": "Producci\u00f3n de energ\u00eda estimada - ahora"
+            }
+        }
+    },
+    "exceptions": {
+        "api_key_required": {
+            "message": "Se requiere una clave API cuando se configura m\u00e1s de un plano."
+        },
+        "end_before_start": {
+            "message": "La hora de finalizaci\u00f3n debe ser posterior a la hora de inicio."
+        },
+        "no_plane": {
+            "message": "No hay ning\u00fan plano configurado, no se puede configurar Forecast.Solar"
+        }
+    },
+    "options": {
+        "error": {
+            "api_key_required": "Se requiere una clave API para a\u00f1adir m\u00e1s de un plano. Puedes configurarla en las opciones de integraci\u00f3n.",
+            "invalid_api_key": "Clave API no v\u00e1lida"
+        },
+        "step": {
+            "init": {
+                "data": {
+                    "api_key": "Clave API",
+                    "damping_evening": "Factor de amortiguaci\u00f3n: ajusta los resultados por la noche.",
+                    "damping_morning": "Factor de amortiguaci\u00f3n: ajusta los resultados por la ma\u00f1ana.",
+                    "inverter_size": "Tama\u00f1o del inversor (vatios)"
+                },
+                "description": "Estos valores permiten modificar el resultado de Forecast.Solar. Por favor, consulta la documentaci\u00f3n si un campo no est\u00e1 claro."
+            }
+        }
+    },
+    "selector": {
+        "forecast_resolution": {
+            "options": {
+                "hourly": "Agregado a horas completas",
+                "raw": "Nativo (cada 15 minutos o cada hora, seg\u00fan la cuenta)"
+            }
+        }
+    },
+    "services": {
+        "get_forecast": {
+            "description": "Devuelve la serie temporal de la previsi\u00f3n de producci\u00f3n solar correspondiente a una entrada Forecast.Solar configurada.",
+            "fields": {
+                "config_entry": {
+                    "description": "La entrada de configuraci\u00f3n de Forecast.Solar para consultar.",
+                    "name": "Entrada de Forecast.Solar"
+                },
+                "end": {
+                    "description": "Inicio del \u00faltimo periodo de la respuesta (exclusivo). Si se omite, la respuesta incluye el pron\u00f3stico completo almacenado en cach\u00e9.",
+                    "name": "Fin"
+                },
+                "resolution": {
+                    "description": "Resoluci\u00f3n de las series devueltas. La opci\u00f3n 'Nativa' utiliza la resoluci\u00f3n de Forecast.Solar (cada 15 minutos en las cuentas de pago; cada hora en el plan gratuito). La opci\u00f3n 'Por hora' agrupa los datos en intervalos de una hora completa.",
+                    "name": "Resoluci\u00f3n"
+                },
+                "start": {
+                    "description": "Inicio del periodo m\u00e1s temprano a partir del cual se muestran los resultados (incluido). Si se omite, la respuesta comienza al inicio de la previsi\u00f3n almacenada en cach\u00e9.",
+                    "name": "Inicio"
+                }
+            },
+            "name": "Obtener pron\u00f3stico"
+        }
+    }
+}

@@ -1,0 +1,1807 @@
+{
+    "config": {
+        "error": {
+            "cannot_connect": "\u9023\u7dda\u5931\u6557",
+            "invalid_backbone_key": "Backbone \u91d1\u9470\u7121\u6548\u3002\u61c9\u70ba 32 \u5341\u516d\u9032\u4f4d\u6578\u5b57\u3002",
+            "invalid_individual_address": "\u6578\u503c\u8207 KNX \u500b\u5225\u4f4d\u5740\u4e0d\u76f8\u7b26\u3002\n'area.line.device'",
+            "invalid_ip_address": "IPv4 \u4f4d\u5740\u7121\u6548\u3002",
+            "keyfile_invalid_signature": "\u52a0\u5bc6 `.knxkeys` \u6a94\u6848\u5bc6\u78bc\u932f\u8aa4\u3002",
+            "keyfile_no_backbone_key": "`.knxkeys` \u6a94\u6848\u672a\u5305\u542b\u7528\u65bc\u52a0\u5bc6\u8def\u7531\u7684\u9aa8\u5e79\u91d1\u9470\u3002",
+            "keyfile_no_tunnel_for_host": "`.knxkeys` \u6a94\u6848\u672a\u5305\u542b\u4e3b\u6a5f `{host}` \u6191\u8b49\u3002",
+            "keyfile_not_found": "\u8def\u5f91 config/.storage/knx/ \u5167\u627e\u4e0d\u5230\u6307\u5b9a `.knxkeys` \u6a94\u6848",
+            "no_router_discovered": "\u7db2\u8def\u4e0a\u627e\u4e0d\u5230 KNXnet/IP \u8def\u7531\u5668\u3002",
+            "no_tunnel_discovered": "\u7db2\u8def\u4e0a\u627e\u4e0d\u5230 KNX \u901a\u9053\u4f3a\u670d\u5668\u3002",
+            "unsupported_tunnel_type": "\u9598\u9053\u5668\u4e0d\u652f\u63f4\u6240\u9078\u64c7\u7684\u901a\u9053\u985e\u578b\u3002"
+        },
+        "step": {
+            "connection_type": {
+                "data": {
+                    "connection_type": "KNX \u9023\u7dda\u985e\u578b"
+                },
+                "data_description": {
+                    "connection_type": "\u8acb\u9078\u64c7\u7528\u65bc KNX \u9023\u7dda\u7684\u9023\u7dda\u985e\u578b\u3002"
+                },
+                "description": "\u81ea\u52d5 'AUTOMATIC' \u65bc\u555f\u52d5\u6642\u57f7\u884c\u9598\u9053\u5668\u6383\u63cf\uff0c\u4ee5\u5c0b\u627e KNX IP \u4ecb\u9762\uff0c\u5c07\u901a\u904e\u901a\u9053\u9023\u7dda\u3002\uff08\u5982\u679c\u9598\u9053\u5668\u6383\u63cf\u4e0d\u6210\u529f\uff0c\u5247\u7121\u6cd5\u4f7f\u7528\u3002\uff09\n\n \u901a\u9053 'Tunneling' \u5c07\u901a\u904e\u901a\u9053\u9023\u7dda\u81f3\u6307\u5b9a KNX IP \u4ecb\u9762\u3002\n\n \u8def\u7531 'ROUTING' \u5c07\u4f7f\u7528 Multicast \u8207 KNX IP \u8def\u7531\u5668\u9032\u884c\u901a\u8a0a\u3002",
+                "title": "KNX \u9023\u7dda"
+            },
+            "knxkeys_tunnel_select": {
+                "data": {
+                    "tunnel_endpoint_ia": "\u9078\u64c7\u7528\u65bc\u9023\u7dda\u7684\u901a\u9053\u7aef\u9ede\u3002"
+                },
+                "data_description": {
+                    "tunnel_endpoint_ia": "`Automatic` \u5c07\u6703\u65bc\u9023\u7dda\u6642\u9078\u64c7\u4e00\u500b\u53ef\u4f7f\u7528\u7684\u514d\u8cbb\u901a\u9053\u7aef\u9ede\u3002\u5047\u5982\u4e0d\u78ba\u5b9a\u8a2d\u5b9a\u3001\u9019\u662f\u6700\u4f73\u9078\u9805\u3002"
+                },
+                "title": "\u901a\u9053\u7aef\u9ede"
+            },
+            "manual_tunnel": {
+                "data": {
+                    "host": "\u4e3b\u6a5f\u7aef",
+                    "local_ip": "\u672c\u5730\u7aef IP \u4ecb\u9762",
+                    "port": "\u901a\u8a0a\u57e0",
+                    "route_back": "\u8def\u7531\u8fd4\u56de / NAT \u6a21\u5f0f",
+                    "tunneling_type": "KNX \u901a\u9053\u985e\u5225"
+                },
+                "data_description": {
+                    "host": "KNX/IP \u901a\u9053\u88dd\u7f6e IP \u4f4d\u5740\u6216\u4e3b\u6a5f\u540d\u7a31\u3002",
+                    "local_ip": "Home Assistant \u7528\u4ee5\u9023\u7dda\u7684\u672c\u5730\u7aef IP \u6216\u4ecb\u9762\u540d\u7a31\u3002\u4fdd\u6301\u7a7a\u767d\u4ee5\u4f7f\u7528\u81ea\u52d5\u641c\u7d22\u3002",
+                    "port": "KNX/IP \u901a\u9053\u88dd\u7f6e\u901a\u8a0a\u57e0\u3002",
+                    "route_back": "\u5047\u5982 KNXnet/IP \u901a\u9053\u4f3a\u670d\u5668\u4f4d\u65bc NAT \u6642\u555f\u7528\u3001\u50c5\u9069\u7528 UDP \u9023\u7dda\u3002",
+                    "tunneling_type": "\u9078\u64c7 KNX/IP \u901a\u9053\u88dd\u7f6e\u901a\u9053\u578b\u3002\u8f03\u820a\u7684\u4ecb\u9762\u53ef\u80fd\u50c5\u652f\u63f4 \u201cUDP\u201d\u3002"
+                },
+                "description": "\u8acb\u8f38\u5165\u901a\u9053\u88dd\u7f6e\u7684\u9023\u7dda\u8cc7\u8a0a\u3002",
+                "title": "\u901a\u9053\u8a2d\u5b9a"
+            },
+            "reconfigure": {
+                "menu_options": {
+                    "connection_type": "\u91cd\u65b0\u8a2d\u5b9a KNX \u9023\u7dda",
+                    "secure_knxkeys": "\u532f\u5165 KNX \u9470\u5319\u5708\u6a94\u6848"
+                },
+                "title": "KNX \u9023\u7dda\u8a2d\u5b9a"
+            },
+            "routing": {
+                "data": {
+                    "individual_address": "\u500b\u5225\u4f4d\u5740",
+                    "local_ip": "\u672c\u5730\u7aef IP \u4ecb\u9762",
+                    "multicast_group": "Multicast \u7fa4\u7d44",
+                    "multicast_port": "Multicast \u901a\u8a0a\u57e0",
+                    "routing_secure": "KNX IP \u52a0\u5bc6\u8def\u7531"
+                },
+                "data_description": {
+                    "individual_address": "Home Assistant \u6240\u4f7f\u7528\u4e4b KNX \u4f4d\u5740\u3002\u4f8b\u5982\uff1a`0.0.4`",
+                    "local_ip": "Home Assistant \u7528\u4ee5\u9023\u7dda\u7684\u672c\u5730\u7aef IP \u6216\u4ecb\u9762\u540d\u7a31\u3002\u4fdd\u6301\u7a7a\u767d\u4ee5\u4f7f\u7528\u81ea\u52d5\u641c\u7d22\u3002",
+                    "multicast_group": "\u5b89\u88dd\u6240\u4f7f\u7528 Multicast \u7fa4\u7d44\u3002\u9810\u8a2d `224.0.23.12`",
+                    "multicast_port": "\u5b89\u88dd\u6240\u4f7f\u7528 Multicast \u901a\u8a0a\u57e0\u3002\u9810\u8a2d \u201c3671\u201d",
+                    "routing_secure": "\u9078\u64c7\u5b89\u88dd\u662f\u5426\u4f7f\u7528\u7b26\u5408 KNX IP Secure \u6a19\u6e96\u7684\u52a0\u5bc6\u901a\u8a0a\u3002\u6b64\u8a2d\u5b9a\u9700\u8981\u76f8\u5bb9\u7684\u88dd\u7f6e\u8207\u8a2d\u5b9a\u3002\u5728\u4e0b\u4e00\u500b\u6b65\u9a5f\u4e2d\u3001\u7cfb\u7d71\u5c07\u63d0\u793a\u8f38\u5165\u6191\u8b49\u3002"
+                },
+                "description": "\u8acb\u8a2d\u5b9a\u8def\u7531\u9078\u9805\u3002",
+                "title": "\u8def\u7531"
+            },
+            "secure_key_source_menu_routing": {
+                "description": "\u5982\u4f55\u8a2d\u5b9a KNX/IP \u52a0\u5bc6\uff1f",
+                "menu_options": {
+                    "secure_knxkeys": "\u4f7f\u7528\u63d0\u4f9b\u5305\u542b IP \u52a0\u5bc6\u91d1\u8000\u7684 `knxkeys` \u6a94\u6848",
+                    "secure_routing_manual": "\u624b\u52d5\u8a2d\u5b9a IP \u52a0\u5bc6 backbone \u91d1\u9470"
+                },
+                "title": "KNX IP \u52a0\u5bc6"
+            },
+            "secure_key_source_menu_tunnel": {
+                "description": "\u5982\u4f55\u8a2d\u5b9a KNX/IP \u52a0\u5bc6\uff1f",
+                "menu_options": {
+                    "secure_knxkeys": "\u4f7f\u7528\u63d0\u4f9b\u5305\u542b IP \u52a0\u5bc6\u91d1\u8000\u7684 `knxkeys` \u6a94\u6848",
+                    "secure_tunnel_manual": "\u624b\u52d5\u8a2d\u5b9a IP \u52a0\u5bc6\u6191\u8b49"
+                },
+                "title": "KNX IP \u52a0\u5bc6"
+            },
+            "secure_knxkeys": {
+                "data": {
+                    "knxkeys_file": "\u9470\u5319\u5708\u6a94\u6848",
+                    "knxkeys_password": "Keyring \u5bc6\u78bc"
+                },
+                "data_description": {
+                    "knxkeys_file": "\u9078\u64c7 \u201c.knxkeys\u201d \u6a94\u6848\u3002\u53ef\u4ee5\u7531 ETS \u532f\u51fa\u3002",
+                    "knxkeys_password": "\u958b\u555f `.knxkeys` \u6a94\u6848\u5bc6\u78bc\u70ba\u532f\u51fa\u6642\u8a2d\u5b9a\u3002"
+                },
+                "description": "\u5bc6\u9470\u74b0\u7528\u65bc\u52a0\u5bc6\u548c\u89e3\u5bc6 KNX IP Secure \u901a\u8a0a\u3002\u82e5\u8a2d\u5b9a\u6709\u8b8a\u66f4\uff0c\u53ef\u4ee5\u532f\u5165\u65b0\u7684\u5bc6\u9470\u74b0\u6a94\u6848\u6216\u91cd\u65b0\u532f\u5165\u4ee5\u66f4\u65b0\u73fe\u6709\u5bc6\u9470\u3002",
+                "title": "\u532f\u5165 KNX \u9470\u5319\u5708"
+            },
+            "secure_routing_manual": {
+                "data": {
+                    "backbone_key": "Backbone \u91d1\u9470",
+                    "sync_latency_tolerance": "\u7db2\u8def\u5ef6\u9072\u5bb9\u5fcd\u5ea6"
+                },
+                "data_description": {
+                    "backbone_key": "\u65bc ETS \u9805\u76ee\u7684 'Security' \u56de\u5831\u4e2d\u767c\u73fe\u3002\u4f8b\u5982\uff1a'00112233445566778899AABBCCDDEEFF'",
+                    "sync_latency_tolerance": "\u61c9\u7b49\u65bc\u60a8\u7684 ETS \u9805\u76ee\u9aa8\u5e79\u8a2d\u5b9a\u3002\u9810\u8a2d\u70ba\u201c1000\u201d"
+                },
+                "description": "\u8acb\u8f38\u5165 IP \u52a0\u5bc6\u8cc7\u8a0a\u3002",
+                "title": "\u52a0\u5bc6\u8def\u7531"
+            },
+            "secure_tunnel_manual": {
+                "data": {
+                    "device_authentication": "\u88dd\u7f6e\u8a8d\u8b49\u5bc6\u78bc",
+                    "user_id": "\u4f7f\u7528\u8005 ID",
+                    "user_password": "\u4f7f\u7528\u8005\u5bc6\u78bc"
+                },
+                "data_description": {
+                    "device_authentication": "\u65bc EST \u4ecb\u9762\u4e2d 'IP' \u9762\u677f\u9032\u884c\u8a2d\u5b9a\u3002",
+                    "user_id": "\u901a\u5e38\u662f\u901a\u9053\u865f\u78bc +1\u3002\u56e0\u6b64\uff0c\u5728 ETS \u4e2d\u986f\u793a\u5217\u8868\u4e2d\u7684\u7b2c\u4e00\u500b\u901a\u9053\u5c07\u5177\u6709\u4f7f\u7528\u8005 ID `2`\u3002",
+                    "user_password": "\u65bc ETS \u901a\u9053 'Properties' \u9762\u677f\u53ef\u8a2d\u5b9a\u6307\u5b9a\u901a\u9053\u9023\u7dda\u5bc6\u78bc\u3002"
+                },
+                "description": "\u8acb\u8f38\u5165 IP \u52a0\u5bc6\u8cc7\u8a0a\u3002",
+                "title": "\u52a0\u5bc6\u901a\u9053"
+            },
+            "tcp_tunnel_endpoint": {
+                "data": {
+                    "tunnel_endpoint_ia": "\u9078\u64c7\u7528\u65bc\u9023\u7dda\u7684\u901a\u9053\u7aef\u9ede\u3002"
+                },
+                "data_description": {
+                    "tunnel_endpoint_ia": "`Automatic` \u5c07\u6703\u65bc\u9023\u7dda\u6642\u9078\u64c7\u4e00\u500b\u53ef\u4f7f\u7528\u7684\u514d\u8cbb\u901a\u9053\u7aef\u9ede\u3002\u5047\u5982\u4e0d\u78ba\u5b9a\u8a2d\u5b9a\u3001\u9019\u662f\u6700\u4f73\u9078\u9805\u3002"
+                },
+                "title": "\u901a\u9053\u7aef\u9ede"
+            },
+            "tunnel": {
+                "data": {
+                    "gateway": "\u8acb\u5f9e\u5217\u8868\u4e2d\u9078\u64c7\u4e00\u7d44\u9598\u9053\u5668\u3002"
+                },
+                "data_description": {
+                    "gateway": "\u9078\u64c7\u6240\u8981\u9023\u7dda\u7684 KNX \u901a\u9053\u4ecb\u9762\u3002"
+                },
+                "title": "\u901a\u9053"
+            }
+        }
+    },
+    "config_panel": {
+        "common": {
+            "attention": "\u9700\u8981\u6ce8\u610f",
+            "create_binary_sensor": "\u65b0\u589e\u4e8c\u9032\u4f4d\u611f\u6e2c\u5668",
+            "create_sensor": "\u65b0\u589e\u611f\u6e2c\u5668",
+            "description": "\u8aaa\u660e",
+            "dpt": "DPT",
+            "exposes_count": "\u9023\u7d50\uff1a{count}",
+            "filter": {
+                "dpt": {
+                    "sort": {
+                        "options": {
+                            "number": "\u6578\u5b57"
+                        }
+                    },
+                    "title": "DPT"
+                },
+                "no_results": "\u627e\u4e0d\u5230\u76f8\u7b26\u7d50\u679c",
+                "pin_selected": "\u91d8\u9078\u6240\u9078\u9805\u76ee",
+                "remove_tooltip": "\u79fb\u9664 {value} \u7be9\u9078\u689d\u4ef6",
+                "scroll_to_selection": "\u6372\u52d5\u81f3\u9078\u53d6\u9805\u76ee",
+                "set_tooltip": "\u4f9d {value} \u7be9\u9078",
+                "title": "\u904e\u6ffe\u5668"
+            },
+            "group_address": "\u7fa4\u7d44\u4f4d\u5740",
+            "group_addresses": "\u7fa4\u7d44\u4f4d\u5740",
+            "monitor_x_group_addresses": "\u76e3\u6e2c {count} \u500b\u7fa4\u7d44\u4f4d\u5740",
+            "sort": {
+                "ascending": "\u905e\u589e",
+                "ascending_tooltip": "\u905e\u589e\u6392\u5e8f",
+                "descending": "\u905e\u6e1b",
+                "descending_tooltip": "\u905e\u6e1b\u6392\u5e8f",
+                "options": {
+                    "badge": "\u5be6\u9ad4\u7ae0",
+                    "count": "\u8a08\u6b21",
+                    "description": "\u8aaa\u660e",
+                    "filtered_count": "\u7be9\u9078\u8a08\u6b21",
+                    "total_count": "\u7e3d\u8a08\u6578",
+                    "value": "\u6578\u503c"
+                },
+                "sort_by": "\u6392\u5e8f\uff1a",
+                "title": "\u6392\u5e8f"
+            },
+            "title": "KNX",
+            "value": "\u6578\u503c"
+        },
+        "dashboard": {
+            "connection_flow": {
+                "description": "\u91cd\u65b0\u8a2d\u5b9a KNX \u9023\u7dda\u6216\u532f\u5165\u65b0 KNX \u9470\u5319\u5708\u6a94\u6848",
+                "title": "\u9023\u7dda\u8a2d\u5b9a"
+            },
+            "options_flow": {
+                "description": "\u8a2d\u5b9a\u6574\u5408\u8a2d\u5b9a",
+                "title": "\u6574\u5408\u9078\u9805"
+            },
+            "project_upload": {
+                "description": "\u532f\u5165 KNX \u5c08\u6848\u6a94\u6848\u4ee5\u5354\u52a9\u8a2d\u5b9a\u7fa4\u7d44\u4f4d\u5740\u53ca\u8cc7\u6599\u9ede\u985e\u578b",
+                "title": "\u5c0e\u5165 ETS \u5c08\u6848"
+            },
+            "send": {
+                "description": "\u5411 KNX \u532f\u6d41\u6392\u50b3\u9001\u4efb\u610f Telegram\u3002",
+                "title": "\u50b3\u9001 KN Telegram"
+            },
+            "status": {
+                "address": "\u4f4d\u5740\uff1a{address}",
+                "connected": "\u5df2\u9023\u7dda",
+                "disconnected": "\u5df2\u65b7\u7dda"
+            },
+            "time_server": {
+                "description": "\u5411 KNX \u532f\u6d41\u6392\u5ee3\u64ad\u76ee\u524d\u672c\u5730\u6642\u9593\u8207\u65e5\u671f",
+                "title": "\u6642\u9593\u4f3a\u670d\u5668"
+            }
+        },
+        "dialogs": {
+            "project_upload": {
+                "current_project": {
+                    "ets_version": {
+                        "label": "ETS \u7248\u672c"
+                    },
+                    "imported_with": {
+                        "label": "\u532f\u5165\u65b9\u5f0f"
+                    },
+                    "last_modified": {
+                        "label": "\u4e0a\u6b21\u4fee\u6539"
+                    },
+                    "modified": "\u5df2\u4fee\u6539 {relative_time}",
+                    "short_ets_version": "ETS {version}",
+                    "title": "\u76ee\u524d\u5df2\u8f09\u5165"
+                },
+                "description": "\u7fa4\u7d44\u4f4d\u5740\u540d\u7a31\u3001\u8cc7\u6599\u9ede\u985e\u578b\u3001\u88dd\u7f6e\u548c\u7fa4\u7d44\u7269\u4ef6\u7b49\u8a73\u7d30\u8cc7\u8a0a\u6703\u5f9e\u5c08\u6848\u6a94\u6848\u4e2d\u64f7\u53d6\u3002ETS \u5c08\u6848\u6a94\u6848\u672c\u8eab\u53ca\u5176\u9078\u9805\u5bc6\u78bc\u5c07\u4e0d\u6703\u5132\u5b58\u3002\n\n\u652f\u63f4\u7531 ETS 4\u30015 \u6216 6 \u532f\u51fa\u7684 `.knxproj` \u6a94\u6848\u3002",
+                "file_upload_label": "ETS \u5c08\u6848\u6a94\u6848",
+                "title": "\u5c0e\u5165 ETS \u5c08\u6848"
+            },
+            "send": {
+                "data": {
+                    "description": "\u8981\u5728 Telegram \u4e2d\u50b3\u9001\u7684\u8cc7\u6599\u3002\u683c\u5f0f\u53d6\u6c7a\u65bc\u6240\u9078\u7684\u8cc7\u6599\u9ede\u985e\u578b\u3002",
+                    "label": "\u8cc7\u6599"
+                },
+                "description": "\u60a8\u53ef\u4ee5\u5728 KNX \u8a2d\u5b9a\u9762\u677f\u7684\u4efb\u4f55\u4f4d\u7f6e\u4f7f\u7528\u5feb\u6377\u9375 `s` \u4f86\u958b\u555f\u6b64\u5c0d\u8a71\u6846\u3002",
+                "read_button": "\u8b80\u53d6",
+                "response": {
+                    "description": "\u50b3\u9001\u70ba GroupValueResponse Telegram \u8a0a\u606f\u3002",
+                    "label": "\u56de\u61c9"
+                },
+                "title": "\u50b3\u9001 KN Telegram",
+                "write_button": "\u5beb\u5165"
+            },
+            "telegram_info": {
+                "destination": "\u76ee\u7684\u5730",
+                "payload": "Payload",
+                "source": "\u4f86\u6e90",
+                "title": "KNX telegram",
+                "type": "\u985e\u578b",
+                "value": "\u6578\u503c"
+            },
+            "time_server": {
+                "date": {
+                    "label": "\u65e5\u671f"
+                },
+                "datetime": {
+                    "label": "\u65e5\u671f\u548c\u6642\u9593\u7d44\u5408"
+                },
+                "description": "\u5b9a\u671f\u5c07\u76ee\u524d\u7684\u672c\u5730\u6642\u9593\u8207\u65e5\u671f\u50b3\u9001\u81f3 KNX \u532f\u6d41\u6392\u3002\u6578\u503c\u6703\u6bcf\u5c0f\u6642\u5ee3\u64ad\u4e00\u6b21\u81f3\u5df2\u8a2d\u5b9a\u7684\u7fa4\u7d44\u4f4d\u5740\u3002\n\n\u4f4d\u5740\u6b04\u4f4d\u4fdd\u7559\u7a7a\u767d\u4ee5\u505c\u7528\u8a72\u683c\u5f0f\u7684\u50b3\u9001\u3002",
+                "time": {
+                    "label": "\u6642\u9593"
+                },
+                "title": "\u6642\u9593\u4f3a\u670d\u5668"
+            }
+        },
+        "dpt": {
+            "options": {
+                "1": "\u901a\u7528 1 \u4f4d\u5143",
+                "10_001": "\u4e00\u5929\u4e2d\u7684\u6642\u9593",
+                "11_001": "\u65e5\u671f",
+                "12": "\u901a\u7528 4 \u4f4d\u5143\u7d44\u7121\u7b26\u865f\u6574\u6578",
+                "12_001": "\u8a08\u6578\u5668\uff080 \u2026 4 294 967 295\uff09",
+                "12_100": "\u6642\u9593\u9031\u671f (4 \u4f4d\u5143\u7d44)",
+                "12_101": "\u6642\u9593\u9031\u671f (4 \u4f4d\u5143\u7d44)",
+                "12_102": "\u6642\u9593\u9031\u671f (4 \u4f4d\u5143\u7d44)",
+                "12_1200": "\u6db2\u9ad4\u9ad4\u7a4d",
+                "12_1201": "\u9ad4\u7a4d",
+                "13": "\u901a\u7528 4 \u4f4d\u5143\u7d44\u5e36\u6b63\u8ca0\u865f\u6574\u6578",
+                "13_001": "\u8a08\u6578\u5668\uff08-2 147 483 648 \u2026 2 147 483 647\uff09",
+                "13_002": "\u6d41\u901f",
+                "13_010": "\u6709\u529f\u529f\u7387",
+                "13_011": "\u8996\u5728\u529f\u7387",
+                "13_012": "\u7121\u6548\u96fb\u80fd",
+                "13_013": "\u6709\u529f\u529f\u7387",
+                "13_014": "\u8996\u5728\u529f\u7387",
+                "13_015": "\u7121\u6548\u96fb\u80fd",
+                "13_016": "\u6709\u529f\u529f\u7387",
+                "13_100": "\u64cd\u4f5c\u6642\u9593",
+                "13_1200": "\u6db2\u9ad4\u9ad4\u7a4d\u8b8a\u5316\u91cf",
+                "13_1201": "\u589e\u91cf\u9ad4\u7a4d",
+                "14": "\u901a\u7528 4 \u4f4d\u5143\u7d44\u6d6e\u9ede\u6578",
+                "14_000": "\u52a0\u901f\u5ea6",
+                "14_001": "\u89d2\u52a0\u901f\u5ea6",
+                "14_002": "\u6d3b\u5316\u80fd",
+                "14_003": "\u6d3b\u5ea6\uff08\u653e\u5c04\u6027\uff09",
+                "14_004": "\u7269\u8cea\u91cf",
+                "14_005": "\u632f\u5e45",
+                "14_006": "\u89d2\u5ea6",
+                "14_007": "\u89d2\u5ea6",
+                "14_008": "\u89d2\u52d5\u91cf",
+                "14_009": "\u89d2\u901f\u5ea6",
+                "14_010": "\u9762\u7a4d",
+                "14_011": "\u96fb\u5bb9",
+                "14_012": "\u96fb\u8377\u5bc6\u5ea6\uff08\u8868\u9762\uff09",
+                "14_013": "\u96fb\u8377\u5bc6\u5ea6\uff08\u9ad4\u7a4d\uff09",
+                "14_014": "\u58d3\u7e2e\u6027",
+                "14_015": "\u96fb\u5c0e",
+                "14_016": "\u5c0e\u96fb\u6027",
+                "14_017": "\u5bc6\u5ea6",
+                "14_018": "\u96fb\u8377",
+                "14_019": "\u96fb\u6d41",
+                "14_020": "\u96fb\u6d41\u5bc6\u5ea6",
+                "14_021": "\u96fb\u5076\u6975\u77e9",
+                "14_022": "\u96fb\u4f4d\u79fb",
+                "14_023": "\u96fb\u5834\u5f37\u5ea6",
+                "14_024": "\u96fb\u901a\u91cf",
+                "14_025": "\u96fb\u901a\u91cf\u5bc6\u5ea6",
+                "14_026": "\u96fb\u6975\u5316",
+                "14_027": "\u96fb\u4f4d",
+                "14_028": "\u96fb\u4f4d\u5dee",
+                "14_029": "\u96fb\u78c1\u77e9",
+                "14_030": "\u96fb\u52d5\u52e2",
+                "14_031": "\u80fd\u6e90",
+                "14_032": "\u529b",
+                "14_033": "\u983b\u7387",
+                "14_034": "\u89d2\u983b\u7387",
+                "14_035": "\u71b1\u5bb9\u91cf",
+                "14_036": "\u71b1\u6d41\u7387",
+                "14_037": "\u71b1\u91cf",
+                "14_038": "\u963b\u6297",
+                "14_039": "\u9577\u5ea6",
+                "14_040": "\u5149\u91cf",
+                "14_041": "\u4eae\u5ea6",
+                "14_042": "\u5149\u901a\u91cf",
+                "14_043": "\u5149\u5ea6",
+                "14_044": "\u78c1\u5834\u5f37\u5ea6",
+                "14_045": "\u78c1\u901a\u91cf",
+                "14_046": "\u78c1\u901a\u5bc6\u5ea6",
+                "14_047": "\u78c1\u77e9",
+                "14_048": "\u78c1\u6975\u5316",
+                "14_049": "\u78c1\u5316",
+                "14_050": "\u78c1\u52d5\u52e2",
+                "14_051": "\u8cea\u91cf",
+                "14_052": "\u8cea\u91cf\u901a\u91cf",
+                "14_053": "\u52d5\u91cf",
+                "14_054": "\u76f8\u4f4d\u89d2",
+                "14_055": "\u76f8\u4f4d\u89d2",
+                "14_056": "\u529f\u7387\uff084 \u4f4d\u5143\u7d44\uff09",
+                "14_057": "\u529f\u7387\u56e0\u6578",
+                "14_058": "\u58d3\u529b\uff084 \u4f4d\u5143\u7d44\uff09",
+                "14_059": "\u96fb\u6297",
+                "14_060": "\u96fb\u963b",
+                "14_061": "\u96fb\u963b\u7387",
+                "14_062": "\u81ea\u611f",
+                "14_063": "\u7acb\u9ad4\u89d2",
+                "14_064": "\u8072\u97f3\u5f37\u5ea6",
+                "14_065": "\u901f\u5ea6",
+                "14_066": "\u58d3\u529b",
+                "14_067": "\u8868\u9762\u5f35\u529b",
+                "14_068": "\u5e38\u6eab",
+                "14_069": "\u7d55\u5c0d\u6eab\u5ea6",
+                "14_070": "\u6eab\u5ea6\u5dee",
+                "14_071": "\u71b1\u5bb9\u91cf",
+                "14_072": "\u71b1\u50b3\u5c0e\u7387",
+                "14_073": "\u71b1\u96fb\u529f\u7387",
+                "14_074": "\u6642\u9593",
+                "14_075": "\u626d\u529b",
+                "14_076": "\u9ad4\u7a4d",
+                "14_077": "\u9ad4\u7a4d\u901a\u91cf",
+                "14_078": "\u91cd\u91cf",
+                "14_079": "\u5de5\u4f5c",
+                "14_080": "\u8996\u5728\u529f\u7387",
+                "14_1200": "\u5100\u8868\u6d41\u91cf",
+                "14_1201": "\u5100\u8868\u6d41\u91cf",
+                "16_000": "\u5b57\u4e32 (ASCII)",
+                "16_001": "\u5b57\u4e32 (Latin-1)",
+                "17_001": "\u5834\u666f\u7de8\u865f",
+                "18_001": "\u5834\u666f\u63a7\u5236",
+                "19_001": "\u65e5\u671f\u8207\u6642\u9593",
+                "1_001": "\u958b\u95dc",
+                "1_002": "\u5e03\u6797\u503c",
+                "1_003": "\u555f\u7528",
+                "1_004": "\u659c\u5761",
+                "1_005": "\u8b66\u5831",
+                "1_006": "\u4e8c\u9032\u4f4d\u503c",
+                "1_007": "\u6b65\u9032",
+                "1_008": "\u4e0a / \u4e0b",
+                "1_009": "\u958b\u555f / \u95dc\u9589",
+                "1_010": "\u555f\u52d5",
+                "1_011": "\u72c0\u614b",
+                "1_012": "\u53cd\u8f49",
+                "1_013": "\u8abf\u5149\u767c\u9001\u6a23\u5f0f",
+                "1_014": "\u8f38\u5165\u4f86\u6e90",
+                "1_015": "\u91cd\u7f6e",
+                "1_016": "\u78ba\u8a8d",
+                "1_017": "\u89f8\u767c",
+                "1_018": "\u4f54\u7a7a",
+                "1_019": "\u7a97\u6236 / \u9580",
+                "1_021": "\u908f\u8f2f\u529f\u80fd",
+                "1_022": "\u5834\u666f A/B",
+                "1_023": "\u7a97\u7c3e\uff0f\u767e\u8449\u7a97\u6a21\u5f0f",
+                "1_024": "\u65e5\u9593 / \u591c\u9593",
+                "1_100": "\u5236\u71b1 / \u5236\u51b7",
+                "1_1200": "\u6d88\u8cbb\u8005\uff0f\u751f\u7522\u8005",
+                "1_1201": "\u80fd\u6e90\u65b9\u5411",
+                "2": "\u901a\u7528 2 \u4f4d\u5143\u5e03\u6797\u63a7\u5236",
+                "20_102": "HVAC \u6a21\u5f0f",
+                "20_105": "HVAC \u63a7\u5236\u5668\u6a21\u5f0f",
+                "20_60102": "HVAC \u72c0\u614b",
+                "232_600": "RGB \u984f\u8272",
+                "235_001": "\u8cbb\u7387\u6709\u6548\u96fb\u80fd",
+                "242_600": "xyY \u984f\u8272",
+                "243_600": "xyY \u984f\u8272\u8f49\u63db",
+                "249_600": "\u4eae\u5ea6\u8207\u8272\u6eab\u8f49\u63db",
+                "250_600": "\u4eae\u5ea6\u8207\u8272\u6eab\u63a7\u5236",
+                "251_600": "RGBW \u984f\u8272",
+                "252_600": "\u76f8\u5c0d RGBW \u63a7\u5236",
+                "253_600": "\u76f8\u5c0d xyY \u63a7\u5236",
+                "254_600": "\u76f8\u5c0d RGB \u63a7\u5236",
+                "29": "\u901a\u7528 8 \u4f4d\u5143\u7d44\u5e36\u6b63\u8ca0\u865f\u6574\u6578",
+                "29_010": "\u6709\u529f\u529f\u7387\uff088 \u4f4d\u5143\u7d44\uff09",
+                "29_011": "\u8996\u5728\u529f\u7387\uff088 \u4f4d\u5143\u7d44\uff09",
+                "29_012": "\u7121\u529f\u529f\u7387\uff088 \u4f4d\u5143\u7d44\uff09",
+                "2_001": "\u958b\u95dc\u63a7\u5236",
+                "2_002": "\u5e03\u6797\u63a7\u5236",
+                "2_003": "\u555f\u7528\u63a7\u5236",
+                "2_004": "\u659c\u5761\u63a7\u5236",
+                "2_005": "\u8b66\u5831\u63a7\u5236",
+                "2_006": "\u4e8c\u9032\u4f4d\u503c\u63a7\u5236",
+                "2_007": "\u6b65\u9032\u63a7\u5236",
+                "2_008": "\u65b9\u5411 1 \u63a7\u5236",
+                "2_009": "\u65b9\u5411 2 \u63a7\u5236",
+                "2_010": "\u555f\u52d5\u63a7\u5236",
+                "2_011": "\u72c0\u614b\u63a7\u5236",
+                "2_012": "\u5012\u7f6e\u63a7\u5236",
+                "3_007": "\u8abf\u5149\u63a7\u5236",
+                "3_008": "\u767e\u8449\u7a97\u63a7\u5236",
+                "4_001": "\u5b57\u5143 (ASCII)",
+                "4_002": "\u5b57\u5143 (Latin-1)",
+                "5": "\u901a\u7528 1 \u4f4d\u5143\u7d44\u7121\u7b26\u865f\u6574\u6578",
+                "5_001": "\u767e\u5206\u6bd4\uff080\u2026100\uff09",
+                "5_003": "\u89d2\u5ea6",
+                "5_004": "\u767e\u5206\u6bd4\uff080\u2026255\uff09",
+                "5_005": "\u5341\u9032\u4f4d\u56e0\u6578",
+                "5_006": "\u8cc7\u8cbb",
+                "5_010": "\u8a08\u6578\u5668\uff080\u2026255\uff09",
+                "6": "\u901a\u7528 1 \u4f4d\u5143\u7d44\u5e36\u6b63\u8ca0\u865f\u6574\u6578",
+                "6_001": "\u767e\u5206\u6bd4\uff08-128 \u2026 127\uff09",
+                "6_010": "\u8a08\u6578\u5668\uff08-128 \u2026 127\uff09",
+                "7": "\u901a\u7528 2 \u4f4d\u5143\u7d44\u7121\u7b26\u865f\u6574\u6578",
+                "7_001": "\u8a08\u6578\u5668\uff080\u202665535\uff09",
+                "7_002": "\u6642\u9593\u9031\u671f",
+                "7_003": "\u6642\u9593\u9031\u671f (10 \u6beb\u79d2)",
+                "7_004": "\u6642\u9593\u9031\u671f (100 \u6beb\u79d2)",
+                "7_005": "\u6642\u9593\u9031\u671f",
+                "7_006": "\u6642\u9593\u9031\u671f",
+                "7_007": "\u6642\u9593\u9031\u671f",
+                "7_010": "\u4ecb\u9762\u7269\u4ef6\u5c6c\u6027",
+                "7_011": "\u9577\u5ea6",
+                "7_012": "\u96fb\u6d41",
+                "7_013": "\u4eae\u5ea6",
+                "7_600": "\u8272\u6eab",
+                "8": "\u901a\u7528 2 \u4f4d\u5143\u7d44\u5e36\u6b63\u8ca0\u865f\u6574\u6578",
+                "8_001": "\u8a08\u6578\u5668\uff08-32 768 \u2026 32 767\uff09",
+                "8_002": "\u6642\u9593\u5dee",
+                "8_003": "\u6642\u9593\u5dee\uff0810\u6beb\u79d2\uff09",
+                "8_004": "\u6642\u9593\u5dee\uff08100\u6beb\u79d2\uff09",
+                "8_005": "\u6642\u9593\u5dee",
+                "8_006": "\u6642\u9593\u5dee",
+                "8_007": "\u6642\u9593\u5dee",
+                "8_010": "\u767e\u5206\u6bd4\uff08-327.68 \u2026 327.67\uff09",
+                "8_011": "\u65cb\u8f49\u89d2\u5ea6",
+                "8_012": "\u9ad8\u5ea6\uff08\u6d77\u62d4\uff09",
+                "9": "\u901a\u7528 2 \u4f4d\u5143\u7d44\u6d6e\u9ede\u6578",
+                "9_001": "\u6eab\u5ea6",
+                "9_002": "\u6eab\u5ea6\u5dee",
+                "9_003": "\u6eab\u5ea6\u8b8a\u5316",
+                "9_004": "\u7167\u5ea6",
+                "9_005": "\u98a8\u901f",
+                "9_006": "\u58d3\u529b\uff082 \u4f4d\u5143\u7d44\uff09",
+                "9_007": "\u6fd5\u5ea6",
+                "9_008": "\u7a7a\u6c23\u54c1\u8cea",
+                "9_009": "\u6c23\u6d41",
+                "9_010": "\u6642\u9593",
+                "9_011": "\u6642\u9593",
+                "9_020": "\u96fb\u58d3",
+                "9_021": "\u96fb\u6d41",
+                "9_022": "\u529f\u7387\u5bc6\u5ea6",
+                "9_023": "\u6eab\u5ea6\u9748\u654f\u5ea6",
+                "9_024": "\u529f\u7387\uff082 \u4f4d\u5143\u7d44\uff09",
+                "9_025": "\u9ad4\u7a4d\u6d41\u91cf",
+                "9_026": "\u964d\u96e8\u91cf",
+                "9_027": "\u6eab\u5ea6",
+                "9_028": "\u98a8\u901f",
+                "9_029": "\u7d55\u5c0d\u6fd5\u5ea6",
+                "9_030": "\u6fc3\u5ea6",
+                "9_60000": "\u7113"
+            },
+            "selector": {
+                "label": "\u9078\u64c7\u8cc7\u6599\u9ede\u985e\u578b",
+                "no_selection": "\u672a\u9078\u64c7 DPT"
+            }
+        },
+        "dpt_reference": {
+            "description": "\u700f\u89bd\u652f\u63f4\u7684 KNX \u8cc7\u6599\u9ede\u985e\u578b",
+            "search_label": "\u641c\u5c0b {count} \u500b\u9805\u76ee",
+            "search_label_singular": "\u641c\u5c0b {count} \u500b\u9805\u76ee",
+            "title": "DPT \u53c3\u8003"
+        },
+        "entities": {
+            "create": {
+                "_": {
+                    "entity": {
+                        "description": "Home Assistant \u5c08\u7528\u8a2d\u5b9a\u3002",
+                        "device_description": "\u88dd\u7f6e\u53ef\u5141\u8a31\u5c07\u591a\u500b\u5be6\u9ad4\u5206\u7d44\u3002\u9078\u64c7\u6b64\u5be6\u9ad4\u6240\u5c6c\u7684\u88dd\u7f6e\u6216\u5efa\u7acb\u65b0\u7684\u88dd\u7f6e\u3002",
+                        "entity_category_description": "\u975e\u4e3b\u8981\u5be6\u9ad4\u7684\u5206\u985e\u3002\u4fdd\u7559\u7a7a\u767d\u4ee5\u4f7f\u7528\u6a19\u6e96\u884c\u70ba\u3002",
+                        "entity_category_title": "\u5be6\u9ad4\u985e\u5225",
+                        "entity_description": "\u5982\u679c\u9078\u64c7\u4e86\u88dd\u7f6e\u5247\u70ba\u9078\u586b\uff0c\u5426\u5247\u70ba\u5fc5\u586b\u3002\u5047\u5982\u5be6\u9ad4\u88ab\u6307\u5b9a\u81f3\u88dd\u7f6e\uff0c\u88dd\u7f6e\u540d\u7a31\u6703\u4f5c\u70ba\u524d\u7db4\u3002",
+                        "entity_label": "\u5be6\u9ad4\u540d\u7a31",
+                        "name_description": "\u5b9a\u7fa9\u5be6\u9ad4\u65bc Home Assistant \u4e2d\u61c9\u5982\u4f55\u547d\u540d\u3002",
+                        "name_title": "\u88dd\u7f6e\u8207\u5be6\u9ad4\u540d\u7a31",
+                        "title": "\u5be6\u9ad4\u8a2d\u5b9a"
+                    },
+                    "knx": {
+                        "knx_group_address": {
+                            "add_passive_address": "+ \u65b0\u589e\u88ab\u52d5\u4f4d\u5740",
+                            "dpt": "\u8cc7\u6599\u9ede\u985e\u578b",
+                            "dpt_incompatible": "DPT {dpt} \u8207\u6b64\u6b04\u4f4d\u9810\u671f\u7684 DPT \u4e0d\u76f8\u5bb9\u3002",
+                            "dpt_no_selection": "\u672a\u9078\u64c7 DPT",
+                            "dpt_select": "\u9078\u64c7 DPT",
+                            "group_address_none_for_dpt": "\u9810\u671f DPT \u6c92\u6709\u5df2\u77e5\u7684\u7fa4\u7d44\u4f4d\u5740",
+                            "group_address_none_for_filter": "\u76ee\u524d\u7be9\u9078\u689d\u4ef6\u6c92\u6709\u5df2\u77e5\u7684\u7fa4\u7d44\u4f4d\u5740",
+                            "group_address_search": "\u641c\u5c0b\u7fa4\u7d44\u4f4d\u5740",
+                            "group_address_unknown": "\u672a\u77e5\u7fa4\u7d44\u4f4d\u5740",
+                            "passive_address": "\u88ab\u52d5\u4f4d\u5740",
+                            "send_address": "\u767c\u9001\u4f4d\u5740",
+                            "state_address": "\u72c0\u614b\u4f4d\u5740",
+                            "valid_dpts": "\u6709\u6548 DPT"
+                        },
+                        "respond_to_read": {
+                            "description": "\u5c0d\u63a5\u6536\u5230\u7684 GroupValueRead telegram \u505a\u51fa\u56de\u61c9\u4e26\u50b3\u9001\u5230\u8a2d\u5b9a\u7684\u50b3\u9001\u4f4d\u5740\u3002",
+                            "label": "\u56de\u61c9\u5df2\u8b80"
+                        },
+                        "sync_state": {
+                            "description": "\u4e3b\u52d5\u5f9e KNX \u532f\u6d41\u6392\u8acb\u6c42\u72c0\u614b\u4f4d\u5740\u7684\u72c0\u614b\u66f4\u65b0\u3002",
+                            "options": {
+                                "every": "\u6392\u7a0b\u6bcf",
+                                "expire": "\u6700\u5f8c\u6578\u503c\u66f4\u65b0\u5f8c\u904e\u671f",
+                                "false": "\u5f9e\u4e0d",
+                                "init": "\u9023\u7dda\u5efa\u7acb\u5f8c",
+                                "true": "\u4f7f\u7528\u6574\u5408\u9810\u8a2d\u503c"
+                            },
+                            "strategy": "\u7b56\u7565",
+                            "title": "\u72c0\u614b\u66f4\u65b0\u5668"
+                        },
+                        "title": "KNX \u8a2d\u5b9a"
+                    }
+                },
+                "binary_sensor": {
+                    "description": "\u4e8c\u9032\u4f4d\u8cc7\u6599\u9ede\u7684\u552f\u8b80\u5be6\u9ad4\u3002\u7a97\u6236\u6216\u9580\u7684\u72c0\u614b\u7b49\u3002",
+                    "knx": {
+                        "context_timeout": {
+                            "description": "\u591a\u500b\u76f8\u540c Telegram Payload \u4e4b\u9593\u7684\u6642\u9593\u9593\u9694\uff08\u79d2\uff09\u5c07\u8a08\u5165\u5167\u90e8\u8a08\u6578\u5668\u3002\u53ef\u7528\u65bc\u81ea\u52d5\u5316\u6309\u9215\u7684\u591a\u6b21\u9ede\u64ca\u3002\u8a2d\u70ba `0` \u53ef\u505c\u7528\u6b64\u529f\u80fd\u3002",
+                            "label": "\u5167\u5bb9\u903e\u6642"
+                        },
+                        "ga_sensor": {
+                            "description": "\u8868\u793a\u4e8c\u9032\u5236\u72c0\u614b\u7684\u7fa4\u7d44\u4f4d\u5740\u3002",
+                            "label": "\u72c0\u614b"
+                        },
+                        "ignore_internal_state": {
+                            "description": "\u5c07\u6bcf\u500b\u66f4\u65b0\u5beb\u5165\u72c0\u614b\u6a5f\uff0c\u5373\u4f7f\u8cc7\u6599\u76f8\u540c\u3002",
+                            "label": "\u5f37\u5236\u66f4\u65b0"
+                        },
+                        "invert": {
+                            "description": "\u5728\u8655\u7406\u524d\u53cd\u8f49 Payload\u3002",
+                            "label": "\u53cd\u8f49"
+                        },
+                        "reset_after": {
+                            "description": "\u65bc\u6307\u5b9a\u79d2\u6578\u5f8c\u91cd\u7f6e\u70ba\u95dc\u9589 \u201coff\u201d \u72c0\u614b\u3002",
+                            "label": "\u91cd\u7f6e\u65bc"
+                        },
+                        "section_advanced_options": {
+                            "description": "\u4e8c\u9032\u4f4d\u611f\u6e2c\u5668\u72c0\u614b\u7684\u5c6c\u6027\u3002",
+                            "title": "\u72c0\u614b\u5c6c\u6027"
+                        }
+                    }
+                },
+                "button": {
+                    "description": "\u7528\u65bc\u50b3\u9001\u9810\u5b9a\u7fa9\u6578\u503c\u5be6\u9ad4\u3002",
+                    "knx": {
+                        "data": {
+                            "description": "\u6309\u4e0b\u6309\u9215\u6642\u50b3\u9001\u7684\u6578\u503c\u3002\u6578\u503c\u683c\u5f0f\u53d6\u6c7a\u65bc\u6240\u8a2d\u5b9a\u4f4d\u5740 DPT\u3002",
+                            "label": "\u8cc7\u6599"
+                        },
+                        "ga_send": {
+                            "description": "\u6578\u503c\u50b3\u9001\u81f3\u7684\u7fa4\u7d44\u4f4d\u5740\u3002",
+                            "label": "\u4f4d\u5740"
+                        }
+                    }
+                },
+                "climate": {
+                    "description": "KNX \u7a7a\u8abf\u5e73\u53f0\u7528\u70ba\u5236\u71b1\u57f7\u884c\u5668\u3001HVAC \u9598\u9053\u5668\u7b49\u4ecb\u9762\u3002",
+                    "knx": {
+                        "default_controller_mode": {
+                            "description": "\u521d\u59cb\u5316\u6642\u8981\u8a2d\u5b9a\u7684\u7a7a\u8abf\u6a21\u5f0f\u3002",
+                            "label": "\u9810\u8a2d\u6a21\u5f0f"
+                        },
+                        "fan_max_step": {
+                            "description": "\u98a8\u901f\u7684\u6700\u5927\u6b65\u9032\u503c\u3002",
+                            "label": "\u98a8\u901f\u6b65\u9032"
+                        },
+                        "fan_zero_mode": {
+                            "description": "\u8a2d\u5b9a\u4ee3\u8868\u98a8\u901f `0` \u6a21\u5f0f\u3002",
+                            "label": "\u96f6\u98a8\u901f\u6a21\u5f0f",
+                            "options": {
+                                "auto": "\u81ea\u52d5",
+                                "off": "\u95dc\u9589"
+                            }
+                        },
+                        "ga_active": {
+                            "description": "\u4e8c\u9032\u4f4d\u503c\uff0c\u6307\u793a\u88dd\u7f6e\u662f\u5426\u70ba\u4f5c\u7528\u4e2d\u6216\u9592\u7f6e\u72c0\u614b\u3002\u5982\u679c\u5df2\u8a2d\u5b9a\uff0c\u6b64\u8a2d\u5b9a\u5c07\u512a\u5148\u65bc\u95a5\u9580\u4f4d\u7f6e\u3002",
+                            "label": "\u555f\u7528"
+                        },
+                        "ga_controller_mode": {
+                            "label": "\u63a7\u5236\u5668\u6a21\u5f0f"
+                        },
+                        "ga_controller_status": {
+                            "description": "HVAC \u63a7\u5236\u5668\u6a21\u5f0f\u548c\u9810\u7f6e\u72c0\u614b\u3002Eberle \u72c0\u614b\u516b\u4f4d\u5143\u7d44 (KNX AN 097/07 rev 3) \u975e\u6a19\u6e96\u5316 DPT\u3002",
+                            "label": "\u63a7\u5236\u5668\u72c0\u614b"
+                        },
+                        "ga_fan_speed": {
+                            "description": "\u8a2d\u5b9a\u76ee\u524d\u98a8\u901f",
+                            "label": "\u98a8\u901f",
+                            "options": {
+                                "5_001": "\u767e\u5206\u6bd4",
+                                "5_010": "\u6b65\u9032"
+                            }
+                        },
+                        "ga_fan_swing": {
+                            "description": "\u5207\u63db\uff08\u5782\u76f4\uff09\u8449\u7247\u64fa\u52d5\u6a21\u5f0f\u3002\u5982\u679c\u50c5\u652f\u63f4\u4e00\u500b\u65b9\u5411\uff0c\u8acb\u4f7f\u7528\u6b64\u9078\u9805\u3002",
+                            "label": "\u8449\u7247\u64fa\u52d5"
+                        },
+                        "ga_fan_swing_horizontal": {
+                            "description": "\u5207\u63db\u6c34\u5e73\u8449\u7247\u64fa\u52d5\u6a21\u5f0f\u3002",
+                            "label": "\u8449\u7247\u6c34\u5e73\u64fa\u52d5"
+                        },
+                        "ga_heat_cool": {
+                            "label": "\u5236\u71b1/\u5236\u51b7"
+                        },
+                        "ga_humidity_current": {
+                            "label": "\u76ee\u524d\u6fd5\u5ea6"
+                        },
+                        "ga_on_off": {
+                            "label": "\u958b/\u95dc"
+                        },
+                        "ga_operation_mode": {
+                            "description": "\u76ee\u524d\u64cd\u4f5c\u6a21\u5f0f\u3002",
+                            "label": "\u64cd\u4f5c\u6a21\u5f0f"
+                        },
+                        "ga_operation_mode_comfort": {
+                            "label": "\u8212\u9069\u6a21\u5f0f"
+                        },
+                        "ga_operation_mode_economy": {
+                            "label": "\u7bc0\u80fd\u6a21\u5f0f"
+                        },
+                        "ga_operation_mode_protection": {
+                            "label": "\u5efa\u7bc9\u4fdd\u8b77\u6a21\u5f0f"
+                        },
+                        "ga_operation_mode_standby": {
+                            "label": "\u5f85\u6a5f\u6a21\u5f0f"
+                        },
+                        "ga_temperature_current": {
+                            "label": "\u76ee\u524d\u6eab\u5ea6"
+                        },
+                        "ga_valve": {
+                            "description": "\u4ee5\u767e\u5206\u6bd4\u986f\u793a\u76ee\u524d\u63a7\u5236\u503c / \u95a5\u9580\u4f4d\u7f6e\u3002`0` \u5c07\u7a7a\u8abf\u5be6\u9ad4\u8a2d\u5b9a\u70ba\u9592\u7f6e\u72c0\u614b\u3002",
+                            "label": "\u95a5\u9580\u4f4d\u7f6e"
+                        },
+                        "ignore_auto_mode": {
+                            "description": "\u7576\u63a7\u5236\u5668\u4e0d\u652f\u63f4\u81ea\u52d5 `auto` \u6a21\u5f0f\u6642\u8acb\u555f\u7528\u6b64\u9078\u9805\u3002\u6574\u5408\u529f\u80fd\u5c07\u6703\u5ffd\u7565\u6b64\u8a2d\u5b9a\u3002",
+                            "label": "\u5ffd\u7565\u81ea\u52d5\u6a21\u5f0f"
+                        },
+                        "on_off_invert": {
+                            "description": "\u5728\u8655\u7406\u524d\u53cd\u8f49 Payload\u3002",
+                            "label": "\u53cd\u8f49"
+                        },
+                        "section_activity": {
+                            "description": "\u5224\u65b7\u88dd\u7f6e\u662f\u5426\u70ba\u4f5c\u7528\u4e2d\u6216\u9592\u7f6e\u72c0\u614b\u3002",
+                            "title": "\u6d3b\u52d5"
+                        },
+                        "section_controller_mode": {
+                            "description": "\u8a2d\u5b9a\u7a7a\u8abf\u88dd\u7f6e\u6a21\u5f0f\u3002",
+                            "title": "\u63a7\u5236\u5668\u6a21\u5f0f"
+                        },
+                        "section_fan": {
+                            "description": "\u98a8\u901f\u63a7\u5236\u8a2d\u5b9a\uff08\u7a7a\u8abf\u88dd\u7f6e\uff09\u3002",
+                            "title": "\u98a8\u901f"
+                        },
+                        "section_heat_cool": {
+                            "description": "\u8a2d\u5b9a\u88dd\u7f6e\u662f\u5236\u71b1\u6216\u5236\u51b7\u6a21\u5f0f\u3002",
+                            "title": "\u5236\u71b1/\u5236\u51b7"
+                        },
+                        "section_on_off": {
+                            "description": "\u958b\u555f\u6216\u95dc\u9589\u88dd\u7f6e\u3002",
+                            "title": "\u958b/\u95dc"
+                        },
+                        "section_operation_mode": {
+                            "description": "\u8a2d\u5b9a\u88dd\u7f6e\u7684\u9810\u7f6e\u6a21\u5f0f\u3002",
+                            "title": "\u64cd\u4f5c\u6a21\u5f0f"
+                        },
+                        "section_operation_mode_individual": {
+                            "description": "\u4f7f\u7528\u500b\u5225\u7fa4\u7d44\u4f4d\u5740\u8a2d\u5b9a\u88dd\u7f6e\u7684\u9810\u7f6e\u6a21\u5f0f\u3002",
+                            "title": "\u500b\u5225\u64cd\u4f5c\u6a21\u5f0f"
+                        },
+                        "target_temperature": {
+                            "description": "\u8a2d\u5b9a\u76ee\u6a19\u6eab\u5ea6\u3002",
+                            "ga_setpoint_shift": {
+                                "description": "\u76ee\u6a19\u6eab\u5ea6\u8207\u57fa\u6e96\u8a2d\u5b9a\u503c\u504f\u5dee\u3002",
+                                "label": "\u8a2d\u5b9a\u503c\u504f\u79fb"
+                            },
+                            "ga_temperature_target": {
+                                "description": "\u76ee\u524d\u7d55\u5c0d\u76ee\u6a19\u6eab\u5ea6\u3002",
+                                "label": "\u8a2d\u5b9a\u6eab\u5ea6"
+                            },
+                            "max_temp": {
+                                "description": "\u53ef\u8a2d\u5b9a\u7684\u6700\u9ad8\u6eab\u5ea6\u3002",
+                                "label": "\u6700\u9ad8\u6eab\u5ea6"
+                            },
+                            "min_temp": {
+                                "description": "\u53ef\u8a2d\u5b9a\u7684\u6700\u4f4e\u6eab\u5ea6\u3002",
+                                "label": "\u6700\u4f4e\u6eab\u5ea6"
+                            },
+                            "options": {
+                                "group_direct_temp": {
+                                    "description": "\u4ee5\u7d55\u5c0d\u503c\u8a2d\u5b9a\u76ee\u6a19\u6eab\u5ea6\u3002",
+                                    "label": "\u7d55\u5c0d\u8a2d\u5b9a\u503c"
+                                },
+                                "group_setpoint_shift": {
+                                    "description": "\u5f9e\u57fa\u6e96\u8a2d\u5b9a\u503c\u8abf\u6574\u76ee\u6a19\u6eab\u5ea6\u3002",
+                                    "label": "\u8a2d\u5b9a\u503c\u504f\u79fb"
+                                }
+                            },
+                            "setpoint_shift_max": {
+                                "description": "\u8207\u57fa\u6e96\u8a2d\u5b9a\u9ede\u7684\u6700\u9ad8\u5141\u8a31\u504f\u5dee\u3002",
+                                "label": "\u6700\u5927\u8a2d\u5b9a\u503c\u504f\u79fb"
+                            },
+                            "setpoint_shift_min": {
+                                "description": "\u8207\u57fa\u6e96\u8a2d\u5b9a\u9ede\u7684\u6700\u4f4e\u5141\u8a31\u504f\u5dee\u3002",
+                                "label": "\u6700\u5c0f\u8a2d\u5b9a\u503c\u504f\u79fb"
+                            },
+                            "temperature_step": {
+                                "description": "\u6539\u8b8a\u6eab\u5ea6\u7684\u6700\u5c0f\u6b65\u9032\u503c\u3002\u5c0d\u65bc\u8a2d\u5b9a\u503c\u504f\u79fb\u8a2d\u5b9a\uff0c\u5c07\u6703\u8a2d\u5b9a\u504f\u79fb\u503c\u7684\u6bd4\u4f8b\u56e0\u5b50\u3002",
+                                "label": "\u6eab\u5ea6\u6b65\u9032"
+                            },
+                            "title": "\u8a2d\u5b9a\u6eab\u5ea6"
+                        }
+                    }
+                },
+                "cover": {
+                    "description": "KNX \u7a97\u7c3e\u5e73\u53f0\u7528\u4f5c\u767e\u8449\u7a97\u57f7\u884c\u5668\u7684\u4ecb\u9762\u3002",
+                    "knx": {
+                        "ga_angle": {
+                            "label": "\u50be\u659c\u89d2\u5ea6"
+                        },
+                        "ga_position_set": {
+                            "description": "\u8a2d\u5b9a\u65b0\u7d55\u5c0d\u4f4d\u7f6e\u7684\u7fa4\u7d44\u4f4d\u5740\u3002",
+                            "label": "\u8a2d\u5b9a\u4f4d\u7f6e"
+                        },
+                        "ga_position_state": {
+                            "description": "\u56de\u5831\u76ee\u524d\u4f4d\u7f6e\u7684\u7fa4\u7d44\u4f4d\u5740\u3002",
+                            "label": "\u76ee\u524d\u4f4d\u7f6e"
+                        },
+                        "ga_step": {
+                            "description": "\u7528\u65bc\u6b65\u9032\u79fb\u52d5\u7684\u7fa4\u7d44\u4f4d\u5740\u3002\u7528\u65bc\u6c92\u6709\u5c08\u7528\u505c\u6b62\u5730\u5740\u53ef\u7528\u6642\u505c\u6b62\u7a97\u7c3e\u3002",
+                            "label": "\u9010\u6b65\u79fb\u52d5"
+                        },
+                        "ga_stop": {
+                            "description": "\u505c\u6b62\u79fb\u52d5\u7684\u7fa4\u7d44\u4f4d\u5740\u3002",
+                            "label": "\u505c\u6b62"
+                        },
+                        "ga_up_down": {
+                            "description": "\u89f8\u767c\u5b8c\u5168\u79fb\u52d5\u7684\u7fa4\u7d44\u5730\u5740\u3002",
+                            "label": "\u958b\u555f/\u95dc\u9589\u63a7\u5236"
+                        },
+                        "invert_angle": {
+                            "description": "\u5728\u8655\u7406\u524d\u53cd\u8f49 telegram Payload\u3002\u5047\u5982 KNX \u56de\u5831 0% \u70ba\u5b8c\u5168\u95dc\u9589\uff0c\u8acb\u555f\u7528\u6b64\u9078\u9805\u3002",
+                            "label": "\u53cd\u8f49\u89d2\u5ea6"
+                        },
+                        "invert_position": {
+                            "description": "\u5728\u8655\u7406\u524d\u53cd\u8f49 telegram Payload\u3002\u5047\u5982 KNX \u56de\u5831 0% \u70ba\u5b8c\u5168\u95dc\u9589\uff0c\u8acb\u555f\u7528\u6b64\u9078\u9805\u3002",
+                            "label": "\u5012\u7f6e\u4f4d\u7f6e"
+                        },
+                        "invert_updown": {
+                            "description": "\u9810\u8a2d\u70ba UP (0) \u958b\u555f\u7a97\u7c3e\uff0cDOWN (1) \u95dc\u9589\u7a97\u7c3e\u3002\u555f\u7528\u6b64\u9078\u9805\u53ef\u53cd\u8f49\u8207 KNX \u57f7\u884c\u5668\u4e4b\u9593\u7684\u958b\u555f/\u95dc\u9589\u6307\u4ee4\u3002",
+                            "label": "\u53cd\u8f49\u958b\u555f/\u95dc\u9589"
+                        },
+                        "section_position_control": {
+                            "description": "\u63a7\u5236\u7a97\u7c3e\u4f4d\u7f6e\u3002",
+                            "title": "\u4f4d\u7f6e"
+                        },
+                        "section_tilt_control": {
+                            "description": "\u63a7\u5236\u8449\u7247\u50be\u659c\u89d2\u5ea6\u3002",
+                            "title": "\u50be\u659c\u89d2"
+                        },
+                        "section_travel_time": {
+                            "description": "\u7528\u65bc\u8a08\u7b97\u7a97\u7c3e\u65bc\u79fb\u52d5\u904e\u7a0b\u4e2d\u7684\u4e2d\u9593\u4f4d\u7f6e\u3002",
+                            "title": "\u884c\u7a0b\u6642\u9593"
+                        },
+                        "travelling_time_down": {
+                            "description": "\u7a97\u7c3e\u5b8c\u5168\u95dc\u9589\u6240\u9700\u7684\u6642\u9593\u3002",
+                            "label": "\u95dc\u9589\u6642\u9593"
+                        },
+                        "travelling_time_up": {
+                            "description": "\u7a97\u7c3e\u5b8c\u5168\u6253\u958b\u6240\u9700\u7684\u6642\u9593\u3002",
+                            "label": "\u958b\u555f\u6642\u9593"
+                        }
+                    }
+                },
+                "date": {
+                    "description": "KNX \u65e5\u671f\u5e73\u53f0\u7528\u4f5c\u65e5\u671f\u7269\u4ef6\u7684\u4ecb\u9762\u3002",
+                    "knx": {
+                        "ga_date": {
+                            "description": "\u65e5\u671f\u7269\u4ef6\u7684\u7fa4\u7d44\u4f4d\u5740\u3002",
+                            "label": "\u65e5\u671f"
+                        }
+                    }
+                },
+                "datetime": {
+                    "description": "KNX \u65e5\u671f\u6642\u9593\u5e73\u53f0\u7528\u4f5c\u65e5\u671f\u8207\u6642\u9593\u7269\u4ef6\u7684\u4ecb\u9762\u3002",
+                    "knx": {
+                        "ga_datetime": {
+                            "description": "\u65e5\u671f\u8207\u6642\u9593\u7269\u4ef6\u7684\u7fa4\u7d44\u4f4d\u5740\u3002",
+                            "label": "\u65e5\u671f\u8207\u6642\u9593"
+                        }
+                    }
+                },
+                "fan": {
+                    "description": "KNX \u98a8\u6247\u5e73\u53f0\u7528\u4f5c\u98a8\u6247\u57f7\u884c\u5668\u4ecb\u9762\u3002",
+                    "knx": {
+                        "ga_oscillation": {
+                            "description": "\u5207\u63db\u98a8\u6247\u64fa\u52d5\u6a21\u5f0f\u3002",
+                            "label": "\u64fa\u52d5"
+                        },
+                        "ga_switch": {
+                            "description": "\u7528\u65bc\u958b\u555f/\u95dc\u9589\u98a8\u6247\u7684\u7fa4\u7d44\u4f4d\u5740\u3002",
+                            "label": "\u958b\u95dc"
+                        },
+                        "speed": {
+                            "description": "\u63a7\u5236\u98a8\u6247\u8f49\u901f\u3002",
+                            "ga_speed": {
+                                "description": "\u900f\u904e\u7fa4\u7d44\u4f4d\u5740\u4ee5\u767e\u5206\u6bd4\u503c\u63a7\u5236\u98a8\u6247\u7684\u7576\u524d\u98a8\u901f\u3002",
+                                "label": "\u901f\u5ea6"
+                            },
+                            "ga_step": {
+                                "description": "\u900f\u904e\u7fa4\u7d44\u4f4d\u5740\u63a7\u5236\u7576\u524d\u98a8\u901f\u6b65\u9032\u3002",
+                                "label": "\u6b65\u9032"
+                            },
+                            "max_step": {
+                                "description": "\u98a8\u901f\u96e2\u6563\u6b65\u9032\u6578\uff08\u4e0d\u5305\u62ec\u95dc\u9589\uff09\u3002",
+                                "label": "\u98a8\u901f\u6b65\u9032"
+                            },
+                            "options": {
+                                "percentage_mode": {
+                                    "description": "\u4ee5\u767e\u5206\u6bd4\u6578\u503c (0-100%) \u8a2d\u5b9a\u98a8\u901f\u3002",
+                                    "label": "\u767e\u5206\u6bd4"
+                                },
+                                "step_mode": {
+                                    "description": "\u4ee5\u96e2\u6563\u6b65\u9032\u8a2d\u5b9a\u98a8\u901f\u3002",
+                                    "label": "\u6b65\u9032"
+                                }
+                            },
+                            "title": "\u98a8\u901f"
+                        }
+                    }
+                },
+                "light": {
+                    "description": "KNX \u71c8\u5149\u5e73\u53f0\u7528\u4f5c\u8abf\u5149\u57f7\u884c\u5668\u3001LED \u63a7\u5236\u5668\u3001DALI \u9598\u9053\u5668\u7b49\u8a2d\u5099\u7684\u4ecb\u9762\u3002",
+                    "knx": {
+                        "color": {
+                            "description": "\u63a7\u5236\u71c8\u5149\u7684\u984f\u8272\u3002",
+                            "ga_blue_brightness": {
+                                "description": "\u7528\u65bc\u63a7\u5236\u8272\u5f69\u901a\u9053\u4eae\u5ea6\u7684\u7fa4\u7d44\u4f4d\u5740\u3002\u5fc5\u586b\u3002",
+                                "label": "\u85cd\u8272\u4eae\u5ea6"
+                            },
+                            "ga_blue_switch": {
+                                "description": "\u7528\u65bc\u958b\u555f/\u95dc\u9589\u8272\u5f69\u901a\u9053\u7684\u7fa4\u7d44\u4f4d\u5740\u3002",
+                                "label": "\u85cd\u8272\u958b\u95dc"
+                            },
+                            "ga_color": {
+                                "label": "\u984f\u8272\u4f4d\u5740",
+                                "options": {
+                                    "232_600": "RGB",
+                                    "242_600": "XYY",
+                                    "251_600": "RGBW"
+                                }
+                            },
+                            "ga_green_brightness": {
+                                "description": "\u7528\u65bc\u63a7\u5236\u8272\u5f69\u901a\u9053\u4eae\u5ea6\u7684\u7fa4\u7d44\u4f4d\u5740\u3002\u5fc5\u586b\u3002",
+                                "label": "\u7da0\u8272\u4eae\u5ea6"
+                            },
+                            "ga_green_switch": {
+                                "description": "\u7528\u65bc\u958b\u555f/\u95dc\u9589\u8272\u5f69\u901a\u9053\u7684\u7fa4\u7d44\u4f4d\u5740\u3002",
+                                "label": "\u7da0\u8272\u958b\u95dc"
+                            },
+                            "ga_hue": {
+                                "description": "\u63a7\u5236\u71c8\u5149\u8272\u76f8\u3002",
+                                "label": "\u8272\u76f8"
+                            },
+                            "ga_red_brightness": {
+                                "description": "\u7528\u65bc\u63a7\u5236\u8272\u5f69\u901a\u9053\u4eae\u5ea6\u7684\u7fa4\u7d44\u4f4d\u5740\u3002\u5fc5\u586b\u3002",
+                                "label": "\u7d05\u8272\u4eae\u5ea6"
+                            },
+                            "ga_red_switch": {
+                                "description": "\u7528\u65bc\u958b\u555f/\u95dc\u9589\u8272\u5f69\u901a\u9053\u7684\u7fa4\u7d44\u4f4d\u5740\u3002",
+                                "label": "\u7d05\u8272\u958b\u95dc"
+                            },
+                            "ga_saturation": {
+                                "description": "\u63a7\u5236\u71c8\u5149\u98fd\u548c\u5ea6\u3002",
+                                "label": "\u98fd\u548c\u5ea6"
+                            },
+                            "ga_white_brightness": {
+                                "description": "\u7528\u65bc\u63a7\u5236\u8272\u5f69\u901a\u9053\u4eae\u5ea6\u7684\u7fa4\u7d44\u4f4d\u5740\u3002",
+                                "label": "\u767d\u8272\u4eae\u5ea6"
+                            },
+                            "ga_white_switch": {
+                                "description": "\u7528\u65bc\u958b\u555f/\u95dc\u9589\u8272\u5f69\u901a\u9053\u7684\u7fa4\u7d44\u4f4d\u5740\u3002",
+                                "label": "\u767d\u8272\u958b\u95dc"
+                            },
+                            "options": {
+                                "hsv_addresses": {
+                                    "description": "\u8272\u76f8\u3001\u98fd\u548c\u5ea6\u8207\u4eae\u5ea6\u7531\u55ae\u7368\u7684\u7fa4\u7d44\u4f4d\u5740\u63a7\u5236\u3002",
+                                    "label": "HSV"
+                                },
+                                "individual_addresses": {
+                                    "description": "RGB(W) \u4f7f\u7528\u500b\u5225\u7684\u7fa4\u7d44\u4f4d\u5740\u4ee5\u8868\u793a\u6bcf\u500b\u984f\u8272\u901a\u9053\u7684\u72c0\u614b\u8207\u4eae\u5ea6\u3002",
+                                    "label": "\u55ae\u7368\u4f4d\u5740"
+                                },
+                                "single_address": {
+                                    "description": "RGB\u3001RGBW \u6216 XYY \u984f\u8272\u7531\u55ae\u4e00\u7fa4\u7d44\u4f4d\u5740\u63a7\u5236\u3002",
+                                    "label": "\u55ae\u4e00\u4f4d\u5740"
+                                }
+                            },
+                            "title": "\u984f\u8272"
+                        },
+                        "color_temp_max": {
+                            "label": "\u6700\u51b7\u7684\u8272\u6eab"
+                        },
+                        "color_temp_min": {
+                            "label": "\u6700\u6696\u7684\u8272\u6eab"
+                        },
+                        "ga_brightness": {
+                            "description": "\u63a7\u5236\u71c8\u5149\u7684\u7d55\u5c0d\u4eae\u5ea6\u3002",
+                            "label": "\u4eae\u5ea6"
+                        },
+                        "ga_color_temp": {
+                            "label": "\u8272\u6eab\u4f4d\u5740",
+                            "options": {
+                                "5_001": "\u767e\u5206\u6bd4",
+                                "7_600": "\u514b\u6c0f\u6eab\u5ea6",
+                                "9": "\u4e8c\u4f4d\u5143\u7d44\u6d6e\u9ede\u6578"
+                            }
+                        },
+                        "ga_switch": {
+                            "description": "\u958b\u555f/\u95dc\u9589\u71c8\u5149\u3002",
+                            "label": "\u958b\u95dc"
+                        },
+                        "section_color_temp": {
+                            "description": "\u63a7\u5236\u71c8\u5149\u7684\u8272\u6eab\u3002",
+                            "title": "\u8272\u6eab"
+                        }
+                    }
+                },
+                "notify": {
+                    "description": "KNX notify \u5e73\u53f0\u5141\u8a31\u60a8\u50b3\u9001\u6587\u5b57\u8a0a\u606f\u81f3 KNX \u532f\u6d41\u6392\u3002",
+                    "knx": {
+                        "ga_send": {
+                            "description": "\u8a0a\u606f\u50b3\u9001\u7fa4\u7d44\u4f4d\u5740\u3002",
+                            "label": "\u4f4d\u5740"
+                        }
+                    }
+                },
+                "number": {
+                    "description": "\u6578\u503c\u8cc7\u6599\u9ede\u5be6\u9ad4\u3002\u6eab\u5ea6\u3001\u767e\u5206\u6bd4\u7b49\u3002",
+                    "knx": {
+                        "device_class": {
+                            "description": "\u8986\u84cb DPT \u7684\u9810\u8a2d\u88dd\u7f6e\u985e\u5225\u3002",
+                            "label": "\u88dd\u7f6e\u985e\u5225"
+                        },
+                        "ga_sensor": {
+                            "description": "\u8868\u793a\u6578\u503c\u7684\u7fa4\u7d44\u4f4d\u5740\u3002",
+                            "label": "\u6578\u503c"
+                        },
+                        "max": {
+                            "description": "\u8986\u5beb DPT \u5141\u8a31\u8a2d\u5b9a\u7684\u6700\u5927\u503c\u3002",
+                            "label": "\u6700\u5927\u503c"
+                        },
+                        "min": {
+                            "description": "\u8986\u5beb DPT \u5141\u8a31\u8a2d\u5b9a\u7684\u6700\u5c0f\u503c\u3002",
+                            "label": "\u6700\u5c0f\u503c"
+                        },
+                        "mode": {
+                            "description": "\u9078\u64c7\u5be6\u9ad4\u5728 Home Assistant \u4e2d\u7684\u986f\u793a\u65b9\u5f0f\u3002",
+                            "label": "\u6a21\u5f0f",
+                            "options": {
+                                "auto": "\u81ea\u52d5",
+                                "box": "\u8f38\u5165\u6b04\u4f4d",
+                                "slider": "\u6ed1\u687f"
+                            }
+                        },
+                        "section_advanced_options": {
+                            "description": "\u8986\u84cb\u57fa\u65bc DPT \u7684\u9810\u8a2d\u5be6\u9ad4\u5c6c\u6027\u3002",
+                            "title": "\u8986\u84cb"
+                        },
+                        "step": {
+                            "description": "\u8986\u5beb DPT \u7684\u6700\u5c0f\u6b65\u9032\u5927\u5c0f\u4ee5\u8b8a\u66f4\u6578\u503c\u3002",
+                            "label": "\u6b65\u9032\u5927\u5c0f"
+                        },
+                        "unit_of_measurement": {
+                            "description": "\u8986\u84cb DPT \u7684\u9810\u8a2d\u6e2c\u91cf\u55ae\u4f4d\u3002",
+                            "label": "\u6e2c\u91cf\u55ae\u4f4d"
+                        }
+                    }
+                },
+                "scene": {
+                    "description": "KNX \u5be6\u9ad4\u53ef\u4ee5\u555f\u52d5 KNX \u5834\u666f\uff0c\u4e26\u5728\u63a5\u6536\u5230\u5834\u666f\u7de8\u865f\u6642\u9032\u884c\u66f4\u65b0\u3002",
+                    "knx": {
+                        "ga_scene": {
+                            "description": "\u900f\u904e\u7fa4\u7d44\u4f4d\u5740\u555f\u7528\u5834\u666f\u3002",
+                            "label": "\u5834\u666f"
+                        },
+                        "scene_number": {
+                            "description": "\u6b64\u5be6\u9ad4\u95dc\u806f\u7684\u5834\u666f\u7de8\u865f\u3002",
+                            "label": "\u5834\u666f\u7de8\u865f"
+                        }
+                    }
+                },
+                "select": {
+                    "description": "KNX \u9078\u64c7\u5e73\u53f0\u53ef\u4f9b\u60a8\u5448\u73fe\u4e00\u4efd\u547d\u540d\u9078\u9805\u5217\u8868\uff0c\u4e26\u5c07\u6bcf\u500b\u9078\u9805\u5c0d\u61c9\u81f3\u50b3\u9001\u81f3 KNX \u532f\u6d41\u6392\u53ca\u5f9e\u4e2d\u8b80\u53d6\u7684\u6578\u503c\u3002",
+                    "knx": {
+                        "options_source": {
+                            "custom_options": {
+                                "description": "\u5b9a\u7fa9\u53ef\u9078\u9078\u9805\u53ca\u6bcf\u500b\u9078\u9805\u6240\u50b3\u9001\u7684\u6578\u503c\u3002",
+                                "label": "\u9078\u9805"
+                            },
+                            "description": "\u9078\u64c7\u53ef\u9078\u9078\u9805\u7684\u5b9a\u7fa9\u65b9\u5f0f\u3002",
+                            "ga_custom": {
+                                "description": "\u50b3\u9001\u6240\u9078\u6578\u503c\u53ca\u8b80\u53d6\u6240\u9078\u6578\u503c\u7684\u7fa4\u7d44\u4f4d\u5740\u3002",
+                                "label": "\u7fa4\u7d44\u4f4d\u5740"
+                            },
+                            "ga_enum": {
+                                "description": "\u50b3\u9001\u6240\u9078\u6578\u503c\u53ca\u8b80\u53d6\u6240\u9078\u6578\u503c\u7684\u7fa4\u7d44\u4f4d\u5740\u3002",
+                                "label": "\u7fa4\u7d44\u4f4d\u5740"
+                            },
+                            "options": {
+                                "custom": {
+                                    "description": "\u624b\u52d5\u5b9a\u7fa9\u9078\u9805\u53ca\u6bcf\u500b\u9078\u9805\u50b3\u9001\u7684\u503c\u3002",
+                                    "label": "\u81ea\u8a02\u9078\u9805"
+                                },
+                                "from_dpt": {
+                                    "description": "\u9078\u9805\u6e90\u81ea\u65bc\u5217\u8209\u8cc7\u6599\u9ede\u985e\u578b\u7684\u503c\u3002",
+                                    "label": "\u4f86\u81ea\u8cc7\u6599\u9ede\u985e\u578b\u7684\u9078\u9805"
+                                }
+                            },
+                            "title": "\u9078\u9805"
+                        }
+                    }
+                },
+                "sensor": {
+                    "description": "\u6578\u503c\u6216\u5b57\u4e32\u8cc7\u6599\u9ede\u7684\u552f\u8b80\u5be6\u9ad4\u3002\u6eab\u5ea6\u3001\u767e\u5206\u6bd4\u7b49\u3002",
+                    "knx": {
+                        "always_callback": {
+                            "description": "\u5c07\u6bcf\u500b\u66f4\u65b0\u5beb\u5165\u72c0\u614b\u6a5f\uff0c\u5373\u4f7f\u8cc7\u6599\u76f8\u540c\u3002",
+                            "label": "\u5f37\u5236\u66f4\u65b0"
+                        },
+                        "device_class": {
+                            "description": "\u8986\u84cb DPT \u7684\u9810\u8a2d\u88dd\u7f6e\u985e\u5225\u3002",
+                            "label": "\u88dd\u7f6e\u985e\u5225"
+                        },
+                        "ga_sensor": {
+                            "description": "\u8868\u793a\u72c0\u614b\u7684\u7fa4\u7d44\u4f4d\u5740\u3002",
+                            "label": "\u72c0\u614b"
+                        },
+                        "section_advanced_options": {
+                            "description": "\u8986\u84cb\u57fa\u65bc DPT \u7684\u9810\u8a2d\u611f\u6e2c\u5668\u5c6c\u6027\u3002",
+                            "title": "\u8986\u84cb"
+                        },
+                        "state_class": {
+                            "description": "\u8986\u84cb DPT \u7684\u9810\u8a2d\u72c0\u614b\u985e\u5225\u3002",
+                            "label": "\u72c0\u614b\u985e\u5225"
+                        },
+                        "unit_of_measurement": {
+                            "description": "\u8986\u84cb DPT \u7684\u9810\u8a2d\u6e2c\u91cf\u55ae\u4f4d\u3002",
+                            "label": "\u6e2c\u91cf\u55ae\u4f4d"
+                        }
+                    }
+                },
+                "switch": {
+                    "description": "KNX \u958b\u95dc\u5e73\u53f0\u7528\u4f5c\u5207\u63db\u57f7\u884c\u5668\u7684\u4ecb\u9762\u3002",
+                    "knx": {
+                        "ga_switch": {
+                            "description": "\u7528\u65bc\u958b\u555f/\u95dc\u9589\u88dd\u7f6e\u7684\u7fa4\u7d44\u4f4d\u5740\u3002",
+                            "label": "\u958b\u95dc"
+                        },
+                        "invert": {
+                            "description": "\u5728\u8655\u7406\u6216\u50b3\u9001\u524d\u53cd\u8f49 Payload\u3002",
+                            "label": "\u53cd\u8f49"
+                        }
+                    }
+                },
+                "text": {
+                    "description": "KNX \u65e5\u671f\u5e73\u53f0\u7528\u4f5c\u6587\u5b57\u7269\u4ef6\u7684\u4ecb\u9762\u3002",
+                    "knx": {
+                        "ga_text": {
+                            "description": "\u6587\u5b57\u7269\u4ef6\u7684\u7fa4\u7d44\u4f4d\u5740\u3002",
+                            "label": "\u6587\u5b57"
+                        },
+                        "mode": {
+                            "description": "\u9078\u64c7\u5be6\u9ad4\u5728 Home Assistant \u4e2d\u7684\u986f\u793a\u65b9\u5f0f\u3002",
+                            "label": "\u6a21\u5f0f",
+                            "options": {
+                                "password": "\u5bc6\u78bc",
+                                "text": "\u6587\u5b57"
+                            }
+                        }
+                    }
+                },
+                "time": {
+                    "description": "KNX \u6642\u9593\u5e73\u53f0\u7528\u4f5c\u6642\u9593\u7269\u4ef6\u7684\u4ecb\u9762\u3002",
+                    "knx": {
+                        "ga_time": {
+                            "description": "\u6642\u9593\u7269\u4ef6\u7684\u7fa4\u7d44\u4f4d\u5740\u3002",
+                            "label": "\u6642\u9593"
+                        }
+                    }
+                },
+                "title": "\u65b0\u589e KNX \u5be6\u9ad4",
+                "type_selection": {
+                    "header": "\u9078\u64c7\u5be6\u9ad4\u985e\u578b"
+                },
+                "weather": {
+                    "description": "KNX \u6c23\u8c61\u5e73\u53f0\u7528\u4f5c\u8207 KNX \u6c23\u8c61\u7ad9\u7684\u4ecb\u9762\u3002",
+                    "knx": {
+                        "ga_air_pressure": {
+                            "description": "\u7528\u65bc\u8b80\u53d6\u7576\u524d\u6c23\u58d3\u7684\u7fa4\u7d44\u4f4d\u5740\u3002",
+                            "label": "\u5927\u6c23\u58d3"
+                        },
+                        "ga_brightness_east": {
+                            "description": "\u8b80\u53d6\u6771\u65b9\u76ee\u524d\u4eae\u5ea6\u7684\u7fa4\u7d44\u4f4d\u5740\u3002",
+                            "label": "\u6771\u65b9\u4eae\u5ea6"
+                        },
+                        "ga_brightness_north": {
+                            "description": "\u8b80\u53d6\u5317\u65b9\u76ee\u524d\u4eae\u5ea6\u7684\u7fa4\u7d44\u4f4d\u5740\u3002",
+                            "label": "\u5317\u65b9\u4eae\u5ea6"
+                        },
+                        "ga_brightness_south": {
+                            "description": "\u8b80\u53d6\u5357\u65b9\u76ee\u524d\u4eae\u5ea6\u7684\u7fa4\u7d44\u4f4d\u5740\u3002",
+                            "label": "\u5357\u65b9\u4eae\u5ea6"
+                        },
+                        "ga_brightness_west": {
+                            "description": "\u8b80\u53d6\u897f\u65b9\u76ee\u524d\u4eae\u5ea6\u7684\u7fa4\u7d44\u4f4d\u5740\u3002",
+                            "label": "\u897f\u65b9\u4eae\u5ea6"
+                        },
+                        "ga_day_night": {
+                            "description": "\u7528\u65bc\u8b80\u53d6\u7576\u524d\u662f\u767d\u5929\u6216\u591c\u665a\u7684\u7fa4\u7d44\u4f4d\u5740\u3002",
+                            "label": "\u65e5\u9593/\u591c\u9593"
+                        },
+                        "ga_frost_alarm": {
+                            "description": "\u7528\u65bc\u8b80\u53d6\u971c\u51cd\u8b66\u5831\u662f\u5426\u555f\u52d5\u7684\u7fa4\u7d44\u4f4d\u5740\u3002",
+                            "label": "\u971c\u51cd\u8b66\u5831"
+                        },
+                        "ga_humidity": {
+                            "description": "\u7528\u65bc\u8b80\u53d6\u76ee\u524d\u6fd5\u5ea6\u7684\u7fa4\u7d44\u4f4d\u5740\u3002",
+                            "label": "\u6fd5\u5ea6"
+                        },
+                        "ga_rain_alarm": {
+                            "description": "\u7528\u65bc\u8b80\u53d6\u96e8\u91cf\u8b66\u5831\u662f\u5426\u555f\u52d5\u7684\u7fa4\u7d44\u4f4d\u5740\u3002",
+                            "label": "\u96e8\u91cf\u8b66\u5831"
+                        },
+                        "ga_temperature": {
+                            "description": "\u7528\u65bc\u8b80\u53d6\u7576\u524d\u5ba4\u5916\u6eab\u5ea6\u7684\u7fa4\u7d44\u4f4d\u5740\u3002",
+                            "label": "\u6eab\u5ea6"
+                        },
+                        "ga_wind_alarm": {
+                            "description": "\u7528\u65bc\u8b80\u53d6\u98a8\u529b\u8b66\u5831\u662f\u5426\u555f\u52d5\u7684\u7fa4\u7d44\u4f4d\u5740\u3002",
+                            "label": "\u98a8\u901f\u8b66\u5831"
+                        },
+                        "ga_wind_bearing": {
+                            "description": "\u7528\u65bc\u8b80\u53d6\u76ee\u524d\u98a8\u5411\u7684\u7fa4\u7d44\u4f4d\u5740\u3002",
+                            "label": "\u98a8\u5411"
+                        },
+                        "ga_wind_speed": {
+                            "description": "\u7528\u65bc\u8b80\u53d6\u76ee\u524d\u98a8\u901f\u7684\u7fa4\u7d44\u4f4d\u5740\u3002",
+                            "label": "\u98a8\u901f"
+                        },
+                        "invert_day_night": {
+                            "description": "\u9810\u8a2d\u60c5\u6cc1\u4e0b\uff0c`0` \u88ab\u89e3\u91cb\u70ba\u767d\u5929\uff0c`1` \u88ab\u89e3\u91cb\u70ba\u591c\u665a\uff08DPT 1.024\uff09\u3002\u555f\u7528\u6b64\u9078\u9805\u53ef\u5c07\u5176\u53cd\u8f49\u3002",
+                            "label": "\u665d\u591c\u985b\u5012"
+                        },
+                        "section_alarms": {
+                            "description": "\u7528\u65bc\u5224\u65b7\u5929\u6c23\u72c0\u6cc1\u7684\u4e8c\u5143\u72c0\u614b\u3002",
+                            "title": "\u8b66\u5831"
+                        },
+                        "section_brightness": {
+                            "description": "\u7528\u65bc\u5224\u65b7\u5929\u6c23\u72c0\u6cc1\u7684\u4eae\u5ea6\u8b80\u6578\u3002",
+                            "title": "\u4eae\u5ea6"
+                        },
+                        "section_day_night": {
+                            "description": "\u7528\u65bc\u5224\u65b7\u5929\u6c23\u72c0\u6cc1\u7684\u665d\u591c\u72c0\u614b\u3002",
+                            "title": "\u65e5\u9593/\u591c\u9593"
+                        }
+                    }
+                },
+                "yaml": {
+                    "mode_hint": "\u6b64\u70ba\u5be6\u9ad4\u8a2d\u5b9a\u7684\u5167\u90e8\u8868\u793a\u65b9\u5f0f\uff0c\u53ef\u80fd\u6703\u5728\u672a\u4f86\u7684 Home Assistant \u7248\u672c\u4e2d\u6709\u6240\u8b8a\u66f4\u3002YAML \u6a21\u5f0f\u65e8\u5728\u7528\u65bc\u9664\u932f\u3001\u5206\u4eab\u6216\u8907\u88fd\u8a2d\u5b9a \u2014 \u65e5\u5e38\u4f7f\u7528\u8acb\u512a\u5148\u9078\u64c7\u8996\u89ba\u5316\u7de8\u8f2f\u5668\u3002",
+                    "yaml_error": "YAML \u767c\u751f\u932f\u8aa4\uff0c\u7121\u6cd5\u89e3\u6790\u3002\u5207\u63db\u5230\u8996\u89ba\u5316\u7de8\u8f2f\u5668\u53ef\u80fd\u6703\u5c0e\u81f4\u5c1a\u672a\u5132\u5b58\u7684\u8b8a\u66f4\u907a\u5931\u3002"
+                }
+            },
+            "description": "\u65b0\u589e\u8207\u7ba1\u7406 KNX \u5be6\u9ad4",
+            "edit": {
+                "title": "\u7de8\u8f2f\u5be6\u9ad4"
+            },
+            "title": "\u5be6\u9ad4"
+        },
+        "expose": {
+            "create": {
+                "add_expose": "\u65b0\u589e\u95dc\u806f",
+                "attribute": {
+                    "description": "\u95dc\u806f\u5be6\u9ad4\u7279\u5b9a\u5c6c\u6027\u8b8a\u66f4\uff0c\u800c\u975e\u72c0\u614b\u3002\u9078\u586b\uff1b\u82e5\u672a\u8a2d\u5b9a\u5c6c\u6027\uff0c\u5247\u70ba\u95dc\u806f\u5be6\u9ad4\u72c0\u614b\u3002"
+                },
+                "cooldown": {
+                    "description": "\u5169\u6b21\u9023\u7e8c\u767c\u9001\u9593\u7684\u6700\u77ed\u9593\u9694\u3002\u53ef\u4ee5\u9632\u6b62\u6578\u503c\u983b\u7e41\u8b8a\u5316\u6642 KNX \u532f\u6d41\u6392\u4e0a\u6d41\u91cf\u904e\u5927\u3002\u65bc\u51b7\u537b\u671f\u9593\uff0c\u50c5\u767c\u9001\u6700\u8fd1\u4e00\u6b21\u767c\u9001\u7684\u6578\u503c\u3002",
+                    "label": "\u51b7\u537b"
+                },
+                "copy_info": "{entity_name} \u8907\u88fd\u9078\u9805\uff08{entity_id}\uff09\u3002",
+                "default": {
+                    "description": "\u82e5\u5be6\u9ad4\u72c0\u614b\u70ba\u4e0d\u53ef\u7528 `unavailable` \u6216\u672a\u77e5 `unknown`\uff0c\u6216\u5c6c\u6027\u672a\u8a2d\u5b9a\u6642\uff0c\u6240\u8981\u50b3\u9001\u7684\u6578\u503c\u3002\u82e5\u7701\u7565\u9810\u8a2d\u503c `default`\uff0c\u5728\u9019\u4e9b\u60c5\u6cc1\u4e0b\u5c07\u4e0d\u6703\u50b3\u9001\u4efb\u4f55\u5167\u5bb9\uff0c\u4f46\u6700\u5f8c\u5df2\u77e5\u7684\u6578\u503c\u4ecd\u53ef\u4f9b\u8b80\u53d6\u8acb\u6c42\u4f7f\u7528\u3002",
+                    "label": "\u9810\u8a2d\u503c"
+                },
+                "entity": {
+                    "description": "Home Assistant \u5be6\u9ad4\uff0c\u7528\u65bc\u5411 KNX \u532f\u6d41\u6392\u95dc\u806f\u72c0\u614b\u8b8a\u66f4\u3002",
+                    "label": "\u5be6\u9ad4"
+                },
+                "ga": {
+                    "label": "\u7fa4\u7d44\u4f4d\u5740"
+                },
+                "load_error": "\u8f09\u5165\u516c\u958b\u8a2d\u5b9a\u6642\u767c\u751f\u932f\u8aa4\u3002",
+                "loading": "\u6b63\u5728\u8f09\u5165\u516c\u958b\u8a2d\u5b9a\u3002",
+                "notes": {
+                    "label": "\u5099\u8a3b",
+                    "placeholder": "\u5728\u6b64\u65b0\u589e\u5099\u8a3b..."
+                },
+                "periodic_send": {
+                    "description": "\u5373\u4f7f\u7576\u524d\u6578\u503c\u6c92\u6709\u6539\u8b8a\uff0c\u4e5f\u81ea\u52d5\u5c07\u5176\u91cd\u65b0\u50b3\u9001\u5230 KNX \u532f\u6d41\u6392\u7684\u6642\u9593\u9593\u9694\u3002",
+                    "label": "\u5b9a\u671f\u767c\u9001\u9593\u9694"
+                },
+                "respond_to_read": {
+                    "description": "\u5c0d\u63a5\u6536\u5230\u7684 GroupValueRead telegram \u505a\u51fa\u56de\u61c9\u4e26\u50b3\u9001\u5230\u8a2d\u5b9a\u7684\u50b3\u9001\u4f4d\u5740\u3002",
+                    "label": "\u56de\u61c9\u5df2\u8b80"
+                },
+                "section_advanced_options": {
+                    "title": "\u5176\u4ed6\u8a2d\u5b9a"
+                },
+                "send_on_init": {
+                    "description": "\u7576\u806f\u7d50\u516c\u958b\u521d\u59cb\u5316\u6642\uff0c\u5c07\u503c\u50b3\u9001\u81f3 KNX \u532f\u6d41\u6392\u3002\u505c\u7528\u6642\uff0c\u72c0\u614b\u8b8a\u66f4\u5c07\u89f8\u767c\u7b2c\u4e00\u500b Telegram\u3002",
+                    "label": "\u5728\u521d\u59cb\u5316\u6642\u50b3\u9001"
+                },
+                "show_raw_values": "\u986f\u793a\u539f\u59cb\u6578\u503c",
+                "title": "\u65b0\u589e\u95dc\u806f",
+                "validation_error": "\u9a57\u8b49\u932f\u8aa4",
+                "value_template": {
+                    "description": "\u53ef\u9078\u64c7\u5728\u5c07\u5be6\u9ad4\u72c0\u614b\u6216\u5c6c\u6027\u503c\u50b3\u9001\u81f3 KNX \u4e4b\u524d\uff0c\u4f7f\u7528\u6a21\u677f\u9032\u884c\u8f49\u63db\u3002\u6a21\u677f\u6703\u4ee5 `value` \u8b8a\u6578\u63a5\u6536\u5be6\u9ad4\u72c0\u614b\u6216\u5c6c\u6027\u503c\u3002",
+                    "label": "\u6578\u503c\u6a21\u677f"
+                },
+                "yaml": {
+                    "mode_hint": "\u6b64\u70ba\u516c\u958b\u8a2d\u5b9a\u7684\u5167\u90e8\u8868\u793a\u65b9\u5f0f\uff0c\u53ef\u80fd\u6703\u5728\u672a\u4f86\u7684 Home Assistant \u7248\u672c\u4e2d\u6709\u6240\u8b8a\u66f4\u3002YAML \u6a21\u5f0f\u65e8\u5728\u7528\u65bc\u9664\u932f\u3001\u5206\u4eab\u6216\u8907\u88fd\u8a2d\u5b9a \u2014 \u65e5\u5e38\u4f7f\u7528\u8acb\u512a\u5148\u9078\u64c7\u8996\u89ba\u5316\u7de8\u8f2f\u5668\u3002",
+                    "yaml_error": "YAML \u767c\u751f\u932f\u8aa4\uff0c\u7121\u6cd5\u89e3\u6790\u3002\u5207\u63db\u5230\u8996\u89ba\u5316\u7de8\u8f2f\u5668\u53ef\u80fd\u6703\u5c0e\u81f4\u5c1a\u672a\u5132\u5b58\u7684\u8b8a\u66f4\u907a\u5931\u3002"
+                }
+            },
+            "description": "\u5c07 Home Assistant \u5be6\u9ad4\u72c0\u614b\u95dc\u806f\u81f3 KNX \u532f\u6d41\u6392",
+            "title": "\u95dc\u806f"
+        },
+        "group_monitor": {
+            "clear_cache": "\u6e05\u9664\u66ab\u5b58",
+            "columns": {
+                "destination": "\u76ee\u7684\u5730",
+                "destination_name": "\u76ee\u7684\u5730\u540d\u7a31",
+                "direction": "\u65b9\u5411",
+                "payload": "Payload",
+                "source": "\u4f86\u6e90",
+                "source_name": "\u4f86\u6e90\u540d\u7a31",
+                "time": "\u6642\u9593",
+                "time_delta": "\u6642\u9593 \u0394",
+                "type": "\u985e\u578b",
+                "value": "\u6578\u503c"
+            },
+            "connection_error": {
+                "retry": "\u91cd\u8a66",
+                "title": "\u9023\u7dda\u932f\u8aa4"
+            },
+            "description": "\u76e3\u63a7 KNX \u7fa4\u7d44\u901a\u8a0a",
+            "direction": {
+                "options": {
+                    "incoming": "\u63a5\u6536",
+                    "outgoing": "\u767c\u51fa"
+                }
+            },
+            "filters": {
+                "destination": {
+                    "sort": {
+                        "options": {
+                            "address": "\u76ee\u7684\u5730\u4f4d\u5740",
+                            "name": "\u76ee\u7684\u5730\u540d\u7a31"
+                        }
+                    }
+                },
+                "source": {
+                    "sort": {
+                        "options": {
+                            "address": "\u4f86\u6e90\u4f4d\u5740",
+                            "name": "\u4f86\u6e90\u540d\u7a31"
+                        }
+                    }
+                }
+            },
+            "pause": "\u66ab\u505c",
+            "paused": {
+                "description": "\u5728\u6062\u5fa9\u76e3\u63a7\u4e4b\u524d\uff0c\u65b0\u7684 Telegram \u5c07\u4e0d\u6703\u986f\u793a\u3002",
+                "title": "\u76e3\u63a7\u5df2\u66ab\u505c"
+            },
+            "project_not_loaded": {
+                "description": "\u53ea\u6709\u5728\u8f09\u5165 ETS \u5c08\u6848\u5f8c\uff0c\u624d\u80fd\u986f\u793a\u88dd\u7f6e\u540d\u7a31\u548c Telegram \u6578\u503c\u3002",
+                "title": "ETS \u5c08\u6848\u672a\u8f09\u5165"
+            },
+            "reload": "\u540c\u6b65",
+            "resume": "\u7e7c\u7e8c",
+            "search_label": "\u641c\u5c0b {count} \u5247 Telegram",
+            "search_label_singular": "\u641c\u5c0b {count} \u5247 Telegram",
+            "time_delta": {
+                "after": {
+                    "label": "+ \u4e4b\u5f8c\uff08\u6beb\u79d2\uff09"
+                },
+                "before": {
+                    "label": "- \u4e4b\u524d\uff08\u6beb\u79d2\uff09"
+                },
+                "description": "\u540c\u6642\u986f\u793a\u7be9\u9078\u5f8c\u7684 Telegram \u5728\u5b9a\u7fa9\u6642\u9593\u7bc4\u570d\u5167\u7684\u524d\u5f8c\u6240\u6709\u96fb\u5831 \u2013 \u7121\u8ad6\u5957\u7528\u4e86\u54ea\u4e9b\u7be9\u9078\u689d\u4ef6\u3002\uff080 = \u95dc\u9589\uff09",
+                "disabled": "\u8a2d\u5b9a\u7be9\u9078\u5668\u4ee5\u4f7f\u7528\u5167\u5bb9\u6642\u9593\u7bc4\u570d\u3002",
+                "summary": "\u5728 -{before} \u6beb\u79d2 / +{after} \u6beb\u79d2\u4ee5\u5167",
+                "title": "\u4e0a\u4e0b\u6587\u6642\u9593\u7bc4\u570d"
+            },
+            "time_range": {
+                "description": "\u9078\u53d6\u7bc4\u570d\u53ef\u80fd\u6703\u5f9e\u8a18\u9304\u5668\u8f09\u5165\u984d\u5916\u8cc7\u6599\u3002",
+                "now": "\u73fe\u5728",
+                "options": {
+                    "30_minutes": "\u904e\u53bb 30 \u5206\u9418",
+                    "5_minutes": "\u904e\u53bb 5 \u5206\u9418",
+                    "6_hours": "\u904e\u53bb 6 \u5c0f\u6642"
+                },
+                "partial": "\u7bc4\u570d\u592a\u5927\uff0c\u53ea\u80fd\u8f09\u5165\u5176\u4e2d\u4e00\u90e8\u5206\u3002",
+                "retention_clamped": "\u5df2\u8abf\u6574\u70ba\u6700\u65e9\u53ef\u7528\u7684\u8cc7\u6599\u3002",
+                "select": "\u9078\u64c7\u6642\u9593\u7bc4\u570d",
+                "title": "\u6642\u9593\u7bc4\u570d"
+            },
+            "title": "\u7fa4\u7d44\u76e3\u63a7",
+            "waiting_message": "\u7b49\u5f85 Telegrams"
+        },
+        "info": {
+            "connected_to_bus": {
+                "label": "\u5df2\u9023\u63a5\u81f3\u532f\u6d41\u6392"
+            },
+            "description": "\u7248\u672c\u8cc7\u8a0a\u3001\u7ba1\u7406 KNX \u5c08\u6848\u6a94\u6848",
+            "individual_address": {
+                "label": "\u500b\u5225\u4f4d\u5740"
+            },
+            "issue_tracker": {
+                "description": "\u5982\u679c\u60a8\u60f3\u56de\u5831\u932f\u8aa4\u6216\u5efa\u8b70\u65b0\u529f\u80fd\uff0c\u8acb\u5728\u6211\u5011\u7684 GitHub \u5b58\u653e\u5eab\u4e2d\u63d0\u51fa\u554f\u984c"
+            },
+            "my_knx": {
+                "description": "\u5982\u679c\u60a8\u60f3\u9032\u4e00\u6b65\u4e86\u89e3 KNX \u7cfb\u7d71\u6216 ETS\uff0c\u8acb\u700f\u89bd"
+            },
+            "project_data": {
+                "delete": "\u522a\u9664\u5c08\u6848\u8cc7\u6599",
+                "last_modified": {
+                    "label": "\u4e0a\u6b21\u4fee\u6539"
+                },
+                "name": {
+                    "label": "\u5c08\u6848\u540d\u7a31"
+                },
+                "title": "ETS \u5c08\u6848\u8cc7\u6599",
+                "tool_version": {
+                    "label": "\u5de5\u5177\u7248\u672c"
+                },
+                "xknxproject_version": {
+                    "label": "XKNXProject \u7248\u672c"
+                }
+            },
+            "project_file": {
+                "description": "\u6211\u5011\u5f9e\u60a8\u7684\u5c08\u6848\u6a94\u6848\u4e2d\u64f7\u53d6\u540d\u7a31\u3001\u7fa4\u7d44\u4f4d\u5740\u3001\u88dd\u7f6e\u3001\u7fa4\u7d44\u7269\u4ef6\u3001\u62d3\u64b2\u53ca\u5efa\u7bc9\u7d50\u69cb\u7b49\u8a73\u7d30\u8cc7\u8a0a\u3002\u57fa\u65bc\u5b89\u5168\u8003\u91cf\uff0cHome Assistant \u4e0d\u6703\u5132\u5b58 ETS \u5c08\u6848\u6a94\u6848\u672c\u8eab\u6216\u5176\u9078\u7528\u5bc6\u78bc\u3002",
+                "title": "ETS \u5c08\u6848\u6a94\u6848"
+            },
+            "telegram_storage": {
+                "backend": {
+                    "options": {
+                        "memory": "\u8a18\u61b6\u9ad4",
+                        "postgres": "PostgreSQL",
+                        "sqlite": "SQLite"
+                    }
+                },
+                "label": "Telegram \u5132\u5b58",
+                "limit": {
+                    "label": "\u9650\u5236"
+                },
+                "retention": {
+                    "day": "1 \u5929",
+                    "days": "{retention} \u5929",
+                    "label": "\u4fdd\u7559"
+                }
+            },
+            "title": "\u8cc7\u8a0a"
+        },
+        "project": {
+            "description": "\u6aa2\u67e5\u532f\u5165\u5c08\u6848",
+            "devices": {
+                "channels": "\u983b\u9053",
+                "group_objects": "\u7fa4\u7d44\u7269\u4ef6",
+                "lines": "\u884c\u6578",
+                "locations": "\u4f4d\u7f6e",
+                "not_found": "\u5728\u5c08\u6848\u8cc7\u6599\u4e2d\u627e\u4e0d\u5230\u4efb\u4f55\u88dd\u7f6e\u3002",
+                "title": "\u88dd\u7f6e"
+            },
+            "group_addresses": {
+                "add_switch": "\u65b0\u589e\u958b\u95dc",
+                "columns": {
+                    "address": "\u4f4d\u5740",
+                    "description": "\u8aaa\u660e",
+                    "dpt": "DPT",
+                    "last_value": "\u6700\u5f8c\u6578\u503c",
+                    "updated": "\u5df2\u66f4\u65b0"
+                },
+                "title": "\u7fa4\u7d44\u4f4d\u5740",
+                "view_telegrams": "\u67e5\u770b Telegrams"
+            },
+            "title": "\u5c08\u6848",
+            "upload_description": "\u82e5\u8981\u4f7f\u7528\u5c08\u6848\u6aa2\u8996\u5668\uff0c\u8acb\u5148\u4e0a\u50b3 KNX \u5c08\u6848\uff01",
+            "version": {
+                "description": "\u7528\u65bc\u89e3\u6790 ETS \u5c08\u6848\u7684 `XKNXProject` \u7248\u672c\u70ba\uff1a",
+                "minimum_required": "\u6240\u9700\u6700\u4f4e\u7248\u672c",
+                "reimport": "\u8acb\u91cd\u65b0\u50b3\u9001\u60a8\u7684 ETS \u5c08\u6848\u6a94\u6848\u3002"
+            }
+        },
+        "selectors": {
+            "knx-payload-selector": {
+                "dpt_missing": "\u672a\u9078\u53d6 DPT \u2013 \u8f38\u5165\u6a21\u5f0f\u4e0d\u53ef\u7528",
+                "mode": {
+                    "label": "\u8ca0\u8f09 Payload \u683c\u5f0f",
+                    "raw": "\u539f\u59cb Payload",
+                    "typed": "\u8f38\u5165\u6578\u503c"
+                },
+                "raw_length": "\u8ca0\u8f09 Payload \u9577\u5ea6",
+                "raw_length_description": "\u539f\u59cb Payload \u9577\u5ea6\uff08\u4ee5\u4f4d\u5143\u7d44\u70ba\u55ae\u4f4d\uff09\u3002DPT 1\u30012 \u548c 3 \u8acb\u4f7f\u7528 `0`\u3002",
+                "raw_payload": "\u539f\u59cb Payload"
+            },
+            "knx-select-options-selector": {
+                "add_option": "\u65b0\u589e\u9078\u9805",
+                "option": "\u9078\u9805\u540d\u7a31"
+            }
+        }
+    },
+    "device_automation": {
+        "extra_fields": {
+            "destination": "\u7fa4\u7d44\u4f4d\u5740",
+            "group_value_read": "GroupValueRead",
+            "group_value_response": "GroupValueResponse",
+            "group_value_write": "GroupValueWrite",
+            "incoming": "\u63a5\u6536",
+            "outgoing": "\u767c\u51fa"
+        },
+        "extra_fields_descriptions": {
+            "destination": "\u89f8\u767c\u5c07\u76e3\u807d\u767c\u51fa\u6216\u63a5\u6536\u5230\u9019\u4e9b\u7fa4\u7d44\u5730\u5740\u7684 Telegram\u3002\u5982\u679c\u672a\u9078\u64c7\u5730\u5740\uff0c\u5247\u89f8\u767c\u5c07\u5c0d\u6bcf\u500b\u7fa4\u7d44\u5730\u5740\u9032\u884c\u89f8\u767c\u3002",
+            "group_value_read": "\u76e3\u807d GroupValueRead Telegram \u8a0a\u606f\uff0c\u6703\u8acb\u6c42\u7fa4\u7d44\u5730\u5740\u76ee\u524d\u7684\u6578\u503c\u3002",
+            "group_value_response": "\u76e3\u807d GroupValueResponse Telegram \u8a0a\u606f\uff0c\u6703\u56de\u61c9 GroupValueRead \u8acb\u6c42\u3002",
+            "group_value_write": "\u76e3\u807d GroupValueWrite Telegram \u8a0a\u606f\uff0c\u6703\u5c07\u65b0\u6578\u503c\u5beb\u5165\u7fa4\u7d44\u4f4d\u5740\u3002",
+            "incoming": "\u76e3\u807d\u5f9e KNX \u532f\u6d41\u6392\u63a5\u6536\u7684 Telegram \u8a0a\u606f\u3002",
+            "outgoing": "\u76e3\u807d Home Assistant \u767c\u51fa\u81f3 KNX \u532f\u6d41\u6392\u7684 Telegram \u8a0a\u606f\u3002"
+        },
+        "trigger_type": {
+            "telegram": "Telegram"
+        }
+    },
+    "entity": {
+        "climate": {
+            "knx_climate": {
+                "state_attributes": {
+                    "preset_mode": {
+                        "name": "\u9810\u7f6e",
+                        "state": {
+                            "auto": "\u81ea\u52d5",
+                            "building_protection": "\u5efa\u7269\u9632\u8b77",
+                            "comfort": "\u8212\u9069",
+                            "economy": "\u7bc0\u80fd",
+                            "standby": "\u5f85\u547d"
+                        }
+                    }
+                }
+            }
+        },
+        "sensor": {
+            "connected_since": {
+                "name": "\u9023\u7dda\u5df2\u5efa\u7acb"
+            },
+            "connection_type": {
+                "name": "\u9023\u7dda\u985e\u5225"
+            },
+            "individual_address": {
+                "name": "\u500b\u5225\u4f4d\u5740"
+            },
+            "telegram_count": {
+                "name": "Telegrams",
+                "unit_of_measurement": "Telegrams"
+            },
+            "telegrams_data_secure_undecodable": {
+                "name": "\u7121\u6cd5\u89e3\u78bc\u8cc7\u6599\u52a0\u5bc6 Telegrams",
+                "unit_of_measurement": "\u932f\u8aa4"
+            },
+            "telegrams_incoming": {
+                "name": "Telegram \u63a5\u6536",
+                "unit_of_measurement": "Telegrams"
+            },
+            "telegrams_incoming_error": {
+                "name": "Telegram \u63a5\u6536\u932f\u8aa4",
+                "unit_of_measurement": "\u932f\u8aa4"
+            },
+            "telegrams_outgoing": {
+                "name": "Telegram \u767c\u51fa",
+                "unit_of_measurement": "Telegrams"
+            },
+            "telegrams_outgoing_error": {
+                "name": "Telegram \u767c\u51fa\u932f\u8aa4",
+                "unit_of_measurement": "\u932f\u8aa4"
+            }
+        }
+    },
+    "exceptions": {
+        "device_trigger_invalid_config": {
+            "message": "\u7121\u6548\u7684 KNX \u96fb\u5831\u89f8\u767c\u5668\u8a2d\u5b9a\uff1a{error}"
+        },
+        "integration_not_loaded": {
+            "message": "KNX \u6574\u5408\u672a\u8f09\u5165"
+        },
+        "llm_no_project_loaded": {
+            "message": "\u672a\u8f09\u5165\u4efb\u4f55 ETS \u5c08\u6848\u3002"
+        },
+        "llm_telegram_store_unavailable": {
+            "message": "KNX telegram \u5132\u5b58\u5340\u672a\u8a2d\u5b9a\u6216\u7121\u6cd5\u4f7f\u7528\u3002"
+        },
+        "llm_tool_failed": {
+            "message": "KNX \u5de5\u5177\u547c\u53eb\u5931\u6557\uff1a{error}"
+        },
+        "service_event_register_ga_not_found": {
+            "message": "\u627e\u4e0d\u5230\u5df2\u8a3b\u518a\u7684\u4e8b\u4ef6 `{group_addresses}` \u4ee5\u9032\u884c\u79fb\u9664\u3002"
+        },
+        "service_exposure_remove_not_found": {
+            "message": "\u627e\u4e0d\u5230\u8981\u522a\u9664\u7684 ` {group_address} ` \u9023\u7d50\u3002"
+        },
+        "service_send_invalid_payload": {
+            "message": "`knx.send` \u670d\u52d9 Payload \u7121\u6548\u3002{error}"
+        },
+        "service_send_invalid_type": {
+            "message": "`knx.send` \u670d\u52d9\u985e\u578b\u7121\u6548\uff1a{type}"
+        }
+    },
+    "issues": {
+        "data_secure_group_key_issue": {
+            "fix_flow": {
+                "error": {
+                    "keyfile_invalid_signature": "\u52a0\u5bc6 `.knxkeys` \u6a94\u6848\u5bc6\u78bc\u932f\u8aa4\u3002"
+                },
+                "step": {
+                    "secure_knxkeys": {
+                        "data": {
+                            "knxkeys_file": "\u9470\u5319\u5708\u6a94\u6848",
+                            "knxkeys_password": "Keyring \u5bc6\u78bc"
+                        },
+                        "data_description": {
+                            "knxkeys_file": "\u9078\u64c7 \u201c.knxkeys\u201d \u6a94\u6848\u3002\u53ef\u4ee5\u7531 ETS \u532f\u51fa\u3002",
+                            "knxkeys_password": "\u958b\u555f `.knxkeys` \u6a94\u6848\u5bc6\u78bc\u70ba\u532f\u51fa\u6642\u8a2d\u5b9a\u3002"
+                        },
+                        "description": "\u7531\u65bc\u8cc7\u6599\u5b89\u5168\u91d1\u9470\u907a\u5931\u6216\u7121\u6548\uff0cHome Assistant \u4e2d\u4f7f\u7528\u7684\u7fa4\u7d44\u4f4d\u5740 Telegrams \u7121\u6cd5\u89e3\u5bc6\uff1a\n\n{addresses}\n\n\u82e5\u8981\u4fee\u6b63\u6b64\u554f\u984c\uff0c\u8acb\u900f\u904e ETS \u66f4\u65b0\u50b3\u9001\u88dd\u7f6e\u7684\u8a2d\u5b9a\uff0c\u4e26\u63d0\u4f9b\u66f4\u65b0\u7684 ETS \u4ecb\u9762\u8cc7\u8a0a\u532f\u51fa\u6a94\u6848\u6216\u91d1\u9470\u6a94\u6848\u3002\u8acb\u78ba\u8a8d Home Assistant \u4e2d\u4f7f\u7528\u7684\u7fa4\u7d44\u4f4d\u5740\u8207 Home Assistant \u4f7f\u7528\u7684\u4ecb\u9762\u76f8\u95dc\u806f\uff08\u554f\u984c\u4e0a\u6b21\u767c\u751f\u6642\u70ba `{interface}`\uff09\u3002",
+                        "title": "\u66f4\u65b0 KNX \u9470\u5319\u5708"
+                    }
+                }
+            },
+            "title": "\u7121\u6cd5\u89e3\u5bc6 KNX Data Secure telegrams"
+        },
+        "entity_validation_error": {
+            "description": "\u4ee5\u4e0b KNX {platform} \u5be6\u9ad4\u7684\u5df2\u5132\u5b58\u8a2d\u5b9a\u7121\u6548\uff0c\u56e0\u6b64\u672a\u5b8c\u6210\u8a2d\u5b9a\uff1a\n\n{entities}\n\n\u8acb\u66f4\u6b63\u6216\u522a\u9664\u3002\u8a73\u60c5\u8acb\u53c3\u95b1\u65e5\u8a8c\u3002",
+            "title": "\u7121\u6548\u7684 KNX \u5be6\u9ad4\u8a2d\u5b9a"
+        },
+        "telegram_storage_error": {
+            "description": "\u5df2\u8a2d\u5b9a\u7684 KNX Telegram \u5132\u5b58\u5f8c\u7aef\u521d\u59cb\u5316\u5931\u6557\u3002\u56e0\u6b64\uff0cKNX Telegram \u76ee\u524d\u672a\u88ab\u5132\u5b58\u3002\u8acb\u53c3\u95b1\u65e5\u8a8c\u4ee5\u4e86\u89e3\u932f\u8aa4\u8a73\u60c5\uff0c\u4e26\u78ba\u4fdd\u8cc7\u6599\u5eab\u53ef\u6b63\u5e38\u5b58\u53d6\u3002",
+            "title": "KNX Telegram \u5132\u5b58\u932f\u8aa4"
+        }
+    },
+    "options": {
+        "error": {
+            "cannot_connect": "\u9023\u7dda\u5931\u6557",
+            "database_missing": "\u6307\u5b9a\u7684\u8cc7\u6599\u5eab\u4e0d\u5b58\u5728\u3002",
+            "host_unreachable": "\u7121\u6cd5\u9023\u7dda\u81f3\u8cc7\u6599\u5eab\u4e3b\u6a5f\u3002",
+            "invalid_auth": "\u8eab\u4efd\u9a57\u8b49\u7121\u6548",
+            "missing_dependency": "\u6240\u9700\u7684\u8cc7\u6599\u5eab\u9a45\u52d5\u7a0b\u5f0f\u672a\u5b89\u88dd\u3002",
+            "permission": "\u6b0a\u9650\u4e0d\u8db3\uff0c\u7121\u6cd5\u5b58\u53d6\u8cc7\u6599\u5eab\u3002",
+            "timeout": "\u9023\u7dda\u903e\u6642\u3002"
+        },
+        "step": {
+            "communication_settings": {
+                "data": {
+                    "rate_limit": "\u983b\u7387\u9650\u5236",
+                    "state_updater": "\u72c0\u614b\u66f4\u65b0\u5668"
+                },
+                "data_description": {
+                    "rate_limit": "\u6bcf\u79d2\u6700\u5927 Telegram \u50b3\u9001\u91cf\u3002\n`0` \u70ba\u505c\u7528\u9650\u5236\u3001\u5efa\u8b70\uff1a`0` \u6216\u4ecb\u65bc `20` \u81f3 `40`",
+                    "state_updater": "\u8a2d\u5b9a\u7531 KNX Bus \u8b80\u53d6\u72c0\u614b\u4f4d\u5740\u6642\u7684\u9810\u8a2d\u884c\u70ba\u3002\n\u555f\u7528\u6642\uff0cHome Assistant \u5c07\u76e3\u63a7\u6bcf\u7d44\u4f4d\u5740\uff0c\u4e26\u65bc\u4e00\u5c0f\u6642\u5167\u672a\u6536\u5230\u6578\u503c\u6642\u5f9e\u7e3d\u7dda\u8b80\u53d6\u3002\n\u505c\u7528\u6642\uff0c\u88dd\u7f6e\u4f4d\u5740\u50c5\u65bc\u5efa\u7acb\u7e3d\u7dda\u9023\u63a5\u5f8c\u8b80\u53d6\u4e00\u6b21\u3002\n\u6b64\u884c\u70ba\u53ef\u88ab `sync_state` \u9078\u9805\u70ba\u500b\u5225\u5be6\u9ad4\u8986\u84cb\u3002"
+                },
+                "sections": {
+                    "telegram_store_section": {
+                        "data": {
+                            "telegram_db_backend": "Telegram \u5132\u5b58\u5f8c\u7aef",
+                            "telegram_db_load_hours": "\u7fa4\u7d44\u76e3\u63a7\u6b77\u53f2",
+                            "telegram_db_retention_days": "\u4fdd\u7559\u671f\u9650"
+                        },
+                        "data_description": {
+                            "telegram_db_backend": "\u9078\u64c7\u5132\u5b58 KNX Telegram \u6b77\u53f2\u8a18\u9304\u7684\u4f4d\u7f6e\u3002",
+                            "telegram_db_load_hours": "\u958b\u555f\u7fa4\u7d44\u76e3\u63a7\u6642\uff0c\u8f09\u5165 Telegram \u6b77\u53f2\u8a18\u9304\u7684\u5c0f\u6642\u6578\u3002",
+                            "telegram_db_retention_days": "\u4fdd\u7559 Telegram \u6b77\u53f2\u8a18\u9304\u7684\u5929\u6578\u3002\u8f03\u820a Telegram \u5c07\u65bc\u6bcf\u665a\u51cc\u6668 3 \u9ede\u81ea\u52d5\u522a\u9664\u3002\u8a2d\u5b9a\u70ba `0` \u53ef\u5728\u6bcf\u6b21\u6bcf\u665a\u57f7\u884c\u6642\u522a\u9664\u6240\u6709 Telegram \u6b77\u53f2\u8a18\u9304\u3002"
+                        },
+                        "name": "Telegram \u5132\u5b58\u8a2d\u5b9a"
+                    }
+                },
+                "title": "\u901a\u8a0a\u8a2d\u5b9a"
+            },
+            "telegram_store_postgres": {
+                "data": {
+                    "database": "\u8cc7\u6599\u5eab\u540d\u7a31",
+                    "host": "\u4e3b\u6a5f\u7aef",
+                    "password": "\u5bc6\u78bc",
+                    "port": "\u901a\u8a0a\u57e0",
+                    "tls": "\u4f7f\u7528 TLS",
+                    "user": "\u4f7f\u7528\u8005\u540d\u7a31"
+                },
+                "data_description": {
+                    "database": "\u5132\u5b58 Telegram \u8cc7\u6599\u5eab\u540d\u7a31\u3002",
+                    "host": "PostgreSQL \u4f3a\u670d\u5668\u4e3b\u6a5f\u540d\u7a31\u6216 IP \u4f4d\u5740\u3002",
+                    "password": "PostgreSQL \u4f7f\u7528\u8005\u7684\u5bc6\u78bc\u3002\u7559\u7a7a\u4ee5\u4fdd\u7559\u76ee\u524d\u7684\u5bc6\u78bc\u3002",
+                    "port": "PostgreSQL \u4f3a\u670d\u5668\u76e3\u807d\u901a\u8a0a\u57e0\u3002",
+                    "tls": "\u8207 PostgreSQL \u4f3a\u670d\u5668\u7684\u9023\u7dda\u9032\u884c\u52a0\u5bc6\uff08`sslmode=require`\uff09\u3002\u8acb\u6ce8\u610f\uff0c\u4f3a\u670d\u5668\u6191\u8b49\u4e0d\u6703\u88ab\u9a57\u8b49\u3002",
+                    "user": "\u7528\u65bc PostgreSQL \u4f3a\u670d\u5668\u9032\u884c\u9a57\u8b49\u7684\u4f7f\u7528\u8005\u540d\u7a31\u3002"
+                },
+                "title": "PostgreSQL \u9023\u7dda"
+            }
+        }
+    },
+    "selector": {
+        "telegram_backend": {
+            "options": {
+                "postgres": "PostgreSQL\uff08\u5916\u90e8\uff09",
+                "sqlite": "\u5167\u90e8\u5132\u5b58\u5bb9\u91cf\uff08\u9810\u8a2d\uff09"
+            }
+        }
+    },
+    "services": {
+        "event_register": {
+            "description": "\u5c07\u7fa4\u7d44\u5730\u5740\u65b0\u589e\u6216\u7531 knx_event \u7be9\u9078\u4e2d\u79fb\u9664\uff0c\u4ee5\u89f8\u767c`knx_event`\u3002\u50c5\u6709\u4f7f\u7528\u6b64\u64cd\u4f5c\u65b0\u589e\u7684\u5730\u5740\u624d\u80fd\u9032\u884c\u79fb\u9664\u3002",
+            "fields": {
+                "address": {
+                    "description": "\u61c9\u65b0\u589e\u6216\u79fb\u9664\u7684\u7fa4\u7d44\u5730\u5740\u3002\u5141\u8a31\u4f7f\u7528\u5217\u8868\u3002",
+                    "name": "\u7fa4\u7d44\u4f4d\u5740"
+                },
+                "remove": {
+                    "description": "\u662f\u5426\u79fb\u9664\u7fa4\u7d44\u4f4d\u5740\u3002",
+                    "name": "\u79fb\u9664\u4e8b\u4ef6\u8a3b\u518a"
+                },
+                "type": {
+                    "description": "\u5047\u5982\u8a2d\u5b9a\u3001\u5c07\u6309\u7167\u4e8b\u4ef6\u8cc7\u6599 `value` \u9375\u4e2d\u7d66\u5b9a\u7684 DPT \u89e3\u78bc\u5167\u5bb9\u3002KNX \u611f\u6e2c\u5668\u985e\u578b\u70ba\u6709\u6548\u6578\u503c (\u8acb\u53c3\u95b1 {sensor_value_types_url})\u3002",
+                    "name": "\u6578\u503c\u985e\u578b"
+                }
+            },
+            "name": "\u8a3b\u518a knx_event"
+        },
+        "exposure_register": {
+            "description": "\u65b0\u589e\u6216\u79fb\u9664\u95dc\u806f KNX \u532f\u6d41\u6392\u3002\u50c5\u6709\u4f7f\u7528\u6b64\u64cd\u4f5c\u65b0\u589e\u7684\u95dc\u806f\u53ef\u4ee5\u9032\u884c\u79fb\u9664\u3002",
+            "fields": {
+                "address": {
+                    "description": "\u5c07\u50b3\u9001\u7684\u7fa4\u7d44\u5730\u5740\u72c0\u614b\u6216\u5c6c\u6027\u66f4\u65b0\u3002\u5c07\u56de\u61c9 GroupValueRead \u8acb\u6c42\u3002\u6bcf\u500b\u5730\u5740\u53ea\u80fd\u8a3b\u518a\u4e00\u6b21\u95dc\u806f\u3002",
+                    "name": "\u7fa4\u7d44\u4f4d\u5740"
+                },
+                "attribute": {
+                    "description": "\u50b3\u9001\u81f3 KNX \u532f\u6d41\u6392\u7684\u5be6\u9ad4\u5c6c\u6027\u3002\u5047\u5982\u672a\u8a2d\u5b9a\u3001\u5c07\u50b3\u9001\u5176\u72c0\u614b\u3002\u4f8b\u5982\uff0c\u71c8\u5149\u72c0\u614b\u70ba \u201c\u958b\u201d \u6216 \u201c\u95dc\u201d\u3002\u4f7f\u7528\u5c6c\u6027\u3001\u53ef\u4ee5\u95dc\u806f\u5176\u201c\u4eae\u5ea6\u201d\u3002",
+                    "name": "\u5be6\u9ad4\u5c6c\u6027"
+                },
+                "default": {
+                    "description": "\u5047\u5982\u72c0\u614b\u6216\u5c6c\u6027\u503c\u70ba None\u3001\u50b3\u9001\u81f3\u532f\u6d41\u6392\u7684\u9810\u8a2d\u503c\u3002\u4f8b\u5982\uff1a\u72c0\u614b\u70ba \u201c\u95dc\u9589\u201d \u71c8\u5149\u6c92\u6709\u4eae\u5ea6\u5c6c\u6027\u3001\u56e0\u6b64\u53ef\u4f7f\u7528 0 \u9810\u8a2d\u503c\u3002\u5982\u679c\u672a\u8a2d\u5b9a\uff08\u6216 None\uff09\u3001\u5c07\u4e0d\u6703\u5c0d\u532f\u6d41\u6392\u50b3\u9001\u4efb\u4f55\u6578\u503c\uff0c\u4e14\u5c0d\u5730\u5740\u7684 GroupReadRequest \u5c07\u56de\u61c9\u70ba\u6700\u5f8c\u5df2\u77e5\u6578\u503c\u3002",
+                    "name": "\u9810\u8a2d\u503c"
+                },
+                "entity_id": {
+                    "description": "\u5c07\u6703\u95dc\u806f\u5176\u72c0\u614b\u6216\u5c6c\u6027\u7684\u5be6\u9ad4 ID\u3002",
+                    "name": "\u5be6\u9ad4"
+                },
+                "remove": {
+                    "description": "\u662f\u5426\u61c9\u79fb\u9664\u95dc\u806f\u3002\u53ea\u9700\u8981\u63d0\u4f9b `\u4f4d\u5740` \u5c31\u80fd\u9032\u884c\u79fb\u9664\u3002",
+                    "name": "\u79fb\u9664\u95dc\u806f"
+                },
+                "type": {
+                    "description": "Telgrams \u5c07\u6703\u6839\u64da\u7d66\u5b9a\u7684 DPT \u9032\u884c\u7de8\u78bc\u3002'binary' \u8207\u6240\u6709 KNX \u611f\u6e2c\u5668\u985e\u578b\u70ba\u6709\u6548\u6578\u503c (\u8acb\u53c3\u95b1 {sensor_value_types_url})\u3002",
+                    "name": "\u6578\u503c\u985e\u578b"
+                }
+            },
+            "name": "\u95dc\u806f\u81f3 KNX \u532f\u6d41\u6392"
+        },
+        "read": {
+            "description": "\u50b3\u9001 GroupValueRead \u8acb\u6c42\u81f3 KNX \u532f\u6d41\u6392\u3002\u53ef\u4ee5\u7531 `knx_event` \u4f7f\u7528\u56de\u61c9\u3001\u4e26\u5c07\u5728 KNX \u5be6\u9ad4\u4e2d\u9032\u884c\u8655\u7406\u3002\u7576\u8acb\u6c42\u56de\u61c9\u8cc7\u6599\u6642\uff0c\u7b49\u5f85\u55ae\u4e00\u7fa4\u7d44\u4f4d\u5740\u7684\u56de\u61c9\u4e26\u50b3\u56de\u8a72\u56de\u61c9\u3002",
+            "fields": {
+                "address": {
+                    "description": "\u50b3\u9001\u8b80\u53d6\u8acb\u6c42\u7684\u7fa4\u7d44\u4f4d\u5740\u3002\u5217\u8868\u5c07\u6703\u8b80\u53d6\u591a\u500b\u7fa4\u7d44\u4f4d\u5740\u3002",
+                    "name": "\u7fa4\u7d44\u4f4d\u5740"
+                }
+            },
+            "name": "\u7531 KNX \u532f\u6d41\u6392\u8b80\u53d6"
+        },
+        "reload": {
+            "description": "\u91cd\u65b0\u8f09\u5165 KNX \u6574\u5408\u3002",
+            "name": "\u91cd\u65b0\u8f09\u5165"
+        },
+        "send": {
+            "description": "\u76f4\u63a5\u5c07\u4efb\u610f\u8cc7\u6599\u50b3\u9001\u5230 KNX \u532f\u6d41\u6392\u3002",
+            "fields": {
+                "address": {
+                    "description": "\u5beb\u5165\u7684\u7fa4\u7d44\u4f4d\u5740\u3002\u5217\u8868\u5c07\u6703\u4f9d\u5e8f\u50b3\u9001\u5230\u591a\u500b\u7fa4\u7d44\u4f4d\u5740\u3002",
+                    "name": "\u7fa4\u7d44\u4f4d\u5740"
+                },
+                "payload": {
+                    "description": "\u50b3\u9001\u81f3\u532f\u6d41\u6392\u7684\u5167\u5bb9\u3002\u6574\u6578\u88ab\u8996\u70ba DPT 1/2/3 \u5167\u5bb9\uff0c\u91dd\u5c0d DPT > 6 \u4f4d\u5143\u50b3\u9001\u5217\u8868\u3002\u6bcf\u4e00\u500b\u6578\u503c\u4ee3\u8868 1 \u500b\u516b\u4f4d\u5143\u7d44\uff080-255\uff09\u3002\u7528 0 \u5230 DPT \u4f4d\u5143\u7d44\u9577\u5ea6\u586b\u5145\u3002",
+                    "name": "\u5167\u5bb9"
+                },
+                "response": {
+                    "description": "Telegram \u662f\u5426\u4ee5 `GroupValueResponse` \u50b3\u9001\u3001\u800c\u4e0d\u662f `GroupValueWrite`\u3002",
+                    "name": "\u50b3\u9001\u70ba\u56de\u61c9"
+                },
+                "type": {
+                    "description": "\u5047\u5982\u8a2d\u5b9a\u3001\u5167\u5bb9\u5c07\u4e0d\u6703\u4ee5\u539f\u59cb\u4f4d\u5143\u7d44\u50b3\u9001\u3001\u800c\u662f\u7de8\u78bc\u70ba\u7d66\u5b9a DPT\u3002KNX \u611f\u6e2c\u5668\u985e\u578b\u70ba\u6709\u6548\u6578\u503c (\u8acb\u53c3\u95b1 {sensor_value_types_url})\u3002",
+                    "name": "\u6578\u503c\u985e\u578b"
+                }
+            },
+            "name": "\u50b3\u9001\u81f3 KNX \u532f\u6d41\u6392"
+        }
+    },
+    "triggers": {
+        "telegram": {
+            "description": "\u7576\u5f9e\u532f\u6d41\u6392\u63a5\u6536\u6216\u50b3\u9001 KNX Telegram \u6642\u89f8\u767c\u3002",
+            "fields": {
+                "destination": {
+                    "description": "\u89f8\u767c\u5c07\u76e3\u807d\u767c\u51fa\u6216\u63a5\u6536\u5230\u9019\u4e9b\u7fa4\u7d44\u5730\u5740\u7684 Telegram\u3002\u5982\u679c\u672a\u9078\u64c7\u5730\u5740\uff0c\u5247\u89f8\u767c\u5c07\u5c0d\u6bcf\u500b\u7fa4\u7d44\u5730\u5740\u9032\u884c\u89f8\u767c\u3002",
+                    "name": "\u7fa4\u7d44\u4f4d\u5740"
+                },
+                "group_value_read": {
+                    "description": "\u76e3\u807d GroupValueRead Telegram \u8a0a\u606f\uff0c\u6703\u8acb\u6c42\u7fa4\u7d44\u5730\u5740\u76ee\u524d\u7684\u6578\u503c\u3002",
+                    "name": "GroupValueRead"
+                },
+                "group_value_response": {
+                    "description": "\u76e3\u807d GroupValueResponse Telegram \u8a0a\u606f\uff0c\u6703\u56de\u61c9 GroupValueRead \u8acb\u6c42\u3002",
+                    "name": "GroupValueResponse"
+                },
+                "group_value_write": {
+                    "description": "\u76e3\u807d GroupValueWrite Telegram \u8a0a\u606f\uff0c\u6703\u5c07\u65b0\u6578\u503c\u5beb\u5165\u7fa4\u7d44\u4f4d\u5740\u3002",
+                    "name": "GroupValueWrite"
+                },
+                "incoming": {
+                    "description": "\u76e3\u807d\u5f9e KNX \u532f\u6d41\u6392\u63a5\u6536\u7684 Telegram \u8a0a\u606f\u3002",
+                    "name": "\u63a5\u6536"
+                },
+                "outgoing": {
+                    "description": "\u76e3\u807d Home Assistant \u767c\u51fa\u81f3 KNX \u532f\u6d41\u6392\u7684 Telegram \u8a0a\u606f\u3002",
+                    "name": "\u767c\u51fa"
+                },
+                "type": {
+                    "description": "\u7528\u65bc\u89e3\u78bc Telegram \u8ca0\u8f09\u7684 KNX \u8cc7\u6599\u9ede\u985e\u578b\uff0c\u4f8b\u5982 \"9.001\" \u6216 \"temperature\"\u3002\u82e5\u7701\u7565\uff0c\u5247\u5728\u53ef\u7528\u6642\u4f7f\u7528 ETS \u5c08\u6848\u4e2d\u7684\u8cc7\u6599\u9ede\u985e\u578b\u3002",
+                    "name": "\u8cc7\u6599\u9ede\u985e\u578b"
+                }
+            },
+            "name": "\u5df2\u63a5\u6536\u6216\u50b3\u9001 KNX Telegram"
+        }
+    }
+}

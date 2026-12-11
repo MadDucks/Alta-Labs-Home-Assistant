@@ -1,0 +1,339 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Zariadenie u\u017e je nakonfigurovan\u00e9",
+            "already_in_progress": "Toto sa u\u017e konfiguruje. Pred op\u00e4tovn\u00fdm spusten\u00edm dokon\u010dite existuj\u00facu konfigur\u00e1ciu.",
+            "cannot_connect": "Nepodarilo sa pripoji\u0165",
+            "no_devices_found": "V sieti sa nena\u0161li \u017eiadne zariadenia",
+            "wrong_device": "Zariadenie na tejto adrese nie je to, pre ktor\u00e9 bol tento z\u00e1znam vytvoren\u00fd."
+        },
+        "error": {
+            "cannot_connect": "Nepodarilo sa pripoji\u0165",
+            "invalid_serial": "Toto nie je platn\u00e9 s\u00e9riov\u00e9 \u010d\u00edslo LIFX."
+        },
+        "flow_title": "{label} ({group})",
+        "step": {
+            "discovery_confirm": {
+                "description": "Chcete nastavi\u0165 {label} ({group})?"
+            },
+            "pick_device": {
+                "data": {
+                    "device": "Zariadenie"
+                },
+                "data_description": {
+                    "device": "Objaven\u00e9 zariadenie LIFX, ktor\u00e9 sa m\u00e1 prida\u0165."
+                }
+            },
+            "reconfigure": {
+                "data": {
+                    "host": "Hostite\u013e"
+                },
+                "data_description": {
+                    "host": "Nov\u00fd n\u00e1zov hostite\u013ea alebo IP adresa tohto zariadenia LIFX."
+                },
+                "description": "Aktualizujte, kde sa Dom\u00e1ci asistent dostane k tomuto zariadeniu LIFX. S\u00e9riov\u00e9 \u010d\u00edslo sa nemen\u00ed, tak\u017ee mus\u00ed \u00eds\u0165 o to ist\u00e9 zariadenie."
+            },
+            "user": {
+                "data": {
+                    "host": "Hostite\u013e",
+                    "serial": "S\u00e9riov\u00e9 \u010d\u00edslo"
+                },
+                "data_description": {
+                    "host": "N\u00e1zov hostite\u013ea alebo IP adresa v\u00e1\u0161ho zariadenia LIFX.",
+                    "serial": "Dvan\u00e1s\u0165miestne s\u00e9riov\u00e9 \u010d\u00edslo vytla\u010den\u00e9 na va\u0161om zariaden\u00ed LIFX. Samotn\u00e9 sa rozl\u00ed\u0161i vysielan\u00edm do va\u0161ej siete."
+                },
+                "description": "Vypl\u0148te hostite\u013ea, s\u00e9riov\u00e9 \u010d\u00edslo alebo oboje. Ak nech\u00e1te obe polia pr\u00e1zdne, na vyh\u013eadanie zariaden\u00ed sa pou\u017eije vyh\u013ead\u00e1vanie."
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "clean_cycle": {
+                "name": "\u010cistiaci cyklus"
+            }
+        },
+        "select": {
+            "infrared_brightness": {
+                "name": "Infra\u010derven\u00fd jas"
+            },
+            "theme": {
+                "name": "T\u00e9ma"
+            }
+        },
+        "sensor": {
+            "rssi": {
+                "name": "RSSI"
+            }
+        }
+    },
+    "exceptions": {
+        "cannot_connect": {
+            "message": "Nepodarilo sa pripoji\u0165 k zariadeniu LIFX na {host}"
+        },
+        "cannot_read_state": {
+            "message": "Aktu\u00e1lny stav zariadenia LIFX sa nepodarilo pre\u010d\u00edta\u0165, tak\u017ee po\u017eadovan\u00e1 zmena sa do\u0148 nezap\u00edsala."
+        },
+        "device_error": {
+            "message": "Chyba pri komunik\u00e1cii so zariaden\u00edm LIFX: {error}"
+        },
+        "invalid_color": {
+            "message": "Zadan\u00e1 farba nie je platn\u00e1: {error}"
+        },
+        "invalid_serial": {
+            "message": "Zariadenie LIFX identifikovan\u00e9 {unique_id} nemo\u017eno migrova\u0165, preto\u017ee to nie je s\u00e9riov\u00e9 \u010d\u00edslo LIFX. Odstr\u00e1\u0148te polo\u017eku a znova pridajte zariadenie."
+        },
+        "no_hev": {
+            "message": "{entity_id} nem\u00e1 HEV LED di\u00f3dy"
+        },
+        "no_infrared": {
+            "message": "{entity_id} nem\u00e1 infra\u010derven\u00e9 LED di\u00f3dy"
+        },
+        "no_lifx_target": {
+            "message": "Ciele akcie lifx.{service} neobsahuje \u017eiadne svetlo LIFX"
+        },
+        "no_matrix_target": {
+            "message": "Ciele akcie lifx.{service} neobsahuje \u017eiadne maticov\u00e9 svetlo LIFX"
+        },
+        "no_multizone_target": {
+            "message": "Ciele akcie lifx.{service} nezah\u0155\u0148a viac z\u00f3nov\u00e9 svetlo LIFX"
+        },
+        "not_loaded": {
+            "message": "LIFX nie je na\u010d\u00edtan\u00fd, preto nie je mo\u017en\u00e9 t\u00fato akciu vykona\u0165."
+        },
+        "update_failed": {
+            "message": "Chyba pri na\u010d\u00edtan\u00ed stavu zariadenia LIFX: {error}"
+        }
+    },
+    "services": {
+        "effect_colorloop": {
+            "description": "Sp\u00fa\u0161\u0165a efekt s opakuj\u00facimi sa farbami.",
+            "fields": {
+                "brightness": {
+                    "description": "\u010c\u00edslo ud\u00e1vaj\u00face jas farebnej slu\u010dky, kde 1 je minim\u00e1lny jas a 255 je maxim\u00e1lny jas podporovan\u00fd svetlom.",
+                    "name": "Hodnota jasu"
+                },
+                "brightness_pct": {
+                    "description": "Percentu\u00e1lny \u00fadaj o jase farebnej slu\u010dky, kde 1 je minim\u00e1lny jas a 100 je maxim\u00e1lny jas podporovan\u00fd svetlom.",
+                    "name": "Jas"
+                },
+                "change": {
+                    "description": "Pohyb odtie\u0148a za peri\u00f3du v stup\u0148och na farebnom koliesku.",
+                    "name": "Zmena"
+                },
+                "period": {
+                    "description": "Trvanie medzi zmenami farby.",
+                    "name": "Obdobie"
+                },
+                "power_on": {
+                    "description": "Vypnut\u00e9 svetl\u00e1 sa po\u010das efektu do\u010dasne zapn\u00fa.",
+                    "name": "Zapnutie nap\u00e1jania"
+                },
+                "saturation_max": {
+                    "description": "Percento ud\u00e1vaj\u00face maxim\u00e1lnu s\u00fdtos\u0165 farieb v slu\u010dke.",
+                    "name": "Maxim\u00e1lna s\u00fdtos\u0165"
+                },
+                "saturation_min": {
+                    "description": "Percento ud\u00e1vaj\u00face minim\u00e1lnu s\u00fdtos\u0165 farieb v slu\u010dke.",
+                    "name": "Minim\u00e1lna s\u00fdtos\u0165"
+                },
+                "spread": {
+                    "description": "Maxim\u00e1lny rozdiel odtie\u0148ov medzi z\u00fa\u010dastnen\u00fdmi svetlami v stup\u0148och na farebnom kruhu.",
+                    "name": "Roz\u0161\u00edrenie"
+                },
+                "transition": {
+                    "description": "Trvanie prechodu medzi farbami.",
+                    "name": "Prechod"
+                }
+            },
+            "name": "Efekt farebnej slu\u010dky"
+        },
+        "effect_flame": {
+            "description": "Spust\u00ed efekt plame\u0148a zalo\u017een\u00fd na firmv\u00e9ri na dla\u017edici LIFX alebo svie\u010dke.",
+            "fields": {
+                "power_on": {
+                    "description": "Pred spusten\u00edm efektu sa zapn\u00fa vypnut\u00e9 svetl\u00e1.",
+                    "name": "Zapnutie nap\u00e1jania"
+                },
+                "speed": {
+                    "description": "Ako r\u00fdchlo sa bud\u00fa plamene pohybova\u0165.",
+                    "name": "R\u00fdchlos\u0165"
+                }
+            },
+            "name": "Efekt plame\u0148a"
+        },
+        "effect_morph": {
+            "description": "Spust\u00ed efekt Morph zalo\u017een\u00fd na firmv\u00e9ri na dla\u017ediciach alebo svie\u010dkach LIFX.",
+            "fields": {
+                "palette": {
+                    "description": "Zoznam najmenej 2 a najviac 16 farieb ako hodnoty odtie\u0148a (0-360), s\u00fdtosti (0-100), jasu (0-100) a kelvinov (1500-9000), ktor\u00e9 sa maj\u00fa pou\u017ei\u0165 pre tento efekt. Je nadraden\u00fd atrib\u00fatu 'T\u00e9ma'.",
+                    "name": "Paleta"
+                },
+                "power_on": {
+                    "description": "Pred spusten\u00edm efektu sa zapn\u00fa vypnut\u00e9 svetl\u00e1.",
+                    "name": "Zapnutie nap\u00e1jania"
+                },
+                "speed": {
+                    "description": "Ako r\u00fdchlo sa bud\u00fa farby pohybova\u0165.",
+                    "name": "R\u00fdchlos\u0165"
+                },
+                "theme": {
+                    "description": "Preddefinovan\u00fd farebn\u00fd mot\u00edv, ktor\u00fd sa m\u00e1 pou\u017ei\u0165 pre efekt. Prepisuje sa atrib\u00fatom 'Palette'.",
+                    "name": "T\u00e9ma"
+                }
+            },
+            "name": "Morfingov\u00fd efekt"
+        },
+        "effect_move": {
+            "description": "Spust\u00ed efekt pohybu zalo\u017een\u00fd na firmv\u00e9ri na LIFX Z, Lightstrip alebo Beam.",
+            "fields": {
+                "direction": {
+                    "description": "Smer, ktor\u00fdm sa bude efekt pohybova\u0165 po zariaden\u00ed.",
+                    "name": "Smer"
+                },
+                "power_on": {
+                    "description": "Pred spusten\u00edm efektu sa zapn\u00fa vypnut\u00e9 svetl\u00e1.",
+                    "name": "Zapnutie nap\u00e1jania"
+                },
+                "speed": {
+                    "description": "Ako dlho v sekund\u00e1ch sa efekt pohybuje po celej d\u013a\u017eke svetla.",
+                    "name": "R\u00fdchlos\u0165"
+                },
+                "theme": {
+                    "description": "(Nepovinn\u00e9) pred spusten\u00edm efektu nastavte na zariadenie jednu z preddefinovan\u00fdch t\u00e9m.",
+                    "name": "T\u00e9ma"
+                }
+            },
+            "name": "Efekt pohybu"
+        },
+        "effect_pulse": {
+            "description": "Spust\u00ed efekt blesku zmenou farby a sp\u00e4\u0165.",
+            "fields": {
+                "brightness": {
+                    "description": "\u010c\u00edslo ud\u00e1vaj\u00face jas do\u010dasnej farby, kde 1 je minim\u00e1lny jas a 255 je maxim\u00e1lny jas podporovan\u00fd svetlom.",
+                    "name": "Hodnota jasu"
+                },
+                "brightness_pct": {
+                    "description": "Percentu\u00e1lny \u00fadaj o jase do\u010dasnej farby, kde 1 je minim\u00e1lny jas a 100 je maxim\u00e1lny jas podporovan\u00fd svetlom.",
+                    "name": "Jas"
+                },
+                "color_name": {
+                    "description": "N\u00e1zov farby \u010ditate\u013en\u00fd \u010dlovekom.",
+                    "name": "N\u00e1zov farby"
+                },
+                "cycles": {
+                    "description": "Po\u010det, ko\u013ekokr\u00e1t by sa mal efekt spusti\u0165.",
+                    "name": "Cykly"
+                },
+                "mode": {
+                    "description": "Rozhoduje o sp\u00f4sobe zmeny farieb.",
+                    "name": "Re\u017eim"
+                },
+                "period": {
+                    "description": "Trvanie \u00fa\u010dinku.",
+                    "name": "Obdobie"
+                },
+                "power_on": {
+                    "description": "Vypnut\u00e9 svetl\u00e1 sa po\u010das efektu do\u010dasne zapn\u00fa.",
+                    "name": "Zapnutie nap\u00e1jania"
+                },
+                "rgb_color": {
+                    "description": "Do\u010dasn\u00e1 farba vo form\u00e1te RGB.",
+                    "name": "RGB farba"
+                }
+            },
+            "name": "Pulzn\u00fd efekt"
+        },
+        "effect_sky": {
+            "description": "Spust\u00ed efekt zalo\u017een\u00fd na firmv\u00e9ri stropn\u00fdch svietidiel LIFX, ktor\u00fd animuje sc\u00e9nu oblohy v zariaden\u00ed.",
+            "fields": {
+                "cloud_saturation_max": {
+                    "description": "Maxim\u00e1lne nas\u00fdtenie mrakmi pre typ oblohy Oblaky.",
+                    "name": "Maxim\u00e1lna s\u00fdtos\u0165 obla\u010dnosti"
+                },
+                "cloud_saturation_min": {
+                    "description": "Minim\u00e1lna s\u00fdtos\u0165 oblakov pre typ oblohy Clouds.",
+                    "name": "Minim\u00e1lna s\u00fdtos\u0165 obla\u010dnosti"
+                },
+                "palette": {
+                    "description": "Zoznam 1 a\u017e 6 farieb ako hodnoty odtie\u0148a (0-360), s\u00fdtosti (0-100), jasu (0-100) a kelvinov (1500-9000), ktor\u00e9 sa maj\u00fa pou\u017ei\u0165 pre tento efekt.",
+                    "name": "Paleta"
+                },
+                "power_on": {
+                    "description": "Pred spusten\u00edm efektu sa zapn\u00fa vypnut\u00e9 svetl\u00e1.",
+                    "name": "Zapnutie nap\u00e1jania"
+                },
+                "sky_type": {
+                    "description": "\u0160t\u00fdl oblohy, ktor\u00fd bude animovan\u00fd efektom.",
+                    "name": "Typ oblohy"
+                },
+                "speed": {
+                    "description": "Ako dlho bude trva\u0165 dokon\u010denie typov oblohy V\u00fdchod a Z\u00e1pad slnka. Pre typ oblohy Oblaky je to r\u00fdchlos\u0165 oblakov v zariaden\u00ed. 0 prehr\u00e1 efekt raz po\u010das trvania, ktor\u00e9 je potom potrebn\u00e9 nastavi\u0165.",
+                    "name": "R\u00fdchlos\u0165"
+                }
+            },
+            "name": "Efekt oblohy"
+        },
+        "effect_stop": {
+            "description": "Zastav\u00ed prebiehaj\u00faci efekt.",
+            "name": "Zastavi\u0165 efekt"
+        },
+        "paint_theme": {
+            "description": "Na jedno alebo viacero svetiel LIFX nama\u013euje bu\u010f poskytnut\u00fd mot\u00edv, alebo vlastn\u00fa paletu.",
+            "fields": {
+                "palette": {
+                    "description": "Zoznam najmenej 2 a najviac 16 farieb ako hodnoty odtie\u0148a (0-360), s\u00fdtosti (0-100), jasu (0-100) a kelvinov (1500-9000) na ma\u013eovanie cez cie\u013eov\u00e9 svetl\u00e1. Nahr\u00e1dza atrib\u00fat 'T\u00e9ma'.",
+                    "name": "Paleta"
+                },
+                "power_on": {
+                    "description": "Vypnut\u00e9 svetl\u00e1 sa zapn\u00fa pred ma\u013eovan\u00edm t\u00e9my.",
+                    "name": "Zapnutie nap\u00e1jania"
+                },
+                "theme": {
+                    "description": "Preddefinovan\u00e1 farebn\u00e1 t\u00e9ma na ma\u013eovanie. Nadraden\u00e1 atrib\u00fatom 'Palette'.",
+                    "name": "T\u00e9ma"
+                },
+                "transition": {
+                    "description": "Trvanie ma\u013eovania t\u00e9my v sekund\u00e1ch.",
+                    "name": "Prechod"
+                }
+            },
+            "name": "Mot\u00edv ma\u013eovania"
+        },
+        "set_hev_cycle_state": {
+            "description": "Ovl\u00e1da LED di\u00f3dy HEV na \u017eiarovke LIFX Clean.",
+            "fields": {
+                "duration": {
+                    "description": "Ako dlho bud\u00fa svieti\u0165 LED di\u00f3dy HEV. Ak nie je zadan\u00e1, pou\u017eije sa nakonfigurovan\u00e1 predvolen\u00e1 doba trvania.",
+                    "name": "Trvanie"
+                },
+                "power": {
+                    "description": "Spustenie alebo zastavenie cyklu \u010cistenie.",
+                    "name": "Povoli\u0165"
+                }
+            },
+            "name": "Nastavenie stavu cyklu HEV"
+        },
+        "set_state": {
+            "description": "Nastav\u00ed farbu/jas a pr\u00edpadne zapne/vypne svetlo.",
+            "fields": {
+                "infrared": {
+                    "description": "Automatick\u00e1 infra\u010derven\u00e1 \u00farove\u0148 pri n\u00edzkom jase svetla.",
+                    "name": "Infra\u010derven\u00e9"
+                },
+                "power": {
+                    "description": "Zapnite alebo vypnite svetlo. Vynechajte, aby sila zostala tak\u00e1, ak\u00e1 je.",
+                    "name": "V\u00fdkon"
+                },
+                "transition": {
+                    "description": "\u010cas potrebn\u00fd na dosiahnutie kone\u010dn\u00e9ho stavu.",
+                    "name": "Prechod"
+                },
+                "zones": {
+                    "description": "Zoznam \u010d\u00edsel z\u00f3n, ktor\u00e9 sa maj\u00fa ovplyvni\u0165 (8 na LIFX Z, za\u010d\u00edna od 0).",
+                    "name": "Z\u00f3ny"
+                }
+            },
+            "name": "Nastavi\u0165 stav"
+        }
+    }
+}

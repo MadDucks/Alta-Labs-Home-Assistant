@@ -1,0 +1,2738 @@
+{
+    "config": {
+        "abort": {
+            "cannot_form_network": "N\u00e3o foi poss\u00edvel formar uma nova rede Zigbee.\n\nErro: {error}",
+            "cannot_resolve_path": "N\u00e3o foi poss\u00edvel resolver o caminho do dispositivo: {path}",
+            "cannot_restore_backup": "O adaptador para o qual est\u00e1 a efetuar o restauro n\u00e3o suporta de forma apropriada o restauro de c\u00f3pias de seguran\u00e7a.\n\nAtualize o firmware. Erro: {error}",
+            "cannot_restore_backup_no_ieee_confirm": "O adaptador que est\u00e1 a restaurar tem um firmware desatualizado e n\u00e3o pode escrever o endere\u00e7o IEEE do adaptador v\u00e1rias vezes. Atualize o firmware ou confirme a substitui\u00e7\u00e3o permanente no passo anterior.",
+            "invalid_zeroconf_data": "O coordenador tem informa\u00e7\u00f5es de servi\u00e7o Zeroconf inv\u00e1lidas e n\u00e3o pode ser identificado pelo ZHA",
+            "not_zha_device": "Este dispositivo n\u00e3o \u00e9 um dispositivo ZHA",
+            "reconfigure_successful": "O ZHA migrou com \u00eaxito do adaptador antigo para o novo. D\u00ea \u00e0 sua rede Zigbee alguns minutos para estabilizar. Se j\u00e1 n\u00e3o precisar do adaptador antigo, pode deslig\u00e1-lo.",
+            "usb_probe_failed": "Falha ao sondar o dispositivo USB",
+            "wrong_firmware_installed": "O seu dispositivo est\u00e1 a executar o firmware errado e n\u00e3o pode ser utilizado com o ZHA at\u00e9 que o firmware correto seja instalado. [Foi criada uma repara\u00e7\u00e3o]({repair_url}) com mais informa\u00e7\u00f5es e instru\u00e7\u00f5es sobre como resolver o problema."
+        },
+        "error": {
+            "cannot_connect": "N\u00e3o \u00e9 poss\u00edvel conectar-se ao dispositivo ZHA.",
+            "invalid_backup_json": "JSON de backup inv\u00e1lido"
+        },
+        "flow_title": "{name}",
+        "progress": {
+            "form_new_network": "A formar uma nova rede Zigbee. Como parte deste processo, procuramos um canal de rede livre, o que pode demorar um minuto.",
+            "maybe_reset_old_radio": "Repor o adaptador antigo. Foi feita uma c\u00f3pia de seguran\u00e7a do adaptador antigo e este est\u00e1 a ser reposto com a configura\u00e7\u00e3o de f\u00e1brica.",
+            "restore_backup": "Restaurar as defini\u00e7\u00f5es de rede para o novo adaptador.\n\nIsto ir\u00e1 demorar cerca de um minuto."
+        },
+        "step": {
+            "choose_automatic_backup": {
+                "data": {
+                    "choose_automatic_backup": "Escolha um backup autom\u00e1tico"
+                },
+                "description": "Restaure as suas configura\u00e7\u00f5es de rede a partir de um backup autom\u00e1tico",
+                "title": "Restaurar backup autom\u00e1tico"
+            },
+            "choose_formation_strategy": {
+                "description": "Escolha as configura\u00e7\u00f5es de rede para o seu adaptador.",
+                "menu_option_descriptions": {
+                    "choose_automatic_backup": "Isto permite-lhe alterar as defini\u00e7\u00f5es de rede do seu adaptador para um estado anterior, caso as tenha alterado.",
+                    "form_initial_network": "Isto ir\u00e1 criar uma nova rede Zigbee.",
+                    "form_new_network": "Isto ir\u00e1 criar uma nova rede Zigbee.",
+                    "reuse_settings": "Isto permitir\u00e1 ao ZHA importar as defini\u00e7\u00f5es de uma pen que tenha sido utilizada com outro software, migrando automaticamente parte da rede.",
+                    "upload_manual_backup": "Isto permitir-lhe-\u00e1 carregar um ficheiro JSON de c\u00f3pia de seguran\u00e7a a partir do ZHA ou do ficheiro `coordinator_backup.json` do Zigbee2MQTT."
+                },
+                "menu_options": {
+                    "choose_automatic_backup": "Restaurar um backup autom\u00e1tico",
+                    "form_initial_network": "Criar uma rede",
+                    "form_new_network": "Apague as configura\u00e7\u00f5es de rede e crie uma nova rede",
+                    "reuse_settings": "Manter as configura\u00e7\u00f5es de rede de adaptador",
+                    "upload_manual_backup": "Fazer upload de um backup manual"
+                },
+                "title": "Forma\u00e7\u00e3o de rede"
+            },
+            "choose_migration_strategy": {
+                "description": "Escolha como pretende migrar a c\u00f3pia de seguran\u00e7a da sua rede Zigbee do adaptador antigo para um novo.",
+                "menu_option_descriptions": {
+                    "migration_strategy_advanced": "Isto permitir-lhe-\u00e1 restaurar uma c\u00f3pia de seguran\u00e7a de rede espec\u00edfica ou carregar a sua pr\u00f3pria c\u00f3pia de seguran\u00e7a.",
+                    "migration_strategy_recommended": "Esta \u00e9 a op\u00e7\u00e3o mais r\u00e1pida para migrar para um novo adaptador."
+                },
+                "menu_options": {
+                    "migration_strategy_advanced": "Migrar manualmente",
+                    "migration_strategy_recommended": "Migrar automaticamente (recomendado)"
+                },
+                "title": "Migrar para um novo adaptador"
+            },
+            "choose_serial_port": {
+                "data": {
+                    "path": "Caminho do dispositivo de s\u00e9rie"
+                },
+                "description": "Selecione a porta serial para o seu adaptador Zigbee",
+                "title": "Selecionar uma porta de s\u00e9rie"
+            },
+            "choose_setup_strategy": {
+                "description": "Escolha como pretende configurar o Zigbee. Recomenda-se a configura\u00e7\u00e3o autom\u00e1tica, a menos que esteja a restaurar a rede a partir de uma c\u00f3pia de seguran\u00e7a ou a configurar um adaptador com defini\u00e7\u00f5es n\u00e3o normalizadas.",
+                "menu_option_descriptions": {
+                    "setup_strategy_advanced": "Isto permitir-lhe-\u00e1 restaurar a partir de uma c\u00f3pia de seguran\u00e7a.",
+                    "setup_strategy_recommended": "Esta \u00e9 a op\u00e7\u00e3o mais r\u00e1pida para criar uma nova rede e come\u00e7ar a trabalhar."
+                },
+                "menu_options": {
+                    "setup_strategy_advanced": "Configurar manualmente",
+                    "setup_strategy_recommended": "Configurar automaticamente (recomendado)"
+                },
+                "title": "Configurar o Zigbee"
+            },
+            "confirm": {
+                "description": "Deseja configurar {name}?"
+            },
+            "confirm_ezsp_ieee_overwrite": {
+                "data": {
+                    "overwrite_coordinator_ieee": "Substituir permanentemente o endere\u00e7o IEEE do adaptador"
+                },
+                "description": "A sua c\u00f3pia de seguran\u00e7a tem um endere\u00e7o IEEE diferente do seu adaptador. Para que a sua rede funcione corretamente, o endere\u00e7o IEEE do seu adaptador tamb\u00e9m deve ser alterado.\n\nEsta \u00e9 uma opera\u00e7\u00e3o permanente.",
+                "title": "Substituir o endere\u00e7o IEEE do adaptador"
+            },
+            "form_new_network": {
+                "title": "Forma\u00e7\u00e3o de uma nova rede"
+            },
+            "manual_pick_radio_type": {
+                "data": {
+                    "radio_type": "Tipo de adaptador"
+                },
+                "description": "Escolha o seu tipo de adaptador Zigbee",
+                "title": "Selecionar um tipo de adaptador"
+            },
+            "manual_port_config": {
+                "data": {
+                    "baudrate": "Velocidade da porta de s\u00e9rie",
+                    "flow_control": "Controlo de fluxo de dados",
+                    "path": "Caminho do dispositivo serial"
+                },
+                "data_description": {
+                    "baudrate": "Taxa de transmiss\u00e3o a utilizar na comunica\u00e7\u00e3o com a porta s\u00e9rie, normalmente 115200 ou 460800",
+                    "flow_control": "Verifique a documenta\u00e7\u00e3o do seu adaptador para a op\u00e7\u00e3o correta, normalmente `Nenhum` ou `Hardware`",
+                    "path": "Caminho para a porta s\u00e9rie ou endere\u00e7o TCP `socket://`"
+                },
+                "description": "O ZHA n\u00e3o conseguiu detetar automaticamente as configura\u00e7\u00f5es da porta de s\u00e9rie para o seu adaptador.\n\nSe est\u00e1 a usar um firmware com configura\u00e7\u00f5es n\u00e3o normalizadas, insira as configura\u00e7\u00f5es da porta de s\u00e9rie",
+                "title": "Defini\u00e7\u00f5es da porta de s\u00e9rie"
+            },
+            "maybe_reset_old_radio": {
+                "title": "Repor o adaptador antigo"
+            },
+            "plug_in_new_radio": {
+                "description": "O seu novo adaptador em `{device_path}` n\u00e3o foi encontrado.\nPor favor, ligue-o e selecione **Enviar** para continuar.",
+                "title": "Novo adaptador n\u00e3o encontrado"
+            },
+            "plug_in_old_radio": {
+                "description": "O seu antigo adaptador em `{device_path}` n\u00e3o foi encontrado. Pode tentar novamente depois de o voltar a ligar, ou saltar a reposi\u00e7\u00e3o do adaptador antigo.\n\n**Aviso:** Se saltar a reposi\u00e7\u00e3o do adaptador antigo, certifique-se de que este permanece permanentemente desligado. Voltar a lig\u00e1-lo mais tarde causar\u00e1 problemas de rede.",
+                "menu_option_descriptions": {
+                    "retry_old_radio": "Tente ligar novamente ao adaptador antigo para o repor como parte da migra\u00e7\u00e3o.",
+                    "skip_reset_old_radio": "Ignore a reposi\u00e7\u00e3o do adaptador antigo e continue com a migra\u00e7\u00e3o."
+                },
+                "menu_options": {
+                    "retry_old_radio": "Tentar novamente",
+                    "skip_reset_old_radio": "Ignorar reposi\u00e7\u00e3o"
+                },
+                "title": "Adaptador antigo n\u00e3o encontrado"
+            },
+            "restore_backup": {
+                "title": "Restaurar a rede para o novo adaptador"
+            },
+            "upload_manual_backup": {
+                "data": {
+                    "uploaded_backup_file": "Carregar um ficheiro"
+                },
+                "description": "Restaurar as defini\u00e7\u00f5es de rede a partir de um ficheiro JSON de backup carregado. Pode transferir um ficheiro de uma instala\u00e7\u00e3o ZHA diferente a partir de **Configura\u00e7\u00f5es de rede** ou utilizar um ficheiro Zigbee2MQTT `coordinator_backup.json`.",
+                "title": "Fazer upload de um backup manual"
+            },
+            "verify_radio": {
+                "description": "O adaptador que est\u00e1 a utilizar ({name}) n\u00e3o \u00e9 recomendado e o suporte para o mesmo pode ser removido no futuro. Consulte a documenta\u00e7\u00e3o da integra\u00e7\u00e3o do Zigbee Home Automation para obter [uma lista de adaptadores recomendados] ({docs_recommended_adapters_url}).",
+                "title": "Adaptador n\u00e3o recomendado"
+            }
+        }
+    },
+    "config_panel": {
+        "zha_alarm_options": {
+            "alarm_arm_requires_code": "C\u00f3digo necess\u00e1rio para a\u00e7\u00f5es de armar",
+            "alarm_failed_tries": "O n\u00famero de entradas de c\u00f3digo falhadas consecutivas para disparar um alarme",
+            "alarm_master_code": "C\u00f3digo mestre do(s) painel(is) de controlo do alarme",
+            "title": "Op\u00e7\u00f5es do painel de controlo de alarmes"
+        },
+        "zha_options": {
+            "consider_unavailable_battery": "Considerar os dispositivos alimentados por bateria indispon\u00edveis ap\u00f3s (segundos)",
+            "consider_unavailable_mains": "Considerar os dispositivos alimentados pela rede el\u00e9trica indispon\u00edveis ap\u00f3s (segundos)",
+            "default_light_transition": "Tempo de transi\u00e7\u00e3o de luz predefinido (segundos)",
+            "enable_identify_on_join": "Ative o efeito de identifica\u00e7\u00e3o quando os dispositivos se juntarem \u00e0 rede.",
+            "enable_mains_startup_polling": "Atualizar estado para dispositivos alimentados pela rede el\u00e9trica na inicializa\u00e7\u00e3o",
+            "enhanced_light_transition": "Ative a transi\u00e7\u00e3o aprimorada de cor/temperatura da luz a partir de um estado desligado.",
+            "group_members_assume_state": "Os membros do grupo assumem o estado de grupo",
+            "light_transitioning_flag": "Ativar a barra deslizante de brilho melhorado durante a transi\u00e7\u00e3o de luz",
+            "title": "Op\u00e7\u00f5es globais"
+        }
+    },
+    "device_automation": {
+        "action_type": {
+            "issue_all_led_effect": "Enviar efeito para todos os LEDs",
+            "issue_individual_led_effect": "Enviar efeito para LED individual",
+            "squawk": "Squawk",
+            "warn": "Avisar"
+        },
+        "extra_fields": {
+            "color": "Paleta de cores",
+            "duration": "Dura\u00e7\u00e3o em segundos",
+            "effect_type": "Tipo de efeito",
+            "led_number": "N\u00famero do LED",
+            "level": "Brilho (%)"
+        },
+        "trigger_subtype": {
+            "both_buttons": "Ambos os bot\u00f5es",
+            "button": "Bot\u00e3o",
+            "button_1": "Primeiro bot\u00e3o",
+            "button_2": "Segundo bot\u00e3o",
+            "button_3": "Terceiro bot\u00e3o",
+            "button_4": "Quarto bot\u00e3o",
+            "button_5": "Quinto bot\u00e3o",
+            "button_6": "Sexto bot\u00e3o",
+            "button_7": "S\u00e9timo bot\u00e3o",
+            "button_8": "Oitavo bot\u00e3o",
+            "close": "Fechar",
+            "dim_down": "Escurecer",
+            "dim_up": "Clarear",
+            "face_1": "Com a face 1 ativada",
+            "face_2": "Com a face 2 ativada",
+            "face_3": "Com a face 3 ativada",
+            "face_4": "Com a face 4 ativada",
+            "face_5": "Com a face 5 ativada",
+            "face_6": "Com a face 6 ativada",
+            "face_any": "Com qualquer face/face especificada(s) ativada(s)",
+            "left": "Esquerda",
+            "open": "Abrir",
+            "right": "Direita",
+            "rotary_knob": "Bot\u00e3o rotativo",
+            "turn_off": "Desligar",
+            "turn_on": "Ligar"
+        },
+        "trigger_type": {
+            "device_dropped": "Dispositivo caiu",
+            "device_flipped": "Dispositivo invertido \"{subtype}\"",
+            "device_knocked": "Dispositivo batido \"{subtype}\"",
+            "device_offline": "Dispositivo offline",
+            "device_rotated": "Dispositivo rodado \"{subtype}\"",
+            "device_shaken": "Dispositivo abanado",
+            "device_slid": "O dispositivo deslizou \"{subtype}\"",
+            "device_tilted": "Dispositivo inclinado",
+            "remote_button_alt_double_press": "\"{subtype}\" clicado duas vezes (modo alternativo)",
+            "remote_button_alt_long_press": "\"{subtype}\" continuamente premido (Modo alternativo)",
+            "remote_button_alt_long_release": "\"{subtype}\" libertado ap\u00f3s press\u00e3o prolongada (Modo alternativo)",
+            "remote_button_alt_quadruple_press": "\"{subtype}\" com tetra clique (Modo alternativo)",
+            "remote_button_alt_quintuple_press": "\"{subtype}\" com penta clique (Modo alternativo)",
+            "remote_button_alt_short_press": "\"{subtype}\" premido (Modo alternativo)",
+            "remote_button_alt_short_release": "\"{subtype}\" libertado (Modo alternativo)",
+            "remote_button_alt_triple_press": "\"{subtype}\" com triplo clique (Modo alternativo)",
+            "remote_button_double_press": "\"{subtype}\" duplo clique",
+            "remote_button_long_press": "\"{subtype}\" premido continuamente",
+            "remote_button_long_release": "\"{subtype}\" libertado ap\u00f3s press\u00e3o longa",
+            "remote_button_quadruple_press": "\"{subtype}\" com clique qu\u00e1druplo",
+            "remote_button_quintuple_press": "\"{subtype}\" com clique qu\u00edntuplo",
+            "remote_button_short_press": "\"{subtype}\" pressionado",
+            "remote_button_short_release": "\"{subtype}\" libertado",
+            "remote_button_triple_press": "\"{subtype}\" com triplo clique",
+            "rotary_knob_continued_rotating": "O bot\u00e3o rotativo continuou a rodar \"{subtype}\"",
+            "rotary_knob_started_rotating": "O bot\u00e3o rotativo come\u00e7ou a rodar \"{subtype}\"",
+            "rotary_knob_stopped_rotating": "\"{subtype}\" parou de rodar"
+        }
+    },
+    "entity": {
+        "alarm_control_panel": {
+            "alarm_control_panel": {
+                "name": "Painel de controlo do alarme"
+            }
+        },
+        "binary_sensor": {
+            "accelerometer": {
+                "name": "Aceler\u00f3metro"
+            },
+            "binary_input": {
+                "name": "Input bin\u00e1rio"
+            },
+            "calibrated": {
+                "name": "Calibrado"
+            },
+            "consumer_connected": {
+                "name": "Consumidor ligado"
+            },
+            "error_or_battery_low": {
+                "name": "Erro ou bateria fraca"
+            },
+            "external_sensor": {
+                "name": "Sensor externo"
+            },
+            "fault_alarm": {
+                "name": "Alarme de avaria"
+            },
+            "flow_switch": {
+                "name": "Interruptor de fluxo"
+            },
+            "frient_in_1": {
+                "name": "IN1"
+            },
+            "frient_in_2": {
+                "name": "IN2"
+            },
+            "frient_in_3": {
+                "name": "IN3"
+            },
+            "frient_in_4": {
+                "name": "IN4"
+            },
+            "frost_lock": {
+                "name": "Bloqueio de congelamento"
+            },
+            "hand_open": {
+                "name": "Aberto \u00e0 m\u00e3o"
+            },
+            "heat_required": {
+                "name": "\u00c9 necess\u00e1rio aquecer"
+            },
+            "ias_zone": {
+                "name": "Zona IAS"
+            },
+            "interconnectable": {
+                "name": "Interconect\u00e1vel"
+            },
+            "led_indicator": {
+                "name": "Indicador LED"
+            },
+            "lifecycle": {
+                "name": "Ciclo de vida"
+            },
+            "linkage_alarm_state": {
+                "name": "Estado do alarme de liga\u00e7\u00e3o"
+            },
+            "mounting_mode_active": {
+                "name": "Modo de montagem ativo"
+            },
+            "muted": {
+                "name": "Silenciado"
+            },
+            "open_window_detection_status": {
+                "name": "Estado da dete\u00e7\u00e3o de janela aberta"
+            },
+            "preheat": {
+                "name": "Pr\u00e9-aquecer"
+            },
+            "preheat_active": {
+                "name": "Pr\u00e9-aquecimento ativo"
+            },
+            "preheat_status": {
+                "name": "Estado de pr\u00e9-aquecimento"
+            },
+            "rain_detected": {
+                "name": "Chuva detetada"
+            },
+            "replace_filter": {
+                "name": "Substituir filtro"
+            },
+            "self_test_state": {
+                "name": "Auto teste"
+            },
+            "silence_alarm": {
+                "name": "Silenciar o alarme"
+            },
+            "test": {
+                "name": "Teste"
+            },
+            "tilt": {
+                "name": "Inclina\u00e7\u00e3o"
+            },
+            "valve_alarm": {
+                "name": "Alarme de v\u00e1lvula"
+            },
+            "valve_state": {
+                "name": "Estado da v\u00e1lvula"
+            },
+            "water_leak": {
+                "name": "Fuga de \u00e1gua"
+            },
+            "water_supply": {
+                "name": "Abastecimento de \u00e1gua"
+            },
+            "window_detection": {
+                "name": "Dete\u00e7\u00e3o de janela aberta"
+            }
+        },
+        "button": {
+            "allow_remote_binding": {
+                "name": "Permitir liga\u00e7\u00e3o remota"
+            },
+            "boost_mode": {
+                "name": "Modo de impulso"
+            },
+            "calibrate_sensor": {
+                "name": "Calibrar o sensor"
+            },
+            "calibrate_tvoc_sensor": {
+                "name": "Calibrar o sensor de TVOC"
+            },
+            "calibrate_valve": {
+                "name": "Calibrar a v\u00e1lvula"
+            },
+            "calibrate_z_axis": {
+                "name": "Calibrar o eixo Z"
+            },
+            "configure_limits": {
+                "name": "Configurar limites de cobertura"
+            },
+            "delete_all_limits": {
+                "name": "Eliminar todos os limites"
+            },
+            "delete_lower_limit": {
+                "name": "Eliminar o limite inferior"
+            },
+            "delete_upper_limit": {
+                "name": "Eliminar o limite superior"
+            },
+            "enter_calibration_mode": {
+                "name": "Entrar no modo de calibra\u00e7\u00e3o"
+            },
+            "exit_calibration_mode": {
+                "name": "Sair do modo de calibra\u00e7\u00e3o"
+            },
+            "feed": {
+                "name": "Alimenta\u00e7\u00e3o"
+            },
+            "frost_lock_reset": {
+                "name": "Reposi\u00e7\u00e3o do bloqueio anti-gelo"
+            },
+            "prepare_manual_calibration": {
+                "name": "Preparar a calibra\u00e7\u00e3o manual"
+            },
+            "remote_test": {
+                "name": "Teste remoto"
+            },
+            "reset_alarm": {
+                "name": "Repor o alarme"
+            },
+            "reset_energy": {
+                "name": "Repor energia"
+            },
+            "reset_frost_lock": {
+                "name": "Reposi\u00e7\u00e3o do bloqueio anti-gelo"
+            },
+            "reset_no_presence_status": {
+                "name": "Reposi\u00e7\u00e3o do estado de presen\u00e7a"
+            },
+            "reset_summation_delivered": {
+                "name": "Resumo de rein\u00edcios entregue"
+            },
+            "reset_summation_delivered_left": {
+                "name": "Repor a soma \u00e0 esquerda fornecida"
+            },
+            "reset_summation_delivered_right": {
+                "name": "Repor a soma \u00e0 direita fornecida"
+            },
+            "reset_total_energy": {
+                "name": "Reiniciar energia total"
+            },
+            "reset_total_energy_bottom": {
+                "name": "Reiniciar a energia total no fundo"
+            },
+            "reset_total_energy_left": {
+                "name": "Reiniciar a energia total \u00e0 esquerda"
+            },
+            "reset_total_energy_right": {
+                "name": "Reiniciar a energia total \u00e0 direita"
+            },
+            "reset_total_energy_top": {
+                "name": "Reiniciar o total de energia no topo"
+            },
+            "restart_device": {
+                "name": "Reiniciar dispositivo"
+            },
+            "run_auto_calibration": {
+                "name": "Executar auto-calibra\u00e7\u00e3o"
+            },
+            "self_test": {
+                "name": "Auto teste"
+            },
+            "set_lower_limit": {
+                "name": "Definir limite inferior"
+            },
+            "set_upper_limit": {
+                "name": "Definir limite superior"
+            },
+            "timer_mode": {
+                "name": "Modo de temporizador"
+            }
+        },
+        "climate": {
+            "thermostat": {
+                "name": "Term\u00f3stato"
+            }
+        },
+        "cover": {
+            "cover": {
+                "name": "Cobertura"
+            },
+            "keen_vent": {
+                "name": "Keen vent"
+            },
+            "shade": {
+                "name": "Persiana"
+            }
+        },
+        "fan": {
+            "fan": {
+                "name": "Ventoinha",
+                "state_attributes": {
+                    "preset_mode": {
+                        "state": {
+                            "auto": "Auto",
+                            "smart": "Inteligente"
+                        }
+                    }
+                }
+            },
+            "fan_group": {
+                "name": "Grupo de ventoinhas"
+            }
+        },
+        "light": {
+            "light": {
+                "name": "Luz",
+                "state_attributes": {
+                    "effect": {
+                        "state": {
+                            "colorloop": "Ciclo de cores"
+                        }
+                    }
+                }
+            },
+            "light_group": {
+                "name": "Grupo de ilumina\u00e7\u00e3o"
+            }
+        },
+        "lock": {
+            "door_lock": {
+                "name": "Fechadura de porta"
+            }
+        },
+        "number": {
+            "additional_steps": {
+                "name": "Passos adicionais"
+            },
+            "air_threshold": {
+                "name": "Limiar de ar"
+            },
+            "alarm_duration": {
+                "name": "Dura\u00e7\u00e3o do alarme"
+            },
+            "alarm_humidity_max": {
+                "name": "Alarme de humidade m\u00e1x"
+            },
+            "alarm_humidity_min": {
+                "name": "Alarme humidade m\u00edn"
+            },
+            "alarm_temperature_max": {
+                "name": "Temperatura do alarme m\u00e1x"
+            },
+            "alarm_temperature_min": {
+                "name": "Temperatura de alarme m\u00edn"
+            },
+            "ambient_sensor_correction": {
+                "name": "Corre\u00e7\u00e3o do sensor ambiental"
+            },
+            "antifrost_temperature": {
+                "name": "Temperatura anti-congelamento"
+            },
+            "approach_distance": {
+                "name": "Dist\u00e2ncia de aproxima\u00e7\u00e3o"
+            },
+            "auto_off_timer": {
+                "name": "Temporizador de desligamento autom\u00e1tico do interruptor"
+            },
+            "away_preset_temperature": {
+                "name": "Temperatura pr\u00e9-definida para ausente"
+            },
+            "block_time": {
+                "name": "Hora de bloqueio"
+            },
+            "boost_amount": {
+                "name": "Quantidade de aumento"
+            },
+            "boost_time": {
+                "name": "Tempo de impulso"
+            },
+            "breath_detection_max": {
+                "name": "Dete\u00e7\u00e3o do h\u00e1lito m\u00e1x"
+            },
+            "breath_detection_min": {
+                "name": "Dete\u00e7\u00e3o do h\u00e1lito m\u00edn"
+            },
+            "breath_sensitivity": {
+                "name": "Sensibilidade do h\u00e1lito"
+            },
+            "button_delay": {
+                "name": "Diferimento do bot\u00e3o"
+            },
+            "calibration_rotation_run_time_down": {
+                "name": "Calibra\u00e7\u00e3o do tempo de rota\u00e7\u00e3o para baixo"
+            },
+            "calibration_rotation_run_time_up": {
+                "name": "Calibra\u00e7\u00e3o do tempo de rota\u00e7\u00e3o para cima"
+            },
+            "calibration_vertical_run_time_down": {
+                "name": "Calibra\u00e7\u00e3o do tempo de movimento vertical para baixo"
+            },
+            "calibration_vertical_run_time_up": {
+                "name": "Calibra\u00e7\u00e3o do tempo de movimento vertical para cima"
+            },
+            "closed_limit_lift": {
+                "name": "Fechado limite de eleva\u00e7\u00e3o"
+            },
+            "closed_limit_tilt": {
+                "name": "Fechado limite de inclina\u00e7\u00e3o"
+            },
+            "closing_duration": {
+                "name": "Dura\u00e7\u00e3o do fecho"
+            },
+            "comfort_humidity_max": {
+                "name": "Humidade de conforto m\u00e1x"
+            },
+            "comfort_humidity_min": {
+                "name": "Humidade de conforto m\u00edn"
+            },
+            "comfort_temperature": {
+                "name": "Temperatura de conforto"
+            },
+            "comfort_temperature_max": {
+                "name": "Temperatura de conforto m\u00e1x"
+            },
+            "comfort_temperature_min": {
+                "name": "Temperatura de conforto m\u00edn"
+            },
+            "compensation_speed": {
+                "name": "Velocidade de compensa\u00e7\u00e3o"
+            },
+            "countdown_to_turn_off": {
+                "name": "Contagem decrescente para desligar"
+            },
+            "countdown_to_turn_off_bottom": {
+                "name": "Contagem decrescente desligar o fundo"
+            },
+            "countdown_to_turn_off_left": {
+                "name": "Contagem decrescente para desligar a esquerda"
+            },
+            "countdown_to_turn_off_right": {
+                "name": "Contagem decrescente para desligar a direita"
+            },
+            "countdown_to_turn_off_top": {
+                "name": "Contagem decrescente para desligar o topo"
+            },
+            "countdown_to_turn_on": {
+                "name": "Contagem decrescente para ligar"
+            },
+            "countdown_to_turn_on_bottom": {
+                "name": "Contagem decrescente ligar o fundo"
+            },
+            "countdown_to_turn_on_left": {
+                "name": "Contagem decrescente para ligar a esquerda"
+            },
+            "countdown_to_turn_on_right": {
+                "name": "Contagem decrescente para ligar a direita"
+            },
+            "countdown_to_turn_on_top": {
+                "name": "Contagem decrescente para ligar o topo"
+            },
+            "deadzone_temperature": {
+                "name": "Temperatura da zona morta"
+            },
+            "default_level_local": {
+                "name": "N\u00edvel local, por defeito, do dimmer"
+            },
+            "default_level_remote": {
+                "name": "N\u00edvel remoto, por defeito, do dimmer"
+            },
+            "default_move_rate": {
+                "name": "Taxa de desloca\u00e7\u00e3o por defeito"
+            },
+            "detection_delay": {
+                "name": "Atraso na dete\u00e7\u00e3o"
+            },
+            "detection_distance_max": {
+                "name": "Alcance m\u00e1ximo"
+            },
+            "detection_distance_min": {
+                "name": "Alcance m\u00ednimo"
+            },
+            "detection_interval": {
+                "name": "Intervalo de dete\u00e7\u00e3o"
+            },
+            "dimming_speed_down_local": {
+                "name": "Velocidade de escurecimento local"
+            },
+            "dimming_speed_down_remote": {
+                "name": "Velocidade de escurecimento remoto"
+            },
+            "dimming_speed_up_local": {
+                "name": "Velocidade de aumento local do brilho"
+            },
+            "dimming_speed_up_remote": {
+                "name": "Velocidade de aumento remoto do brilho"
+            },
+            "display_activity_timeout": {
+                "name": "Tempo limite de atividade do ecr\u00e3"
+            },
+            "display_brightness": {
+                "name": "Brilho do ecr\u00e3"
+            },
+            "display_inactive_brightness": {
+                "name": "Brilho do ecr\u00e3 quando inativo"
+            },
+            "display_on_time": {
+                "name": "Exibir tempo ligado"
+            },
+            "double_tap_down_level": {
+                "name": "Duplo toque para descer de n\u00edvel"
+            },
+            "double_tap_up_level": {
+                "name": "Duplo toque para subir de n\u00edvel"
+            },
+            "down_movement": {
+                "name": "Movimento descendente"
+            },
+            "eco_temperature": {
+                "name": "Temperatura Eco"
+            },
+            "entry_distance_indentation": {
+                "name": "Dist\u00e2ncia de entrada indenta\u00e7\u00e3o"
+            },
+            "entry_sensitivity": {
+                "name": "Sensibilidade de entrada"
+            },
+            "exercise_trigger_time": {
+                "name": "Hora de in\u00edcio do exerc\u00edcio"
+            },
+            "external_sensor_correction": {
+                "name": "Corre\u00e7\u00e3o do sensor externo"
+            },
+            "external_temperature_sensor": {
+                "name": "Sensor de temperatura externo"
+            },
+            "external_temperature_sensor_value": {
+                "name": "Valor do sensor de temperatura externo"
+            },
+            "fading_time": {
+                "name": "Tempo de desvanecimento"
+            },
+            "fallback_timeout": {
+                "name": "Tempo limite de fallback"
+            },
+            "filter_life_time": {
+                "name": "Vida \u00fatil do filtro"
+            },
+            "fixed_load_demand": {
+                "name": "Procura de carga fixa"
+            },
+            "frost_protection_temperature": {
+                "name": "Temperatura de prote\u00e7\u00e3o contra gelo"
+            },
+            "hold_delay_time": {
+                "name": "Tempo de atraso de reten\u00e7\u00e3o"
+            },
+            "holiday_temperature": {
+                "name": "Temperatura das f\u00e9rias"
+            },
+            "humidity_offset": {
+                "name": "Desvio de humidade"
+            },
+            "humidity_report_interval": {
+                "name": "Intervalo do reporte de humidade"
+            },
+            "humidity_sensitivity": {
+                "name": "Sensibilidade \u00e0 humidade"
+            },
+            "hush_duration": {
+                "name": "Dura\u00e7\u00e3o do sil\u00eancio"
+            },
+            "illuminance_interval": {
+                "name": "Intervalo de ilumin\u00e2ncia"
+            },
+            "illuminance_threshold": {
+                "name": "Limiar de ilumin\u00e2ncia"
+            },
+            "impulse_mode_duration": {
+                "name": "Dura\u00e7\u00e3o do modo de impulso"
+            },
+            "inactive_power_threshold": {
+                "name": "Limiar de pot\u00eancia inativa"
+            },
+            "installation_height": {
+                "name": "Altura do sensor ao fundo do dep\u00f3sito"
+            },
+            "integral_factor": {
+                "name": "Fator integral"
+            },
+            "interval_time": {
+                "name": "Tempo de intervalo"
+            },
+            "irrigation_cycles": {
+                "name": "Ciclos de rega"
+            },
+            "irrigation_interval": {
+                "name": "Intervalo da rega"
+            },
+            "irrigation_target": {
+                "name": "Alvo da rega"
+            },
+            "large_motion_detection_distance": {
+                "name": "Dist\u00e2ncia de dete\u00e7\u00e3o de movimento"
+            },
+            "large_motion_detection_sensitivity": {
+                "name": "Sensibilidade da dete\u00e7\u00e3o de movimento"
+            },
+            "led_color_when_off": {
+                "name": "Cor padr\u00e3o de todos os LED desligados"
+            },
+            "led_color_when_on": {
+                "name": "Cor padr\u00e3o de todos os LED ligados"
+            },
+            "led_intensity_when_off": {
+                "name": "Intensidade padr\u00e3o de todos os LED desligados"
+            },
+            "led_intensity_when_on": {
+                "name": "Intensidade padr\u00e3o de todos os LED ligados"
+            },
+            "length": {
+                "name": "Comprimento"
+            },
+            "lift_drive_down_time": {
+                "name": "Tempo de inatividade do elevador"
+            },
+            "lift_drive_up_time": {
+                "name": "Tempo de arranque do elevador"
+            },
+            "limit_position": {
+                "name": "Posi\u00e7\u00e3o limite"
+            },
+            "liquid_depth_max": {
+                "name": "Altura do sensor ao n\u00edvel do l\u00edquido"
+            },
+            "load_level_indicator_timeout": {
+                "name": "Tempo limite do indicador do n\u00edvel de carga"
+            },
+            "load_room_mean": {
+                "name": "Carregar m\u00e9dia da sala"
+            },
+            "local_temperature_calibration": {
+                "name": "Corre\u00e7\u00e3o da temperatura local"
+            },
+            "long_press_duration": {
+                "name": "Dura\u00e7\u00e3o da press\u00e3o longa"
+            },
+            "max_brightness": {
+                "name": "Brilho m\u00e1ximo"
+            },
+            "max_cool_setpoint_limit": {
+                "name": "Limite m\u00e1ximo do ponto de regula\u00e7\u00e3o de arrefecimento"
+            },
+            "max_heat_setpoint_limit": {
+                "name": "Limite m\u00e1ximo do ponto de regula\u00e7\u00e3o do calor"
+            },
+            "max_set": {
+                "name": "Percentagem m\u00e1xima de l\u00edquido"
+            },
+            "max_temperature": {
+                "name": "Temperatura m\u00e1xima"
+            },
+            "maximum_dimming_level": {
+                "name": "N\u00edvel m\u00e1ximo de regula\u00e7\u00e3o da intensidade luminosa"
+            },
+            "maximum_level": {
+                "name": "N\u00edvel m\u00e1ximo do dimmer"
+            },
+            "measurement_interval": {
+                "name": "Intervalo de medi\u00e7\u00e3o"
+            },
+            "medium_motion_detection_distance": {
+                "name": "Dist\u00e2ncia m\u00e9dia de dete\u00e7\u00e3o de movimento"
+            },
+            "medium_motion_detection_sensitivity": {
+                "name": "Sensibilidade m\u00e9dia de dete\u00e7\u00e3o de movimento"
+            },
+            "min_brightness": {
+                "name": "Brilho m\u00ednimo"
+            },
+            "min_cool_setpoint_limit": {
+                "name": "Limite m\u00ednimo do ponto de regula\u00e7\u00e3o do arrefecimento"
+            },
+            "min_heat_setpoint_limit": {
+                "name": "Limite m\u00ednimo do ponto de regula\u00e7\u00e3o do calor"
+            },
+            "min_temperature": {
+                "name": "Temperatura m\u00ednima"
+            },
+            "mini_set": {
+                "name": "Percentagem m\u00ednima de l\u00edquido"
+            },
+            "minimum_dimming_level": {
+                "name": "N\u00edvel m\u00ednimo de regula\u00e7\u00e3o da intensidade luminosa"
+            },
+            "minimum_level": {
+                "name": "N\u00edvel m\u00ednimo do dimmer"
+            },
+            "minimum_on_level": {
+                "name": "M\u00ednimo no n\u00edvel"
+            },
+            "mmwave_depth_maximum_far": {
+                "name": "Profundidade m\u00e1xima das ondas milim\u00e9tricas (longa)"
+            },
+            "mmwave_depth_minimum_near": {
+                "name": "Profundidade m\u00ednima das ondas milim\u00e9tricas (pr\u00f3xima)"
+            },
+            "mmwave_height_maximum_ceiling": {
+                "name": "Altura m\u00e1xima das ondas milim\u00e9tricas (teto)"
+            },
+            "mmwave_height_minimum_floor": {
+                "name": "Altura m\u00ednima para mmWave (piso)"
+            },
+            "mmwave_hold_time": {
+                "name": "Tempo de reten\u00e7\u00e3o mmWave"
+            },
+            "mmwave_width_maximum_right": {
+                "name": "Largura m\u00e1xima da mmWave (\u00e0 direita)"
+            },
+            "mmwave_width_minimum_left": {
+                "name": "Largura m\u00ednima da mmWave (\u00e0 esquerda)"
+            },
+            "motion_detection_sensitivity": {
+                "name": "Sensibilidade da dete\u00e7\u00e3o de movimento"
+            },
+            "motion_sensitivity": {
+                "name": "Sensibilidade ao movimento"
+            },
+            "motionless_detection": {
+                "name": "Dete\u00e7\u00e3o sem movimento"
+            },
+            "motionless_sensitivity": {
+                "name": "Sensibilidade de dete\u00e7\u00e3o sem movimento"
+            },
+            "motor_start_delay": {
+                "name": "Atraso no arranque do motor"
+            },
+            "move_sensitivity": {
+                "name": "Sensibilidade ao movimento"
+            },
+            "number": {
+                "name": "N\u00famero"
+            },
+            "off_led_intensity": {
+                "name": "Intensidade do LED desligado"
+            },
+            "off_transition_time": {
+                "name": "Tempo de transi\u00e7\u00e3o para desligado"
+            },
+            "on_led_intensity": {
+                "name": "Intensidade do LED ligado"
+            },
+            "on_level": {
+                "name": "No n\u00edvel"
+            },
+            "on_off_transition_time": {
+                "name": "Tempo de transi\u00e7\u00e3o Ligado/Desligado"
+            },
+            "on_time": {
+                "name": "Pontual"
+            },
+            "on_transition_time": {
+                "name": "Tempo de transi\u00e7\u00e3o ao ligar"
+            },
+            "open_delay_time": {
+                "name": "Tempo de diferimento de abertura"
+            },
+            "open_limit_lift": {
+                "name": "Aberto limite de eleva\u00e7\u00e3o"
+            },
+            "open_limit_tilt": {
+                "name": "Aberto limite de inclina\u00e7\u00e3o"
+            },
+            "open_window_detection_guard_period": {
+                "name": "Per\u00edodo de guarda de dete\u00e7\u00e3o de janela aberta"
+            },
+            "open_window_detection_threshold": {
+                "name": "Limite de dete\u00e7\u00e3o de janela aberta"
+            },
+            "open_window_event_duration": {
+                "name": "Dura\u00e7\u00e3o do evento de janela aberta"
+            },
+            "opening_duration": {
+                "name": "Dura\u00e7\u00e3o da abertura"
+            },
+            "outdoor_temperature": {
+                "name": "Temperatura exterior"
+            },
+            "output_time": {
+                "name": "Hora de sa\u00edda"
+            },
+            "pir_o_to_u_delay": {
+                "name": "Atraso entre ocupado e desocupado"
+            },
+            "pir_u_to_o_delay": {
+                "name": "Tempo entre desocupado e ocupado"
+            },
+            "portion_weight": {
+                "name": "Peso da por\u00e7\u00e3o"
+            },
+            "power_drop_threshold": {
+                "name": "Limiar de queda de pot\u00eancia"
+            },
+            "power_rise_threshold": {
+                "name": "Limiar de aumento de pot\u00eancia"
+            },
+            "presence_detection_timeout": {
+                "name": "Tempo limite de dete\u00e7\u00e3o de presen\u00e7a"
+            },
+            "presence_sensitivity": {
+                "name": "Sensibilidade de presen\u00e7a"
+            },
+            "presence_sensor_sensitivity": {
+                "name": "Sensibilidade do sensor de presen\u00e7a"
+            },
+            "presence_timeout": {
+                "name": "Tempo de desvanecimento"
+            },
+            "proportional_gain": {
+                "name": "Ganho proporcional (Kp)"
+            },
+            "proportional_shift": {
+                "name": "Desloca\u00e7\u00e3o proporcional (N)"
+            },
+            "pulse_configuration": {
+                "name": "Configura\u00e7\u00e3o de impulsos"
+            },
+            "quantitative_watering": {
+                "name": "Rega quantitativa"
+            },
+            "quick_start_time": {
+                "name": "Hora de in\u00edcio r\u00e1pido"
+            },
+            "radar_sensitivity": {
+                "name": "Sensibilidade do radar"
+            },
+            "ramp_rate_off_to_on_local": {
+                "name": "Taxa de rampa local de desligado para ligado."
+            },
+            "ramp_rate_off_to_on_remote": {
+                "name": "Taxa de rampa remota de ligado para desligado."
+            },
+            "ramp_rate_on_to_off_local": {
+                "name": "Taxa de rampa local de ligado para desligado."
+            },
+            "ramp_rate_on_to_off_remote": {
+                "name": "Taxa de rampa remota de ligado a desligado"
+            },
+            "red_led_brightness": {
+                "name": "Brilho do LED vermelho"
+            },
+            "regulation_setpoint_offset": {
+                "name": "Desvio do ponto de ajuste da regula\u00e7\u00e3o"
+            },
+            "regulator_set_point": {
+                "name": "Ponto de regula\u00e7\u00e3o do regulador"
+            },
+            "reporting_interval": {
+                "name": "Intervalo de reporte"
+            },
+            "sensitivity": {
+                "name": "Sensibilidade"
+            },
+            "sensitivity_level": {
+                "name": "N\u00edvel de sensibilidade"
+            },
+            "sensor_sensitivity": {
+                "name": "Sensibilidade do sensor"
+            },
+            "serving_size": {
+                "name": "Servir para dispensar"
+            },
+            "shutdown_timer": {
+                "name": "Temporizador de paragem"
+            },
+            "siren_time": {
+                "name": "Dura\u00e7\u00e3o da sirene"
+            },
+            "small_motion_detection_distance": {
+                "name": "Pequena dist\u00e2ncia de dete\u00e7\u00e3o de movimento"
+            },
+            "small_motion_detection_sensitivity": {
+                "name": "Pequena sensibilidade de dete\u00e7\u00e3o de movimento"
+            },
+            "small_move_detection_max": {
+                "name": "Dete\u00e7\u00e3o de pequenos movimentos m\u00e1x"
+            },
+            "small_move_detection_min": {
+                "name": "Dete\u00e7\u00e3o de pequenos movimentos m\u00edn"
+            },
+            "small_move_sensitivity": {
+                "name": "Sensibilidade a pequenos movimentos"
+            },
+            "sound_volume": {
+                "name": "Volume do som"
+            },
+            "speed": {
+                "name": "Velocidade"
+            },
+            "start_up_color_temperature": {
+                "name": "Cor da temperatura ao ligar"
+            },
+            "start_up_current_level": {
+                "name": "N\u00edvel de arranque"
+            },
+            "startup_time": {
+                "name": "Hora de in\u00edcio"
+            },
+            "state_after_power_restored": {
+                "name": "N\u00edvel inicial, por defeito, do dimmer"
+            },
+            "static_detection_distance": {
+                "name": "Dist\u00e2ncia de dete\u00e7\u00e3o est\u00e1tica"
+            },
+            "static_detection_sensitivity": {
+                "name": "Sensibilidade de dete\u00e7\u00e3o est\u00e1tica"
+            },
+            "summer_backup_heating_demand": {
+                "name": "Procura de aquecimento de reserva no ver\u00e3o"
+            },
+            "sustain_time": {
+                "name": "Tempo de manuten\u00e7\u00e3o"
+            },
+            "target_distance": {
+                "name": "Dist\u00e2ncia alvo"
+            },
+            "temperature_control_accuracy": {
+                "name": "Precis\u00e3o do controlo da temperatura"
+            },
+            "temperature_offset": {
+                "name": "Desvio de temperatura"
+            },
+            "temperature_report_interval": {
+                "name": "Intervalo do relat\u00f3rio de temperatura"
+            },
+            "temperature_sensitivity": {
+                "name": "Sensibilidade \u00e0 temperatura"
+            },
+            "temporary_mode_duration": {
+                "name": "Dura\u00e7\u00e3o do modo tempor\u00e1rio"
+            },
+            "tilt_open_close_and_step_time": {
+                "name": "Tempo de abertura, fecho e passo de inclina\u00e7\u00e3o"
+            },
+            "tilt_position_percentage_after_move_to_level": {
+                "name": "Percentagem da posi\u00e7\u00e3o de inclina\u00e7\u00e3o depois de passar ao n\u00edvel"
+            },
+            "tilt_turn_time_close_to_open": {
+                "name": "Tempo de rota\u00e7\u00e3o da inclina\u00e7\u00e3o (fechar para abrir)"
+            },
+            "tilt_turn_time_open_to_close": {
+                "name": "Tempo de rota\u00e7\u00e3o da inclina\u00e7\u00e3o (abrir para fechar)"
+            },
+            "timer_duration": {
+                "name": "Dura\u00e7\u00e3o do temporizador"
+            },
+            "timer_mode_target_temperature": {
+                "name": "Modo de temporizador temperatura alvo"
+            },
+            "timer_time_left": {
+                "name": "Tempo restante do temporizador"
+            },
+            "total_cycle_times": {
+                "name": "Tempos totais de ciclo"
+            },
+            "transmit_power": {
+                "name": "Pot\u00eancia de transmiss\u00e3o"
+            },
+            "travel_time_close_to_open": {
+                "name": "Tempo de desloca\u00e7\u00e3o (fecho a abertura)"
+            },
+            "travel_time_open_to_close": {
+                "name": "Tempo de desloca\u00e7\u00e3o (abertura ao fecho)"
+            },
+            "turn_off_delay": {
+                "name": "Desligar o diferimento"
+            },
+            "turn_off_delay_left": {
+                "name": "Desligar o diferimento \u00e0 esquerda"
+            },
+            "turn_off_delay_right": {
+                "name": "Desligar o diferimento \u00e0 direita"
+            },
+            "turn_on_delay": {
+                "name": "Ligar o diferimento"
+            },
+            "turn_on_delay_left": {
+                "name": "Ligar o diferimento \u00e0 esquerda"
+            },
+            "turn_on_delay_right": {
+                "name": "Ligar o diferimento \u00e0 direita"
+            },
+            "turnaround_guard_time": {
+                "name": "Tempo de retorno da guarda"
+            },
+            "up_movement": {
+                "name": "Movimento ascendente"
+            },
+            "update_frequency": {
+                "name": "Frequ\u00eancia de atualiza\u00e7\u00e3o"
+            },
+            "valve_closing_degree": {
+                "name": "Grau de fechamento da v\u00e1lvula"
+            },
+            "valve_countdown": {
+                "name": "Tempo de irriga\u00e7\u00e3o"
+            },
+            "valve_countdown_1": {
+                "name": "Hora da rega 1"
+            },
+            "valve_countdown_2": {
+                "name": "Hora da rega 2"
+            },
+            "valve_duration": {
+                "name": "Dura\u00e7\u00e3o da irriga\u00e7\u00e3o"
+            },
+            "valve_opening_degree": {
+                "name": "Grau de abertura da v\u00e1lvula"
+            },
+            "valve_position": {
+                "name": "Posi\u00e7\u00e3o da v\u00e1lvula"
+            },
+            "valve_state_auto_shutdown": {
+                "name": "Encerramento autom\u00e1tico do estado da v\u00e1lvula"
+            },
+            "water_duration": {
+                "name": "Dura\u00e7\u00e3o da \u00e1gua"
+            },
+            "water_interval": {
+                "name": "Intervalo de \u00e1gua"
+            },
+            "winter_backup_heating_demand": {
+                "name": "Procura de aquecimento de reserva no inverno"
+            }
+        },
+        "select": {
+            "actuator_type": {
+                "name": "Tipo de atuador"
+            },
+            "adaptation_run_command": {
+                "name": "Comando de execu\u00e7\u00e3o de adapta\u00e7\u00e3o"
+            },
+            "alarm_mode": {
+                "name": "Modo do alarme"
+            },
+            "alarm_ringtone": {
+                "name": "Toque de alarme"
+            },
+            "alarm_sound_level": {
+                "name": "N\u00edvel de som do alarme"
+            },
+            "alarm_sound_mode": {
+                "name": "Modo de som do alarme"
+            },
+            "alarm_volume": {
+                "name": "Volume do alarme"
+            },
+            "approach_distance": {
+                "name": "Dist\u00e2ncia de aproxima\u00e7\u00e3o"
+            },
+            "audio": {
+                "name": "\u00c1udio"
+            },
+            "audio_effect": {
+                "name": "Efeito \u00e1udio"
+            },
+            "audio_sensitivity": {
+                "name": "Sensibilidade \u00e1udio"
+            },
+            "backlight_mode": {
+                "name": "Modo de retroilumina\u00e7\u00e3o"
+            },
+            "breaker_mode": {
+                "name": "Modo disjuntor"
+            },
+            "breaker_polarity": {
+                "name": "Polaridade do disjuntor"
+            },
+            "breaker_status": {
+                "name": "Estado do disjuntor"
+            },
+            "calibration_mode": {
+                "name": "Modo de calibra\u00e7\u00e3o"
+            },
+            "click_mode": {
+                "name": "Modo de clique"
+            },
+            "color_temperature_channel": {
+                "name": "Canal de temperatura de cor"
+            },
+            "control_type": {
+                "name": "Tipo de controlo"
+            },
+            "ctrl_sequence_of_oper": {
+                "name": "Sequ\u00eancia de controlo"
+            },
+            "decoupled_mode": {
+                "name": "Modo desligado"
+            },
+            "default_siren_level": {
+                "name": "N\u00edvel padr\u00e3o da sirene"
+            },
+            "default_siren_tone": {
+                "name": "Tom padr\u00e3o da sirene"
+            },
+            "default_strobe": {
+                "name": "Estrobosc\u00f3pio padr\u00e3o"
+            },
+            "default_strobe_level": {
+                "name": "N\u00edvel padr\u00e3o do estrobosc\u00f3pio"
+            },
+            "detach_relay": {
+                "name": "Desanexar rel\u00e9"
+            },
+            "detection_distance": {
+                "name": "Dist\u00e2ncia de dete\u00e7\u00e3o"
+            },
+            "detection_sensitivity": {
+                "name": "Sensibilidade da dete\u00e7\u00e3o"
+            },
+            "device_mode": {
+                "name": "Modo de dispositivo"
+            },
+            "display_brightness": {
+                "name": "Brilho do ecr\u00e3"
+            },
+            "display_orientation": {
+                "name": "Orienta\u00e7\u00e3o do ecr\u00e3"
+            },
+            "display_unit": {
+                "name": "Unidade de visualiza\u00e7\u00e3o"
+            },
+            "displayed_temperature": {
+                "name": "Temperatura indicada"
+            },
+            "eco_mode": {
+                "name": "Modo Eco"
+            },
+            "exercise_day_of_week": {
+                "name": "Dia de exerc\u00edcio da semana"
+            },
+            "external_switch_type": {
+                "name": "Tipo de interrutor externo"
+            },
+            "external_temperature_sensor_type": {
+                "name": "Tipo de sensor de temperatura externa"
+            },
+            "external_trigger_mode": {
+                "name": "Modo de disparo externo"
+            },
+            "fading_time": {
+                "name": "Tempo de desvanecimento"
+            },
+            "feeding_mode": {
+                "name": "Modo"
+            },
+            "heat_transfer_medium": {
+                "name": "Meio de transfer\u00eancia do calor"
+            },
+            "heater_type": {
+                "name": "Tipo de aquecedor"
+            },
+            "heating_emitter_type": {
+                "name": "Tipo de emissor de calor."
+            },
+            "heating_fuel": {
+                "name": "Combust\u00edvel de aquecimento"
+            },
+            "hysteresis_mode": {
+                "name": "Modo de histerese"
+            },
+            "increased_non_neutral_output": {
+                "name": "Output n\u00e3o neutro"
+            },
+            "input_mode": {
+                "name": "Modo de entrada"
+            },
+            "input_mode_id": {
+                "name": "Modo de entrada {input_id}"
+            },
+            "irrigation_mode": {
+                "name": "Mode de rega"
+            },
+            "keypad_lockout": {
+                "name": "Bloqueio do teclado"
+            },
+            "leading_or_trailing_edge": {
+                "name": "Modo dimmer"
+            },
+            "led_brightness": {
+                "name": "Brilho do LED"
+            },
+            "led_scaling_mode": {
+                "name": "Modo de escala do LED"
+            },
+            "light_on_presence_behavior": {
+                "name": "Uma breve an\u00e1lise do comportamento de presen\u00e7a"
+            },
+            "liquid_state": {
+                "name": "Estado l\u00edquido"
+            },
+            "local_temperature_source": {
+                "name": "Origem da temperatura local"
+            },
+            "mmwave_detect_sensitivity": {
+                "name": "Sensibilidade \u00e0s ondas milim\u00e9tricas"
+            },
+            "mmwave_detect_trigger": {
+                "name": "Velocidade alvo da tecnologia mmWave"
+            },
+            "mmwave_room_size_preset": {
+                "name": "Predefini\u00e7\u00e3o do tamanho da sala para mmWave"
+            },
+            "mode": {
+                "name": "Modo"
+            },
+            "mode_switch": {
+                "name": "Interruptor de modo"
+            },
+            "monitoring_mode": {
+                "name": "Modo de monitoriza\u00e7\u00e3o"
+            },
+            "motion_detection_mode": {
+                "name": "Modo de dete\u00e7\u00e3o de movimento"
+            },
+            "motion_sensitivity": {
+                "name": "Sensibilidade ao movimento"
+            },
+            "motion_state": {
+                "name": "Estado de movimento"
+            },
+            "motor_direction": {
+                "name": "Dire\u00e7\u00e3o do motor"
+            },
+            "motor_thrust": {
+                "name": "Impulso do motor"
+            },
+            "off_led_color": {
+                "name": "Cor do LED desligado"
+            },
+            "on_led_color": {
+                "name": "Cor do LED ligado"
+            },
+            "operating_mode": {
+                "name": "Modo de funcionamento"
+            },
+            "operation_mode": {
+                "name": "Modo de opera\u00e7\u00e3o"
+            },
+            "output_mode": {
+                "name": "Modo de sa\u00edda"
+            },
+            "phase": {
+                "name": "Fase"
+            },
+            "phase_control": {
+                "name": "Controlo de fase"
+            },
+            "pilot_wire_mode": {
+                "name": "Modo de fio piloto"
+            },
+            "power_on_state": {
+                "name": "Estado ao ligar"
+            },
+            "presence_sensitivity": {
+                "name": "Sensibilidade de presen\u00e7a"
+            },
+            "preset": {
+                "name": "Predefini\u00e7\u00e3o"
+            },
+            "preset_mode": {
+                "name": "Modo predefinido"
+            },
+            "regulator_period": {
+                "name": "Per\u00edodo do regulador"
+            },
+            "reverse": {
+                "name": "Inverter"
+            },
+            "screen_orientation": {
+                "name": "Orienta\u00e7\u00e3o do ecr\u00e3"
+            },
+            "sensor_connection": {
+                "name": "Liga\u00e7\u00e3o do sensor"
+            },
+            "sensor_mode": {
+                "name": "Modo do sensor"
+            },
+            "setpoint_response_time": {
+                "name": "Tempo de resposta do ponto de ajuste"
+            },
+            "smart_fan_led_display_levels": {
+                "name": "N\u00edveis do ecr\u00e3 LED da ventoinha inteligente"
+            },
+            "speed": {
+                "name": "Velocidade"
+            },
+            "start_up_on_off": {
+                "name": "Comportamento de arranque"
+            },
+            "status_indication": {
+                "name": "Indica\u00e7\u00e3o de estado"
+            },
+            "switch_action_l1": {
+                "name": "A\u00e7\u00e3o do interruptor L1"
+            },
+            "switch_action_l2": {
+                "name": "A\u00e7\u00e3o do interruptor L2"
+            },
+            "switch_actions": {
+                "name": "A\u00e7\u00f5es de comuta\u00e7\u00e3o"
+            },
+            "switch_actions_id": {
+                "name": "{id} a\u00e7\u00f5es do interruptor"
+            },
+            "switch_indication": {
+                "name": "Indica\u00e7\u00e3o do interruptor"
+            },
+            "switch_mode": {
+                "name": "Modo do interruptor"
+            },
+            "switch_type": {
+                "name": "Trocar tipo"
+            },
+            "switch_type_id": {
+                "name": "{id} tipo de interruptor"
+            },
+            "switch_type_l1": {
+                "name": "Interruptor tipo L1"
+            },
+            "switch_type_l2": {
+                "name": "Interruptor tipo L2"
+            },
+            "temperature_display_mode": {
+                "name": "Modo de visualiza\u00e7\u00e3o da temperatura"
+            },
+            "thermostat_application": {
+                "name": "Aplica\u00e7\u00e3o do term\u00f3stato"
+            },
+            "thermostat_mode": {
+                "name": "Modo do term\u00f3stato"
+            },
+            "valve_orientation": {
+                "name": "Orienta\u00e7\u00e3o da v\u00e1lvula"
+            },
+            "valve_status_led": {
+                "name": "LED de estado da v\u00e1lvula"
+            },
+            "viewing_direction": {
+                "name": "Dire\u00e7\u00e3o de visualiza\u00e7\u00e3o"
+            },
+            "weather_delay": {
+                "name": "Diferimento devido ao tempo"
+            },
+            "window_covering_mode": {
+                "name": "Modo cortina"
+            },
+            "window_covering_type": {
+                "name": "Tipo de cobertura de janela"
+            },
+            "work_mode": {
+                "name": "Modo de trabalho"
+            },
+            "working_day": {
+                "name": "Dia \u00fatil"
+            }
+        },
+        "sensor": {
+            "ac_frequency": {
+                "name": "Frequ\u00eancia AC"
+            },
+            "acceleration_x": {
+                "name": "Acelera\u00e7\u00e3o X"
+            },
+            "acceleration_y": {
+                "name": "Acelera\u00e7\u00e3o Y"
+            },
+            "acceleration_z": {
+                "name": "Acelera\u00e7\u00e3o Z"
+            },
+            "active_power_ph_b": {
+                "name": "Pot\u00eancia fase B"
+            },
+            "active_power_ph_c": {
+                "name": "Pot\u00eancia fase C"
+            },
+            "adaptation_run_status": {
+                "name": "Estado da adapta\u00e7\u00e3o",
+                "state": {
+                    "nothing": "Inativo",
+                    "something": "Estado"
+                },
+                "state_attributes": {
+                    "in_progress": {
+                        "name": "Em curso"
+                    },
+                    "run_successful": {
+                        "name": "Execu\u00e7\u00e3o bem sucedida"
+                    },
+                    "valve_characteristic_lost": {
+                        "name": "Caracter\u00edstica da v\u00e1lvula perdida"
+                    }
+                }
+            },
+            "alarm_level": {
+                "name": "N\u00edvel de alarme"
+            },
+            "alarm_state": {
+                "name": "Estado do alarme"
+            },
+            "analog_input": {
+                "name": "Entrada anal\u00f3gica"
+            },
+            "auto_calibration_state": {
+                "name": "Estado de auto-calibra\u00e7\u00e3o"
+            },
+            "average_light_intensity_20mins": {
+                "name": "Intensidade luminosa m\u00e9dia nos \u00faltimos 20 minutos"
+            },
+            "brightness_level": {
+                "name": "N\u00edvel de brilho"
+            },
+            "calibrated": {
+                "name": "Calibrado"
+            },
+            "chamber_contamination": {
+                "name": "Contamina\u00e7\u00e3o da c\u00e2mara"
+            },
+            "control_status": {
+                "name": "Estado de controlo"
+            },
+            "dc_current": {
+                "name": "Corrente DC"
+            },
+            "dc_power": {
+                "name": "Alimenta\u00e7\u00e3o DC"
+            },
+            "dc_voltage": {
+                "name": "Tens\u00e3o cont\u00ednua"
+            },
+            "device_run_time": {
+                "name": "Tempo de execu\u00e7\u00e3o do dispositivo"
+            },
+            "device_status": {
+                "name": "Estado do dispositivo"
+            },
+            "device_temperature": {
+                "name": "Temperatura do dispositivo"
+            },
+            "distance": {
+                "name": "Dist\u00e2ncia alvo"
+            },
+            "energy_ph_a": {
+                "name": "Energia fase A"
+            },
+            "energy_ph_b": {
+                "name": "Energia fase B"
+            },
+            "energy_ph_c": {
+                "name": "Energia fase C"
+            },
+            "energy_produced": {
+                "name": "Energia produzida"
+            },
+            "energy_produced_ph_a": {
+                "name": "Energia produzida fase A"
+            },
+            "energy_produced_ph_b": {
+                "name": "Energia produzida fase B"
+            },
+            "energy_produced_ph_c": {
+                "name": "Energia produzida fase C"
+            },
+            "error_code": {
+                "name": "C\u00f3digo de erro"
+            },
+            "error_status": {
+                "name": "Estado do erro"
+            },
+            "external_temperature": {
+                "name": "Temperatura externa"
+            },
+            "fault_code": {
+                "name": "C\u00f3digo de avaria"
+            },
+            "filter_run_time": {
+                "name": "Tempo de utiliza\u00e7\u00e3o do filtro"
+            },
+            "formaldehyde": {
+                "name": "Concentra\u00e7\u00e3o de formalde\u00eddo"
+            },
+            "gust_speed": {
+                "name": "Velocidade da rajada"
+            },
+            "heating_demand": {
+                "name": "Procura de aquecimento"
+            },
+            "hooks_state": {
+                "name": "Estado dos ganchos"
+            },
+            "human_motion_state": {
+                "name": "Estado de movimento humano"
+            },
+            "humidity_alarm": {
+                "name": "Alarme de humidade"
+            },
+            "hvac_action": {
+                "name": "A\u00e7\u00e3o AVAC"
+            },
+            "instantaneous_demand": {
+                "name": "Procura instant\u00e2nea"
+            },
+            "internal_temp_monitor": {
+                "name": "Temperatura interna"
+            },
+            "irriation_duration_2": {
+                "name": "Dura\u00e7\u00e3o da rega 2"
+            },
+            "irrigation_duration": {
+                "name": "Dura\u00e7\u00e3o da \u00faltima rega"
+            },
+            "irrigation_duration_1": {
+                "name": "Dura\u00e7\u00e3o da rega 1"
+            },
+            "irrigation_end_time": {
+                "name": "Hora de fim da rega"
+            },
+            "irrigation_start_time": {
+                "name": "Hora de in\u00edcio da rega"
+            },
+            "last_action": {
+                "name": "\u00daltima a\u00e7\u00e3o",
+                "state": {
+                    "lock": "Trancada",
+                    "unlock": "Destrancada"
+                }
+            },
+            "last_action_source": {
+                "name": "Fonte da \u00faltima a\u00e7\u00e3o",
+                "state": {
+                    "fingerprint": "Impress\u00e3o digital",
+                    "keypad": "Teclado",
+                    "rfid": "",
+                    "self": "Pr\u00f3prio",
+                    "zigbee": "Zigbee"
+                }
+            },
+            "last_action_user": {
+                "name": "Utilizador da \u00faltima a\u00e7\u00e3o"
+            },
+            "last_feeding_size": {
+                "name": "Tamanho da \u00faltima alimenta\u00e7\u00e3o"
+            },
+            "last_feeding_source": {
+                "name": "Fonte da \u00faltima alimenta\u00e7\u00e3o"
+            },
+            "last_illumination_state": {
+                "name": "\u00daltimo estado de ilumina\u00e7\u00e3o"
+            },
+            "last_pin_code": {
+                "name": "\u00daltimo c\u00f3digo PIN"
+            },
+            "last_remaining_battery_percentage": {
+                "name": "\u00daltima percentagem de bateria restante"
+            },
+            "last_valve_open_duration": {
+                "name": "Dura\u00e7\u00e3o da \u00faltima abertura da v\u00e1lvula"
+            },
+            "last_watering_duration": {
+                "name": "Dura\u00e7\u00e3o da \u00faltima rega"
+            },
+            "leaf_wetness": {
+                "name": "Humidade das folhas"
+            },
+            "lifetime": {
+                "name": "Vida \u00fatil"
+            },
+            "light_level": {
+                "name": "N\u00edvel de luz"
+            },
+            "liquid_depth": {
+                "name": "Profundidade do l\u00edquido"
+            },
+            "liquid_level_percent": {
+                "name": "R\u00e1cio do n\u00edvel de l\u00edquido"
+            },
+            "load_estimate": {
+                "name": "Carga estimada"
+            },
+            "local_temperature": {
+                "name": "Temperatura local"
+            },
+            "local_temperature_floor": {
+                "name": "Temperatura do pavimento"
+            },
+            "lower_explosive_limit": {
+                "name": "% Limite inferior de explosividade"
+            },
+            "lqi": {
+                "name": "LQI"
+            },
+            "motion_distance": {
+                "name": "Dist\u00e2ncia de movimento"
+            },
+            "motor_state": {
+                "name": "Estado do motor"
+            },
+            "motor_stepcount": {
+                "name": "N\u00famero de passos do motor"
+            },
+            "open_window_detected": {
+                "name": "Detetada janela aberta"
+            },
+            "opening": {
+                "name": "A abrir"
+            },
+            "operating_mode": {
+                "name": "Modo de funcionamento"
+            },
+            "overheated": {
+                "name": "Prote\u00e7\u00e3o de sobreaquecimento"
+            },
+            "pi_heating_demand": {
+                "name": "Procura de aquecimento Pi"
+            },
+            "portions_dispensed_today": {
+                "name": "Por\u00e7\u00f5es dispensadas hoje"
+            },
+            "power_factor_ph_b": {
+                "name": "Fator de pot\u00eancia fase B"
+            },
+            "power_factor_ph_c": {
+                "name": "Fator de pot\u00eancia fase C"
+            },
+            "power_source": {
+                "name": "Fonte de alimenta\u00e7\u00e3o"
+            },
+            "power_type": {
+                "name": "Tipo de alimenta\u00e7\u00e3o"
+            },
+            "preheat_time": {
+                "name": "Tempo de pr\u00e9-aquecimento"
+            },
+            "rebooted_count": {
+                "name": "Contagem reiniciada"
+            },
+            "rejoined_count": {
+                "name": "Contagem de reingressos"
+            },
+            "remaining_watering_time": {
+                "name": "Tempo de rega restante"
+            },
+            "reported_packages": {
+                "name": "Pacotes reportados"
+            },
+            "rms_current_ph_b": {
+                "name": "Corrente fase B"
+            },
+            "rms_current_ph_c": {
+                "name": "Corrente fase C"
+            },
+            "rms_voltage_ph_b": {
+                "name": "Tens\u00e3o fase B"
+            },
+            "rms_voltage_ph_c": {
+                "name": "Tens\u00e3o fase C"
+            },
+            "rssi": {
+                "name": "RSSI"
+            },
+            "self_test": {
+                "name": "Resultado do auto-teste"
+            },
+            "self_test_result": {
+                "name": "Resultado do auto-teste"
+            },
+            "sensor_expiration": {
+                "name": "Caducidade do sensor"
+            },
+            "setpoint_change_source": {
+                "name": "Fonte de altera\u00e7\u00e3o do ponto de regula\u00e7\u00e3o"
+            },
+            "single_watering_amount": {
+                "name": "Quantidade de rega \u00fanica"
+            },
+            "single_watering_duration": {
+                "name": "Dura\u00e7\u00e3o de uma \u00fanica rega"
+            },
+            "smart_irrigation": {
+                "name": "Rega inteligente"
+            },
+            "smoke_density": {
+                "name": "Densidade do fumo"
+            },
+            "smoke_level": {
+                "name": "N\u00edvel de fumo"
+            },
+            "software_error": {
+                "name": "Erro de software",
+                "state": {
+                    "nothing": "Bom",
+                    "something": "Erro"
+                },
+                "state_attributes": {
+                    "critical_low_battery": {
+                        "name": "Bateria criticamente fraca"
+                    },
+                    "encoder_jammed": {
+                        "name": "Codificador travado"
+                    },
+                    "invalid_clock_information": {
+                        "name": "Informa\u00e7\u00f5es de rel\u00f3gio inv\u00e1lidas"
+                    },
+                    "invalid_internal_communication": {
+                        "name": "Comunica\u00e7\u00e3o interna inv\u00e1lida"
+                    },
+                    "low_battery": {
+                        "name": "Bateria fraca"
+                    },
+                    "motor_error": {
+                        "name": "Erro no motor"
+                    },
+                    "non_volatile_memory_error": {
+                        "name": "Erro de mem\u00f3ria n\u00e3o vol\u00e1til"
+                    },
+                    "radio_communication_error": {
+                        "name": "Erro de comunica\u00e7\u00e3o por r\u00e1dio"
+                    },
+                    "side_pcb_sensor_error": {
+                        "name": "Erro no sensor do PCB lateral"
+                    },
+                    "top_pcb_sensor_error": {
+                        "name": "Erro no sensor do PCB superior"
+                    },
+                    "unknown_hw_error": {
+                        "name": "Erro de HW desconhecido"
+                    }
+                }
+            },
+            "soil_moisture": {
+                "name": "Humidade do solo"
+            },
+            "summation_delivered": {
+                "name": "Resumo entregue"
+            },
+            "summation_received": {
+                "name": "S\u00famula recebida"
+            },
+            "surplus_flow": {
+                "name": "Fluxo excedent\u00e1rio"
+            },
+            "target_distance": {
+                "name": "Dist\u00e2ncia alvo"
+            },
+            "temperature_alarm": {
+                "name": "Alarme de temperatura"
+            },
+            "tier1_summation_delivered": {
+                "name": "Resumo do N\u00edvel 1 entregue"
+            },
+            "tier2_summation_delivered": {
+                "name": "Resumo do N\u00edvel 2 entregue"
+            },
+            "tier3_summation_delivered": {
+                "name": "Resumo do N\u00edvel 3 entregue"
+            },
+            "tier4_summation_delivered": {
+                "name": "Resumo do N\u00edvel 4 entregue"
+            },
+            "tier5_summation_delivered": {
+                "name": "Resumo do N\u00edvel 5 entregue"
+            },
+            "tier6_summation_delivered": {
+                "name": "Resumo do N\u00edvel 6 entregue"
+            },
+            "time_left": {
+                "name": "Tempo restante"
+            },
+            "timer_state": {
+                "name": "Estado do temporizador"
+            },
+            "timer_time_left": {
+                "name": "Tempo restante"
+            },
+            "todays_max_light_intensity": {
+                "name": "Intensidade m\u00e1xima de luz hoje"
+            },
+            "total_active_power": {
+                "name": "Pot\u00eancia total"
+            },
+            "total_power_factor": {
+                "name": "Fator de pot\u00eancia total"
+            },
+            "total_volatile_organic_compounds": {
+                "name": "Compostos org\u00e2nicos vol\u00e1teis totais"
+            },
+            "uv_index": {
+                "name": "\u00cdndice UV"
+            },
+            "valve_adapt_status": {
+                "name": "Estado de adapta\u00e7\u00e3o da v\u00e1lvula"
+            },
+            "valve_duration": {
+                "name": "Dura\u00e7\u00e3o da irriga\u00e7\u00e3o"
+            },
+            "valve_position": {
+                "name": "Posi\u00e7\u00e3o da v\u00e1lvula"
+            },
+            "valve_status": {
+                "name": "Estado da v\u00e1lvula"
+            },
+            "valve_status_1": {
+                "name": "Estado 1"
+            },
+            "valve_status_2": {
+                "name": "Estado 2"
+            },
+            "voc_index": {
+                "name": "\u00cdndice de VOC"
+            },
+            "water_flow": {
+                "name": "Fluxo de \u00e1gua"
+            },
+            "weight_dispensed_today": {
+                "name": "Peso dispensado hoje"
+            },
+            "window_covering_type": {
+                "name": "Tipo de cobertura de janela"
+            },
+            "work_mode": {
+                "name": "Modo de trabalho"
+            }
+        },
+        "switch": {
+            "adaptation_run_enabled": {
+                "name": "Execu\u00e7\u00e3o de adapta\u00e7\u00e3o ativada"
+            },
+            "adaptive_mode": {
+                "name": "Modo adaptativo"
+            },
+            "alarm_switch": {
+                "name": "Interruptor de alarme"
+            },
+            "auto_clean": {
+                "name": "Auto limpeza"
+            },
+            "auto_relock": {
+                "name": "Retrancar autom\u00e1tico"
+            },
+            "aux_switch_scenes": {
+                "name": "Cenas do interruptor auxiliar"
+            },
+            "away_mode": {
+                "name": "Modo ausente"
+            },
+            "binding_off_to_on_sync_level": {
+                "name": "N\u00edvel de sincroniza\u00e7\u00e3o de desligado para ligado"
+            },
+            "boost_heating": {
+                "name": "Refor\u00e7ar o aquecimento"
+            },
+            "buzzer_manual_alarm": {
+                "name": "Ativa\u00e7\u00e3o manual do alarme sonoro"
+            },
+            "buzzer_manual_mute": {
+                "name": "Silenciar manualmente o alarme sonoro"
+            },
+            "child_lock": {
+                "name": "Bloqueio infantil"
+            },
+            "detach_relay": {
+                "name": "Desanexar rel\u00e9"
+            },
+            "detach_relay_id": {
+                "name": "Desativar o rel\u00e9 {id}"
+            },
+            "detached": {
+                "name": "Modo independente"
+            },
+            "detached_id": {
+                "name": "Modo independente {input_id}"
+            },
+            "dimmer_mode": {
+                "name": "Modo de atenua\u00e7\u00e3o"
+            },
+            "disable_clear_notifications_double_tap": {
+                "name": "Desativar op\u00e7\u00e3o de 2 toques para limpar notifica\u00e7\u00f5es"
+            },
+            "disable_double_click": {
+                "name": "Desativar o duplo clique"
+            },
+            "disable_led": {
+                "name": "Desativar LED"
+            },
+            "display_enabled": {
+                "name": "Ecr\u00e3 ativado"
+            },
+            "distance_tracking": {
+                "name": "Rastreio de dist\u00e2ncia"
+            },
+            "double_tap_down_enabled": {
+                "name": "Toque duplo para baixo ativado"
+            },
+            "double_tap_up_enabled": {
+                "name": "Toque duplo para cima ativado"
+            },
+            "double_up_full": {
+                "name": "Toque duplo ativado - completo"
+            },
+            "enable_pir_mode": {
+                "name": "Ativar o controlo remoto PIR"
+            },
+            "enable_siren": {
+                "name": "Ativar sirene"
+            },
+            "enable_tamper_alarm": {
+                "name": "Ativar o alarme de sabotagem"
+            },
+            "external_temperature_sensor": {
+                "name": "Sensor de temperatura externo"
+            },
+            "external_window_sensor": {
+                "name": "Sensor de janela externo"
+            },
+            "extra_button_commands": {
+                "name": "Comandos adicionais dos bot\u00f5es"
+            },
+            "factory_reset": {
+                "name": "Reposi\u00e7\u00e3o de f\u00e1brica"
+            },
+            "find_switch": {
+                "name": "Interruptor de dist\u00e2ncia"
+            },
+            "firmware_progress_led": {
+                "name": "LED de progresso do firmware"
+            },
+            "flip_indicator_light": {
+                "name": "Luz indicadora de mudan\u00e7a de dire\u00e7\u00e3o"
+            },
+            "frient_com_1": {
+                "name": "COM 1"
+            },
+            "frient_com_2": {
+                "name": "COM 2"
+            },
+            "frost_lock": {
+                "name": "Bloqueio de congelamento"
+            },
+            "frost_protection": {
+                "name": "Prote\u00e7\u00e3o anti-gelo"
+            },
+            "heartbeat_indicator": {
+                "name": "Indicador de batimento card\u00edaco"
+            },
+            "heat_available": {
+                "name": "Aquecimento dispon\u00edvel"
+            },
+            "heating_stop": {
+                "name": "Paragem do aquecimento"
+            },
+            "holiday_mode": {
+                "name": "Modo de f\u00e9rias"
+            },
+            "hooks_locked": {
+                "name": "Ganchos bloqueados"
+            },
+            "humidity_alarm": {
+                "name": "Alarme de humidade"
+            },
+            "invert_relay": {
+                "name": "Inverter rel\u00e9"
+            },
+            "invert_switch": {
+                "name": "Inverter interruptor"
+            },
+            "inverted": {
+                "name": "Invertido"
+            },
+            "led_indicator": {
+                "name": "Indicador LED"
+            },
+            "linkage_alarm": {
+                "name": "Alarme de liga\u00e7\u00e3o"
+            },
+            "local_control_id": {
+                "name": "{id} controlo local"
+            },
+            "local_protection": {
+                "name": "Prote\u00e7\u00e3o local"
+            },
+            "manual_mode": {
+                "name": "Modo manual"
+            },
+            "metering_only_mode": {
+                "name": "Modo apenas de medi\u00e7\u00e3o"
+            },
+            "mounting_mode": {
+                "name": "Modo de montagem"
+            },
+            "mute_siren": {
+                "name": "Silenciar a sirene"
+            },
+            "network_led": {
+                "name": "LED de rede"
+            },
+            "on_only_when_dark": {
+                "name": "Ligado apenas quando est\u00e1 escuro"
+            },
+            "one_led_mode": {
+                "name": "Modo 1 s\u00f3 LED"
+            },
+            "open_window": {
+                "name": "Janela aberta"
+            },
+            "output_switch": {
+                "name": "Interruptor de sa\u00edda"
+            },
+            "power_outage_memory": {
+                "name": "Mem\u00f3ria de falha de energia"
+            },
+            "prioritize_external_temperature_sensor": {
+                "name": "Priorizar sensor de temperatura externo"
+            },
+            "relay_click_in_on_off_mode": {
+                "name": "Desativar o clique do rel\u00e9 no modo ligado/desligado"
+            },
+            "remote_protection": {
+                "name": "Prote\u00e7\u00e3o remota"
+            },
+            "scale_protection": {
+                "name": "Prote\u00e7\u00e3o da balan\u00e7a"
+            },
+            "schedule_enable": {
+                "name": "Ativar agendamento"
+            },
+            "schedule_mode": {
+                "name": "Modo de agenda"
+            },
+            "self_test_switch": {
+                "name": "Auto teste"
+            },
+            "show_smiley": {
+                "name": "Mostrar smiley"
+            },
+            "silence_alarm": {
+                "name": "Silenciar o alarme"
+            },
+            "siren_on": {
+                "name": "Sirene ligada"
+            },
+            "smart_bulb_mode": {
+                "name": "Modo de l\u00e2mpada inteligente"
+            },
+            "smart_fan_mode": {
+                "name": "Modo da ventoinha inteligente"
+            },
+            "sound_enabled": {
+                "name": "Som ativado"
+            },
+            "summer_mode": {
+                "name": "Modo ver\u00e3o"
+            },
+            "switch": {
+                "name": "Interruptor"
+            },
+            "switch_enabled": {
+                "name": "Interruptor ativado"
+            },
+            "temperature_alarm": {
+                "name": "Alarme de temperatura"
+            },
+            "test_mode": {
+                "name": "Modo de teste"
+            },
+            "total_flow_reset_switch": {
+                "name": "Interruptor de reposi\u00e7\u00e3o do caudal total"
+            },
+            "touch_control": {
+                "name": "Controlo t\u00e1til"
+            },
+            "trigger_indicator": {
+                "name": "Indicador de gatilho LED"
+            },
+            "turbo_mode": {
+                "name": "Modo turbo"
+            },
+            "turn_on_led_when_off": {
+                "name": "Ligar o LED quando desligado"
+            },
+            "turn_on_led_when_on": {
+                "name": "Ligar o LED quando ligado"
+            },
+            "use_internal_window_detection": {
+                "name": "Usar dete\u00e7\u00e3o de janela interna"
+            },
+            "use_load_balancing": {
+                "name": "Usar balanceamento de carga"
+            },
+            "valve_detection": {
+                "name": "Dete\u00e7\u00e3o de v\u00e1lvula"
+            },
+            "valve_on_off_1": {
+                "name": "V\u00e1lvula 1"
+            },
+            "valve_on_off_2": {
+                "name": "V\u00e1lvula 2"
+            },
+            "water_shortage_auto_close": {
+                "name": "Fecho autom\u00e1tico por falta de \u00e1gua"
+            },
+            "window_detection": {
+                "name": "Dete\u00e7\u00e3o de janela"
+            },
+            "window_detection_function": {
+                "name": "Inverter dete\u00e7\u00e3o de janela"
+            },
+            "window_open": {
+                "name": "Janela aberta"
+            }
+        }
+    },
+    "exceptions": {
+        "no_gateway": {
+            "message": "O ZHA n\u00e3o est\u00e1 carregado, pelo que esta a\u00e7\u00e3o n\u00e3o pode ser executada."
+        }
+    },
+    "issues": {
+        "inconsistent_network_settings": {
+            "fix_flow": {
+                "step": {
+                    "init": {
+                        "description": "As defini\u00e7\u00f5es de rede do seu adaptador Zigbee s\u00e3o inconsistentes com a c\u00f3pia de seguran\u00e7a de rede mais recente. Isto acontece normalmente se outra integra\u00e7\u00e3o Zigbee (por exemplo, Zigbee2MQTT ou deCONZ) as tiver substitu\u00eddo.\n\n{diff}\n\nSe n\u00e3o alterou intencionalmente as suas defini\u00e7\u00f5es de rede, restaure a partir da c\u00f3pia de seguran\u00e7a mais recente: caso contr\u00e1rio, os seus dispositivos n\u00e3o funcionar\u00e3o.",
+                        "menu_option_descriptions": {
+                            "restore_old_settings": "Isto ir\u00e1 restaurar as defini\u00e7\u00f5es de rede para o \u00faltimo estado de funcionamento.",
+                            "use_new_settings": "Isto ir\u00e1 manter as novas defini\u00e7\u00f5es gravadas no stick. Escolha esta op\u00e7\u00e3o apenas se tiver alterado intencionalmente as defini\u00e7\u00f5es."
+                        },
+                        "menu_options": {
+                            "restore_old_settings": "Restaurar backup (recomendado)",
+                            "use_new_settings": "Manter as novas defini\u00e7\u00f5es"
+                        },
+                        "title": "As defini\u00e7\u00f5es da rede Zigbee foram alteradas"
+                    }
+                }
+            },
+            "title": "As defini\u00e7\u00f5es da rede Zigbee foram alteradas"
+        },
+        "wrong_silabs_firmware_installed_nabucasa": {
+            "description": "O seu adaptador Zigbee est\u00e1 num estado incorreto: {firmware_type}.\n\nO dispositivo pode ter instalado um firmware Thread ou multiprotocolo, ou pode ter ficado bloqueado no bootloader. Para resolver, tente desligar temporariamente o adaptador.\n\nSe o problema persistir e tiver de instalar o firmware Zigbee:\n- V\u00e1 a Configura\u00e7\u00e3o > Sistema > Hardware, selecione o dispositivo e selecione Configurar.\n- Selecione a op\u00e7\u00e3o \"Migrar para um adaptador Zigbee novo' e siga as instru\u00e7\u00f5es.",
+            "title": "Adaptador Zigbee em estado incorreto"
+        },
+        "wrong_silabs_firmware_installed_other": {
+            "description": "O seu adaptador Zigbee encontra-se num estado incorreto: {firmware_type}. O dispositivo pode ter firmware Thread ou multiprotocolo instalado, ou pode estar preso no carregador de arranque. Se o problema persistir e for necess\u00e1rio instalar o firmware Zigbee, siga as instru\u00e7\u00f5es do fabricante do adaptador Zigbee para saber como o fazer.",
+            "title": "Adaptador Zigbee em estado incorreto"
+        }
+    },
+    "options": {
+        "abort": {
+            "cannot_form_network": "N\u00e3o foi poss\u00edvel formar uma nova rede Zigbee.\n\nErro: {error}",
+            "cannot_resolve_path": "N\u00e3o foi poss\u00edvel resolver o caminho do dispositivo: {path}",
+            "cannot_restore_backup": "O adaptador para o qual est\u00e1 a efetuar o restauro n\u00e3o suporta de forma apropriada o restauro de c\u00f3pias de seguran\u00e7a.\n\nAtualize o firmware. Erro: {error}",
+            "cannot_restore_backup_no_ieee_confirm": "O adaptador que est\u00e1 a restaurar tem um firmware desatualizado e n\u00e3o pode escrever o endere\u00e7o IEEE do adaptador v\u00e1rias vezes. Atualize o firmware ou confirme a substitui\u00e7\u00e3o permanente no passo anterior.",
+            "not_zha_device": "Este dispositivo n\u00e3o \u00e9 um dispositivo ZHA",
+            "reconfigure_successful": "O ZHA migrou com \u00eaxito do adaptador antigo para o novo. D\u00ea \u00e0 sua rede Zigbee alguns minutos para estabilizar. Se j\u00e1 n\u00e3o precisar do adaptador antigo, pode deslig\u00e1-lo.",
+            "usb_probe_failed": "Falha ao sondar o dispositivo USB",
+            "wrong_firmware_installed": "O seu dispositivo est\u00e1 a executar o firmware errado e n\u00e3o pode ser utilizado com o ZHA at\u00e9 que o firmware correto seja instalado. [Foi criada uma repara\u00e7\u00e3o]({repair_url}) com mais informa\u00e7\u00f5es e instru\u00e7\u00f5es sobre como resolver o problema."
+        },
+        "error": {
+            "cannot_connect": "A liga\u00e7\u00e3o falhou",
+            "invalid_backup_json": "JSON de backup inv\u00e1lido"
+        },
+        "flow_title": "{name}",
+        "progress": {
+            "form_new_network": "A formar uma nova rede Zigbee. Como parte deste processo, procuramos um canal de rede livre, o que pode demorar um minuto.",
+            "maybe_reset_old_radio": "Repor o adaptador antigo. Foi feita uma c\u00f3pia de seguran\u00e7a do adaptador antigo e este est\u00e1 a ser reposto com a configura\u00e7\u00e3o de f\u00e1brica.",
+            "restore_backup": "Restaurar as defini\u00e7\u00f5es de rede para o novo adaptador.\n\nIsto ir\u00e1 demorar cerca de um minuto."
+        },
+        "step": {
+            "choose_automatic_backup": {
+                "data": {
+                    "choose_automatic_backup": "Escolha um backup autom\u00e1tico"
+                },
+                "description": "Restaure as suas configura\u00e7\u00f5es de rede a partir de um backup autom\u00e1tico",
+                "title": "Restaurar backup autom\u00e1tico"
+            },
+            "choose_formation_strategy": {
+                "description": "Escolha as configura\u00e7\u00f5es de rede para o seu adaptador.",
+                "menu_option_descriptions": {
+                    "choose_automatic_backup": "Isto permite-lhe alterar as defini\u00e7\u00f5es de rede do seu adaptador para um estado anterior, caso as tenha alterado.",
+                    "form_initial_network": "Isto ir\u00e1 criar uma nova rede Zigbee.",
+                    "form_new_network": "Isto ir\u00e1 criar uma nova rede Zigbee.",
+                    "reuse_settings": "Isto permitir\u00e1 ao ZHA importar as defini\u00e7\u00f5es de uma pen que tenha sido utilizada com outro software, migrando automaticamente parte da rede.",
+                    "upload_manual_backup": "Isto permitir-lhe-\u00e1 carregar um ficheiro JSON de c\u00f3pia de seguran\u00e7a a partir do ZHA ou do ficheiro `coordinator_backup.json` do Zigbee2MQTT."
+                },
+                "menu_options": {
+                    "choose_automatic_backup": "Restaurar um backup autom\u00e1tico",
+                    "form_initial_network": "Criar uma rede",
+                    "form_new_network": "Apague as configura\u00e7\u00f5es de rede e crie uma nova rede",
+                    "reuse_settings": "Manter as configura\u00e7\u00f5es de rede de adaptador",
+                    "upload_manual_backup": "Fazer upload de um backup manual"
+                },
+                "title": "Forma\u00e7\u00e3o de rede"
+            },
+            "choose_migration_strategy": {
+                "description": "Escolha como pretende migrar a c\u00f3pia de seguran\u00e7a da sua rede Zigbee do adaptador antigo para um novo.",
+                "menu_option_descriptions": {
+                    "migration_strategy_advanced": "Isto permitir-lhe-\u00e1 restaurar uma c\u00f3pia de seguran\u00e7a de rede espec\u00edfica ou carregar a sua pr\u00f3pria c\u00f3pia de seguran\u00e7a.",
+                    "migration_strategy_recommended": "Esta \u00e9 a op\u00e7\u00e3o mais r\u00e1pida para migrar para um novo adaptador."
+                },
+                "menu_options": {
+                    "migration_strategy_advanced": "Migrar manualmente",
+                    "migration_strategy_recommended": "Migrar automaticamente (recomendado)"
+                },
+                "title": "Migrar para um novo adaptador"
+            },
+            "choose_serial_port": {
+                "data": {
+                    "path": "Caminho do dispositivo de s\u00e9rie"
+                },
+                "description": "Selecione a porta s\u00e9rie do adaptador Zigbee que o Home Assistant deve utilizar. Durante a migra\u00e7\u00e3o, este ser\u00e1 o seu novo adaptador.",
+                "title": "Selecionar uma porta de s\u00e9rie"
+            },
+            "confirm_ezsp_ieee_overwrite": {
+                "data": {
+                    "overwrite_coordinator_ieee": "Substituir permanentemente o endere\u00e7o IEEE do adaptador"
+                },
+                "description": "A sua c\u00f3pia de seguran\u00e7a tem um endere\u00e7o IEEE diferente do seu adaptador. Para que a sua rede funcione corretamente, o endere\u00e7o IEEE do seu adaptador tamb\u00e9m deve ser alterado.\n\nEsta \u00e9 uma opera\u00e7\u00e3o permanente.",
+                "title": "Substituir o endere\u00e7o IEEE do adaptador"
+            },
+            "form_new_network": {
+                "title": "Forma\u00e7\u00e3o de uma nova rede"
+            },
+            "init": {
+                "description": "Ser\u00e1 efetuada uma c\u00f3pia de seguran\u00e7a e o ZHA ser\u00e1 interrompido. Deseja continuar?",
+                "title": "Alterar as defini\u00e7\u00f5es do adaptador ZHA"
+            },
+            "intent_migrate": {
+                "description": "Antes de ligar o seu novo adaptador, o seu adaptador antigo tem de ser reiniciado. Ser\u00e1 realizada uma c\u00f3pia de seguran\u00e7a autom\u00e1tica. Se estiver a usar um adaptador combinado Z-Wave e Zigbee como o HUSBZB-1, ser\u00e1 reiniciada a parte Zigbee.\n\n*Nota: se estiver a migrar de um **ConBee/RaspBee**, certifique-se de que est\u00e1 a executar o firmware `0x26720700` ou mais recente! Caso contr\u00e1rio, alguns dispositivos podem n\u00e3o ser control\u00e1veis ap\u00f3s a migra\u00e7\u00e3o at\u00e9 serem reiniciados.*\n\nDeseja continuar?",
+                "title": "Migrar para um novo adaptador"
+            },
+            "manual_pick_radio_type": {
+                "data": {
+                    "radio_type": "Tipo de adaptador"
+                },
+                "description": "Escolha o seu tipo de adaptador Zigbee",
+                "title": "Tipo de adaptador"
+            },
+            "manual_port_config": {
+                "data": {
+                    "baudrate": "Velocidade da porta de s\u00e9rie",
+                    "flow_control": "Controlo de fluxo de dados",
+                    "path": "Caminho do dispositivo serial"
+                },
+                "description": "O ZHA n\u00e3o conseguiu detetar automaticamente as configura\u00e7\u00f5es da porta de s\u00e9rie para o seu adaptador.\n\nSe est\u00e1 a usar um firmware com configura\u00e7\u00f5es n\u00e3o normalizadas, insira as configura\u00e7\u00f5es da porta de s\u00e9rie",
+                "title": "Defini\u00e7\u00f5es da porta de s\u00e9rie"
+            },
+            "maybe_reset_old_radio": {
+                "title": "Repor o adaptador antigo"
+            },
+            "plug_in_new_radio": {
+                "description": "O seu novo adaptador em `{device_path}` n\u00e3o foi encontrado.\nPor favor, ligue-o e selecione **Enviar** para continuar.",
+                "title": "Novo adaptador n\u00e3o encontrado"
+            },
+            "plug_in_old_radio": {
+                "description": "O seu antigo adaptador em `{device_path}` n\u00e3o foi encontrado. Pode tentar novamente depois de o voltar a ligar, ou saltar a reposi\u00e7\u00e3o do adaptador antigo.\n\n**Aviso:** Se saltar a reposi\u00e7\u00e3o do adaptador antigo, certifique-se de que este permanece permanentemente desligado. Voltar a lig\u00e1-lo mais tarde causar\u00e1 problemas de rede.",
+                "menu_option_descriptions": {
+                    "retry_old_radio": "Tente ligar novamente ao adaptador antigo para o repor como parte da migra\u00e7\u00e3o.",
+                    "skip_reset_old_radio": "Ignore a reposi\u00e7\u00e3o do adaptador antigo e continue com a migra\u00e7\u00e3o."
+                },
+                "menu_options": {
+                    "retry_old_radio": "Tentar novamente",
+                    "skip_reset_old_radio": "Ignorar reposi\u00e7\u00e3o"
+                },
+                "title": "Adaptador antigo n\u00e3o encontrado"
+            },
+            "prompt_migrate_or_reconfigure": {
+                "description": "Est\u00e1 a migrar para um novo adaptador ou a alterar as defini\u00e7\u00f5es do seu adaptador atual?",
+                "menu_option_descriptions": {
+                    "intent_migrate": "Isto ajud\u00e1-lo-\u00e1 a migrar a sua rede Zigbee do seu adaptador antigo para um novo.",
+                    "intent_reconfigure": "Isto permitir-lhe-\u00e1 alterar a porta s\u00e9rie do seu adaptador Zigbee atual."
+                },
+                "menu_options": {
+                    "intent_migrate": "Migrar para um novo adaptador",
+                    "intent_reconfigure": "Alterar as defini\u00e7\u00f5es do adaptador atual"
+                },
+                "title": "Migrar ou alterar as defini\u00e7\u00f5es do adaptador"
+            },
+            "restore_backup": {
+                "title": "Restaurar a rede para o novo adaptador"
+            },
+            "upload_manual_backup": {
+                "data": {
+                    "uploaded_backup_file": "Carregar um ficheiro"
+                },
+                "description": "Restaurar as defini\u00e7\u00f5es de rede a partir de um ficheiro JSON de backup carregado. Pode transferir um ficheiro de uma instala\u00e7\u00e3o ZHA diferente a partir de **Configura\u00e7\u00f5es de rede** ou utilizar um ficheiro Zigbee2MQTT `coordinator_backup.json`.",
+                "title": "Fazer upload de um backup manual"
+            },
+            "verify_radio": {
+                "description": "O adaptador que est\u00e1 a utilizar ({name}) n\u00e3o \u00e9 recomendado e o suporte para o mesmo pode ser removido no futuro. Consulte a documenta\u00e7\u00e3o da integra\u00e7\u00e3o do Zigbee Home Automation para obter [uma lista de adaptadores recomendados] ({docs_recommended_adapters_url}).",
+                "title": "Adaptador n\u00e3o recomendado"
+            }
+        }
+    },
+    "services": {
+        "clear_lock_user_code": {
+            "description": "Remove um c\u00f3digo de utilizador de uma fechadura.",
+            "fields": {
+                "code_slot": {
+                    "description": "Slot de c\u00f3digo do qual limpar o c\u00f3digo.",
+                    "name": "Slot de c\u00f3digo"
+                }
+            },
+            "name": "Remover utilizador da fechadura"
+        },
+        "disable_lock_user_code": {
+            "description": "Desativa um c\u00f3digo de utilizador numa fechadura.",
+            "fields": {
+                "code_slot": {
+                    "description": "Slot de c\u00f3digo a desativar.",
+                    "name": "Slot de c\u00f3digo"
+                }
+            },
+            "name": "Desativa utilizador da fechadura"
+        },
+        "enable_lock_user_code": {
+            "description": "Ativa um c\u00f3digo de utilizador numa fechadura.",
+            "fields": {
+                "code_slot": {
+                    "description": "Slot de c\u00f3digo a ativar.",
+                    "name": "Slot de c\u00f3digo"
+                }
+            },
+            "name": "Ativa utilizador da fechadura."
+        },
+        "issue_zigbee_cluster_command": {
+            "description": "Emite um comando no cluster especificado na entidade especificada.",
+            "fields": {
+                "args": {
+                    "description": "Argumentos a passar ao dispositivo.",
+                    "name": "Args"
+                },
+                "cluster_id": {
+                    "description": "Cluster ZCL para o qual recuperar atributos.",
+                    "name": "ID do Cluster"
+                },
+                "cluster_type": {
+                    "description": "Tipo do cluster",
+                    "name": "Tipo de cluster"
+                },
+                "command": {
+                    "description": "ID do comando a executar.",
+                    "name": "Comando"
+                },
+                "command_type": {
+                    "description": "Tipo de comando a executar.",
+                    "name": "Tipo de comando"
+                },
+                "endpoint_id": {
+                    "description": "ID do dispositivo final do cluster.",
+                    "name": "ID do dispositivo final"
+                },
+                "ieee": {
+                    "description": "Endere\u00e7o IEEE do dispositivo.",
+                    "name": "IEEE"
+                },
+                "manufacturer": {
+                    "description": "C\u00f3digo do fabricante. Utilize o valor \"-1\" para for\u00e7ar que nenhum c\u00f3digo seja definido.",
+                    "name": "Fabricante"
+                },
+                "params": {
+                    "description": "Par\u00e2metros a passar ao comando.",
+                    "name": "Par\u00e2metros"
+                }
+            },
+            "name": "Emitir um comando de cluster Zigbee"
+        },
+        "issue_zigbee_group_command": {
+            "description": "Emite um comando no cluster especificado no grupo especificado.",
+            "fields": {
+                "args": {
+                    "description": "Argumentos a passar ao dispositivo.",
+                    "name": "Args"
+                },
+                "cluster_id": {
+                    "description": "Cluster ZCL ao qual enviar o comando.",
+                    "name": "ID do Cluster"
+                },
+                "cluster_type": {
+                    "description": "Tipo do cluster",
+                    "name": "Tipo de cluster"
+                },
+                "command": {
+                    "description": "ID do comando a executar.",
+                    "name": "Comando"
+                },
+                "group": {
+                    "description": "Endere\u00e7o hexadecimal do grupo.",
+                    "name": "Grupo"
+                },
+                "manufacturer": {
+                    "description": "C\u00f3digo do fabricante. Utilize o valor \"-1\" para for\u00e7ar que nenhum c\u00f3digo seja definido.",
+                    "name": "Fabricante"
+                }
+            },
+            "name": "Emitir um comando de grupo Zigbee"
+        },
+        "permit": {
+            "description": "Permite que os nodos se juntem \u00e0 rede Zigbee.",
+            "fields": {
+                "duration": {
+                    "description": "Tempo para permitir ades\u00f5es",
+                    "name": "Dura\u00e7\u00e3o"
+                },
+                "ieee": {
+                    "description": "Endere\u00e7o IEEE do nodo que permite novas ades\u00f5es.",
+                    "name": "IEEE"
+                },
+                "install_code": {
+                    "description": "C\u00f3digo de instala\u00e7\u00e3o do dispositivo de liga\u00e7\u00e3o (deve ser combinado com o campo \"Source IEEE\").",
+                    "name": "C\u00f3digo de instala\u00e7\u00e3o"
+                },
+                "qr_code": {
+                    "description": "Fornece o endere\u00e7o IEEE e o c\u00f3digo de instala\u00e7\u00e3o do dispositivo de liga\u00e7\u00e3o (diferente entre fornecedores).",
+                    "name": "C\u00f3digo QR"
+                },
+                "source_ieee": {
+                    "description": "Endere\u00e7o IEEE do dispositivo de liga\u00e7\u00e3o (deve ser combinado com o campo \"C\u00f3digo de instala\u00e7\u00e3o\").",
+                    "name": "Origem IEEE"
+                }
+            },
+            "name": "Permitir"
+        },
+        "reconfigure_device": {
+            "description": "Reconfigura um dispositivo ZHA (curar dispositivo). Use esta a\u00e7\u00e3o se estiver a ter problemas com o dispositivo. Se o dispositivo em quest\u00e3o for alimentado por bateria, certifique-se de que est\u00e1 acordado e a aceitar comandos quando usar esta a\u00e7\u00e3o.",
+            "fields": {
+                "ieee": {
+                    "description": "Endere\u00e7o IEEE do dispositivo a reconfigurar.",
+                    "name": "IEEE"
+                }
+            },
+            "name": "Reconfigurar dispositivo"
+        },
+        "remove": {
+            "description": "Remove um nodo da rede Zigbee.",
+            "fields": {
+                "ieee": {
+                    "description": "Endere\u00e7o IEEE do nodo a remover.",
+                    "name": "IEEE"
+                }
+            },
+            "name": "Remover"
+        },
+        "set_lock_user_code": {
+            "description": "Define um c\u00f3digo de utilizador numa fechadura.",
+            "fields": {
+                "code_slot": {
+                    "description": "Slot de c\u00f3digo para definir o c\u00f3digo.",
+                    "name": "Slot de c\u00f3digo"
+                },
+                "user_code": {
+                    "description": "C\u00f3digo a definir.",
+                    "name": "C\u00f3digo"
+                }
+            },
+            "name": "Defina o c\u00f3digo de utilizador do bloqueio"
+        },
+        "set_zigbee_cluster_attribute": {
+            "description": "Define um valor de atributo para o cluster especificado na entidade especificada.",
+            "fields": {
+                "attribute": {
+                    "description": "ID do atributo a definir.",
+                    "name": "Atributo"
+                },
+                "cluster_id": {
+                    "description": "Cluster ZCL para o qual recuperar atributos.",
+                    "name": "ID do Cluster"
+                },
+                "cluster_type": {
+                    "description": "Tipo do cluster",
+                    "name": "Tipo de cluster"
+                },
+                "endpoint_id": {
+                    "description": "ID do dispositivo final do cluster.",
+                    "name": "ID do dispositivo final"
+                },
+                "ieee": {
+                    "description": "Endere\u00e7o IEEE do dispositivo.",
+                    "name": "IEEE"
+                },
+                "manufacturer": {
+                    "description": "C\u00f3digo do fabricante. Utilize o valor \"-1\" para for\u00e7ar que nenhum c\u00f3digo seja definido.",
+                    "name": "Fabricante"
+                },
+                "value": {
+                    "description": "Valor a escrever no atributo.",
+                    "name": "Valor"
+                }
+            },
+            "name": "Definir atributo de cluster Zigbee"
+        },
+        "warning_device_squawk": {
+            "description": "Esta a\u00e7\u00e3o utiliza as capacidades do WD para emitir um pulso r\u00e1pido aud\u00edvel/vis\u00edvel chamado \"squawk\". O comando squawk n\u00e3o tem efeito se o WD estiver atualmente ativo (aviso em curso).",
+            "fields": {
+                "ieee": {
+                    "description": "Endere\u00e7o IEEE do dispositivo.",
+                    "name": "IEEE"
+                },
+                "level": {
+                    "description": "O campo de n\u00edvel de grito \u00e9 utilizado como uma enumera\u00e7\u00e3o de 2 bits e determina a intensidade do som aud\u00edvel do grito, conforme indicado na Tabela 8-26 da especifica\u00e7\u00e3o ZCL - Valores do campo de n\u00edvel de grito.",
+                    "name": "N\u00edvel"
+                },
+                "mode": {
+                    "description": "O campo Squawk Mode \u00e9 usado como uma enumera\u00e7\u00e3o de 4 bits, e pode ter um dos valores mostrados na Tabela 8-24 da especifica\u00e7\u00e3o ZCL - Squawk Mode Field. A opera\u00e7\u00e3o exacta de cada modo (como o WD \"squawk\") \u00e9 espec\u00edfica da implementa\u00e7\u00e3o.",
+                    "name": "Modo"
+                },
+                "strobe": {
+                    "description": "O campo estrobosc\u00f3pico \u00e9 utilizado como um booleano e determina se a indica\u00e7\u00e3o visual tamb\u00e9m \u00e9 necess\u00e1ria para al\u00e9m do sinal sonoro, como mostrado na Tabela 8-25 da especifica\u00e7\u00e3o ZCL - Bit estrobosc\u00f3pico.",
+                    "name": "Estrobosc\u00f3pio"
+                }
+            },
+            "name": "Aviso sonoro do dispositivo"
+        },
+        "warning_device_warn": {
+            "description": "Esta a\u00e7\u00e3o inicia a opera\u00e7\u00e3o do dispositivo de aviso. O dispositivo de aviso alerta a \u00e1rea circundante com sinais aud\u00edveis (sirene) e visuais (estrobosc\u00f3pio).",
+            "fields": {
+                "duration": {
+                    "description": "Dura\u00e7\u00e3o solicitada do aviso, em segundos (16 bits). Se ambos, o Estrobosc\u00f3pio e o Modo de Aviso, forem \"0\", este campo \u00e9 ignorado.",
+                    "name": "Dura\u00e7\u00e3o"
+                },
+                "duty_cycle": {
+                    "description": "Indica a dura\u00e7\u00e3o do ciclo de flash. Isto permite variar a dura\u00e7\u00e3o do flash para diferentes tipos de alarme (por exemplo, inc\u00eandio, pol\u00edcia, ladr\u00e3o). O intervalo v\u00e1lido \u00e9 de 0-100 em incrementos de 10. Todos os outros valores devem ser arredondados para o valor v\u00e1lido mais pr\u00f3ximo. O estrobosc\u00f3pio calcula um ciclo de trabalho durante uma dura\u00e7\u00e3o de um segundo. O estado LIGADO deve preceder o estado DESLIGADO. Por exemplo, se o campo Ciclo de Trabalho do Estrobosc\u00f3pio especificar \"40\", ent\u00e3o o estrobosc\u00f3pio pisca LIGADO durante 4/10 de segundo e depois DESLIGA durante 6/10 de segundo.",
+                    "name": "Ciclo de trabalho"
+                },
+                "ieee": {
+                    "description": "Endere\u00e7o IEEE do dispositivo.",
+                    "name": "IEEE"
+                },
+                "intensity": {
+                    "description": "Indica a intensidade do estrobosc\u00f3pio, conforme mostrado na Tabela 8-23 da especifica\u00e7\u00e3o ZCL. Este atributo \u00e9 projetado para variar a sa\u00edda do estrobosc\u00f3pio (i.e., brilho) e n\u00e3o a sua frequ\u00eancia, que \u00e9 detalhada na sec\u00e7\u00e3o 8.4.2.3.1.6 da especifica\u00e7\u00e3o ZCL.",
+                    "name": "Intensidade"
+                },
+                "level": {
+                    "description": "O campo N\u00edvel da Sirene \u00e9 usado como uma enumera\u00e7\u00e3o de 2 bits e indica a intensidade do som aud\u00edvel, conforme mostrado na Tabela 8-22 da especifica\u00e7\u00e3o ZCL.",
+                    "name": "N\u00edvel"
+                },
+                "mode": {
+                    "description": "O campo Modo de Aviso \u00e9 usado como uma enumera\u00e7\u00e3o de 4 bits e pode ter um dos valores de 0 a 6 definidos abaixo na tabela 8-20 da especifica\u00e7\u00e3o ZCL. O comportamento exato do dispositivo de aviso em cada modo est\u00e1 de acordo com as normas de seguran\u00e7a relevantes.",
+                    "name": "Modo"
+                },
+                "strobe": {
+                    "description": "O campo Strobe \u00e9 usado como uma enumera\u00e7\u00e3o de 2 bits e determina se a indica\u00e7\u00e3o visual \u00e9 necess\u00e1ria al\u00e9m da sirene aud\u00edvel, conforme indicado na Tabela 8-21 da especifica\u00e7\u00e3o ZCL. \"0\" significa sem estrobosc\u00f3pio, \"1\" significa estrobosc\u00f3pio. Se o campo Strobe for \"1\" e o Modo de Aviso for \"0\" (\"Parar\"), ent\u00e3o apenas o estrobosc\u00f3pio \u00e9 ativado.",
+                    "name": "Estrobosc\u00f3pio"
+                }
+            },
+            "name": "O dispositivo de aviso inicia o alerta"
+        }
+    }
+}

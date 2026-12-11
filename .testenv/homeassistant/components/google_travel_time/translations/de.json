@@ -1,0 +1,203 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Standort ist bereits konfiguriert"
+        },
+        "error": {
+            "cannot_connect": "Verbindung fehlgeschlagen",
+            "invalid_auth": "Ung\u00fcltige Authentifizierung",
+            "permission_denied": "Die Routes API ist f\u00fcr diesen API-Schl\u00fcssel nicht aktiviert. Detaillierte Informationen findest du in der Einrichtungsanleitung.",
+            "timeout_connect": "Zeit\u00fcberschreitung beim Verbindungsaufbau"
+        },
+        "step": {
+            "reconfigure": {
+                "data": {
+                    "api_key": "API-Schl\u00fcssel",
+                    "destination": "Zielpunkt",
+                    "origin": "Startpunkt"
+                },
+                "description": "Du kannst den Start- und den Zielpunkt in Form einer Adresse, Breiten-/L\u00e4ngenkoordinaten oder einer Entit\u00e4ts-ID, die diese Informationen in ihrem Zustand bereitstellt, einer Entit\u00e4ts-ID mit Breitengrad- und L\u00e4ngengrad-Attributen oder dem Anzeigenamen einer Zone (Gro\u00df-/Kleinschreibung beachten) angeben"
+            },
+            "user": {
+                "data": {
+                    "api_key": "API-Schl\u00fcssel",
+                    "destination": "Zielpunkt",
+                    "origin": "Startpunkt"
+                },
+                "description": "Du kannst den Start- und den Zielpunkt in Form einer Adresse, Breiten-/L\u00e4ngenkoordinaten oder einer Entit\u00e4ts-ID, die diese Informationen in ihrem Zustand bereitstellt, einer Entit\u00e4ts-ID mit Breitengrad- und L\u00e4ngengrad-Attributen oder dem Anzeigenamen einer Zone (Gro\u00df-/Kleinschreibung beachten) angeben"
+            }
+        }
+    },
+    "exceptions": {
+        "api_error": {
+            "message": "Google API-Fehler: {error}"
+        },
+        "permission_denied": {
+            "message": "Die Routes API ist f\u00fcr diesen API-Schl\u00fcssel nicht aktiviert. Detaillierte Informationen findest du in der Einrichtungsanleitung."
+        }
+    },
+    "issues": {
+        "routes_api_disabled": {
+            "description": "Deine Google-Travel-Time-Integration `{entry_title}` verwendet einen API-Schl\u00fcssel, f\u00fcr den die Routes API nicht aktiviert ist\n\nBitte folge den Anweisungen zur [Aktivierung der API f\u00fcr dein Projekt]({enable_api_url}) und stelle sicher, dass deine [API-Schl\u00fcssel-Einschr\u00e4nkungen]({api_key_restrictions_url}) den Zugriff auf die Routes API erlauben.\n\nNach der Aktivierung der API wird dieses Problem automatisch behoben.",
+            "title": "Die Routes API muss aktiviert sein"
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "avoid": "Vermeiden",
+                    "language": "Sprache",
+                    "mode": "Reisemodus",
+                    "time": "Uhrzeit",
+                    "time_type": "Zeittyp",
+                    "traffic_model": "Verkehrsmodell",
+                    "transit_mode": "Modus f\u00fcr Bus & Bahn",
+                    "transit_routing_preference": "Routen-Pr\u00e4ferenz f\u00fcr Bus & Bahn",
+                    "units": "Einheiten"
+                },
+                "description": "Du kannst optional entweder eine Abfahrtszeit oder eine Ankunftszeit in Form einer 24-Stunden-Zeitzeichenfolge wie `08:00:00` angeben."
+            }
+        }
+    },
+    "selector": {
+        "avoid": {
+            "options": {
+                "ferries": "F\u00e4hren",
+                "highways": "Autobahnen",
+                "indoor": "Innenbereich",
+                "none": "Nichts vermeiden",
+                "tolls": "Mautgeb\u00fchren"
+            }
+        },
+        "mode": {
+            "options": {
+                "bicycling": "Mit dem Fahrrad",
+                "driving": "Mit dem Auto",
+                "transit": "Mit Bus & Bahn",
+                "walking": "Zu Fu\u00df"
+            }
+        },
+        "time_type": {
+            "options": {
+                "arrival_time": "Ankunftszeit",
+                "departure_time": "Abfahrtszeit"
+            }
+        },
+        "traffic_model": {
+            "options": {
+                "best_guess": "Beste Sch\u00e4tzung",
+                "optimistic": "Optimistisch",
+                "pessimistic": "Pessimistisch"
+            }
+        },
+        "transit_mode": {
+            "options": {
+                "bus": "Bus",
+                "rail": "S-Bahn",
+                "subway": "U-Bahn",
+                "train": "Zug",
+                "tram": "Stra\u00dfenbahn"
+            }
+        },
+        "transit_routing_preference": {
+            "options": {
+                "fewer_transfers": "Weniger Umstiege",
+                "less_walking": "Weniger zu Fu\u00df"
+            }
+        },
+        "units": {
+            "options": {
+                "imperial": "Imperiales System",
+                "metric": "Metrisches System"
+            }
+        }
+    },
+    "services": {
+        "get_transit_times": {
+            "description": "Ruft Routenalternativen und Reisezeiten zwischen zwei Orten unter Nutzung \u00f6ffentlicher Verkehrsmittel ab.",
+            "fields": {
+                "arrival_time": {
+                    "description": "Die gew\u00fcnschte Ankunftszeit.",
+                    "name": "Ankunftszeit"
+                },
+                "config_entry_id": {
+                    "description": "Der f\u00fcr diese Aktion zu verwendende Konfigurationseintrag.",
+                    "name": "Konfigurationseintrag"
+                },
+                "departure_time": {
+                    "description": "Die gew\u00fcnschte Abfahrtszeit.",
+                    "name": "Abfahrtszeit"
+                },
+                "destination": {
+                    "description": "Der Zielpunkt der Route.",
+                    "name": "Zielpunkt"
+                },
+                "language": {
+                    "description": "Die f\u00fcr die Antwort zu verwendende Sprache.",
+                    "name": "Sprache"
+                },
+                "origin": {
+                    "description": "Der Startpunkt der Route.",
+                    "name": "Startpunkt"
+                },
+                "transit_mode": {
+                    "description": "Der bevorzugte Modus f\u00fcr \u00f6ffentliche Verkehrsmittel.",
+                    "name": "Modus f\u00fcr Bus & Bahn"
+                },
+                "transit_routing_preference": {
+                    "description": "Die Routen-Pr\u00e4ferenz f\u00fcr Bus & Bahn",
+                    "name": "Routen-Pr\u00e4ferenz f\u00fcr Bus & Bahn"
+                },
+                "units": {
+                    "description": "Welches Einheitensystem verwendet werden soll.",
+                    "name": "Einheiten"
+                }
+            },
+            "name": "Fahrzeiten abrufen"
+        },
+        "get_travel_times": {
+            "description": "Ruft Routenalternativen und Reisezeiten zwischen zwei Orten ab.",
+            "fields": {
+                "avoid": {
+                    "description": "Merkmale, die bei der Routenberechnung vermieden werden sollten.",
+                    "name": "Vermeiden"
+                },
+                "config_entry_id": {
+                    "description": "Der f\u00fcr diese Aktion zu verwendende Konfigurationseintrag.",
+                    "name": "Konfigurationseintrag"
+                },
+                "departure_time": {
+                    "description": "Die gew\u00fcnschte Abfahrtszeit.",
+                    "name": "Abfahrtszeit"
+                },
+                "destination": {
+                    "description": "Der Zielpunkt der Route.",
+                    "name": "Zielpunkt"
+                },
+                "language": {
+                    "description": "Die f\u00fcr die Antwort zu verwendende Sprache.",
+                    "name": "Sprache"
+                },
+                "mode": {
+                    "description": "Die Art der Bef\u00f6rderung.",
+                    "name": "Reisemodus"
+                },
+                "origin": {
+                    "description": "Der Startpunkt der Route.",
+                    "name": "Startpunkt"
+                },
+                "traffic_model": {
+                    "description": "Das Verkehrsmodell, das bei der Berechnung der Fahrrouten verwendet werden soll.",
+                    "name": "Verkehrsmodell"
+                },
+                "units": {
+                    "description": "Welches Einheitensystem verwendet werden soll.",
+                    "name": "Einheiten"
+                }
+            },
+            "name": "Reisezeiten abrufen"
+        }
+    },
+    "title": "Google Maps Reisezeit"
+}

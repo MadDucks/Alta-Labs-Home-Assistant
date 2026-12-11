@@ -1,0 +1,489 @@
+{
+    "common": {
+        "add_topic_description": "St\u00e4ll in ett topic f\u00f6r aviseringar.",
+        "sequence_id": "Sekvens-ID",
+        "topic": "Topic"
+    },
+    "config": {
+        "abort": {
+            "account_mismatch": "Den tillhandah\u00e5llna \u00e5tkomsttokenen motsvarar kontot \"{wrong_username}\". V\u00e4nligen autentisera igen med kontot **\"{username}\"**",
+            "already_configured": "Tj\u00e4nsten \u00e4r redan konfigurerad"
+        },
+        "error": {
+            "cannot_connect": "Det gick inte att ansluta",
+            "invalid_auth": "Ogiltig autentisering",
+            "unknown": "Ov\u00e4ntat fel"
+        },
+        "step": {
+            "reauth_confirm": {
+                "data": {
+                    "password": "L\u00f6senord",
+                    "token": "\u00c5tkomsttoken"
+                },
+                "data_description": {
+                    "password": "Ange det l\u00f6senord som h\u00f6r till det ovann\u00e4mnda anv\u00e4ndarnamnet f\u00f6r att automatiskt skapa en \u00e5tkomsttoken",
+                    "token": "Ange en ny \u00e5tkomsttoken. F\u00f6r att skapa en ny \u00e5tkomsttoken, navigera till Konto \u2192 \u00c5tkomsttoken och klicka p\u00e5 skapa \u00e5tkomsttoken"
+                },
+                "description": "\u00c5tkomsttoken f\u00f6r **\"{username}\"** \u00e4r ogiltig. F\u00f6r att autentisera p\u00e5 nytt med ntfy-tj\u00e4nsten kan du antingen logga in med ditt l\u00f6senord (en ny \u00e5tkomsttoken skapas automatiskt) eller s\u00e5 kan du direkt tillhandah\u00e5lla en giltig \u00e5tkomsttoken",
+                "title": "Autentisera p\u00e5 nytt med ntfy ({name})"
+            },
+            "reconfigure": {
+                "data": {
+                    "password": "L\u00f6senord",
+                    "token": "\u00c5tkomsttoken",
+                    "username": "Anv\u00e4ndarnamn"
+                },
+                "data_description": {
+                    "password": "Ange l\u00f6senordet som motsvarar det angivna anv\u00e4ndarnamnet f\u00f6r autentisering",
+                    "token": "Ange en ny eller befintlig \u00e5tkomsttoken. F\u00f6r att skapa en ny \u00e5tkomsttoken navigerar du till Konto \u2192 \u00c5tkomsttoken och v\u00e4ljer \"Skapa \u00e5tkomsttoken",
+                    "username": "Ange anv\u00e4ndarnamnet som kr\u00e4vs f\u00f6r att autentisera med skyddade ntfy-topics"
+                },
+                "description": "Du kan antingen logga in med ditt **ntfy**-anv\u00e4ndarnamn och l\u00f6senord, s\u00e5 skapar Home Assistant automatiskt en access-token f\u00f6r att autentisera med **ntfy**, eller s\u00e5 kan du ange en access-token direkt",
+                "title": "Konfiguration f\u00f6r {name}"
+            },
+            "reconfigure_user": {
+                "data": {
+                    "password": "L\u00f6senord",
+                    "token": "\u00c5tkomsttoken"
+                },
+                "data_description": {
+                    "password": "Ange det l\u00f6senord som h\u00f6r till det ovann\u00e4mnda anv\u00e4ndarnamnet f\u00f6r att automatiskt skapa en \u00e5tkomsttoken",
+                    "token": "Ange en ny eller befintlig \u00e5tkomsttoken. F\u00f6r att skapa en ny \u00e5tkomsttoken navigerar du till Konto \u2192 \u00c5tkomsttoken och v\u00e4ljer \"Skapa \u00e5tkomsttoken"
+                },
+                "description": "Ange l\u00f6senordet f\u00f6r **{username}** nedan. Home Assistant kommer automatiskt att skapa en ny accesstoken f\u00f6r att autentisera med **ntfy**. Du kan ocks\u00e5 direkt tillhandah\u00e5lla en giltig \u00e5tkomsttoken",
+                "title": "Konfiguration f\u00f6r {name}"
+            },
+            "user": {
+                "data": {
+                    "url": "URL f\u00f6r tj\u00e4nsten",
+                    "verify_ssl": "Verifiera SSL-certifikat"
+                },
+                "data_description": {
+                    "url": "Adress till ntfy-tj\u00e4nsten. \u00c4ndra detta om du vill anv\u00e4nda en annan server",
+                    "verify_ssl": "Aktivera verifiering av SSL-certifikat f\u00f6r s\u00e4kra anslutningar. Inaktivera endast om du ansluter till en ntfy-instans med ett sj\u00e4lvsignerat certifikat"
+                },
+                "description": "Konfigurera **ntfy** push-aviseringstj\u00e4nst",
+                "sections": {
+                    "auth": {
+                        "data": {
+                            "password": "L\u00f6senord",
+                            "username": "Anv\u00e4ndarnamn"
+                        },
+                        "data_description": {
+                            "password": "Ange l\u00f6senordet som motsvarar det angivna anv\u00e4ndarnamnet f\u00f6r autentisering",
+                            "username": "Ange anv\u00e4ndarnamnet som kr\u00e4vs f\u00f6r att autentisera med skyddade ntfy-topics"
+                        },
+                        "description": "Beroende p\u00e5 om servern \u00e4r konfigurerad f\u00f6r att st\u00f6dja \u00e5tkomstkontroll kan vissa topics vara l\u00e4s-/skrivskyddade s\u00e5 att endast anv\u00e4ndare med r\u00e4tt inloggningsuppgifter kan prenumerera p\u00e5 eller publicera till dem. F\u00f6r att publicera/prenumerera p\u00e5 skyddade topics kan du ange ett anv\u00e4ndarnamn och l\u00f6senord. Home Assistant genererar automatiskt en \u00e5tkomsttoken f\u00f6r att autentisera med ntfy.",
+                        "name": "Autentisering"
+                    }
+                }
+            }
+        }
+    },
+    "config_subentries": {
+        "topic": {
+            "abort": {
+                "already_configured": "Topic \u00e4r redan konfigurerat"
+            },
+            "entry_type": "Topic",
+            "error": {
+                "cannot_connect": "Det gick inte att ansluta",
+                "invalid_topic": "Ogiltigt topic. Endast bokst\u00e4ver, siffror, understreck eller bindestreck till\u00e5tna.",
+                "publish_forbidden": "Publicering till detta topic \u00e4r f\u00f6rbjudet",
+                "unknown": "Ov\u00e4ntat fel"
+            },
+            "initiate_flow": {
+                "user": "L\u00e4gg till topic"
+            },
+            "step": {
+                "add_topic": {
+                    "data": {
+                        "name": "Visningsnamn",
+                        "topic": "Topic"
+                    },
+                    "data_description": {
+                        "name": "St\u00e4ll in ett alternativt namn som ska visas ist\u00e4llet f\u00f6r denna topic. Detta hj\u00e4lper till att l\u00e4ttare identifiera topics med komplexa eller sv\u00e5rl\u00e4sta namn.",
+                        "topic": "Ange namnet p\u00e5 det topic som du vill anv\u00e4nda f\u00f6r aviseringar. Vissa topics kanske inte \u00e4r l\u00f6senordsskyddade, s\u00e5 v\u00e4lj ett namn som inte \u00e4r l\u00e4tt att gissa."
+                    },
+                    "description": "St\u00e4ll in ett topic f\u00f6r aviseringar.",
+                    "sections": {
+                        "filter": {
+                            "data": {
+                                "filter_message": "Filtrera efter meddelandeinneh\u00e5ll",
+                                "filter_priority": "Filtrera efter prioritet",
+                                "filter_tags": "Filtrera efter taggar",
+                                "filter_title": "Filtrera efter titel"
+                            },
+                            "data_description": {
+                                "filter_message": "Inkludera meddelanden med inneh\u00e5ll som exakt matchar den angivna texten",
+                                "filter_priority": "Inkludera meddelanden som matchar n\u00e5gon av de valda prioritetsniv\u00e5erna. Om ingen prioritet \u00e4r vald inkluderas alla meddelanden som standard.",
+                                "filter_tags": "Inkludera endast meddelanden som har alla valda taggar",
+                                "filter_title": "Inkludera meddelanden med en titel som exakt matchar den angivna texten"
+                            },
+                            "description": "Anv\u00e4nd filter f\u00f6r att begr\u00e4nsa antalet meddelanden som tas emot n\u00e4r Home Assistant prenumererar p\u00e5 \u00e4mnet. Filter g\u00e4ller endast f\u00f6r h\u00e4ndelsentiteten.",
+                            "name": "Meddelandefilter (valfritt)"
+                        }
+                    },
+                    "title": "Topic"
+                },
+                "reconfigure": {
+                    "data": {
+                        "filter_message": "Filtrera efter meddelandeinneh\u00e5ll",
+                        "filter_priority": "Filtrera efter prioritet",
+                        "filter_tags": "Filtrera efter taggar",
+                        "filter_title": "Filtrera efter titel"
+                    },
+                    "data_description": {
+                        "filter_message": "Inkludera meddelanden med inneh\u00e5ll som exakt matchar den angivna texten",
+                        "filter_priority": "Inkludera meddelanden som matchar n\u00e5gon av de valda prioritetsniv\u00e5erna. Om ingen prioritet \u00e4r vald inkluderas alla meddelanden som standard.",
+                        "filter_tags": "Inkludera endast meddelanden som har alla valda taggar",
+                        "filter_title": "Inkludera meddelanden med en titel som exakt matchar den angivna texten"
+                    },
+                    "description": "Anv\u00e4nd filter f\u00f6r att begr\u00e4nsa antalet meddelanden som tas emot n\u00e4r Home Assistant prenumererar p\u00e5 \u00e4mnet. Filter g\u00e4ller endast f\u00f6r h\u00e4ndelsentiteten.",
+                    "title": "Meddelandefilter f\u00f6r {topic}"
+                },
+                "user": {
+                    "description": "St\u00e4ll in ett topic f\u00f6r aviseringar.",
+                    "menu_options": {
+                        "add_topic": "Ange topic",
+                        "generate_topic": "Generera namn p\u00e5 topic"
+                    },
+                    "title": "Topic"
+                }
+            }
+        }
+    },
+    "entity": {
+        "event": {
+            "subscribe": {
+                "state_attributes": {
+                    "actions": {
+                        "name": "\u00c5tg\u00e4rder"
+                    },
+                    "attachment": {
+                        "name": "Bilaga"
+                    },
+                    "click": {
+                        "name": "Klick"
+                    },
+                    "event_type": {
+                        "state": {
+                            "triggered": "Utl\u00f6st"
+                        }
+                    },
+                    "expires": {
+                        "name": "L\u00f6per ut"
+                    },
+                    "icon": {
+                        "name": "Ikon"
+                    },
+                    "message": {
+                        "name": "Meddelande"
+                    },
+                    "priority": {
+                        "name": "Prioritet"
+                    },
+                    "sequence_id": {
+                        "name": "Sekvens-ID"
+                    },
+                    "tags": {
+                        "name": "Taggar"
+                    },
+                    "time": {
+                        "name": "Tid"
+                    },
+                    "title": {
+                        "name": "Titel"
+                    },
+                    "topic": {
+                        "name": "\u00c4mne"
+                    }
+                }
+            }
+        },
+        "sensor": {
+            "attachment_bandwidth": {
+                "name": "Bandbreddsgr\u00e4ns f\u00f6r bilagor"
+            },
+            "attachment_expiry_duration": {
+                "name": "Utg\u00e5ngsdatum f\u00f6r bilagor"
+            },
+            "attachment_file_size": {
+                "name": "Storleksgr\u00e4ns f\u00f6r bilagor"
+            },
+            "attachment_total_size": {
+                "name": "F\u00f6rvaring av bilagor"
+            },
+            "attachment_total_size_limit": {
+                "name": "Lagringsgr\u00e4ns f\u00f6r bilagor"
+            },
+            "attachment_total_size_remaining": {
+                "name": "\u00c5terst\u00e5ende lagringsutrymme f\u00f6r bilagor"
+            },
+            "calls": {
+                "name": "Ringda telefonsamtal",
+                "unit_of_measurement": "samtal"
+            },
+            "calls_limit": {
+                "name": "Anv\u00e4ndningsgr\u00e4ns f\u00f6r telefonsamtal",
+                "unit_of_measurement": "samtal"
+            },
+            "calls_remaining": {
+                "name": "\u00c5terst\u00e5ende telefonsamtal",
+                "unit_of_measurement": "samtal"
+            },
+            "emails": {
+                "name": "Skickade e-postmeddelanden",
+                "unit_of_measurement": "e-postmeddelanden"
+            },
+            "emails_limit": {
+                "name": "Begr\u00e4nsning av e-postanv\u00e4ndning",
+                "unit_of_measurement": "e-postmeddelanden"
+            },
+            "emails_remaining": {
+                "name": "\u00c5terst\u00e5ende e-postmeddelanden",
+                "unit_of_measurement": "e-postmeddelanden"
+            },
+            "messages": {
+                "name": "Meddelanden publicerade",
+                "unit_of_measurement": "meddelanden"
+            },
+            "messages_expiry_duration": {
+                "name": "Giltighetstid f\u00f6r meddelanden"
+            },
+            "messages_limit": {
+                "name": "Anv\u00e4ndningsgr\u00e4ns f\u00f6r meddelanden",
+                "unit_of_measurement": "meddelanden"
+            },
+            "messages_remaining": {
+                "name": "\u00c5terst\u00e5ende meddelanden",
+                "unit_of_measurement": "meddelanden"
+            },
+            "reservations": {
+                "name": "Reserverade \u00e4mnen",
+                "unit_of_measurement": "\u00e4mnen"
+            },
+            "reservations_limit": {
+                "name": "Gr\u00e4ns f\u00f6r reserverade \u00e4mnen",
+                "unit_of_measurement": "\u00e4mnen"
+            },
+            "reservations_remaining": {
+                "name": "\u00c5terst\u00e5ende reserverade \u00e4mnen",
+                "unit_of_measurement": "\u00e4mnen"
+            },
+            "tier": {
+                "name": "Prenumerationsniv\u00e5",
+                "state": {
+                    "business": "F\u00f6retag",
+                    "free": "Gratis",
+                    "pro": "Pro",
+                    "supporter": "Supporter"
+                }
+            }
+        },
+        "update": {
+            "update": {
+                "name": "ntfy-version"
+            }
+        }
+    },
+    "exceptions": {
+        "authentication_error": {
+            "message": "Det gick inte att autentisera med ntfy-tj\u00e4nsten. V\u00e4nligen verifiera dina inloggningsuppgifter"
+        },
+        "clear_failed": {
+            "message": "Det gick inte att st\u00e4nga avisering"
+        },
+        "connection_error": {
+            "message": "Det gick inte att ansluta till ntfy-tj\u00e4nsten p\u00e5 grund av ett anslutningsfel"
+        },
+        "delay_no_call": {
+            "message": "Aviseringar om f\u00f6rdr\u00f6jda samtal st\u00f6ds inte"
+        },
+        "delay_no_email": {
+            "message": "F\u00f6rdr\u00f6jda e-postmeddelanden st\u00f6ds inte"
+        },
+        "delete_failed": {
+            "message": "Det gick inte att ta bort avisering"
+        },
+        "entity_not_found": {
+            "message": "Den valda ntfy entiteten kunde inte hittas."
+        },
+        "entry_not_loaded": {
+            "message": "Den valda ntfy tj\u00e4nsten \u00e4r f\u00f6r n\u00e4rvarande inte laddad eller inaktiverad i Home Assistant."
+        },
+        "media_source_not_supported": {
+            "message": "Mediek\u00e4llan st\u00f6ds f\u00f6r n\u00e4rvarande inte"
+        },
+        "publish_failed_exception": {
+            "message": "Det gick inte att publicera aviseringen p\u00e5 grund av ett anslutningsfel"
+        },
+        "publish_failed_request_error": {
+            "message": "Det gick inte att publicera meddelande: {error_msg}"
+        },
+        "server_error": {
+            "message": "Det gick inte att ansluta till ntfy-tj\u00e4nsten p\u00e5 grund av ett serverfel: {error_msg}"
+        },
+        "timeout_error": {
+            "message": "Det gick inte att ansluta till ntfy-tj\u00e4nsten p\u00e5 grund av en timeout f\u00f6r anslutningen"
+        },
+        "update_check_failed": {
+            "message": "Misslyckades med att s\u00f6ka efter den senaste ntfy-uppdateringen"
+        }
+    },
+    "issues": {
+        "topic_protected": {
+            "fix_flow": {
+                "step": {
+                    "confirm": {
+                        "title": "\u00c4mne {topic} \u00e4r skyddat"
+                    }
+                }
+            },
+            "title": "Prenumerationen misslyckades: \u00c4mnet {topic} \u00e4r skyddat"
+        }
+    },
+    "selector": {
+        "actions": {
+            "fields": {
+                "action": {
+                    "description": "V\u00e4lj vilken typ av \u00e5tg\u00e4rd som ska l\u00e4ggas till i aviseringen",
+                    "name": "\u00c5tg\u00e4rdstyp"
+                },
+                "body": {
+                    "description": "Body i HTTP-beg\u00e4ran f\u00f6r `http`-\u00e5tg\u00e4rder.",
+                    "name": "HTTP-body"
+                },
+                "clear": {
+                    "description": "Ta bort avisering efter att \u00e5tg\u00e4rdsknappen har tryckts p\u00e5",
+                    "name": "Ta bort avisering"
+                },
+                "extras": {
+                    "description": "Extrafunktioner att inkludera i avsikten som nyckel-v\u00e4rde-par f\u00f6r 'broadcast'-\u00e5tg\u00e4rder",
+                    "name": "Avsikt extra"
+                },
+                "headers": {
+                    "description": "Ytterligare HTTP-headers som nyckel-v\u00e4rde-par f\u00f6r 'http'-\u00e5tg\u00e4rder",
+                    "name": "HTTP-rubriker"
+                },
+                "intent": {
+                    "description": "Android-intent som ska skickas n\u00e4r \u00e5tg\u00e4rden \u201dbroadcast\u201d utl\u00f6ses",
+                    "name": "Avsikt"
+                },
+                "label": {
+                    "description": "Etikett f\u00f6r \u00e5tg\u00e4rdsknappen",
+                    "name": "Etikett"
+                },
+                "method": {
+                    "description": "HTTP-metod att anv\u00e4nda f\u00f6r \u00e5tg\u00e4rden 'http'",
+                    "name": "HTTP-metod"
+                },
+                "url": {
+                    "description": "URL att \u00f6ppna f\u00f6r \u00e5tg\u00e4rden 'visa' eller att beg\u00e4ra f\u00f6r \u00e5tg\u00e4rden 'http'",
+                    "name": "URL"
+                },
+                "value": {
+                    "description": "V\u00e4rde att kopiera till urklipp n\u00e4r \u00e5tg\u00e4rden 'kopiera' utl\u00f6ses",
+                    "name": "V\u00e4rde"
+                }
+            }
+        },
+        "priority": {
+            "options": {
+                "1": "Minimum",
+                "2": "L\u00e5g",
+                "3": "Standard",
+                "4": "H\u00f6g",
+                "5": "Maximal"
+            }
+        }
+    },
+    "services": {
+        "clear": {
+            "description": "Tar bort ett tidigare skickat meddelande fr\u00e5n ett ntfy-\u00e4mne genom att markera det som l\u00e4st.",
+            "fields": {
+                "sequence_id": {
+                    "description": "Meddelande-ID eller sekvens-ID f\u00f6r den avisering som ska st\u00e4ngas.",
+                    "name": "Sekvens-ID"
+                }
+            },
+            "name": "St\u00e4ng avisering"
+        },
+        "delete": {
+            "description": "Tar bort ett meddelande fr\u00e5n ett ntfy-\u00e4mne.",
+            "fields": {
+                "sequence_id": {
+                    "description": "Meddelande-ID eller sekvens-ID f\u00f6r den avisering som ska raderas.",
+                    "name": "Sekvens-ID"
+                }
+            },
+            "name": "Ta bort avisering"
+        },
+        "publish": {
+            "description": "Publicerar ett aviseringsmeddelande till ett ntfy-\u00e4mne.",
+            "fields": {
+                "actions": {
+                    "description": "Upp till tre \u00e5tg\u00e4rder (`view`, `broadcast`, `http` eller `copy`) kan l\u00e4ggas till som knappar under meddelandet. \u00c5tg\u00e4rderna utf\u00f6rs n\u00e4r man trycker p\u00e5 eller klickar p\u00e5 motsvarande knapp.",
+                    "name": "\u00c5tg\u00e4rdsknappar"
+                },
+                "attach": {
+                    "description": "Bifoga bilder eller andra filer via URL.",
+                    "name": "Bilagans URL"
+                },
+                "attach_file": {
+                    "description": "Bifoga bilder eller andra filer genom att ladda upp dem fr\u00e5n en lokal fil, en kamera eller en bildk\u00e4lla. N\u00e4r du v\u00e4ljer en kamera tas en stillbild av den aktuella vyn och bifogas till aviseringen.",
+                    "name": "Bifoga lokal fil"
+                },
+                "call": {
+                    "description": "Telefonnummer att ringa och l\u00e4sa meddelandet h\u00f6gt med hj\u00e4lp av text till tal. Kr\u00e4ver ntfy Pro och tidigare verifiering av telefonnummer.",
+                    "name": "Telefonsamtal"
+                },
+                "click": {
+                    "description": "URL som \u00f6ppnas n\u00e4r man klickar p\u00e5 aviseringen.",
+                    "name": "Klicka p\u00e5 URL"
+                },
+                "delay": {
+                    "description": "St\u00e4ll in en f\u00f6rdr\u00f6jning f\u00f6r meddelandeleverans. Minsta f\u00f6rdr\u00f6jning \u00e4r 10 sekunder, maximal \u00e4r 3 dagar.",
+                    "name": "F\u00f6rdr\u00f6j leverans"
+                },
+                "email": {
+                    "description": "Ange adressen att vidarebefordra meddelandet till, till exempel mail@example.com",
+                    "name": "Vidarebefordra till e-post"
+                },
+                "filename": {
+                    "description": "Ange ett eget filnamn f\u00f6r bilagan, inklusive fil\u00e4ndelsen (till exempel attachment.jpg). Om inget filnamn anges kommer det ursprungliga filnamnet att anv\u00e4ndas.",
+                    "name": "Bilagans filnamn"
+                },
+                "icon": {
+                    "description": "Inkludera en ikon som visas bredvid texten i meddelandet. Endast JPEG och PNG bilder st\u00f6ds.",
+                    "name": "Ikon URL"
+                },
+                "markdown": {
+                    "description": "Aktivera Markdown-formatering f\u00f6r meddelandetexten. Se [Markdown-guiden]({markdown_guide_url}) f\u00f6r mer information om syntaxen.",
+                    "name": "Formatera som Markera ner"
+                },
+                "message": {
+                    "description": "Ditt aviseringsmeddelande.",
+                    "name": "Meddelande"
+                },
+                "priority": {
+                    "description": "Alla meddelanden har en prioritet som definierar hur snabbt telefonen ska meddela dig, beroende p\u00e5 konfigurerade vibrationsm\u00f6nster, meddelandeljud och synlighet i meddelandel\u00e5dan eller popup-f\u00f6nstret.",
+                    "name": "Prioritet f\u00f6r meddelande"
+                },
+                "sequence_id": {
+                    "description": "Ange ett meddelande eller ett sekvens-ID f\u00f6r att uppdatera ett befintligt meddelande, eller ange ett sekvens-ID som du kan h\u00e4nvisa till senare n\u00e4r du uppdaterar, markerar som l\u00e4st och st\u00e4nger eller raderar ett meddelande.",
+                    "name": "Sekvens-ID"
+                },
+                "tags": {
+                    "description": "L\u00e4gg till taggar eller emojis i meddelandet. Emojis (med hj\u00e4lp av kortkoder som `smile`) visas i meddelandets rubrik eller text. \u00d6vriga taggar visas under meddelandets inneh\u00e5ll. Se [referenslistan \u00f6ver emojikortkoder]({emoji_reference_url}) f\u00f6r en lista \u00f6ver emojis som st\u00f6ds.",
+                    "name": "Taggar/Emojis"
+                },
+                "title": {
+                    "description": "Rubrik f\u00f6r din avisering.",
+                    "name": "Rubrik"
+                }
+            },
+            "name": "Publicera meddelande"
+        }
+    }
+}

@@ -1,0 +1,1411 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Usluga je ve\u0107 pode\u0161ena"
+        },
+        "error": {
+            "bot_logout_failed": "Odjavljivanje Telegram bota nije uspelo. Molimo poku\u0161ajte ponovo kasnije.",
+            "invalid_api_key": "Neispravan API klju\u010d",
+            "invalid_proxy_url": "{proxy_url_error}",
+            "invalid_trusted_networks": "Neispravna mre\u017ea od poverenja: {error_message}",
+            "invalid_url": "URL mora da po\u010dinje sa https",
+            "no_url_available": "URL je obavezan jer niste konfigurisali spolja\u0161nji URL u Home Assistant\u2011u",
+            "telegram_error": "Gre\u0161ka iz Telegrama: {error_message}"
+        },
+        "step": {
+            "reauth_confirm": {
+                "data": {
+                    "api_key": "API klju\u010d"
+                },
+                "data_description": {
+                    "api_key": "API token va\u0161eg bota."
+                },
+                "title": "Ponovna prijava na Telegram bot"
+            },
+            "reconfigure": {
+                "data": {
+                    "platform": "Platforma"
+                },
+                "data_description": {
+                    "platform": "Implementacija telegram bota"
+                },
+                "description": "Ponovo konfiguri\u0161ite Telegram bot",
+                "sections": {
+                    "additional_settings": {
+                        "data": {
+                            "api_endpoint": "API endpoint",
+                            "proxy_url": "Proxy URL"
+                        },
+                        "data_description": {
+                            "api_endpoint": "Telegram Bot API server krajnja ta\u010dka. \nBot \u0107e biti **blokiran na 10 minuta** ako se vratite na podrazumevanu. \nPodrazumevano: {default_api_endpoint}",
+                            "proxy_url": "Proxy URL (ako koristi\u0161 proxy), sa mogu\u0107no\u0161\u0107u dodavanja korisni\u010dkog imena i lozinke.\n({socks_url})"
+                        },
+                        "name": "Dodatna pode\u0161avanja"
+                    }
+                },
+                "title": "Pode\u0161avanje Telegram bota"
+            },
+            "user": {
+                "data": {
+                    "api_key": "API token",
+                    "platform": "Platforma"
+                },
+                "data_description": {
+                    "api_key": "API token va\u0161eg bota.",
+                    "platform": "Implementacija telegram bota"
+                },
+                "description": "Kako da kreirate Telegram bota:\n\n1. Otvorite Telegram i pokrenite chat sa [{botfather_username}]({botfather_url}).\n1. Po\u0161aljite komandu `/newbot`.\n1. Pratite uputstva da zavr\u0161ite kreiranje i preuzmete API token.",
+                "sections": {
+                    "additional_settings": {
+                        "data": {
+                            "api_endpoint": "API endpoint",
+                            "proxy_url": "Proxy URL"
+                        },
+                        "data_description": {
+                            "api_endpoint": "Telegram Bot API server krajnja ta\u010dka. \nBot \u0107e biti **blokiran na 10 minuta** ako se vratite na podrazumevanu. \nPodrazumevano: {default_api_endpoint}",
+                            "proxy_url": "Proxy URL (ako koristi\u0161 proxy), sa mogu\u0107no\u0161\u0107u dodavanja korisni\u010dkog imena i lozinke.\n({socks_url})"
+                        },
+                        "name": "Dodatna pode\u0161avanja"
+                    }
+                }
+            },
+            "webhooks": {
+                "data": {
+                    "trusted_networks": "Pouzdane mre\u017ee",
+                    "url": "URL adresa"
+                },
+                "data_description": {
+                    "trusted_networks": "Lista ACL\u2011a za pristup Telegram serveru.\nPodrazumevano: 149.154.160.0/20, 91.108.4.0/22",
+                    "url": "Dozvoljava prepisivanje spolja\u0161njeg URL\u2011a iz Home Assistant konfiguracije za razli\u010dita pode\u0161avanja."
+                },
+                "title": "Konfiguracija mre\u017ee za webhooks"
+            }
+        }
+    },
+    "config_subentries": {
+        "allowed_chat_ids": {
+            "abort": {
+                "already_configured": "\u0106askanje je ve\u0107 konfigurisan",
+                "entry_not_loaded": "{telegram_bot} nije u\u010ditan"
+            },
+            "entry_type": "Dozvoljeni ID \u0107askanja",
+            "error": {
+                "chat_not_found": "\u0106askanje nije prona\u0111eno",
+                "telegram_error": "Gre\u0161ka iz Telegrama: {error_message}"
+            },
+            "initiate_flow": {
+                "user": "Dodaj dozvoljeni ID \u0107askanja"
+            },
+            "step": {
+                "user": {
+                    "data": {
+                        "chat_id": "ID \u0107askanja"
+                    },
+                    "data_description": {
+                        "chat_id": "ID koji predstavlja korisnika ili grupno \u0107askanje kojima se mogu slati poruke."
+                    },
+                    "description": "Pre nego \u0161to nastavite, po\u0161aljite bilo koju poruku va\u0161em botu: [{bot_username}]({bot_url}). Ovo je potrebno jer Telegram spre\u010dava botove da zapo\u010dnu razgovor sa korisnicima.\n\nZatim pratite ove korake da biste dobili va\u0161 chat ID:\n\n1. Otvorite Telegram i zapo\u010dnite razgovor sa [{id_bot_username}]({id_bot_url}).\n1. Po\u0161aljite bilo koju poruku botu.\n1. Va\u0161 chat ID se nalazi u polju `ID` u odgovoru bota.\n\nPoslednje \u0107askanje: {most_recent_chat}",
+                    "title": "Dodavanje \u0107askanja"
+                }
+            }
+        }
+    },
+    "entity": {
+        "event": {
+            "update_event": {
+                "name": "A\u017euriraj doga\u0111aj",
+                "state_attributes": {
+                    "args": {
+                        "name": "Primljeni argumenti komande"
+                    },
+                    "chat_id": {
+                        "name": "ID \u0107askanja"
+                    },
+                    "command": {
+                        "name": "Primljena komanda"
+                    },
+                    "data": {
+                        "name": "Primljen upit za povratni poziv"
+                    },
+                    "date": {
+                        "name": "Datum i vreme primljenog"
+                    },
+                    "event_type": {
+                        "state": {
+                            "telegram_attachment": "Prilog je primljen",
+                            "telegram_callback": "Primljen je upit za povratni poziv",
+                            "telegram_command": "Komanda primljena",
+                            "telegram_sent": "Poruka poslata",
+                            "telegram_text": "Primljena je tekstualna poruka"
+                        }
+                    },
+                    "file_id": {
+                        "name": "ID primljene datoteke"
+                    },
+                    "file_mime_type": {
+                        "name": "MIME tip primljene datoteke"
+                    },
+                    "file_name": {
+                        "name": "Naziv primljene datoteke"
+                    },
+                    "file_size": {
+                        "name": "Veli\u010dina primljene datoteke (bajtovi)"
+                    },
+                    "from_first": {
+                        "name": "Primljeno od imena"
+                    },
+                    "from_last": {
+                        "name": "Primljeno od prezimena"
+                    },
+                    "id": {
+                        "name": "ID"
+                    },
+                    "message_id": {
+                        "name": "ID poslate poruke"
+                    },
+                    "message_tag": {
+                        "name": "Oznaka poslate poruke"
+                    },
+                    "message_thread_id": {
+                        "name": "ID niti primljene poruke"
+                    },
+                    "text": {
+                        "name": "Primljena poruka/naslov"
+                    },
+                    "user_id": {
+                        "name": "Primljeno od korisnika sa ID-om"
+                    }
+                }
+            }
+        }
+    },
+    "exceptions": {
+        "action_failed": {
+            "message": "Akcija nije uspela. {error}"
+        },
+        "allowlist_external_dirs_error": {
+            "message": "Putanja do datoteke nije konfigurisana u allowlist_external_dirs."
+        },
+        "cannot_connect": {
+            "message": "Povezivanje sa Telegramom nije uspelo."
+        },
+        "entry_not_loaded": {
+            "message": "{telegram_bot} nije u\u010ditan"
+        },
+        "failed_to_load_file": {
+            "message": "Neuspe\u0161no u\u010ditavanje datoteke {file_path}."
+        },
+        "failed_to_load_url": {
+            "message": "Nije uspelo u\u010ditavanje URL\u2011a: {error}"
+        },
+        "invalid_chat_ids": {
+            "message": "Neispravni ID-ovi \u0107askanja: {chat_ids}. Molimo podesite ID-ove \u0107askanja za {bot_name}."
+        },
+        "invalid_directory_path": {
+            "message": "Neva\u017ee\u0107a putanja direktorijuma: {directory_path}. Putanja ne sme da sadr\u017ei '~' ili '..'."
+        },
+        "invalid_file_name": {
+            "message": "Neva\u017ee\u0107e naziv datoteke: {file_name}. Naziv datoteke ne sme da sadr\u017ei '~', '..', '/' ili '\\'."
+        },
+        "invalid_inline_keyboard": {
+            "message": "Neispravna vrednost za ugra\u0111enu tastaturu. Prihvataju se samo tekstualni zapisi ili liste."
+        },
+        "invalid_notify_entity": {
+            "message": "Neispravan entitet za obave\u0161tenja: {entity_id}"
+        },
+        "missing_allowed_chat_ids": {
+            "message": "Nisu prona\u0111eni dozvoljeni ID-ovi \u0107askanja. Molimo dodajte dozvoljene ID-ove \u0107askanja za {bot_name}."
+        },
+        "missing_input": {
+            "message": "{field} je obavezno."
+        },
+        "missing_notify_entities": {
+            "message": "Navedite najmanje 1 entitet za obave\u0161tavanje."
+        },
+        "multiple_errors": {
+            "message": "Akcija nije uspela zbog vi\u0161e gre\u0161aka.  \n{errors}"
+        }
+    },
+    "issues": {
+        "deprecated_timeout_parameter": {
+            "fix_flow": {
+                "step": {
+                    "confirm": {
+                        "description": "A\u017eurirajte sve pogo\u0111ene automatizacije i skripte da uklonite parametar `timeout`, a zatim kliknite na POTVRDI da biste re\u0161ili ovaj problem.\n\nZastareli parametar je poslednji put vi\u0111en u radnji `{action}` koja poti\u010de iz `{action_origin}`.",
+                        "title": "Parametar `timeout` za {integration_title} bi\u0107e uklonjen"
+                    }
+                }
+            },
+            "title": "Parametar `timeout` za {integration_title} bi\u0107e uklonjen"
+        },
+        "migrate_chat_ids_in_target": {
+            "fix_flow": {
+                "step": {
+                    "confirm": {
+                        "description": "Parametar `target` zastareva. Potrebno je da a\u017eurirate sve automatizacije i skripte koje koriste taj parametar u Telegram bot akcijama. Koristite `entity_id` da biste naveli Telegram bot notify entitete ili `chat_id` da biste zamenili `target`.\n\nDa biste re\u0161ili ovaj problem:\n1. Idite na `{action_origin}`.\n1. A\u017eurirajte akciju `{action}` koriste\u0107i jednu od slede\u0107ih metoda:\n   - Obri\u0161ite parametar `target` i dodajte novi parametar `entity_id` da biste naveli [Telegram bot notify entitete]({telegram_bot_entities_url}).\n   - Zamenite parametar `target` sa `chat_id`.\n1. Kliknite na POTVRDI da biste re\u0161ili problem.\n\n**Primer stare radnje:**\n{example_old}\n\n**Primer nove radnje (koriste\u0107i notify entitete):**\n{example_new_entity_id}\n\n**Primer nove radnje (zamena `target` sa `chat_id`):**\n{example_new_chat_id}",
+                        "title": "Parametar `target` za {integration_title} se uklanja"
+                    }
+                }
+            },
+            "title": "Parametar `target` za {integration_title} se uklanja"
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "parse_mode": "Re\u017eim obrade teksta"
+                },
+                "data_description": {
+                    "parse_mode": "Podrazumevani re\u017eim obrade poruka ako nije eksplicitno naveden u podacima poruke."
+                },
+                "title": "Pode\u0161avanje Telegram bot-a"
+            }
+        }
+    },
+    "selector": {
+        "authentication": {
+            "options": {
+                "basic": "Osnovno",
+                "bearer_token": "Token nosioca",
+                "digest": "Digest"
+            }
+        },
+        "chat_action": {
+            "options": {
+                "choose_sticker": "Izbor stikera",
+                "find_location": "Pronala\u017eenje lokacije",
+                "record_video": "Snimanje video",
+                "record_video_note": "Snimanje video bele\u0161ke",
+                "record_voice": "Snimanje glasa",
+                "typing": "Kucanje",
+                "upload_document": "Slanje dokumenta",
+                "upload_photo": "Slanje fotografije",
+                "upload_video": "Slanje videa",
+                "upload_video_note": "Slanje video bele\u0161ke",
+                "upload_voice": "Slanje glasa"
+            }
+        },
+        "media": {
+            "fields": {
+                "authentication": "Prijava",
+                "caption": "Opis",
+                "file": "Datoteka",
+                "media_type": "Tip medija",
+                "password": "Lozinka",
+                "url": "URL adresa",
+                "username": "Korisni\u010dko ime",
+                "verify_ssl": "Provera SSL-a"
+            }
+        },
+        "media_type": {
+            "options": {
+                "animation": "Animacija",
+                "audio": "Audio",
+                "document": "Dokument",
+                "photo": "Foto",
+                "video": "Video"
+            }
+        },
+        "parse_mode": {
+            "options": {
+                "html": "HTML",
+                "markdown": "Markdown (Zastarelo)",
+                "markdownv2": "MarkdownV2",
+                "plain_text": "\u010cisti tekst"
+            }
+        },
+        "platforms": {
+            "options": {
+                "broadcast": "Emitovanje",
+                "polling": "Anketiranje",
+                "webhooks": "Webhookovi"
+            }
+        }
+    },
+    "services": {
+        "answer_callback_query": {
+            "description": "Slanje odgovora na upit pokrenut klikom na dugme tastature unutar poruke. Odgovor se prikazuje kao obave\u0161tenje na vrhu ekrana ili kao iska\u010du\u0107e upozorenje.",
+            "fields": {
+                "callback_query_id": {
+                    "description": "Jedinstveni identifikator upita na koji se \u0161alje odgovor.",
+                    "name": "ID upita"
+                },
+                "config_entry_id": {
+                    "description": "Konfiguracioni unos bota koji se koristi za slanje odgovora.",
+                    "name": "ID unosa"
+                },
+                "message": {
+                    "description": "Tekstualni sadr\u017eaj obave\u0161tenja koji \u0107e biti prikazan korisniku.",
+                    "name": "Poruka"
+                },
+                "show_alert": {
+                    "description": "Odre\u0111uje da li \u0107e se poruka prikazati kao iska\u010du\u0107i prozor (alert) umesto obi\u010dnog obave\u0161tenja na vrhu ekrana.",
+                    "name": "Prikazivanje upozorenja"
+                }
+            },
+            "name": "Odgovori na povratni upit"
+        },
+        "delete_message": {
+            "description": "Bri\u0161e prethodno poslatu poruku iz istorije \u0107askanja.",
+            "fields": {
+                "chat_id": {
+                    "description": "ID \u0107askanja u kojem se bri\u0161e poruka.",
+                    "name": "ID \u0107askanja"
+                },
+                "config_entry_id": {
+                    "description": "Konfiguracioni unos koji predstavlja Telegram bota za brisanje poruke.",
+                    "name": "ID unosa"
+                },
+                "entity_id": {
+                    "description": "ID \u0107askanja ili naziv grupe kojoj se \u0161alje sadr\u017eaj.",
+                    "name": "Primalac"
+                },
+                "message_id": {
+                    "description": "Jedinstveni identifikator poruke koju \u017eelite da obri\u0161ete.",
+                    "name": "ID poruke"
+                }
+            },
+            "name": "Obri\u0161i poruku",
+            "sections": {
+                "additional_fields": {
+                    "name": "Dodatne opcije"
+                }
+            }
+        },
+        "download_file": {
+            "description": "Preuzimanje datoteke sa Telegram servera na lokalnu putanju va\u0161eg sistema.",
+            "fields": {
+                "config_entry_id": {
+                    "description": "Konfiguracioni unos bota koji se koristi za preuzimanje datoteke.",
+                    "name": "ID unosa"
+                },
+                "directory_path": {
+                    "description": "Lokalna putanja fascikle za \u010duvanje datoteke. Podrazumevano se koristi fascikla \u201etelegram_bot\u201d unutar va\u0161e Home Assistant konfiguracione fascikle.",
+                    "example": "/config/telegram_bot",
+                    "name": "Putanja fascikle"
+                },
+                "file_id": {
+                    "description": "Jedinstveni identifikator datoteke koju \u017eelite da preuzmete.",
+                    "name": "ID datoteke"
+                },
+                "file_name": {
+                    "description": "Naziv pod kojim \u0107e se datoteka sa\u010duvati. Ako nije navedeno, koristi\u0107e se originalni naziv datoteke.",
+                    "name": "Naziv datoteke"
+                }
+            },
+            "name": "Preuzmi datoteku"
+        },
+        "edit_caption": {
+            "description": "Menja opis prethodno poslate poruke.",
+            "fields": {
+                "caption": {
+                    "description": "Tekstualni sadr\u017eaj obave\u0161tenja.",
+                    "name": "Opis"
+                },
+                "chat_id": {
+                    "description": "ID \u0107askanja u kojem se menja opis.",
+                    "name": "ID \u0107askanja"
+                },
+                "config_entry_id": {
+                    "description": "Konfiguracioni unos koji predstavlja Telegram bota za izmenu opisa.",
+                    "name": "ID unosa"
+                },
+                "entity_id": {
+                    "description": "ID \u0107askanja ili naziv grupe kojoj se \u0161alje sadr\u017eaj.",
+                    "name": "Primalac"
+                },
+                "inline_keyboard": {
+                    "description": "Tekstualni prilog koji se \u0161alje uz medijski sadr\u017eaj. Ukoliko entiteti nisu ispravno obra\u0111eni, formatirajte poruku prema opcijama formatiranja.",
+                    "name": "Tastatura unutar poruke"
+                },
+                "message_id": {
+                    "description": "Jedinstveni identifikator poruke \u010diji opis \u017eelite da izmenite.",
+                    "name": "ID poruke"
+                }
+            },
+            "name": "Izmeni opis",
+            "sections": {
+                "additional_fields": {
+                    "name": "Dodatne opcije"
+                }
+            }
+        },
+        "edit_message": {
+            "description": "Menja prethodno poslatu poruku.",
+            "fields": {
+                "chat_id": {
+                    "description": "ID \u0107askanja u kojem se menja poruka.",
+                    "name": "ID \u0107askanja"
+                },
+                "config_entry_id": {
+                    "description": "Konfiguracioni unos koji predstavlja Telegram bota za izmenu poruke.",
+                    "name": "ID unosa"
+                },
+                "disable_web_page_preview": {
+                    "description": "Isklju\u010duje automatski prikaz sadr\u017eaja linkova unutar poruke.",
+                    "name": "Onemogu\u0107avanje pregleda veb-stranica"
+                },
+                "entity_id": {
+                    "description": "ID \u0107askanja ili naziv grupe kojoj se \u0161alje sadr\u017eaj.",
+                    "name": "Primalac"
+                },
+                "inline_keyboard": {
+                    "description": "Tekstualni prilog koji se \u0161alje uz medijski sadr\u017eaj. Ukoliko entiteti nisu ispravno obra\u0111eni, formatirajte poruku prema opcijama formatiranja.",
+                    "name": "Tastatura unutar poruke"
+                },
+                "message": {
+                    "description": "Tekstualni sadr\u017eaj obave\u0161tenja.",
+                    "name": "Poruka"
+                },
+                "message_id": {
+                    "description": "Jedinstveni identifikator poruke \u010diji opis \u017eelite da izmenite.",
+                    "name": "ID poruke"
+                },
+                "parse_mode": {
+                    "description": "Na\u010din interpretacije formata teksta (HTML ili Markdown). \nPogledajte [opcije formatiranja]({formatting_options_url}) za vi\u0161e detalja.",
+                    "name": "Re\u017eim obrade teksta"
+                },
+                "title": {
+                    "description": "Opcioni naslov za obave\u0161tenje. Bi\u0107e sastavljeno kao \u201e%naslov %poruka\u201d.",
+                    "name": "Naslov"
+                }
+            },
+            "name": "Izmeni poruku",
+            "sections": {
+                "additional_fields": {
+                    "name": "Dodatne opcije"
+                }
+            }
+        },
+        "edit_message_media": {
+            "description": "Ure\u0111uje medijski sadr\u017eaj prethodno poslate poruke.",
+            "fields": {
+                "authentication": {
+                    "description": "Defini\u0161ite koji na\u010din prijave \u017eelite da koristite. Postavite na \u201eBasic\u201d za HTTP osnovnu prijavu, \u201eDigest\u201d za HTTP sa\u017eetu prijavu ili \u201eBearer token\u201d za OAuth 2.0 autentifikaciju putem tokena.",
+                    "name": "Na\u010din prijave"
+                },
+                "caption": {
+                    "description": "Tekstualni prilog koji se \u0161alje uz medijski sadr\u017eaj.\nUkoliko entiteti nisu ispravno obra\u0111eni, formatirajte poruku prema [opcijama formatiranja]({formatting_options_url}).",
+                    "name": "Opis"
+                },
+                "chat_id": {
+                    "description": "ID \u0107askanja u kojem se menja poruka.",
+                    "name": "ID \u0107askanja"
+                },
+                "config_entry_id": {
+                    "description": "Konfiguracioni unos koji predstavlja Telegram bota za ure\u0111ivanje medija poruke.",
+                    "name": "ID unosa"
+                },
+                "entity_id": {
+                    "description": "ID \u0107askanja ili naziv grupe kojoj se \u0161alje sadr\u017eaj.",
+                    "name": "Primalac"
+                },
+                "file": {
+                    "description": "Lokalni putanja do medija.",
+                    "name": "Datoteka"
+                },
+                "inline_keyboard": {
+                    "description": "Tekstualni prilog koji se \u0161alje uz medijski sadr\u017eaj. Ukoliko entiteti nisu ispravno obra\u0111eni, formatirajte poruku prema opcijama formatiranja.",
+                    "name": "Tastatura unutar poruke"
+                },
+                "media_type": {
+                    "description": "Tip novog medija",
+                    "name": "Tip medija"
+                },
+                "message_id": {
+                    "description": "Jedinstveni identifikator poruke \u010diji opis \u017eelite da izmenite.",
+                    "name": "ID poruke"
+                },
+                "password": {
+                    "description": "Lozinka (ili bearer token) za URL koji zahteva prijavu.",
+                    "name": "Lozinka"
+                },
+                "url": {
+                    "description": "Udaljena putanja do medija.",
+                    "name": "URL adresa"
+                },
+                "username": {
+                    "description": "Korisni\u010dko ime za URL koji zahteva \u201eOsnovnu\u201d ili \u201eDigest\u201d prijavu.",
+                    "name": "Korisni\u010dko ime"
+                },
+                "verify_ssl": {
+                    "description": "Omogu\u0107ava ili onemogu\u0107ava proveru SSL potvrde. Onemogu\u0107ite ako datoteku preuzimate sa URL adrese, a ne \u017eelite da proveravate validnost SSL sertifikata servera.",
+                    "name": "Proveri SSL"
+                }
+            },
+            "name": "Izmeni medijski sadr\u017eaj poruke",
+            "sections": {
+                "additional_fields": {
+                    "name": "Dodatne opcije"
+                },
+                "url_options": {
+                    "name": "URL opcije"
+                }
+            }
+        },
+        "edit_replymarkup": {
+            "description": "Menja tastaturu unutar prethodno poslate poruke.",
+            "fields": {
+                "chat_id": {
+                    "description": "ID \u0107askanja u kojem se menja izgled tastature.",
+                    "name": "ID \u0107askanja"
+                },
+                "config_entry_id": {
+                    "description": "Konfiguracioni unos koji predstavlja Telegram bota za ure\u0111ivanje oznaka za odgovor.",
+                    "name": "ID unosa"
+                },
+                "entity_id": {
+                    "description": "ID \u0107askanja ili naziv grupe kojoj se \u0161alje sadr\u017eaj.",
+                    "name": "Primalac"
+                },
+                "inline_keyboard": {
+                    "description": "Tekstualni prilog koji se \u0161alje uz medijski sadr\u017eaj. Ukoliko entiteti nisu ispravno obra\u0111eni, formatirajte poruku prema opcijama formatiranja.",
+                    "name": "Tastatura unutar poruke"
+                },
+                "message_id": {
+                    "description": "Jedinstveni identifikator poruke \u010diji opis \u017eelite da izmenite.",
+                    "name": "ID poruke"
+                }
+            },
+            "name": "Izmeni raspored dugmadi",
+            "sections": {
+                "additional_fields": {
+                    "name": "Dodatne opcije"
+                }
+            }
+        },
+        "leave_chat": {
+            "description": "Uklanja bota iz \u0107askanja.",
+            "fields": {
+                "chat_id": {
+                    "description": "ID \u0107askanja grupe iz koje bota treba ukloniti.",
+                    "name": "ID \u0107askanja"
+                },
+                "config_entry_id": {
+                    "description": "Unos konfiguracije koji predstavlja Telegram bota koji treba da napusti \u0107askanje.",
+                    "name": "ID unosa"
+                },
+                "entity_id": {
+                    "description": "ID \u0107askanja ili naziv grupe kojoj se \u0161alje sadr\u017eaj.",
+                    "name": "Primalac"
+                }
+            },
+            "name": "Napusti \u0107askanje",
+            "sections": {
+                "additional_fields": {
+                    "name": "Dodatne opcije"
+                }
+            }
+        },
+        "send_animation": {
+            "description": "\u0160alje animaciju.",
+            "fields": {
+                "authentication": {
+                    "description": "Defini\u0161ite koji na\u010din prijave \u017eelite da koristite. Postavite na \u201eBasic\u201d za HTTP osnovnu prijavu, \u201eDigest\u201d za HTTP sa\u017eetu prijavu ili \u201eBearer token\u201d za OAuth 2.0 autentifikaciju putem tokena.",
+                    "name": "Na\u010din prijave"
+                },
+                "caption": {
+                    "description": "Tekstualni prilog koji se \u0161alje uz medijski sadr\u017eaj.\nUkoliko entiteti nisu ispravno obra\u0111eni, formatirajte poruku prema [opcijama formatiranja]({formatting_options_url}).",
+                    "name": "Opis"
+                },
+                "chat_id": {
+                    "description": "Lista dozvoljenih ID-ova za slanje. Ako se ne navede, koristi se prvi dozvoljeni ID.",
+                    "name": "ID \u0107askanja"
+                },
+                "config_entry_id": {
+                    "description": "Konfiguracioni unos koji predstavlja Telegram bota za slanje animacije.",
+                    "name": "ID unosa"
+                },
+                "disable_notification": {
+                    "description": "Ne\u010dujno slanje poruke. Korisnici iOS-a i veba ne dobijaju obave\u0161tenje, a na Androidu sti\u017ee bez zvuka.",
+                    "name": "Onemogu\u0107avanje obave\u0161tenja"
+                },
+                "entity_id": {
+                    "description": "ID \u0107askanja ili naziv grupe kojoj se \u0161alje sadr\u017eaj.",
+                    "name": "Primalac"
+                },
+                "file": {
+                    "description": "Lokalna putanja do GIF-a ili H.264/MPEG-4 AVC video snimka bez zvuka.",
+                    "name": "Datoteka"
+                },
+                "inline_keyboard": {
+                    "description": "Tekstualni prilog koji se \u0161alje uz medijski sadr\u017eaj. Ukoliko entiteti nisu ispravno obra\u0111eni, formatirajte poruku prema opcijama formatiranja.",
+                    "name": "Tastatura unutar poruke"
+                },
+                "keyboard": {
+                    "description": "Lista redova komandi, razdvojenih zarezima, za kreiranje prilago\u0111ene tastature.",
+                    "name": "Prilago\u0111ena tastatura"
+                },
+                "message_tag": {
+                    "description": "Oznaka za poslatu poruku radi lak\u0161eg filtriranja.",
+                    "name": "Oznaka poruke"
+                },
+                "message_thread_id": {
+                    "description": "Identifikator za specifi\u010dnu nit (temu) unutar foruma.",
+                    "name": "ID niti"
+                },
+                "parse_mode": {
+                    "description": "Na\u010din interpretacije formata teksta (HTML ili Markdown). \nPogledajte [opcije formatiranja]({formatting_options_url}) za vi\u0161e detalja.",
+                    "name": "Re\u017eim obrade teksta"
+                },
+                "password": {
+                    "description": "Lozinka (ili bearer token) za URL koji zahteva prijavu.",
+                    "name": "Lozinka"
+                },
+                "reply_to_message_id": {
+                    "description": "Ozna\u010dava poslatu poruku kao odgovor na prethodnu poruku.",
+                    "name": "Odgovor na poruku"
+                },
+                "url": {
+                    "description": "Udaljena putanja do GIF-a ili H.264/MPEG-4 AVC video snimka bez zvuka.",
+                    "name": "URL adresa"
+                },
+                "username": {
+                    "description": "Korisni\u010dko ime za URL koji zahteva \u201eOsnovnu\u201d ili \u201eDigest\u201d prijavu.",
+                    "name": "Korisni\u010dko ime"
+                },
+                "verify_ssl": {
+                    "description": "Omogu\u0107ava ili onemogu\u0107ava proveru SSL potvrde. Onemogu\u0107ite ako datoteku preuzimate sa URL adrese, a ne \u017eelite da proveravate validnost SSL sertifikata servera.",
+                    "name": "Proveri SSL"
+                }
+            },
+            "name": "Po\u0161alji animaciju",
+            "sections": {
+                "additional_fields": {
+                    "name": "Dodatne opcije"
+                },
+                "url_options": {
+                    "name": "URL opcije"
+                }
+            }
+        },
+        "send_chat_action": {
+            "description": "\u0160alje akciju \u0107askanja.",
+            "fields": {
+                "chat_action": {
+                    "description": "Akcija c\u0301askanja koja c\u0301e biti poslata.",
+                    "name": "Akcija c\u0301askanja"
+                },
+                "chat_id": {
+                    "description": "Lista dozvoljenih ID-ova za slanje. Ako se ne navede, koristi se prvi dozvoljeni ID.",
+                    "name": "ID \u0107askanja"
+                },
+                "config_entry_id": {
+                    "description": "Konfiguracioni unos koji predstavlja Telegram bota za slanje radnje \u0107askanja.",
+                    "name": "ID unosa"
+                },
+                "entity_id": {
+                    "description": "ID \u0107askanja ili naziv grupe kojoj se \u0161alje sadr\u017eaj.",
+                    "name": "Primalac"
+                },
+                "message_thread_id": {
+                    "description": "Identifikator za specifi\u010dnu nit (temu) unutar foruma.",
+                    "name": "ID niti"
+                }
+            },
+            "name": "Po\u0161alji akcije \u0107askanja",
+            "sections": {
+                "additional_fields": {
+                    "name": "Dodatne opcije"
+                }
+            }
+        },
+        "send_document": {
+            "description": "\u0160alje dokument.",
+            "fields": {
+                "authentication": {
+                    "description": "Defini\u0161ite koji na\u010din prijave \u017eelite da koristite. Postavite na \u201eBasic\u201d za HTTP osnovnu prijavu, \u201eDigest\u201d za HTTP sa\u017eetu prijavu ili \u201eBearer token\u201d za OAuth 2.0 autentifikaciju putem tokena.",
+                    "name": "Na\u010din prijave"
+                },
+                "caption": {
+                    "description": "Tekstualni prilog koji se \u0161alje uz medijski sadr\u017eaj.\nUkoliko entiteti nisu ispravno obra\u0111eni, formatirajte poruku prema [opcijama formatiranja]({formatting_options_url}).",
+                    "name": "Opis"
+                },
+                "chat_id": {
+                    "description": "Lista dozvoljenih ID-ova za slanje. Ako se ne navede, koristi se prvi dozvoljeni ID.",
+                    "name": "ID \u0107askanja"
+                },
+                "config_entry_id": {
+                    "description": "Konfiguracioni unos koji predstavlja Telegram bota za slanje dokumenta.",
+                    "name": "ID unosa"
+                },
+                "disable_notification": {
+                    "description": "Ne\u010dujno slanje poruke. Korisnici iOS-a i veba ne dobijaju obave\u0161tenje, a na Androidu sti\u017ee bez zvuka.",
+                    "name": "Onemogu\u0107avanje obave\u0161tenja"
+                },
+                "entity_id": {
+                    "description": "ID \u0107askanja ili naziv grupe kojoj se \u0161alje sadr\u017eaj.",
+                    "name": "Primalac"
+                },
+                "file": {
+                    "description": "Lokalna putanja do dokumenta.",
+                    "name": "Datoteka"
+                },
+                "inline_keyboard": {
+                    "description": "Tekstualni prilog koji se \u0161alje uz medijski sadr\u017eaj. Ukoliko entiteti nisu ispravno obra\u0111eni, formatirajte poruku prema opcijama formatiranja.",
+                    "name": "Tastatura unutar poruke"
+                },
+                "keyboard": {
+                    "description": "Lista redova komandi, razdvojenih zarezima, za kreiranje prilago\u0111ene tastature.",
+                    "name": "Prilago\u0111ena tastatura"
+                },
+                "message_tag": {
+                    "description": "Oznaka za poslatu poruku radi lak\u0161eg filtriranja.",
+                    "name": "Oznaka poruke"
+                },
+                "message_thread_id": {
+                    "description": "Identifikator za specifi\u010dnu nit (temu) unutar foruma.",
+                    "name": "ID niti"
+                },
+                "parse_mode": {
+                    "description": "Na\u010din interpretacije formata teksta (HTML ili Markdown). \nPogledajte [opcije formatiranja]({formatting_options_url}) za vi\u0161e detalja.",
+                    "name": "Re\u017eim obrade teksta"
+                },
+                "password": {
+                    "description": "Lozinka (ili bearer token) za URL koji zahteva prijavu.",
+                    "name": "Lozinka"
+                },
+                "reply_to_message_id": {
+                    "description": "Ozna\u010dava poslatu poruku kao odgovor na prethodnu poruku.",
+                    "name": "Odgovor na poruku"
+                },
+                "url": {
+                    "description": "Udaljena putanja do dokumenta.",
+                    "name": "URL adresa"
+                },
+                "username": {
+                    "description": "Korisni\u010dko ime za URL koji zahteva \u201eOsnovnu\u201d ili \u201eDigest\u201d prijavu.",
+                    "name": "Korisni\u010dko ime"
+                },
+                "verify_ssl": {
+                    "description": "Omogu\u0107ava ili onemogu\u0107ava proveru SSL potvrde. Onemogu\u0107ite ako datoteku preuzimate sa URL adrese, a ne \u017eelite da proveravate validnost SSL sertifikata servera.",
+                    "name": "Proveri SSL"
+                }
+            },
+            "name": "Po\u0161alji dokument",
+            "sections": {
+                "additional_fields": {
+                    "name": "Dodatne opcije"
+                },
+                "url_options": {
+                    "name": "URL opcije"
+                }
+            }
+        },
+        "send_location": {
+            "description": "\u0160alje lokaciju.",
+            "fields": {
+                "chat_id": {
+                    "description": "Lista dozvoljenih ID-ova za slanje. Ako se ne navede, koristi se prvi dozvoljeni ID.",
+                    "name": "ID \u0107askanja"
+                },
+                "config_entry_id": {
+                    "description": "Konfiguracioni unos koji predstavlja Telegram bota za slanje lokacije.",
+                    "name": "ID unosa"
+                },
+                "disable_notification": {
+                    "description": "Ne\u010dujno slanje poruke. Korisnici iOS-a i veba ne dobijaju obave\u0161tenje, a na Androidu sti\u017ee bez zvuka.",
+                    "name": "Onemogu\u0107avanje obave\u0161tenja"
+                },
+                "entity_id": {
+                    "description": "ID \u0107askanja ili naziv grupe kojoj se \u0161alje sadr\u017eaj.",
+                    "name": "Primalac"
+                },
+                "inline_keyboard": {
+                    "description": "Tekstualni prilog koji se \u0161alje uz medijski sadr\u017eaj. Ukoliko entiteti nisu ispravno obra\u0111eni, formatirajte poruku prema opcijama formatiranja.",
+                    "name": "Tastatura unutar poruke"
+                },
+                "keyboard": {
+                    "description": "Lista redova komandi, razdvojenih zarezima, za kreiranje prilago\u0111ene tastature.",
+                    "name": "Prilago\u0111ena tastatura"
+                },
+                "latitude": {
+                    "description": "Geografska \u0161irina koju \u017eelite da po\u0161aljete.",
+                    "name": "Geografska \u0161irina"
+                },
+                "longitude": {
+                    "description": "Geografska du\u017eina koju \u017eelite da po\u0161aljete.",
+                    "name": "Geografska du\u017eina"
+                },
+                "message_tag": {
+                    "description": "Oznaka za poslatu poruku radi lak\u0161eg filtriranja.",
+                    "name": "Oznaka poruke"
+                },
+                "message_thread_id": {
+                    "description": "Identifikator za specifi\u010dnu nit (temu) unutar foruma.",
+                    "name": "ID niti"
+                },
+                "reply_to_message_id": {
+                    "description": "Ozna\u010dava poslatu poruku kao odgovor na prethodnu poruku.",
+                    "name": "Odgovor na poruku"
+                }
+            },
+            "name": "Po\u0161alji lokaciju",
+            "sections": {
+                "additional_fields": {
+                    "name": "Dodatne opcije"
+                }
+            }
+        },
+        "send_media_group": {
+            "description": "Slanje fotografija, video snimaka, dokumenata ili audio zapisa grupisanih u album.",
+            "fields": {
+                "chat_id": {
+                    "description": "Lista dozvoljenih ID-ova za slanje. Ako se ne navede, koristi se prvi dozvoljeni ID.",
+                    "name": "ID \u0107askanja"
+                },
+                "config_entry_id": {
+                    "description": "Konfiguracioni unos Telegram bota koji se koristi za slanje.",
+                    "name": "ID unosa"
+                },
+                "disable_notification": {
+                    "description": "Ne\u010dujno slanje poruke. Korisnici iOS-a i veba ne dobijaju obave\u0161tenje, a na Androidu sti\u017ee bez zvuka.",
+                    "name": "Onemogu\u0107avanje obave\u0161tenja"
+                },
+                "entity_id": {
+                    "description": "ID \u0107askanja ili naziv grupe kojoj se \u0161alje sadr\u017eaj.",
+                    "name": "Primalac"
+                },
+                "media": {
+                    "description": "Lista medijskih datoteka za slanje.",
+                    "name": "Mediji"
+                },
+                "message_thread_id": {
+                    "description": "Identifikator za specifi\u010dnu nit (temu) unutar foruma.",
+                    "name": "ID niti"
+                },
+                "parse_mode": {
+                    "description": "Na\u010din interpretacije formata teksta (HTML ili Markdown). \nPogledajte [opcije formatiranja]({formatting_options_url}) za vi\u0161e detalja.",
+                    "name": "Re\u017eim obrade teksta"
+                },
+                "protect_content": {
+                    "description": "Onemogu\u0107ava prosle\u0111ivanje ili \u010duvanje sadr\u017eaja poruke.",
+                    "name": "Zabranjivanje prosle\u0111ivanja"
+                },
+                "reply_to_message_id": {
+                    "description": "Ozna\u010dava poslatu poruku kao odgovor na prethodnu poruku.",
+                    "name": "Odgovor na poruku"
+                }
+            },
+            "name": "Po\u0161alji grupu medija",
+            "sections": {
+                "additional_fields": {
+                    "name": "Dodatne opcije"
+                }
+            }
+        },
+        "send_message": {
+            "description": "Slanje tekstualne poruke va\u0161im Telegram odredi\u0161tima.",
+            "fields": {
+                "chat_id": {
+                    "description": "Lista dozvoljenih ID-ova za slanje. Ako se ne navede, koristi se prvi dozvoljeni ID.",
+                    "name": "ID \u0107askanja"
+                },
+                "config_entry_id": {
+                    "description": "Konfiguracioni unos koji predstavlja Telegram bota za slanje poruke.",
+                    "name": "ID unosa"
+                },
+                "disable_notification": {
+                    "description": "Ne\u010dujno slanje poruke. Korisnici iOS-a i veba ne dobijaju obave\u0161tenje, a na Androidu sti\u017ee bez zvuka.",
+                    "name": "Onemogu\u0107avanje obave\u0161tenja"
+                },
+                "disable_web_page_preview": {
+                    "description": "Isklju\u010duje automatski prikaz sadr\u017eaja linkova unutar poruke.",
+                    "name": "Onemogu\u0107avanje pregleda veb-stranica"
+                },
+                "entity_id": {
+                    "description": "ID \u0107askanja ili naziv grupe kojoj se \u0161alje sadr\u017eaj.",
+                    "name": "Primalac"
+                },
+                "inline_keyboard": {
+                    "description": "Tekstualni prilog koji se \u0161alje uz medijski sadr\u017eaj. Ukoliko entiteti nisu ispravno obra\u0111eni, formatirajte poruku prema opcijama formatiranja.",
+                    "name": "Tastatura unutar poruke"
+                },
+                "keyboard": {
+                    "description": "Lista redova sa komandama, razdvojenih zarezom. Prazna lista uklanja prethodno postavljenu tastaturu.",
+                    "name": "Prilago\u0111ena tastatura"
+                },
+                "message": {
+                    "description": "Tekstualni sadr\u017eaj obave\u0161tenja.\nNije mogu\u0107e obraditi entitete? Formatirajte poruku u skladu sa [opcijama za formatiranje]({formatting_options_url}).",
+                    "name": "Poruka"
+                },
+                "message_tag": {
+                    "description": "Oznaka za poslatu poruku radi lak\u0161eg filtriranja.",
+                    "name": "Oznaka poruke"
+                },
+                "message_thread_id": {
+                    "description": "Identifikator za specifi\u010dnu nit (temu) unutar foruma.",
+                    "name": "ID niti"
+                },
+                "parse_mode": {
+                    "description": "Na\u010din interpretacije formata teksta (HTML ili Markdown). \nPogledajte [opcije formatiranja]({formatting_options_url}) za vi\u0161e detalja.",
+                    "name": "Re\u017eim obrade teksta"
+                },
+                "reply_to_message_id": {
+                    "description": "Ozna\u010dava poslatu poruku kao odgovor na prethodnu poruku.",
+                    "name": "Odgovor na poruku"
+                },
+                "title": {
+                    "description": "Opcioni naslov za obave\u0161tenje. Bi\u0107e sastavljeno kao \u201e%naslov %poruka\u201d.",
+                    "name": "Naslov"
+                }
+            },
+            "name": "Po\u0161alji poruku",
+            "sections": {
+                "additional_fields": {
+                    "name": "Dodatne opcije"
+                }
+            }
+        },
+        "send_message_draft": {
+            "description": "Prikazuje delimi\u010dnu poruku (nacrt) u Telegramu dok se kompletna poruka jo\u0161 uvek generi\u0161e.",
+            "fields": {
+                "chat_id": {
+                    "description": "Jedan ili vi\u0161e unapred odobrenih ID-ova \u0107askanja kojima se \u0161alje nacrt poruke.",
+                    "name": "ID \u0107askanja"
+                },
+                "config_entry_id": {
+                    "description": "Konfiguracioni unos koji predstavlja Telegram bota za slanje nacrta poruke.",
+                    "name": "ID unosa"
+                },
+                "draft_id": {
+                    "description": "Jedinstveni identifikator nacrta poruke. Izmene nacrta sa istim identifikatorom su animirane.",
+                    "name": "ID nacrta"
+                },
+                "entity_id": {
+                    "description": "ID \u0107askanja ili naziv grupe kojoj se \u0161alje sadr\u017eaj.",
+                    "name": "Primalac"
+                },
+                "message": {
+                    "description": "Dostupan deo poruke za privremeno obave\u0161tenje.\nNe mo\u017eete da formatirate entitete? Podesite poruku prema [opcijama formatiranja]({formatting_options_url})..",
+                    "name": "Poruka"
+                },
+                "message_thread_id": {
+                    "description": "Identifikator za specifi\u010dnu nit (temu) unutar foruma.",
+                    "name": "ID niti"
+                },
+                "parse_mode": {
+                    "description": "Na\u010din interpretacije formata teksta (HTML ili Markdown). \nPogledajte [opcije formatiranja]({formatting_options_url}) za vi\u0161e detalja.",
+                    "name": "Re\u017eim obrade teksta"
+                }
+            },
+            "name": "Po\u0161alji nacrt poruke",
+            "sections": {
+                "additional_fields": {
+                    "name": "Dodatne opcije"
+                }
+            }
+        },
+        "send_photo": {
+            "description": "\u0160alje fotografiju va\u0161im Telegram odredi\u0161tima.",
+            "fields": {
+                "authentication": {
+                    "description": "Defini\u0161ite koji na\u010din prijave \u017eelite da koristite. Postavite na \u201eBasic\u201d za HTTP osnovnu prijavu, \u201eDigest\u201d za HTTP sa\u017eetu prijavu ili \u201eBearer token\u201d za OAuth 2.0 autentifikaciju putem tokena.",
+                    "name": "Na\u010din prijave"
+                },
+                "caption": {
+                    "description": "Tekstualni prilog koji se \u0161alje uz medijski sadr\u017eaj.\nUkoliko entiteti nisu ispravno obra\u0111eni, formatirajte poruku prema [opcijama formatiranja]({formatting_options_url}).",
+                    "name": "Opis"
+                },
+                "chat_id": {
+                    "description": "Lista dozvoljenih ID-ova za slanje. Ako se ne navede, koristi se prvi dozvoljeni ID.",
+                    "name": "ID \u0107askanja"
+                },
+                "config_entry_id": {
+                    "description": "Konfiguracioni unos koji predstavlja Telegram bota za slanje fotografije.",
+                    "name": "ID unosa"
+                },
+                "disable_notification": {
+                    "description": "Ne\u010dujno slanje poruke. Korisnici iOS-a i veba ne dobijaju obave\u0161tenje, a na Androidu sti\u017ee bez zvuka.",
+                    "name": "Onemogu\u0107avanje obave\u0161tenja"
+                },
+                "entity_id": {
+                    "description": "ID \u0107askanja ili naziv grupe kojoj se \u0161alje sadr\u017eaj.",
+                    "name": "Primalac"
+                },
+                "file": {
+                    "description": "Putanja do datoteke fotografije na va\u0161em Home Assistant sistemu.",
+                    "name": "Datoteka"
+                },
+                "inline_keyboard": {
+                    "description": "Tekstualni prilog koji se \u0161alje uz medijski sadr\u017eaj. Ukoliko entiteti nisu ispravno obra\u0111eni, formatirajte poruku prema opcijama formatiranja.",
+                    "name": "Tastatura unutar poruke"
+                },
+                "keyboard": {
+                    "description": "Lista redova komandi, razdvojenih zarezima, za kreiranje prilago\u0111ene tastature.",
+                    "name": "Prilago\u0111ena tastatura"
+                },
+                "message_tag": {
+                    "description": "Oznaka za poslatu poruku radi lak\u0161eg filtriranja.",
+                    "name": "Oznaka poruke"
+                },
+                "message_thread_id": {
+                    "description": "Identifikator za specifi\u010dnu nit (temu) unutar foruma.",
+                    "name": "ID niti"
+                },
+                "parse_mode": {
+                    "description": "Na\u010din interpretacije formata teksta (HTML ili Markdown). \nPogledajte [opcije formatiranja]({formatting_options_url}) za vi\u0161e detalja.",
+                    "name": "Re\u017eim obrade teksta"
+                },
+                "password": {
+                    "description": "Lozinka (ili bearer token) za URL koji zahteva prijavu.",
+                    "name": "Lozinka"
+                },
+                "reply_to_message_id": {
+                    "description": "Ozna\u010dava poslatu poruku kao odgovor na prethodnu poruku.",
+                    "name": "Odgovor na poruku"
+                },
+                "url": {
+                    "description": "Internet adresa (URL) fotografije koju \u017eelite da po\u0161aljete.",
+                    "name": "URL adresa"
+                },
+                "username": {
+                    "description": "Korisni\u010dko ime za URL koji zahteva \u201eOsnovnu\u201d ili \u201eDigest\u201d prijavu.",
+                    "name": "Korisni\u010dko ime"
+                },
+                "verify_ssl": {
+                    "description": "Omogu\u0107ava ili onemogu\u0107ava proveru SSL potvrde. Onemogu\u0107ite ako datoteku preuzimate sa URL adrese, a ne \u017eelite da proveravate validnost SSL sertifikata servera.",
+                    "name": "Proveri SSL"
+                }
+            },
+            "name": "Po\u0161alji fotografiju",
+            "sections": {
+                "additional_fields": {
+                    "name": "Dodatne opcije"
+                },
+                "url_options": {
+                    "name": "URL opcije"
+                }
+            }
+        },
+        "send_poll": {
+            "description": "\u0160alje anketu va\u0161im Telegram odredi\u0161tima.",
+            "fields": {
+                "allows_multiple_answers": {
+                    "description": "Omogu\u0107ava korisnicima da izaberu vi\u0161e ponu\u0111enih odgovora.",
+                    "name": "Vi\u0161estruki odgovori"
+                },
+                "chat_id": {
+                    "description": "Lista dozvoljenih ID-ova za slanje. Ako se ne navede, koristi se prvi dozvoljeni ID.",
+                    "name": "ID \u0107askanja"
+                },
+                "config_entry_id": {
+                    "description": "Konfiguracioni unos koji predstavlja Telegram bota za slanje ankete.",
+                    "name": "ID unosa"
+                },
+                "disable_notification": {
+                    "description": "Ne\u010dujno slanje poruke. Korisnici iOS-a i veba ne dobijaju obave\u0161tenje, a na Androidu sti\u017ee bez zvuka.",
+                    "name": "Onemogu\u0107avanje obave\u0161tenja"
+                },
+                "entity_id": {
+                    "description": "ID \u0107askanja ili naziv grupe kojoj se \u0161alje sadr\u017eaj.",
+                    "name": "Primalac"
+                },
+                "is_anonymous": {
+                    "description": "Odre\u0111uje da li je anketa anonimna (podrazumevano je uklju\u010deno).",
+                    "name": "Anonimna anketa"
+                },
+                "message_thread_id": {
+                    "description": "Identifikator za specifi\u010dnu nit (temu) unutar foruma.",
+                    "name": "ID niti"
+                },
+                "open_period": {
+                    "description": "Vremenski period u sekundama tokom kojeg je anketa aktivna (5\u2013600).",
+                    "name": "Vreme trajanja"
+                },
+                "options": {
+                    "description": "Lista ponu\u0111enih odgovora (2\u201310 tekstualnih unosa od po 1\u2013100 karaktera).",
+                    "name": "Opcije"
+                },
+                "question": {
+                    "description": "Tekst pitanja za anketu (1\u2013300 karaktera).",
+                    "name": "Pitanje"
+                },
+                "reply_to_message_id": {
+                    "description": "Ozna\u010dava poslatu poruku kao odgovor na prethodnu poruku.",
+                    "name": "Odgovor na poruku"
+                }
+            },
+            "name": "Po\u0161alji anketu",
+            "sections": {
+                "additional_fields": {
+                    "name": "Dodatne opcije"
+                }
+            }
+        },
+        "send_sticker": {
+            "description": "\u0160alje nalepnicu (sticker) va\u0161im Telegram odredi\u0161tima.",
+            "fields": {
+                "authentication": {
+                    "description": "Defini\u0161ite koji na\u010din prijave \u017eelite da koristite. Postavite na \u201eBasic\u201d za HTTP osnovnu prijavu, \u201eDigest\u201d za HTTP sa\u017eetu prijavu ili \u201eBearer token\u201d za OAuth 2.0 autentifikaciju putem tokena.",
+                    "name": "Na\u010din prijave"
+                },
+                "chat_id": {
+                    "description": "Lista dozvoljenih ID-ova za slanje. Ako se ne navede, koristi se prvi dozvoljeni ID.",
+                    "name": "ID \u0107askanja"
+                },
+                "config_entry_id": {
+                    "description": "Konfiguracioni unos koji predstavlja Telegram bota za slanje nalepnice.",
+                    "name": "ID unosa"
+                },
+                "disable_notification": {
+                    "description": "Ne\u010dujno slanje poruke. Korisnici iOS-a i veba ne dobijaju obave\u0161tenje, a na Androidu sti\u017ee bez zvuka.",
+                    "name": "Onemogu\u0107avanje obave\u0161tenja"
+                },
+                "entity_id": {
+                    "description": "ID \u0107askanja ili naziv grupe kojoj se \u0161alje sadr\u017eaj.",
+                    "name": "Primalac"
+                },
+                "file": {
+                    "description": "Lokalna putanja do stati\u010dne .webp ili animirane .tgs nalepnice na va\u0161em sistemu.",
+                    "name": "Datoteka"
+                },
+                "inline_keyboard": {
+                    "description": "Tekstualni prilog koji se \u0161alje uz medijski sadr\u017eaj. Ukoliko entiteti nisu ispravno obra\u0111eni, formatirajte poruku prema opcijama formatiranja.",
+                    "name": "Tastatura unutar poruke"
+                },
+                "keyboard": {
+                    "description": "Lista redova komandi, razdvojenih zarezima, za kreiranje prilago\u0111ene tastature.",
+                    "name": "Prilago\u0111ena tastatura"
+                },
+                "message_tag": {
+                    "description": "Oznaka za poslatu poruku radi lak\u0161eg filtriranja.",
+                    "name": "Oznaka poruke"
+                },
+                "message_thread_id": {
+                    "description": "Identifikator za specifi\u010dnu nit (temu) unutar foruma.",
+                    "name": "ID niti"
+                },
+                "password": {
+                    "description": "Lozinka (ili bearer token) za URL koji zahteva prijavu.",
+                    "name": "Lozinka"
+                },
+                "reply_to_message_id": {
+                    "description": "Ozna\u010dava poslatu poruku kao odgovor na prethodnu poruku.",
+                    "name": "Odgovor na poruku"
+                },
+                "sticker_id": {
+                    "description": "Jedinstveni identifikator nalepnice koja se ve\u0107 nalazi na Telegram serverima.",
+                    "name": "ID nalepnice"
+                },
+                "url": {
+                    "description": "Udaljena putanja do stati\u010dnog .webp ili animiranog .tgs stikera.",
+                    "name": "URL adresa"
+                },
+                "username": {
+                    "description": "Korisni\u010dko ime za URL koji zahteva \u201eOsnovnu\u201d ili \u201eDigest\u201d prijavu.",
+                    "name": "Korisni\u010dko ime"
+                },
+                "verify_ssl": {
+                    "description": "Omogu\u0107ava ili onemogu\u0107ava proveru SSL potvrde. Onemogu\u0107ite ako datoteku preuzimate sa URL adrese, a ne \u017eelite da proveravate validnost SSL sertifikata servera.",
+                    "name": "Proveri SSL"
+                }
+            },
+            "name": "Po\u0161alji stiker",
+            "sections": {
+                "additional_fields": {
+                    "name": "Dodatne opcije"
+                },
+                "url_options": {
+                    "name": "URL opcije"
+                }
+            }
+        },
+        "send_video": {
+            "description": "\u0160alje video zapis va\u0161im Telegram odredi\u0161tima.",
+            "fields": {
+                "authentication": {
+                    "description": "Defini\u0161ite koji na\u010din prijave \u017eelite da koristite. Postavite na \u201eBasic\u201d za HTTP osnovnu prijavu, \u201eDigest\u201d za HTTP sa\u017eetu prijavu ili \u201eBearer token\u201d za OAuth 2.0 autentifikaciju putem tokena.",
+                    "name": "Na\u010din prijave"
+                },
+                "caption": {
+                    "description": "Tekstualni prilog koji se \u0161alje uz medijski sadr\u017eaj.\nUkoliko entiteti nisu ispravno obra\u0111eni, formatirajte poruku prema [opcijama formatiranja]({formatting_options_url}).",
+                    "name": "Opis"
+                },
+                "chat_id": {
+                    "description": "Lista dozvoljenih ID-ova za slanje. Ako se ne navede, koristi se prvi dozvoljeni ID.",
+                    "name": "ID \u0107askanja"
+                },
+                "config_entry_id": {
+                    "description": "Konfiguracioni unos koji predstavlja Telegram bota za slanje videa.",
+                    "name": "ID unosa"
+                },
+                "disable_notification": {
+                    "description": "Ne\u010dujno slanje poruke. Korisnici iOS-a i veba ne dobijaju obave\u0161tenje, a na Androidu sti\u017ee bez zvuka.",
+                    "name": "Onemogu\u0107avanje obave\u0161tenja"
+                },
+                "entity_id": {
+                    "description": "ID \u0107askanja ili naziv grupe kojoj se \u0161alje sadr\u017eaj.",
+                    "name": "Primalac"
+                },
+                "file": {
+                    "description": "Putanja do datoteke video zapisa na va\u0161em Home Assistant sistemu.",
+                    "name": "Datoteka"
+                },
+                "inline_keyboard": {
+                    "description": "Tekstualni prilog koji se \u0161alje uz medijski sadr\u017eaj. Ukoliko entiteti nisu ispravno obra\u0111eni, formatirajte poruku prema opcijama formatiranja.",
+                    "name": "Tastatura unutar poruke"
+                },
+                "keyboard": {
+                    "description": "Lista redova komandi, razdvojenih zarezima, za kreiranje prilago\u0111ene tastature.",
+                    "name": "Prilago\u0111ena tastatura"
+                },
+                "message_tag": {
+                    "description": "Oznaka za poslatu poruku radi lak\u0161eg filtriranja.",
+                    "name": "Oznaka poruke"
+                },
+                "message_thread_id": {
+                    "description": "Identifikator za specifi\u010dnu nit (temu) unutar foruma.",
+                    "name": "ID niti"
+                },
+                "parse_mode": {
+                    "description": "Na\u010din interpretacije formata teksta (HTML ili Markdown). \nPogledajte [opcije formatiranja]({formatting_options_url}) za vi\u0161e detalja.",
+                    "name": "Re\u017eim obrade teksta"
+                },
+                "password": {
+                    "description": "Lozinka (ili bearer token) za URL koji zahteva prijavu.",
+                    "name": "Lozinka"
+                },
+                "reply_to_message_id": {
+                    "description": "Ozna\u010dava poslatu poruku kao odgovor na prethodnu poruku.",
+                    "name": "Odgovor na poruku"
+                },
+                "url": {
+                    "description": "Udaljena putanja do videa.",
+                    "name": "URL adresa"
+                },
+                "username": {
+                    "description": "Korisni\u010dko ime za URL koji zahteva \u201eOsnovnu\u201d ili \u201eDigest\u201d prijavu.",
+                    "name": "Korisni\u010dko ime"
+                },
+                "verify_ssl": {
+                    "description": "Omogu\u0107ava ili onemogu\u0107ava proveru SSL potvrde. Onemogu\u0107ite ako datoteku preuzimate sa URL adrese, a ne \u017eelite da proveravate validnost SSL sertifikata servera.",
+                    "name": "Proveri SSL"
+                }
+            },
+            "name": "Po\u0161alji video-zapis",
+            "sections": {
+                "additional_fields": {
+                    "name": "Dodatne opcije"
+                },
+                "url_options": {
+                    "name": "URL opcije"
+                }
+            }
+        },
+        "send_voice": {
+            "description": "\u0160alje glasovnu poruku va\u0161im Telegram odredi\u0161tima.",
+            "fields": {
+                "authentication": {
+                    "description": "Defini\u0161ite koji na\u010din prijave \u017eelite da koristite. Postavite na \u201eBasic\u201d za HTTP osnovnu prijavu, \u201eDigest\u201d za HTTP sa\u017eetu prijavu ili \u201eBearer token\u201d za OAuth 2.0 autentifikaciju putem tokena.",
+                    "name": "Na\u010din prijave"
+                },
+                "caption": {
+                    "description": "Tekstualni prilog koji se \u0161alje uz medijski sadr\u017eaj.\nUkoliko entiteti nisu ispravno obra\u0111eni, formatirajte poruku prema [opcijama formatiranja]({formatting_options_url}).",
+                    "name": "Opis"
+                },
+                "chat_id": {
+                    "description": "Lista dozvoljenih ID-ova za slanje. Ako se ne navede, koristi se prvi dozvoljeni ID.",
+                    "name": "ID \u0107askanja"
+                },
+                "config_entry_id": {
+                    "description": "Konfiguracioni unos koji predstavlja Telegram bota za slanje glasovne poruke.",
+                    "name": "ID unosa"
+                },
+                "disable_notification": {
+                    "description": "Ne\u010dujno slanje poruke. Korisnici iOS-a i veba ne dobijaju obave\u0161tenje, a na Androidu sti\u017ee bez zvuka.",
+                    "name": "Onemogu\u0107avanje obave\u0161tenja"
+                },
+                "entity_id": {
+                    "description": "ID \u0107askanja ili naziv grupe kojoj se \u0161alje sadr\u017eaj.",
+                    "name": "Primalac"
+                },
+                "file": {
+                    "description": "Putanja do datoteke glasovne poruke na va\u0161em Home Assistant sistemu.",
+                    "name": "Datoteka"
+                },
+                "inline_keyboard": {
+                    "description": "Tekstualni prilog koji se \u0161alje uz medijski sadr\u017eaj. Ukoliko entiteti nisu ispravno obra\u0111eni, formatirajte poruku prema opcijama formatiranja.",
+                    "name": "Tastatura unutar poruke"
+                },
+                "keyboard": {
+                    "description": "Lista redova komandi, razdvojenih zarezima, za kreiranje prilago\u0111ene tastature.",
+                    "name": "Prilago\u0111ena tastatura"
+                },
+                "message_tag": {
+                    "description": "Oznaka za poslatu poruku radi lak\u0161eg filtriranja.",
+                    "name": "Oznaka poruke"
+                },
+                "message_thread_id": {
+                    "description": "Identifikator za specifi\u010dnu nit (temu) unutar foruma.",
+                    "name": "ID niti"
+                },
+                "password": {
+                    "description": "Lozinka (ili bearer token) za URL koji zahteva prijavu.",
+                    "name": "Lozinka"
+                },
+                "reply_to_message_id": {
+                    "description": "Ozna\u010dava poslatu poruku kao odgovor na prethodnu poruku.",
+                    "name": "Odgovor na poruku"
+                },
+                "url": {
+                    "description": "Internet adresa (URL) glasovne poruke koju \u017eelite da po\u0161aljete.",
+                    "name": "URL adresa"
+                },
+                "username": {
+                    "description": "Korisni\u010dko ime za URL koji zahteva \u201eOsnovnu\u201d ili \u201eDigest\u201d prijavu.",
+                    "name": "Korisni\u010dko ime"
+                },
+                "verify_ssl": {
+                    "description": "Omogu\u0107ava ili onemogu\u0107ava proveru SSL potvrde. Onemogu\u0107ite ako datoteku preuzimate sa URL adrese, a ne \u017eelite da proveravate validnost SSL sertifikata servera.",
+                    "name": "Proveri  SSL"
+                }
+            },
+            "name": "Po\u0161alji glasovnu poruku",
+            "sections": {
+                "additional_fields": {
+                    "name": "Dodatne opcije"
+                },
+                "url_options": {
+                    "name": "URL opcije"
+                }
+            }
+        },
+        "set_message_reaction": {
+            "description": "Postavljanje emod\u017ei reakcije bota na izabranu poruku.",
+            "fields": {
+                "chat_id": {
+                    "description": "ID \u0107askanja koje sadr\u017ei poruku.",
+                    "name": "ID \u0107askanja"
+                },
+                "config_entry_id": {
+                    "description": "Telegram bot pode\u0161en u konfiguraciji za reakciju na poruku.",
+                    "name": "ID unosa"
+                },
+                "entity_id": {
+                    "description": "ID \u0107askanja ili naziv grupe kojoj se \u0161alje sadr\u017eaj.",
+                    "name": "Primalac"
+                },
+                "is_big": {
+                    "description": "Odre\u0111uje da li \u0107e animacija prilikom postavljanja reakcije biti uve\u0107ana.",
+                    "name": "Velika animacija"
+                },
+                "message_id": {
+                    "description": "Identifikator poruke na koju bot treba da postavi reakciju.",
+                    "name": "ID poruke"
+                },
+                "reaction": {
+                    "description": "Lista emod\u017eija koji \u0107e se koristiti kao reakcija na poruku.",
+                    "name": "Reakcija"
+                }
+            },
+            "name": "Dodaj reakciju na poruku",
+            "sections": {
+                "additional_fields": {
+                    "name": "Dodatne opcije"
+                }
+            }
+        }
+    }
+}

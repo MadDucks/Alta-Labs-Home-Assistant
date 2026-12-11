@@ -1,0 +1,84 @@
+{
+    "application_credentials": {
+        "description": "Pratite [uputstva]({more_info_url}) za [OAuth ekran saglasnosti]({oauth_consent_url}) kako biste omogu\u0107ili Home Assistant\u2011u pristup va\u0161im Google tabelama.  \nTako\u0111e je potrebno da kreirate pristupne podatke aplikacije povezane sa va\u0161im nalogom:  \n1. Idite na [Pristupni podaci]({oauth_creds_url}) i izaberite **Kreiraj pristupne podatke**.  \n2. Sa padaju\u0107e liste izaberite **OAuth ID klijenta**.  \n3. Za tip aplikacije izaberite **Web aplikacija**."
+    },
+    "config": {
+        "abort": {
+            "already_configured": "Nalog je ve\u0107 pode\u0161en",
+            "create_spreadsheet_failure": "Gre\u0161ka prilikom kreiranja tabele, pogledajte dnevnik gre\u0161aka za detalje",
+            "missing_configuration": "Komponenta nije pode\u0161ena. Molimo pratite uputstva u dokumentaciji.",
+            "open_spreadsheet_failure": "Gre\u0161ka pri otvaranju tabele, pogledajte dnevnik gre\u0161aka za detalje"
+        },
+        "create_entry": {
+            "default": "Uspe\u0161na prijava i tabela kreirana na: {url}"
+        },
+        "step": {
+            "auth": {
+                "title": "Povezivanje Google naloga"
+            },
+            "pick_implementation": {
+                "data": {
+                    "implementation": "Pristupni podaci aplikacije"
+                },
+                "data_description": {
+                    "implementation": "Pristupni podaci koje \u017eelite da koristite za prijavu."
+                },
+                "title": "Izbor na\u010dina prijave"
+            },
+            "reauth_confirm": {
+                "description": "Google Sheets integracija mora ponovo da prijavi va\u0161 nalog",
+                "title": "Prijava je istekla za {name}"
+            }
+        }
+    },
+    "exceptions": {
+        "append_failed": {
+            "message": "Upisivanje podataka u Google Sheets dokument nije uspelo"
+        },
+        "get_failed": {
+            "message": "Preuzimanje podataka iz Google Sheets dokumenta nije uspelo"
+        }
+    },
+    "services": {
+        "append_sheet": {
+            "description": "Dodaje podatke u radni list u Google Sheets.",
+            "fields": {
+                "add_created_column": {
+                    "description": "Dodajte kolonu \u201ecreated\u201c sa trenutnim datumom i vremenom u dodate podatke.",
+                    "name": "Dodajte kreiranu kolonu"
+                },
+                "config_entry": {
+                    "description": "Radni list u koji se dodaju podaci.",
+                    "name": "List"
+                },
+                "data": {
+                    "description": "Podaci koji \u0107e biti dodati u radni list. Ovo stavlja vrednosti u nove redove ispod odgovaraju\u0107e kolone (klju\u010da). Svaki novi klju\u010d se postavlja na vrh nove kolone.",
+                    "name": "Podaci"
+                },
+                "worksheet": {
+                    "description": "Naziv radnog lista. Podrazumevano je prvi u dokumentu.",
+                    "name": "Radni list"
+                }
+            },
+            "name": "Dodaj podatke u Google tabelu"
+        },
+        "get_sheet": {
+            "description": "Preuzima podatke iz radnog lista u Google tabelama.",
+            "fields": {
+                "config_entry": {
+                    "description": "Tabela iz koje treba preuzeti podatke.",
+                    "name": "List"
+                },
+                "rows": {
+                    "description": "Maksimalan broj redova od kraja radnog lista za vrac\u0301anje.",
+                    "name": "Redovi"
+                },
+                "worksheet": {
+                    "description": "Naziv radnog lista. Podrazumevano je prvi u dokumentu.",
+                    "name": "Radni list"
+                }
+            },
+            "name": "Preuzmi podatke iz Google tabele"
+        }
+    }
+}

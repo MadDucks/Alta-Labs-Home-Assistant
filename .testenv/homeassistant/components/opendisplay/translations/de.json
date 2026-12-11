@@ -1,0 +1,159 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Ger\u00e4t ist bereits konfiguriert",
+            "cannot_connect": "Verbindung fehlgeschlagen",
+            "no_devices_found": "Keine Ger\u00e4te im Netzwerk gefunden",
+            "not_supported": "Ger\u00e4t nicht unterst\u00fctzt",
+            "unknown": "Unerwarteter Fehler"
+        },
+        "error": {
+            "cannot_connect": "Verbindung fehlgeschlagen",
+            "invalid_auth": "Ung\u00fcltige Authentifizierung",
+            "invalid_key_format": "Der Verschl\u00fcsselungscode muss aus genau 32 hexadezimalen Zeichen (0-9, a-f) bestehen.",
+            "unknown": "Unerwarteter Fehler"
+        },
+        "flow_title": "{name}",
+        "step": {
+            "bluetooth_confirm": {
+                "description": "M\u00f6chtest du {name} einrichten?"
+            },
+            "encryption_key": {
+                "data": {
+                    "encryption_key": "Verschl\u00fcsselungscode"
+                },
+                "data_description": {
+                    "encryption_key": "Gib den 32-stelligen hexadezimalen AES-128-Verschl\u00fcsselungscode f\u00fcr dieses Ger\u00e4t ein."
+                },
+                "description": "{name} erfordert einen Verschl\u00fcsselungscode f\u00fcr die Verbindung.",
+                "title": "Verschl\u00fcsselung erforderlich"
+            },
+            "reauth_confirm": {
+                "data": {
+                    "encryption_key": "Verschl\u00fcsselungscode"
+                },
+                "data_description": {
+                    "encryption_key": "Gib den 32-stelligen hexadezimalen AES-128-Verschl\u00fcsselungscode f\u00fcr dieses Ger\u00e4t ein."
+                },
+                "description": "Authentifizierung f\u00fcr {name} fehlgeschlagen. Gib den richtigen Verschl\u00fcsselungscode ein oder lasse ihn leer, wenn die Verschl\u00fcsselung auf dem Ger\u00e4t deaktiviert wurde.",
+                "title": "Erneute Authentifizierung erforderlich"
+            },
+            "user": {
+                "data": {
+                    "address": "Ger\u00e4t"
+                },
+                "data_description": {
+                    "address": "W\u00e4hle das einzurichtende Bluetooth-Ger\u00e4t aus."
+                },
+                "description": "W\u00e4hle ein Ger\u00e4t zum Einrichten aus"
+            }
+        }
+    },
+    "entity": {
+        "event": {
+            "button": {
+                "name": "Taste {number}",
+                "state_attributes": {
+                    "event_type": {
+                        "state": {
+                            "button_down": "Taste gedr\u00fcckt",
+                            "button_up": "Taste losgelassen"
+                        }
+                    }
+                }
+            }
+        },
+        "sensor": {
+            "battery_voltage": {
+                "name": "Batteriespannung"
+            }
+        }
+    },
+    "exceptions": {
+        "authentication_error": {
+            "message": "Authentifizierung fehlgeschlagen. Bitte aktualisiere den Verschl\u00fcsselungscode."
+        },
+        "device_not_found": {
+            "message": "Bluetooth-Ger\u00e4t mit der Adresse `{address}` wurde nicht gefunden. Grund: {reason}"
+        },
+        "media_download_error": {
+            "message": "Download der Medien fehlgeschlagen: {error}"
+        },
+        "setup_connection_error": {
+            "message": "Verbindung zum OpenDisplay-Ger\u00e4t fehlgeschlagen."
+        },
+        "upload_error": {
+            "message": "Hochladen des Bilds auf das Display fehlgeschlagen."
+        }
+    },
+    "selector": {
+        "dither_mode": {
+            "options": {
+                "atkinson": "Atkinson",
+                "burkes": "Burkes",
+                "floyd_steinberg": "Floyd-Steinberg",
+                "jarvis_judice_ninke": "Jarvis, Judice & Ninke",
+                "none": "Kein",
+                "ordered": "Geordnet",
+                "sierra": "Sierra",
+                "sierra_lite": "Sierra Lite",
+                "stucki": "Stucki"
+            }
+        },
+        "fit_mode": {
+            "options": {
+                "contain": "Umfassen",
+                "cover": "Abdecken",
+                "crop": "Zuschneiden",
+                "stretch": "Dehnen"
+            }
+        },
+        "refresh_mode": {
+            "options": {
+                "fast": "Schnell",
+                "full": "Voll"
+            }
+        }
+    },
+    "services": {
+        "upload_image": {
+            "description": "L\u00e4dt ein Bild auf ein OpenDisplay-Ger\u00e4t hoch.",
+            "fields": {
+                "device_id": {
+                    "description": "Das OpenDisplay-Ger\u00e4t, auf das das Bild hochgeladen werden soll.",
+                    "name": "Ger\u00e4t"
+                },
+                "dither_mode": {
+                    "description": "Der Dithering-Algorithmus, der zur Umwandlung des Bildes in die Farbpalette des Displays verwendet werden soll.",
+                    "name": "Dither-Modus"
+                },
+                "fit_mode": {
+                    "description": "Wie das Bild an die Bildschirmabmessungen angepasst wird.",
+                    "name": "Anpassungsmodus"
+                },
+                "image": {
+                    "description": "Das Bild, das auf das Display hochgeladen werden soll.",
+                    "name": "Bild"
+                },
+                "refresh_mode": {
+                    "description": "Der Aktualisierungsmodus des Displays. Die volle Aktualisierung beseitigt Geisterbilder, ist aber langsamer. Die schnelle Aktualisierung wird nicht von allen Bildschirmen unterst\u00fctzt.",
+                    "name": "Aktualisierungsmodus"
+                },
+                "rotation": {
+                    "description": "Der Drehwinkel in Grad, im Uhrzeigersinn angewendet.",
+                    "name": "Drehung"
+                },
+                "tone_compression": {
+                    "description": "St\u00e4rke der Komprimierung des Dynamikbereichs. Leer lassen f\u00fcr automatisch.",
+                    "name": "Tonkompression"
+                }
+            },
+            "name": "Bild hochladen",
+            "sections": {
+                "additional_fields": {
+                    "name": "Zus\u00e4tzliche Optionen"
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,121 @@
+{
+    "application_credentials": {
+        "description": "F\u00f6r att kunna logga in p\u00e5 Honeywell Lyric kr\u00e4ver integrationen ett klient-ID och en klienthemlighet. S\u00e5 h\u00e4r skaffar du dem.\n\n1. G\u00e5 till [Honeywell Lyric Developer Apps Dashboard]({developer_dashboard_url}).\n2. Registrera ett utvecklarkonto om du inte redan har ett. Det \u00e4r skilt fr\u00e5n Honeywell-kontot.\n3. Logga in med utvecklarkontot f\u00f6r Honeywell Lyric.\n4. G\u00e5 till avsnittet **My Apps**.\n5. Tryck p\u00e5 **CREATE NEW APP**.\n6. Ge programmet valfritt namn.\n7. Ange **Callback URL** till `{redirect_url}`.\n8. Spara \u00e4ndringarna.\n9. Kopiera **Consumer Key** och klistra in den h\u00e4r som **Client ID**. Kopiera sedan **Consumer Secret** och klistra in den h\u00e4r som **Client Secret**."
+    },
+    "config": {
+        "abort": {
+            "missing_configuration": "Komponenten har inte konfigurerats. F\u00f6lj dokumentationen.",
+            "reauth_successful": "\u00c5terautentisering lyckades"
+        },
+        "create_entry": {
+            "default": "Autentisering lyckades"
+        },
+        "step": {
+            "oauth_discovery": {
+                "description": "Home Assistant har hittat en Honeywell Lyric-enhet i ditt n\u00e4tverk. Tryck p\u00e5 **Bekr\u00e4fta** f\u00f6r att forts\u00e4tta konfigurera Honeywell Lyric."
+            },
+            "pick_implementation": {
+                "data": {
+                    "implementation": "Autentiseringsuppgifter f\u00f6r applikation"
+                },
+                "data_description": {
+                    "implementation": "Uppgifterna du vill anv\u00e4nda f\u00f6r autentisering."
+                },
+                "title": "V\u00e4lj autentiseringsmetod"
+            },
+            "reauth_confirm": {
+                "description": "Lyric-integrationen m\u00e5ste autentisera ditt konto igen.",
+                "title": "Autentiseringen har upph\u00f6rt att g\u00e4lla f\u00f6r {name}"
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "device_pairing_enabled": {
+                "name": "Enhetsparkoppling aktiverad"
+            }
+        },
+        "select": {
+            "room_priority": {
+                "name": "Rumsprioritet",
+                "state": {
+                    "follow_me": "F\u00f6lj mig"
+                }
+            }
+        },
+        "sensor": {
+            "indoor_humidity": {
+                "name": "Luftfuktighet inomhus"
+            },
+            "indoor_temperature": {
+                "name": "Temperatur inomhus"
+            },
+            "next_period_time": {
+                "name": "N\u00e4sta period tid"
+            },
+            "outdoor_humidity": {
+                "name": "Luftfuktighet utomhus"
+            },
+            "outdoor_temperature": {
+                "name": "Temperatur utomhus"
+            },
+            "priority_status": {
+                "name": "Prioritetsstatus",
+                "state": {
+                    "hold_until": "H\u00e5ll tills",
+                    "no_hold": "H\u00e5ll ej",
+                    "permanent_hold": "Permanent h\u00e5ll",
+                    "temporary_hold": "Tempor\u00e4r h\u00e5ll",
+                    "vacation_hold": "Semester h\u00e5ll"
+                }
+            },
+            "room_average_temperature": {
+                "name": "Genomsnittlig rumstemperatur"
+            },
+            "room_humidity": {
+                "name": "Rumsfuktighet"
+            },
+            "room_temperature": {
+                "name": "Rumstemperatur"
+            },
+            "schedule_status": {
+                "name": "Schemastatus"
+            },
+            "setpoint_status": {
+                "name": "B\u00f6rv\u00e4rdesstatus"
+            }
+        }
+    },
+    "exceptions": {
+        "failed_to_set_fan_mode": {
+            "message": "Misslyckades med att st\u00e4lla in fl\u00e4ktl\u00e4ge"
+        },
+        "failed_to_set_hold_time": {
+            "message": "Misslyckades med att st\u00e4lla in v\u00e4ntetid"
+        },
+        "failed_to_set_hvac_mode": {
+            "message": "Misslyckades med att st\u00e4lla in HVAC-l\u00e4ge"
+        },
+        "failed_to_set_preset_mode": {
+            "message": "Misslyckades med att st\u00e4lla in f\u00f6rinst\u00e4llt l\u00e4ge"
+        },
+        "failed_to_set_temperature": {
+            "message": "Misslyckades med att st\u00e4lla in temperaturen"
+        },
+        "invalid_fan_mode": {
+            "message": "Fl\u00e4ktl\u00e4get {fan_mode} st\u00f6ds inte av den h\u00e4r enheten"
+        }
+    },
+    "services": {
+        "set_hold_time": {
+            "description": "St\u00e4ller in tidsperioden f\u00f6r att h\u00e5lla temperaturen och \u00e5sidos\u00e4tta schemat.",
+            "fields": {
+                "time_period": {
+                    "description": "Varaktighet f\u00f6r att \u00e5sidos\u00e4tta schemat.",
+                    "name": "Tidsperiod"
+                }
+            },
+            "name": "St\u00e4ll in h\u00e5lltid"
+        }
+    }
+}

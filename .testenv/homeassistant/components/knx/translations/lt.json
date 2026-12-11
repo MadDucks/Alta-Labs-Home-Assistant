@@ -1,0 +1,1806 @@
+{
+    "config": {
+        "error": {
+            "cannot_connect": "Nepavyko prisijungti",
+            "invalid_backbone_key": "Neteisingas pagrindinis raktas. Tik\u0117tasi 32 \u0161e\u0161ioliktaini\u0173 skaitmen\u0173.",
+            "invalid_individual_address": "Reik\u0161m\u0117 neatitinka KNX individualaus adreso \u0161ablono.\n \u201earea.line.device\u201c",
+            "invalid_ip_address": "Netinkamas IPv4 adresas.",
+            "keyfile_invalid_signature": "Slapta\u017eodis i\u0161\u0161ifruoti fail\u0105 \u201e.knxkeys\u201c yra neteisingas.",
+            "keyfile_no_backbone_key": "Faile \u201e.knxkeys\u201c n\u0117ra pagrindinio rakto, skirto saugaus mar\u0161ruto parinkimui.",
+            "keyfile_no_tunnel_for_host": "\u201e.knxkeys\u201c faile n\u0117ra pagrindinio kompiuterio \u201e{host}\u201c kredencial\u0173.",
+            "keyfile_not_found": "Nurodytas `.knxkeys` failas nerastas kelyje config/.storage/knx/",
+            "no_router_discovered": "Tinkle nebuvo aptiktas KNXnet/IP mar\u0161rutizatorius.",
+            "no_tunnel_discovered": "Nepavyko rasti KNX tunelinio serverio j\u016bs\u0173 tinkle.",
+            "unsupported_tunnel_type": "\u0160liuzas nepalaiko pasirinkto tuneliavimo tipo."
+        },
+        "step": {
+            "connection_type": {
+                "data": {
+                    "connection_type": "KNX jungties tipas"
+                },
+                "data_description": {
+                    "connection_type": "Pasirinkite ry\u0161io tip\u0105, kur\u012f norite naudoti savo KNX ry\u0161iui."
+                },
+                "description": "\u201eAutomatinis\u201c paleid\u017eiant atlieka \u0161liuzo nuskaitym\u0105, kad surast\u0173 KNX IP s\u0105saj\u0105. Jis jungsis tuneliu. (Nepasiekiama, jei \u0161liuzo nuskaitymas nebuvo s\u0117kmingas.) \n \n \u201eTuneliavimas\u201c prisijungs prie konkre\u010dios KNX IP s\u0105sajos per tunel\u012f. \n \n \u201eMar\u0161rutizavimas\u201c naudos daugialyp\u0117s terp\u0117s siuntim\u0105 ry\u0161iui su KNX IP mar\u0161rutizatoriais.",
+                "title": "KNX jungtis"
+            },
+            "knxkeys_tunnel_select": {
+                "data": {
+                    "tunnel_endpoint_ia": "Pasirinkite tunelio galin\u012f ta\u0161k\u0105, naudojam\u0105 ry\u0161iui."
+                },
+                "data_description": {
+                    "tunnel_endpoint_ia": "\u201eAutomatinis\u201c pasirenka jums nemokam\u0105 tunelio galin\u012f ta\u0161k\u0105 jungiantis. Jei nesate tikri, tai geriausias pasirinkimas."
+                },
+                "title": "Tunelio galinis ta\u0161kas"
+            },
+            "manual_tunnel": {
+                "data": {
+                    "host": "Host",
+                    "local_ip": "Vietin\u0117 IP s\u0105saja",
+                    "port": "Prievadas",
+                    "route_back": "Mar\u0161rutas atgal / NAT re\u017eimas",
+                    "tunneling_type": "KNX tuneliavimo tipas"
+                },
+                "data_description": {
+                    "host": "KNX/IP tuneliavimo prietaiso IP adresas arba pagrindinio kompiuterio pavadinimas.",
+                    "local_ip": "Vietinis IP arba s\u0105sajos pavadinimas, naudojamas ry\u0161iui i\u0161 \u201eHome Assistant\u201c. Jei norite naudoti automatin\u012f atradim\u0105, palikite tu\u0161\u010di\u0105.",
+                    "port": "KNX/IP tuneliavimo \u012frenginio naudojamas prievadas.",
+                    "route_back": "\u012ejunkite, jei j\u016bs\u0173 KNXnet / IP tuneliavimo serveris yra u\u017e NAT. Taikoma tik UDP ry\u0161iams.",
+                    "tunneling_type": "Pasirinkite savo KNX/IP tuneliavimo \u012frenginio tuneliavimo tip\u0105. Senesn\u0117s s\u0105sajos gali palaikyti tik \u201eUDP\u201c."
+                },
+                "description": "\u012eveskite tuneliavimo prietaiso ry\u0161io informacij\u0105.",
+                "title": "Tunelio nustatymai"
+            },
+            "reconfigure": {
+                "menu_options": {
+                    "connection_type": "I\u0161 naujo konfig\u016bruoti KNX ry\u0161\u012f",
+                    "secure_knxkeys": "KNX rakt\u0173 rinkmenos importas"
+                },
+                "title": "KNX ry\u0161io nustatymai"
+            },
+            "routing": {
+                "data": {
+                    "individual_address": "Asmeninis adresas",
+                    "local_ip": "Vietin\u0117 IP s\u0105saja",
+                    "multicast_group": "Multicast grup\u0117",
+                    "multicast_port": "Multicast prievadas",
+                    "routing_secure": "KNX IP saugus mar\u0161ruto parinkimas"
+                },
+                "data_description": {
+                    "individual_address": "KNX adresas, kur\u012f naudos \u201eHome Assistant\u201c, pvz., \u201e0.0.4\u201c.",
+                    "local_ip": "Vietinis IP arba s\u0105sajos pavadinimas, naudojamas ry\u0161iui i\u0161 \u201eHome Assistant\u201c. Jei norite naudoti automatin\u012f atradim\u0105, palikite tu\u0161\u010di\u0105.",
+                    "multicast_group": "\u012erenginio naudojama daugialyp\u0117s siuntos grup\u0117. Numatytoji vert\u0117 yra \u201e224.0.23.12\u201c.",
+                    "multicast_port": "\u012erenginio naudojamas daugialyp\u0117s siuntimo prievadas. Numatytoji vert\u0117 yra \u201e3671\u201c.",
+                    "routing_secure": "Pasirinkite, ar j\u016bs\u0173 \u012frenginys naudoja \u0161ifruot\u0105 ry\u0161\u012f pagal KNX IP Secure standart\u0105. \u0160iam nustatymui reikalingi suderinami \u012frenginiai ir konfig\u016bracija. Kitame veiksme b\u016bsite paraginti \u012fvesti kredencialus."
+                },
+                "description": "Sukonfig\u016bruokite mar\u0161ruto parinktis.",
+                "title": "Mar\u0161rutas"
+            },
+            "secure_key_source_menu_routing": {
+                "description": "Kaip norite sukonfig\u016bruoti KNX/IP Secure?",
+                "menu_options": {
+                    "secure_knxkeys": "Naudokite .knxkeys fail\u0105, kuriame pateikiami IP saug\u016bs raktai",
+                    "secure_routing_manual": "Sukonfig\u016bruokite IP Secure magistral\u0117s rakt\u0105 rankiniu b\u016bdu"
+                },
+                "title": "KNX IP Secure"
+            },
+            "secure_key_source_menu_tunnel": {
+                "description": "Kaip norite sukonfig\u016bruoti KNX/IP Secure?",
+                "menu_options": {
+                    "secure_knxkeys": "Naudokite .knxkeys fail\u0105, kuriame pateikiami IP saug\u016bs raktai",
+                    "secure_tunnel_manual": "Sukonfig\u016bruokite IP Secure kredencialus rankiniu b\u016bdu"
+                },
+                "title": "KNX IP Secure"
+            },
+            "secure_knxkeys": {
+                "data": {
+                    "knxkeys_file": "Rakt\u0173 pakabuko failas",
+                    "knxkeys_password": "Rakt\u0173 pakabuko slapta\u017eodis"
+                },
+                "data_description": {
+                    "knxkeys_file": "Pasirinkite .knxkeys fail\u0105. Tai galima eksportuoti i\u0161 ETS.",
+                    "knxkeys_password": "Eksportuojant buvo nustatytas slapta\u017eodis .knxkeys failo atidarymui."
+                },
+                "description": "Rakt\u0173 pakabukas naudojamas KNX IP Secure ry\u0161iui \u0161ifruoti ir i\u0161\u0161ifruoti. Galite importuoti nauj\u0105 rakt\u0173 pakabuko fail\u0105 arba importuoti i\u0161 naujo, kad atnaujintum\u0117te esamus raktus, jei pasikeit\u0117 j\u016bs\u0173 konfig\u016bracija.",
+                "title": "Importuoti KNX rakt\u0105"
+            },
+            "secure_routing_manual": {
+                "data": {
+                    "backbone_key": "Pagrindinis raktas",
+                    "sync_latency_tolerance": "Tinklo delsos tolerancija"
+                },
+                "data_description": {
+                    "backbone_key": "J\u012f galima pamatyti j\u016bs\u0173 ETS projekto \u201eSaugumo\u201c ataskaitoje. Pvz. \"00112233445566778899AABBCCDDEEFF\"",
+                    "sync_latency_tolerance": "Tur\u0117t\u0173 b\u016bti lygus j\u016bs\u0173 ETS projekto pagrindinei konfig\u016bracijai. Numatytoji vert\u0117 yra \u201e1000\u201c."
+                },
+                "description": "\u012eveskite savo IP Secure informacij\u0105.",
+                "title": "Saugus mar\u0161ruto parinkimas"
+            },
+            "secure_tunnel_manual": {
+                "data": {
+                    "device_authentication": "Prietaiso autentifikavimo slapta\u017eodis",
+                    "user_id": "Naudotojo ID",
+                    "user_password": "Naudotojo slapta\u017eodis"
+                },
+                "data_description": {
+                    "device_authentication": "Tai nustatyta ETS s\u0105sajos skydelyje \u201eIP\u201c.",
+                    "user_id": "Paprastai tai yra tunelio numeris +1. Taigi pirmasis ETS s\u0105ra\u0161e esantis tunelis tur\u0117t\u0173 vartotojo ID \u201e2\u201c.",
+                    "user_password": "ETS tunelio skydelyje \u201eYpatyb\u0117s\u201c nustatytas konkretaus tunelio ry\u0161io slapta\u017eodis."
+                },
+                "description": "\u012eveskite savo IP Secure informacij\u0105.",
+                "title": "Saugus tuneliavimas"
+            },
+            "tcp_tunnel_endpoint": {
+                "data": {
+                    "tunnel_endpoint_ia": "Pasirinkite tunelio galin\u012f ta\u0161k\u0105, naudojam\u0105 ry\u0161iui."
+                },
+                "data_description": {
+                    "tunnel_endpoint_ia": "\u201eAutomatinis\u201c pasirenka jums nemokam\u0105 tunelio galin\u012f ta\u0161k\u0105 jungiantis. Jei nesate tikri, tai geriausias pasirinkimas."
+                },
+                "title": "Tunelio galinis ta\u0161kas"
+            },
+            "tunnel": {
+                "data": {
+                    "gateway": "I\u0161 s\u0105ra\u0161o pasirinkite \u0161liuz\u0105."
+                },
+                "data_description": {
+                    "gateway": "Pasirinkite KNX tuneliavimo s\u0105saj\u0105, kuri\u0105 norite naudoti ry\u0161iui."
+                },
+                "title": "Tunelis"
+            }
+        }
+    },
+    "config_panel": {
+        "common": {
+            "attention": "D\u0117mesys",
+            "create_binary_sensor": "Sukurkite dvejetain\u012f jutikl\u012f",
+            "create_sensor": "Sukurti jutikl\u012f",
+            "description": "Apra\u0161ymas",
+            "dpt": "DPT",
+            "exposes_count": "Atskleid\u017eia: {count}",
+            "filter": {
+                "dpt": {
+                    "sort": {
+                        "options": {
+                            "number": "Skai\u010dius"
+                        }
+                    },
+                    "title": "DPT"
+                },
+                "no_results": "Nerasta joki\u0173 rezultat\u0173",
+                "pin_selected": "Prisegti pasirinktus elementus",
+                "remove_tooltip": "Pa\u0161alinti filtr\u0105 {value}",
+                "scroll_to_selection": "Slinkite iki pasirinkimo",
+                "set_tooltip": "Filtruoti pagal {value}",
+                "title": "Filtras"
+            },
+            "group_address": "Grup\u0117s adresas",
+            "group_addresses": "Grup\u0117s adresai",
+            "monitor_x_group_addresses": "Monitorius {count} grup\u0117s adresai",
+            "sort": {
+                "ascending": "Did\u0117jan\u010dia tvarka",
+                "ascending_tooltip": "R\u016b\u0161iuota did\u0117jimo tvarka",
+                "descending": "Ma\u017e\u0117janti",
+                "descending_tooltip": "R\u016b\u0161iuota ma\u017e\u0117jimo tvarka",
+                "options": {
+                    "badge": "\u017denklelis",
+                    "count": "Skai\u010dius",
+                    "description": "Apra\u0161ymas",
+                    "filtered_count": "Filtruotas skai\u010dius",
+                    "total_count": "Bendras skai\u010dius",
+                    "value": "Vert\u0117"
+                },
+                "sort_by": "R\u016b\u0161iuoti pagal:",
+                "title": "R\u016b\u0161iuoti"
+            },
+            "title": "KNX",
+            "value": "Vert\u0117"
+        },
+        "dashboard": {
+            "connection_flow": {
+                "description": "I\u0161 naujo sukonfig\u016bruokite KNX ry\u0161\u012f arba importuokite nauj\u0105 KNX rakt\u0173 pakabuko fail\u0105",
+                "title": "Ry\u0161io nustatymai"
+            },
+            "options_flow": {
+                "description": "Integracijos nustatym\u0173 konfig\u016bravimas",
+                "title": "Integracijos parinktys"
+            },
+            "project_upload": {
+                "description": "Importuokite KNX projekto fail\u0105, kad gal\u0117tum\u0117te konfig\u016bruoti grupi\u0173 adresus ir duomen\u0173 ta\u0161k\u0173 tipus.",
+                "title": "Importuoti ETS projekt\u0105"
+            },
+            "send": {
+                "description": "Si\u0173skite savavali\u0161k\u0105 telegram\u0105 \u012f KNX magistral\u0119.",
+                "title": "Si\u0173sti KNX telegram\u0105"
+            },
+            "status": {
+                "address": "Adresas: {address}",
+                "connected": "Prijungtas",
+                "disconnected": "Atjungtas"
+            },
+            "time_server": {
+                "description": "Transliuoti dabartin\u012f vietos laik\u0105 ir dat\u0105 \u012f KNX magistral\u0119",
+                "title": "Laiko serveris"
+            }
+        },
+        "dialogs": {
+            "project_upload": {
+                "current_project": {
+                    "ets_version": {
+                        "label": "ETS versija"
+                    },
+                    "imported_with": {
+                        "label": "Importuota su"
+                    },
+                    "last_modified": {
+                        "label": "Paskutin\u012f kart\u0105 modifikuota"
+                    },
+                    "modified": "Modifikuota {relative_time}",
+                    "short_ets_version": "ETS {version}",
+                    "title": "\u0160iuo metu \u012fkelta"
+                },
+                "description": "I\u0161 j\u016bs\u0173 projekto failo i\u0161gaunama tokia informacija kaip grupi\u0173 adres\u0173 pavadinimai, duomen\u0173 ta\u0161k\u0173 tipai, \u012frenginiai ir grup\u0117s objektai. Pats ETS projekto failas ir jo pasirenkamas slapta\u017eodis n\u0117ra saugomi. Palaikomi \n \n `.knxproj` failai, eksportuoti ETS 4, 5 arba 6.",
+                "file_upload_label": "ETS projekto failas",
+                "title": "Importuoti ETS projekt\u0105"
+            },
+            "send": {
+                "data": {
+                    "description": "Duomenys, kuriuos reikia si\u0173sti telegramoje. Formatas priklauso nuo pasirinkto duomen\u0173 ta\u0161ko tipo.",
+                    "label": "Duomenys"
+                },
+                "description": "\u0160\u012f dialog\u0105 galite atidaryti bet kurioje KNX konfig\u016bracijos skydelio vietoje naudodami spart\u0173j\u012f klavi\u0161\u0105 's'.",
+                "read_button": "Skaityti",
+                "response": {
+                    "description": "Si\u0173sti kaip GroupValueResponse telegram\u0105.",
+                    "label": "Atsakymas"
+                },
+                "title": "Si\u0173sti KNX telegram\u0105",
+                "write_button": "Ra\u0161yti"
+            },
+            "telegram_info": {
+                "destination": "Kelion\u0117s tikslas",
+                "payload": "Naudingoji apkrova",
+                "source": "\u0160altinis",
+                "title": "KNX telegrama",
+                "type": "Tipas",
+                "value": "Vert\u0117"
+            },
+            "time_server": {
+                "date": {
+                    "label": "Data"
+                },
+                "datetime": {
+                    "label": "Sujungta data ir laikas"
+                },
+                "description": "Periodi\u0161kai siun\u010dia dabartin\u012f vietos laik\u0105 ir dat\u0105 \u012f KNX magistral\u0119. Vert\u0117s transliuojamos kas valand\u0105 \u012f sukonfig\u016bruotus grup\u0117s adresus. \n \n Palikite adreso lauk\u0105 tu\u0161\u010di\u0105, kad i\u0161jungtum\u0117te siuntim\u0105 tuo formatu.",
+                "time": {
+                    "label": "Laikas"
+                },
+                "title": "Laiko serveris"
+            }
+        },
+        "dpt": {
+            "options": {
+                "1": "Bendrasis 1 bit\u0173",
+                "10_001": "Paros laikas",
+                "11_001": "Data",
+                "12": "Bendrasis 4 bait\u0173 nepasi\u017eym\u0117tas sveikasis skai\u010dius",
+                "12_001": "Skaitiklis (0 ... 4 294 967 295)",
+                "12_100": "Laiko periodas (4 baitai)",
+                "12_101": "Laiko periodas (4 baitai)",
+                "12_102": "Laiko periodas (4 baitai)",
+                "12_1200": "Skys\u010dio t\u016bris",
+                "12_1201": "T\u016bris",
+                "13": "Bendrinis 4 bait\u0173 sveikasis skai\u010dius su \u017eenklu",
+                "13_001": "Skaitiklis (-2 147 483 648 ... 2 147 483 647)",
+                "13_002": "Srauto greitis",
+                "13_010": "Aktyvioji energija",
+                "13_011": "Regima energija",
+                "13_012": "Reaktyvioji energija",
+                "13_013": "Aktyvioji energija",
+                "13_014": "Regima energija",
+                "13_015": "Reaktyvioji energija",
+                "13_016": "Aktyvioji energija",
+                "13_100": "Darbo valandos",
+                "13_1200": "Delta skys\u010dio t\u016bris",
+                "13_1201": "Deltos t\u016bris",
+                "14": "Bendrasis 4 bait\u0173 slankiojo kablelio kodas",
+                "14_000": "Pagreitis",
+                "14_001": "Kampinis pagreitis",
+                "14_002": "Aktyvinimo energija",
+                "14_003": "Aktyvumas (radioaktyvus)",
+                "14_004": "Med\u017eiagos kiekis",
+                "14_005": "Amplitud\u0117",
+                "14_006": "Kampas",
+                "14_007": "Kampas",
+                "14_008": "Kampinis momentas",
+                "14_009": "Kampinis greitis",
+                "14_010": "Plotas",
+                "14_011": "Talpa",
+                "14_012": "Kr\u016bvio tankis (pavir\u0161ius)",
+                "14_013": "Kr\u016bvio tankis (t\u016bris)",
+                "14_014": "Suspaud\u017eiamumas",
+                "14_015": "Laidumas",
+                "14_016": "Elektros laidumas",
+                "14_017": "Tankis",
+                "14_018": "Elektros kr\u016bvis",
+                "14_019": "Elektros srov\u0117",
+                "14_020": "Elektros srov\u0117s tankis",
+                "14_021": "Elektrinis dipolio momentas",
+                "14_022": "Elektrinis poslinkis",
+                "14_023": "Elektrinio lauko stiprumas",
+                "14_024": "Elektros srautas",
+                "14_025": "Elektros srauto tankis",
+                "14_026": "Elektrin\u0117 poliarizacija",
+                "14_027": "Elektrinis potencialas",
+                "14_028": "Potencialo skirtumas",
+                "14_029": "Elektromagnetinis momentas",
+                "14_030": "Elektromotorin\u0117 j\u0117ga",
+                "14_031": "Energija",
+                "14_032": "J\u0117ga",
+                "14_033": "Da\u017enis",
+                "14_034": "Kampinis da\u017enis",
+                "14_035": "\u0160ilumin\u0117 talpa",
+                "14_036": "\u0160ilumos srautas",
+                "14_037": "\u0160ilumos kiekis",
+                "14_038": "Var\u017ea",
+                "14_039": "Ilgis",
+                "14_040": "\u0160viesos kiekis",
+                "14_041": "\u0160viesumas",
+                "14_042": "\u0160viesos srautas",
+                "14_043": "\u0160viesos intensyvumas",
+                "14_044": "Magnetinio lauko stiprumas",
+                "14_045": "Magnetinis srautas",
+                "14_046": "Magnetinio srauto tankis",
+                "14_047": "Magnetinis momentas",
+                "14_048": "Magnetin\u0117 poliarizacija",
+                "14_049": "\u012emagnetinimas",
+                "14_050": "Magnetomotorin\u0117 j\u0117ga",
+                "14_051": "Mas\u0117",
+                "14_052": "Mas\u0117s srautas",
+                "14_053": "Pagreitis",
+                "14_054": "Faz\u0117s kampas",
+                "14_055": "Faz\u0117s kampas",
+                "14_056": "Galia (4 baitai)",
+                "14_057": "Galios koeficientas",
+                "14_058": "Sl\u0117gis (4 baitai)",
+                "14_059": "Reaktyvumas",
+                "14_060": "Pasiprie\u0161inimas",
+                "14_061": "Var\u017ea",
+                "14_062": "Sav\u0119s induktyvumas",
+                "14_063": "Erdvus kampas",
+                "14_064": "Garso intensyvumas",
+                "14_065": "Greitis",
+                "14_066": "Stresas",
+                "14_067": "Pavir\u0161iaus \u012ftempimas",
+                "14_068": "\u012eprasta temperat\u016bra",
+                "14_069": "Absoliuti temperat\u016bra",
+                "14_070": "Temperat\u016bros skirtumas",
+                "14_071": "\u0160ilumin\u0117 talpa",
+                "14_072": "\u0160ilumos laidumas",
+                "14_073": "Termoelektrin\u0117 galia",
+                "14_074": "Laikas",
+                "14_075": "Sukimo momentas",
+                "14_076": "T\u016bris",
+                "14_077": "T\u016brio srautas",
+                "14_078": "Svoris",
+                "14_079": "Darbas",
+                "14_080": "Matoma galia",
+                "14_1200": "Srauto matuoklis",
+                "14_1201": "Srauto matuoklis",
+                "16_000": "Eilut\u0117 (ASCII)",
+                "16_001": "Styga (Lotyn\u0173-1)",
+                "17_001": "Scenos numeris",
+                "18_001": "Scenos valdymas",
+                "19_001": "Data ir laikas",
+                "1_001": "Jungiklis",
+                "1_002": "B\u016blio reik\u0161m\u0117",
+                "1_003": "\u012ejungti",
+                "1_004": "Rampa",
+                "1_005": "Signalizacija",
+                "1_006": "Dvejetain\u0117 vert\u0117",
+                "1_007": "\u017dingsnis",
+                "1_008": "Auk\u0161tyn / \u017demyn",
+                "1_009": "Atidaryti / U\u017edaryti",
+                "1_010": "Prad\u0117ti",
+                "1_011": "B\u016bsena",
+                "1_012": "Apversti",
+                "1_013": "Pritemdymo siuntimo stilius",
+                "1_014": "\u012evesties \u0161altinis",
+                "1_015": "Atstatyti",
+                "1_016": "Patvirtinti",
+                "1_017": "Trigeris",
+                "1_018": "U\u017eimtumas",
+                "1_019": "Langas / Durys",
+                "1_021": "Login\u0117 funkcija",
+                "1_022": "Scena A/B",
+                "1_023": "U\u017esklandos / \u017ealiuzi\u0173 re\u017eimas",
+                "1_024": "Diena / Naktis",
+                "1_100": "\u0160ildymas / v\u0117sinimas",
+                "1_1200": "Vartotojas / Gamintojas",
+                "1_1201": "Energijos kryptis",
+                "2": "Bendrasis 2 bit\u0173 loginis valdymas",
+                "20_102": "HVAC re\u017eimas",
+                "20_105": "HVAC valdiklio re\u017eimas",
+                "20_60102": "HVAC b\u016bsena",
+                "232_600": "RGB spalva",
+                "235_001": "Aktyviosios energijos tarifas",
+                "242_600": "xyY spalva",
+                "243_600": "xyY spalv\u0173 per\u0117jimas",
+                "249_600": "Ry\u0161kumo ir spalv\u0173 temperat\u016bros per\u0117jimas",
+                "250_600": "Ry\u0161kumo ir spalv\u0173 temperat\u016bros valdymas",
+                "251_600": "RGBW spalva",
+                "252_600": "Santykinis RGBW valdymas",
+                "253_600": "Santykin\u0117 xyY kontrol\u0117",
+                "254_600": "Santykinis RGB valdymas",
+                "29": "Bendrinis 8 bait\u0173 sveikasis skai\u010dius su \u017eenklu",
+                "29_010": "Aktyvioji energija (8 baitai)",
+                "29_011": "Regima energija (8 baitai)",
+                "29_012": "Reaktyvioji energija (8 baitai)",
+                "2_001": "Jungiklio valdymas",
+                "2_002": "Boolean kontrol\u0117",
+                "2_003": "\u012egalinti valdym\u0105",
+                "2_004": "Rampos valdymas",
+                "2_005": "Signalizacijos valdymas",
+                "2_006": "Dvejetaini\u0173 ver\u010di\u0173 valdymas",
+                "2_007": "\u017dingsni\u0173 valdymas",
+                "2_008": "1 krypties valdymas",
+                "2_009": "2 krypties valdymas",
+                "2_010": "Prad\u0117ti valdym\u0105",
+                "2_011": "B\u016bsenos kontrol\u0117",
+                "2_012": "Apverskite valdym\u0105",
+                "3_007": "Pritemdymo valdymas",
+                "3_008": "\u017daliuzi\u0173 valdymas",
+                "4_001": "Simbolis (ASCII)",
+                "4_002": "Simbolis (lotyn\u0173-1)",
+                "5": "Bendrinis 1 baito ne\u017eenklinis sveikasis skai\u010dius",
+                "5_001": "Procentai (0 \u2026 100)",
+                "5_003": "Kampas",
+                "5_004": "Procentai (0 \u2026 255)",
+                "5_005": "De\u0161imtainis veiksnys",
+                "5_006": "Tarifas",
+                "5_010": "Skaitiklis (0 ... 255)",
+                "6": "Bendrinis 1 baito sveikasis skai\u010dius su \u017eenklu",
+                "6_001": "Procentai (-128 ... 127)",
+                "6_010": "Skaitiklis (-128 ... 127)",
+                "7": "Bendrinis 2 bait\u0173 ne\u017eenklinis sveikasis skai\u010dius",
+                "7_001": "Skaitiklis (0 \u2026 65535)",
+                "7_002": "Laikotarpis",
+                "7_003": "Laiko periodas (10 ms)",
+                "7_004": "Laiko periodas (100 ms)",
+                "7_005": "Laikotarpis",
+                "7_006": "Laikotarpis",
+                "7_007": "Laikotarpis",
+                "7_010": "S\u0105sajos objekto ypatyb\u0117",
+                "7_011": "Ilgis",
+                "7_012": "Elektros srov\u0117",
+                "7_013": "Ry\u0161kumas",
+                "7_600": "Spalvos temperat\u016bra",
+                "8": "Bendrinis 2 bait\u0173 sveikasis skai\u010dius su \u017eenklu",
+                "8_001": "Skaitiklis (-32 768 ... 32 767)",
+                "8_002": "Deltos laikas",
+                "8_003": "Deltos laikas (10 ms)",
+                "8_004": "Deltos laikas (100 ms)",
+                "8_005": "Deltos laikas",
+                "8_006": "Deltos laikas",
+                "8_007": "Deltos laikas",
+                "8_010": "Procentai (-327,68 \u2026 327,67)",
+                "8_011": "Sukimosi kampas",
+                "8_012": "Ilgis (auk\u0161tis)",
+                "9": "Bendrasis 2 bait\u0173 slankiojo kablelio kodas",
+                "9_001": "Temperat\u016bra",
+                "9_002": "Temperat\u016bros skirtumas",
+                "9_003": "Temperat\u016bros pokytis",
+                "9_004": "Ap\u0161vietimas",
+                "9_005": "V\u0117jo greitis",
+                "9_006": "Sl\u0117gis (2 baitai)",
+                "9_007": "Dr\u0117gm\u0117",
+                "9_008": "Oro kokyb\u0117",
+                "9_009": "Oro srautas",
+                "9_010": "Laikas",
+                "9_011": "Laikas",
+                "9_020": "\u012etampa",
+                "9_021": "Dabartinis",
+                "9_022": "Galios tankis",
+                "9_023": "Temperat\u016bros jautrumas",
+                "9_024": "Galia (2 baitai)",
+                "9_025": "T\u016brinis srautas",
+                "9_026": "Lietaus kiekis",
+                "9_027": "Temperat\u016bra",
+                "9_028": "V\u0117jo greitis",
+                "9_029": "Absoliuti dr\u0117gm\u0117",
+                "9_030": "Koncentracija",
+                "9_60000": "Entalpija"
+            },
+            "selector": {
+                "label": "Pasirinkite duomen\u0173 ta\u0161ko tip\u0105",
+                "no_selection": "Nepasirinktas DPT"
+            }
+        },
+        "dpt_reference": {
+            "description": "Nar\u0161yti palaikomus KNX duomen\u0173 ta\u0161k\u0173 tipus",
+            "search_label": "Paie\u0161ka {count} daiktai",
+            "search_label_singular": "Paie\u0161ka {count} prek\u0117",
+            "title": "DPT nuoroda"
+        },
+        "entities": {
+            "create": {
+                "_": {
+                    "entity": {
+                        "description": "Specifiniai Home Assistant nustatymai.",
+                        "device_description": "\u012erenginys leid\u017eia grupuoti kelis objektus. Pasirinkite \u012frengin\u012f, kuriam priklauso \u0161is objektas, arba sukurkite nauj\u0105.",
+                        "entity_category_description": "Ne pirminio objekto klasifikacija. Palikite tu\u0161\u010di\u0105, jei norite standartinio veikimo.",
+                        "entity_category_title": "Objekto kategorija",
+                        "entity_description": "Pasirinktinai, jei pasirinktas \u012frenginys, kitu atveju privaloma. Jei objektas priskirtas \u012frenginiui, kaip prefiksas naudojamas \u012frenginio pavadinimas.",
+                        "entity_label": "Subjekto pavadinimas",
+                        "name_description": "Apibr\u0117\u017ekite, kaip objektas tur\u0117t\u0173 b\u016bti pavadintas programoje Home Assistant.",
+                        "name_title": "\u012erenginio ir subjekto pavadinimas",
+                        "title": "Objekto konfig\u016bracija"
+                    },
+                    "knx": {
+                        "knx_group_address": {
+                            "add_passive_address": "+ Prid\u0117ti pasyv\u0173 adres\u0105",
+                            "dpt": "Duomen\u0173 ta\u0161ko tipas",
+                            "dpt_incompatible": "DPT {dpt} nesuderinama su \u0161io lauko numatomais DPT.",
+                            "dpt_no_selection": "Nepasirinktas DPT",
+                            "dpt_select": "Pasirinkite DPT",
+                            "group_address_none_for_dpt": "N\u0117ra \u017einom\u0173 grupi\u0173 adres\u0173, atitinkan\u010di\u0173 numatom\u0105 DPT",
+                            "group_address_none_for_filter": "Dabartiniam filtrui ne\u017einomi jokie grupi\u0173 adresai",
+                            "group_address_search": "Ie\u0161koti grup\u0117s adreso",
+                            "group_address_unknown": "Ne\u017einomas grup\u0117s adresas",
+                            "passive_address": "Pasyvus adresas",
+                            "send_address": "Si\u0173sti adres\u0105",
+                            "state_address": "B\u016bsenos adresas",
+                            "valid_dpts": "Galiojantys DPT"
+                        },
+                        "respond_to_read": {
+                            "description": "Atsakyti \u012f GroupValueRead telegramas, gautas sukonfig\u016bruotu siuntimo adresu.",
+                            "label": "Atsakyti \u012f skaitym\u0105"
+                        },
+                        "sync_state": {
+                            "description": "Aktyviai pra\u0161yti b\u016bsenos atnaujinim\u0173 i\u0161 KNX magistral\u0117s, kad b\u016bt\u0173 gauti b\u016bsenos adresai.",
+                            "options": {
+                                "every": "Suplanuota kas",
+                                "expire": "Galioja po paskutinio vert\u0117s atnaujinimo",
+                                "false": "Niekada",
+                                "init": "Kai tik u\u017emezgamas ry\u0161ys",
+                                "true": "Naudoti integracijos numatytuosius nustatymus"
+                            },
+                            "strategy": "Strategija",
+                            "title": "B\u016bsenos atnaujinimo programa"
+                        },
+                        "title": "KNX konfig\u016bracija"
+                    }
+                },
+                "binary_sensor": {
+                    "description": "Tik skaitymui skirtas dvejetaini\u0173 duomen\u0173 ta\u0161k\u0173 objektas. Lang\u0173 ar dur\u0173 b\u016bsenos ir kt.",
+                    "knx": {
+                        "context_timeout": {
+                            "description": "Laikas sekund\u0117mis tarp keli\u0173 identi\u0161k\u0173 telegram\u0173 apkrov\u0173 b\u016bt\u0173 \u012fskai\u010diuotas \u012f vidin\u012f skaitikl\u012f. Tai galima naudoti norint automatizuoti kelis mygtuko paspaudimus. '0', jei norite i\u0161jungti \u0161i\u0105 funkcij\u0105.",
+                            "label": "Konteksto skirtasis laikas"
+                        },
+                        "ga_sensor": {
+                            "description": "Grup\u0117s adresas, vaizduojantis dvejetain\u0119 b\u016bsen\u0105.",
+                            "label": "B\u016bsena"
+                        },
+                        "ignore_internal_state": {
+                            "description": "\u012era\u0161ykite kiekvien\u0105 atnaujinim\u0105 \u012f b\u016bsenos ma\u0161in\u0105, net jei duomenys yra tie patys.",
+                            "label": "Priverstinis atnaujinimas"
+                        },
+                        "invert": {
+                            "description": "Prie\u0161 apdorojim\u0105 apverskite nauding\u0105j\u0105 apkrov\u0105.",
+                            "label": "Apversti"
+                        },
+                        "reset_after": {
+                            "description": "Po nurodyt\u0173 sekund\u017ei\u0173 gr\u0105\u017einkite \u012f \"i\u0161jungimo\u201c b\u016bsen\u0105.",
+                            "label": "Atstatyti po"
+                        },
+                        "section_advanced_options": {
+                            "description": "Dvejetainio jutiklio b\u016bsenos savyb\u0117s.",
+                            "title": "B\u016bsenos savyb\u0117s"
+                        }
+                    }
+                },
+                "button": {
+                    "description": "Objektas, skirtas i\u0161 anksto apibr\u0117\u017etoms reik\u0161m\u0117ms si\u0173sti.",
+                    "knx": {
+                        "data": {
+                            "description": "Paspaudus mygtuk\u0105 siun\u010diama reik\u0161m\u0117. Reik\u0161m\u0117s formatas priklauso nuo sukonfig\u016bruoto adreso DPT.",
+                            "label": "Duomenys"
+                        },
+                        "ga_send": {
+                            "description": "Grup\u0117s adresas, \u012f kur\u012f siun\u010diama vert\u0117.",
+                            "label": "Adresas"
+                        }
+                    }
+                },
+                "climate": {
+                    "description": "KNX klimato platforma naudojama kaip s\u0105saja su \u0161ildymo pavaromis, HVAC \u0161liuzais ir kt.",
+                    "knx": {
+                        "default_controller_mode": {
+                            "description": "Klimato re\u017eimas, kur\u012f reikia nustatyti inicijuojant.",
+                            "label": "Numatytasis re\u017eimas"
+                        },
+                        "fan_max_step": {
+                            "description": "Did\u017eiausias ventiliatoriaus \u017eingsni\u0173 skai\u010dius.",
+                            "label": "Ventiliatoriaus \u017eingsniai"
+                        },
+                        "fan_zero_mode": {
+                            "description": "Nustatykite re\u017eim\u0105, kuris atitinka ventiliatoriaus greit\u012f '0'.",
+                            "label": "Nulinio ventiliatoriaus grei\u010dio re\u017eimas",
+                            "options": {
+                                "auto": "Automatinis",
+                                "off": "I\u0161jungta"
+                            }
+                        },
+                        "ga_active": {
+                            "description": "Dvejetain\u0117 reik\u0161m\u0117, rodanti, ar \u012frenginys aktyvus, ar neveikos b\u016bsenos. Jei sukonfig\u016bruota, \u0161i reik\u0161m\u0117 turi pirmenyb\u0119 prie\u0161 vo\u017etuvo pad\u0117t\u012f.",
+                            "label": "Aktyvus"
+                        },
+                        "ga_controller_mode": {
+                            "label": "Valdiklio re\u017eimas"
+                        },
+                        "ga_controller_status": {
+                            "description": "\u0160VOK valdiklio re\u017eimas ir i\u0161 anksto nustatyta b\u016bsena. Eberle b\u016bsenos oktetas (KNX AN 097/07 rev 3) nestandartizuotas DPT.",
+                            "label": "Valdiklio b\u016bsena"
+                        },
+                        "ga_fan_speed": {
+                            "description": "Nustatykite dabartin\u012f ventiliatoriaus greit\u012f.",
+                            "label": "Ventiliatoriaus greitis",
+                            "options": {
+                                "5_001": "Procentas",
+                                "5_010": "\u017dingsniai"
+                            }
+                        },
+                        "ga_fan_swing": {
+                            "description": "Perjungti (vertikalaus) ventiliatoriaus sukimosi re\u017eim\u0105. Naudokite, jei palaikoma tik viena kryptis.",
+                            "label": "Ventiliatoriaus s\u016bpyn\u0117s"
+                        },
+                        "ga_fan_swing_horizontal": {
+                            "description": "Perjungti horizontal\u0173 ventiliatoriaus si\u016bbavimo re\u017eim\u0105.",
+                            "label": "Ventiliatoriaus horizontalus si\u016bbavimas"
+                        },
+                        "ga_heat_cool": {
+                            "label": "\u0160ildymas / V\u0117sinimas"
+                        },
+                        "ga_humidity_current": {
+                            "label": "Dabartin\u0117 dr\u0117gm\u0117"
+                        },
+                        "ga_on_off": {
+                            "label": "\u012ejungta / I\u0161jungta"
+                        },
+                        "ga_operation_mode": {
+                            "description": "Dabartinis veikimo re\u017eimas.",
+                            "label": "Veikimo re\u017eimas"
+                        },
+                        "ga_operation_mode_comfort": {
+                            "label": "Komforto re\u017eimas"
+                        },
+                        "ga_operation_mode_economy": {
+                            "label": "Ekonominis re\u017eimas"
+                        },
+                        "ga_operation_mode_protection": {
+                            "label": "Pastato apsaugos re\u017eimas"
+                        },
+                        "ga_operation_mode_standby": {
+                            "label": "Bud\u0117jimo re\u017eimas"
+                        },
+                        "ga_temperature_current": {
+                            "label": "Dabartin\u0117 temperat\u016bra"
+                        },
+                        "ga_valve": {
+                            "description": "Dabartin\u0117 valdymo vert\u0117 / vo\u017etuvo pad\u0117tis procentais. '0' nustato klimato element\u0105 \u012f tu\u0161\u010diosios eigos re\u017eim\u0105.",
+                            "label": "Vo\u017etuvo pad\u0117tis"
+                        },
+                        "ignore_auto_mode": {
+                            "description": "\u012ejunkite, kai j\u016bs\u0173 valdiklis nepalaiko 'automatinio' re\u017eimo. Tokiu atveju integracija \u012f tai neatsi\u017evelgs.",
+                            "label": "Ignoruoti automatin\u012f re\u017eim\u0105"
+                        },
+                        "on_off_invert": {
+                            "description": "Prie\u0161 apdorojim\u0105 apverskite nauding\u0105j\u0105 apkrov\u0105.",
+                            "label": "Apversti"
+                        },
+                        "section_activity": {
+                            "description": "Nustatykite, ar \u012frenginys aktyvus, ar nenaudojamas.",
+                            "title": "Veikla"
+                        },
+                        "section_controller_mode": {
+                            "description": "Nustatykite klimato \u012frenginio re\u017eim\u0105.",
+                            "title": "Valdiklio re\u017eimas"
+                        },
+                        "section_fan": {
+                            "description": "Ventiliatoriaus valdymo konfig\u016bracija (kondicionieriaus blokai).",
+                            "title": "Ventiliatorius"
+                        },
+                        "section_heat_cool": {
+                            "description": "Nustatykite, ar \u012frenginys veikia \u0161ildymo, ar v\u0117sinimo re\u017eimu.",
+                            "title": "\u0160ildymas / Vv\u0117sinimas"
+                        },
+                        "section_on_off": {
+                            "description": "\u012ejunkite arba i\u0161junkite \u012frengin\u012f.",
+                            "title": "\u012ejungta / I\u0161jungta"
+                        },
+                        "section_operation_mode": {
+                            "description": "Nustatyti i\u0161 anksto nustatyt\u0105 \u012frenginio re\u017eim\u0105.",
+                            "title": "Veikimo re\u017eimas"
+                        },
+                        "section_operation_mode_individual": {
+                            "description": "Nustatyti i\u0161 anksto nustatyt\u0105 \u012frenginio re\u017eim\u0105 naudojant atskirus grupi\u0173 adresus.",
+                            "title": "Individual\u016bs veikimo re\u017eimai"
+                        },
+                        "target_temperature": {
+                            "description": "Nustatykite tikslin\u0119 temperat\u016br\u0105.",
+                            "ga_setpoint_shift": {
+                                "description": "Tikslin\u0117s temperat\u016bros nuokrypis nuo bazin\u0117s nustatytosios vert\u0117s.",
+                                "label": "Nustatytosios vert\u0117s poslinkis"
+                            },
+                            "ga_temperature_target": {
+                                "description": "Dabartin\u0117 absoliuti tikslin\u0117 temperat\u016bra.",
+                                "label": "Tikslin\u0117 temperat\u016bra"
+                            },
+                            "max_temp": {
+                                "description": "Maksimali temperat\u016bra, kuri\u0105 galima nustatyti.",
+                                "label": "Maksimali temperat\u016bra"
+                            },
+                            "min_temp": {
+                                "description": "Minimali temperat\u016bra, kuri\u0105 galima nustatyti.",
+                                "label": "Minimali temperat\u016bra"
+                            },
+                            "options": {
+                                "group_direct_temp": {
+                                    "description": "Nustatykite tikslin\u0119 temperat\u016br\u0105 absoliu\u010dia verte.",
+                                    "label": "Absoliuti nustatyta vert\u0117"
+                                },
+                                "group_setpoint_shift": {
+                                    "description": "Pakeiskite tikslin\u0119 temperat\u016br\u0105 nuo bazin\u0117s nustatytosios vert\u0117s.",
+                                    "label": "Nustatytosios vert\u0117s poslinkis"
+                                }
+                            },
+                            "setpoint_shift_max": {
+                                "description": "Did\u017eiausias leistinas nuokrypis nuo bazin\u0117s nustatytosios vert\u0117s.",
+                                "label": "Maksimalus nustatytosios vert\u0117s poslinkis"
+                            },
+                            "setpoint_shift_min": {
+                                "description": "Ma\u017eiausias leid\u017eiamas nuokrypis nuo bazin\u0117s nustatytosios vert\u0117s.",
+                                "label": "Minimalus nustatytosios vert\u0117s poslinkis"
+                            },
+                            "temperature_step": {
+                                "description": "Ma\u017eiausias temperat\u016bros keitimo \u017eingsnio dydis. Nustatytojo ta\u0161ko poslinkio konfig\u016bracijoms tai nustato poslinkio vert\u0117s mastelio koeficient\u0105.",
+                                "label": "Temperat\u016bros \u017eingsnis"
+                            },
+                            "title": "Tikslin\u0117 temperat\u016bra"
+                        }
+                    }
+                },
+                "cover": {
+                    "description": "KNX dengimo platforma naudojama kaip s\u0105saja su \u017ealiuzi\u0173 pavaromis.",
+                    "knx": {
+                        "ga_angle": {
+                            "label": "Pakreipimo kampas"
+                        },
+                        "ga_position_set": {
+                            "description": "Grupiniai adresai naujai absoliu\u010diai pozicijai nustatyti.",
+                            "label": "Nustatykite pad\u0117t\u012f"
+                        },
+                        "ga_position_state": {
+                            "description": "Grup\u0117s adresai, nurodantys dabartin\u0119 pad\u0117t\u012f.",
+                            "label": "Dabartin\u0117 pad\u0117tis"
+                        },
+                        "ga_step": {
+                            "description": "Grupiniai adresai laipsni\u0161kam jud\u0117jimui. Naudojami dang\u010diui sustabdyti, kai n\u0117ra specialaus sustabdymo adreso.",
+                            "label": "\u017dingsninis jud\u0117jimas"
+                        },
+                        "ga_stop": {
+                            "description": "Grupiniai adresai jud\u0117jimui sustabdyti.",
+                            "label": "Sustabdyti"
+                        },
+                        "ga_up_down": {
+                            "description": "Grupiniai adresai, sukeliantys visi\u0161k\u0105 jud\u0117jim\u0105.",
+                            "label": "Atidarymo/u\u017edarymo valdymas"
+                        },
+                        "invert_angle": {
+                            "description": "Prie\u0161 apdorojant, apverskite telegramos nauding\u0105j\u0105 apkrov\u0105. \u012ejunkite, jei KNX prane\u0161a apie 0 % kaip visi\u0161kai u\u017edaryt\u0105.",
+                            "label": "Apverskite kamp\u0105"
+                        },
+                        "invert_position": {
+                            "description": "Prie\u0161 apdorojant, apverskite telegramos nauding\u0105j\u0105 apkrov\u0105. \u012ejunkite, jei KNX prane\u0161a apie 0 % kaip visi\u0161kai u\u017edaryt\u0105.",
+                            "label": "Apversta pad\u0117tis"
+                        },
+                        "invert_updown": {
+                            "description": "Numatytoji pad\u0117tis yra VIR\u0160US (0), skirta dangteliui atidaryti, ir \u017dEMYN (1), skirta dangteliui u\u017edaryti. \u012ejunkite \u0161i\u0105 pad\u0117t\u012f, kad apverstum\u0117te atidarymo/u\u017edarymo komandas i\u0161/\u012f j\u016bs\u0173 KNX pavar\u0105.",
+                            "label": "Apversti atidarym\u0105/u\u017edarym\u0105"
+                        },
+                        "section_position_control": {
+                            "description": "Valdymo dangtelio pad\u0117tis.",
+                            "title": "Pozicija"
+                        },
+                        "section_tilt_control": {
+                            "description": "Valdykite groteli\u0173 pasvirimo kamp\u0105.",
+                            "title": "Pakreipti"
+                        },
+                        "section_travel_time": {
+                            "description": "Naudojamas tarpin\u0117ms dang\u010dio pad\u0117tims apskai\u010diuoti kelion\u0117s metu.",
+                            "title": "Kelion\u0117s laikas"
+                        },
+                        "travelling_time_down": {
+                            "description": "Laikas sekund\u0117mis, per kur\u012f dangtelis turi visi\u0161kai u\u017esidaryti.",
+                            "label": "U\u017edarymo laikas"
+                        },
+                        "travelling_time_up": {
+                            "description": "Laikas sekund\u0117mis, per kur\u012f dangtelis turi visi\u0161kai atsidaryti.",
+                            "label": "Atidarymo laikas"
+                        }
+                    }
+                },
+                "date": {
+                    "description": "KNX duomen\u0173 platforma naudojama kaip s\u0105saja su objekt\u0173 datavimu.",
+                    "knx": {
+                        "ga_date": {
+                            "description": "Datos objekto grup\u0117s adresas.",
+                            "label": "Data"
+                        }
+                    }
+                },
+                "datetime": {
+                    "description": "KNX datos ir laiko platforma naudojama kaip s\u0105saja su datos ir laiko objektais.",
+                    "knx": {
+                        "ga_datetime": {
+                            "description": "Datos ir laiko objekto grup\u0117s adresas.",
+                            "label": "Data ir laikas"
+                        }
+                    }
+                },
+                "fan": {
+                    "description": "KNX ventiliatori\u0173 platforma naudojama kaip s\u0105saja su ventiliatori\u0173 pavaromis.",
+                    "knx": {
+                        "ga_oscillation": {
+                            "description": "\u012ejungti ventiliatoriaus osciliacij\u0105.",
+                            "label": "Osciliacija"
+                        },
+                        "ga_switch": {
+                            "description": "Grupinis adresas ventiliatoriui \u012fjungti / i\u0161jungti.",
+                            "label": "Jungiklis"
+                        },
+                        "speed": {
+                            "description": "Valdykite ventiliatoriaus greit\u012f.",
+                            "ga_speed": {
+                                "description": "Grupinis adresas, skirtas valdyti dabartin\u012f ventiliatoriaus greit\u012f procentine verte.",
+                                "label": "Greitis"
+                            },
+                            "ga_step": {
+                                "description": "Grupinis adresas dabartiniam grei\u010dio \u017eingsniui valdyti.",
+                                "label": "\u017dingsnis"
+                            },
+                            "max_step": {
+                                "description": "Diskretini\u0173 ventiliatoriaus grei\u010dio pakop\u0173 skai\u010dius (i\u0161jungimas ne\u012fskai\u010diuotas).",
+                                "label": "Ventiliatoriaus \u017eingsniai"
+                            },
+                            "options": {
+                                "percentage_mode": {
+                                    "description": "Nustatykite ventiliatoriaus greit\u012f procentais (0\u2013100 %).",
+                                    "label": "Procentas"
+                                },
+                                "step_mode": {
+                                    "description": "Ventiliatoriaus greit\u012f nustatykite diskreti\u0161kais \u017eingsniais.",
+                                    "label": "\u017dingsniai"
+                                }
+                            },
+                            "title": "Ventiliatoriaus greitis"
+                        }
+                    }
+                },
+                "light": {
+                    "description": "KNX ap\u0161vietimo platforma naudojama kaip s\u0105saja su pritemdymo pavaromis, LED valdikliais, DALI \u0161liuzais ir pana\u0161iais \u012frenginiais.",
+                    "knx": {
+                        "color": {
+                            "description": "Valdykite \u0161viesos spalv\u0105.",
+                            "ga_blue_brightness": {
+                                "description": "Grup\u0117s adresas, skirtas spalv\u0173 kanalo ry\u0161kumui valdyti. Privaloma.",
+                                "label": "M\u0117lynos spalvos ry\u0161kumas"
+                            },
+                            "ga_blue_switch": {
+                                "description": "Grupinis adresas, skirtas spalv\u0173 kanalui \u012fjungti / i\u0161jungti.",
+                                "label": "M\u0117lynas jungiklis"
+                            },
+                            "ga_color": {
+                                "label": "Spalv\u0173 adresai",
+                                "options": {
+                                    "232_600": "RGB",
+                                    "242_600": "XYY",
+                                    "251_600": "RGBW"
+                                }
+                            },
+                            "ga_green_brightness": {
+                                "description": "Grup\u0117s adresas, skirtas spalv\u0173 kanalo ry\u0161kumui valdyti. Privaloma.",
+                                "label": "\u017dalios spalvos ry\u0161kumas"
+                            },
+                            "ga_green_switch": {
+                                "description": "Grupinis adresas, skirtas spalv\u0173 kanalui \u012fjungti / i\u0161jungti.",
+                                "label": "\u017dalias jungiklis"
+                            },
+                            "ga_hue": {
+                                "description": "Valdo \u0161viesos atspalv\u012f.",
+                                "label": "Atspalvis"
+                            },
+                            "ga_red_brightness": {
+                                "description": "Grup\u0117s adresas, skirtas spalv\u0173 kanalo ry\u0161kumui valdyti. Privaloma.",
+                                "label": "Raudonos spalvos ry\u0161kumas"
+                            },
+                            "ga_red_switch": {
+                                "description": "Grupinis adresas, skirtas spalv\u0173 kanalui \u012fjungti / i\u0161jungti.",
+                                "label": "Raudonas jungiklis"
+                            },
+                            "ga_saturation": {
+                                "description": "Valdo \u0161viesos sodrum\u0105.",
+                                "label": "Sotumas"
+                            },
+                            "ga_white_brightness": {
+                                "description": "Grupinis adresas, skirtas spalv\u0173 kanalo ry\u0161kumui valdyti.",
+                                "label": "Baltas ry\u0161kumas"
+                            },
+                            "ga_white_switch": {
+                                "description": "Grupinis adresas, skirtas spalv\u0173 kanalui \u012fjungti / i\u0161jungti.",
+                                "label": "Baltas jungiklis"
+                            },
+                            "options": {
+                                "hsv_addresses": {
+                                    "description": "Atspalvis, sodrumas ir ry\u0161kumas valdomi atskirais grupi\u0173 adresais.",
+                                    "label": "HSV"
+                                },
+                                "individual_addresses": {
+                                    "description": "RGB(W) naudoja atskirus grupi\u0173 adresus kiekvienos spalvos kanalo b\u016bsenai ir ry\u0161kumui.",
+                                    "label": "Individual\u016bs adresai"
+                                },
+                                "single_address": {
+                                    "description": "RGB, RGBW arba XYY spalvos, valdomos vienu grup\u0117s adresu.",
+                                    "label": "Vienas adresas"
+                                }
+                            },
+                            "title": "Spalva"
+                        },
+                        "color_temp_max": {
+                            "label": "\u0160al\u010diausia \u012fmanoma spalv\u0173 temperat\u016bra"
+                        },
+                        "color_temp_min": {
+                            "label": "\u0160il\u010diausia \u012fmanoma spalv\u0173 temperat\u016bra"
+                        },
+                        "ga_brightness": {
+                            "description": "Valdykite absoliut\u0173 \u0161viesos ry\u0161kum\u0105.",
+                            "label": "Ry\u0161kumas"
+                        },
+                        "ga_color_temp": {
+                            "label": "Spalv\u0173 temperat\u016bros adresai",
+                            "options": {
+                                "5_001": "Procentas",
+                                "7_600": "Kelvinas",
+                                "9": "2 bait\u0173 slankiojo kablelio"
+                            }
+                        },
+                        "ga_switch": {
+                            "description": "\u012ejunkite / i\u0161junkite \u0161vies\u0105.",
+                            "label": "Jungiklis"
+                        },
+                        "section_color_temp": {
+                            "description": "Valdykite \u0161viesos spalvos temperat\u016br\u0105.",
+                            "title": "Spalvos temperat\u016bra"
+                        }
+                    }
+                },
+                "notify": {
+                    "description": "KNX prane\u0161im\u0173 platforma leid\u017eia si\u0173sti tekstinius prane\u0161imus \u012f KNX magistral\u0119.",
+                    "knx": {
+                        "ga_send": {
+                            "description": "Grup\u0117s adreso prane\u0161imai siun\u010diami adresu.",
+                            "label": "Adresas"
+                        }
+                    }
+                },
+                "number": {
+                    "description": "Skaitmenini\u0173 duomen\u0173 ta\u0161k\u0173 objektas. Temperat\u016bra, procentai ir kt.",
+                    "knx": {
+                        "device_class": {
+                            "description": "Nepaisyti numatytosios DPT \u012frenginio klas\u0117s.",
+                            "label": "\u012erenginio klas\u0117"
+                        },
+                        "ga_sensor": {
+                            "description": "Grup\u0117s adresas, rodantis vert\u0119.",
+                            "label": "Vert\u0117"
+                        },
+                        "max": {
+                            "description": "Nepaisyti did\u017eiausios leid\u017eiamos DPT vert\u0117s.",
+                            "label": "Maksimali vert\u0117"
+                        },
+                        "min": {
+                            "description": "Nepaisyti minimalios leid\u017eiamos DPT vert\u0117s.",
+                            "label": "Minimali vert\u0117"
+                        },
+                        "mode": {
+                            "description": "Pasirinkite, kaip objektas rodomas programoje Home Assistant.",
+                            "label": "Re\u017eimas",
+                            "options": {
+                                "auto": "Automatinis",
+                                "box": "\u012evesties laukas",
+                                "slider": "Slankiklis"
+                            }
+                        },
+                        "section_advanced_options": {
+                            "description": "Perra\u0161yti numatytuosius DPT pagr\u012fstus objekto atributus.",
+                            "title": "Perra\u0161ymai"
+                        },
+                        "step": {
+                            "description": "Nor\u0117dami pakeisti reik\u0161m\u0119, nepaisykite ma\u017eiausio DPT \u017eingsnio dyd\u017eio.",
+                            "label": "\u017dingsnio dydis"
+                        },
+                        "unit_of_measurement": {
+                            "description": "Perra\u0161yti numatyt\u0105j\u012f DPT matavimo vienet\u0105.",
+                            "label": "Matavimo vienetas"
+                        }
+                    }
+                },
+                "scene": {
+                    "description": "KNX subjektas gali aktyvuoti KNX scen\u0105 ir atnaujinti informacij\u0105, kai gauna scenos numer\u012f.",
+                    "knx": {
+                        "ga_scene": {
+                            "description": "Grupinis adresas scenai aktyvuoti.",
+                            "label": "Scena"
+                        },
+                        "scene_number": {
+                            "description": "Scenos numeris, su kuriuo susietas \u0161is objektas.",
+                            "label": "Scenos numeris"
+                        }
+                    }
+                },
+                "select": {
+                    "description": "KNX pasirinkimo platforma leid\u017eia pateikti \u012fvardyt\u0173 parink\u010di\u0173 s\u0105ra\u0161\u0105 ir susieti kiekvien\u0105 su reik\u0161me, siun\u010diama \u012f KNX magistral\u0119 ir nuskaitoma i\u0161 jos.",
+                    "knx": {
+                        "options_source": {
+                            "custom_options": {
+                                "description": "Apibr\u0117\u017ekite pasirenkamas parinktis ir kiekvienos i\u0161 j\u0173 siun\u010diam\u0105 reik\u0161m\u0119.",
+                                "label": "Parinktys"
+                            },
+                            "description": "Pasirinkite, kaip apibr\u0117\u017eiamos pasirenkamos parinktys.",
+                            "ga_custom": {
+                                "description": "Grup\u0117s adresas, \u012f kur\u012f siun\u010diama ir i\u0161 kurio nuskaitoma pasirinkta reik\u0161m\u0117.",
+                                "label": "Grup\u0117s adresas"
+                            },
+                            "ga_enum": {
+                                "description": "Grup\u0117s adresas, \u012f kur\u012f siun\u010diama ir i\u0161 kurio nuskaitoma pasirinkta reik\u0161m\u0117.",
+                                "label": "Grup\u0117s adresas"
+                            },
+                            "options": {
+                                "custom": {
+                                    "description": "Rankiniu b\u016bdu apibr\u0117\u017ekite parinktis ir kiekvienos i\u0161 j\u0173 siun\u010diam\u0105 reik\u0161m\u0119.",
+                                    "label": "Pasirinktin\u0117s parinktys"
+                                },
+                                "from_dpt": {
+                                    "description": "Parinktys gaunamos i\u0161 i\u0161vardijimo duomen\u0173 ta\u0161k\u0173 tipo reik\u0161mi\u0173.",
+                                    "label": "Duomen\u0173 ta\u0161k\u0173 tipo parinktys"
+                                }
+                            },
+                            "title": "Parinktys"
+                        }
+                    }
+                },
+                "sensor": {
+                    "description": "Tik skaitomas skaitmenini\u0173 arba eilu\u010di\u0173 duomen\u0173 ta\u0161k\u0173 objektas. Temperat\u016bra, procentai ir kt.",
+                    "knx": {
+                        "always_callback": {
+                            "description": "\u012era\u0161ykite kiekvien\u0105 atnaujinim\u0105 \u012f b\u016bsenos ma\u0161in\u0105, net jei duomenys yra tie patys.",
+                            "label": "Priverstinis atnaujinimas"
+                        },
+                        "device_class": {
+                            "description": "Nepaisyti numatytosios DPT \u012frenginio klas\u0117s.",
+                            "label": "\u012erenginio klas\u0117"
+                        },
+                        "ga_sensor": {
+                            "description": "Grup\u0117s adresas, atitinkantis valstij\u0105.",
+                            "label": "B\u016bsena"
+                        },
+                        "section_advanced_options": {
+                            "description": "Nepaisyti numatyt\u0173j\u0173 DPT pagr\u012fst\u0173 jutiklio atribut\u0173.",
+                            "title": "Perra\u0161ymai"
+                        },
+                        "state_class": {
+                            "description": "Perra\u0161yti DPT numatyt\u0105j\u0105 b\u016bsenos klas\u0119.",
+                            "label": "B\u016bsenos klas\u0117"
+                        },
+                        "unit_of_measurement": {
+                            "description": "Perra\u0161yti numatyt\u0105j\u012f DPT matavimo vienet\u0105.",
+                            "label": "Matavimo vienetas"
+                        }
+                    }
+                },
+                "switch": {
+                    "description": "KNX jungikli\u0173 platforma naudojama kaip s\u0105saja su perjungimo pavaromis.",
+                    "knx": {
+                        "ga_switch": {
+                            "description": "Grupinis adresas \u012frenginiui \u012fjungti / i\u0161jungti.",
+                            "label": "Jungiklis"
+                        },
+                        "invert": {
+                            "description": "Prie\u0161 apdorojant arba siun\u010diant, apverskite nauding\u0105j\u0105 apkrov\u0105.",
+                            "label": "Apversti"
+                        }
+                    }
+                },
+                "text": {
+                    "description": "KNX teksto platforma naudojama kaip s\u0105saja su teksto objektais.",
+                    "knx": {
+                        "ga_text": {
+                            "description": "Teksto objekto grup\u0117s adresas.",
+                            "label": "Tekstas"
+                        },
+                        "mode": {
+                            "description": "Pasirinkite, kaip objektas rodomas programoje Home Assistant.",
+                            "label": "Re\u017eimas",
+                            "options": {
+                                "password": "Slapta\u017eodis",
+                                "text": "Tekstas"
+                            }
+                        }
+                    }
+                },
+                "time": {
+                    "description": "KNX laiko platforma naudojama kaip s\u0105saja su laiko objektais.",
+                    "knx": {
+                        "ga_time": {
+                            "description": "Laiko objekto grup\u0117s adresas.",
+                            "label": "Laikas"
+                        }
+                    }
+                },
+                "title": "Sukurti KNX objekt\u0105",
+                "type_selection": {
+                    "header": "Pasirinkite subjekto tip\u0105"
+                },
+                "weather": {
+                    "description": "KNX or\u0173 platforma naudojama kaip s\u0105saja su KNX meteorologin\u0117mis stotimis.",
+                    "knx": {
+                        "ga_air_pressure": {
+                            "description": "Grupinis adresas dabartiniam oro sl\u0117giui nuskaityti.",
+                            "label": "Oro sl\u0117gis"
+                        },
+                        "ga_brightness_east": {
+                            "description": "Grupinis adresas dabartiniam ry\u0161kumui rytuose nuskaityti.",
+                            "label": "Ry\u0161kumas rytuose"
+                        },
+                        "ga_brightness_north": {
+                            "description": "Grupinis adresas dabartiniam ry\u0161kumui \u0161iaur\u0117je nuskaityti.",
+                            "label": "Ry\u0161kumas \u0161iaur\u0117je"
+                        },
+                        "ga_brightness_south": {
+                            "description": "Grupinis adresas dabartiniam ry\u0161kumui pietuose nuskaityti.",
+                            "label": "Ry\u0161kumas pietuose"
+                        },
+                        "ga_brightness_west": {
+                            "description": "Grupinis adresas dabartiniam ry\u0161kumui vakaruose nuskaityti.",
+                            "label": "Ry\u0161kumas vakaruose"
+                        },
+                        "ga_day_night": {
+                            "description": "Grupinis adresas skaitymui, nesvarbu, ar yra diena, ar naktis.",
+                            "label": "Diena/Naktis"
+                        },
+                        "ga_frost_alarm": {
+                            "description": "Grupinis adresas, skirtas nuskaityti, ar aktyvus u\u017e\u0161alimo aliarmas.",
+                            "label": "\u0160al\u010dio signalizacija"
+                        },
+                        "ga_humidity": {
+                            "description": "Grupinis adresas dabartinei dr\u0117gmei nuskaityti.",
+                            "label": "Dr\u0117gm\u0117"
+                        },
+                        "ga_rain_alarm": {
+                            "description": "Grupinis adresas, skirtas nuskaityti, ar lietaus signalizacija aktyvi.",
+                            "label": "Lietaus signalizacija"
+                        },
+                        "ga_temperature": {
+                            "description": "Grupinis adresas esamai lauko temperat\u016brai nuskaityti.",
+                            "label": "Temperat\u016bra"
+                        },
+                        "ga_wind_alarm": {
+                            "description": "Grupinis adresas, skirtas nuskaityti, ar aktyvus v\u0117jo signalas.",
+                            "label": "V\u0117jo signalizacija"
+                        },
+                        "ga_wind_bearing": {
+                            "description": "Grupinis adresas dabartiniam v\u0117jo krypties nuskaitymui.",
+                            "label": "V\u0117jo kryptis"
+                        },
+                        "ga_wind_speed": {
+                            "description": "Grupinis adresas dabartiniam v\u0117jo grei\u010diui nuskaityti.",
+                            "label": "V\u0117jo greitis"
+                        },
+                        "invert_day_night": {
+                            "description": "Pagal numatytuosius nustatymus `0` interpretuojama kaip diena, o `1` \u2013 kaip naktis (DPT 1.024). \u012ejunkite, kad tai apverstum\u0117te.",
+                            "label": "Apverskite dien\u0105/nakt\u012f"
+                        },
+                        "section_alarms": {
+                            "description": "Dvejetain\u0117s b\u016bsenos, naudojamos oro s\u0105lygoms nustatyti.",
+                            "title": "Signalizacijos"
+                        },
+                        "section_brightness": {
+                            "description": "Ry\u0161kumo rodmenys, naudojami oro s\u0105lygoms nustatyti.",
+                            "title": "Ry\u0161kumas"
+                        },
+                        "section_day_night": {
+                            "description": "Dienos ir nakties b\u016bsena, naudojama oro s\u0105lygoms nustatyti.",
+                            "title": "Diena/Naktis"
+                        }
+                    }
+                },
+                "yaml": {
+                    "mode_hint": "Tai yra vidinis objekto konfig\u016bracijos atvaizdavimas ir gali keistis b\u016bsimose Home Assistant versijose. YAML re\u017eimas skirtas derinimui ir konfig\u016bracij\u0173 bendrinimui arba kopijavimui \u2013 kasdieniam naudojimui pirmenyb\u0117 teikiama vaizdiniam redaktoriui.",
+                    "yaml_error": "Yra YAML klaid\u0173 ir negalima i\u0161analizuoti. Perjungus \u012f vaizdin\u012f redaktori\u0173, laukiantys pakeitimai gali b\u016bti prarasti."
+                }
+            },
+            "description": "Prid\u0117ti ir valdyti KNX objektus",
+            "edit": {
+                "title": "Redaguoti objekt\u0105"
+            },
+            "title": "Subjektai"
+        },
+        "expose": {
+            "create": {
+                "add_expose": "Prid\u0117ti ekspozicij\u0105",
+                "attribute": {
+                    "description": "Rodyti konkretaus objekto atributo, o ne b\u016bsenos, pakeitimus. Pasirinktinai. Jei atributas nenustatytas, rodoma objekto b\u016bsena."
+                },
+                "cooldown": {
+                    "description": "Minimalus laikas tarp i\u0161 eil\u0117s siun\u010diam\u0173 siuntim\u0173. Tai gali b\u016bti naudojama siekiant i\u0161vengti didelio srauto KNX magistral\u0117je, kai vert\u0117s kei\u010diasi labai da\u017enai. Siun\u010diama tik naujausia vert\u0117 per atv\u0117simo laikotarp\u012f.",
+                    "label": "Atv\u0117simas"
+                },
+                "copy_info": "Kopijavimo parinktys {entity_name} ({entity_id}).",
+                "default": {
+                    "description": "Reik\u0161m\u0117, kuri\u0105 reikia si\u0173sti, jei objekto b\u016bsena yra 'nepasiekiama' arba 'ne\u017einoma', arba jei atributas nenustatytas. Jei 'numatytasis' nenurodytas, \u0161iais atvejais niekas nesiun\u010diama, bet paskutin\u0117 \u017einoma reik\u0161m\u0117 lieka prieinama skaitymo u\u017eklausoms.",
+                    "label": "Numatytoji reik\u0161m\u0117"
+                },
+                "entity": {
+                    "description": "Home Assistant subjektas, skirtas b\u016bsenos poky\u010diams rodyti KNX magistral\u0117je.",
+                    "label": "Subjektas"
+                },
+                "ga": {
+                    "label": "Grup\u0117s adresas"
+                },
+                "load_error": "\u012ekeliant atskleidimo konfig\u016bracij\u0105 \u012fvyko klaida.",
+                "loading": "Kraunama atskleidimo konfig\u016bracija.",
+                "notes": {
+                    "label": "Pastabos",
+                    "placeholder": "Prid\u0117kite savo pastabas \u010dia..."
+                },
+                "periodic_send": {
+                    "description": "Laiko intervalas, per kur\u012f dabartin\u0117 vert\u0117 automati\u0161kai i\u0161siun\u010diama \u012f KNX magistral\u0119, net jei ji nepasikeit\u0117.",
+                    "label": "Periodinis siuntimo intervalas"
+                },
+                "respond_to_read": {
+                    "description": "Atsakyti \u012f GroupValueRead telegramas, gautas sukonfig\u016bruotu siuntimo adresu.",
+                    "label": "Atsakyti \u012f skaitym\u0105"
+                },
+                "section_advanced_options": {
+                    "title": "Papildomi nustatymai"
+                },
+                "send_on_init": {
+                    "description": "Si\u0173skite reik\u0161m\u0119 \u012f KNX magistral\u0119, kai bus inicijuota atskleidimas. Kai i\u0161jungta, b\u016bsenos pasikeitimas suaktyvins pirm\u0105j\u0105 telegram\u0105.",
+                    "label": "Si\u0173sti inicijuojant"
+                },
+                "show_raw_values": "Rodyti neapdorotas vertes",
+                "title": "Prid\u0117ti ekspozicij\u0105",
+                "validation_error": "Patvirtinimo klaida",
+                "value_template": {
+                    "description": "Pasirinktinai, prie\u0161 siun\u010diant objekto b\u016bsen\u0105 arba atributo reik\u0161m\u0119 \u012f KNX, naudojant \u0161ablon\u0105, galima transformuoti jos b\u016bsen\u0105 arba atributo reik\u0161m\u0119. \u0160ablonas gauna objekto b\u016bsen\u0105 arba atributo reik\u0161m\u0119 kaip kintam\u0105j\u012f 'reik\u0161m\u0117'.",
+                    "label": "Vert\u0117s \u0161ablonas"
+                },
+                "yaml": {
+                    "mode_hint": "Tai yra vidinis atviros konfig\u016bracijos atvaizdavimas ir gali keistis b\u016bsimose Home Assistant versijose. YAML re\u017eimas skirtas derinimui ir konfig\u016bracij\u0173 bendrinimui arba kopijavimui \u2013 kasdieniam naudojimui pirmenyb\u0117 teikiama vaizdiniam redaktoriui.",
+                    "yaml_error": "Yra YAML klaid\u0173 ir negalima i\u0161analizuoti. Perjungus \u012f vaizdin\u012f redaktori\u0173, laukiantys pakeitimai gali b\u016bti prarasti."
+                }
+            },
+            "description": "Rodyti Home Assistant objekto b\u016bsenas KNX magistral\u0117je",
+            "title": "Atskleisti"
+        },
+        "group_monitor": {
+            "clear_cache": "I\u0161valyti talpykl\u0105",
+            "columns": {
+                "destination": "Kelion\u0117s tikslas",
+                "destination_name": "Kelion\u0117s tikslo pavadinimas",
+                "direction": "Kryptis",
+                "payload": "Naudingoji apkrova",
+                "source": "\u0160altinis",
+                "source_name": "\u0160altinio pavadinimas",
+                "time": "Laikas",
+                "time_delta": "Laikas \u0394",
+                "type": "Tipas",
+                "value": "Vert\u0117"
+            },
+            "connection_error": {
+                "retry": "Bandyti dar kart\u0105",
+                "title": "Ry\u0161io klaida"
+            },
+            "description": "Steb\u0117kite KNX grup\u0117s komunikacij\u0105",
+            "direction": {
+                "options": {
+                    "incoming": "\u012eeinantis",
+                    "outgoing": "I\u0161einantis"
+                }
+            },
+            "filters": {
+                "destination": {
+                    "sort": {
+                        "options": {
+                            "address": "Paskirties adresas",
+                            "name": "Kelion\u0117s tikslo pavadinimas"
+                        }
+                    }
+                },
+                "source": {
+                    "sort": {
+                        "options": {
+                            "address": "\u0160altinio adresas",
+                            "name": "\u0160altinio pavadinimas"
+                        }
+                    }
+                }
+            },
+            "pause": "Pauz\u0117",
+            "paused": {
+                "description": "Naujos telegramos nebus rodomos, kol neatnaujinsite steb\u0117jimo.",
+                "title": "Steb\u0117jimas pristabdytas"
+            },
+            "project_not_loaded": {
+                "description": "\u012erengini\u0173 pavadinimus ir telegram\u0173 vertes galima rodyti tik \u012fk\u0117lus ETS projekt\u0105.",
+                "title": "ETS projektas ne\u012fkeltas"
+            },
+            "reload": "Sinchronizavimas",
+            "resume": "T\u0119sti",
+            "search_label": "Paie\u0161ka {count} telegramos",
+            "search_label_singular": "Paie\u0161ka {count} telegrama",
+            "time_delta": {
+                "after": {
+                    "label": "+ Po (ms)"
+                },
+                "before": {
+                    "label": "- Prie\u0161 (ms)"
+                },
+                "description": "Taip pat rodo visas telegramas per nustatyt\u0105 laikotarp\u012f prie\u0161/po filtruotos telegramos \u2013 nepriklausomai nuo pritaikyt\u0173 filtr\u0173. (0 = i\u0161jungta)",
+                "disabled": "Nustatykite filtr\u0105, kad b\u016bt\u0173 naudojamas konteksto laikotarpis.",
+                "summary": "Viduje -{before} ms / +{after} ms",
+                "title": "Konteksto laikotarpis"
+            },
+            "time_range": {
+                "description": "Pasirinkus diapazon\u0105, i\u0161 \u012fra\u0161ymo \u012frenginio gali b\u016bti \u012fkelti papildomi duomenys.",
+                "now": "dabar",
+                "options": {
+                    "30_minutes": "Paskutin\u0117s 30 minu\u010di\u0173",
+                    "5_minutes": "Paskutin\u0117s 5 minut\u0117s",
+                    "6_hours": "Paskutin\u0117s 6 valandos"
+                },
+                "partial": "Diapazonas didelis; galima \u012fkrauti tik dal\u012f jo.",
+                "retention_clamped": "Suderinta su seniausiais turimais duomenimis.",
+                "select": "Pasirinkite laiko interval\u0105",
+                "title": "Laiko intervalas"
+            },
+            "title": "Grup\u0117s monitorius",
+            "waiting_message": "Laukiama telegram\u0173"
+        },
+        "info": {
+            "connected_to_bus": {
+                "label": "Prijungtas prie autobuso"
+            },
+            "description": "Versijos informacija, KNX projekto failo valdymas",
+            "individual_address": {
+                "label": "Individualus adresas"
+            },
+            "issue_tracker": {
+                "description": "Jei norite prane\u0161ti apie klaid\u0105 arba pasi\u016blyti nauj\u0105 funkcij\u0105, sukurkite problem\u0105 m\u016bs\u0173 GitHub saugykloje."
+            },
+            "my_knx": {
+                "description": "Jei norite su\u017einoti daugiau apie KNX sistem\u0105 arba ETS, apsilankykite"
+            },
+            "project_data": {
+                "delete": "I\u0161trinti projekto duomenis",
+                "last_modified": {
+                    "label": "Paskutin\u012f kart\u0105 modifikuota"
+                },
+                "name": {
+                    "label": "Projekto pavadinimas"
+                },
+                "title": "ETS projekto duomenys",
+                "tool_version": {
+                    "label": "\u012erankio versija"
+                },
+                "xknxproject_version": {
+                    "label": "XKNXProject versija"
+                }
+            },
+            "project_file": {
+                "description": "I\u0161 j\u016bs\u0173 projekto failo i\u0161gauname toki\u0105 informacij\u0105 kaip vardai, grupi\u0173 adresai, \u012frenginiai, grup\u0117s objektai, topologija ir pastato strukt\u016bra. Home Assistant d\u0117l saugumo prie\u017eas\u010di\u0173 nesaugo paties ETS projekto failo ir jo neprivalomo slapta\u017eod\u017eio.",
+                "title": "ETS projekto failas"
+            },
+            "telegram_storage": {
+                "backend": {
+                    "options": {
+                        "memory": "Atmintis",
+                        "postgres": "PostgreSQL",
+                        "sqlite": "SQLite"
+                    }
+                },
+                "label": "Telegram saugykla",
+                "limit": {
+                    "label": "Riba"
+                },
+                "retention": {
+                    "day": "1 diena",
+                    "days": "{retention} dienos",
+                    "label": "I\u0161laikymas"
+                }
+            },
+            "title": "Informacija"
+        },
+        "project": {
+            "description": "Patikrinkite importuot\u0105 projekt\u0105",
+            "devices": {
+                "channels": "Kanalai",
+                "group_objects": "Grupuoti objektus",
+                "lines": "Linijos",
+                "locations": "Vietos",
+                "not_found": "Projekto duomenyse nerasta joki\u0173 \u012frengini\u0173.",
+                "title": "\u012erenginiai"
+            },
+            "group_addresses": {
+                "add_switch": "Prid\u0117ti jungikl\u012f",
+                "columns": {
+                    "address": "Adresas",
+                    "description": "Apra\u0161ymas",
+                    "dpt": "DPT",
+                    "last_value": "Paskutin\u0117 vert\u0117",
+                    "updated": "Atnaujinta"
+                },
+                "title": "Grup\u0117s adresai",
+                "view_telegrams": "Per\u017ei\u016br\u0117ti telegramas"
+            },
+            "title": "Projektas",
+            "upload_description": "Nor\u0117dami naudoti projekt\u0173 per\u017ei\u016bros program\u0105, pirmiausia \u012fkelkite KNX projekt\u0105!",
+            "version": {
+                "description": "ETS projektui analizuoti naudota XKNXProject versija:",
+                "minimum_required": "minimali reikalinga versija",
+                "reimport": "Pra\u0161ome i\u0161 naujo pateikti savo ETS projekto fail\u0105."
+            }
+        },
+        "selectors": {
+            "knx-payload-selector": {
+                "dpt_missing": "Nepasirinktas DPT \u2013 \u012evedimo re\u017eimas negalimas",
+                "mode": {
+                    "label": "Naudingojo krovinio formatas",
+                    "raw": "Neapdorotas naudingasis kiekis",
+                    "typed": "\u012evesta reik\u0161m\u0117"
+                },
+                "raw_length": "Naudingojo krovinio ilgis",
+                "raw_length_description": "Neapdoroto naudingojo duomen\u0173 kiekio ilgis baitais. DPT 1, 2 ir 3 naudokite '0'.",
+                "raw_payload": "Neapdorotas naudingasis kiekis"
+            },
+            "knx-select-options-selector": {
+                "add_option": "Prid\u0117ti parinkt\u012f",
+                "option": "Pasirinkties pavadinimas"
+            }
+        }
+    },
+    "device_automation": {
+        "extra_fields": {
+            "destination": "Grupi\u0173 adresai",
+            "group_value_read": "GroupValueRead",
+            "group_value_response": "GroupValueResponse",
+            "group_value_write": "GroupValueWrite",
+            "incoming": "\u012eeinantys",
+            "outgoing": "I\u0161einantis"
+        },
+        "extra_fields_descriptions": {
+            "destination": "Trigeris klausys telegram\u0173, i\u0161si\u0173st\u0173 arba gaut\u0173 \u0161iais grup\u0117s adresais. Jei nepasirinktas joks adresas, aktyviklis suaktyvins kiekvien\u0105 grup\u0117s adres\u0105.",
+            "group_value_read": "Klausytis GroupValueRead telegram\u0173. Jos pra\u0161o dabartin\u0117s grup\u0117s adreso vert\u0117s.",
+            "group_value_response": "Klausytis GroupValueResponse telegram\u0173. Jos atsako \u012f GroupValueRead u\u017eklaus\u0105.",
+            "group_value_write": "Klausytis GroupValueWrite telegram\u0173. Jos \u012fra\u0161o nauj\u0105 reik\u0161m\u0119 \u012f grup\u0117s adres\u0105.",
+            "incoming": "Klausytis i\u0161 KNX magistral\u0117s gaut\u0173 telegram\u0173.",
+            "outgoing": "Klausykite Home Assistant \u012f KNX magistral\u0119 siun\u010diam\u0173 telegram\u0173."
+        },
+        "trigger_type": {
+            "telegram": "Telegrama"
+        }
+    },
+    "entity": {
+        "climate": {
+            "knx_climate": {
+                "state_attributes": {
+                    "preset_mode": {
+                        "name": "I\u0161ankstinis nustatymas",
+                        "state": {
+                            "auto": "Automatinis",
+                            "building_protection": "Pastat\u0173 apsauga",
+                            "comfort": "Komfortas",
+                            "economy": "Eko",
+                            "standby": "Bud\u0117jimo re\u017eimas"
+                        }
+                    }
+                }
+            }
+        },
+        "sensor": {
+            "connected_since": {
+                "name": "Ry\u0161ys u\u017emegztas"
+            },
+            "connection_type": {
+                "name": "Ry\u0161io tipas"
+            },
+            "individual_address": {
+                "name": "Asmeninis adresas"
+            },
+            "telegram_count": {
+                "name": "Telegramos",
+                "unit_of_measurement": "telegramos"
+            },
+            "telegrams_data_secure_undecodable": {
+                "name": "Nei\u0161\u0161ifruojamos duomen\u0173 saugios telegramos",
+                "unit_of_measurement": "klaidos"
+            },
+            "telegrams_incoming": {
+                "name": "Gaunamos telegramos",
+                "unit_of_measurement": "telegramos"
+            },
+            "telegrams_incoming_error": {
+                "name": "Gaunamos telegramos klaidos",
+                "unit_of_measurement": "klaidos"
+            },
+            "telegrams_outgoing": {
+                "name": "Siun\u010diamos telegramos",
+                "unit_of_measurement": "telegramos"
+            },
+            "telegrams_outgoing_error": {
+                "name": "Siun\u010diamos telegramos klaidos",
+                "unit_of_measurement": "klaidos"
+            }
+        }
+    },
+    "exceptions": {
+        "device_trigger_invalid_config": {
+            "message": "Neteisinga KNX telegramos paleidimo konfig\u016bracija: {error}"
+        },
+        "integration_not_loaded": {
+            "message": "KNX integracija ne\u012fkelta."
+        },
+        "llm_no_project_loaded": {
+            "message": "Ne\u012fkeltas joks ETS projektas."
+        },
+        "llm_telegram_store_unavailable": {
+            "message": "KNX telegram\u0173 saugykla nesukonfig\u016bruota arba nepasiekiama."
+        },
+        "llm_tool_failed": {
+            "message": "KNX \u012frankio i\u0161kvietimas nepavyko: {error}"
+        },
+        "service_event_register_ga_not_found": {
+            "message": "Nepavyko rasti registruoto \u012fvykio, skirto `{group_addresses}`pa\u0161alinti."
+        },
+        "service_exposure_remove_not_found": {
+            "message": "Nepavyko rasti ` {group_address} ` poveikio, kur\u012f b\u016bt\u0173 galima pa\u0161alinti."
+        },
+        "service_send_invalid_payload": {
+            "message": "Neteisingas \u017einut\u0117s turinys `knx.send` paslaugai. {error}"
+        },
+        "service_send_invalid_type": {
+            "message": "Neteisingas `knx.send` paslaugos tipas: {type}"
+        }
+    },
+    "issues": {
+        "data_secure_group_key_issue": {
+            "fix_flow": {
+                "error": {
+                    "keyfile_invalid_signature": "Slapta\u017eodis i\u0161\u0161ifruoti fail\u0105 \u201e.knxkeys\u201c yra neteisingas."
+                },
+                "step": {
+                    "secure_knxkeys": {
+                        "data": {
+                            "knxkeys_file": "Rakt\u0173 pakabuko failas",
+                            "knxkeys_password": "Rakt\u0173 pakabuko slapta\u017eodis"
+                        },
+                        "data_description": {
+                            "knxkeys_file": "Pasirinkite .knxkeys fail\u0105. Tai galima eksportuoti i\u0161 ETS.",
+                            "knxkeys_password": "Eksportuojant buvo nustatytas slapta\u017eodis .knxkeys failo atidarymui."
+                        },
+                        "description": "Grupini\u0173 adres\u0173 telegram\u0173, naudojam\u0173 Home Assistant, nepavyko i\u0161\u0161ifruoti, nes tr\u016bksta Data Secure rakt\u0173 arba jie negalioja:\n\n{addresses}\n\nNor\u0117dami tai i\u0161taisyti, atnaujinkite siuntimo \u012frengini\u0173 konfig\u016bracijas per ETS ir pateikite atnaujint\u0105 ETS s\u0105sajos informacijos eksport\u0105 arba Keyring fail\u0105. \u012esitikinkite, kad Home Assistant naudojami grupi\u0173 adresai yra susieti su Home Assistant naudojama s\u0105saja (`{interface}` kada paskutin\u012f kart\u0105 kilo problema).",
+                        "title": "Atnaujinti KNX rakt\u0173 pakabuk\u0105"
+                    }
+                }
+            },
+            "title": "KNX duomen\u0173 saugi\u0173 telegram\u0173 negalima i\u0161\u0161ifruoti"
+        },
+        "entity_validation_error": {
+            "description": "\u0160i\u0173 KNX \u012frengini\u0173 i\u0161saugota konfig\u016bracija {platform} subjektai yra neteisingi, tod\u0117l jie nebuvo nustatyti:\n\n{entities}\n\nI\u0161taisykite arba i\u0161trinkite juos. I\u0161samesn\u0117s informacijos ie\u0161kokite \u017eurnaluose.",
+            "title": "Neteisinga KNX objekto konfig\u016bracija"
+        },
+        "telegram_storage_error": {
+            "description": "Nepavyko inicijuoti sukonfig\u016bruotos KNX telegram\u0173 saugojimo serverio. D\u0117l to KNX telegramos \u0161iuo metu n\u0117ra saugomos. Patikrinkite \u017eurnalus, kad su\u017einotum\u0117te apie klaid\u0105, ir \u012fsitikinkite, kad j\u016bs\u0173 duomen\u0173 baz\u0117 yra prieinama.",
+            "title": "KNX telegram\u0173 saugojimo klaida"
+        }
+    },
+    "options": {
+        "error": {
+            "cannot_connect": "Nepavyko prisijungti",
+            "database_missing": "Nurodytos duomen\u0173 baz\u0117s n\u0117ra.",
+            "host_unreachable": "Nepavyko pasiekti duomen\u0173 baz\u0117s pagrindinio kompiuterio.",
+            "invalid_auth": "Neteisingas autentifikavimas",
+            "missing_dependency": "Reikalinga duomen\u0173 baz\u0117s tvarkykl\u0117 ne\u012fdiegta.",
+            "permission": "Nepakanka teisi\u0173 pasiekti duomen\u0173 baz\u0119.",
+            "timeout": "Ry\u0161io laikas baig\u0117si."
+        },
+        "step": {
+            "communication_settings": {
+                "data": {
+                    "rate_limit": "Kainos riba",
+                    "state_updater": "B\u016bsenos atnaujintojas"
+                },
+                "data_description": {
+                    "rate_limit": "Maksimalus siun\u010diam\u0173 telegram\u0173 skai\u010dius per sekund\u0119. \n \u201e0\u201c, kad i\u0161jungtum\u0117te apribojim\u0105. Rekomenduojama: \u201e0\u201c arba tarp \u201e20\u201c ir \u201e40\u201c.",
+                    "state_updater": "Nustato numatyt\u0105j\u012f b\u016bsenos adres\u0173 nuskaitymo i\u0161 KNX magistral\u0117s elges\u012f. \n Kai \u012fjungta, nam\u0173 asistentas steb\u0117s kiekvien\u0105 grup\u0117s adres\u0105 ir nuskaitys j\u012f i\u0161 magistral\u0117s, jei vien\u0105 valand\u0105 negausite jokios reik\u0161m\u0117s. \n Kai i\u0161jungta, b\u016bsenos adresai bus nuskaitomi tik vien\u0105 kart\u0105 po to, kai bus sukurtas magistral\u0117s ry\u0161ys. \n \u0160i\u0105 atskir\u0173 objekt\u0173 elgsen\u0105 galima nepaisyti naudojant parinkt\u012f 'sync_state'."
+                },
+                "sections": {
+                    "telegram_store_section": {
+                        "data": {
+                            "telegram_db_backend": "Telegram saugyklos posistem\u0117",
+                            "telegram_db_load_hours": "Grup\u0117s steb\u0117jimo istorija",
+                            "telegram_db_retention_days": "Saugojimo laikotarpis"
+                        },
+                        "data_description": {
+                            "telegram_db_backend": "Pasirinkite, kur saugoti KNX telegram\u0173 istorij\u0105.",
+                            "telegram_db_load_hours": "Telegram\u0173 istorijos valand\u0173 skai\u010dius, kur\u012f reikia \u012fkelti atidarius grup\u0117s monitori\u0173.",
+                            "telegram_db_retention_days": "Dien\u0173 skai\u010dius, per kur\u012f saugoma telegram\u0173 istorija. Senesn\u0117s telegramos automati\u0161kai i\u0161trinamos kiekvien\u0105 nakt\u012f 3 val. Nustatykite reik\u0161m\u0119 '0', kad visa telegram\u0173 istorija b\u016bt\u0173 i\u0161trinta kiekvien\u0105 nakt\u012f."
+                        },
+                        "name": "Telegram parduotuv\u0117s nustatymai"
+                    }
+                },
+                "title": "Communication settings"
+            },
+            "telegram_store_postgres": {
+                "data": {
+                    "database": "Duomen\u0173 baz\u0117s pavadinimas",
+                    "host": "Host",
+                    "password": "Slapta\u017eodis",
+                    "port": "Prievadas",
+                    "tls": "Naudoti TLS",
+                    "user": "Naudotojo vardas"
+                },
+                "data_description": {
+                    "database": "Duomen\u0173 baz\u0117s, kurioje bus saugomos telegramos, pavadinimas.",
+                    "host": "PostgreSQL serverio pagrindinio kompiuterio pavadinimas arba IP adresas.",
+                    "password": "PostgreSQL vartotojo slapta\u017eodis. Palikite tu\u0161\u010di\u0105, jei norite i\u0161saugoti dabartin\u012f slapta\u017eod\u012f.",
+                    "port": "Portas, kurio klausosi PostgreSQL serveris.",
+                    "tls": "U\u017e\u0161ifruokite ry\u0161\u012f su PostgreSQL serveriu ('sslmode=require'). Atkreipkite d\u0117mes\u012f, kad serverio sertifikatas n\u0117ra patvirtintas.",
+                    "user": "Vartotojo vardas, skirtas autentifikavimui su PostgreSQL serveriu."
+                },
+                "title": "PostgreSQL ry\u0161ys"
+            }
+        }
+    },
+    "selector": {
+        "telegram_backend": {
+            "options": {
+                "postgres": "PostgreSQL (i\u0161orinis)",
+                "sqlite": "Vidin\u0117 atmintis (numatytoji)"
+            }
+        }
+    },
+    "services": {
+        "event_register": {
+            "description": "Prideda arba pa\u0161alina grupi\u0173 adresus \u012f knx_event filtr\u0105, kad suaktyvint\u0173 `knx_event`s. Galima pa\u0161alinti tik \u0161iuo veiksmu prid\u0117tus adresus.",
+            "fields": {
+                "address": {
+                    "description": "Grup\u0117s adresas (-ai), kuris (-i) turi b\u016bti prid\u0117tas (-i) arba pa\u0161alintas. Leid\u017eiami s\u0105ra\u0161ai.",
+                    "name": "Grup\u0117s adresas"
+                },
+                "remove": {
+                    "description": "Ar bus pa\u0161alintas (-i) grup\u0117s adresas (-ai).",
+                    "name": "Pa\u0161alinti renginio registracij\u0105"
+                },
+                "type": {
+                    "description": "Jei nustatyta, naudingoji apkrova bus dekoduojama pagal \u012fvykio duomen\u0173 'reik\u0161m\u0117s' rakte nurodyt\u0105 DPT. KNX jutikli\u0173 tipai yra galiojan\u010dios reik\u0161m\u0117s (\u017er. {sensor_value_types_url}).",
+                    "name": "Vert\u0117s tipas"
+                }
+            },
+            "name": "Registruokis knx_event"
+        },
+        "exposure_register": {
+            "description": "Prideda arba pa\u0161alina KNX magistral\u0117s ekspozicijas. Galima pa\u0161alinti tik su \u0161iuo veiksmu prid\u0117tas ekspozicijas.",
+            "fields": {
+                "address": {
+                    "description": "Grup\u0117s adreso b\u016bsenos arba atributo atnaujinimai bus siun\u010diami \u012f. \u012e GroupValueRead u\u017eklausas bus atsakyta. Vienu adresu galima u\u017eregistruoti tik vien\u0105 ekspozicij\u0105.",
+                    "name": "Grup\u0117s adresas"
+                },
+                "attribute": {
+                    "description": "Objekto, kuris bus siun\u010diamas \u012f KNX magistral\u0119, atributas. Jei nenustatytas, bus nusi\u0173sta b\u016bsena. Pvz., \u0161viestuvo b\u016bsena yra \"\u012fjungta\" arba \"i\u0161jungta\" \u2013 naudodami atribut\u0105 galite nustatyti jo \"ry\u0161kum\u0105\".",
+                    "name": "Subjekto atributas"
+                },
+                "default": {
+                    "description": "Numatytoji reik\u0161m\u0117, siun\u010diama \u012f magistral\u0119, jei b\u016bsenos arba atributo reik\u0161m\u0117 yra N\u0117ra. Pvz. lemput\u0117, kurios b\u016bsena \u201ei\u0161jungta\u201c, neturi ry\u0161kumo atributo, tod\u0117l galima naudoti numatyt\u0105j\u0105 reik\u0161m\u0119 0. Jei nenustatyta (arba None), jokia reik\u0161m\u0117 nebus siun\u010diama \u012f magistral\u0119, o GroupReadRequest adresu gr\u0105\u017eint\u0173 paskutin\u0119 \u017einom\u0105 reik\u0161m\u0119.",
+                    "name": "Numatytoji reik\u0161m\u0117"
+                },
+                "entity_id": {
+                    "description": "Objekto ID, kurio b\u016bsena arba atributas turi b\u016bti atskleistas.",
+                    "name": "Subjektas"
+                },
+                "remove": {
+                    "description": "Ar reikia pa\u0161alinti ekspozicij\u0105. Norint pa\u0161alinti, b\u016btinas tik laukas 'Adresas'.",
+                    "name": "Pa\u0161alinkite ekspozicij\u0105"
+                },
+                "type": {
+                    "description": "Telegramos bus u\u017ekoduotos kaip nurodyta DPT. 'dvejetainis' ir visi KNX jutikli\u0173 tipai yra galiojan\u010dios vert\u0117s (\u017er. {sensor_value_types_url}).",
+                    "name": "Vert\u0117s tipas"
+                }
+            },
+            "name": "Si\u0173sti \u012f KNX magistral\u0119"
+        },
+        "read": {
+            "fields": {
+                "address": {
+                    "description": "Grup\u0117s adresas (-iai), \u012f kur\u012f (-iais) si\u0173sti u\u017eklaus\u0105 skaityti. S\u0105ra\u0161ai nuskaitys kelis grupi\u0173 adresus.",
+                    "name": "Grup\u0117s adresas"
+                }
+            },
+            "name": "Skaitymas i\u0161 KNX magistral\u0117s"
+        },
+        "reload": {
+            "description": "I\u0161 naujo \u012fkelia KNX integracij\u0105.",
+            "name": "\u012ekelti i\u0161 naujo"
+        },
+        "send": {
+            "description": "Siun\u010dia savavali\u0161kus duomenis tiesiai \u012f KNX magistral\u0119.",
+            "fields": {
+                "address": {
+                    "description": "Grup\u0117s adresas (-ai), kuriuo (-iais) ra\u0161yti. S\u0105ra\u0161ai bus siun\u010diami i\u0161 eil\u0117s \u012f kelis grupi\u0173 adresus.",
+                    "name": "Grup\u0117s adresas"
+                },
+                "payload": {
+                    "description": "\u017dinut\u0117s turinys, siun\u010diamas \u012f magistral\u0119. Sveikieji skai\u010diai laikomi DPT 1/2/3 \u017einu\u010di\u0173 turiniu. Jei DPT > 6 bitai, si\u0173skite s\u0105ra\u0161\u0105. Kiekviena reik\u0161m\u0117 yra 1 oktetas (0-255). DPT baito ilg\u012f papildykite 0.",
+                    "name": "\u017dinut\u0117s turinys"
+                },
+                "response": {
+                    "description": "Ar telegrama tur\u0117t\u0173 b\u016bti siun\u010diama kaip 'GroupValueResponse', o ne kaip 'GroupValueWrite'.",
+                    "name": "Si\u0173sti kaip atsakym\u0105"
+                },
+                "type": {
+                    "description": "Jei nustatyta, naudingoji apkrova nebus siun\u010diama kaip neapdoroti baitai, o u\u017ekoduojama kaip nurodytas DPT. KNX jutikli\u0173 tipai yra galiojan\u010dios vert\u0117s (\u017er. {sensor_value_types_url}).",
+                    "name": "Vert\u0117s tipas"
+                }
+            },
+            "name": "Si\u0173sti \u012f KNX magistral\u0119"
+        }
+    },
+    "triggers": {
+        "telegram": {
+            "description": "Suveikia, kai i\u0161 magistral\u0117s gaunama arba \u012f j\u0105 siun\u010diama KNX telegrama.",
+            "fields": {
+                "destination": {
+                    "description": "Trigeris klausys telegram\u0173, i\u0161si\u0173st\u0173 arba gaut\u0173 \u0161iais grup\u0117s adresais. Jei nepasirinktas joks adresas, aktyviklis suaktyvins kiekvien\u0105 grup\u0117s adres\u0105.",
+                    "name": "Grupi\u0173 adresai"
+                },
+                "group_value_read": {
+                    "description": "Klausytis GroupValueRead telegram\u0173. Jos pra\u0161o dabartin\u0117s grup\u0117s adreso vert\u0117s.",
+                    "name": "GroupValueRead"
+                },
+                "group_value_response": {
+                    "description": "Klausytis GroupValueResponse telegram\u0173. Jos atsako \u012f GroupValueRead u\u017eklaus\u0105.",
+                    "name": "GroupValueResponse"
+                },
+                "group_value_write": {
+                    "description": "Klausytis GroupValueWrite telegram\u0173. Jos \u012fra\u0161o nauj\u0105 reik\u0161m\u0119 \u012f grup\u0117s adres\u0105.",
+                    "name": "GroupValueWrite"
+                },
+                "incoming": {
+                    "description": "Klausytis i\u0161 KNX magistral\u0117s gaut\u0173 telegram\u0173.",
+                    "name": "\u012eeinantys"
+                },
+                "outgoing": {
+                    "description": "Klausykite Home Assistant \u012f KNX magistral\u0119 siun\u010diam\u0173 telegram\u0173.",
+                    "name": "I\u0161einantis"
+                },
+                "type": {
+                    "description": "KNX duomen\u0173 ta\u0161ko tipas, naudojamas telegramos naudingajai apkrovai dekoduoti, pavyzd\u017eiui, \"9.001\" arba \"temperat\u016bra\". Jei nenurodytas, naudojamas duomen\u0173 ta\u0161ko tipas i\u0161 ETS projekto, jei yra.",
+                    "name": "Duomen\u0173 ta\u0161ko tipas"
+                }
+            },
+            "name": "KNX telegrama gauta arba i\u0161si\u0173sta"
+        }
+    }
+}

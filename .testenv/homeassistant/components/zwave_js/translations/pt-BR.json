@@ -1,0 +1,265 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "O dispositivo j\u00e1 est\u00e1 configurado",
+            "cannot_connect": "Falha ao conectar",
+            "not_zwave_device": "O dispositivo descoberto n\u00e3o \u00e9 um dispositivo Z-Wave."
+        },
+        "error": {
+            "cannot_connect": "Falha ao conectar",
+            "invalid_ws_url": "URL de websocket inv\u00e1lida",
+            "unknown": "Erro inesperado"
+        },
+        "step": {
+            "manual": {
+                "data": {
+                    "url": "URL"
+                }
+            },
+            "on_supervisor": {
+                "title": "Selecionar m\u00e9todo de conex\u00e3o"
+            }
+        }
+    },
+    "device_automation": {
+        "action_type": {
+            "clear_lock_usercode": "Limpar o c\u00f3digo de usu\u00e1rio em {entity_name}",
+            "ping": "Pingar dispositivo",
+            "refresh_value": "Atualizar o(s) valor(es) de {entity_name}",
+            "reset_meter": "Redefinir medidores em {subtype}",
+            "set_config_parameter": "Definir valor do par\u00e2metro de configura\u00e7\u00e3o {subtype}",
+            "set_lock_usercode": "Definir um c\u00f3digo de usu\u00e1rio em {entity_name}",
+            "set_value": "Definir o valor de um valor Z-Wave"
+        },
+        "condition_type": {
+            "config_parameter": "Valor do par\u00e2metro de configura\u00e7\u00e3o {subtype}",
+            "node_status": "Status do n\u00f3",
+            "value": "Valor atual de um valor Z-Wave"
+        },
+        "extra_fields": {
+            "value": "Valor"
+        },
+        "trigger_type": {
+            "event.notification.entry_control": "Enviou uma notifica\u00e7\u00e3o de controle de entrada",
+            "event.notification.notification": "Enviou uma notifica\u00e7\u00e3o",
+            "event.value_notification.basic": "Evento CC b\u00e1sico em {subtype}",
+            "event.value_notification.central_scene": "A\u00e7\u00e3o da cena central em {subtype}",
+            "event.value_notification.scene_activation": "Ativa\u00e7\u00e3o de cena em {subtype}",
+            "state.node_status": "Status do n\u00f3 alterado",
+            "zwave_js.value_updated.config_parameter": "Altera\u00e7\u00e3o de valor no par\u00e2metro de configura\u00e7\u00e3o {subtype}"
+        }
+    },
+    "issues": {
+        "device_config_file_changed": {
+            "fix_flow": {
+                "abort": {
+                    "cannot_connect": "N\u00e3o \u00e9 poss\u00edvel conectar-se a {device_name}. Tente novamente mais tarde depois de confirmar que sua rede Z-Wave est\u00e1 ativa e conectada ao Home Assistant."
+                }
+            },
+            "title": "Arquivo de configura\u00e7\u00e3o do dispositivo alterado: {device_name}"
+        }
+    },
+    "services": {
+        "bulk_set_partial_config_parameters": {
+            "description": "Permite a configura\u00e7\u00e3o de par\u00e2metros parciais em massa. \u00datil quando v\u00e1rios par\u00e2metros parciais devem ser definidos ao mesmo tempo.",
+            "fields": {
+                "device_id": {
+                    "name": "ID(s) do dispositivo"
+                },
+                "endpoint": {
+                    "description": "O endpoint do par\u00e2metro de configura\u00e7\u00e3o.",
+                    "name": "Endpoint"
+                },
+                "parameter": {
+                    "description": "O nome (ou ID) do par\u00e2metro de configura\u00e7\u00e3o que voc\u00ea deseja configurar.",
+                    "name": "Par\u00e2metro"
+                },
+                "value": {
+                    "description": "O(s) novo(s) valor(es) a serem definidos para este par\u00e2metro de configura\u00e7\u00e3o. Pode ser um valor inteiro bruto para representar a altera\u00e7\u00e3o em massa ou um mapeamento em que a chave \u00e9 a m\u00e1scara de bits (seja na forma hexadecimal ou inteira) e o valor \u00e9 o novo valor que voc\u00ea deseja definir para esse par\u00e2metro parcial.",
+                    "name": "Valor"
+                }
+            }
+        },
+        "clear_lock_usercode": {
+            "description": "Limpa um c\u00f3digo de usu\u00e1rio de uma fechadura.",
+            "fields": {
+                "code_slot": {
+                    "description": "Slot de c\u00f3digo para limpar o c\u00f3digo."
+                }
+            },
+            "name": "Limpar c\u00f3digo de usu\u00e1rio de bloqueio"
+        },
+        "invoke_cc_api": {
+            "fields": {
+                "area_id": {
+                    "name": "ID(s) da \u00e1rea"
+                },
+                "command_class": {
+                    "description": "O ID da classe de comando para a qual voc\u00ea deseja emitir um comando.",
+                    "name": "Classe de comando"
+                },
+                "device_id": {
+                    "name": "ID(s) do dispositivo"
+                },
+                "endpoint": {
+                    "description": "O endpoint no qual chamar a API. Se um endpoint for especificado, esse endpoint ser\u00e1 usado para todos os n\u00f3s associados \u00e0s \u00e1reas, dispositivos e/ou entidades de destino. Se um endpoint n\u00e3o for especificado, o endpoint raiz (0) ser\u00e1 usado para os n\u00f3s associados \u00e0s \u00e1reas e dispositivos de destino, e o endpoint do valor prim\u00e1rio de cada entidade ser\u00e1 usado para as entidades.",
+                    "name": "Endpoint"
+                },
+                "entity_id": {
+                    "name": "ID(s) da entidade"
+                },
+                "method_name": {
+                    "name": "Nome do m\u00e9todo"
+                },
+                "parameters": {
+                    "name": "Par\u00e2metros"
+                }
+            }
+        },
+        "multicast_set_value": {
+            "fields": {
+                "command_class": {
+                    "description": "O ID da classe de comando para o valor.",
+                    "name": "Classe de comando"
+                },
+                "device_id": {
+                    "name": "ID(s) do dispositivo"
+                },
+                "endpoint": {
+                    "description": "O endpoint para o valor.",
+                    "name": "Endpoint"
+                },
+                "options": {
+                    "name": "Op\u00e7\u00f5es"
+                },
+                "property": {
+                    "description": "O ID da propriedade para o valor.",
+                    "name": "Propriedade"
+                },
+                "property_key": {
+                    "description": "O ID da chave de propriedade para o valor.",
+                    "name": "Chave da propriedade"
+                },
+                "value": {
+                    "description": "O novo valor a ser definido.",
+                    "name": "Valor"
+                }
+            }
+        },
+        "ping": {
+            "fields": {
+                "device_id": {
+                    "name": "ID(s) do dispositivo"
+                }
+            },
+            "name": "Fazer ping em um n\u00f3"
+        },
+        "refresh_notifications": {
+            "fields": {
+                "device_id": {
+                    "name": "ID(s) do dispositivo"
+                }
+            }
+        },
+        "refresh_value": {
+            "description": "For\u00e7a a atualiza\u00e7\u00e3o dos valores de uma entidade Z-Wave.",
+            "fields": {
+                "entity_id": {
+                    "description": "Entidades para atualizar.",
+                    "name": "Entidades"
+                }
+            },
+            "name": "Atualizar valores"
+        },
+        "reset_meter": {
+            "description": "Redefine os medidores em um n\u00f3.",
+            "fields": {
+                "device_id": {
+                    "name": "ID(s) do dispositivo"
+                },
+                "meter_type": {
+                    "description": "O tipo de medidor a ser redefinido. Nem todos os medidores suportam a capacidade de escolher um tipo de medidor para redefinir.",
+                    "name": "Tipo de medidor"
+                },
+                "value": {
+                    "description": "O valor para o qual os medidores devem ser redefinidos. Nem todos os medidores suportam a capacidade de serem redefinidos para um valor espec\u00edfico.",
+                    "name": "Valor alvo"
+                }
+            },
+            "name": "Redefinir medidores em um n\u00f3"
+        },
+        "set_config_parameter": {
+            "description": "Altera os par\u00e2metros de configura\u00e7\u00e3o de seus dispositivos Z-Wave.",
+            "fields": {
+                "bitmask": {
+                    "name": "Bitmask"
+                },
+                "device_id": {
+                    "name": "ID(s) do dispositivo"
+                },
+                "endpoint": {
+                    "description": "O endpoint do par\u00e2metro de configura\u00e7\u00e3o.",
+                    "name": "Endpoint"
+                },
+                "parameter": {
+                    "description": "O nome (ou ID) do par\u00e2metro de configura\u00e7\u00e3o que voc\u00ea deseja configurar.",
+                    "name": "Par\u00e2metro"
+                },
+                "value": {
+                    "description": "O novo valor a ser definido para este par\u00e2metro de configura\u00e7\u00e3o.",
+                    "name": "Valor"
+                }
+            },
+            "name": "Definir par\u00e2metro de configura\u00e7\u00e3o do dispositivo"
+        },
+        "set_lock_usercode": {
+            "description": "Define um c\u00f3digo de usu\u00e1rio em uma fechadura.",
+            "fields": {
+                "code_slot": {
+                    "description": "Slot de c\u00f3digo para definir o c\u00f3digo."
+                },
+                "usercode": {
+                    "description": "C\u00f3digo de bloqueio a ser definido.",
+                    "name": "C\u00f3digo"
+                }
+            },
+            "name": "Definir c\u00f3digo de usu\u00e1rio de bloqueio"
+        },
+        "set_value": {
+            "fields": {
+                "area_id": {
+                    "name": "ID(s) da \u00e1rea"
+                },
+                "command_class": {
+                    "description": "O ID da classe de comando para o valor.",
+                    "name": "Classe de comando"
+                },
+                "device_id": {
+                    "name": "ID(s) do dispositivo"
+                },
+                "endpoint": {
+                    "description": "O endpoint para o valor.",
+                    "name": "Endpoint"
+                },
+                "entity_id": {
+                    "name": "ID(s) da entidade"
+                },
+                "options": {
+                    "name": "Op\u00e7\u00f5es"
+                },
+                "property": {
+                    "description": "O ID da propriedade para o valor.",
+                    "name": "Propriedade"
+                },
+                "property_key": {
+                    "description": "O ID da chave de propriedade para o valor.",
+                    "name": "Chave da propriedade"
+                },
+                "value": {
+                    "description": "O novo valor a ser definido.",
+                    "name": "Valor"
+                }
+            }
+        }
+    }
+}

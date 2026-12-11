@@ -1,0 +1,490 @@
+{
+    "common": {
+        "add_topic_description": "Podesite temu za obave\u0161tenja.",
+        "sequence_id": "ID sekvence",
+        "topic": "Tema"
+    },
+    "config": {
+        "abort": {
+            "account_mismatch": "Uneti pristupni token odgovara nalogu {wrong_username}. Molimo vas da se ponovo prijavite sa nalogom **{username}**.",
+            "already_configured": "Usluga je ve\u0107 pode\u0161ena"
+        },
+        "error": {
+            "cannot_connect": "Povezivanje nije uspelo",
+            "invalid_auth": "Neva\u017ee\u0107i podaci za prijavu",
+            "unknown": "Neo\u010dekivana gre\u0161ka"
+        },
+        "step": {
+            "reauth_confirm": {
+                "data": {
+                    "password": "Lozinka",
+                    "token": "Pristupni token"
+                },
+                "data_description": {
+                    "password": "Unesite lozinku koja odgovara prethodno navedenom korisni\u010dkom imenu da biste automatski kreirali pristupni token",
+                    "token": "Unesite novi pristupni token. Da biste kreirali novi pristupni token, idite na Nalog \u2192 Pristupni tokeni i izaberite \u201eKreiraj pristupni token\u201c"
+                },
+                "description": "Pristupni token za korisnika **{username}** je neispravan. Da biste se ponovo prijavili na ntfy servis, mo\u017eete se prijaviti pomo\u0107u va\u0161e lozinke (novi pristupni token \u0107e biti automatski kreiran) ili mo\u017eete direktno uneti ispravan pristupni token.",
+                "title": "Ponovna prijava na ntfy ({name})"
+            },
+            "reconfigure": {
+                "data": {
+                    "password": "Lozinka",
+                    "token": "Pristupni token",
+                    "username": "Korisni\u010dko ime"
+                },
+                "data_description": {
+                    "password": "Unesite lozinku koja odgovara navedenom korisni\u010dkom imenu radi prijave",
+                    "token": "Unesite novi ili postoje\u0107i pristupni token. Da biste kreirali novi pristupni token, idite na Nalog \u2192 Pristupni tokeni i izaberite \u201eKreiraj pristupni token\u201c.",
+                    "username": "Unesite korisni\u010dko ime potrebno za prijavu na za\u0161ti\u0107ene ntfy teme"
+                },
+                "description": "Mo\u017eete se prijaviti pomo\u0107u va\u0161eg **ntfy** korisni\u010dkog imena i lozinke, a Home Assistant \u0107e automatski kreirati pristupni token za prijavu na **ntfy**, ili mo\u017eete direktno uneti pristupni token.",
+                "title": "Konfiguracija za {name}"
+            },
+            "reconfigure_user": {
+                "data": {
+                    "password": "Lozinka",
+                    "token": "Pristupni token"
+                },
+                "data_description": {
+                    "password": "Unesite lozinku koja odgovara prethodno navedenom korisni\u010dkom imenu da biste automatski kreirali pristupni token",
+                    "token": "Unesite novi ili postoje\u0107i pristupni token. Da biste kreirali novi pristupni token, idite na Nalog \u2192 Pristupni tokeni i izaberite \u201eKreiraj pristupni token\u201c."
+                },
+                "description": "Unesite lozinku za **{username}** ispod. Home Assistant \u0107e automatski kreirati novi pristupni token za prijavu na **ntfy**. Tako\u0111e mo\u017eete direktno uneti va\u017ee\u0107i pristupni token",
+                "title": "Konfiguracija za {name}"
+            },
+            "user": {
+                "data": {
+                    "url": "URL servisa",
+                    "verify_ssl": "Proveri SSL potvrde"
+                },
+                "data_description": {
+                    "url": "Adresa ntfy servisa. Izmenite ovo ako \u017eelite da koristite drugi server",
+                    "verify_ssl": "Omogu\u0107i proveru SSL potvrde za bezbedne veze. Isklju\u010dite samo ako se povezujete na ntfy instancu koja koristi samopotpisanu potvrdu."
+                },
+                "description": "Podesite ntfy servis za push obave\u0161tenja",
+                "sections": {
+                    "auth": {
+                        "data": {
+                            "password": "Lozinka",
+                            "username": "Korisni\u010dko ime"
+                        },
+                        "data_description": {
+                            "password": "Unesite lozinku koja odgovara navedenom korisni\u010dkom imenu radi prijave",
+                            "username": "Unesite korisni\u010dko ime potrebno za prijavu na za\u0161ti\u0107ene ntfy teme"
+                        },
+                        "description": "U zavisnosti od toga da li je na serveru pode\u0161ena kontrola pristupa, neke teme mogu biti za\u0161ti\u0107ene tako da samo korisnici sa ispravnim pristupnim podacima mogu da se pretplate ili \u0161alju poruke. Da biste koristili za\u0161ti\u0107ene teme, mo\u017eete uneti korisni\u010dko ime i lozinku. Home Assistant \u0107e automatski generisati pristupni token za prijavu na ntfy.",
+                        "name": "Prijava"
+                    }
+                }
+            }
+        }
+    },
+    "config_subentries": {
+        "topic": {
+            "abort": {
+                "already_configured": "Tema je ve\u0107 konfigurisana"
+            },
+            "entry_type": "Tema",
+            "error": {
+                "cannot_connect": "Povezivanje nije uspelo",
+                "invalid_topic": "Neispravna tema. Dozvoljena su samo slova, brojevi, donje crte ili crtice.",
+                "publish_forbidden": "Objavljivanje u ovoj temi je zabranjeno",
+                "unknown": "Neo\u010dekivana gre\u0161ka"
+            },
+            "initiate_flow": {
+                "user": "Dodajte temu"
+            },
+            "step": {
+                "add_topic": {
+                    "data": {
+                        "name": "Prikazani naziv",
+                        "topic": "Tema"
+                    },
+                    "data_description": {
+                        "name": "Podesite alternativno ime za prikaz umesto imena teme. Ovo poma\u017ee da se lak\u0161e identifikuju teme sa slo\u017eenim ili te\u0161ko \u010ditljivim nazivima.",
+                        "topic": "Unesite naziv teme koju \u017eelite da koristite za obave\u0161tenja. Teme ne mogu biti za\u0161ti\u0107ene lozinkom, zato izaberite naziv koji nije lako pogoditi."
+                    },
+                    "description": "Podesite temu za obave\u0161tenja.",
+                    "sections": {
+                        "filter": {
+                            "data": {
+                                "filter_message": "Filtriraj po sadr\u017eaju poruke",
+                                "filter_priority": "Filtriraj po prioritetu",
+                                "filter_tags": "Filtriraj po oznakama",
+                                "filter_title": "Filtriraj po naslovu"
+                            },
+                            "data_description": {
+                                "filter_message": "Uklju\u010di poruke \u010diji sadr\u017eaj ta\u010dno odgovara navedenom tekstu",
+                                "filter_priority": "Uklju\u010di poruke koje odgovaraju bilo kom od izabranih nivoa prioriteta. Ako prioritet nije izabran, sve poruke se podrazumevano uklju\u010duju",
+                                "filter_tags": "Uklju\u010di samo poruke koje imaju sve izabrane oznake",
+                                "filter_title": "Uklju\u010di poruke sa naslovom koji ta\u010dno odgovara navedenom tekstu"
+                            },
+                            "description": "Primenite filtere da suzite poruke koje se primaju kada se Home Assistant pretplati na temu.  Filteri se primenjuju samo na entitet doga\u0111aja.",
+                            "name": "Filteri poruka (opciono)"
+                        }
+                    },
+                    "title": "Tema"
+                },
+                "reconfigure": {
+                    "data": {
+                        "filter_message": "Filtriraj po sadr\u017eaju poruke",
+                        "filter_priority": "Filtriraj po prioritetu",
+                        "filter_tags": "Filtriraj po oznakama",
+                        "filter_title": "Filtriraj po naslovu"
+                    },
+                    "data_description": {
+                        "filter_message": "Uklju\u010di poruke \u010diji sadr\u017eaj ta\u010dno odgovara navedenom tekstu",
+                        "filter_priority": "Uklju\u010di poruke koje odgovaraju bilo kom od izabranih nivoa prioriteta. Ako prioritet nije izabran, sve poruke se podrazumevano uklju\u010duju",
+                        "filter_tags": "Uklju\u010di samo poruke koje imaju sve izabrane oznake",
+                        "filter_title": "Uklju\u010di poruke sa naslovom koji ta\u010dno odgovara navedenom tekstu"
+                    },
+                    "description": "Primenite filtere da suzite poruke koje se primaju kada se Home Assistant pretplati na temu.  Filteri se primenjuju samo na entitet doga\u0111aja.",
+                    "title": "Filteri poruka za {topic}"
+                },
+                "user": {
+                    "description": "Podesite temu za obave\u0161tenja.",
+                    "menu_options": {
+                        "add_topic": "Unesite temu",
+                        "generate_topic": "Generi\u0161i naziv teme"
+                    },
+                    "title": "Tema"
+                }
+            }
+        }
+    },
+    "entity": {
+        "event": {
+            "subscribe": {
+                "state_attributes": {
+                    "actions": {
+                        "name": "Akcije"
+                    },
+                    "attachment": {
+                        "name": "Prilog"
+                    },
+                    "click": {
+                        "name": "Klik"
+                    },
+                    "event_type": {
+                        "state": {
+                            "triggered": "Pokrenuto"
+                        }
+                    },
+                    "expires": {
+                        "name": "Isti\u010de"
+                    },
+                    "icon": {
+                        "name": "Ikona"
+                    },
+                    "message": {
+                        "name": "Poruka"
+                    },
+                    "priority": {
+                        "name": "Prioritet"
+                    },
+                    "sequence_id": {
+                        "name": "ID sekvence"
+                    },
+                    "tags": {
+                        "name": "Oznake"
+                    },
+                    "time": {
+                        "name": "Vreme"
+                    },
+                    "title": {
+                        "name": "Naslov"
+                    },
+                    "topic": {
+                        "name": "Tema"
+                    }
+                }
+            }
+        },
+        "sensor": {
+            "attachment_bandwidth": {
+                "name": "Ograni\u010denje propusnog opsega za priloge"
+            },
+            "attachment_expiry_duration": {
+                "name": "Trajanje isteka priloga"
+            },
+            "attachment_file_size": {
+                "name": "Ograni\u010denje veli\u010dine datoteke priloga"
+            },
+            "attachment_total_size": {
+                "name": "Skladi\u0161tenje priloga"
+            },
+            "attachment_total_size_limit": {
+                "name": "Ograni\u010denje skladi\u0161tenja priloga"
+            },
+            "attachment_total_size_remaining": {
+                "name": "Preostalo skladi\u0161te za priloge"
+            },
+            "calls": {
+                "name": "Obavljeni telefonski pozivi",
+                "unit_of_measurement": "Pozivi"
+            },
+            "calls_limit": {
+                "name": "Ograni\u010denje kori\u0161\u0107enja telefonskih poziva",
+                "unit_of_measurement": "Pozivi"
+            },
+            "calls_remaining": {
+                "name": "Preostali telefonski pozivi",
+                "unit_of_measurement": "Pozivi"
+            },
+            "emails": {
+                "name": "Poslate e\u2011po\u0161te",
+                "unit_of_measurement": "e\u2011po\u0161te"
+            },
+            "emails_limit": {
+                "name": "Ograni\u010denje kori\u0161\u0107enja e\u2011po\u0161te",
+                "unit_of_measurement": "e\u2011po\u0161te"
+            },
+            "emails_remaining": {
+                "name": "Preostale e\u2011po\u0161te",
+                "unit_of_measurement": "e\u2011po\u0161te"
+            },
+            "messages": {
+                "name": "Objavljene poruke",
+                "unit_of_measurement": "poruke"
+            },
+            "messages_expiry_duration": {
+                "name": "Trajanje isteka poruka"
+            },
+            "messages_limit": {
+                "name": "Ograni\u010denje kori\u0161\u0107enja poruka",
+                "unit_of_measurement": "poruke"
+            },
+            "messages_remaining": {
+                "name": "Preostale poruke",
+                "unit_of_measurement": "poruke"
+            },
+            "reservations": {
+                "name": "Rezervisane teme",
+                "unit_of_measurement": "teme"
+            },
+            "reservations_limit": {
+                "name": "Ograni\u010denje rezervisanih tema",
+                "unit_of_measurement": "teme"
+            },
+            "reservations_remaining": {
+                "name": "Preostale rezervisane teme",
+                "unit_of_measurement": "teme"
+            },
+            "tier": {
+                "name": "Nivo pretplate",
+                "state": {
+                    "business": "Poslovni",
+                    "free": "Besplatno",
+                    "pro": "Pro",
+                    "supporter": "Podr\u017eavalac"
+                }
+            }
+        },
+        "update": {
+            "update": {
+                "name": "ntfy verzija"
+            }
+        }
+    },
+    "exceptions": {
+        "authentication_error": {
+            "message": "Prijava na ntfy servis nije uspela. Proverite va\u0161e pristupne podatke."
+        },
+        "clear_failed": {
+            "message": "Odbacivanje obave\u0161tenja nije uspelo"
+        },
+        "connection_error": {
+            "message": "Povezivanje sa ntfy servisom nije uspelo zbog gre\u0161ke u vezi"
+        },
+        "delay_no_call": {
+            "message": "Odlo\u017eene obave\u0161tenja o pozivima nisu podr\u017eana"
+        },
+        "delay_no_email": {
+            "message": "Odlo\u017eena obave\u0161tenja putem e\u2011po\u0161te nisu podr\u017eana"
+        },
+        "delete_failed": {
+            "message": "Brisanje obave\u0161tenja nije uspelo"
+        },
+        "entity_not_found": {
+            "message": "Izabrani ntfy entitet nije prona\u0111en."
+        },
+        "entry_not_loaded": {
+            "message": "Izabrani ntfy servis trenutno nije u\u010ditan ili je onemogu\u0107en u Home Assistant\u2011u."
+        },
+        "media_source_not_supported": {
+            "message": "Izvor medija trenutno nije podr\u017ean"
+        },
+        "publish_failed_exception": {
+            "message": "Nije uspelo objavljivanje obave\u0161tenja zbog gre\u0161ke u vezi"
+        },
+        "publish_failed_request_error": {
+            "message": "Nije uspelo objavljivanje obave\u0161tenja: {error_msg}"
+        },
+        "server_error": {
+            "message": "Povezivanje sa ntfy servisom nije uspelo zbog gre\u0161ke servera: {error_msg}"
+        },
+        "timeout_error": {
+            "message": "Povezivanje sa ntfy servisom nije uspelo zbog isteka vremena veze"
+        },
+        "update_check_failed": {
+            "message": "Neuspe\u0161na provera najnovijeg ntfy a\u017euriranja"
+        }
+    },
+    "issues": {
+        "topic_protected": {
+            "fix_flow": {
+                "step": {
+                    "confirm": {
+                        "description": "Tema {topic} je za\u0161ti\u0107ena i zahteva prijavu za pretplatu.\n\nDa biste re\u0161ili ovaj problem, imate dve opcije:\n\n1. **Ponovo konfiguri\u0161ite ntfy integraciju**  \nDodajte korisni\u010dko ime i lozinku koji imaju dozvolu za pristup ovoj temi.\n\n2. **Deaktivirajte entitet doga\u0111aja**  \nOvo \u0107e spre\u010diti Home Assistant da se pretplati na temu.  \nKliknite na **Potvrdi** da deaktivirate entitet.",
+                        "title": "Tema {topic} je za\u0161ti\u0107ena"
+                    }
+                }
+            },
+            "title": "Pretplata nije uspela: Tema {topic} je za\u0161ti\u0107ena"
+        }
+    },
+    "selector": {
+        "actions": {
+            "fields": {
+                "action": {
+                    "description": "Izaberite tip radnje koju \u017eelite da dodate obave\u0161tenju",
+                    "name": "Tip radnje"
+                },
+                "body": {
+                    "description": "Telo HTTP zahteva za `http` radnje.",
+                    "name": "HTTP telo"
+                },
+                "clear": {
+                    "description": "Obri\u0161i obave\u0161tenje nakon dodira dugmeta radnje",
+                    "name": "Obri\u0161i obave\u0161tenje"
+                },
+                "extras": {
+                    "description": "Dodatni podaci za uklju\u010divanje u intent kao parovi klju\u010d-vrednost za 'broadcast' radnje",
+                    "name": "Dodatni podaci u intentu"
+                },
+                "headers": {
+                    "description": "Dodatni HTTP zaglavlja kao parovi klju\u010d-vrednost za 'http' radnje",
+                    "name": "HTTP zaglavlja"
+                },
+                "intent": {
+                    "description": "Android intent koji se \u0161alje kada se pokrene 'broadcast' akcija",
+                    "name": "Intent"
+                },
+                "label": {
+                    "description": "Oznaka dugmeta za akciju",
+                    "name": "Oznaka"
+                },
+                "method": {
+                    "description": "HTTP metoda koja se koristi za 'http' akciju",
+                    "name": "HTTP metoda"
+                },
+                "url": {
+                    "description": "URL koji se otvara za 'view' akciju ili koristi za zahtev u 'http' akciji",
+                    "name": "URL"
+                },
+                "value": {
+                    "description": "Vrednost koja se kopira u privremenu memoriju kada se pokrene 'copy' akcija",
+                    "name": "Vrednost"
+                }
+            }
+        },
+        "priority": {
+            "options": {
+                "1": "Minimum",
+                "2": "Nizak",
+                "3": "Podrazumevano",
+                "4": "Visok",
+                "5": "Maksimum"
+            }
+        }
+    },
+    "services": {
+        "clear": {
+            "description": "Odbacuje prethodno poslatu poruku iz ntfy teme ozna\u010davanjem kao pro\u010ditanu.",
+            "fields": {
+                "sequence_id": {
+                    "description": "ID poruke ili ID sekvence obave\u0161tenja koje treba odbaciti.",
+                    "name": "ID sekvence"
+                }
+            },
+            "name": "Odbaci obave\u0161tenje"
+        },
+        "delete": {
+            "description": "Bri\u0161e poruku iz ntfy teme.",
+            "fields": {
+                "sequence_id": {
+                    "description": "ID poruke ili ID sekvence obave\u0161tenja koje treba obrisati.",
+                    "name": "ID sekvence"
+                }
+            },
+            "name": "Obri\u0161i obave\u0161tenje"
+        },
+        "publish": {
+            "description": "\u0160alje obave\u0161tenje na ntfy temu.",
+            "fields": {
+                "actions": {
+                    "description": "Do tri radnje (`view`, `broadcast`, `http` ili `copy`) mogu se dodati kao dugmad ispod obave\u0161tenja. Akcije se izvr\u0161avaju kada se odgovaraju\u0107e dugme dodirne ili klikne.",
+                    "name": "Dugmad za radnje"
+                },
+                "attach": {
+                    "description": "Prilo\u017eite slike ili druge datoteke putem UR.",
+                    "name": "URL priloga"
+                },
+                "attach_file": {
+                    "description": "Prilo\u017eite slike ili druge datoteke otpremanjem iz lokalne datoteke, kamere, pretvaranja teksta u govor ili izvora medija slike. Kada izaberete entitet kamere, snimak trenutnog prikaza c\u0301e biti zabele\u017een i prilo\u017een uz obave\u0161tenje.",
+                    "name": "Prilo\u017ei lokalnu datoteku"
+                },
+                "call": {
+                    "description": "Broj telefona koji \u0107e biti pozvan i na koji \u0107e poruka biti pro\u010ditana naglas pomo\u0107u pretvaranja teksta u govor. Zahteva ntfy Pro i prethodnu verifikaciju broja telefona.",
+                    "name": "Telefonski poziv"
+                },
+                "click": {
+                    "description": "URL koji se otvara kada se klikne na obave\u0161tenje.",
+                    "name": "URL za klik"
+                },
+                "delay": {
+                    "description": "Podesite odlaganje isporuke poruke. Minimalno odlaganje je 10 sekundi, a maksimalno 3 dana.",
+                    "name": "Odlo\u017ei isporuku"
+                },
+                "email": {
+                    "description": "Navedite adresu na koju se prosle\u0111uje obave\u0161tenje, na primer mail@example.com.",
+                    "name": "Prosledi na e\u2011po\u0161tu"
+                },
+                "filename": {
+                    "description": "Navedite prilago\u0111eni naziv datoteke za prilog, uklju\u010duju\u0107i ekstenziju (na primer, attachment.jpg). Ako nije navedeno, koristi\u0107e se originalni naziv datoteke.",
+                    "name": "Naziv datoteke priloga"
+                },
+                "icon": {
+                    "description": "Dodajte ikonu koja \u0107e se prikazati pored teksta obave\u0161tenja. Podr\u017eane su samo JPEG i PNG slike.",
+                    "name": "URL ikone"
+                },
+                "markdown": {
+                    "description": "Omogu\u0107i Markdown formatiranje za telo poruke. Pogledajte [Markdown vodi\u010d]({markdown_guide_url}) za detalje o sintaksi.",
+                    "name": "Formatiraj kao Markdown"
+                },
+                "message": {
+                    "description": "Tekstualni sadr\u017eaj poruke predvi\u0111en za slanje u vidu obave\u0161tenja.",
+                    "name": "Poruka"
+                },
+                "priority": {
+                    "description": "Sve poruke imaju prioritet koji odre\u0111uje koliko hitno \u0107e vas telefon obavestiti, u zavisnosti od pode\u0161enih obrazaca vibracije, zvukova obave\u0161tenja i vidljivosti u fioci obave\u0161tenja ili iska\u010du\u0107em prozoru.",
+                    "name": "Prioritet poruke"
+                },
+                "sequence_id": {
+                    "description": "Unesite poruku ili ID sekvence da biste a\u017eurirali postoje\u0107e obave\u0161tenje, ili navedite ID sekvence za kasnije a\u017euriranje, \u010di\u0161\u0107enje (ozna\u010davanje kao pro\u010ditano i odbacivanje) ili brisanje obave\u0161tenja.",
+                    "name": "ID sekvence"
+                },
+                "tags": {
+                    "description": "Dodajte oznake ili emod\u017eije u obave\u0161tenje. Emod\u017eiji (koriste\u0107i kratke kodove kao \u0161to je `smile`) pojavi\u0107e se u naslovu ili poruci obave\u0161tenja. Druge oznake bi\u0107e prikazane ispod sadr\u017eaja obave\u0161tenja. Pogledajte [referencu kratkih kodova za emod\u017eije]({emoji_reference_url}) za listu podr\u017eanih emod\u017eija.",
+                    "name": "Oznake/Emod\u017eiji"
+                },
+                "title": {
+                    "description": "Naslov za va\u0161u poruku obave\u0161tenja.",
+                    "name": "Naslov"
+                }
+            },
+            "name": "Objavi obave\u0161tenje"
+        }
+    }
+}

@@ -1,0 +1,64 @@
+{
+    "config": {
+        "abort": {
+            "reconfigure_successful": "**A reconfigura\u00e7\u00e3o foi bem sucedida**\n\nAceda \u00e0 a\u00e7\u00e3o \"Fazer um pedido web\" do [applet IFTTT webhook]({applet_url}) e atualize o webhook com as seguintes defini\u00e7\u00f5es:\n\n- URL: `{webhook_url}`\n- M\u00e9todo: POST\n- Tipo de conte\u00fado: application/json\n\nConsulte [a documenta\u00e7\u00e3o]({docs_url}) sobre como configurar automa\u00e7\u00f5es para lidar com dados de entrada.",
+            "webhook_not_internet_accessible": "O seu Home Assistant necessita estar acess\u00edvel a partir da Internet para receber mensagens do tipo webhook."
+        },
+        "create_entry": {
+            "default": "Para enviar eventos para o Home Assistant, precisa de utilizar a a\u00e7\u00e3o \"Make a web request\" no [IFTTT webhook applet]({applet_url}).\n\nPreencha com a seguinte informa\u00e7\u00e3o:\n\n- URL: `{webhook_url}`\n- Method: POST \n- Content Type: application/json \n\nConsulte [a documenta\u00e7\u00e3o]({docs_url}) sobre como configurar automa\u00e7\u00f5es para lidar com dados de entrada."
+        },
+        "step": {
+            "reconfigure": {
+                "description": "Tem a certeza de que pretende reconfigurar o IFTTT?",
+                "title": "Reconfigurar a applet de webhook IFTTT"
+            },
+            "user": {
+                "description": "Tem certeza de que deseja configurar o IFTTT?",
+                "title": "Configurar a applet webhook IFTTT"
+            }
+        }
+    },
+    "exceptions": {
+        "trigger_failed": {
+            "message": "N\u00e3o foi poss\u00edvel acionar o webhook do IFTTT."
+        }
+    },
+    "services": {
+        "push_alarm_state": {
+            "description": "Atualiza o estado do alarme para o valor especificado.",
+            "fields": {
+                "entity_id": {
+                    "description": "Nome do painel de controlo de alarmes cujo estado tem de ser atualizado.",
+                    "name": "ID da entidade"
+                },
+                "state": {
+                    "description": "O estado para o qual o painel de controlo do alarme tem de ser definido.",
+                    "name": "Estado"
+                }
+            },
+            "name": "Fazer push ao estado do alarme"
+        },
+        "trigger": {
+            "description": "Dispara o webhook IFTTT configurado.",
+            "fields": {
+                "event": {
+                    "description": "O nome do evento a ser enviado.",
+                    "name": "Evento"
+                },
+                "value1": {
+                    "description": "Campo gen\u00e9rico para enviar dados atrav\u00e9s do evento.",
+                    "name": "Valor 1"
+                },
+                "value2": {
+                    "description": "Campo gen\u00e9rico para enviar dados atrav\u00e9s do evento.",
+                    "name": "Valor 2"
+                },
+                "value3": {
+                    "description": "Campo gen\u00e9rico para enviar dados atrav\u00e9s do evento.",
+                    "name": "Valor 3"
+                }
+            },
+            "name": "Gatilho"
+        }
+    }
+}

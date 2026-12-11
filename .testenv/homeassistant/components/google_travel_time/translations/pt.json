@@ -1,0 +1,203 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "A localiza\u00e7\u00e3o j\u00e1 est\u00e1 configurada"
+        },
+        "error": {
+            "cannot_connect": "A liga\u00e7\u00e3o falhou",
+            "invalid_auth": "Autentica\u00e7\u00e3o inv\u00e1lida",
+            "permission_denied": "A API Routes n\u00e3o est\u00e1 ativada para esta chave de API. Consulte as instru\u00e7\u00f5es de configura\u00e7\u00e3o para obter informa\u00e7\u00f5es detalhadas.",
+            "timeout_connect": "Excedido o tempo limite ao estabelecer liga\u00e7\u00e3o"
+        },
+        "step": {
+            "reconfigure": {
+                "data": {
+                    "api_key": "Chave da API",
+                    "destination": "Destino",
+                    "origin": "Origem"
+                },
+                "description": "\u00c9 poss\u00edvel especificar a origem e o destino sob a forma de um endere\u00e7o, coordenadas de latitude/longitude ou um ID de entidade que forne\u00e7a esta informa\u00e7\u00e3o no seu estado, um ID de entidade com atributos de latitude e longitude ou um nome amig\u00e1vel de zona (sens\u00edvel a mai\u00fasculas e min\u00fasculas)"
+            },
+            "user": {
+                "data": {
+                    "api_key": "Chave da API",
+                    "destination": "Destino",
+                    "origin": "Origem"
+                },
+                "description": "\u00c9 poss\u00edvel especificar a origem e o destino sob a forma de um endere\u00e7o, coordenadas de latitude/longitude ou um ID de entidade que forne\u00e7a esta informa\u00e7\u00e3o no seu estado, um ID de entidade com atributos de latitude e longitude ou um nome amig\u00e1vel de zona (sens\u00edvel a mai\u00fasculas e min\u00fasculas)"
+            }
+        }
+    },
+    "exceptions": {
+        "api_error": {
+            "message": "Erro da API do Google: {error}"
+        },
+        "permission_denied": {
+            "message": "A API Routes n\u00e3o est\u00e1 ativada para esta chave de API. Consulte as instru\u00e7\u00f5es de configura\u00e7\u00e3o para obter informa\u00e7\u00f5es detalhadas."
+        }
+    },
+    "issues": {
+        "routes_api_disabled": {
+            "description": "A sua integra\u00e7\u00e3o do Google Travel Time `{entry_title}` utiliza uma chave de API que n\u00e3o tem a API Routes ativada.\n\nSiga as instru\u00e7\u00f5es para [ativar a API no seu projeto]({enable_api_url}) e certifique-se de que as [restri\u00e7\u00f5es da sua chave de API]({api_key_restrictions_url}) permitem o acesso \u00e0 API Routes.\n\nAp\u00f3s ativar a API, este problema ser\u00e1 resolvido automaticamente.",
+            "title": "A API Routes deve estar ativada"
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "avoid": "Evitar",
+                    "language": "Idioma",
+                    "mode": "Modo de viagem",
+                    "time": "Tempo",
+                    "time_type": "Tipo de tempo",
+                    "traffic_model": "Modelo de tr\u00e2nsito",
+                    "transit_mode": "Modo de tr\u00e2nsito",
+                    "transit_routing_preference": "Prefer\u00eancia de encaminhamento de tr\u00e2nsito",
+                    "units": "Unidades"
+                },
+                "description": "Opcionalmente, pode especificar uma hora de partida ou de chegada sob a forma de uma cadeia hor\u00e1ria de 24 horas, como `08:00:00`"
+            }
+        }
+    },
+    "selector": {
+        "avoid": {
+            "options": {
+                "ferries": "Ferries",
+                "highways": "Auto-estradas",
+                "indoor": "Interior",
+                "none": "N\u00e3o evitar nada",
+                "tolls": "Portagens"
+            }
+        },
+        "mode": {
+            "options": {
+                "bicycling": "Ciclismo",
+                "driving": "Condu\u00e7\u00e3o",
+                "transit": "Tr\u00e2nsito",
+                "walking": "Caminhar"
+            }
+        },
+        "time_type": {
+            "options": {
+                "arrival_time": "Hora de chegada",
+                "departure_time": "Hora de partida"
+            }
+        },
+        "traffic_model": {
+            "options": {
+                "best_guess": "Melhor palpite",
+                "optimistic": "Otimista",
+                "pessimistic": "Pessimista"
+            }
+        },
+        "transit_mode": {
+            "options": {
+                "bus": "Autocarro",
+                "rail": "Carris",
+                "subway": "Metro",
+                "train": "Comboio",
+                "tram": "El\u00e9trico"
+            }
+        },
+        "transit_routing_preference": {
+            "options": {
+                "fewer_transfers": "Menos transfer\u00eancias",
+                "less_walking": "Menos caminhadas"
+            }
+        },
+        "units": {
+            "options": {
+                "imperial": "Sistema imperial",
+                "metric": "Sistema m\u00e9trico"
+            }
+        }
+    },
+    "services": {
+        "get_transit_times": {
+            "description": "Recupera alternativas de percursos e tempos de viagem entre dois locais utilizando transportes p\u00fablicos.",
+            "fields": {
+                "arrival_time": {
+                    "description": "A hora de chegada pretendida.",
+                    "name": "Hora de chegada"
+                },
+                "config_entry_id": {
+                    "description": "A registo de configura\u00e7\u00e3o a utilizar para esta a\u00e7\u00e3o.",
+                    "name": "Entrada de configura\u00e7\u00e3o"
+                },
+                "departure_time": {
+                    "description": "A hora de partida pretendida.",
+                    "name": "Hora de partida"
+                },
+                "destination": {
+                    "description": "O destino da rota.",
+                    "name": "Destino"
+                },
+                "language": {
+                    "description": "O idioma a utilizar na resposta.",
+                    "name": "Idioma"
+                },
+                "origin": {
+                    "description": "A origem da rota.",
+                    "name": "Origem"
+                },
+                "transit_mode": {
+                    "description": "O modo de tr\u00e2nsito preferido.",
+                    "name": "Modo de tr\u00e2nsito"
+                },
+                "transit_routing_preference": {
+                    "description": "A prefer\u00eancia de encaminhamento de tr\u00e2nsito.",
+                    "name": "Prefer\u00eancia de encaminhamento de tr\u00e2nsito"
+                },
+                "units": {
+                    "description": "Qual o sistema de unidades a utilizar.",
+                    "name": "Unidades"
+                }
+            },
+            "name": "Obter tempos de tr\u00e2nsito"
+        },
+        "get_travel_times": {
+            "description": "Obtenha alternativas de rotas e tempos de viagem entre dois locais.",
+            "fields": {
+                "avoid": {
+                    "description": "Carater\u00edsticas a evitar no c\u00e1lculo do itiner\u00e1rio.",
+                    "name": "Evitar"
+                },
+                "config_entry_id": {
+                    "description": "A registo de configura\u00e7\u00e3o a utilizar para esta a\u00e7\u00e3o.",
+                    "name": "Entrada de configura\u00e7\u00e3o"
+                },
+                "departure_time": {
+                    "description": "A hora de partida pretendida.",
+                    "name": "Hora de partida"
+                },
+                "destination": {
+                    "description": "O destino da rota.",
+                    "name": "Destino"
+                },
+                "language": {
+                    "description": "O idioma a utilizar na resposta.",
+                    "name": "Idioma"
+                },
+                "mode": {
+                    "description": "O modo de transporte.",
+                    "name": "Modo de viagem"
+                },
+                "origin": {
+                    "description": "A origem da rota.",
+                    "name": "Origem"
+                },
+                "traffic_model": {
+                    "description": "O modelo de tr\u00e1fego a utilizar no c\u00e1lculo dos percursos de condu\u00e7\u00e3o.",
+                    "name": "Modelo de tr\u00e2nsito"
+                },
+                "units": {
+                    "description": "Qual o sistema de unidades a utilizar.",
+                    "name": "Unidades"
+                }
+            },
+            "name": "Obter Tempos de Viagem"
+        }
+    },
+    "title": "Tempo de viagem no Google Maps"
+}

@@ -1,0 +1,141 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Kontot \u00e4r redan konfigurerat",
+            "missing_configuration": "Komponenten har inte konfigurerats. F\u00f6lj dokumentationen.",
+            "wrong_account": "Fel konto: De angivna uppgifterna st\u00e4mmer inte \u00f6verens med detta Monzo-konto."
+        },
+        "create_entry": {
+            "default": "Autentisering lyckades"
+        },
+        "progress": {
+            "wait_for_approval": "\u00d6ppna Monzo appen och godk\u00e4nn beg\u00e4ran fr\u00e5n Home Assistant. Installationen forts\u00e4tter automatiskt n\u00e4r \u00e5tkomsten har godk\u00e4nts."
+        },
+        "step": {
+            "approval_timeout": {
+                "description": "Godk\u00e4nnande mottogs inte fr\u00e5n Monzo. Godk\u00e4nn beg\u00e4ran i Monzo appen och f\u00f6rs\u00f6k sedan igen.",
+                "title": "Godk\u00e4nnandet har g\u00e5tt ut"
+            },
+            "connection_error": {
+                "description": "Home Assistant kunde inte kontrollera om \u00e5tkomsten var godk\u00e4nd. Kontrollera din internetanslutning och f\u00f6rs\u00f6k igen.",
+                "title": "Anslutningsfel"
+            },
+            "pick_implementation": {
+                "data": {
+                    "implementation": "Autentiseringsuppgifter f\u00f6r applikation"
+                },
+                "data_description": {
+                    "implementation": "Uppgifterna du vill anv\u00e4nda f\u00f6r autentisering."
+                },
+                "title": "V\u00e4lj autentiseringsmetod"
+            },
+            "reauth_confirm": {
+                "description": "Monzo-integrationen m\u00e5ste autentisera ditt konto p\u00e5 nytt",
+                "title": "Autentiseringen har upph\u00f6rt att g\u00e4lla f\u00f6r {name}"
+            }
+        }
+    },
+    "entity": {
+        "event": {
+            "transaction": {
+                "name": "Transaktion"
+            }
+        },
+        "sensor": {
+            "balance": {
+                "name": "Balans"
+            },
+            "pot_balance": {
+                "name": "Balans"
+            },
+            "spend_today": {
+                "name": "Spenderat idag"
+            },
+            "total_balance": {
+                "name": "Totalt saldo"
+            }
+        }
+    },
+    "exceptions": {
+        "account_selected_as_pot": {
+            "message": "{device_name} \u00e4r ett konto, inte en pott. V\u00e4lj en Monzo-pott i f\u00e4ltet Pott."
+        },
+        "authentication_expired": {
+            "message": "Autentiseringen hos Monzo har g\u00e5tt ut. En ny autentisering har p\u00e5b\u00f6rjats."
+        },
+        "different_entries": {
+            "message": "Det valda kontot och potten m\u00e5ste tillh\u00f6ra samma Monzo-anslutning."
+        },
+        "invalid_account": {
+            "message": "Den valda enheten ({device_name}) \u00e4r inte ett konto som h\u00f6r till denna Monzo-anslutning."
+        },
+        "invalid_api_response": {
+            "message": "Monzo API returnerade ett ogiltigt svar."
+        },
+        "invalid_api_response_with_details": {
+            "message": "Monzo API returnerade ett ogiltigt svar. Aktivera fels\u00f6kningsloggning f\u00f6r mer information."
+        },
+        "invalid_device": {
+            "message": "Den valda Monzo-enheten kunde inte hittas."
+        },
+        "invalid_pot": {
+            "message": "Den valda enheten ({device_name}) \u00e4r inte en pott som h\u00f6r till denna Monzo-anslutning."
+        },
+        "invalid_transfer_account": {
+            "message": "{device_name} st\u00f6der inte pott\u00f6verf\u00f6ringar. V\u00e4lj ett annat Monzo-konto."
+        },
+        "pot_account_mismatch": {
+            "message": "{pot_name} tillh\u00f6r {pot_account_name}, inte {account_name}. V\u00e4lj det tillh\u00f6rande Monzo-kontot eller en pott som tillh\u00f6r {account_name}."
+        },
+        "pot_selected_as_account": {
+            "message": "{device_name} \u00e4r en pott, inte ett konto. V\u00e4lj ett Monzo-konto i f\u00e4ltet \u201dKonto\u201d."
+        },
+        "transfer_failed": {
+            "message": "Pengarna kunde inte \u00f6verf\u00f6ras. F\u00f6rs\u00f6k igen senare."
+        },
+        "transfer_rejected": {
+            "message": "Monzo avvisade \u00f6verf\u00f6ringen till {account_name} (kontotyp: {account_type}): {reason}. Om anledningen inte f\u00f6rklarar varf\u00f6r detta konto inte kan anv\u00e4ndas f\u00f6r pott\u00f6verf\u00f6ringar, rapportera ett problem med Monzo-integrationen och ange dessa uppgifter."
+        },
+        "transfer_status_unknown": {
+            "message": "Home Assistant kunde inte bekr\u00e4fta om \u00f6verf\u00f6ringen genomf\u00f6rdes. Kontrollera ditt saldo hos Monzo innan du f\u00f6rs\u00f6ker igen."
+        }
+    },
+    "services": {
+        "deposit_into_pot": {
+            "description": "\u00d6verf\u00f6r pengar fr\u00e5n ett Monzo-konto till en pott.",
+            "fields": {
+                "account": {
+                    "description": "Det konto som pengarna ska \u00f6verf\u00f6ras fr\u00e5n.",
+                    "name": "Fr\u00e5n konto"
+                },
+                "amount": {
+                    "description": "Det belopp som ska \u00f6verf\u00f6ras.",
+                    "name": "Belopp"
+                },
+                "pot": {
+                    "description": "Potten som pengarna ska \u00f6verf\u00f6ras till.",
+                    "name": "Till pott"
+                }
+            },
+            "name": "S\u00e4tt in i potten"
+        },
+        "withdraw_from_pot": {
+            "description": "\u00d6verf\u00f6r pengar fr\u00e5n en Monzo-pott till ett konto.",
+            "fields": {
+                "account": {
+                    "description": "Det konto som pengarna ska \u00f6verf\u00f6ras till.",
+                    "name": "Till konto"
+                },
+                "amount": {
+                    "description": "Det belopp som ska \u00f6verf\u00f6ras.",
+                    "name": "Belopp"
+                },
+                "pot": {
+                    "description": "Den pott som pengarna ska \u00f6verf\u00f6ras fr\u00e5n.",
+                    "name": "Fr\u00e5n pott"
+                }
+            },
+            "name": "Ta ut fr\u00e5n potten"
+        }
+    }
+}

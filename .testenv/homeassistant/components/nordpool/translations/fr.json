@@ -1,0 +1,165 @@
+{
+    "config": {
+        "error": {
+            "cannot_connect": "\u00c9chec de la connexion",
+            "no_areas": "Aucune zone s\u00e9lectionn\u00e9e",
+            "no_data": "API connect\u00e9e, mais la r\u00e9ponse \u00e9tait vide"
+        },
+        "step": {
+            "reconfigure": {
+                "data": {
+                    "areas": "Zones",
+                    "currency": "Devise"
+                },
+                "data_description": {
+                    "areas": "Zones pour lesquelles afficher les prix selon les zones de march\u00e9 Nord Pool.",
+                    "currency": "S\u00e9lectionnez la devise dans laquelle afficher les prix, l'EUR \u00e9tant la devise de base."
+                }
+            },
+            "user": {
+                "data": {
+                    "areas": "Zones",
+                    "currency": "Devise"
+                },
+                "data_description": {
+                    "areas": "Zones pour lesquelles afficher les prix selon les zones de march\u00e9 Nord Pool.",
+                    "currency": "S\u00e9lectionnez la devise dans laquelle afficher les prix, l'EUR \u00e9tant la devise de base."
+                }
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "tomorrow_price_available": {
+                "name": "Prix de demain disponible"
+            }
+        },
+        "sensor": {
+            "block_average": {
+                "name": "Moyenne {block}"
+            },
+            "block_end_time": {
+                "name": "{block} heure de fin"
+            },
+            "block_max": {
+                "name": "{block} prix le plus \u00e9lev\u00e9"
+            },
+            "block_min": {
+                "name": "{block} prix le plus bas"
+            },
+            "block_start_time": {
+                "name": "{block} heure de d\u00e9but"
+            },
+            "currency": {
+                "name": "Devise"
+            },
+            "current_price": {
+                "name": "Prix actuel"
+            },
+            "daily_average": {
+                "name": "Moyenne journali\u00e8re"
+            },
+            "exchange_rate": {
+                "name": "Taux de change"
+            },
+            "highest_price": {
+                "name": "Prix le plus \u00e9lev\u00e9",
+                "state_attributes": {
+                    "end": {
+                        "name": "Heure de fin"
+                    },
+                    "start": {
+                        "name": "Heure de d\u00e9but"
+                    }
+                }
+            },
+            "last_price": {
+                "name": "Prix pr\u00e9c\u00e9dent"
+            },
+            "lowest_price": {
+                "name": "Prix le plus bas",
+                "state_attributes": {
+                    "end": {
+                        "name": "Heure de fin"
+                    },
+                    "start": {
+                        "name": "Heure de d\u00e9but"
+                    }
+                }
+            },
+            "next_price": {
+                "name": "Prix suivant"
+            },
+            "updated_at": {
+                "name": "Derni\u00e8re mise \u00e0 jour"
+            }
+        }
+    },
+    "exceptions": {
+        "authentication_error": {
+            "message": "Une erreur d'authentification s'est produite car vous avez essay\u00e9 de r\u00e9cup\u00e9rer des donn\u00e9es trop anciennes."
+        },
+        "connection_error": {
+            "message": "Une erreur de connexion \u00e0 l'API s'est produite. R\u00e9essayez plus tard."
+        },
+        "could_not_fetch_data": {
+            "message": "Impossible de r\u00e9cup\u00e9rer les donn\u00e9es\u00a0: {error}"
+        },
+        "initial_update_failed": {
+            "message": "La mise \u00e0 jour initiale a \u00e9chou\u00e9 au d\u00e9marrage avec l'erreur {error}"
+        },
+        "no_day_data": {
+            "message": "Les donn\u00e9es du jour actuel sont manquantes"
+        }
+    },
+    "services": {
+        "get_price_indices_for_date": {
+            "description": "R\u00e9cup\u00e8re les indices de prix pour une date sp\u00e9cifique.",
+            "fields": {
+                "areas": {
+                    "description": "Une ou plusieurs zones pour lesquelles obtenir les prix. Si laiss\u00e9 vide, les zones d\u00e9j\u00e0 configur\u00e9es seront utilis\u00e9es.",
+                    "name": "Zones"
+                },
+                "config_entry": {
+                    "description": "L'entr\u00e9e de configuration Nord Pool pour cette action.",
+                    "name": "Entr\u00e9e de configuration"
+                },
+                "currency": {
+                    "description": "Devise dans laquelle obtenir les prix. Si laiss\u00e9 vide, la devise d\u00e9j\u00e0 configur\u00e9e sera utilis\u00e9e.",
+                    "name": "Devise"
+                },
+                "date": {
+                    "description": "Seules les dates comprises entre deux mois dans le pass\u00e9 et un jour dans le futur sont autoris\u00e9es.",
+                    "name": "Date"
+                },
+                "resolution": {
+                    "description": "R\u00e9solution temporelle des prix, peut \u00eatre 15, 30 ou 60 minutes.",
+                    "name": "R\u00e9solution"
+                }
+            },
+            "name": "Obtenir les indices de prix pour une date"
+        },
+        "get_prices_for_date": {
+            "description": "R\u00e9cup\u00e8re les prix pour une date sp\u00e9cifique.",
+            "fields": {
+                "areas": {
+                    "description": "Une ou plusieurs zones pour lesquelles obtenir les prix. Si laiss\u00e9 vide, les zones d\u00e9j\u00e0 configur\u00e9es seront utilis\u00e9es.",
+                    "name": "Zones"
+                },
+                "config_entry": {
+                    "description": "L'entr\u00e9e de configuration Nord Pool pour cette action.",
+                    "name": "Entr\u00e9e de configuration"
+                },
+                "currency": {
+                    "description": "Devise dans laquelle obtenir les prix. Si laiss\u00e9 vide, la devise d\u00e9j\u00e0 configur\u00e9e sera utilis\u00e9e.",
+                    "name": "Devise"
+                },
+                "date": {
+                    "description": "Seules les dates comprises entre deux mois dans le pass\u00e9 et un jour dans le futur sont autoris\u00e9es.",
+                    "name": "Date"
+                }
+            },
+            "name": "Obtenir les prix pour une date"
+        }
+    }
+}

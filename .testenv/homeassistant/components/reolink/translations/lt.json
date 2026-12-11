@@ -1,0 +1,1068 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Prietaisas jau sukonfig\u016bruotas",
+            "unique_id_mismatch": "\u012erenginio MAC adresas nesutampa su ankstesniu MAC adresu"
+        },
+        "error": {
+            "api_error": "\u012evyko API klaida",
+            "cannot_connect": "Nepavyko prisijungti, patikrinkite fotoaparato IP adres\u0105",
+            "invalid_auth": "Neteisingas autentifikavimas",
+            "not_admin": "Vartotojas turi b\u016bti administratorius, naudotojas \u201e {username} \u201c turi autorizacijos lyg\u012f \u201e {userlevel} \u201c.",
+            "password_incompatible": "Slapta\u017eodyje yra nesuderinamas specialusis simbolis arba jis yra per ilgas, daugiausia 31 simbolis ir leid\u017eiami tik \u0161ie simboliai: az, AZ, 0-9 arba {special_chars}",
+            "unknown": "Netik\u0117ta klaida",
+            "update_needed": "Nepavyko prisijungti d\u0117l pasenusios programin\u0117s aparatin\u0117s \u012frangos, atnaujinkite programin\u0119-aparatin\u0119 \u012frang\u0105 \u012f {needed_firmware} versij\u0105 naudodami Reolink atsisiuntimo centr\u0105: {download_center_url}, \u0161iuo metu yra \u012fdiegta {current_firmware} versija.",
+            "webhook_exception": "\u201eHome Assistant\u201c URL negalimas, eikite \u012f Nustatymai > Sistema > Tinklas > \u201eHome Assistant\u201c URL ir pataisykite URL, \u017er. {more_info}"
+        },
+        "flow_title": "{hostname} ({ip_address})",
+        "step": {
+            "privacy": {
+                "description": "Privatumo re\u017eimas \u012fjungtas Reolink \u012frenginyje {host}. Paspaudus PATEIKTI, privatumo re\u017eimas bus i\u0161jungtas, kad b\u016bt\u0173 galima gauti reikiam\u0105 informacij\u0105 i\u0161 Reolink \u012frenginio. Galite nutraukti s\u0105rank\u0105 paspausdami X ir pakartoti s\u0105rank\u0105 tuo metu, kai privatumo re\u017eimas gali b\u016bti i\u0161jungtas. Po \u0161ios konfig\u016bracijos galite v\u0117l \u012fjungti privatumo re\u017eim\u0105 naudodami privatumo re\u017eimo jungiklio objekt\u0105. \u012eprasto paleidimo metu privatumo re\u017eimas nebus i\u0161jungtas. Ta\u010diau atminkite, kad visi objektai bus pa\u017eym\u0117ti kaip nepasiekiami, kol bus aktyvus privatumo re\u017eimas.",
+                "title": "Leidimas i\u0161jungti Reolink privatumo re\u017eim\u0105"
+            },
+            "user": {
+                "data": {
+                    "baichuan_port": "Pagrindinis aptarnavimo prievadas",
+                    "host": "Host",
+                    "password": "Slapta\u017eodis",
+                    "port": "Prievadas",
+                    "use_https": "\u012egalinti HTTPS",
+                    "username": "Naudotojo vardas"
+                },
+                "data_description": {
+                    "baichuan_port": "'Pagrindin\u0117s paslaugos prievadas', skirtas prisijungti prie Reolink \u012frenginio per TCP. Paprastai '9000', nebent rankiniu b\u016bdu pakeista Reolink darbalaukio kliento programa.",
+                    "host": "Reolink prietaiso pagrindinio kompiuterio pavadinimas arba IP adresas. Pavyzd\u017eiui: \u201e192.168.1.25\u201c.",
+                    "password": "Slapta\u017eodis prisijungti prie paties Reolink \u012frenginio. Ne Reolink debesies paskyra.",
+                    "port": "HTTP (-\u0173) prievadas, skirtas prisijungti prie Reolink \u012frenginio API. HTTP paprastai: '80', HTTPS paprastai '443'.",
+                    "use_https": "Naudokite HTTPS (SSL) ry\u0161\u012f su Reolink \u012frenginiu.",
+                    "username": "Vartotojo vardas, skirtas prisijungti prie paties Reolink \u012frenginio. Ne Reolink debesies paskyra."
+                },
+                "description": "Jei kyla problem\u0173, \u017er. [trik\u010di\u0173 \u0161alinimo veiksmus] ({troubleshooting_link}). {error}"
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "animal": {
+                "name": "Gyv\u016bnas",
+                "state": {
+                    "off": "Neaptikta",
+                    "on": "Aptikta"
+                }
+            },
+            "crossline_dog_cat": {
+                "name": "Crossline {zone_name} gyv\u016bnas",
+                "state": {
+                    "off": "Neaptikta",
+                    "on": "Aptikta"
+                }
+            },
+            "crossline_person": {
+                "name": "Crossline {zone_name} asmuo",
+                "state": {
+                    "off": "Neaptikta",
+                    "on": "Aptikta"
+                }
+            },
+            "crossline_vehicle": {
+                "name": "Crossline {zone_name} transporto priemon\u0117",
+                "state": {
+                    "off": "Neaptikta",
+                    "on": "Aptikta"
+                }
+            },
+            "cry": {
+                "name": "K\u016bdikio verksmas",
+                "state": {
+                    "off": "Neaptikta",
+                    "on": "Aptikta"
+                }
+            },
+            "face": {
+                "name": "Veidas",
+                "state": {
+                    "off": "Neaptikta",
+                    "on": "Aptikta"
+                }
+            },
+            "forgotten_item": {
+                "name": "Elementas pamir\u0161tas {zone_name}",
+                "state": {
+                    "off": "Neaptikta",
+                    "on": "Aptikta"
+                }
+            },
+            "intrusion_dog_cat": {
+                "name": "\u012esibrov\u0119s gyv\u016bnas {zone_name}",
+                "state": {
+                    "off": "Neaptikta",
+                    "on": "Aptikta"
+                }
+            },
+            "intrusion_person": {
+                "name": "\u012esibrov\u0119s {zone_name} asmuo",
+                "state": {
+                    "off": "Neaptikta",
+                    "on": "Aptikta"
+                }
+            },
+            "intrusion_vehicle": {
+                "name": "\u012esilau\u017eimas {zone_name} transporto priemon\u0117",
+                "state": {
+                    "off": "Neaptikta",
+                    "on": "Aptikta"
+                }
+            },
+            "io_input": {
+                "name": "IO \u012fvestis {index}",
+                "state": {
+                    "off": "Atjungtas",
+                    "on": "Prijungtas"
+                }
+            },
+            "linger_dog_cat": {
+                "name": "Linger {zone_name} gyv\u016bnas",
+                "state": {
+                    "off": "Neaptikta",
+                    "on": "Aptikta"
+                }
+            },
+            "linger_person": {
+                "name": "Linger {zone_name} asmuo",
+                "state": {
+                    "off": "Neaptikta",
+                    "on": "Aptikta"
+                }
+            },
+            "linger_vehicle": {
+                "name": "Linger {zone_name} transporto priemon\u0117",
+                "state": {
+                    "off": "Neaptikta",
+                    "on": "Aptikta"
+                }
+            },
+            "non-motor_vehicle": {
+                "name": "Dviratis",
+                "state": {
+                    "off": "Neaptikta",
+                    "on": "Aptikta"
+                }
+            },
+            "package": {
+                "name": "Paketas",
+                "state": {
+                    "off": "Neaptikta",
+                    "on": "Aptikta"
+                }
+            },
+            "person": {
+                "name": "Asmuo",
+                "state": {
+                    "off": "Neaptikta",
+                    "on": "Aptikta"
+                }
+            },
+            "pet": {
+                "name": "Augintinis",
+                "state": {
+                    "off": "Neaptikta",
+                    "on": "Aptikta"
+                }
+            },
+            "sleep": {
+                "name": "Miego b\u016bsena",
+                "state": {
+                    "off": "Pabud\u0119s",
+                    "on": "Miega"
+                }
+            },
+            "taken_item": {
+                "name": "Prek\u0117 paimta {zone_name}",
+                "state": {
+                    "off": "Neaptikta",
+                    "on": "Aptikta"
+                }
+            },
+            "vehicle": {
+                "name": "Transporto priemon\u0117",
+                "state": {
+                    "off": "Neaptikta",
+                    "on": "Aptikta"
+                }
+            },
+            "visitor": {
+                "name": "Lankytojas"
+            }
+        },
+        "button": {
+            "guard_go_to": {
+                "name": "Apsauga eik \u012f"
+            },
+            "guard_set": {
+                "name": "Apsauga nustato dabartin\u0119 pad\u0117t\u012f"
+            },
+            "pre_siren": {
+                "name": "I\u0161ankstin\u0117 sirena"
+            },
+            "ptz_auto": {
+                "name": "PTZ nuolatinis sukimasis"
+            },
+            "ptz_calibrate": {
+                "name": "PTZ kalibravimas"
+            },
+            "ptz_down": {
+                "name": "PTZ \u017eemyn"
+            },
+            "ptz_left": {
+                "name": "PTZ \u012f kair\u0119"
+            },
+            "ptz_left_down": {
+                "name": "PTZ kair\u0117je apa\u010dioje"
+            },
+            "ptz_left_up": {
+                "name": "PTZ paliktas auk\u0161tyn"
+            },
+            "ptz_right": {
+                "name": "PTZ \u012f de\u0161in\u0119"
+            },
+            "ptz_right_down": {
+                "name": "PTZ tiesiai \u017eemyn"
+            },
+            "ptz_right_up": {
+                "name": "PTZ tiesiai \u012f vir\u0161\u0173"
+            },
+            "ptz_stop": {
+                "name": "PTZ sustabdymas"
+            },
+            "ptz_up": {
+                "name": "PTZ auk\u0161tyn"
+            },
+            "ptz_zoom_in": {
+                "name": "PTZ priartinimas"
+            },
+            "ptz_zoom_out": {
+                "name": "PTZ tolinimas"
+            },
+            "sync_time": {
+                "name": "Sinchronizuoti laik\u0105"
+            }
+        },
+        "camera": {
+            "ext": {
+                "name": "Subalansuotas"
+            },
+            "ext_lens_0": {
+                "name": "Subalansuotas objektyvas 0"
+            },
+            "ext_lens_1": {
+                "name": "Subalansuotas objektyvas 1"
+            },
+            "main": {
+                "name": "I\u0161valyti"
+            },
+            "main_lens_0": {
+                "name": "Skaidrus objektyvas 0"
+            },
+            "main_lens_1": {
+                "name": "Skaidrus objektyvas 1"
+            },
+            "snapshots_main": {
+                "name": "Momentin\u0117s nuotraukos ai\u0161kios"
+            },
+            "snapshots_main_lens_0": {
+                "name": "Momentini\u0173 nuotrauk\u0173 skaidrus objektyvas 0"
+            },
+            "snapshots_main_lens_1": {
+                "name": "Momentini\u0173 nuotrauk\u0173 skaidrus objektyvas 1"
+            },
+            "snapshots_sub": {
+                "name": "Momentin\u0117s nuotraukos skland\u017eiai"
+            },
+            "snapshots_sub_lens_0": {
+                "name": "Momentini\u0173 kadr\u0173 sklandus objektyvas 0"
+            },
+            "snapshots_sub_lens_1": {
+                "name": "Sklandus momentin\u0117s nuotraukos objektyvas 1"
+            },
+            "sub": {
+                "name": "Sklandus"
+            },
+            "sub_lens_0": {
+                "name": "Sklandus objektyvas 0"
+            },
+            "sub_lens_1": {
+                "name": "Sklandus objektyvas 1"
+            },
+            "telephoto_main": {
+                "name": "Ai\u0161kus teleobjektyvas"
+            },
+            "telephoto_snapshots_main": {
+                "name": "Ai\u0161kios teleobjektyvo nuotraukos"
+            },
+            "telephoto_snapshots_sub": {
+                "name": "Skland\u017eiai fotografuoja teleobjektyvu"
+            },
+            "telephoto_sub": {
+                "name": "Sklandus teleobjektyvas"
+            }
+        },
+        "light": {
+            "floodlight": {
+                "name": "Pro\u017eektorius"
+            },
+            "status_led": {
+                "name": "B\u016bsenos LED"
+            }
+        },
+        "number": {
+            "ai_animal_delay": {
+                "name": "AI gyv\u016bn\u0173 delsimas"
+            },
+            "ai_animal_sensitivity": {
+                "name": "AI gyv\u016bn\u0173 jautrumas"
+            },
+            "ai_face_delay": {
+                "name": "AI veido v\u0117lavimas"
+            },
+            "ai_face_sensitivity": {
+                "name": "AI veido jautrumas"
+            },
+            "ai_non_motor_vehicle_delay": {
+                "name": "AI dvira\u010dio v\u0117lavimas"
+            },
+            "ai_non_motor_vehicle_sensitivity": {
+                "name": "AI dvira\u010dio jautrumas"
+            },
+            "ai_package_delay": {
+                "name": "AI paketo v\u0117lavimas"
+            },
+            "ai_package_sensitivity": {
+                "name": "AI paketo jautrumas"
+            },
+            "ai_person_delay": {
+                "name": "AI asmens delsimas"
+            },
+            "ai_person_sensitivity": {
+                "name": "AI asmens jautrumas"
+            },
+            "ai_pet_delay": {
+                "name": "AI augintinio delsimas"
+            },
+            "ai_pet_sensitivity": {
+                "name": "AI augintinio jautrumas"
+            },
+            "ai_vehicle_delay": {
+                "name": "AI transporto priemon\u0117s v\u0117lavimas"
+            },
+            "ai_vehicle_sensitivity": {
+                "name": "AI transporto priemon\u0117s jautrumas"
+            },
+            "alarm_volume": {
+                "name": "Signalizacijos garsumas"
+            },
+            "audio_noise_reduction": {
+                "name": "Garso triuk\u0161mo ma\u017einimas"
+            },
+            "auto_quick_reply_time": {
+                "name": "Automatinio greito atsakymo laikas"
+            },
+            "auto_track_disappear_time": {
+                "name": "Automatinio sekimo dingimo laikas"
+            },
+            "auto_track_limit_left": {
+                "name": "Automatinis takeli\u0173 limitas kair\u0117je"
+            },
+            "auto_track_limit_right": {
+                "name": "Automatinio sekimo limito teis\u0117"
+            },
+            "auto_track_stop_time": {
+                "name": "Automatinio sekimo sustabdymo laikas"
+            },
+            "crossline_sensitivity": {
+                "name": "AI skersin\u0117s linijos {zone_name} jautrumas"
+            },
+            "cry_sensitivity": {
+                "name": "K\u016bdikio verksmo jautrumas"
+            },
+            "day_night_switch_threshold": {
+                "name": "Dienos nakties perjungimo slenkstis"
+            },
+            "floodlight_brightness": {
+                "name": "Pro\u017eektorius \u012fjungia \u0161viesum\u0105"
+            },
+            "floodlight_event_brightness": {
+                "name": "Floodlight \u012fvykio ry\u0161kumas"
+            },
+            "floodlight_event_flash_time": {
+                "name": "Floodlight \u012fvykio mirks\u0117jimo laikas"
+            },
+            "floodlight_event_on_time": {
+                "name": "Floodlight \u012fvykis laiku"
+            },
+            "focus": {
+                "name": "Fokusas"
+            },
+            "forgotten_item_delay": {
+                "name": "AI elementas pamir\u0161tas {zone_name} delsa"
+            },
+            "forgotten_item_sensitivity": {
+                "name": "AI elementas pamir\u0161o {zone_name} jautrum\u0105"
+            },
+            "guard_return_time": {
+                "name": "Sargybinio gr\u012f\u017eimo laikas"
+            },
+            "image_brightness": {
+                "name": "Vaizdo ry\u0161kumas"
+            },
+            "image_contrast": {
+                "name": "Vaizdo kontrastas"
+            },
+            "image_hue": {
+                "name": "Vaizdo atspalvis"
+            },
+            "image_saturation": {
+                "name": "Vaizdo sodrumas"
+            },
+            "image_sharpness": {
+                "name": "Vaizdo ry\u0161kumas"
+            },
+            "intrusion_delay": {
+                "name": "AI \u012fsibrovimo {zone_name} delsa"
+            },
+            "intrusion_sensitivity": {
+                "name": "AI \u012fsibrovimo {zone_name} jautrumas"
+            },
+            "ir_brightness": {
+                "name": "Infraraudon\u0173j\u0173 spinduli\u0173 ry\u0161kumas"
+            },
+            "linger_delay": {
+                "name": "AI u\u017esit\u0119sia {zone_name}"
+            },
+            "linger_sensitivity": {
+                "name": "AI i\u0161lieka {zone_name} jautrumas"
+            },
+            "message_volume": {
+                "name": "Prane\u0161imo garsumas"
+            },
+            "motion_sensitivity": {
+                "name": "Judesio jautrumas"
+            },
+            "pir_interval": {
+                "name": "PIR intervalas"
+            },
+            "pir_sensitivity": {
+                "name": "PIR jautrumas"
+            },
+            "pre_record_battery_stop": {
+                "name": "I\u0161ankstinio \u012fra\u0161ymo sustabdymo akumuliatoriaus lygis"
+            },
+            "pre_record_time": {
+                "name": "I\u0161ankstinio \u012fra\u0161ymo laikas"
+            },
+            "silent_time": {
+                "name": "Tylos laikas"
+            },
+            "taken_item_delay": {
+                "name": "AI elementas paimtas {zone_name} delsa"
+            },
+            "taken_item_sensitivity": {
+                "name": "AI elemento jautrumas {zone_name}"
+            },
+            "volume": {
+                "name": "Garsumas"
+            },
+            "volume_doorbell": {
+                "name": "Dur\u0173 skambu\u010dio garsumas"
+            },
+            "volume_speak": {
+                "name": "Kalb\u0117jimo garsumas"
+            },
+            "zoom": {
+                "name": "Padidinti"
+            }
+        },
+        "select": {
+            "anti_flicker": {
+                "name": "Apsauga nuo mirg\u0117jimo",
+                "state": {
+                    "f50": "50 Hz",
+                    "f60": "60 Hz",
+                    "off": "I\u0161jungta",
+                    "other": "Kita"
+                }
+            },
+            "auto_quick_reply_message": {
+                "name": "Automatinis greito atsakymo prane\u0161imas",
+                "state": {
+                    "off": "I\u0161jungta"
+                }
+            },
+            "auto_track_method": {
+                "name": "Automatinis sekimo metodas",
+                "state": {
+                    "digital": "Skaitmeninis",
+                    "digitalfirst": "Pirmiausia skaitmeninis",
+                    "pantiltfirst": "Pirmiausia pastumkite / pakreipkite"
+                }
+            },
+            "binning_mode": {
+                "name": "Sujungimo re\u017eimas",
+                "state": {
+                    "auto": "Automatinis",
+                    "off": "I\u0161jungta",
+                    "on": "\u012ejungta"
+                }
+            },
+            "day_night_mode": {
+                "name": "Dienos nakties re\u017eimas",
+                "state": {
+                    "auto": "Automatinis",
+                    "blackwhite": "Juoda & balta",
+                    "color": "Spalva"
+                }
+            },
+            "doorbell_led": {
+                "name": "Dur\u0173 skambutis LED",
+                "state": {
+                    "always": "Visada \u012fjungta",
+                    "alwayson": "Visada \u012fjungtas",
+                    "alwaysonatnight": "Automatinis ir visada \u012fjungtas nakt\u012f",
+                    "auto": "Automatinis",
+                    "stayoff": "Nesiki\u0161k"
+                }
+            },
+            "exposure": {
+                "name": "Vaizdo ekspozicijos re\u017eimas",
+                "state": {
+                    "antismearing": "Apsauga nuo tepimo",
+                    "auto": "Automatinis",
+                    "lownoise": "Ma\u017eas triuk\u0161mo lygis",
+                    "manual": "Rankinis"
+                }
+            },
+            "floodlight_event_mode": {
+                "name": "Floodlight \u012fvyki\u0173 re\u017eimas",
+                "state": {
+                    "flash": "Blykst\u0117",
+                    "off": "I\u0161jungta",
+                    "on": "\u012ejungta"
+                }
+            },
+            "floodlight_mode": {
+                "name": "Pro\u017eektoriaus re\u017eimas",
+                "state": {
+                    "adaptive": "Prisitaikantis",
+                    "auto": "Automatinis",
+                    "auto_pir": "Automatinis PIR",
+                    "autoadaptive": "Automati\u0161kai prisitaikantis",
+                    "off": "I\u0161jungta",
+                    "onatnight": "\u012ejungta nakt\u012f",
+                    "schedule": "Tvarkara\u0161tis",
+                    "scheduleplus": "Tvarkara\u0161tis plius"
+                }
+            },
+            "hdr": {
+                "name": "HDR",
+                "state": {
+                    "auto": "Automatinis",
+                    "off": "I\u0161jungta",
+                    "on": "\u012ejungta"
+                }
+            },
+            "hub_alarm_ringtone": {
+                "name": "Hub \u017eadintuvo skamb\u0117jimo tonas",
+                "state": {
+                    "alarm": "Signalizacija",
+                    "attraction": "Atrakcija",
+                    "citybird": "Miesto pauk\u0161tis",
+                    "goodday": "Gera diena",
+                    "hophop": "Hop hop",
+                    "loop": "Kilpa",
+                    "moonlight": "M\u0117nulio \u0161viesa",
+                    "operetta": "Operet\u0117",
+                    "originaltune": "Originali melodija",
+                    "pianokey": "Fortepijono klavi\u0161as",
+                    "waybackhome": "Kelias atgal namo"
+                }
+            },
+            "hub_visitor_ringtone": {
+                "name": "Hub lankytojo skamb\u0117jimo tonas",
+                "state": {
+                    "alarm": "Signalizacija",
+                    "attraction": "Atrakcija",
+                    "citybird": "Miesto pauk\u0161tis",
+                    "goodday": "Gera diena",
+                    "hophop": "Hop hop",
+                    "loop": "Kilpa",
+                    "moonlight": "M\u0117nulio \u0161viesa",
+                    "operetta": "Operet\u0117",
+                    "originaltune": "Originali melodija",
+                    "pianokey": "Fortepijono klavi\u0161as",
+                    "waybackhome": "Kelias atgal namo"
+                }
+            },
+            "main_bit_rate": {
+                "name": "I\u0161valyti bit\u0173 spart\u0105"
+            },
+            "main_encoding": {
+                "name": "Ai\u0161kus kodavimas"
+            },
+            "main_frame_rate": {
+                "name": "Ai\u0161kus kadr\u0173 da\u017enis"
+            },
+            "motion_tone": {
+                "name": "Judesio skamb\u0117jimo tonas",
+                "state": {
+                    "attraction": "Atrakcija",
+                    "citybird": "Miesto pauk\u0161tis",
+                    "goodday": "Gera diena",
+                    "hophop": "Hop hop",
+                    "loop": "Kilpa",
+                    "moonlight": "M\u0117nulio \u0161viesa",
+                    "off": "I\u0161jungta",
+                    "operetta": "Operet\u0117",
+                    "originaltune": "Originali melodija",
+                    "pianokey": "Fortepijono klavi\u0161as",
+                    "waybackhome": "Kelias atgal namo"
+                }
+            },
+            "package_tone": {
+                "name": "Paketo skamb\u0117jimo tonas",
+                "state": {
+                    "attraction": "Atrakcija",
+                    "citybird": "Miesto pauk\u0161tis",
+                    "goodday": "Gera diena",
+                    "hophop": "Hop hop",
+                    "loop": "Kilpa",
+                    "moonlight": "M\u0117nulio \u0161viesa",
+                    "off": "I\u0161jungta",
+                    "operetta": "Operet\u0117",
+                    "originaltune": "Originali melodija",
+                    "pianokey": "Fortepijono klavi\u0161as",
+                    "waybackhome": "Kelias atgal namo"
+                }
+            },
+            "packing_time": {
+                "name": "Pakavimo laiko \u012fra\u0161ymas"
+            },
+            "people_tone": {
+                "name": "Asmens skamb\u0117jimo tonas",
+                "state": {
+                    "attraction": "Atrakcija",
+                    "citybird": "Miesto pauk\u0161tis",
+                    "goodday": "Gera diena",
+                    "hophop": "Hop hop",
+                    "loop": "Kilpa",
+                    "moonlight": "M\u0117nulio \u0161viesa",
+                    "off": "I\u0161jungta",
+                    "operetta": "Operet\u0117",
+                    "originaltune": "Originali melodija",
+                    "pianokey": "Fortepijono klavi\u0161as",
+                    "waybackhome": "Kelias atgal namo"
+                }
+            },
+            "pet_tone": {
+                "name": "Augintinio skamb\u0117jimo tonas",
+                "state": {
+                    "attraction": "Atrakcija",
+                    "citybird": "Miesto pauk\u0161tis",
+                    "goodday": "Gera diena",
+                    "hophop": "Hop hop",
+                    "loop": "Kilpa",
+                    "moonlight": "M\u0117nulio \u0161viesa",
+                    "off": "I\u0161jungta",
+                    "operetta": "Operet\u0117",
+                    "originaltune": "Originali melodija",
+                    "pianokey": "Fortepijono klavi\u0161as",
+                    "waybackhome": "Kelias atgal namo"
+                }
+            },
+            "play_quick_reply_message": {
+                "name": "Leisti greito atsakymo prane\u0161im\u0105"
+            },
+            "post_rec_time": {
+                "name": "Laikas po \u012fra\u0161ymo"
+            },
+            "pre_record_fps": {
+                "name": "I\u0161ankstinio \u012fra\u0161ymo kadr\u0173 da\u017enis"
+            },
+            "ptz_preset": {
+                "name": "PTZ i\u0161ankstinis nustatymas"
+            },
+            "scene_mode": {
+                "name": "Scenos re\u017eimas",
+                "state": {
+                    "away": "I\u0161vyk\u0119s",
+                    "disarm": "I\u0161jungtas",
+                    "home": "Namai",
+                    "off": "I\u0161jungta"
+                }
+            },
+            "sub_bit_rate": {
+                "name": "Sklandus bit\u0173 greitis"
+            },
+            "sub_encoding": {
+                "name": "Sklandus kodavimas"
+            },
+            "sub_frame_rate": {
+                "name": "Sklandus kadr\u0173 da\u017enis"
+            },
+            "vehicle_tone": {
+                "name": "Transporto priemon\u0117s skamb\u0117jimo tonas",
+                "state": {
+                    "attraction": "Atrakcija",
+                    "citybird": "Miesto pauk\u0161tis",
+                    "goodday": "Gera diena",
+                    "hophop": "Hop hop",
+                    "loop": "Kilpa",
+                    "moonlight": "M\u0117nulio \u0161viesa",
+                    "off": "I\u0161jungta",
+                    "operetta": "Operet\u0117",
+                    "originaltune": "Originali melodija",
+                    "pianokey": "Fortepijono klavi\u0161as",
+                    "waybackhome": "Kelias atgal namo"
+                }
+            },
+            "visitor_tone": {
+                "name": "Lankytojo skamb\u0117jimo tonas",
+                "state": {
+                    "attraction": "Atrakcija",
+                    "citybird": "Miesto pauk\u0161tis",
+                    "goodday": "Gera diena",
+                    "hophop": "Hop hop",
+                    "loop": "Kilpa",
+                    "moonlight": "M\u0117nulio \u0161viesa",
+                    "off": "I\u0161jungta",
+                    "operetta": "Operet\u0117",
+                    "originaltune": "Originali melodija",
+                    "pianokey": "Fortepijono klavi\u0161as",
+                    "waybackhome": "Kelias atgal namo"
+                }
+            },
+            "work_mode_battery": {
+                "name": "Darbo re\u017eimo baterija",
+                "state": {
+                    "always_on_custom": "Visada pagal u\u017esakym\u0105",
+                    "continuous_recording": "Visada \u012fjungtas nepertraukiamas \u012fra\u0161ymas",
+                    "custom": "Pasirinktinis",
+                    "detection_priority": "Aptikimo prioritetas",
+                    "extended_recording": "I\u0161pl\u0117stinis \u012fra\u0161ymas su dirbtiniu intelektu",
+                    "optimal_surveillance": "Optimalus steb\u0117jimas",
+                    "power_saving": "Energijos taupymas",
+                    "pre_recording": "Visada \u012fjungtas i\u0161ankstinis \u012fra\u0161ymas",
+                    "smart": "I\u0161manioji energija"
+                }
+            },
+            "work_mode_powered": {
+                "name": "Darbo re\u017eimas maitinamas",
+                "state": {
+                    "alarm_based": "Signalizacijos \u012fra\u0161ymas",
+                    "continuous": "Nuolatinis \u012fra\u0161ymas",
+                    "custom": "Pasirinktinis"
+                }
+            }
+        },
+        "sensor": {
+            "animal_type": {
+                "name": "Gyv\u016bno tipas",
+                "state": {
+                    "bear": "Lokys",
+                    "cat": "Kat\u0117",
+                    "cow": "Karv\u0117",
+                    "dog": "\u0160uo",
+                    "fox": "Lap\u0117",
+                    "squirrel": "Vover\u0117"
+                }
+            },
+            "battery_state": {
+                "name": "Baterijos b\u016bsena",
+                "state": {
+                    "chargecomplete": "\u012ekrovimas baigtas",
+                    "charging": "\u012ekrovimas",
+                    "discharging": "I\u0161sikrovimas"
+                }
+            },
+            "battery_temperature": {
+                "name": "Baterijos temperat\u016bra"
+            },
+            "cpu_usage": {
+                "name": "CPU naudojimas"
+            },
+            "day_night_state": {
+                "name": "Dienos nakties b\u016bsena",
+                "state": {
+                    "day": "Spalva",
+                    "led_day": "Spalva su pro\u017eektoriumi",
+                    "night": "Juoda & balta"
+                }
+            },
+            "hdd_storage": {
+                "name": "HDD {hdd_index} saugykla"
+            },
+            "person_type": {
+                "name": "Asmens tipas",
+                "state": {
+                    "child": "Vaikas",
+                    "man": "Vyras",
+                    "woman": "Moteris"
+                }
+            },
+            "ptz_pan_position": {
+                "name": "PTZ poslinkio pad\u0117tis"
+            },
+            "ptz_tilt_position": {
+                "name": "PTZ pakreipimo pad\u0117tis"
+            },
+            "sd_storage": {
+                "name": "SD {hdd_index} saugykla"
+            },
+            "vehicle_type": {
+                "name": "Transporto priemon\u0117s tipas",
+                "state": {
+                    "bus": "Autobusas",
+                    "motorcycle": "Motociklas",
+                    "pickup_truck": "Pikapas",
+                    "sedan": "Sedanas",
+                    "suv": "Visureigis",
+                    "truck": "Sunkve\u017eimis",
+                    "van": "Mikroautobusas"
+                }
+            },
+            "wifi_signal": {
+                "name": "Wi-Fi signalas"
+            }
+        },
+        "siren": {
+            "siren": {
+                "name": "Sirena"
+            }
+        },
+        "switch": {
+            "auto_focus": {
+                "name": "Automatinis fokusavimas"
+            },
+            "auto_tracking": {
+                "name": "Automatinis sekimas"
+            },
+            "doorbell_button_sound": {
+                "name": "Dur\u0173 skambu\u010dio mygtuko garsas"
+            },
+            "email": {
+                "name": "El. pa\u0161tas apie rengin\u012f"
+            },
+            "ftp_upload": {
+                "name": "FTP \u012fk\u0117limas"
+            },
+            "guard_return": {
+                "name": "Apsaugos gr\u0105\u017einimas"
+            },
+            "hardwired_chime_enabled": {
+                "name": "\u012ejungtas laidinis skambutis"
+            },
+            "hdr": {
+                "name": "HDR"
+            },
+            "hub_ringtone_on_event": {
+                "name": "\u012evykio centro skamb\u0117jimo tonas"
+            },
+            "ir_lights": {
+                "name": "Infraraudon\u0173j\u0173 spinduli\u0173 lemput\u0117s naktiniu re\u017eimu"
+            },
+            "led": {
+                "name": "LED"
+            },
+            "manual_record": {
+                "name": "Rankinis \u012fra\u0161as"
+            },
+            "pir_enabled": {
+                "name": "PIR \u012fjungtas"
+            },
+            "pir_reduce_alarm": {
+                "name": "PIR suma\u017eina klaiding\u0105 aliarm\u0105"
+            },
+            "pre_record": {
+                "name": "I\u0161ankstinis \u012fra\u0161ymas"
+            },
+            "pre_siren_on_event": {
+                "name": "\u012esp\u0117jimas prie\u0161 sirenos signal\u0105 \u012fvykio atveju"
+            },
+            "privacy_mask": {
+                "name": "Privatumo kauk\u0117"
+            },
+            "privacy_mask_lens": {
+                "name": "Privatumo kauk\u0117s l\u0119\u0161is {channel}"
+            },
+            "privacy_mode": {
+                "name": "Privatumo re\u017eimas"
+            },
+            "ptz_patrol": {
+                "name": "PTZ valdymas"
+            },
+            "push_notifications": {
+                "name": "Push prane\u0161imai"
+            },
+            "record": {
+                "name": "\u012era\u0161as"
+            },
+            "record_audio": {
+                "name": "\u012era\u0161yti gars\u0105"
+            },
+            "rule": {
+                "name": "Prie\u017ei\u016bros taisykl\u0117 {name}"
+            },
+            "siren_on_event": {
+                "name": "Sirena renginyje"
+            },
+            "tamper_enabled": {
+                "name": "Tamperio signalizacija"
+            }
+        },
+        "time": {
+            "floodlight_schedule_end": {
+                "name": "Floodlight tvarkara\u0161\u010dio pabaiga"
+            },
+            "floodlight_schedule_start": {
+                "name": "Floodlight tvarkara\u0161\u010dio prad\u017eia"
+            }
+        }
+    },
+    "exceptions": {
+        "api_error": {
+            "message": "\u012erenginys atsak\u0117 su klaida: {err}"
+        },
+        "config_entry_not_ready": {
+            "message": "Klaida bandant nustatyti {host} : {err}"
+        },
+        "connection_error": {
+            "message": "Nepavyko prisijungti prie \u012frenginio: {err}"
+        },
+        "firmware_install_error": {
+            "message": "Bandant atnaujinti \u201eReolink\u201c programin\u0119-aparatin\u0119 \u012frang\u0105 \u012fvyko klaida: {err}"
+        },
+        "firmware_rate_limit": {
+            "message": "Reolink programin\u0117s aparatin\u0117s \u012frangos naujinimo serveris pasiek\u0117 valandinio tarifo rib\u0105: atnaujinti galima dar kart\u0105 po 1 valandos"
+        },
+        "invalid_content_type": {
+            "message": "Gautas kitokio tipo turinys, nei tik\u0117tasi: {err}"
+        },
+        "invalid_credentials": {
+            "message": "Netinkami kredencialai: {err}"
+        },
+        "invalid_parameter": {
+            "message": "Neteisingas \u012fvesties parametras: {err}"
+        },
+        "login_error": {
+            "message": "Klaida bandant prisijungti: {err}"
+        },
+        "no_data": {
+            "message": "\u012erenginys nepateik\u0117 joki\u0173 duomen\u0173: {err}"
+        },
+        "not_supported": {
+            "message": "Funkcija nepalaikoma \u0161iame \u012frenginyje: {err}"
+        },
+        "service_not_chime": {
+            "message": "Reolink play_chime klaida: {device_name} n\u0117ra \u201eChime\u201c"
+        },
+        "subscription_error": {
+            "message": "Klaida ONVIF prenumeratos metu: {err}"
+        },
+        "timeout": {
+            "message": "Laukiant atsakymo laikas baig\u0117si: {err}"
+        },
+        "uid_mismatch": {
+            "message": "UID {uid} Reolink kameros \"{name}\" neatitiko i\u0161saugoto konfig\u016bracijos UID {conf_uid}, patikrinkite ry\u0161io informacij\u0105"
+        },
+        "unexpected": {
+            "message": "Netik\u0117ta Reolink klaida: {err}"
+        },
+        "unexpected_data": {
+            "message": "\u012erenginys gr\u0105\u017eino netik\u0117tus duomenis: {err}"
+        },
+        "update_already_running": {
+            "message": "Reolink programin\u0117s aparatin\u0117s \u012frangos naujinimas jau veikia. Palaukite, kol jis bus baigtas, prie\u0161 prad\u0117dami kit\u0105"
+        },
+        "webhook_no_url": {
+            "message": "Klaida registruojant URL \u017einiatinklio kabliui {event_id}: Home Assistant\u201c URL negalimas"
+        }
+    },
+    "issues": {
+        "enable_port": {
+            "description": "Nepavyko automati\u0161kai \u012fjungti {ports} prievado (-\u0173) {name} . Naudokite [Reolink client] ({info_link}), kad rankiniu b\u016bdu nustatytum\u0117te j\u012f \u012f \u012eJUNGTA",
+            "title": "Reolink prievadas ne\u012fjungtas"
+        },
+        "firmware_update": {
+            "description": "\u201e {name} \u201c su modeliu \u201e {model} \u201c ir aparatin\u0117s \u012frangos versija \u201e {hw_version} \u201c veikia sena programin\u0117s aparatin\u0117s \u012frangos versija \u201e {current_firmware} \u201c, o norint tinkamai integruoti Reolink, reikalinga bent programin\u0117s aparatin\u0117s \u012frangos versija \u201e {required_firmware} \u201c. Programin\u0119 aparatin\u0119 \u012frang\u0105 galima atnaujinti paspaudus \u201e\u012fdiegti\u201c daugiau informacijos dialogo lange \u201e {name} \u201c naujinimo objekto Home Assistant\u201cprogramoje. Arba naujausi\u0105 programin\u0119-aparatin\u0119 \u012frang\u0105 galima atsisi\u0173sti i\u0161 [Reolink atsisiuntimo centro] ( {download_link} ).",
+            "title": "Reikalingas \u201eReolink\u201c programin\u0117s-technin\u0117s \u012frangos atnaujinimas"
+        },
+        "https_webhook": {
+            "description": "Reolink produktai negali perduoti judesio \u012fvyki\u0173 \u012f HTTPS adres\u0105 (SSL), tod\u0117l sukonfig\u016bruokite (vietin\u012f) HTTP adres\u0105 skiltyje Home Assistant URL [tinklo nustatymuose]({network_link}). Dabartinis (vietinis) adresas yra: `{base_url}`, galiojantis adresas gal\u0117t\u0173 b\u016bti, pavyzd\u017eiui, `{example_url}kur{example_ip}` yra Home Assistant \u012frenginio IP adresas",
+            "title": "\u201eReolink Webhook\u201c URL naudoja HTTPS (SSL)"
+        },
+        "password_too_long": {
+            "description": "\u201e {name} \u201c slapta\u017eodis yra ilgesnis nei 31 simbolis, jis nebesuderinamas su Reolink API. Pakeiskite slapta\u017eod\u012f naudodami Reolink program\u0105 / klient\u0105 \u012f slapta\u017eod\u012f, kuris yra trumpesnis nei 32 simboliai. Pakeit\u0119 slapta\u017eod\u012f, \u012fveskite nauj\u0105 slapta\u017eod\u012f Reolink pakartotinio autentifikavimo eigoje, kad toliau naudotum\u0117te \u0161\u012f integravim\u0105. Naujausioje Reolink programos / kliento versijoje taip pat nustatytas 31 simbolio slapta\u017eod\u017eio apribojimas.",
+            "title": "Per ilgas Reolink slapta\u017eodis"
+        },
+        "ssl": {
+            "description": "Visuotinis SSL sertifikatas, sukonfig\u016bruotas [configuration.yaml faile, esan\u010diame http]({ssl_link}), o vietinis HTTP adresas `{base_url}`yra sukonfig\u016bruotas skiltyje Home Assistant URL\u201c [tinklo nustatymuose]({network_link}). Tod\u0117l Reolink \u012frenginys negali pasiekti Home Assistant, kad perduot\u0173 savo judesio / dirbtinio intelekto \u012fvykius. \u012esitikinkite, kad vietinis HTTP adresas n\u0117ra padengtas SSL sertifikatu, pavyzd\u017eiui, naudodami [NGINX program\u0117l\u0119, skirt\u0105 Home Assistant]({nginx_link}) vietoj visuotinai taikomo SSL sertifikato.",
+            "title": "Reolink nesuderinamas su visuotiniu SSL sertifikatu"
+        },
+        "webhook_url": {
+            "description": "Negauta pradin\u0117 ONVIF b\u016bsena i\u0161 {name}Labiausiai tik\u0117tina, kad Reolink kamera negali pasiekti dabartinio (vietinio) Home Assistant URL.{base_url}`, sukonfig\u016bruokite (vietin\u012f) HTTP adres\u0105 skiltyje Home Assistant URL [tinklo nustatymuose]({network_link}), kuris nurodo \u012f Home Assistant. Pavyzd\u017eiui, ' {example_url} ' kur {example_ip}`\u201c yra Home Assistant \u012frenginio IP adresas. Taip pat \u012fsitikinkite, kad Reolink kamera gali pasiekti t\u0105 URL. Naudokite greito judesio / dirbtinio intelekto b\u016bsenos apklaus\u0105, kol bus gautas pirmasis ONVIF prane\u0161imas.",
+            "title": "Reolink webhook URL nepasiekiamas"
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "protocol": "Protokolas"
+                },
+                "data_description": {
+                    "protocol": "Kameros objektams naudotinas srautinio perdavimo protokolas. RTSP palaiko 4K srautus (H.265 kodavimas), o RTMP ir FLV \u2013 ne. FLV ma\u017eiausiai reikalauja kameros i\u0161tekli\u0173."
+                }
+            }
+        }
+    },
+    "selector": {
+        "ringtone": {
+            "options": {
+                "attraction": "Atrakcija",
+                "citybird": "Miesto pauk\u0161tis",
+                "goodday": "Gera diena",
+                "hophop": "Hop hop",
+                "loop": "Kilpa",
+                "moonlight": "M\u0117nulio \u0161viesa",
+                "operetta": "Operet\u0117",
+                "originaltune": "Originali melodija",
+                "pianokey": "Fortepijono klavi\u0161as",
+                "waybackhome": "Kelias atgal namo"
+            }
+        }
+    },
+    "services": {
+        "play_chime": {
+            "description": "Groja skamb\u0117jimo ton\u0105 per \u201eReolink Chime\u201c",
+            "fields": {
+                "device_id": {
+                    "description": "\u201eReolink Chime\u201c skamb\u0117jimo tonui paleisti.",
+                    "name": "Tikslinis varpelis"
+                },
+                "ringtone": {
+                    "description": "Skambu\u010dio melodija groti.",
+                    "name": "Skamb\u0117jimo tonas"
+                }
+            },
+            "name": "Groti varpeliu"
+        },
+        "ptz_move": {
+            "description": "Perkelia kamer\u0105 tam tikru grei\u010diu.",
+            "fields": {
+                "speed": {
+                    "description": "PTZ jud\u0117jimo greitis.",
+                    "name": "Greitis"
+                }
+            },
+            "name": "PTZ jud\u0117jimas"
+        }
+    }
+}

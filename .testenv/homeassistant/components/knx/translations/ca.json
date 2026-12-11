@@ -1,0 +1,316 @@
+{
+    "config": {
+        "error": {
+            "cannot_connect": "Ha fallat la connexi\u00f3",
+            "invalid_individual_address": "El valor no coincideix amb el patr\u00f3 d'adre\u00e7a KNX individual.\n'area.line.device'",
+            "invalid_ip_address": "Adre\u00e7a IPv4 inv\u00e0lida.",
+            "keyfile_invalid_signature": "La contrasenya per desxifrar el fitxer `.knxkeys` \u00e9s incorrecta.",
+            "keyfile_no_backbone_key": "El fitxer `.knxkeys` no cont\u00e9 una clau de 'backbone' per a l'encaminament segur.",
+            "keyfile_no_tunnel_for_host": "El fitxer `.knxkeys` no cont\u00e9 credencials per a l'amfitri\u00f3 `{host}`.",
+            "keyfile_not_found": "No s'ha trobat el fitxer `.knxkeys` especificat a la ruta config/.storage/knx/",
+            "no_router_discovered": "No s'ha descobert cap encaminador ('router') KNXnet/IP a la xarxa.",
+            "no_tunnel_discovered": "No s'ha trobat cap servidor de tunelitzaci\u00f3 KNX a la xarxa."
+        },
+        "step": {
+            "connection_type": {
+                "title": "Connexi\u00f3 KNX"
+            },
+            "knxkeys_tunnel_select": {
+                "data": {
+                    "tunnel_endpoint_ia": "Selecciona el punt final del t\u00fanel utilitzat per a la connexi\u00f3."
+                },
+                "title": "Punt final ('endpoint') del t\u00fanel"
+            },
+            "manual_tunnel": {
+                "data": {
+                    "host": "Amfitri\u00f3",
+                    "local_ip": "Interf\u00edcie IP local",
+                    "port": "Port",
+                    "route_back": "Encaminament de retorn / Mode NAT"
+                },
+                "data_description": {
+                    "host": "Adre\u00e7a IP o nom d'amfitri\u00f3 del dispositiu de tunelitzaci\u00f3 KNX/IP.",
+                    "local_ip": "IP local o nom de la interf\u00edcie utilitzada per a la connexi\u00f3 des de Home Assistant. Deixa-ho en blanc per utilitzar el descobriment autom\u00e0tic.",
+                    "port": "Port utilitzat pel dispositiu de tunelitzaci\u00f3 KNX/IP.",
+                    "route_back": "Activa-ho si el teun servidor de tunelitzaci\u00f3 KNXnet/IP est\u00e0 darrere una NAT. Nom\u00e9s s'aplica a connexions UDP."
+                },
+                "description": "Introdueix la informaci\u00f3 de connexi\u00f3 del dispositiu de t\u00fanel.",
+                "title": "Configuraci\u00f3 del t\u00fanel"
+            },
+            "routing": {
+                "data": {
+                    "individual_address": "Adre\u00e7a individual",
+                    "local_ip": "Interf\u00edcie IP local",
+                    "multicast_group": "Grup multidifusi\u00f3",
+                    "multicast_port": "Port multidifusi\u00f3"
+                },
+                "data_description": {
+                    "individual_address": "Adre\u00e7a KNX per utilitzar amb Home Assistant, p. ex. `0.0.4`",
+                    "local_ip": "IP local o nom de la interf\u00edcie utilitzada per a la connexi\u00f3 des de Home Assistant. Deixa-ho en blanc per utilitzar el descobriment autom\u00e0tic.",
+                    "multicast_port": "Port de multidifusi\u00f3 utilitzat per la teva instal\u00b7laci\u00f3. Valor predeterminat: `3671`."
+                },
+                "description": "Configura les opcions d'encaminament.",
+                "title": "Encaminament"
+            },
+            "secure_knxkeys": {
+                "data": {
+                    "knxkeys_file": "Fitxer de claus ('keyring')"
+                },
+                "title": "Importa 'Keyring' de KNX"
+            },
+            "secure_routing_manual": {
+                "data": {
+                    "backbone_key": "Clau troncal ('backbone')",
+                    "sync_latency_tolerance": "Toler\u00e0ncia de lat\u00e8ncia de xarxa"
+                },
+                "title": "Encaminament segur"
+            },
+            "secure_tunnel_manual": {
+                "data": {
+                    "device_authentication": "Contrasenya d'autenticaci\u00f3 del dispositiu",
+                    "user_id": "ID d'usuari",
+                    "user_password": "Contrasenya d'usuari"
+                },
+                "data_description": {
+                    "device_authentication": "S'estableix al panell 'IP' de la interf\u00edcie d'ETS.",
+                    "user_password": "Contrasenya per a la connexi\u00f3 t\u00fanel espec\u00edfica configurada al panell 'Propietats' del t\u00fanel a ETS."
+                }
+            },
+            "tcp_tunnel_endpoint": {
+                "data": {
+                    "tunnel_endpoint_ia": "Selecciona el punt final del t\u00fanel utilitzat per a la connexi\u00f3."
+                },
+                "title": "Punt final ('endpoint') del t\u00fanel"
+            },
+            "tunnel": {
+                "title": "T\u00fanel"
+            }
+        }
+    },
+    "config_panel": {
+        "dpt": {
+            "options": {
+                "9_020": "Tensi\u00f3"
+            }
+        },
+        "entities": {
+            "create": {
+                "climate": {
+                    "knx": {
+                        "fan_zero_mode": {
+                            "options": {
+                                "auto": "Auto",
+                                "off": "OFF"
+                            }
+                        },
+                        "ga_fan_swing": {
+                            "description": "Canvia el mode d'oscil\u00b7laci\u00f3 (vertical) del ventilador. Useu-ho nom\u00e9s si admet una \u00fanica direcci\u00f3."
+                        },
+                        "ga_fan_swing_horizontal": {
+                            "description": "Canvia el mode d'oscil\u00b7laci\u00f3 horitzontal del ventilador."
+                        },
+                        "ga_operation_mode": {
+                            "label": "Mode de funcionament"
+                        },
+                        "section_operation_mode": {
+                            "title": "Mode de funcionament"
+                        }
+                    }
+                },
+                "fan": {
+                    "knx": {
+                        "ga_oscillation": {
+                            "description": "Camvia l'oscil\u00b7laci\u00f3 del ventilador."
+                        }
+                    }
+                },
+                "light": {
+                    "knx": {
+                        "color": {
+                            "options": {
+                                "hsv_addresses": {
+                                    "label": "HSV"
+                                }
+                            }
+                        }
+                    }
+                },
+                "notify": {
+                    "knx": {
+                        "ga_send": {
+                            "label": "Adre\u00e7a"
+                        }
+                    }
+                },
+                "number": {
+                    "knx": {
+                        "mode": {
+                            "label": "Mode",
+                            "options": {
+                                "auto": "Autom\u00e0tic",
+                                "slider": "Barra lliscant"
+                            }
+                        },
+                        "unit_of_measurement": {
+                            "label": "Unitat de mesura"
+                        }
+                    }
+                },
+                "sensor": {
+                    "knx": {
+                        "state_class": {
+                            "label": "Classe d'estat"
+                        },
+                        "unit_of_measurement": {
+                            "label": "Unitat de mesura"
+                        }
+                    }
+                },
+                "text": {
+                    "knx": {
+                        "mode": {
+                            "label": "Mode",
+                            "options": {
+                                "password": "Contrasenya",
+                                "text": "Text"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "expose": {
+            "create": {
+                "notes": {
+                    "label": "Notes"
+                }
+            }
+        }
+    },
+    "entity": {
+        "climate": {
+            "knx_climate": {
+                "state_attributes": {
+                    "preset_mode": {
+                        "name": "Preconfiguraci\u00f3",
+                        "state": {
+                            "auto": "Auto",
+                            "comfort": "Confort",
+                            "economy": "Econ\u00f2mic",
+                            "standby": "En espera"
+                        }
+                    }
+                }
+            }
+        },
+        "sensor": {
+            "connected_since": {
+                "name": "Connexi\u00f3 establerta"
+            },
+            "connection_type": {
+                "name": "Tipus de connexi\u00f3"
+            },
+            "individual_address": {
+                "name": "Adre\u00e7a individual"
+            },
+            "telegram_count": {
+                "name": "Telegrames",
+                "unit_of_measurement": "telegrames"
+            },
+            "telegrams_data_secure_undecodable": {
+                "unit_of_measurement": "errors"
+            },
+            "telegrams_incoming": {
+                "name": "Telegrames entrants",
+                "unit_of_measurement": "telegrames"
+            },
+            "telegrams_incoming_error": {
+                "name": "Errors de telegrama entrants",
+                "unit_of_measurement": "errors"
+            },
+            "telegrams_outgoing": {
+                "name": "Telegrames sortints",
+                "unit_of_measurement": "telegrames"
+            },
+            "telegrams_outgoing_error": {
+                "name": "Errors de telegrama sortints",
+                "unit_of_measurement": "errors"
+            }
+        }
+    },
+    "issues": {
+        "data_secure_group_key_issue": {
+            "fix_flow": {
+                "error": {
+                    "keyfile_invalid_signature": "La contrasenya per desxifrar el fitxer `.knxkeys` \u00e9s incorrecta."
+                },
+                "step": {
+                    "secure_knxkeys": {
+                        "data": {
+                            "knxkeys_file": "Fitxer de claus ('keyring')"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "options": {
+        "error": {
+            "cannot_connect": "Ha fallat la connexi\u00f3",
+            "invalid_auth": "Autenticaci\u00f3 inv\u00e0lida"
+        },
+        "step": {
+            "communication_settings": {
+                "data": {
+                    "rate_limit": "Freq\u00fc\u00e8ncia m\u00e0xima",
+                    "state_updater": "Actualitzador d'estat"
+                },
+                "title": "Configuraci\u00f3 de la comunicaci\u00f3"
+            },
+            "telegram_store_postgres": {
+                "data": {
+                    "host": "Amfitri\u00f3",
+                    "password": "Contrasenya",
+                    "port": "Port",
+                    "user": "Nom d'usuari"
+                }
+            }
+        }
+    },
+    "services": {
+        "event_register": {
+            "fields": {
+                "type": {
+                    "name": "Tipus de valor"
+                }
+            }
+        },
+        "exposure_register": {
+            "fields": {
+                "attribute": {
+                    "name": "Atribut d'entitat"
+                },
+                "default": {
+                    "name": "Valor predeterminat"
+                },
+                "entity_id": {
+                    "name": "Entitat"
+                },
+                "type": {
+                    "name": "Tipus de valor"
+                }
+            }
+        },
+        "reload": {
+            "description": "Recarrega la integraci\u00f3 KNX.",
+            "name": "Torna a carregar"
+        },
+        "send": {
+            "fields": {
+                "payload": {
+                    "name": "Dades ('payload')"
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,888 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Cihaz zaten yap\u0131land\u0131r\u0131lm\u0131\u015f",
+            "already_on_wifi": "Cihaz zaten Wi-Fi a\u011f\u0131na ba\u011fl\u0131 ve a\u011f \u00fczerinden alg\u0131land\u0131.",
+            "another_device": "Yeniden yap\u0131land\u0131rma ba\u015far\u0131s\u0131z oldu, ba\u015fka bir Shelly cihaz\u0131n\u0131n IP adresi/ana bilgisayar ad\u0131 kullan\u0131ld\u0131.",
+            "ble_not_permitted": "Cihaz, bir Shelly bulut hesab\u0131na ba\u011fl\u0131d\u0131r ve Bluetooth \u00fczerinden yap\u0131land\u0131r\u0131lamaz. L\u00fctfen Wi-Fi kimlik bilgilerini yap\u0131land\u0131rmak i\u00e7in Shelly uygulamas\u0131n\u0131 kullan\u0131n, ard\u0131ndan cihaz a\u011f\u0131n\u0131zda g\u00f6r\u00fcnd\u00fc\u011f\u00fcnde ekleyin.",
+            "cannot_connect": "Cihaza ba\u011flan\u0131lamad\u0131. Cihaz\u0131n a\u00e7\u0131k ve kapsama alan\u0131nda oldu\u011fundan emin olun.",
+            "custom_port_not_supported": "Gen1 cihaz\u0131 \u00f6zel ba\u011flant\u0131 noktas\u0131n\u0131 desteklemez.",
+            "firmware_not_fully_provisioned": "Cihaz tam olarak sa\u011flanamad\u0131. L\u00fctfen Shelly destek ekibiyle ileti\u015fime ge\u00e7in.",
+            "invalid_discovery_info": "Ge\u00e7ersiz Bluetooth ke\u015fif bilgisi.",
+            "ipv6_not_supported": "IPv6 desteklenmiyor.",
+            "mac_address_mismatch": "Cihaz\u0131n MAC adresi yap\u0131land\u0131rmadaki adresle uyu\u015fmuyor, l\u00fctfen cihaz\u0131 yeniden ba\u015flat\u0131p tekrar deneyin.",
+            "no_wifi_networks": "Tarama s\u0131ras\u0131nda hi\u00e7bir Wi-Fi a\u011f\u0131 bulunamad\u0131.",
+            "reauth_unsuccessful": "Yeniden kimlik do\u011frulama ba\u015far\u0131s\u0131z oldu, l\u00fctfen entegrasyonu kald\u0131r\u0131n ve yeniden kurun.",
+            "unknown": "Beklenmeyen hata",
+            "unsupported_device": "{model}, Shelly entegrasyonu taraf\u0131ndan desteklenmemektedir, \u00e7\u00fcnk\u00fc uyumsuz bir protokol kullanmaktad\u0131r.",
+            "wifi_provisioned": "Wi-Fi kimlik bilgileri i\u00e7in {ssid} tahsis edilmi\u015ftir {name}Cihaz Wi-Fi a\u011f\u0131na ba\u011flan\u0131yor ve kurulumu otomatik olarak tamamlayacak."
+        },
+        "error": {
+            "cannot_connect": "Ba\u011flanma hatas\u0131",
+            "custom_port_not_supported": "Gen1 cihaz\u0131 \u00f6zel ba\u011flant\u0131 noktas\u0131n\u0131 desteklemez.",
+            "invalid_auth": "Ge\u00e7ersiz kimlik do\u011frulama",
+            "invalid_host": "Ge\u00e7ersiz ana bilgisayar ad\u0131 veya IP adresi",
+            "mac_address_mismatch": "Cihaz\u0131n MAC adresi yap\u0131land\u0131rmadaki adresle uyu\u015fmuyor, l\u00fctfen cihaz\u0131 yeniden ba\u015flat\u0131p tekrar deneyin.",
+            "unknown": "Beklenmeyen hata"
+        },
+        "flow_title": "{name}",
+        "progress": {
+            "provisioning": "Wi-Fi kimlik bilgilerini sa\u011flama ve cihaz\u0131n ba\u011flanmas\u0131n\u0131 bekleme"
+        },
+        "step": {
+            "bluetooth_confirm": {
+                "data": {
+                    "disable_ap": "Kurulum tamamland\u0131ktan sonra Wi-Fi eri\u015fim noktas\u0131n\u0131 devre d\u0131\u015f\u0131 b\u0131rak\u0131n",
+                    "disable_ble_rpc": "Sa\u011flamadan sonra Bluetooth RPC'yi devre d\u0131\u015f\u0131 b\u0131rak\u0131n"
+                },
+                "data_description": {
+                    "disable_ap": "G\u00fcvenli\u011fi art\u0131rmak i\u00e7in, a\u011f\u0131n\u0131za ba\u015far\u0131yla ba\u011fland\u0131ktan sonra Wi-Fi eri\u015fim noktas\u0131n\u0131 devre d\u0131\u015f\u0131 b\u0131rak\u0131n.",
+                    "disable_ble_rpc": "G\u00fcvenli\u011fi art\u0131rmak i\u00e7in, Wi-Fi yap\u0131land\u0131r\u0131ld\u0131ktan sonra Bluetooth RPC eri\u015fimini devre d\u0131\u015f\u0131 b\u0131rak\u0131n. Bluetooth, BLE sens\u00f6rleri ve d\u00fc\u011fmeleri i\u00e7in etkin kalacakt\u0131r."
+                },
+                "description": "Shelly cihaz\u0131 {name} Bluetooth \u00fczerinden tespit edildi ancak Wi-Fi'ye ba\u011fl\u0131 de\u011fil.\n\nBu cihaza Wi-Fi kimlik bilgilerini atamak istiyor musunuz?",
+                "title": "Bluetooth \u00fczerinden Wi-Fi ba\u011flant\u0131s\u0131 sa\u011flay\u0131n"
+            },
+            "confirm_discovery": {
+                "description": "Kurulumunu yapmak ister misiniz? {model} de {host}Parola korumal\u0131 pille \u00e7al\u0131\u015fan cihazlar\u0131n kurulumuna devam etmeden \u00f6nce uyand\u0131r\u0131lmas\u0131 gerekir. \n SATIR__ Parola korumas\u0131 olmayan pille \u00e7al\u0131\u015fan cihazlar, cihaz uyand\u0131\u011f\u0131nda eklenecektir; art\u0131k cihaz\u0131 \u00fczerindeki bir d\u00fc\u011fmeyi kullanarak manuel olarak uyand\u0131rabilir veya cihazdan gelecek bir sonraki veri g\u00fcncellemesini bekleyebilirsiniz."
+            },
+            "credentials": {
+                "data": {
+                    "password": "\u015eifre",
+                    "username": "Kullan\u0131c\u0131 Ad\u0131"
+                },
+                "data_description": {
+                    "password": "Cihaz\u0131n web panelinin \u015fifresi.",
+                    "username": "Cihaz\u0131n web paneli i\u00e7in kullan\u0131c\u0131 ad\u0131."
+                }
+            },
+            "provision_failed": {
+                "description": "Cihaz ba\u011flanamad\u0131 {ssid}Bu, yanl\u0131\u015f bir parola veya a\u011f\u0131n kapsama alan\u0131 d\u0131\u015f\u0131nda olmas\u0131ndan kaynaklan\u0131yor olabilir. Tekrar denemek ister misiniz?"
+            },
+            "reauth_confirm": {
+                "data": {
+                    "password": "\u015eifre",
+                    "username": "Kullan\u0131c\u0131 Ad\u0131"
+                },
+                "data_description": {
+                    "password": "Cihaz\u0131n web panelinin \u015fifresi.",
+                    "username": "Cihaz\u0131n web paneli i\u00e7in kullan\u0131c\u0131 ad\u0131."
+                }
+            },
+            "reconfigure": {
+                "data": {
+                    "host": "Sunucu",
+                    "port": "Ba\u011flant\u0131 Noktas\u0131",
+                    "verify_ssl": "SSL sertifikas\u0131n\u0131 do\u011frulay\u0131n"
+                },
+                "data_description": {
+                    "host": "Ba\u011flan\u0131lacak Shelly cihaz\u0131n\u0131n ana bilgisayar ad\u0131 veya IP adresi.",
+                    "port": "Ba\u011flan\u0131lacak Shelly cihaz\u0131n\u0131n TCP ba\u011flant\u0131 noktas\u0131 (Gen2+).",
+                    "verify_ssl": "HTTPS \u00fczerinden ba\u011flan\u0131rken (443 numaral\u0131 ba\u011flant\u0131 noktas\u0131, Gen2+) SSL/TLS sertifikas\u0131n\u0131 do\u011frulay\u0131n."
+                },
+                "description": "{device_name} i\u00e7in yap\u0131land\u0131rmay\u0131 g\u00fcncelleyin. \n\n Kurulumdan \u00f6nce pille \u00e7al\u0131\u015fan cihazlar\u0131n uyand\u0131r\u0131lmas\u0131 gerekir, art\u0131k \u00fczerindeki bir d\u00fc\u011fmeyi kullanarak cihaz\u0131 uyand\u0131rabilirsiniz."
+            },
+            "user": {
+                "data": {
+                    "device": "Cihaz"
+                },
+                "data_description": {
+                    "device": "Ke\u015ffedilen bir cihaz\u0131 se\u00e7in veya adresi manuel olarak girin."
+                },
+                "description": "Listeden bir Shelly cihaz\u0131 se\u00e7in veya adresi manuel olarak girin.\n\nKurulumdan \u00f6nce, pille \u00e7al\u0131\u015fan cihazlar\u0131n uyand\u0131r\u0131lmas\u0131 gerekir; art\u0131k cihaz\u0131 \u00fczerindeki bir d\u00fc\u011fmeyi kullanarak uyand\u0131rabilirsiniz."
+            },
+            "user_manual": {
+                "data": {
+                    "host": "Sunucu",
+                    "port": "Ba\u011flant\u0131 Noktas\u0131",
+                    "verify_ssl": "SSL sertifikas\u0131n\u0131 do\u011frulay\u0131n"
+                },
+                "data_description": {
+                    "host": "Ba\u011flan\u0131lacak Shelly cihaz\u0131n\u0131n ana bilgisayar ad\u0131 veya IP adresi.",
+                    "port": "Ba\u011flan\u0131lacak Shelly cihaz\u0131n\u0131n TCP ba\u011flant\u0131 noktas\u0131 (Gen2+).",
+                    "verify_ssl": "HTTPS \u00fczerinden ba\u011flan\u0131rken (443 numaral\u0131 ba\u011flant\u0131 noktas\u0131, Gen2+) SSL/TLS sertifikas\u0131n\u0131 do\u011frulay\u0131n."
+                },
+                "description": "Kurulumdan \u00f6nce pil ile \u00e7al\u0131\u015fan cihazlar\u0131n uyand\u0131r\u0131lmas\u0131 gerekiyor, art\u0131k cihaz \u00fczerindeki bir d\u00fc\u011fmeyi kullanarak cihaz\u0131 uyand\u0131rabilirsiniz."
+            },
+            "wifi_scan": {
+                "data": {
+                    "password": "\u015eifre",
+                    "ssid": "Wi-Fi a\u011f\u0131"
+                },
+                "data_description": {
+                    "password": "Wi-Fi a\u011f\u0131n\u0131n \u015fifresi.",
+                    "ssid": "Listeden bir Wi-Fi a\u011f\u0131 se\u00e7in veya gizli a\u011flar i\u00e7in \u00f6zel bir SSID girin."
+                },
+                "description": "Cihaz\u0131 yap\u0131land\u0131rmak i\u00e7in bir Wi-Fi a\u011f\u0131 se\u00e7in ve \u015fifreyi girin."
+            },
+            "wifi_scan_failed": {
+                "description": "Bluetooth \u00fczerinden Wi-Fi a\u011flar\u0131 taranamad\u0131. Cihaz kapsama alan\u0131 d\u0131\u015f\u0131nda olabilir veya Bluetooth ba\u011flant\u0131s\u0131 ba\u015far\u0131s\u0131z olmu\u015f olabilir. Tekrar denemek ister misiniz?"
+            }
+        }
+    },
+    "device_automation": {
+        "trigger_subtype": {
+            "button": "D\u00fc\u011fme",
+            "button1": "\u0130lk d\u00fc\u011fme",
+            "button2": "\u0130kinci d\u00fc\u011fme",
+            "button3": "\u00dc\u00e7\u00fcnc\u00fc d\u00fc\u011fme",
+            "button4": "D\u00f6rd\u00fcnc\u00fc d\u00fc\u011fme",
+            "button5": "Be\u015finci d\u00fc\u011fme"
+        },
+        "trigger_type": {
+            "btn_down": "{subtype} a\u015fa\u011f\u0131 d\u00fc\u011fme",
+            "btn_up": "{subtype} d\u00fc\u011fmesi yukar\u0131",
+            "double": "{subtype} \u00e7ift t\u0131kland\u0131",
+            "double_push": "{subtype} \u00e7ift basma",
+            "long": "{subtype} uzun t\u0131kland\u0131",
+            "long_push": "{subtype} uzun basma",
+            "long_single": "{subtype} uzun t\u0131kland\u0131 ve ard\u0131ndan tek t\u0131kland\u0131",
+            "single": "{subtype} tek t\u0131kland\u0131",
+            "single_long": "{subtype} tek t\u0131kland\u0131 ve ard\u0131ndan uzun t\u0131kland\u0131",
+            "single_push": "{subtype} tek basma",
+            "triple": "{subtype} \u00fc\u00e7 kez t\u0131kland\u0131",
+            "triple_push": "{subtype} \u00fc\u00e7l\u00fc itme"
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "cable_unplugged": {
+                "name": "Kablo tak\u0131l\u0131 de\u011fil"
+            },
+            "cable_unplugged_with_channel_name": {
+                "name": "{channel_name} kablo tak\u0131l\u0131 de\u011fil"
+            },
+            "calibration": {
+                "name": "Kalibrasyon"
+            },
+            "cloud": {
+                "name": "Bulut"
+            },
+            "door": {
+                "name": "Kap\u0131"
+            },
+            "external_input": {
+                "name": "Harici giri\u015f"
+            },
+            "external_power": {
+                "name": "Harici g\u00fc\u00e7"
+            },
+            "flood": {
+                "name": "Sel"
+            },
+            "flood_with_channel_name": {
+                "name": "{channel_name} sel"
+            },
+            "input": {
+                "name": "Giri\u015f"
+            },
+            "input_with_number": {
+                "name": "Giri\u015f {input_number}"
+            },
+            "mute": {
+                "name": "Sessiz"
+            },
+            "mute_with_channel_name": {
+                "name": "{channel_name} sessiz"
+            },
+            "occupancy_with_channel_name": {
+                "name": "{channel_name} doluluk"
+            },
+            "output": {
+                "name": "\u00c7\u0131k\u0131\u015f"
+            },
+            "output_with_channel_name": {
+                "name": "{channel_name} \u00e7\u0131kt\u0131"
+            },
+            "overcurrent": {
+                "name": "A\u015f\u0131r\u0131 ak\u0131m"
+            },
+            "overcurrent_with_channel_name": {
+                "name": "{channel_name} a\u015f\u0131r\u0131 ak\u0131m"
+            },
+            "overheating": {
+                "name": "A\u015f\u0131r\u0131 \u0131s\u0131nma"
+            },
+            "overheating_with_channel_name": {
+                "name": "{channel_name} a\u015f\u0131r\u0131 \u0131s\u0131nma"
+            },
+            "overpowering": {
+                "name": "A\u015f\u0131r\u0131 g\u00fc\u00e7l\u00fc"
+            },
+            "overpowering_with_channel_name": {
+                "name": "{channel_name} bask\u0131n"
+            },
+            "overvoltage": {
+                "name": "A\u015f\u0131r\u0131 gerilim"
+            },
+            "overvoltage_with_channel_name": {
+                "name": "{channel_name} a\u015f\u0131r\u0131 gerilim"
+            },
+            "restart_required": {
+                "name": "Yeniden ba\u015flatma gerekli"
+            },
+            "rotation": {
+                "name": "D\u00f6nd\u00fcrme"
+            },
+            "safety_switch": {
+                "name": "Emniyet anahtar\u0131"
+            },
+            "safety_switch_with_channel_name": {
+                "name": "{channel_name} g\u00fcvenlik anahtar\u0131"
+            },
+            "smoke_with_channel_name": {
+                "name": "{channel_name} duman"
+            },
+            "tilt": {
+                "name": "E\u011fim"
+            }
+        },
+        "button": {
+            "calibrate": {
+                "name": "Kalibre et"
+            },
+            "close": {
+                "name": "Kapat"
+            },
+            "mute_alarm": {
+                "name": "Sessiz alarm"
+            },
+            "open": {
+                "name": "A\u00e7\u0131k"
+            },
+            "self_test": {
+                "name": "Kendi kendini test"
+            },
+            "turn_off_the_screen": {
+                "name": "Ekran\u0131 kapat"
+            },
+            "turn_on_the_screen": {
+                "name": "Ekran\u0131 a\u00e7"
+            },
+            "unmute_alarm": {
+                "name": "Alarm\u0131 sessize al"
+            }
+        },
+        "camera": {
+            "stream": {
+                "name": "Ak\u0131\u015f {stream_id}"
+            }
+        },
+        "climate": {
+            "thermostat": {
+                "state_attributes": {
+                    "preset_mode": {
+                        "state": {
+                            "frost_protection": "Don korumas\u0131"
+                        }
+                    }
+                }
+            }
+        },
+        "event": {
+            "input": {
+                "name": "Giri\u015f {input_number}",
+                "state_attributes": {
+                    "event_type": {
+                        "state": {
+                            "btn_down": "D\u00fc\u011fmeyi kapat",
+                            "btn_up": "D\u00fc\u011fmeyi a\u00e7",
+                            "double": "\u00c7ift bas",
+                            "double_push": "\u00c7ift bas",
+                            "long": "Uzun bas",
+                            "long_push": "Uzun bas",
+                            "long_single": "Uzun bas ve ard\u0131ndan k\u0131sa bas",
+                            "single": "Tek bas\u0131\u015f",
+                            "single_long": "K\u0131sa bas\u0131\u015f ve ard\u0131ndan uzun bas\u0131\u015f",
+                            "single_push": "Tek bas\u0131\u015f",
+                            "triple": "\u00dc\u00e7l\u00fc Bas\u0131n",
+                            "triple_push": "\u00dc\u00e7l\u00fc Bas\u0131n"
+                        }
+                    }
+                }
+            }
+        },
+        "number": {
+            "current_limit": {
+                "name": "Mevcut s\u0131n\u0131r"
+            },
+            "external_temperature": {
+                "name": "D\u0131\u015f s\u0131cakl\u0131k"
+            },
+            "left_slot_intensity": {
+                "name": "Sol yuva yo\u011funlu\u011fu"
+            },
+            "right_slot_intensity": {
+                "name": "Sa\u011f yuva yo\u011funlu\u011fu"
+            },
+            "target_humidity": {
+                "name": "Hedef nem"
+            },
+            "target_temperature": {
+                "name": "Hedef s\u0131cakl\u0131k"
+            },
+            "valve_position": {
+                "name": "Vana konumu"
+            }
+        },
+        "select": {
+            "cury_mode": {
+                "name": "Mod",
+                "state": {
+                    "bedroom": "Yatak odas\u0131",
+                    "hall": "Salon",
+                    "lavatory_room": "Tuvalet",
+                    "living_room": "Oturma Odas\u0131",
+                    "none": "Hi\u00e7biri",
+                    "reception": "Resepsiyon",
+                    "workplace": "\u0130\u015fyeri"
+                }
+            }
+        },
+        "sensor": {
+            "adc": {
+                "name": "ADC"
+            },
+            "analog": {
+                "name": "Analog"
+            },
+            "analog_value": {
+                "name": "Analog de\u011fer"
+            },
+            "analog_value_with_channel_name": {
+                "name": "{channel_name} analog de\u011fer"
+            },
+            "analog_with_channel_name": {
+                "name": "{channel_name} analog"
+            },
+            "apparent_power_with_channel_name": {
+                "name": "{channel_name} g\u00f6r\u00fcn\u00fcr g\u00fc\u00e7"
+            },
+            "average_temperature": {
+                "name": "Ortalama s\u0131cakl\u0131k"
+            },
+            "charger_state": {
+                "name": "\u015earj durumu",
+                "state": {
+                    "charger_charging": "\u015earj oluyor",
+                    "charger_end": "\u015earj tamamland\u0131",
+                    "charger_fault": "\u015earj s\u0131ras\u0131nda hata olu\u015ftu",
+                    "charger_free": "Tak\u0131l\u0131 de\u011fil",
+                    "charger_free_fault": "Fi\u015f serbest b\u0131rak\u0131lam\u0131yor",
+                    "charger_insert": "Tak\u0131l\u0131",
+                    "charger_pause": "\u015earj cihaz\u0131 taraf\u0131ndan \u015farj i\u015flemi duraklat\u0131ld\u0131",
+                    "charger_wait": "Ara\u00e7 taraf\u0131ndan \u015farj i\u015flemi durduruldu"
+                }
+            },
+            "current_with_channel_name": {
+                "name": "{channel_name} ak\u0131m"
+            },
+            "current_with_phase_name": {
+                "name": "Faz {phase_name} ak\u0131m"
+            },
+            "detected_objects": {
+                "name": "Alg\u0131lanan nesneler",
+                "unit_of_measurement": "nesneler"
+            },
+            "detected_objects_with_channel_name": {
+                "name": "{channel_name} alg\u0131lanan nesneler",
+                "unit_of_measurement": "nesneler"
+            },
+            "device_temperature": {
+                "name": "Cihaz s\u0131cakl\u0131\u011f\u0131"
+            },
+            "energy_consumed": {
+                "name": "T\u00fcketilen enerji"
+            },
+            "energy_consumed_with_channel_name": {
+                "name": "{channel_name} t\u00fcketilen enerji"
+            },
+            "energy_returned": {
+                "name": "Enerji geri d\u00f6nd\u00fc"
+            },
+            "energy_returned_with_channel_name": {
+                "name": "{channel_name} enerji geri d\u00f6nd\u00fc"
+            },
+            "energy_with_channel_name": {
+                "name": "{channel_name} enerji"
+            },
+            "frequency_with_channel_name": {
+                "name": "{channel_name} s\u0131kl\u0131k"
+            },
+            "gas_concentration": {
+                "name": "Gaz konsantrasyonu"
+            },
+            "gas_detected": {
+                "name": "Gaz tespit edildi",
+                "state": {
+                    "heavy": "A\u011f\u0131r",
+                    "mild": "Hafif",
+                    "none": "Hi\u00e7biri",
+                    "test": "Test"
+                },
+                "state_attributes": {
+                    "options": {
+                        "state": {
+                            "heavy": "A\u011f\u0131r",
+                            "mild": "Hafif",
+                            "none": "Hi\u00e7biri",
+                            "test": "Test"
+                        }
+                    }
+                }
+            },
+            "humidity_with_channel_name": {
+                "name": "{channel_name} nem"
+            },
+            "illuminance_level": {
+                "name": "Ayd\u0131nlatma seviyesi",
+                "state": {
+                    "bright": "Ayd\u0131nl\u0131k",
+                    "dark": "Koyu",
+                    "twilight": "Alacakaranl\u0131k"
+                }
+            },
+            "lamp_life": {
+                "name": "Lamba \u00f6mr\u00fc"
+            },
+            "left_slot_level": {
+                "name": "Sol yuva seviyesi"
+            },
+            "left_slot_vial": {
+                "name": "Sol yuva \u015fi\u015fesi"
+            },
+            "neutral_current": {
+                "name": "N\u00f6tr ak\u0131m"
+            },
+            "operation": {
+                "name": "\u0130\u015flem",
+                "state": {
+                    "fault": "Hata",
+                    "normal": "Normal",
+                    "warmup": "Is\u0131nma"
+                }
+            },
+            "power_factor_with_channel_name": {
+                "name": "{channel_name} g\u00fc\u00e7 fakt\u00f6r\u00fc"
+            },
+            "power_with_channel_name": {
+                "name": "{channel_name} g\u00fc\u00e7"
+            },
+            "power_with_phase_name": {
+                "name": "Faz {phase_name} g\u00fc\u00e7"
+            },
+            "pulse_counter": {
+                "name": "Darbe sayac\u0131"
+            },
+            "pulse_counter_frequency": {
+                "name": "Darbe sayac\u0131 frekans\u0131"
+            },
+            "pulse_counter_frequency_value": {
+                "name": "Darbe sayac\u0131 frekans de\u011feri"
+            },
+            "pulse_counter_frequency_value_with_channel_name": {
+                "name": "{channel_name} darbe sayac\u0131 frekans de\u011feri"
+            },
+            "pulse_counter_frequency_with_channel_name": {
+                "name": "{channel_name} darbe sayac\u0131 frekans\u0131"
+            },
+            "pulse_counter_value": {
+                "name": "Darbe sayac\u0131 de\u011feri"
+            },
+            "pulse_counter_value_with_channel_name": {
+                "name": "{channel_name} nab\u0131z sayac\u0131 de\u011feri"
+            },
+            "pulse_counter_with_channel_name": {
+                "name": "{channel_name} nab\u0131z sayac\u0131"
+            },
+            "rainfall": {
+                "name": "Ya\u011f\u0131\u015f"
+            },
+            "right_slot_level": {
+                "name": "Sa\u011f yuva seviyesi"
+            },
+            "right_slot_vial": {
+                "name": "Sa\u011f yuva \u015fi\u015fesi"
+            },
+            "self_test": {
+                "name": "Kendi kendine test",
+                "state": {
+                    "completed": "Tamamland\u0131",
+                    "not_completed": "Tamamlanmad\u0131",
+                    "pending": "Beklemede",
+                    "running": "\u00c7al\u0131\u015f\u0131yor"
+                },
+                "state_attributes": {
+                    "options": {
+                        "state": {
+                            "completed": "Tamamland\u0131",
+                            "not_completed": "Tamamlanmad\u0131",
+                            "pending": "Beklemede",
+                            "running": "\u00c7al\u0131\u015f\u0131yor"
+                        }
+                    }
+                }
+            },
+            "session_duration": {
+                "name": "Oturum s\u00fcresi"
+            },
+            "session_energy": {
+                "name": "Oturum enerjisi"
+            },
+            "storage_free_space": {
+                "name": "\u00dccretsiz depolama alan\u0131"
+            },
+            "temperature_with_channel_name": {
+                "name": "{channel_name} s\u0131cakl\u0131k"
+            },
+            "tilt": {
+                "name": "E\u011fim"
+            },
+            "valve_position": {
+                "name": "Vana konumu"
+            },
+            "valve_status": {
+                "name": "Vana durumu",
+                "state": {
+                    "checking": "Kontrol ediliyor",
+                    "closed": "Kapal\u0131",
+                    "closing": "Kapan\u0131yor",
+                    "failure": "Ba\u015far\u0131s\u0131z",
+                    "opened": "A\u00e7\u0131ld\u0131",
+                    "opening": "A\u00e7\u0131l\u0131yor"
+                }
+            },
+            "voltage_with_channel_name": {
+                "name": "{channel_name} voltaj\u0131"
+            },
+            "voltage_with_phase_name": {
+                "name": "Faz {phase_name} Gerilim"
+            },
+            "voltmeter": {
+                "name": "Voltmetre"
+            },
+            "voltmeter_value": {
+                "name": "Voltmetre de\u011feri"
+            },
+            "voltmeter_value_with_channel_name": {
+                "name": "{channel_name} voltmetre de\u011feri"
+            },
+            "voltmeter_with_channel_name": {
+                "name": "{channel_name} voltmetre"
+            },
+            "water_consumption": {
+                "name": "Su t\u00fcketimi"
+            },
+            "water_flow_rate": {
+                "name": "Su ak\u0131\u015f debisi"
+            },
+            "water_pressure": {
+                "name": "Su bas\u0131nc\u0131"
+            },
+            "water_temperature": {
+                "name": "Su s\u0131cakl\u0131\u011f\u0131"
+            }
+        },
+        "switch": {
+            "camera_privacy": {
+                "name": "Gizlilik"
+            },
+            "charging": {
+                "name": "\u015earj oluyor"
+            },
+            "child_lock": {
+                "name": "\u00c7ocuk kilidi"
+            },
+            "cury_away_mode": {
+                "name": "D\u0131\u015far\u0131da modu"
+            },
+            "frost_protection": {
+                "name": "Don korumas\u0131"
+            },
+            "left_slot": {
+                "name": "Sol yuva"
+            },
+            "left_slot_boost": {
+                "name": "Sol yuva art\u0131\u015f\u0131"
+            },
+            "motion_detection": {
+                "name": "Hareket alg\u0131lama"
+            },
+            "right_slot": {
+                "name": "Sa\u011f yuva"
+            },
+            "right_slot_boost": {
+                "name": "Sa\u011f yuva art\u0131\u015f\u0131"
+            },
+            "thermostat_enabled": {
+                "name": "Termostat etkinle\u015ftirildi"
+            },
+            "valve_opened": {
+                "name": "Vana a\u00e7\u0131ld\u0131"
+            },
+            "zone_with_number": {
+                "name": "B\u00f6lge {zone_number}"
+            }
+        },
+        "update": {
+            "beta_firmware": {
+                "name": "Beta yaz\u0131l\u0131m\u0131"
+            },
+            "lora_firmware": {
+                "name": "LoRa eklenti yaz\u0131l\u0131m\u0131"
+            }
+        },
+        "valve": {
+            "gas_valve": {
+                "name": "Vana"
+            }
+        }
+    },
+    "exceptions": {
+        "auth_error": {
+            "message": "Kimlik do\u011frulama ba\u015far\u0131s\u0131z oldu. {device}L\u00fctfen kimlik bilgilerinizi g\u00fcncelleyin."
+        },
+        "circuit_breaker_remote_disabled": {
+            "message": "{device} adresindeki {entity} web sitesinin devre kesicisi atm\u0131\u015f durumda ve uzaktan a\u00e7\u0131lm\u0131yor"
+        },
+        "device_communication_action_error": {
+            "message": "\u0130\u015flem \u00e7a\u011fr\u0131l\u0131rken cihaz ileti\u015fim hatas\u0131 olu\u015ftu. {entity} ile ilgili {device}"
+        },
+        "device_communication_error": {
+            "message": "Cihaz ileti\u015fiminde bir hata olu\u015ftu. {device}"
+        },
+        "device_not_found": {
+            "message": "{device} Cihaz otomasyon tetikleyicilerini yap\u0131land\u0131r\u0131rken bulunamad\u0131."
+        },
+        "device_not_initialized": {
+            "message": "{device} ba\u015flat\u0131lmad\u0131"
+        },
+        "firmware_unsupported": {
+            "message": "{device} Desteklenmeyen bir bellenim s\u00fcr\u00fcm\u00fc \u00e7al\u0131\u015f\u0131yor, l\u00fctfen bellenimi g\u00fcncelleyin."
+        },
+        "http_call_error": {
+            "message": "{device} cihaz\u0131n HTTP \u00e7a\u011fr\u0131s\u0131nda hata olu\u015ftu"
+        },
+        "invalid_trigger": {
+            "message": "Ge\u00e7ersiz cihaz otomasyon tetikleyicisi (t\u00fcr, alt t\u00fcr): {trigger}"
+        },
+        "kvs_not_supported": {
+            "message": "{device} KVS'yi desteklemiyor"
+        },
+        "ota_update_connection_error": {
+            "message": "OTA g\u00fcncellemesi ba\u015flat\u0131l\u0131rken cihaz ileti\u015fim hatas\u0131 olu\u015ftu. {device}"
+        },
+        "ota_update_rpc_error": {
+            "message": "OTA g\u00fcncellemesi tetiklenirken RPC \u00e7a\u011fr\u0131s\u0131nda hata olu\u015ftu. {device}"
+        },
+        "rpc_call_action_error": {
+            "message": "\u0130\u015flem \u00e7a\u011fr\u0131l\u0131rken RPC \u00e7a\u011fr\u0131s\u0131nda bir hata olu\u015ftu. {entity} ile ilgili {device}"
+        },
+        "rpc_call_error": {
+            "message": "RPC \u00e7a\u011fr\u0131s\u0131nda hata olu\u015ftu. {device}"
+        },
+        "unsupported_media_content_type": {
+            "message": "Shelly cihaz\u0131 i\u00e7in desteklenmeyen medya i\u00e7erik t\u00fcr\u00fc: {media_content_type}"
+        },
+        "unsupported_media_id": {
+            "message": "Shelly cihaz\u0131 i\u00e7in desteklenmeyen medya kimli\u011fi: {media_id}"
+        },
+        "unsupported_media_type": {
+            "message": "Shelly cihaz\u0131 i\u00e7in desteklenmeyen medya t\u00fcr\u00fc: {media_type}"
+        },
+        "update_error": {
+            "message": "Veri al\u0131n\u0131rken bir hata olu\u015ftu. {device}"
+        },
+        "update_error_device_disconnected": {
+            "message": "Veri al\u0131n\u0131rken bir hata olu\u015ftu. {device} \u00e7\u00fcnk\u00fc ba\u011flant\u0131s\u0131 kesildi"
+        },
+        "update_error_reconnect_error": {
+            "message": "Ba\u011flant\u0131 yeniden kurulurken bir hata olu\u015ftu. {device}"
+        },
+        "update_error_sleeping_device": {
+            "message": "Uyku cihaz\u0131 {device} G\u00fcncelleme s\u00fcresi i\u00e7inde ger\u00e7ekle\u015fmedi. {period} saniye aral\u0131\u011f\u0131"
+        }
+    },
+    "issues": {
+        "ble_scanner_firmware_unsupported": {
+            "fix_flow": {
+                "abort": {
+                    "cannot_connect": "Ba\u011flanma hatas\u0131",
+                    "update_not_available": "Cihazda yaz\u0131l\u0131m g\u00fcncellemesi yok. \u0130nternet ba\u011flant\u0131n\u0131z\u0131 (a\u011f ge\u00e7idi, DNS, saat) kontrol edin ve cihaz\u0131 yeniden ba\u015flat\u0131n."
+                },
+                "step": {
+                    "confirm": {
+                        "description": "Shelly cihaz\u0131n\u0131z {device_name} IP adresiyle {ip_address} bellenim \u00e7al\u0131\u015f\u0131yor {firmware} Aktif veya Otomatik modda BLE taray\u0131c\u0131 olarak \u00e7al\u0131\u015f\u0131r. Bu \u00fcr\u00fcn yaz\u0131l\u0131m\u0131 s\u00fcr\u00fcm\u00fc, bu BLE taray\u0131c\u0131 modlar\u0131 i\u00e7in desteklenmemektedir.\n\nEn son kararl\u0131 \u00fcr\u00fcn yaz\u0131l\u0131m\u0131 s\u00fcr\u00fcm\u00fcne OTA g\u00fcncellemesini ba\u015flatmak i\u00e7in **G\u00f6nder** d\u00fc\u011fmesini se\u00e7in.",
+                        "title": "{device_name} desteklenmeyen ayg\u0131t yaz\u0131l\u0131m\u0131n\u0131 \u00e7al\u0131\u015ft\u0131r\u0131yor"
+                    }
+                }
+            },
+            "title": "{device_name} desteklenmeyen ayg\u0131t yaz\u0131l\u0131m\u0131n\u0131 \u00e7al\u0131\u015ft\u0131r\u0131yor"
+        },
+        "coiot_unconfigured": {
+            "fix_flow": {
+                "abort": {
+                    "cannot_configure": "Cihazda CoIoT yap\u0131land\u0131r\u0131lamad\u0131. Cihaz\u0131n a\u00e7\u0131k ve eri\u015filebilir oldu\u011fundan emin olun.",
+                    "cannot_connect": "Ba\u011flanma hatas\u0131",
+                    "issue_ignored": "Sorun g\u00f6z ard\u0131 edildi"
+                },
+                "step": {
+                    "init": {
+                        "description": "{ip_address} IP adresli {device_name} Shelly cihaz\u0131n\u0131zda CoIoT devre d\u0131\u015f\u0131 b\u0131rak\u0131lm\u0131\u015f veya yanl\u0131\u015f yap\u0131land\u0131r\u0131lm\u0131\u015f. Push g\u00fcncellemelerini etkinle\u015ftirmek i\u00e7in CoIoT, Home Assistant'\u0131n IP adresi ve CoIoT ba\u011flant\u0131 noktas\u0131 ile etkinle\u015ftirilmelidir.",
+                        "menu_options": {
+                            "confirm": "CoIoT'u yap\u0131land\u0131r\u0131n",
+                            "ignore": "Yoksay"
+                        },
+                        "title": "CoIoT devre d\u0131\u015f\u0131 b\u0131rak\u0131lm\u0131\u015f veya yanl\u0131\u015f yap\u0131land\u0131r\u0131lm\u0131\u015f {device_name}"
+                    }
+                }
+            },
+            "title": "CoIoT devre d\u0131\u015f\u0131 b\u0131rak\u0131lm\u0131\u015f veya yanl\u0131\u015f yap\u0131land\u0131r\u0131lm\u0131\u015f {device_name}"
+        },
+        "deprecated_firmware": {
+            "fix_flow": {
+                "abort": {
+                    "cannot_connect": "Ba\u011flanma hatas\u0131",
+                    "update_not_available": "Cihazda yaz\u0131l\u0131m g\u00fcncellemesi yok. \u0130nternet ba\u011flant\u0131n\u0131z\u0131 (a\u011f ge\u00e7idi, DNS, saat) kontrol edin ve cihaz\u0131 yeniden ba\u015flat\u0131n."
+                },
+                "step": {
+                    "confirm": {
+                        "description": "Shelly cihaz\u0131n\u0131z {device_name} IP adresiyle {ip_address} ayg\u0131t yaz\u0131l\u0131m\u0131 \u00e7al\u0131\u015f\u0131yor {firmware}Bu \u00fcr\u00fcn yaz\u0131l\u0131m\u0131 s\u00fcr\u00fcm\u00fc, Home Assistant'tan ba\u015flayarak Shelly entegrasyonu taraf\u0131ndan desteklenmeyecektir. {ha_version}. \n \n En son kararl\u0131 \u00fcr\u00fcn yaz\u0131l\u0131m\u0131 s\u00fcr\u00fcm\u00fcne OTA g\u00fcncellemesini ba\u015flatmak i\u00e7in **G\u00f6nder** d\u00fc\u011fmesini se\u00e7in.",
+                        "title": "{device_name} g\u00fcncel olmayan bir ayg\u0131t yaz\u0131l\u0131m\u0131 \u00e7al\u0131\u015ft\u0131r\u0131yor"
+                    }
+                }
+            },
+            "title": "{device_name} g\u00fcncel olmayan bir ayg\u0131t yaz\u0131l\u0131m\u0131 \u00e7al\u0131\u015ft\u0131r\u0131yor"
+        },
+        "device_not_calibrated": {
+            "description": "{ip_address} IP adresine sahip Shelly cihaz\u0131 {device_name} kalibrasyon gerektiriyor. Cihaz\u0131 kalibre etmek i\u00e7in, vanaya uygun \u015fekilde tak\u0131ld\u0131ktan sonra yeniden ba\u015flat\u0131lmas\u0131 gerekir. Cihaz\u0131 web panelinde yeniden ba\u015flatabilir, 'Ayarlar' > 'Cihaz Yeniden Ba\u015flatma' se\u00e7ene\u011fine gidin.",
+            "title": "Shelly cihaz\u0131 {device_name} kalibre edilmemi\u015f"
+        },
+        "open_wifi_ap": {
+            "fix_flow": {
+                "abort": {
+                    "cannot_connect": "Ba\u011flanma hatas\u0131",
+                    "issue_ignored": "Sorun g\u00f6z ard\u0131 edildi"
+                },
+                "step": {
+                    "init": {
+                        "description": "Shelly cihaz\u0131n\u0131z {device_name} IP adresiyle {ip_address} Cihazda parolas\u0131z, a\u00e7\u0131k bir Wi-Fi eri\u015fim noktas\u0131 etkinle\u015ftirilmi\u015ftir. Bu, yak\u0131ndaki herkesin cihaza ba\u011flanabilece\u011fi i\u00e7in bir g\u00fcvenlik riskidir.\n\nNot: Eri\u015fim noktas\u0131n\u0131 devre d\u0131\u015f\u0131 b\u0131rak\u0131rsan\u0131z, cihaz\u0131n yeniden ba\u015flat\u0131lmas\u0131 gerekebilir.",
+                        "menu_options": {
+                            "confirm": "Wi-Fi eri\u015fim noktas\u0131n\u0131 devre d\u0131\u015f\u0131 b\u0131rak\u0131n",
+                            "ignore": "Yoksay"
+                        },
+                        "title": "Wi-Fi eri\u015fim noktas\u0131n\u0131 a\u00e7\u0131n {device_name}"
+                    }
+                }
+            },
+            "title": "Wi-Fi eri\u015fim noktas\u0131n\u0131 a\u00e7\u0131n {device_name}"
+        },
+        "outbound_websocket_incorrectly_enabled": {
+            "fix_flow": {
+                "abort": {
+                    "cannot_connect": "Ba\u011flanma hatas\u0131"
+                },
+                "step": {
+                    "confirm": {
+                        "description": "Shelly cihaz\u0131n\u0131z {device_name} IP adresiyle {ip_address} uyku modunda olmayan bir cihazd\u0131r ve Outbound WebSocket yap\u0131land\u0131rmas\u0131nda devre d\u0131\u015f\u0131 b\u0131rak\u0131lmal\u0131d\u0131r. \n \n Outbound WebSocket'\u0131 devre d\u0131\u015f\u0131 b\u0131rakmak i\u00e7in **G\u00f6nder** d\u00fc\u011fmesini se\u00e7in.",
+                        "title": "Giden WebSocket \u015fu ama\u00e7lar i\u00e7in etkinle\u015ftirildi: {device_name}"
+                    }
+                }
+            },
+            "title": "Giden WebSocket \u015fu ama\u00e7lar i\u00e7in etkinle\u015ftirildi: {device_name}"
+        },
+        "push_update_failure": {
+            "description": "Home Assistant, IP adresi {ip_address} olan Shelly cihaz\u0131ndan {device_name} push g\u00fcncellemelerini alm\u0131yor. Cihaz\u0131n web panelindeki CoIoT yap\u0131land\u0131rmas\u0131n\u0131 ve a\u011f yap\u0131land\u0131rman\u0131z\u0131 kontrol edin.",
+            "title": "Shelly cihaz\u0131 {device_name} push g\u00fcncelleme hatas\u0131"
+        },
+        "rtsp_disabled": {
+            "fix_flow": {
+                "abort": {
+                    "cannot_connect": "Ba\u011flanma hatas\u0131",
+                    "issue_ignored": "Sorun g\u00f6z ard\u0131 edildi"
+                },
+                "step": {
+                    "init": {
+                        "description": "IP adresi {ip_address} olan {device_name} adresindeki Shelly cihaz\u0131n\u0131zda kamera RTSP ak\u0131\u015flar\u0131 devre d\u0131\u015f\u0131 b\u0131rak\u0131lm\u0131\u015ft\u0131r. Kamera varl\u0131klar\u0131n\u0131n olu\u015fturulabilmesi i\u00e7in RTSP'nin etkinle\u015ftirilmesi gerekir.\n\nT\u00fcm kamera ak\u0131\u015flar\u0131 i\u00e7in RTSP'yi etkinle\u015ftirmek \u00fczere **RTSP ak\u0131\u015flar\u0131n\u0131 etkinle\u015ftir** se\u00e7ene\u011fini se\u00e7in.",
+                        "menu_options": {
+                            "confirm": "RTSP ak\u0131\u015flar\u0131n\u0131 etkinle\u015ftir",
+                            "ignore": "Yoksay"
+                        },
+                        "title": "RTSP ak\u0131\u015flar\u0131 devre d\u0131\u015f\u0131 b\u0131rak\u0131ld\u0131 {device_name}"
+                    }
+                }
+            },
+            "title": "RTSP ak\u0131\u015flar\u0131 devre d\u0131\u015f\u0131 b\u0131rak\u0131ld\u0131 {device_name}"
+        },
+        "unsupported_firmware": {
+            "description": "IP adresi {ip_address} olan Shelly cihaz\u0131n\u0131z {device_name} desteklenmeyen bir donan\u0131m yaz\u0131l\u0131m\u0131 \u00e7al\u0131\u015ft\u0131r\u0131yor. L\u00fctfen \u00fcr\u00fcn yaz\u0131l\u0131m\u0131n\u0131 g\u00fcncelleyin. \n\n Cihaz g\u00fcncelleme sunmuyorsa internet ba\u011flant\u0131s\u0131n\u0131 (a\u011f ge\u00e7idi, DNS, saat) kontrol edin ve cihaz\u0131 yeniden ba\u015flat\u0131n.",
+            "title": "{device_name} cihaz\u0131 i\u00e7in desteklenmeyen donan\u0131m yaz\u0131l\u0131m\u0131"
+        }
+    },
+    "options": {
+        "abort": {
+            "cannot_connect": "Ba\u011flanma hatas\u0131",
+            "no_scripts_support": "Cihaz scriptleri desteklemiyor ve Bluetooth taray\u0131c\u0131 olarak kullan\u0131lam\u0131yor.",
+            "zigbee_firmware": "Zigbee ayg\u0131t yaz\u0131l\u0131m\u0131na sahip bir cihaz Bluetooth taray\u0131c\u0131 olarak kullan\u0131lamaz. Cihaz\u0131 Bluetooth taray\u0131c\u0131 olarak kullanmak i\u00e7in l\u00fctfen Matter ayg\u0131t yaz\u0131l\u0131m\u0131na ge\u00e7in."
+        },
+        "step": {
+            "init": {
+                "data": {
+                    "ble_scanner_mode": "Bluetooth taray\u0131c\u0131 modu"
+                },
+                "data_description": {
+                    "ble_scanner_mode": "Bluetooth taramas\u0131 i\u00e7in kullan\u0131lacak taray\u0131c\u0131 modu."
+                },
+                "description": "\u00c7o\u011fu kurulum i\u00e7in Otomatik mod \u00f6nerilir; Shelly pasif olarak dinler ve yaln\u0131zca gerekti\u011finde k\u0131sa s\u00fcreli\u011fine aktif moda ge\u00e7er, b\u00f6ylece Bluetooth cihazlar\u0131n\u0131z\u0131n pil \u00f6mr\u00fcn\u00fc uzat\u0131r."
+            }
+        }
+    },
+    "selector": {
+        "ble_scanner_mode": {
+            "options": {
+                "active": "Aktif (daha fazla pil t\u00fcketir, en h\u0131zl\u0131 g\u00fcncellemeleri sa\u011flar)",
+                "auto": "Otomatik (\u00f6nerilir, cihaz\u0131n pil \u00f6mr\u00fcn\u00fc uzat\u0131r)",
+                "disabled": "Devre d\u0131\u015f\u0131",
+                "passive": "Pasif (en d\u00fc\u015f\u00fck cihaz pil t\u00fcketimi, baz\u0131 ayr\u0131nt\u0131lar eksik olabilir)"
+            }
+        },
+        "device": {
+            "options": {
+                "manual": "Adresi manuel olarak girin"
+            }
+        }
+    },
+    "services": {
+        "get_kvs_value": {
+            "description": "Shelly cihaz\u0131n\u0131n Anahtar-De\u011fer Deposundan bir de\u011fer al\u0131r.",
+            "fields": {
+                "device_id": {
+                    "description": "KVS de\u011ferini almak i\u00e7in kullan\u0131lacak Shelly cihaz\u0131n\u0131n kimli\u011fi.",
+                    "name": "Cihaz"
+                },
+                "key": {
+                    "description": "KVS de\u011ferinin al\u0131naca\u011f\u0131 anahtar\u0131n ad\u0131.",
+                    "name": "Anahtar"
+                }
+            },
+            "name": "Shelly KVS de\u011ferini al\u0131n"
+        },
+        "set_kvs_value": {
+            "description": "Shelly cihaz\u0131n\u0131n Anahtar-De\u011fer Deposunda bir de\u011fer ayarlar.",
+            "fields": {
+                "device_id": {
+                    "description": "KVS de\u011ferini ayarlamak i\u00e7in kullan\u0131lacak Shelly cihaz\u0131n\u0131n kimli\u011fi.",
+                    "name": "Cihaz"
+                },
+                "key": {
+                    "description": "KVS de\u011ferinin saklanaca\u011f\u0131 anahtar\u0131n ad\u0131.",
+                    "name": "Anahtar"
+                },
+                "value": {
+                    "description": "Ayarlanacak de\u011fer.",
+                    "name": "De\u011fer"
+                }
+            },
+            "name": "Shelly KVS de\u011ferini ayarlay\u0131n"
+        }
+    }
+}

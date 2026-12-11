@@ -1,0 +1,121 @@
+{
+    "common": {
+        "data_description_password": "A palavra-passe da sua conta Schlage.",
+        "data_description_username": "O endere\u00e7o de email da sua conta Schlage."
+    },
+    "config": {
+        "abort": {
+            "already_configured": "Dispositivo j\u00e1 configurado",
+            "wrong_account": "As credenciais de utilizador fornecidas n\u00e3o correspondem a esta conta Schlage."
+        },
+        "error": {
+            "invalid_auth": "Autentica\u00e7\u00e3o Inv\u00e1lida",
+            "unknown": "Erro inesperado"
+        },
+        "step": {
+            "reauth_confirm": {
+                "data": {
+                    "password": "Palavra-passe"
+                },
+                "data_description": {
+                    "password": "A palavra-passe da sua conta Schlage."
+                },
+                "description": "A integra\u00e7\u00e3o Schlage precisa reautenticar sua conta",
+                "title": "A autentica\u00e7\u00e3o expirou para {name}"
+            },
+            "user": {
+                "data": {
+                    "password": "Senha",
+                    "username": "Utilizador"
+                },
+                "data_description": {
+                    "password": "A palavra-passe da sua conta Schlage.",
+                    "username": "O endere\u00e7o de email da sua conta Schlage."
+                }
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "keypad_disabled": {
+                "name": "Teclado desativado"
+            }
+        },
+        "select": {
+            "auto_lock_time": {
+                "name": "Tempo para auto-trancar",
+                "state": {
+                    "0": "Desativado",
+                    "120": "2 minutos",
+                    "15": "15 segundos",
+                    "240": "4 minutos",
+                    "30": "30 segundos",
+                    "300": "5 minutos",
+                    "360": "6 minutos",
+                    "5": "5 segundos",
+                    "60": "1 minuto",
+                    "600": "10 minutos"
+                }
+            }
+        },
+        "switch": {
+            "beeper": {
+                "name": "Bip de press\u00e3o de teclas"
+            },
+            "lock_and_leave": {
+                "name": "Bloqueio de 1 toque"
+            }
+        }
+    },
+    "exceptions": {
+        "schlage_add_code_failed": {
+            "message": "Falha ao adicionar o c\u00f3digo PIN \u00e0 fechadura."
+        },
+        "schlage_code_exists": {
+            "message": "J\u00e1 existe um c\u00f3digo PIN com este valor na fechadura."
+        },
+        "schlage_delete_code_failed": {
+            "message": "Falha ao eliminar o c\u00f3digo PIN da fechadura."
+        },
+        "schlage_name_exists": {
+            "message": "J\u00e1 existe um c\u00f3digo PIN com o nome \"{name}\" na fechadura."
+        },
+        "schlage_refresh_failed": {
+            "message": "Erro ao atualizar dados do Schlage."
+        }
+    },
+    "services": {
+        "add_code": {
+            "description": "Adiciona um c\u00f3digo PIN a uma fechadura.",
+            "fields": {
+                "code": {
+                    "description": "O c\u00f3digo PIN a adicionar. Deve ser \u00fanico para a fechadura e ter entre 4 e 8 d\u00edgitos.",
+                    "name": "C\u00f3digo PIN"
+                },
+                "name": {
+                    "description": "Nome do c\u00f3digo PIN. Deve ser insens\u00edvel a mai\u00fasculas e min\u00fasculas e \u00fanico para a fechadura.",
+                    "name": "Nome PIN"
+                },
+                "notify_on_use": {
+                    "description": "Se a notifica\u00e7\u00e3o nativa da Schlage deve ser enviada quando este PIN \u00e9 utilizado.",
+                    "name": "Notificar quando o PIN \u00e9 utilizado"
+                }
+            },
+            "name": "Adicionar c\u00f3digo PIN"
+        },
+        "delete_code": {
+            "description": "Elimina um c\u00f3digo PIN de uma fechadura.",
+            "fields": {
+                "name": {
+                    "description": "Nome do c\u00f3digo PIN a eliminar.",
+                    "name": "Nome PIN"
+                }
+            },
+            "name": "Eliminar o c\u00f3digo PIN"
+        },
+        "get_codes": {
+            "description": "Recupera todos os c\u00f3digos PIN de uma fechadura.",
+            "name": "Obter c\u00f3digos PIN"
+        }
+    }
+}

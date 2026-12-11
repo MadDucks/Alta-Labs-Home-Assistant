@@ -1,0 +1,83 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Service is already configured"
+        },
+        "error": {
+            "cannot_connect": "Failed to connect",
+            "invalid_auth": "Invalid authentication",
+            "unknown": "Unexpected error",
+            "wrong_app": "Incorrect application reached. Please try again.",
+            "zeroconf_failed": "API key not found. Please enter it manually."
+        },
+        "step": {
+            "reauth_confirm": {
+                "description": "The Radarr integration needs to be manually re-authenticated with the Radarr API",
+                "title": "Authentication expired for {name}"
+            },
+            "user": {
+                "data": {
+                    "api_key": "API key",
+                    "url": "URL",
+                    "verify_ssl": "Verify SSL certificate"
+                },
+                "description": "API key can be retrieved automatically if login credentials were not set in application.\nYour API key can be found in Settings > General in the Radarr Web UI."
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "health": {
+                "name": "Health"
+            }
+        },
+        "sensor": {
+            "movies": {
+                "name": "Films",
+                "unit_of_measurement": "films"
+            },
+            "queue": {
+                "name": "Queue",
+                "unit_of_measurement": "films"
+            },
+            "start_time": {
+                "name": "Start time"
+            }
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "upcoming_days": "Number of upcoming days to display"
+                }
+            }
+        }
+    },
+    "services": {
+        "get_movies": {
+            "description": "Gets all movies in Radarr with their details and status.",
+            "fields": {
+                "entry_id": {
+                    "description": "ID of the config entry to use.",
+                    "name": "Radarr entry"
+                }
+            },
+            "name": "Get movies"
+        },
+        "get_queue": {
+            "description": "Gets all movies currently in the download queue with their progress and details.",
+            "fields": {
+                "entry_id": {
+                    "description": "ID of the config entry to use.",
+                    "name": "Radarr entry"
+                },
+                "max_items": {
+                    "description": "Maximum number of queue items to return (0 = no limit).",
+                    "name": "Max items"
+                }
+            },
+            "name": "Get queue"
+        }
+    }
+}

@@ -1,0 +1,55 @@
+{
+    "config": {
+        "error": {
+            "invalid_api_token": "Ung\u00fcltiger API-Schl\u00fcssel",
+            "no_site": "Kein Standort vorhanden",
+            "unknown_error": "Unerwarteter Fehler"
+        },
+        "step": {
+            "site": {
+                "data": {
+                    "site_id": "Standort-NMI",
+                    "site_name": "Name des Standorts"
+                },
+                "description": "W\u00e4hle die NMI des Standorts, den du hinzuf\u00fcgen m\u00f6chtest"
+            },
+            "user": {
+                "data": {
+                    "api_token": "API-Token",
+                    "site_id": "Site-ID"
+                },
+                "description": "Gehe zu {api_url}, um einen API-Schl\u00fcssel zu generieren"
+            }
+        }
+    },
+    "exceptions": {
+        "channel_not_found": {
+            "message": "An diesem Standort gibt es keinen {channel_type}-Kanal."
+        }
+    },
+    "selector": {
+        "channel_type": {
+            "options": {
+                "controlled_load": "Laststeuerung",
+                "feed_in": "Einspeisung",
+                "general": "Allgemein"
+            }
+        }
+    },
+    "services": {
+        "get_forecasts": {
+            "description": "Ruft Preisprognosen von Amber Electric f\u00fcr einen Standort ab.",
+            "fields": {
+                "channel_type": {
+                    "description": "Der Kanal, f\u00fcr den Prognosen abgerufen werden sollen.",
+                    "name": "Kanal-Typ"
+                },
+                "config_entry_id": {
+                    "description": "Der Konfigurationseintrag des Standorts, f\u00fcr den Prognosen abgerufen werden sollen.",
+                    "name": "Konfigurationseintrag"
+                }
+            },
+            "name": "Preisprognosen abrufen"
+        }
+    }
+}

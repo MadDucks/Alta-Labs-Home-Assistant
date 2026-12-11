@@ -1,0 +1,143 @@
+{
+    "config": {
+        "step": {
+            "user": {
+                "data": {
+                    "azimuth": "Azimut (360\u02da, 0 = sever, 90 = v\u00fdchod, 180 = jih, 270 = z\u00e1pad)",
+                    "declination": "Deklinace (0 = horizont\u00e1ln\u00ed, 90 = vertik\u00e1ln\u00ed)",
+                    "latitude": "Zem\u011bpisn\u00e1 \u0161\u00ed\u0159ka",
+                    "longitude": "Zem\u011bpisn\u00e1 d\u00e9lka",
+                    "modules_power": "Celkov\u00fd \u0161pi\u010dkov\u00fd v\u00fdkon sol\u00e1rn\u00edch modul\u016f ve Wattech"
+                },
+                "description": "Vyberte, odkud poch\u00e1z\u00ed um\u00edst\u011bn\u00ed a \u00fahly panelu. V dal\u0161\u00edm kroku se zobraz\u00ed jen dotaz na to, co zde vyberete. Senzory se na\u010d\u00edtaj\u00ed p\u0159i ka\u017ed\u00e9 aktualizaci p\u0159edpov\u011bdi. Zm\u011bna um\u00edst\u011bn\u00ed Home Assistanta spust\u00ed aktualizaci, maxim\u00e1ln\u011b jednou za interval aktualizace."
+            }
+        }
+    },
+    "config_subentries": {
+        "plane": {
+            "abort": {
+                "api_key_required": "Pro p\u0159id\u00e1n\u00ed v\u00edce ne\u017e jedn\u00e9 roviny je vy\u017eadov\u00e1n kl\u00ed\u010d API. M\u016f\u017eete ho nastavit ve volb\u00e1ch integrace.",
+                "max_planes": "M\u016f\u017eete p\u0159idat maxim\u00e1ln\u011b 4 roviny."
+            },
+            "entry_type": "Rovina",
+            "initiate_flow": {
+                "user": "P\u0159idat rovinu"
+            },
+            "step": {
+                "reconfigure": {
+                    "data": {
+                        "azimuth": "Azimut (360\u02da, 0 = sever, 90 = v\u00fdchod, 180 = jih, 270 = z\u00e1pad)",
+                        "declination": "Deklinace (0 = horizont\u00e1ln\u00ed, 90 = vertik\u00e1ln\u00ed)",
+                        "modules_power": "Celkov\u00fd \u0161pi\u010dkov\u00fd v\u00fdkon sol\u00e1rn\u00edch modul\u016f ve Wattech"
+                    },
+                    "description": "Vyberte, odkud poch\u00e1zej\u00ed \u00fahly t\u00e9to roviny."
+                },
+                "user": {
+                    "data": {
+                        "azimuth": "Azimut (360\u02da, 0 = sever, 90 = v\u00fdchod, 180 = jih, 270 = z\u00e1pad)",
+                        "declination": "Deklinace (0 = horizont\u00e1ln\u00ed, 90 = vertik\u00e1ln\u00ed)",
+                        "modules_power": "Celkov\u00fd \u0161pi\u010dkov\u00fd v\u00fdkon sol\u00e1rn\u00edch modul\u016f ve Wattech"
+                    },
+                    "description": "Vyberte, odkud poch\u00e1zej\u00ed \u00fahly nov\u00e9 roviny. V\u00edce rovin je podporov\u00e1no s p\u0159edplatn\u00fdm API Forecast.Solar."
+                }
+            }
+        }
+    },
+    "entity": {
+        "sensor": {
+            "energy_current_hour": {
+                "name": "Odhadovan\u00e1 v\u00fdroba energie - tato hodina"
+            },
+            "energy_next_hour": {
+                "name": "Odhadovan\u00e1 v\u00fdroba energie - p\u0159\u00ed\u0161t\u00ed hodina"
+            },
+            "energy_production_today": {
+                "name": "Odhadovan\u00e1 v\u00fdroba energie - dnes"
+            },
+            "energy_production_today_remaining": {
+                "name": "Odhadovan\u00e1 v\u00fdroba energie - zb\u00fdvaj\u00edc\u00ed dnes"
+            },
+            "energy_production_tomorrow": {
+                "name": "Odhadovan\u00e1 v\u00fdroba energie - z\u00edtra"
+            },
+            "power_highest_peak_time_today": {
+                "name": "Nejvy\u0161\u0161\u00ed v\u00fdkonov\u00e1 \u0161pi\u010dka - dnes"
+            },
+            "power_highest_peak_time_tomorrow": {
+                "name": "Nejvy\u0161\u0161\u00ed v\u00fdkonov\u00e1 \u0161pi\u010dka - z\u00edtra"
+            },
+            "power_production_next_12hours": {
+                "name": "Odhadovan\u00e1 v\u00fdroba v\u00fdkonu - p\u0159\u00ed\u0161t\u00edch 12 hodin"
+            },
+            "power_production_next_24hours": {
+                "name": "Odhadovan\u00e1 v\u00fdroba v\u00fdkonu - p\u0159\u00ed\u0161t\u00edch 24 hodin"
+            },
+            "power_production_next_hour": {
+                "name": "Odhadovan\u00e1 v\u00fdroba v\u00fdkonu - p\u0159\u00ed\u0161t\u00ed hodina"
+            },
+            "power_production_now": {
+                "name": "Odhadovan\u00e1 v\u00fdroba v\u00fdkonu - nyn\u00ed"
+            }
+        }
+    },
+    "exceptions": {
+        "api_key_required": {
+            "message": "Pokud je nastavena v\u00edce ne\u017e jedna rovina, je vy\u017eadov\u00e1n kl\u00ed\u010d API"
+        },
+        "end_before_start": {
+            "message": "\u010cas ukon\u010den\u00ed mus\u00ed b\u00fdt pozd\u011bj\u0161\u00ed ne\u017e \u010das zah\u00e1jen\u00ed."
+        },
+        "no_plane": {
+            "message": "Nen\u00ed nastavena \u017e\u00e1dn\u00e1 rovina, nelze nastavit Forecast.Solar"
+        }
+    },
+    "options": {
+        "error": {
+            "api_key_required": "Pro p\u0159id\u00e1n\u00ed v\u00edce ne\u017e jedn\u00e9 roviny je vy\u017eadov\u00e1n kl\u00ed\u010d API. M\u016f\u017eete ho nastavit ve volb\u00e1ch integrace.",
+            "invalid_api_key": "Neplatn\u00fd kl\u00ed\u010d API"
+        },
+        "step": {
+            "init": {
+                "data": {
+                    "api_key": "Kl\u00ed\u010d API",
+                    "damping_evening": "\u010cinitel tlumen\u00ed: upravuje v\u00fdsledky ve\u010der",
+                    "damping_morning": "\u010cinitel tlumen\u00ed: upravuje v\u00fdsledky r\u00e1no",
+                    "inverter_size": "Velikost st\u0159\u00edda\u010de (W)"
+                },
+                "description": "Tyto hodnoty umo\u017e\u0148uj\u00ed vyladit v\u00fdsledky Forecast.Solar. Pokud n\u011bkter\u00e9 pole nen\u00ed jasn\u00e9, nahl\u00e9dn\u011bte do dokumentace."
+            }
+        }
+    },
+    "selector": {
+        "forecast_resolution": {
+            "options": {
+                "hourly": "Agregov\u00e1no do cel\u00fdch hodin",
+                "raw": "Nativn\u00ed (15minutov\u00e1 nebo hodinov\u00e1, v z\u00e1vislosti na \u00fa\u010dtu)"
+            }
+        }
+    },
+    "services": {
+        "get_forecast": {
+            "description": "Vr\u00e1t\u00ed \u010dasovou \u0159adu p\u0159edpov\u011bdi produkce sol\u00e1rn\u00ed energie pro nastavenou polo\u017eku Forecast.Solar.",
+            "fields": {
+                "config_entry": {
+                    "description": "Polo\u017eka nastaven\u00ed Forecast.Solar, kter\u00e1 se m\u00e1 dotazovat.",
+                    "name": "Polo\u017eka Forecast.Solar"
+                },
+                "end": {
+                    "description": "Nejnov\u011bj\u0161\u00ed za\u010d\u00e1tek obdob\u00ed, kter\u00fd se m\u00e1 vr\u00e1tit (exkluzivn\u011b). Pokud je vynech\u00e1n, odpov\u011b\u010f obsahuje celou ulo\u017eenou p\u0159edpov\u011b\u010f.",
+                    "name": "Konec"
+                },
+                "resolution": {
+                    "description": "Rozli\u0161en\u00ed vr\u00e1cen\u00e9 \u0159ady. \"Nativn\u00ed\" pou\u017e\u00edv\u00e1 rozli\u0161en\u00ed p\u0159ed\u0159azen\u00e9 slu\u017eby Forecast.Solar (15minutov\u00e9 na placen\u00fdch \u00fa\u010dtech, hodinov\u00e9 na bezplatn\u00e9 \u00farovni). \"Hodinov\u00e9\" agreguje do cel\u00fdch hodinov\u00fdch \u00fasek\u016f.",
+                    "name": "Rozli\u0161en\u00ed"
+                },
+                "start": {
+                    "description": "Nejstar\u0161\u00ed za\u010d\u00e1tek obdob\u00ed, kter\u00e9 se m\u00e1 vr\u00e1tit (v\u010detn\u011b). Pokud je vynech\u00e1n, odpov\u011b\u010f za\u010d\u00edn\u00e1 na za\u010d\u00e1tku p\u0159edpov\u011bdi ulo\u017een\u00e9 v mezipam\u011bti.",
+                    "name": "Spustit"
+                }
+            },
+            "name": "Z\u00edskat p\u0159edpov\u011b\u010f"
+        }
+    }
+}

@@ -1,0 +1,179 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Konto ist bereits konfiguriert",
+            "connection_error": "Verbindung zu OneDrive fehlgeschlagen.",
+            "missing_configuration": "Die Komponente ist nicht konfiguriert. Bitte der Dokumentation folgen.",
+            "unknown": "Unerwarteter Fehler",
+            "wrong_drive": "Das neue Konto enth\u00e4lt nicht das zuvor konfigurierte OneDrive."
+        },
+        "create_entry": {
+            "default": "Erfolgreich authentifiziert"
+        },
+        "error": {
+            "folder_creation_error": "Ordner konnte nicht erstellt werden",
+            "folder_rename_error": "Ordner konnte nicht umbenannt werden"
+        },
+        "initiate_flow": {
+            "user": "Konto hinzuf\u00fcgen"
+        },
+        "step": {
+            "folder_name": {
+                "data": {
+                    "folder_name": "Ordnername"
+                },
+                "data_description": {
+                    "folder_name": "Name des Ordners"
+                },
+                "description": "Dieser Name wird verwendet, um einen Ordner zu erstellen, der f\u00fcr diese Home-Assistant-Instanz spezifisch ist. Dieser Ordner wird innerhalb von `{apps_folder}/{approot}` erstellt",
+                "title": "Einen Ordnernamen ausw\u00e4hlen"
+            },
+            "pick_implementation": {
+                "data": {
+                    "implementation": "OAuth-Anmeldedaten"
+                },
+                "data_description": {
+                    "implementation": "Die Anmeldedaten, die du zur Authentifizierung verwenden m\u00f6chtest."
+                },
+                "title": "Authentifizierungsmethode w\u00e4hlen"
+            },
+            "reauth_confirm": {
+                "description": "Die OneDrive-Integration muss dein Konto erneut authentifizieren",
+                "title": "Authentifizierung f\u00fcr {name} abgelaufen"
+            },
+            "reconfigure_folder": {
+                "data": {
+                    "folder_name": "Ordnername"
+                },
+                "data_description": {
+                    "folder_name": "Name des Ordners"
+                },
+                "description": "Benenne den instanzspezifischen Ordner in `{apps_folder} / {approot}` um. Dadurch wird nur der Ordner umbenannt (und kein anderer Ordner ausgew\u00e4hlt). Stelle daher sicher, dass der neue Name nicht bereits verwendet wird.",
+                "title": "Den Ordnernamen \u00e4ndern"
+            }
+        }
+    },
+    "entity": {
+        "sensor": {
+            "drive_state": {
+                "name": "Laufwerkszustand",
+                "state": {
+                    "critical": "Kritisch",
+                    "exceeded": "\u00dcberschritten",
+                    "nearing": "Nahe der Grenze",
+                    "normal": "Normal"
+                }
+            },
+            "remaining_size": {
+                "name": "Verbleibender Speicher"
+            },
+            "total_size": {
+                "name": "Insgesamt verf\u00fcgbarer Speicher"
+            },
+            "used_size": {
+                "name": "Verwendeter Speicher"
+            }
+        }
+    },
+    "exceptions": {
+        "authentication_failed": {
+            "message": "Authentifizierung fehlgeschlagen"
+        },
+        "connection_error": {
+            "message": "Verbindung zu OneDrive fehlgeschlagen."
+        },
+        "create_folder_error": {
+            "message": "Ordner konnte nicht erstellt werden: {message}"
+        },
+        "delete_error": {
+            "message": "L\u00f6schen aus OneDrive fehlgeschlagen: {paths}"
+        },
+        "failed_to_get_folder": {
+            "message": "Fehler beim Abrufen des {folder}-Ordners"
+        },
+        "failed_to_migrate_files": {
+            "message": "Migration der Metadaten in separate Dateien fehlgeschlagen"
+        },
+        "file_too_large": {
+            "message": "`{filename}` ist zu gro\u00df ({size} > {limit})"
+        },
+        "filenames_do_not_exist": {
+            "message": "Folgende Dateien sind nicht vorhanden: {filenames}"
+        },
+        "invalid_destination_path": {
+            "message": "Ung\u00fcltiger Zielpfad `{destination_path}`: darf nicht leer sein und darf keine Pfadsegmente wie `:` oder `..` enthalten."
+        },
+        "no_access_to_path": {
+            "message": "{filename} kann nicht gelesen werden, kein Zugriff auf den Pfad; `allowlist_external_dirs` in `configuration.yaml` muss m\u00f6glicherweise angepasst werden."
+        },
+        "no_files_match_pattern": {
+            "message": "Keine Dateien passen zu den folgenden Mustern: {patterns}"
+        },
+        "update_failed": {
+            "message": "Laufwerkszustand konnte nicht aktualisiert werden"
+        },
+        "upload_error": {
+            "message": "Hochladen des Inhalts fehlgeschlagen: {message}"
+        }
+    },
+    "issues": {
+        "drive_almost_full": {
+            "description": "Dein OneDrive n\u00e4hert sich der Kontingentgrenze. Wenn du dieses Limit \u00fcberschreitest, wird dein Laufwerk vor\u00fcbergehend eingefroren und deine Backups werden fehlschlagen. Bitte gib etwas Speicherplatz frei oder aktualisiere deinen OneDrive-Plan. Derzeit werden {used} GiB von {total} GiB verwendet.",
+            "title": "OneDrive nahe Datenobergrenze"
+        },
+        "drive_full": {
+            "description": "Dein OneDrive hat die Kontingentgrenze \u00fcberschritten. Das bedeutet, dass dein n\u00e4chstes Backup fehlschlagen wird. Bitte gib etwas Speicherplatz frei oder aktualisiere deinen OneDrive-Plan. Derzeit werden {used} GiB von {total} GiB verwendet.",
+            "title": "OneDrive-Datenobergrenze \u00fcberschritten"
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "delete_permanently": "Dateien endg\u00fcltig l\u00f6schen"
+                },
+                "data_description": {
+                    "delete_permanently": "Dateien l\u00f6schen, ohne sie in den Papierkorb zu verschieben"
+                },
+                "description": "Standardm\u00e4\u00dfig werden gel\u00f6schte Dateien in den Papierkorb verschoben, wo sie noch 30 Tage verf\u00fcgbar bleiben. Wenn du diese Option aktivierst, werden Dateien sofort gel\u00f6scht, wenn sie vom Backup-System bereinigt werden."
+            }
+        }
+    },
+    "services": {
+        "delete": {
+            "description": "L\u00f6scht eine oder mehrere Dateien aus OneDrive.",
+            "fields": {
+                "config_entry_id": {
+                    "description": "Der Konfigurationseintrag, der das OneDrive repr\u00e4sentiert, aus dem du l\u00f6schen m\u00f6chtest.",
+                    "name": "Konfigurationseintrag-ID"
+                },
+                "destination_path": {
+                    "description": "Ein oder mehrere Pfade zu Dateien innerhalb des OneDrive-App-Ordners (Apps/Home Assistant), die gel\u00f6scht werden sollen.",
+                    "example": "[\"fotos/schnappschuesse/bild.jpg\", \"fotos/schnappschuesse/bild2.jpg\"]",
+                    "name": "Zielpfade"
+                }
+            },
+            "name": "Dateien l\u00f6schen"
+        },
+        "upload": {
+            "description": "L\u00e4dt eine oder mehrere Dateien in OneDrive hoch.",
+            "fields": {
+                "config_entry_id": {
+                    "description": "Der Konfigurationseintrag, der das OneDrive repr\u00e4sentiert, auf das du hochladen m\u00f6chtest.",
+                    "name": "Konfigurationseintrag-ID"
+                },
+                "destination_folder": {
+                    "description": "Der Ordner innerhalb des OneDrive App-Ordners (Apps/Home Assistant), in den du die Dateien hochladen m\u00f6chtest. Wird erstellt, falls er noch nicht existiert.",
+                    "example": "photos/snapshots",
+                    "name": "Zielordner"
+                },
+                "filename": {
+                    "description": "Ein oder mehrere Pfade zu den hochzuladenden Dateien. Platzhalter werden unterst\u00fctzt, z. B. `/config/www/*.jpg`, um alle JPG-Dateien in einem Ordner hochzuladen, oder `/config/www/**/*.jpg`, um auch Unterordner einzubeziehen. Zu einem Platzhalter passende Unterordner werden im Zielordner neu erstellt. Die Zeichen `*`, `?` und `[` werden als Platzhalter behandelt \u2013 um eine Datei hochzuladen, deren Name eines dieser Zeichen w\u00f6rtlich enth\u00e4lt, stelle sicher, dass die Datei unter genau diesem Namen existiert.",
+                    "example": "{example_image_path}",
+                    "name": "Dateinamen"
+                }
+            },
+            "name": "Dateien hochladen"
+        }
+    }
+}

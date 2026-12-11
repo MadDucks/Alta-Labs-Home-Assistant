@@ -1,0 +1,156 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "A szolg\u00e1ltat\u00e1s m\u00e1r konfigur\u00e1lva van",
+            "unknown": "V\u00e1ratlan hiba"
+        },
+        "error": {
+            "cannot_connect": "Sikertelen csatlakoz\u00e1s",
+            "invalid_auth": "\u00c9rv\u00e9nytelen hiteles\u00edt\u00e9s"
+        },
+        "flow_title": "{name}",
+        "step": {
+            "reauth_confirm": {
+                "description": "A Sonarr-integr\u00e1ci\u00f3t manu\u00e1lisan \u00fajra kell hiteles\u00edteni a Sonarr API-n\u00e1l: {url}",
+                "title": "A(z) {name} hiteles\u00edt\u00e9se lej\u00e1rt"
+            },
+            "user": {
+                "data": {
+                    "api_key": "API kulcs",
+                    "url": "URL"
+                },
+                "sections": {
+                    "more_options": {
+                        "data": {
+                            "verify_ssl": "SSL-tan\u00fas\u00edtv\u00e1ny ellen\u0151rz\u00e9se"
+                        },
+                        "name": "Tov\u00e1bbi lehet\u0151s\u00e9gek"
+                    }
+                }
+            }
+        }
+    },
+    "entity": {
+        "sensor": {
+            "commands": {
+                "name": "Parancsok",
+                "unit_of_measurement": "parancs"
+            },
+            "diskspace": {
+                "name": "Lemezter\u00fclet"
+            },
+            "queue": {
+                "name": "Sor",
+                "unit_of_measurement": "epiz\u00f3d"
+            },
+            "series": {
+                "name": "M\u0171sorok",
+                "unit_of_measurement": "sorozat"
+            },
+            "upcoming": {
+                "name": "Hamarosan",
+                "unit_of_measurement": "epiz\u00f3d"
+            },
+            "wanted": {
+                "name": "Keresett",
+                "unit_of_measurement": "epiz\u00f3d"
+            }
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "upcoming_days": "A megjelen\u00edteni k\u00edv\u00e1nt k\u00f6vetkez\u0151 napok sz\u00e1ma",
+                    "wanted_max_items": "A megjelen\u00edteni k\u00edv\u00e1nt elemek maxim\u00e1lis sz\u00e1ma"
+                }
+            }
+        }
+    },
+    "services": {
+        "get_diskspace": {
+            "description": "Lek\u00e9ri a lemezter\u00fclet inform\u00e1ci\u00f3kat az \u00f6sszes konfigur\u00e1lt \u00fatvonalhoz.",
+            "fields": {
+                "entry_id": {
+                    "description": "A haszn\u00e1land\u00f3 konfigur\u00e1ci\u00f3s bejegyz\u00e9s azonos\u00edt\u00f3ja.",
+                    "name": "Sonarr bejegyz\u00e9s"
+                },
+                "space_unit": {
+                    "description": "A lemezter\u00fclet \u00e9rt\u00e9kek m\u00e9rt\u00e9kegys\u00e9ge. Haszn\u00e1ljon bin\u00e1ris egys\u00e9geket (KiB, MiB, GiB, TiB, PiB) az 1024-alap\u00fa \u00e9rt\u00e9kekhez, vagy decim\u00e1lis egys\u00e9geket (KB, MB, GB, TB, PB) az 1000-alap\u00fa \u00e9rt\u00e9kekhez. Az alap\u00e9rtelmezett a b\u00e1jt.",
+                    "name": "Ter\u00fclet m\u00e9rt\u00e9kegys\u00e9g"
+                }
+            },
+            "name": "Lemezter\u00fclet lek\u00e9r\u00e9se"
+        },
+        "get_episodes": {
+            "description": "Egy adott sorozat epiz\u00f3djainak lek\u00e9r\u00e9se.",
+            "fields": {
+                "entry_id": {
+                    "description": "A haszn\u00e1land\u00f3 konfigur\u00e1ci\u00f3s bejegyz\u00e9s azonos\u00edt\u00f3ja.",
+                    "name": "Sonarr bejegyz\u00e9s"
+                },
+                "season_number": {
+                    "description": "Opcion\u00e1lis \u00e9vadsz\u00e1m az epiz\u00f3dok sz\u0171r\u00e9s\u00e9hez.",
+                    "name": "\u00c9vadsz\u00e1m"
+                },
+                "series_id": {
+                    "description": "Annak a sorozatnak az azonos\u00edt\u00f3ja, amelynek az epiz\u00f3djait le szeretn\u00e9 k\u00e9rni.",
+                    "name": "Sorozat azonos\u00edt\u00f3"
+                }
+            },
+            "name": "Epiz\u00f3dok lek\u00e9r\u00e9se"
+        },
+        "get_queue": {
+            "description": "A let\u00f6lt\u00e9si sorban l\u00e9v\u0151 \u00f6sszes epiz\u00f3d lek\u00e9r\u00e9se a halad\u00e1sukkal \u00e9s r\u00e9szleteikkel egy\u00fctt.",
+            "fields": {
+                "entry_id": {
+                    "description": "A haszn\u00e1land\u00f3 konfigur\u00e1ci\u00f3s bejegyz\u00e9s azonos\u00edt\u00f3ja.",
+                    "name": "Sonarr bejegyz\u00e9s"
+                },
+                "max_items": {
+                    "description": "A visszaadott elemek maxim\u00e1lis sz\u00e1ma (0 = nincs korl\u00e1t).",
+                    "name": "Maxim\u00e1lis elemsz\u00e1m"
+                }
+            },
+            "name": "Sor lek\u00e9r\u00e9se"
+        },
+        "get_series": {
+            "description": "Az \u00f6sszes sorozat lek\u00e9r\u00e9se a Sonarr-b\u00f3l a r\u00e9szleteikkel \u00e9s statisztik\u00e1ikkal egy\u00fctt.",
+            "fields": {
+                "entry_id": {
+                    "description": "A haszn\u00e1land\u00f3 konfigur\u00e1ci\u00f3s bejegyz\u00e9s azonos\u00edt\u00f3ja.",
+                    "name": "Sonarr bejegyz\u00e9s"
+                }
+            },
+            "name": "Sorozatok lek\u00e9r\u00e9se"
+        },
+        "get_upcoming": {
+            "description": "A k\u00f6zelg\u0151 epiz\u00f3dok lek\u00e9r\u00e9se a napt\u00e1rb\u00f3l.",
+            "fields": {
+                "days": {
+                    "description": "A k\u00f6zelg\u0151 epiz\u00f3dok keres\u00e9s\u00e9hez el\u0151retekintend\u0151 napok sz\u00e1ma.",
+                    "name": "Napok"
+                },
+                "entry_id": {
+                    "description": "A haszn\u00e1land\u00f3 konfigur\u00e1ci\u00f3s bejegyz\u00e9s azonos\u00edt\u00f3ja.",
+                    "name": "Sonarr bejegyz\u00e9s"
+                }
+            },
+            "name": "K\u00f6zelg\u0151k lek\u00e9r\u00e9se"
+        },
+        "get_wanted": {
+            "description": "A keresett hi\u00e1nyz\u00f3 epiz\u00f3dok lek\u00e9r\u00e9se.",
+            "fields": {
+                "entry_id": {
+                    "description": "A haszn\u00e1land\u00f3 konfigur\u00e1ci\u00f3s bejegyz\u00e9s azonos\u00edt\u00f3ja.",
+                    "name": "Sonarr bejegyz\u00e9s"
+                },
+                "max_items": {
+                    "description": "A visszaadott elemek maxim\u00e1lis sz\u00e1ma (0 = nincs korl\u00e1t).",
+                    "name": "Maxim\u00e1lis elemsz\u00e1m"
+                }
+            },
+            "name": "Keresettek lek\u00e9r\u00e9se"
+        }
+    }
+}

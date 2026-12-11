@@ -1,0 +1,53 @@
+{
+    "config": {
+        "step": {
+            "user": {
+                "description": "Receive Voice over IP calls to interact with Assist."
+            }
+        }
+    },
+    "entity": {
+        "select": {
+            "pipeline": {
+                "name": "Assistant",
+                "state": {
+                    "preferred": "Preferred"
+                }
+            },
+            "pipeline_n": {
+                "name": "Assistant {index}",
+                "state": {
+                    "preferred": "Preferred"
+                }
+            },
+            "vad_sensitivity": {
+                "name": "Finished speaking detection",
+                "state": {
+                    "aggressive": "Aggressive",
+                    "default": "Default",
+                    "relaxed": "Relaxed"
+                }
+            }
+        },
+        "switch": {
+            "allow_call": {
+                "name": "Allow calls"
+            }
+        }
+    },
+    "exceptions": {
+        "non_tts_announcement": {
+            "message": "VoIP does not currently support non-TTS announcements"
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "sip_port": "SIP port",
+                    "sip_user": "SIP user"
+                }
+            }
+        }
+    }
+}

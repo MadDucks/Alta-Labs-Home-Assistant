@@ -1,0 +1,1607 @@
+{
+    "common": {
+        "abort": "Prekini",
+        "days_of_week": "Dan u nedelji",
+        "days_of_week_description": "Izaberi dane kada \u0107e ovaj raspored biti aktivan. Mo\u017ee\u0161 izabrati vi\u0161e dana.",
+        "descr_pin": "\u010cetvorocifreni kod za uklju\u010divanje ili isklju\u010divanje pode\u0161avanja",
+        "end_time": "Vreme zavr\u0161etka",
+        "end_time_description": "Vreme zavr\u0161etka ovog rasporeda, npr. 01:05 za 1:05 AM.",
+        "location_description": "Pribli\u017ena lokacija na kojoj vozilo mora da bude da bi koristilo ovaj raspored. Podrazumevana vrednost je lokacija pode\u0161ena u Home Assistant\u2011u",
+        "not_available": "Nije dostupno",
+        "one_time": "Jednokratno",
+        "one_time_description": "Da li je ovo jednokratni raspored.",
+        "precondition_time": "Vreme preduslova",
+        "precondition_time_description": "Vreme kada vozilo treba da zavr\u0161i preduslovno pode\u0161avanje, npr. 01:05 za 1:05 AM.",
+        "schedule_enable_description": "Da li ovaj raspored treba uzeti u obzir za izvr\u0161avanje.",
+        "schedule_id": "ID rasporeda",
+        "schedule_id_description": "ID rasporeda, koristite postoje\u0107i ID za izmenu.",
+        "schedule_id_remove_description": "ID rasporeda koji treba ukloniti.",
+        "schedule_name_description": "Naziv rasporeda.",
+        "start_time": "Vreme po\u010detka",
+        "start_time_description": "Vreme kada ovaj raspored po\u010dinje, npr. 01:05 za 1:05 ujutru.",
+        "vehicle": "Vozilo",
+        "vehicle_to_remove_schedule": "Vozilo sa kog \u0107e raspored biti uklonjen.",
+        "vehicle_to_schedule": "Vozilo za koje se pravi raspored.",
+        "wake_up_failed": "Neuspe\u0161no bu\u0111enje vozila: {message}",
+        "wake_up_timeout": "Vreme za bu\u0111enje vozila je isteklo"
+    },
+    "config": {
+        "abort": {
+            "already_configured": "Nalog je ve\u0107 pode\u0161en",
+            "reauth_account_mismatch": "Nalog za ponovnu prijavu se ne poklapa sa originalnim nalogom",
+            "reconfigure_account_mismatch": "Nalog za rekonfiguraciju se ne poklapa sa originalnim nalogom"
+        },
+        "error": {
+            "cannot_connect": "Povezivanje nije uspelo",
+            "invalid_access_token": "Neispravan pristupni token",
+            "subscription_required": "Potrebna je pretplata, posetite {short_url}",
+            "unknown": "Neo\u010dekivana gre\u0161ka"
+        },
+        "step": {
+            "reauth_confirm": {
+                "description": "Integracija {name} mora ponovo da autentifikuje va\u0161 nalog",
+                "title": "Prijava je istekla za {name}"
+            }
+        }
+    },
+    "config_subentries": {
+        "energy_site": {
+            "abort": {
+                "all_sites_added": "Svaki dostupan energetski objekat sa Powerwall-om na va\u0161em Teslemetry nalogu je ve\u0107 dodat za lokalno upravljanje.",
+                "already_configured": "Ure\u0111aj je ve\u0107 pode\u0161en",
+                "cannot_connect": "Povezivanje nije uspelo",
+                "entry_not_loaded": "Teslaetry nalog mora biti u\u010ditan pre pode\u0161avanja lokalne kontrole. Poku\u0161ajte ponovo kada se u\u010ditavanje zavr\u0161i.",
+                "no_powerwall": "Lokalno upravljanje zahteva Powerwall, a nijedan energetski objekat sa njim trenutno nije dostupan na va\u0161em Teslemetry nalogu.",
+                "reconfigure_successful": "Ponovno pode\u0161avanje je uspe\u0161no"
+            },
+            "entry_type": "Lokalni energetski objekat",
+            "error": {
+                "cannot_connect": "Povezivanje nije uspelo",
+                "invalid_password": "Neva\u017ee\u0107i podaci za prijavu",
+                "key_expired": "Vremenski okvir za odobrenje na va\u0161em Powerwall-u se zatvorio pre nego \u0161to je klju\u010d odobren. Po\u0161aljite zahtev da otvorite novi vremenski okvir, prebacite prekida\u010d za uklju\u010divanje/isklju\u010divanje na va\u0161em glavnom Powerwall-u na isklju\u010deno pa ponovo na uklju\u010deno da biste ga odobrili, a zatim po\u0161aljite zahtev ponovo.",
+                "key_not_approved": "Va\u0161 Powerwall sistem je odbio klju\u010d za Home Assistant jer nije odobren. Isklju\u010dite pa ponovo uklju\u010dite prekida\u010d za uklju\u010divanje/isklju\u010divanje (On/Off) na svom primarnom Powerwall-u da biste ga odobrili, a zatim po\u0161aljite ponovo.",
+                "key_not_registered": "Klju\u010d za Home Assistant vi\u0161e nije registrovan na va\u0161em Powerwall sistemu. Ponovo pokrenite pode\u0161avanje da biste ga ponovo registrovali.",
+                "key_pending": "Klju\u010d za Home Assistant jo\u0161 uvek nije odobren. Isklju\u010dite pa ponovo uklju\u010dite prekida\u010d za uklju\u010divanje/isklju\u010divanje (On/Off) na svom primarnom Powerwall-u da biste ga odobrili, a zatim po\u0161aljite ponovo."
+            },
+            "initiate_flow": {
+                "reconfigure": "Ponovo konfiguri\u0161i energetsku lokaciju",
+                "user": "Dodaj lokalnu energetsku lokaciju"
+            },
+            "step": {
+                "credentials": {
+                    "data": {
+                        "host": "Adresa hosta",
+                        "password": "Lozinka"
+                    },
+                    "description": "Unesite lokalnu mre\u017enu adresu va\u0161eg Powerwall sistema i njegovu Wi-Fi lozinku. Potrebno je uneti samo poslednjih 5 znakova lozinke \u2013 mo\u017eete ih prona\u0107i na QR nalepnici iza prednjeg poklopca va\u0161eg Powerwall-a 3 ili iza vrata Backup Gateway-a na Powerwall-u 2.",
+                    "title": "Povezivanje sa Powerwall sistemom"
+                },
+                "pair": {
+                    "description": "Isklju\u010dite pa ponovo uklju\u010dite prekida\u010d za uklju\u010divanje/isklju\u010divanje (On/Off) na svom primarnom Powerwall-u da biste odobrili pristup za Home Assistant, a zatim nastavite. Ovo je potrebno uraditi samo jednom. Kasnije uklanjanje ove integracije ne ukida ovaj pristup na va\u0161em Powerwall-u ili Backup Gateway-u.",
+                    "title": "Odobravanje klju\u010da za lokalni pristup"
+                },
+                "user": {
+                    "data": {
+                        "site_id": "Energetska lokacija"
+                    },
+                    "description": "Izaberite Teslaetry energetsku lokaciju \u010diji Powerwall \u017eelite da kontroli\u0161ete preko lokalne mre\u017ee.",
+                    "title": "Dodavanje lokalne energetske lokacije"
+                }
+            }
+        },
+        "vehicle": {
+            "abort": {
+                "all_vehicles_added": "Sva dostupna vozila na va\u0161em Teslemetry nalogu su ve\u0107 dodata kao lokalna vozila.",
+                "already_configured": "Ure\u0111aj je ve\u0107 pode\u0161en",
+                "bluetooth_not_available": "Dodavanje vozila preko Bluetooth-a zahteva Bluetooth adapter na Home Assistant hostu ili udaljeni Bluetooth proksi koji podr\u017eava aktivne veze, kao \u0161to je ESPHome Bluetooth proksi. Shelly ure\u0111aji samo oslu\u0161kuju Bluetooth ure\u0111aje i ne mogu se povezati sa vozilom.",
+                "entry_not_loaded": "Konfiguracioni unos za Teslemetry nije u\u010ditan. Proverite da li je ispravno pode\u0161en pre nego \u0161to dodate vozilo.",
+                "no_supported_vehicles": "Nijedno od preostalih vozila za dodavanje ne podr\u017eava Bluetooth komande. Vozila bez protokola za komande vozila, kao \u0161to su Model S i Model X proizvedeni pre 2021. godine, ne mogu se dodati kao lokalna vozila.",
+                "no_vehicles": "Home Assistant ne mo\u017ee da pristupi nijednom vozilu na va\u0161em Teslemetry nalogu. Proverite da li se vozilo nalazi na va\u0161em nalogu i da li Teslemetry ima pristup njemu."
+            },
+            "entry_type": "Lokalno vozilo",
+            "error": {
+                "auth_not_started": "Vozilo nije moglo da pokrene zahtev za karticu klju\u010da. Probudite vozilo, a zatim izaberite Potvrdi da biste poku\u0161ali ponovo.",
+                "cannot_connect": "Povezivanje nije uspelo",
+                "confirm_timeout": "Klju\u010d nije potvr\u0111en na ekranu vozila osetljivom na dodir na vreme. Izaberite Potvrdi, prislonite karticu klju\u010da, a zatim potvrdite zahtev na ekranu vozila osetljivom na dodir.",
+                "device_not_found": "Nijedno odgovaraju\u0107e Tesla vozilo nije prona\u0111eno u blizini putem Bluetooth-a. Proverite da li je vozilo u dometu Bluetooth adaptera ili proksija, pa poku\u0161ajte ponovo.",
+                "key_load_failed": "Datoteka Bluetooth klju\u010da {key_file} ne mo\u017ee biti u\u010ditana. Proverite da li je to va\u017ee\u0107i privatni klju\u010d i da li Home Assistant ima dozvolu za njegovo \u010ditanje, a zatim poku\u0161ajte ponovo.",
+                "key_unverified": "Klju\u010d je dodat, ali odgovor vozila nije mogao biti potvr\u0111en. Izaberite Potvrdi da biste poku\u0161ali ponovo.",
+                "no_connection_slot": "Nijedan Bluetooth adapter ili proksi koji mo\u017ee da dometi do vozila nema slobodan slot za povezivanje. Oslobodite slot za povezivanje na nekom Bluetooth proksiju ili dodajte jo\u0161 jedan proksi u blizini vozila, pa poku\u0161ajte ponovo.",
+                "pair_denied": "Klju\u010d je odbijen na ekranu vozila osetljivom na dodir. Izaberite Potvrdi i prislonite karticu klju\u010da da biste poku\u0161ali ponovo.",
+                "pair_failed": "Vozilo je odbilo klju\u010d. Proverite da nije aktiviran re\u017eim usluga (valet mode) i da vozilo ve\u0107 nema maksimalan broj klju\u010deva, pa poku\u0161ajte ponovo.",
+                "tap_timeout": "Kartica klju\u010da nije prislonjena na vreme. Izaberite Potvrdi i prislonite karticu klju\u010da u roku od 30 sekundi.",
+                "timeout": "Vreme za \u010dekanje da vozilo doda klju\u010d je isteklo. Izaberite Potvrdi i prislonite karticu klju\u010da na \u010dita\u010d kartica na centralnoj konzoli.",
+                "vehicle_busy": "Vozilo je zauzeto i mo\u017eda je ve\u0107 dostiglo maksimalan broj Bluetooth veza. Prekinite vezu sa drugim telefonima ili ure\u0111ajima u vozilu, pa poku\u0161ajte ponovo.",
+                "weak_signal": "Bluetooth signal vozila je preslab za povezivanje. Pomerite vozilo bli\u017ee Bluetooth adapteru ili dodajte Bluetooth proksi u njegovoj blizini, pa poku\u0161ajte ponovo."
+            },
+            "initiate_flow": {
+                "user": "Dodaj lokalno vozilo"
+            },
+            "progress": {
+                "pair": "Sada prislonite karticu klju\u010da na \u010dita\u010d kartica na centralnoj konzoli. Vozilo prekida \u010dekanje nakon oko 30 sekundi."
+            },
+            "step": {
+                "instructions": {
+                    "description": "Vozilo {vin} nema Bluetooth klju\u010d sistema Home Assistant na svojoj listi klju\u010deva. Ovo je o\u010dekivano prvi put, a de\u0161ava se ponovo ako je klju\u010d uklonjen iz vozila. Da biste ga dodali, izaberite **Potvrdi**, a zatim prislonite karticu klju\u010da na \u010dita\u010d kartica na centralnoj konzoli u roku od oko 30 sekundi. Na ekranu vozila osetljivom na dodir prikaza\u0107e se zahtev dok vozilo \u010deka karticu.",
+                    "title": "Dodajte klju\u010d sistema Home Assistant u vozilo"
+                },
+                "scan": {
+                    "description": "Home Assistant \u0107e potra\u017eiti vozilo {vin} preko Bluetooth-a. Proverite da li je vozilo u dometu Home Assistant Bluetooth adaptera i da li ima manje od tri telefonska klju\u010da u dometu, a zatim nastavite.",
+                    "title": "Pode\u0161avanje Bluetooth upravljanja"
+                },
+                "user": {
+                    "data": {
+                        "vin": "Vozilo"
+                    },
+                    "data_description": {
+                        "vin": "Vozilo sa naloga za koje \u017eelite da omogu\u0107ite lokalno Bluetooth upravljanje."
+                    },
+                    "description": "Izaberite koje od kompatibilnih vozila \u017eelite da konfiguri\u0161ete za lokalnu Bluetooth vezu.",
+                    "title": "Dodavanje lokalnog vozila"
+                }
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "automatic_blind_spot_camera": {
+                "name": "Automatska kamera za mrtvi ugao"
+            },
+            "automatic_emergency_braking_off": {
+                "name": "Automatsko ko\u010denje u nu\u017edi isklju\u010deno"
+            },
+            "backup_capable": {
+                "name": "Podr\u017eava rezervno napajanje"
+            },
+            "blind_spot_collision_warning_chime": {
+                "name": "Zvu\u010dno upozorenje za mrtvi ugao"
+            },
+            "bms_full_charge_complete": {
+                "name": "Maksimalno zagrevanje (BMS)"
+            },
+            "brake_pedal": {
+                "name": "Pedala ko\u010dnice"
+            },
+            "cellular": {
+                "name": "Mobilna mre\u017ea"
+            },
+            "charge_enable_request": {
+                "name": "Zahtev za omogu\u0107avanje punjenja"
+            },
+            "charge_port_cold_weather_mode": {
+                "name": "Zimski re\u017eim priklju\u010dka za punjenje"
+            },
+            "charge_state_battery_heater_on": {
+                "name": "Greja\u010d baterije"
+            },
+            "charge_state_charger_phases": {
+                "name": "Punja\u010d ima vi\u0161e faza"
+            },
+            "charge_state_conn_charge_cable": {
+                "name": "Kabl za punjenje"
+            },
+            "charge_state_preconditioning_enabled": {
+                "name": "Priprema unutra\u0161njosti je omogu\u0107ena"
+            },
+            "charge_state_scheduled_charging_pending": {
+                "name": "Zakazano punjenje \u2013 na \u010dekanju"
+            },
+            "charge_state_trip_charging": {
+                "name": "Punjenje za putovanje"
+            },
+            "climate_state_cabin_overheat_protection_actively_cooling": {
+                "name": "Za\u0161tita od pregrevanja kabine aktivna"
+            },
+            "climate_state_is_preconditioning": {
+                "name": "Priprema vozila"
+            },
+            "climate_state_is_rear_defroster_on": {
+                "name": "Greja\u010d zadnjeg stakla"
+            },
+            "components_grid_services_enabled": {
+                "name": "Mre\u017ene usluge aktivne"
+            },
+            "dc_dc_enable": {
+                "name": "Jednosmerni pretvara\u010d napona"
+            },
+            "defrost_for_preconditioning": {
+                "name": "Odmrzavanje radi pripreme"
+            },
+            "drive_rail": {
+                "name": "Pogonska \u0161ina"
+            },
+            "driver_seat_belt": {
+                "name": "Upozorenje za sigurnosni pojas voza\u010da"
+            },
+            "driver_seat_occupied": {
+                "name": "Sedi\u0161te voza\u010da zauzeto"
+            },
+            "emergency_lane_departure_avoidance": {
+                "name": "Hitno izbegavanje napu\u0161tanja trake"
+            },
+            "europe_vehicle": {
+                "name": "Evropsko vozilo"
+            },
+            "fast_charger_present": {
+                "name": "Brzi punja\u010d detektovan"
+            },
+            "gps_state": {
+                "name": "Status GPS-a"
+            },
+            "grid_services_active": {
+                "name": "Usluge mre\u017ee su aktivne"
+            },
+            "grid_status": {
+                "name": "Status mre\u017ee"
+            },
+            "guest_mode_enabled": {
+                "name": "Re\u017eim za goste aktiviran"
+            },
+            "homelink_nearby": {
+                "name": "Gara\u017ena vrata u blizini"
+            },
+            "hvac_auto_mode": {
+                "name": "Automatski re\u017eim klimatizacije"
+            },
+            "hvil": {
+                "name": "Gre\u0161ka visokonaponskog za\u0161titnog kola"
+            },
+            "lights_hazards_active": {
+                "name": "Sva \u010detiri \u017emigavca"
+            },
+            "lights_high_beams": {
+                "name": "Duga svetla"
+            },
+            "located_at_favorite": {
+                "name": "Na omiljenoj lokaciji"
+            },
+            "located_at_home": {
+                "name": "Kod ku\u0107e"
+            },
+            "located_at_work": {
+                "name": "Na poslu"
+            },
+            "offroad_lightbar_present": {
+                "name": "Terensko LED svetlo"
+            },
+            "pin_to_drive_enabled": {
+                "name": "PIN za vo\u017enju aktiviran"
+            },
+            "rear_display_hvac_enabled": {
+                "name": "Klimatizacija na zadnjem ekranu"
+            },
+            "remote_start_enabled": {
+                "name": "Daljinsko pokretanje"
+            },
+            "right_hand_drive": {
+                "name": "Volan na desnoj strani"
+            },
+            "seat_vent_enabled": {
+                "name": "Ventilacija sedi\u0161ta aktivna"
+            },
+            "service_mode": {
+                "name": "Servisni re\u017eim"
+            },
+            "speed_limit_mode": {
+                "name": "Ograni\u010denje brzine aktivno"
+            },
+            "state": {
+                "name": "Status"
+            },
+            "storm_mode_active": {
+                "name": "Aktivno pra\u0107enje oluja"
+            },
+            "supercharger_session_trip_planner": {
+                "name": "Planer putovanja sa Supercharger stanicama"
+            },
+            "vehicle_state_dashcam_state": {
+                "name": "Kontrolna kamera"
+            },
+            "vehicle_state_df": {
+                "name": "Prednja voza\u010deva vrata"
+            },
+            "vehicle_state_dr": {
+                "name": "Zadnja voza\u010deva vrata"
+            },
+            "vehicle_state_fd_window": {
+                "name": "Prednji prozor voza\u010da"
+            },
+            "vehicle_state_fp_window": {
+                "name": "Prednji prozor za putnika"
+            },
+            "vehicle_state_is_user_present": {
+                "name": "Korisnik je prisutan"
+            },
+            "vehicle_state_pf": {
+                "name": "Prednja suvoza\u010deva vrata"
+            },
+            "vehicle_state_pr": {
+                "name": "Zadnja suvoza\u010deva vrata"
+            },
+            "vehicle_state_rd_window": {
+                "name": "Zadnji prozor voza\u010da"
+            },
+            "vehicle_state_rp_window": {
+                "name": "Zadnji prozor za putnika"
+            },
+            "vehicle_state_tpms_soft_warning_fl": {
+                "name": "Upozorenje: pritisak u prednjoj levoj gumi"
+            },
+            "vehicle_state_tpms_soft_warning_fr": {
+                "name": "Upozorenje: pritisak u prednjoj desnoj gumi"
+            },
+            "vehicle_state_tpms_soft_warning_rl": {
+                "name": "Upozorenje za pritisak u zadnjoj levoj gumi"
+            },
+            "vehicle_state_tpms_soft_warning_rr": {
+                "name": "Upozorenje za pritisak u zadnjoj desnoj gumi"
+            },
+            "wifi": {
+                "name": "Wi-Fi"
+            },
+            "wiper_heat_enabled": {
+                "name": "Greja\u010d brisa\u010da"
+            }
+        },
+        "button": {
+            "boombox": {
+                "name": "Aktiviraj zvuk prde\u017ea"
+            },
+            "enable_keyless_driving": {
+                "name": "Vo\u017enja bez klju\u010da"
+            },
+            "flash_lights": {
+                "name": "Blicanje svetlima"
+            },
+            "homelink": {
+                "name": "Homelink"
+            },
+            "honk": {
+                "name": "Zatrubi sirenom"
+            },
+            "wake": {
+                "name": "Probudi"
+            }
+        },
+        "calendar": {
+            "tariff_content_v2": {
+                "name": "Kupi tarifu"
+            },
+            "tariff_content_v2_sell_tariff": {
+                "name": "Prodaj tarifu"
+            }
+        },
+        "climate": {
+            "climate_state_cabin_overheat_protection": {
+                "name": "Za\u0161tita kabine od pregrevanja"
+            },
+            "driver_temp": {
+                "name": "Klima",
+                "state_attributes": {
+                    "fan_mode": {
+                        "state": {
+                            "bioweapon": "Re\u017eim za\u0161tite od biolo\u0161kih agenasa",
+                            "off": "Isklju\u010deno"
+                        }
+                    },
+                    "preset_mode": {
+                        "state": {
+                            "camp": "Re\u017eim kampovanja",
+                            "dog": "Re\u017eim za ku\u0107ne ljubimce",
+                            "keep": "Re\u017eim zadr\u017eavanja",
+                            "off": "Normalno"
+                        }
+                    }
+                }
+            }
+        },
+        "cover": {
+            "charge_state_charge_port_door_open": {
+                "name": "Vrata priklju\u010dka za punjenje"
+            },
+            "tonneau": {
+                "name": "Poklopac prtlja\u017enika"
+            },
+            "vehicle_state_ft": {
+                "name": "Prednji prtlja\u017enik"
+            },
+            "vehicle_state_rt": {
+                "name": "Prtlja\u017enik"
+            },
+            "vehicle_state_sun_roof_state": {
+                "name": "Krovni prozor"
+            },
+            "windows": {
+                "name": "Prozori za provetravanje"
+            }
+        },
+        "device_tracker": {
+            "location": {
+                "name": "Lokacija"
+            },
+            "origin": {
+                "name": "Polazi\u0161te"
+            },
+            "route": {
+                "name": "Ruta"
+            }
+        },
+        "lock": {
+            "charge_state_charge_port_latch": {
+                "name": "Zaklju\u010davanje kabla za punjenje"
+            },
+            "vehicle_state_locked": {
+                "name": "Brava"
+            },
+            "vehicle_state_speed_limit_mode_active": {
+                "name": "Ograni\u010denje brzine"
+            }
+        },
+        "media_player": {
+            "media": {
+                "name": "Medija plejer"
+            }
+        },
+        "number": {
+            "backup_reserve_percent": {
+                "name": "Rezervna kopija energije"
+            },
+            "charge_state_charge_current_request": {
+                "name": "Struja punjenja"
+            },
+            "charge_state_charge_limit_soc": {
+                "name": "Ograni\u010denje punjenja"
+            },
+            "off_grid_vehicle_charging_reserve_percent": {
+                "name": "Rezerva za rad van mre\u017ee"
+            }
+        },
+        "select": {
+            "climate_state_seat_fan_front_left": {
+                "name": "Hla\u0111enje prednjeg levog sedi\u0161ta",
+                "state": {
+                    "high": "Visok",
+                    "low": "Nizak",
+                    "medium": "Srednji",
+                    "off": "Isklju\u010deno"
+                }
+            },
+            "climate_state_seat_fan_front_right": {
+                "name": "Hla\u0111enje prednjeg desnog sedi\u0161ta",
+                "state": {
+                    "high": "Visok",
+                    "low": "Nizak",
+                    "medium": "Srednji",
+                    "off": "Isklju\u010deno"
+                }
+            },
+            "climate_state_seat_heater_left": {
+                "name": "Grejanje prednjeg levog sedi\u0161ta",
+                "state": {
+                    "high": "Visok",
+                    "low": "Nizak",
+                    "medium": "Srednji",
+                    "off": "Isklju\u010deno"
+                }
+            },
+            "climate_state_seat_heater_rear_center": {
+                "name": "Grejanje zadnjeg sredi\u0161ta",
+                "state": {
+                    "high": "Visok",
+                    "low": "Nizak",
+                    "medium": "Srednji",
+                    "off": "Isklju\u010deno"
+                }
+            },
+            "climate_state_seat_heater_rear_left": {
+                "name": "Grejanje zadnjeg levog sedi\u0161ta",
+                "state": {
+                    "high": "Visok",
+                    "low": "Nizak",
+                    "medium": "Srednji",
+                    "off": "Isklju\u010deno"
+                }
+            },
+            "climate_state_seat_heater_rear_right": {
+                "name": "Grejanje zadnje desnog sedi\u0161ta",
+                "state": {
+                    "high": "Visok",
+                    "low": "Nizak",
+                    "medium": "Srednji",
+                    "off": "Isklju\u010deno"
+                }
+            },
+            "climate_state_seat_heater_right": {
+                "name": "Grejanje prednjeg desnog sedi\u0161ta",
+                "state": {
+                    "high": "Visok",
+                    "low": "Nizak",
+                    "medium": "Srednji",
+                    "off": "Isklju\u010deno"
+                }
+            },
+            "climate_state_seat_heater_third_row_left": {
+                "name": "Grejanje sedi\u0161ta u trec\u0301em redu levo",
+                "state": {
+                    "high": "Visok",
+                    "low": "Nizak",
+                    "medium": "Srednji",
+                    "off": "Isklju\u010deno"
+                }
+            },
+            "climate_state_seat_heater_third_row_right": {
+                "name": "Grejanje sedi\u0161ta u trec\u0301em redu desno",
+                "state": {
+                    "high": "Visok",
+                    "low": "Nizak",
+                    "medium": "Srednji",
+                    "off": "Isklju\u010deno"
+                }
+            },
+            "climate_state_steering_wheel_heat_level": {
+                "name": "Greja\u010d volana",
+                "state": {
+                    "high": "Visok",
+                    "low": "Nizak",
+                    "off": "Isklju\u010deno"
+                }
+            },
+            "components_customer_preferred_export_rule": {
+                "name": "Dozvoli predaju energije",
+                "state": {
+                    "battery_ok": "Baterija",
+                    "never": "Nikad",
+                    "pv_only": "Samo solarna energija"
+                }
+            },
+            "default_real_mode": {
+                "name": "Re\u017eimi rada",
+                "state": {
+                    "autonomous": "Autonomno",
+                    "backup": "Rezervna kopija",
+                    "self_consumption": "Sopstvena potro\u0161nja"
+                }
+            }
+        },
+        "sensor": {
+            "battery_energy_exported": {
+                "name": "Energija iz baterije"
+            },
+            "battery_energy_imported_from_generator": {
+                "name": "Punjenje baterije iz generatora"
+            },
+            "battery_energy_imported_from_grid": {
+                "name": "Punjenje baterije iz mre\u017ee"
+            },
+            "battery_energy_imported_from_solar": {
+                "name": "Punjenje baterije iz solara"
+            },
+            "battery_power": {
+                "name": "Snaga baterije"
+            },
+            "bms_state": {
+                "name": "Stanje eksternog upravljanja",
+                "state": {
+                    "charge": "Punjenje",
+                    "clear_fault": "Obri\u0161i gre\u0161ku",
+                    "drive": "Vo\u017enja",
+                    "fault": "Gre\u0161ka",
+                    "full_electric_in_motion": "Vo\u017enja na elektri\u010dni pogon",
+                    "standby": "Pripravnost",
+                    "support": "Podr\u0161ka",
+                    "system_not_available": "Sistem nedostupan",
+                    "test": "Test",
+                    "weld": "Zalepljen kontakt"
+                }
+            },
+            "brake_pedal_position": {
+                "name": "Polo\u017eaj pedale ko\u010dnice"
+            },
+            "brick_voltage_max": {
+                "name": "Maksimalni napon grupe \u0107elija"
+            },
+            "brick_voltage_min": {
+                "name": "Minimalni napon grupe \u0107elija"
+            },
+            "charge_rate_mile_per_hour": {
+                "name": "Brzina punjenja"
+            },
+            "charge_state_battery_level": {
+                "name": "Nivo baterije"
+            },
+            "charge_state_battery_range": {
+                "name": "Domet baterije"
+            },
+            "charge_state_charge_energy_added": {
+                "name": "Dodata energija punjenja"
+            },
+            "charge_state_charge_rate": {
+                "name": "Brzina punjenja"
+            },
+            "charge_state_charger_actual_current": {
+                "name": "Struja punja\u010da"
+            },
+            "charge_state_charger_power": {
+                "name": "Snaga punja\u010da"
+            },
+            "charge_state_charger_voltage": {
+                "name": "Napon punja\u010da"
+            },
+            "charge_state_charging_state": {
+                "name": "Punjenje",
+                "state": {
+                    "charging": "Punjenje",
+                    "complete": "Zavr\u0161eno",
+                    "disconnected": "Nepovezano",
+                    "no_power": "Nema napajanja",
+                    "starting": "Pokretanje",
+                    "stopped": "Zaustavljeno"
+                }
+            },
+            "charge_state_conn_charge_cable": {
+                "name": "Kabl za punjenje",
+                "state": {
+                    "gb_ac": "GB/AC",
+                    "gb_dc": "GB/DC",
+                    "iec": "IEC",
+                    "sae": "SAE"
+                }
+            },
+            "charge_state_est_battery_range": {
+                "name": "Procenjeni domet baterije"
+            },
+            "charge_state_fast_charger_type": {
+                "name": "Tip brzog punja\u010da"
+            },
+            "charge_state_ideal_battery_range": {
+                "name": "Idealni domet baterije"
+            },
+            "charge_state_minutes_to_full_charge": {
+                "name": "Vreme do potpunog punjenja"
+            },
+            "charge_state_usable_battery_level": {
+                "name": "Upotrebljivi nivo baterije"
+            },
+            "climate_state_driver_temp_setting": {
+                "name": "Pode\u0161avanje temperature voza\u010da"
+            },
+            "climate_state_inside_temp": {
+                "name": "Unutra\u0161nja temperatura"
+            },
+            "climate_state_outside_temp": {
+                "name": "Spolja\u0161nja temperatura"
+            },
+            "climate_state_passenger_temp_setting": {
+                "name": "Pode\u0161ena temperatura suvoza\u010da"
+            },
+            "consumer_energy_imported_from_battery": {
+                "name": "Potro\u0161nja direktno iz baterije"
+            },
+            "consumer_energy_imported_from_generator": {
+                "name": "Potro\u0161nja direktno iz generatora"
+            },
+            "consumer_energy_imported_from_grid": {
+                "name": "Potro\u0161nja direktno iz mre\u017ee"
+            },
+            "consumer_energy_imported_from_solar": {
+                "name": "Potro\u0161nja direktno iz solara"
+            },
+            "credit_balance": {
+                "name": "Krediti za Teslemetry komande",
+                "unit_of_measurement": "krediti"
+            },
+            "credit_quota": {
+                "name": "Iskori\u0161\u0107ena kvota Teslemetry komandi"
+            },
+            "cruise_follow_distance": {
+                "name": "Odstojanje tempomata"
+            },
+            "cruise_set_speed": {
+                "name": "Zadata brzina tempomata"
+            },
+            "current_limit_mph": {
+                "name": "Trenutno ograni\u010denje brzine"
+            },
+            "dc_charging_energy_in": {
+                "name": "Energija DC punjenja (ulaz)"
+            },
+            "dc_charging_power": {
+                "name": "DC snaga punjenja"
+            },
+            "di_axle_speed_f": {
+                "name": "Brzina osovine prednjeg invertera"
+            },
+            "di_axle_speed_r": {
+                "name": "Brzina osovine zadnjeg invertera"
+            },
+            "di_axle_speed_rel": {
+                "name": "Brzina osovine zadnjeg levog invertera"
+            },
+            "di_axle_speed_rer": {
+                "name": "Brzina osovine zadnjeg desnog invertera"
+            },
+            "di_heatsink_tf": {
+                "name": "Temperatura hladnjaka prednjeg invertera"
+            },
+            "di_heatsink_tr": {
+                "name": "Temperatura hladnjaka zadnjeg invertera"
+            },
+            "di_heatsink_trel": {
+                "name": "Temperatura hladnjaka zadnjeg levog invertera"
+            },
+            "di_heatsink_trer": {
+                "name": "Temperatura hladnjaka zadnjeg desnog invertera"
+            },
+            "di_inverter_tf": {
+                "name": "Temperatura prednjeg invertera"
+            },
+            "di_inverter_tr": {
+                "name": "Temperatura zadnjeg invertera"
+            },
+            "di_inverter_trel": {
+                "name": "Temperatura zadnjeg levog invertera"
+            },
+            "di_inverter_trer": {
+                "name": "Temperatura zadnjeg desnog invertera"
+            },
+            "di_motor_current_f": {
+                "name": "Struja motora prednjeg invertera"
+            },
+            "di_motor_current_r": {
+                "name": "Struja zadnjeg motora"
+            },
+            "di_motor_current_rel": {
+                "name": "Struja zadnjeg levog motora"
+            },
+            "di_motor_current_rer": {
+                "name": "Struja motora zadnjeg desnog invertera"
+            },
+            "di_slave_torque_cmd": {
+                "name": "Obrtni moment pomo\u0107ne pogonske jedinice"
+            },
+            "di_state_f": {
+                "name": "Prednji pogonski inverter",
+                "state": {
+                    "abort": "Prekini",
+                    "enabled": "Omogu\u0107eno",
+                    "fault": "Gre\u0161ka",
+                    "not_available": "Nije dostupno",
+                    "standby": "Pripravnost"
+                }
+            },
+            "di_state_r": {
+                "name": "Inverter zadnjeg pogona",
+                "state": {
+                    "abort": "Prekini",
+                    "enabled": "Omogu\u0107eno",
+                    "fault": "Gre\u0161ka",
+                    "not_available": "Nije dostupno",
+                    "standby": "Pripravnost"
+                }
+            },
+            "di_state_rel": {
+                "name": "Inverter zadnjeg levog pogona",
+                "state": {
+                    "abort": "Prekini",
+                    "enabled": "Omogu\u0107eno",
+                    "fault": "Gre\u0161ka",
+                    "not_available": "Nije dostupno",
+                    "standby": "Pripravnost"
+                }
+            },
+            "di_state_rer": {
+                "name": "Zadnji desni pogonski inverter",
+                "state": {
+                    "abort": "Prekini",
+                    "enabled": "Omogu\u0107eno",
+                    "fault": "Gre\u0161ka",
+                    "not_available": "Nije dostupno",
+                    "standby": "Pripravnost"
+                }
+            },
+            "di_stator_temp_f": {
+                "name": "Temperatura statora prednje pogonske jedinice"
+            },
+            "di_stator_temp_r": {
+                "name": "Temperatura statora zadnje pogonske jedinice"
+            },
+            "di_stator_temp_rel": {
+                "name": "Temperatura statora zadnje leve pogonske jedinice"
+            },
+            "di_stator_temp_rer": {
+                "name": "Temperatura statora zadnje desne pogonske jedinice"
+            },
+            "di_torque_actual_f": {
+                "name": "Stvarni obrtni moment prednje pogonske jedinice"
+            },
+            "di_torque_actual_r": {
+                "name": "Stvarni obrtni moment zadnje pogonske jedinice"
+            },
+            "di_torque_actual_rel": {
+                "name": "Stvarni obrtni moment zadnje leve pogonske jedinice"
+            },
+            "di_torque_actual_rer": {
+                "name": "Stvarni obrtni moment zadnje desne pogonske jedinice"
+            },
+            "di_torquemotor": {
+                "name": "Obrtni moment motora"
+            },
+            "di_vbat_f": {
+                "name": "Napon baterije prednjeg invertera"
+            },
+            "di_vbat_r": {
+                "name": "Napon baterije zadnjeg invertera"
+            },
+            "di_vbat_rel": {
+                "name": "Napon baterije zadnjeg levog invertera"
+            },
+            "di_vbat_rer": {
+                "name": "Napon baterije zadnjeg desnog invertera"
+            },
+            "drive_state_active_route_destination": {
+                "name": "Odredi\u0161te"
+            },
+            "drive_state_active_route_energy_at_arrival": {
+                "name": "Nivo napunjenosti pri dolasku"
+            },
+            "drive_state_active_route_miles_to_arrival": {
+                "name": "Udaljenost do dolaska"
+            },
+            "drive_state_active_route_minutes_to_arrival": {
+                "name": "Vreme do dolaska"
+            },
+            "drive_state_active_route_traffic_minutes_delay": {
+                "name": "Ka\u0161njenje u saobra\u0107aju"
+            },
+            "drive_state_power": {
+                "name": "Snaga"
+            },
+            "drive_state_shift_state": {
+                "name": "Polo\u017eaj menja\u010da",
+                "state": {
+                    "d": "Vo\u017enja",
+                    "n": "Neutralno",
+                    "p": "Parking",
+                    "r": "Rikverc"
+                }
+            },
+            "drive_state_speed": {
+                "name": "Brzina"
+            },
+            "energy_remaining": {
+                "name": "Preostala energija"
+            },
+            "estimated_hours_to_charge_termination": {
+                "name": "Preostalo sati do kraja punjenja"
+            },
+            "forward_collision_warning": {
+                "name": "Upozorenje na \u010deoni sudar",
+                "state": {
+                    "average": "Prose\u010dno",
+                    "early": "Ranije",
+                    "late": "Kasnije",
+                    "off": "Isklju\u010deno"
+                }
+            },
+            "generator_energy_exported": {
+                "name": "Generator je isporu\u010dio energiju"
+            },
+            "generator_power": {
+                "name": "Snaga generatora"
+            },
+            "gps_heading": {
+                "name": "Smer kretanja (GPS)"
+            },
+            "grid_energy_exported_from_battery": {
+                "name": "Energija iz baterije isporu\u010dena u mre\u017eu"
+            },
+            "grid_energy_exported_from_generator": {
+                "name": "Energija iz generatora isporu\u010dena u mre\u017eu"
+            },
+            "grid_energy_exported_from_solar": {
+                "name": "Energija iz solarnih panela isporu\u010dena u mre\u017eu"
+            },
+            "grid_energy_imported": {
+                "name": "Preuzeta energija iz mre\u017ee"
+            },
+            "grid_power": {
+                "name": "Snaga mre\u017ee"
+            },
+            "grid_services_energy_exported": {
+                "name": "Izvezeno za usluge mre\u017ee"
+            },
+            "grid_services_energy_imported": {
+                "name": "Preuzeto iz mre\u017enih usluga"
+            },
+            "grid_services_power": {
+                "name": "Snaga mre\u017enih usluga"
+            },
+            "guest_mode_mobile_access_state": {
+                "name": "Mobilni pristup u re\u017eimu gosta",
+                "state": {
+                    "aborted_bad_data_received": "Prekinuto \u2013 lo\u0161i podaci",
+                    "aborted_drive_auth_time_exceeded": "Prekinuto: Isteklo vreme za odobrenje vo\u017enje",
+                    "aborted_driving": "Prekinuta vo\u017enja",
+                    "aborted_fetch_failed": "Prekinuto \u2013 neuspe\u0161no preuzimanje",
+                    "aborted_guest_mode_off": "Prekinuto isklju\u010divanje re\u017eima gosta",
+                    "aborted_no_data_received": "Prekinuto: Podaci nisu primljeni",
+                    "aborted_using_ble_keys": "Prekinuto kori\u0161\u0107enjem BLE klju\u010deva",
+                    "aborted_using_remote_start": "Prekinuto kori\u0161\u0107enjem daljinskog startovanja",
+                    "aborted_valet_mode": "Prekinut re\u017eim za parkiranje",
+                    "authenticated": "Prijavljen",
+                    "dismissed_qr_code_expired": "Poni\u0161ten QR kod je istekao",
+                    "init": "Pokretanje",
+                    "not_authenticated": "Niste prijavljeni",
+                    "requesting_from_auth_d": "Zahtev ka Auth server",
+                    "requesting_from_mothership": "Upit ka serveru",
+                    "showing_qr_code": "Prikazivanje QR koda",
+                    "succeeded_paired_new_ble_key": "Uspe\u0161no uparen novi BLE klju\u010d",
+                    "swiped_away": "Uklonjeno prevla\u010denjem"
+                }
+            },
+            "homelink_device_count": {
+                "name": "Homelink ure\u0111aji",
+                "unit_of_measurement": "ure\u0111aji"
+            },
+            "hvac_fan_speed": {
+                "name": "Pode\u0161avanje brzine ventilatora klimatizacije"
+            },
+            "hvac_fan_status": {
+                "name": "Brzina ventilatora klimatizacije"
+            },
+            "hvac_left_temperature_request": {
+                "name": "Zadata temperatura levo"
+            },
+            "hvac_power_state": {
+                "name": "Status napajanja klimatizacije",
+                "state": {
+                    "off": "Isklju\u010deno",
+                    "on": "Uklju\u010deno",
+                    "overheat_protection": "Za\u0161tita od pregrevanja",
+                    "precondition": "Priprema vozila"
+                }
+            },
+            "hvac_right_temperature_request": {
+                "name": "Zadata temperatura desno"
+            },
+            "island_status": {
+                "name": "Status ostrva",
+                "state": {
+                    "island_status_unknown": "Nepoznato",
+                    "off_grid": "Van mre\u017ee",
+                    "off_grid_intentional": "Namerno van mre\u017ee",
+                    "off_grid_unintentional": "Nenamerno van mre\u017ee",
+                    "on_grid": "Na mre\u017ei"
+                }
+            },
+            "isolation_resistance": {
+                "name": "Otpor izolacije"
+            },
+            "lane_departure_avoidance": {
+                "name": "Izbegavanje napu\u0161tanja trake",
+                "state": {
+                    "assist": "Asistent",
+                    "off": "Isklju\u010deno",
+                    "warning": "Upozorenje"
+                }
+            },
+            "lateral_acceleration": {
+                "name": "Bo\u010dno ubrzanje"
+            },
+            "lifetime_energy_gained_regen": {
+                "name": "Ukupna energija dobijena regeneracijom"
+            },
+            "lifetime_energy_used": {
+                "name": "Ukupna potro\u0161ena energija tokom veka trajanja"
+            },
+            "lifetime_energy_used_drive": {
+                "name": "Ukupna potro\u0161ena energija pogona tokom veka trajanja"
+            },
+            "lights_turn_signal": {
+                "name": "\u017dmigavac",
+                "state": {
+                    "both": "Oba",
+                    "left": "Levo",
+                    "off": "Isklju\u010deno",
+                    "right": "Desno"
+                }
+            },
+            "load_power": {
+                "name": "Snaga optere\u0107enja"
+            },
+            "longitudinal_acceleration": {
+                "name": "Uzdu\u017eno ubrzanje"
+            },
+            "miles_since_reset": {
+                "name": "Kilometri od resetovanja"
+            },
+            "module_temp_max": {
+                "name": "Maksimalna temperatura modula"
+            },
+            "module_temp_min": {
+                "name": "Minimalna temperatura modula"
+            },
+            "pack_current": {
+                "name": "Struja baterije"
+            },
+            "pack_voltage": {
+                "name": "Napon baterije"
+            },
+            "paired_phone_key_and_key_fob_qty": {
+                "name": "Broj uparenih telefona i fizi\u010dkih klju\u010deva"
+            },
+            "pedal_position": {
+                "name": "Polo\u017eaj pedale"
+            },
+            "percentage_charged": {
+                "name": "Procenat napunjenosti"
+            },
+            "powershare_hours_left": {
+                "name": "Preostalo vreme napajanja (Powershare)"
+            },
+            "powershare_instantaneous_power_kw": {
+                "name": "Trenutna Powershare snaga"
+            },
+            "powershare_status": {
+                "name": "Status deljenja energije",
+                "state": {
+                    "enabled": "Omogu\u0107eno",
+                    "handshaking": "Uspostavljanje veze",
+                    "inactive": "Neaktivno",
+                    "init": "Inicijalizacija",
+                    "reconnecting": "Ponovno povezivanje",
+                    "stopped": "Zaustavljeno"
+                }
+            },
+            "powershare_stop_reason": {
+                "name": "Razlog zaustavljanja Powershare-a",
+                "state": {
+                    "authentication": "Prijava",
+                    "fault": "Gre\u0161ka",
+                    "reconnecting": "Ponovno povezivanje",
+                    "retry": "Poku\u0161aj ponovo",
+                    "soc_too_low": "Baterija je ispra\u017enjena",
+                    "user": "Korisnik"
+                }
+            },
+            "powershare_type": {
+                "name": "Tip Powershare-a",
+                "state": {
+                    "home": "Ku\u0107a",
+                    "load": "Optere\u0107enje",
+                    "none": "Nema"
+                }
+            },
+            "rated_range": {
+                "name": "Standardni domet"
+            },
+            "route_last_updated": {
+                "name": "Ruta poslednji put a\u017eurirana"
+            },
+            "scheduled_charging_mode": {
+                "name": "Re\u017eim planiranog punjenja",
+                "state": {
+                    "departure": "Polazak",
+                    "off": "Isklju\u010deno",
+                    "start_at": "Po\u010detak u zadato vreme"
+                }
+            },
+            "self_driving_miles_since_reset": {
+                "name": "Kilometri autonomne vo\u017enje od resetovanja"
+            },
+            "sentry_mode": {
+                "name": "Re\u017eim nadzora",
+                "state": {
+                    "armed": "Aktiviran",
+                    "aware": "Aktivan",
+                    "idle": "Mirovanje",
+                    "off": "Isklju\u010deno",
+                    "panic": "Panik",
+                    "quiet": "Tiho"
+                }
+            },
+            "software_update_expected_duration_minutes": {
+                "name": "O\u010dekivano trajanje a\u017euriranja softvera"
+            },
+            "solar_energy_exported": {
+                "name": "Solarno predato mre\u017ei"
+            },
+            "solar_power": {
+                "name": "Snaga solarne energije"
+            },
+            "speed_limit_warning": {
+                "name": "Upozorenje o ograni\u010denju brzine",
+                "state": {
+                    "chime": "Zvono",
+                    "display": "Prikaz",
+                    "none": "Nema"
+                }
+            },
+            "tonneau_tent_mode": {
+                "name": "Re\u017eim \u0161atora na prtlja\u017eniku",
+                "state": {
+                    "active": "Aktivno",
+                    "failed": "Neuspe\u0161no",
+                    "inactive": "Neaktivno",
+                    "moving": "U pokretu"
+                }
+            },
+            "total_battery_charge": {
+                "name": "Punjenje baterije"
+            },
+            "total_battery_discharge": {
+                "name": "Baterija je ispra\u017enjena"
+            },
+            "total_grid_energy_exported": {
+                "name": "Predato mre\u017ei"
+            },
+            "total_home_usage": {
+                "name": "Potro\u0161nja ku\u0107e"
+            },
+            "total_solar_generation": {
+                "name": "Solarna proizvodnja"
+            },
+            "tpms_hard_warnings": {
+                "name": "Kriti\u010dna upozorenja o pritisku u gumama",
+                "unit_of_measurement": "upozorenja"
+            },
+            "tpms_soft_warnings": {
+                "name": "Blaga upozorenja o pritisku u gumama",
+                "unit_of_measurement": "upozorenja"
+            },
+            "vehicle_state_odometer": {
+                "name": "Broja\u010d kilometara"
+            },
+            "vehicle_state_tpms_pressure_fl": {
+                "name": "Pritisak u prednjoj levoj gumi"
+            },
+            "vehicle_state_tpms_pressure_fr": {
+                "name": "Pritisak u prednjoj desnoj gumi"
+            },
+            "vehicle_state_tpms_pressure_rl": {
+                "name": "Pritisak u zadnjoj levoj gumi"
+            },
+            "vehicle_state_tpms_pressure_rr": {
+                "name": "Pritisak u zadnjoj desnoj gumi"
+            },
+            "vin": {
+                "name": "Vozilo",
+                "state": {
+                    "disconnected": "Nepovezano"
+                }
+            },
+            "vpp_backup_reserve_percent": {
+                "name": "VPP rezervna energija"
+            },
+            "wall_connector_fault_state": {
+                "name": "Kod stanja gre\u0161ke"
+            },
+            "wall_connector_power": {
+                "name": "Snaga"
+            },
+            "wall_connector_state": {
+                "name": "Kod stanja"
+            }
+        },
+        "switch": {
+            "charge_state_charging_state": {
+                "name": "Punjenje"
+            },
+            "climate_state_auto_seat_climate_left": {
+                "name": "Automatska klimatizacija sedi\u0161ta \u2013 levo"
+            },
+            "climate_state_auto_seat_climate_right": {
+                "name": "Automatska klimatizacija sedi\u0161ta \u2013 desno"
+            },
+            "climate_state_auto_steering_wheel_heat": {
+                "name": "Automatski greja\u010d volana"
+            },
+            "climate_state_defrost_mode": {
+                "name": "Odmrzavanje"
+            },
+            "components_disallow_charge_from_grid_with_solar_installed": {
+                "name": "Dozvoli punjenje iz mre\u017ee"
+            },
+            "guest_mode_enabled": {
+                "name": "Re\u017eim za goste"
+            },
+            "user_settings_storm_mode_enabled": {
+                "name": "Pra\u0107enje oluje"
+            },
+            "vehicle_state_sentry_mode": {
+                "name": "Re\u017eim nadzora"
+            },
+            "vehicle_state_valet_mode": {
+                "name": "Re\u017eim voznog osoblja"
+            }
+        },
+        "update": {
+            "vehicle_state_software_update_status": {
+                "name": "A\u017euriranje"
+            }
+        }
+    },
+    "exceptions": {
+        "auth_failed": {
+            "message": "Prijava nije uspela, prijavite se ponovo."
+        },
+        "auth_failed_invalid_token": {
+            "message": "Pristupni token je neispravan, molimo vas da se ponovo prijavite"
+        },
+        "auth_failed_login_required": {
+            "message": "Prijava vi\u0161e nije va\u017ee\u0107a, molimo vas da se ponovo priavite."
+        },
+        "auth_failed_migration": {
+            "message": "Migracija na OAuth nije uspela, ponovo se autentifikujte"
+        },
+        "auth_failed_subscription_required": {
+            "message": "Potrebna je Teslemetry pretplata"
+        },
+        "command_connection_error": {
+            "message": "Povezivanje sa Teslemetry sistemom nije mogu\u0107e"
+        },
+        "command_error": {
+            "message": "Komanda je vratila gre\u0161ku: {error}"
+        },
+        "command_exception": {
+            "message": "Gre\u0161ka pri izvr\u0161avanju komande: {message}"
+        },
+        "command_no_response": {
+            "message": "Naredba nije dala odgovor"
+        },
+        "command_no_result": {
+            "message": "Komanda bez rezultata"
+        },
+        "command_reason": {
+            "message": "Komanda je odbijena: {reason}"
+        },
+        "missing_scope": {
+            "message": "Nedostaje neophodna dozvola: {scope}"
+        },
+        "no_cable": {
+            "message": "Ubacite kabl da biste ga zaklju\u010dali; kabl za punjenje \u0107e se automatski zaklju\u010dati kada se pove\u017ee"
+        },
+        "no_energy_site_data_for_device": {
+            "message": "Nema podataka o energetskom sajtu za ID ure\u0111aja: {device_id}"
+        },
+        "no_vehicle_data_for_device": {
+            "message": "Nema podataka o vozilu za ID ure\u0111aja: {device_id}"
+        },
+        "not_ready_api_error": {
+            "message": "Gre\u0161ka pri komunikaciji sa Teslemetry API-jem"
+        },
+        "not_ready_connection_error": {
+            "message": "Nije mogu\u0107e povezivanje sa Teslemetry"
+        },
+        "set_scheduled_charging_time": {
+            "message": "Vreme planiranog punjenja je obavezno prilikom aktivacije"
+        },
+        "set_scheduled_departure_off_peak": {
+            "message": "Vreme zavr\u0161etka jeftine tarife je obavezno prilikom aktivacije"
+        },
+        "set_scheduled_departure_preconditioning": {
+            "message": "Vreme polaska za kondicioniranje je obavezno prilikom aktivacije"
+        },
+        "stream_disconnected": {
+            "message": "Prekinuta veza sa Teslemetry strimom"
+        },
+        "token_data_malformed": {
+            "message": "Podaci tokena su neispravni, poku\u0161ajte ponovnu autentifikaciju"
+        },
+        "update_failed": {
+            "message": "Gre\u0161ka pri preuzimanju podataka sa Teslemetry API-ja: {message}"
+        },
+        "update_failed_insufficient_credits": {
+            "message": "Teslemetry nalog nema dovoljno kredita za komande, a\u017euriranja se obustavljaju dok se krediti ne dodaju"
+        },
+        "wake_up_failed": {
+            "message": "Neuspe\u0161no bu\u0111enje vozila: {message}"
+        },
+        "wake_up_timeout": {
+            "message": "Vreme za bu\u0111enje vozila je isteklo"
+        }
+    },
+    "issues": {
+        "gateway_not_found": {
+            "fix_flow": {
+                "abort": {
+                    "cannot_connect": "Povezivanje nije uspelo",
+                    "entry_not_loaded": "Teslaetry nalog mora biti u\u010ditan pre pode\u0161avanja lokalne kontrole. Poku\u0161ajte ponovo kada se u\u010ditavanje zavr\u0161i."
+                },
+                "error": {
+                    "cannot_connect": "Povezivanje nije uspelo",
+                    "invalid_auth": "Sistem Powerwall na ovoj adresi nije prihvatio sa\u010duvanu lozinku. Proverite da li adresa pripada sistemu Powerwall za ovu energetsku lokaciju.",
+                    "key_not_approved": "Va\u0161 Powerwall sistem je odbio klju\u010d za Home Assistant jer nije odobren. Isklju\u010dite pa ponovo uklju\u010dite prekida\u010d za uklju\u010divanje/isklju\u010divanje (On/Off) na svom primarnom Powerwall-u da biste ga odobrili, a zatim po\u0161aljite ponovo."
+                },
+                "step": {
+                    "host": {
+                        "data": {
+                            "host": "Adresa hosta"
+                        },
+                        "data_description": {
+                            "host": "Adresa va\u0161eg sistema Powerwall u lokalnoj mre\u017ei."
+                        },
+                        "description": "Home Assistant ne mo\u017ee da pristupi sistemu Powerwall za {site} na njegovoj sa\u010duvanoj adresi u lokalnoj mre\u017ei, tako da lokalno upravljanje nije dostupno, a komande se \u0161alju putem oblaka. Unesite njegovu trenutnu adresu u lokalnoj mre\u017ei.",
+                        "title": "Lokalno upravljanje nije dostupno za {site}"
+                    }
+                }
+            },
+            "title": "Lokalno upravljanje nije dostupno za {site}"
+        },
+        "key": {
+            "fix_flow": {
+                "error": {
+                    "not_resolved": "Izgleda da virtuelni klju\u010d i dalje nije uparen. Dovr\u0161ite uparivanje na {link}, pa poku\u0161ajte ponovo."
+                },
+                "step": {
+                    "confirm": {
+                        "description": "Home Assistant ne mo\u017ee da \u0161alje komande vozilu {vehicle} jer Teslemetry virtuelni klju\u010d nije uparen sa vozilom. Dok se ne upari, komande poput zaklju\u010davanja, kontrole klime i punjenja ne\u0107e raditi.\n\n1. Otvorite {link}.\n2. Pratite uputstva da biste dodali virtuelni klju\u010d u {vehicle}.\n3. Izaberite Po\u0161alji ispod da biste ponovo proverili stanje.",
+                        "title": "Uparivanje virtuelnog klju\u010da za {vehicle}"
+                    }
+                }
+            },
+            "title": "Uparivanje virtuelnog klju\u010da za {vehicle}"
+        },
+        "streaming_toggle": {
+            "fix_flow": {
+                "error": {
+                    "not_resolved": "Izgleda da je strimovanje podataka i dalje onemogu\u0107eno. Omogu\u0107ite \u201eDozvoli strimovanje podataka aplikacijama tre\u0107ih strana\u201c u postavkama bezbednosti vozila, pa poku\u0161ajte ponovo."
+                },
+                "step": {
+                    "confirm": {
+                        "description": "Home Assistant ne mo\u017ee da prima podatke strimovanja iz vozila {vehicle} jer je prekida\u010d \u201eDozvoli strimovanje podataka aplikacijama tre\u0107ih strana\u201c onemogu\u0107en. Ova opcija je dostupna samo na starijim vozilima Model S i Model X sa ra\u010dunarima zasnovanim na Intel procesorima.\n\n1. U vozilu {vehicle}, otvorite Kontrole > Bezbednost.\n2. Omogu\u0107ite **Dozvoli strimovanje podataka aplikacijama tre\u0107ih strana==.\n3. Izaberite Po\u0161alji ispod da biste ponovo proverili stanje.",
+                        "title": "Omogu\u0107avanje strimovanja podataka za {vehicle}"
+                    }
+                }
+            },
+            "title": "Omogu\u0107avanje strimovanja podataka za {vehicle}"
+        }
+    },
+    "selector": {
+        "days_of_week": {
+            "options": {
+                "friday": "Petak",
+                "monday": "Ponedeljak",
+                "saturday": "Subota",
+                "sunday": "Nedelja",
+                "thursday": "\u010cetvrtak",
+                "tuesday": "Utorak",
+                "wednesday": "Sreda"
+            }
+        }
+    },
+    "services": {
+        "add_charge_schedule": {
+            "description": "Dodaje ili menja raspored punjenja vozila.",
+            "fields": {
+                "days_of_week": {
+                    "description": "Izaberi dane kada \u0107e ovaj raspored biti aktivan. Mo\u017ee\u0161 izabrati vi\u0161e dana.",
+                    "name": "Dan u nedelji"
+                },
+                "device_id": {
+                    "description": "Vozilo za koje se pravi raspored.",
+                    "name": "Vozilo"
+                },
+                "enable": {
+                    "description": "Da li ovaj raspored treba uzeti u obzir za izvr\u0161avanje.",
+                    "name": "Omogu\u0107i"
+                },
+                "end_time": {
+                    "description": "Vreme zavr\u0161etka ovog rasporeda, npr. 01:05 za 1:05 AM.",
+                    "name": "Vreme zavr\u0161etka"
+                },
+                "id": {
+                    "description": "ID rasporeda, koristite postoje\u0107i ID za izmenu.",
+                    "name": "ID rasporeda"
+                },
+                "location": {
+                    "description": "Pribli\u017ena lokacija na kojoj vozilo mora da bude da bi koristilo ovaj raspored. Podrazumevana vrednost je lokacija pode\u0161ena u Home Assistant\u2011u",
+                    "name": "Lokacija"
+                },
+                "name": {
+                    "description": "Naziv rasporeda.",
+                    "name": "Naziv"
+                },
+                "one_time": {
+                    "description": "Da li je ovo jednokratni raspored.",
+                    "name": "Jednokratno"
+                },
+                "start_time": {
+                    "description": "Vreme kada ovaj raspored po\u010dinje, npr. 01:05 za 1:05 ujutru.",
+                    "name": "Vreme po\u010detka"
+                }
+            },
+            "name": "Dodaj raspored punjenja"
+        },
+        "add_precondition_schedule": {
+            "description": "Dodaje ili menja raspored klimatizacije vozila.",
+            "fields": {
+                "days_of_week": {
+                    "description": "Izaberi dane kada \u0107e ovaj raspored biti aktivan. Mo\u017ee\u0161 izabrati vi\u0161e dana.",
+                    "name": "Dan u nedelji"
+                },
+                "device_id": {
+                    "description": "Vozilo za koje se pravi raspored.",
+                    "name": "Vozilo"
+                },
+                "enable": {
+                    "description": "Da li ovaj raspored treba uzeti u obzir za izvr\u0161avanje.",
+                    "name": "Omogu\u0107i"
+                },
+                "id": {
+                    "description": "ID rasporeda, koristite postoje\u0107i ID za izmenu.",
+                    "name": "ID rasporeda"
+                },
+                "location": {
+                    "description": "Pribli\u017ena lokacija na kojoj vozilo mora da bude da bi koristilo ovaj raspored. Podrazumevana vrednost je lokacija pode\u0161ena u Home Assistant\u2011u",
+                    "name": "Lokacija"
+                },
+                "name": {
+                    "description": "Naziv rasporeda.",
+                    "name": "Naziv"
+                },
+                "one_time": {
+                    "description": "Da li je ovo jednokratni raspored.",
+                    "name": "Jednokratno"
+                },
+                "precondition_time": {
+                    "description": "Vreme kada vozilo treba da zavr\u0161i preduslovno pode\u0161avanje, npr. 01:05 za 1:05 AM.",
+                    "name": "Vreme preduslova"
+                }
+            },
+            "name": "Dodajte raspored preduslova"
+        },
+        "navigation_gps_request": {
+            "description": "Postavlja navigaciju vozila na zadatu geografsku \u0161irinu i du\u017einu.",
+            "fields": {
+                "device_id": {
+                    "description": "Vozilo kojem se \u0161alju podaci.",
+                    "name": "Vozilo"
+                },
+                "gps": {
+                    "description": "Lokacija do koje se navigira.",
+                    "name": "Lokacija"
+                },
+                "order": {
+                    "description": "Redosled ovog odredi\u0161ta pri navo\u0111enju vi\u0161e destinacija.",
+                    "name": "Redosled"
+                }
+            },
+            "name": "Navigacija do koordinata"
+        },
+        "remove_charge_schedule": {
+            "description": "Uklanja raspored punjenja za vozilo.",
+            "fields": {
+                "device_id": {
+                    "description": "Vozilo sa kog \u0107e raspored biti uklonjen.",
+                    "name": "Vozilo"
+                },
+                "id": {
+                    "description": "ID rasporeda koji treba ukloniti.",
+                    "name": "ID rasporeda"
+                }
+            },
+            "name": "Ukloni raspored punjenja"
+        },
+        "remove_precondition_schedule": {
+            "description": "Uklanja raspored preduslovnog pode\u0161avanja za vozilo.",
+            "fields": {
+                "device_id": {
+                    "description": "Vozilo sa kog \u0107e raspored biti uklonjen.",
+                    "name": "Vozilo"
+                },
+                "id": {
+                    "description": "ID rasporeda koji treba ukloniti.",
+                    "name": "ID rasporeda"
+                }
+            },
+            "name": "Ukloni raspored preduslova"
+        },
+        "set_scheduled_charging": {
+            "description": "Postavlja vreme u koje treba pokrenuti punjenje.",
+            "fields": {
+                "device_id": {
+                    "description": "Vozilo za koje se pravi raspored.",
+                    "name": "Vozilo"
+                },
+                "enable": {
+                    "description": "Omogu\u0107ava ili onemogu\u0107ava zakazano punjenje.",
+                    "name": "Omogu\u0107i"
+                },
+                "time": {
+                    "description": "Vreme po\u010detka punjenja.",
+                    "name": "Vreme"
+                }
+            },
+            "name": "Postavi zakazano punjenje"
+        },
+        "set_scheduled_departure": {
+            "description": "Postavlja vreme polaska vozila radi zakazivanja punjenja i pripreme kabine.",
+            "fields": {
+                "departure_time": {
+                    "description": "Vreme do kojeg se vr\u0161i priprema kabine.",
+                    "name": "Vreme polaska"
+                },
+                "device_id": {
+                    "description": "Vozilo za koje se pravi raspored.",
+                    "name": "Vozilo"
+                },
+                "enable": {
+                    "description": "Omogu\u0107ite ili onemogu\u0107ite planirano vreme polaska.",
+                    "name": "Omogu\u0107i"
+                },
+                "end_off_peak_time": {
+                    "description": "Vreme do kojeg punjenje treba da bude zavr\u0161eno.",
+                    "name": "Kraj jeftine tarife"
+                },
+                "off_peak_charging_enabled": {
+                    "description": "Omogu\u0107i punjenje u periodu ni\u017ee tarife.",
+                    "name": "Punjenje u jeftinoj tarifi je omogu\u0107eno"
+                },
+                "off_peak_charging_weekdays_only": {
+                    "description": "Omogu\u0107ite punjenje u jeftinoj tarifi samo radnim danima.",
+                    "name": "Punjenje u jeftinoj tarifi samo radnim danima"
+                },
+                "preconditioning_enabled": {
+                    "description": "Omogu\u0107ite pripremu unutra\u0161njosti.",
+                    "name": "Priprema unutra\u0161njosti je omogu\u0107ena"
+                },
+                "preconditioning_weekdays_only": {
+                    "description": "Omogu\u0107ite pripremu unutra\u0161njosti samo radnim danima.",
+                    "name": "Priprema unutra\u0161njosti samo radnim danima"
+                }
+            },
+            "name": "Postavite planirano vreme polaska"
+        },
+        "speed_limit": {
+            "description": "Aktivira ograni\u010denje brzine na vozilu.",
+            "fields": {
+                "device_id": {
+                    "description": "Vozilo za koje se postavlja ograni\u010denje.",
+                    "name": "Vozilo"
+                },
+                "enable": {
+                    "description": "Omogu\u0107ite ili onemogu\u0107ite ograni\u010denje brzine.",
+                    "name": "Omogu\u0107i"
+                },
+                "pin": {
+                    "description": "\u010cetvorocifreni kod za uklju\u010divanje ili isklju\u010divanje pode\u0161avanja",
+                    "name": "PIN kod"
+                }
+            },
+            "name": "Postavite ograni\u010denje brzine"
+        },
+        "time_of_use": {
+            "description": "A\u017eurira pode\u0161avanja vremena kori\u0161\u0107enja za energetsko postrojenje.",
+            "fields": {
+                "device_id": {
+                    "description": "Energetski objekat za konfigurisanje.",
+                    "name": "Energetska objekat"
+                },
+                "tou_settings": {
+                    "description": "Pogledajte {time_of_use_url} za detalje.",
+                    "name": "Pode\u0161avanja"
+                }
+            },
+            "name": "Pode\u0161avanja vremena kori\u0161\u0107enja"
+        },
+        "valet_mode": {
+            "description": "Aktivira re\u017eim za parkiranje na vozilu.",
+            "fields": {
+                "device_id": {
+                    "description": "Vozilo za koje se postavlja ograni\u010denje.",
+                    "name": "Vozilo"
+                },
+                "enable": {
+                    "description": "Omogu\u0107ite ili onemogu\u0107ite re\u017eim ograni\u010denog pristupa.",
+                    "name": "Omogu\u0107i"
+                },
+                "pin": {
+                    "description": "\u010cetvorocifreni kod za uklju\u010divanje ili isklju\u010divanje pode\u0161avanja",
+                    "name": "PIN kod"
+                }
+            },
+            "name": "Postavite re\u017eim ograni\u010denog pristupa"
+        }
+    }
+}

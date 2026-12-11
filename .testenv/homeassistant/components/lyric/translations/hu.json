@@ -1,0 +1,121 @@
+{
+    "application_credentials": {
+        "description": "A Honeywell Lyric bejelentkez\u00e9s\u00e9hez az integr\u00e1ci\u00f3hoz sz\u00fcks\u00e9g van egy kliensazonos\u00edt\u00f3ra (Client ID) \u00e9s egy titkos kulcsra (Client Secret). Ezek megszerz\u00e9s\u00e9hez k\u00f6vesse az al\u00e1bbi l\u00e9p\u00e9seket:\n\n1. Nyissa meg a [Honeywell Lyric fejleszt\u0151i ir\u00e1ny\u00edt\u00f3pultj\u00e1t]({developer_dashboard_url})\n2. Regisztr\u00e1ljon egy fejleszt\u0151i fi\u00f3kot, ha m\u00e9g nem rendelkezik ilyennel. Ez k\u00fcl\u00f6n fi\u00f3k a Honeywell felhaszn\u00e1l\u00f3i fi\u00f3kj\u00e1t\u00f3l.\n3. Jelentkezzen be a Honeywell Lyric fejleszt\u0151i fi\u00f3kj\u00e1val.\n4. L\u00e9pjen a **My Apps** (Saj\u00e1t alkalmaz\u00e1sok) szakaszba.\n5. Kattintson a **CREATE NEW APP** (\u00daJ ALKALMAZ\u00c1S L\u00c9TREHOZ\u00c1SA) gombra.\n6. Adjon tetsz\u0151leges nevet az alkalmaz\u00e1snak.\n7. \u00c1ll\u00edtsa be a **Callback URL** mez\u0151t a(z) `{redirect_url}` \u00e9rt\u00e9kre.\n8. Mentse el a m\u00f3dos\u00edt\u00e1sokat.\n9. M\u00e1solja ki a **Consumer Key** \u00e9rt\u00e9k\u00e9t, \u00e9s illessze be ide mint **Client ID**, majd m\u00e1solja ki a **Consumer Secret** \u00e9rt\u00e9k\u00e9t, \u00e9s illessze be ide mint **Client Secret**."
+    },
+    "config": {
+        "abort": {
+            "missing_configuration": "A komponens nincs konfigur\u00e1lva. K\u00e9rem, k\u00f6vesse a dokument\u00e1ci\u00f3t.",
+            "reauth_successful": "Az \u00fajrahiteles\u00edt\u00e9s sikeres volt"
+        },
+        "create_entry": {
+            "default": "Sikeres hiteles\u00edt\u00e9s"
+        },
+        "step": {
+            "oauth_discovery": {
+                "description": "A Home Assistant tal\u00e1lt egy Honeywell Lyric eszk\u00f6zt a h\u00e1l\u00f3zat\u00e1n. Vegye figyelembe, hogy a Lyric integr\u00e1ci\u00f3 be\u00e1ll\u00edt\u00e1sa bonyolultabb lehet, mint m\u00e1s integr\u00e1ci\u00f3k\u00e9. A folytat\u00e1shoz nyomja meg a **Mehet** gombot."
+            },
+            "pick_implementation": {
+                "data": {
+                    "implementation": "Alkalmaz\u00e1s hiteles\u00edt\u0151 adatai"
+                },
+                "data_description": {
+                    "implementation": "A hiteles\u00edt\u00e9shez haszn\u00e1land\u00f3 hiteles\u00edt\u0151 adatok"
+                },
+                "title": "V\u00e1lasszon egy hiteles\u00edt\u00e9si m\u00f3dszert"
+            },
+            "reauth_confirm": {
+                "description": "A Lyric integr\u00e1ci\u00f3nak \u00fajra hiteles\u00edtenie kell a fi\u00f3kj\u00e1t.",
+                "title": "A(z) {name} hiteles\u00edt\u00e9se lej\u00e1rt"
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "device_pairing_enabled": {
+                "name": "Eszk\u00f6zp\u00e1ros\u00edt\u00e1s enged\u00e9lyezve"
+            }
+        },
+        "select": {
+            "room_priority": {
+                "name": "Szoba priorit\u00e1sa",
+                "state": {
+                    "follow_me": "K\u00f6vess engem"
+                }
+            }
+        },
+        "sensor": {
+            "indoor_humidity": {
+                "name": "Belt\u00e9ri p\u00e1ratartalom"
+            },
+            "indoor_temperature": {
+                "name": "Belt\u00e9ri h\u0151m\u00e9rs\u00e9klet"
+            },
+            "next_period_time": {
+                "name": "K\u00f6vetkez\u0151 id\u0151szak"
+            },
+            "outdoor_humidity": {
+                "name": "K\u00fclt\u00e9ri p\u00e1ratartalom"
+            },
+            "outdoor_temperature": {
+                "name": "K\u00fclt\u00e9ri h\u0151m\u00e9rs\u00e9klet"
+            },
+            "priority_status": {
+                "name": "Priorit\u00e1s \u00e1llapota",
+                "state": {
+                    "hold_until": "Tart\u00e1s eddig",
+                    "no_hold": "Nincs tart\u00e1s",
+                    "permanent_hold": "V\u00e9gleges tart\u00e1s",
+                    "temporary_hold": "Ideiglenes tart\u00e1s",
+                    "vacation_hold": "Szabads\u00e1g alatti tart\u00e1s"
+                }
+            },
+            "room_average_temperature": {
+                "name": "Szoba \u00e1tlagh\u0151m\u00e9rs\u00e9klete"
+            },
+            "room_humidity": {
+                "name": "Szoba p\u00e1ratartalom"
+            },
+            "room_temperature": {
+                "name": "Szobah\u0151m\u00e9rs\u00e9klet"
+            },
+            "schedule_status": {
+                "name": "\u00dctemez\u00e9s \u00e1llapota"
+            },
+            "setpoint_status": {
+                "name": "Be\u00e1ll\u00edt\u00e1si \u00e1llapot"
+            }
+        }
+    },
+    "exceptions": {
+        "failed_to_set_fan_mode": {
+            "message": "A ventil\u00e1tor \u00fczemm\u00f3dj\u00e1nak be\u00e1ll\u00edt\u00e1sa sikertelen."
+        },
+        "failed_to_set_hold_time": {
+            "message": "A tart\u00e1si id\u0151 be\u00e1ll\u00edt\u00e1sa sikertelen."
+        },
+        "failed_to_set_hvac_mode": {
+            "message": "A HVAC \u00fczemm\u00f3d be\u00e1ll\u00edt\u00e1sa sikertelen."
+        },
+        "failed_to_set_preset_mode": {
+            "message": "Az el\u0151re be\u00e1ll\u00edtott \u00fczemm\u00f3d be\u00e1ll\u00edt\u00e1sa sikertelen."
+        },
+        "failed_to_set_temperature": {
+            "message": "A h\u0151m\u00e9rs\u00e9klet be\u00e1ll\u00edt\u00e1sa sikertelen."
+        },
+        "invalid_fan_mode": {
+            "message": "A(z) {fan_mode} ventil\u00e1tor \u00fczemm\u00f3dot ez az eszk\u00f6z nem t\u00e1mogatja."
+        }
+    },
+    "services": {
+        "set_hold_time": {
+            "description": "Be\u00e1ll\u00edtja azt az id\u0151tartamot, ameddig a h\u0151m\u00e9rs\u00e9klet megtart\u00e1sra ker\u00fcl, fel\u00fcl\u00edrva az \u00fctemez\u00e9st.",
+            "fields": {
+                "time_period": {
+                    "description": "Az \u00fctemez\u00e9s fel\u00fcl\u00edr\u00e1s\u00e1nak id\u0151tartama.",
+                    "name": "Id\u0151tartam"
+                }
+            },
+            "name": "Tart\u00e1si id\u0151 be\u00e1ll\u00edt\u00e1sa"
+        }
+    }
+}

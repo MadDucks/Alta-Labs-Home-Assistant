@@ -1,0 +1,267 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Ger\u00e4t ist bereits konfiguriert",
+            "connection_aborted": "Verbindung fehlgeschlagen",
+            "unknown": "Unerwarteter Fehler"
+        },
+        "error": {
+            "connection_aborted": "Registrierung fehlgeschlagen, bitte versuche es erneut.",
+            "invalid_sgtin_or_pin": "Ung\u00fcltiger SGTIN- oder PIN-Code, bitte versuche es erneut.",
+            "press_the_button": "Bitte dr\u00fccke die blaue Taste.",
+            "register_failed": "Registrierung fehlgeschlagen, bitte versuche es erneut.",
+            "timeout_button": "Zeit\u00fcberschreitung beim Dr\u00fccken der blauen Taste. Bitte versuche es erneut."
+        },
+        "step": {
+            "init": {
+                "data": {
+                    "hapid": "Access Point ID (SGTIN)",
+                    "name": "Name (optional, wird als Namenspr\u00e4fix f\u00fcr alle Ger\u00e4te verwendet)",
+                    "pin": "PIN-Code"
+                },
+                "description": "Wenn du im Begriff bist, eine **Homematic IP HCU1** zu registrieren, dr\u00fccke bitte die Taste oben auf dem Ger\u00e4t, bevor du fortf\u00e4hrst. \n \nDer Registrierungsvorgang muss innerhalb von 5 Minuten abgeschlossen sein.",
+                "title": "Homematic IP Access Point ausw\u00e4hlen"
+            },
+            "link": {
+                "description": "Dr\u00fccke den blauen Taster auf dem Access Point, sowie den Knopf **OK**, um Homematic IP mit Home Assistant zu verbinden.\n\n![Position des Tasters auf dem AP](/static/images/config_flows/config_homematicip_cloud.png)",
+                "title": "Access Point verkn\u00fcpfen"
+            },
+            "reauth_confirm": {
+                "data": {
+                    "pin": "PIN-Code"
+                },
+                "description": "Das Authentifizierungstoken f\u00fcr deinen HomematicIP Access Point ist nicht mehr g\u00fcltig. Dr\u00fccke **OK** und dann die blaue Taste an deinem Access Point, um sich erneut zu registrieren.",
+                "title": "HomematicIP Access Point erneut authentifizieren"
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "chamber_degraded": {
+                "name": "Kammer degradiert"
+            },
+            "cloud_connection": {
+                "name": "Cloud-Verbindung"
+            },
+            "raining": {
+                "name": "Regen"
+            }
+        },
+        "event": {
+            "button": {
+                "name": "Taste {channel}",
+                "state_attributes": {
+                    "event_type": {
+                        "state": {
+                            "long_press": "Langes Dr\u00fccken",
+                            "long_release": "Langes Loslassen",
+                            "short_release": "Kurzes Loslassen"
+                        }
+                    }
+                }
+            }
+        },
+        "light": {
+            "optical_signal_light": {
+                "state_attributes": {
+                    "effect": {
+                        "state": {
+                            "billow": "Wellen",
+                            "blinking": "Blinken",
+                            "flash": "Blitzen",
+                            "on": "Ein"
+                        }
+                    }
+                }
+            }
+        },
+        "sensor": {
+            "channel_1_temperature": {
+                "name": "Temperatur Kanal 1"
+            },
+            "channel_2_temperature": {
+                "name": "Temperatur Kanal 2"
+            },
+            "delta_temperature": {
+                "name": "Temperaturdifferenz"
+            },
+            "duty_cycle": {
+                "name": "Tastverh\u00e4ltnis"
+            },
+            "heating": {
+                "name": "Heizen"
+            },
+            "smoke_detector_alarm_counter": {
+                "name": "Alarm-Z\u00e4hler"
+            },
+            "smoke_detector_dirt_level": {
+                "name": "Verschmutzungsgrad"
+            },
+            "smoke_detector_last_alarm": {
+                "name": "Letzter Alarm"
+            },
+            "smoke_detector_last_test": {
+                "name": "Letzter Test"
+            },
+            "smoke_detector_test_counter": {
+                "name": "Test-Z\u00e4hler"
+            },
+            "tilt_angle": {
+                "name": "Kippwinkel"
+            },
+            "tilt_state": {
+                "state": {
+                    "neutral": "Neutral",
+                    "non_neutral": "Nicht-neutral",
+                    "tilted": "Gekippt"
+                }
+            },
+            "today_rain": {
+                "name": "Heutiger Regen"
+            },
+            "window_state": {
+                "name": "Fensterzustand",
+                "state": {
+                    "closed": "Geschlossen",
+                    "open": "Ge\u00f6ffnet",
+                    "tilted": "Gekippt"
+                }
+            }
+        }
+    },
+    "exceptions": {
+        "access_point_not_found": {
+            "message": "Kein passender Access Point f\u00fcr die Access Point ID {id} gefunden."
+        },
+        "alarm_activation_blocked": {
+            "message": "Die Alarmanlage wurde nicht aktiviert, da folgende Ger\u00e4te ein Problem melden: {devices}"
+        },
+        "alarm_activation_failed": {
+            "message": "Die Alarmanlage hat den angeforderten Zustand nicht akzeptiert"
+        }
+    },
+    "services": {
+        "activate_eco_mode_with_duration": {
+            "description": "Aktiviert den Eco-Modus f\u00fcr eine bestimmte Dauer.",
+            "fields": {
+                "accesspoint_id": {
+                    "description": "Die ID des Homematic IP Access Points.",
+                    "name": "Accesspoint-ID"
+                },
+                "duration": {
+                    "description": "Die Dauer des Eco-Modus in Minuten.",
+                    "name": "Dauer"
+                }
+            },
+            "name": "Eco-Modus mit Dauer aktivieren"
+        },
+        "activate_eco_mode_with_period": {
+            "description": "Aktiviert den Eco-Modus bis zu einem bestimmten Zeitpunkt.",
+            "fields": {
+                "accesspoint_id": {
+                    "description": "Die ID des Homematic IP Access Points.",
+                    "name": "Accesspoint-ID"
+                },
+                "endtime": {
+                    "description": "Der Zeitpunkt, zu dem der Eco-Modus automatisch deaktiviert werden soll.",
+                    "name": "Endzeit"
+                }
+            },
+            "name": "Eco-Modus mit Zeitraum aktivieren"
+        },
+        "activate_vacation": {
+            "description": "Aktiviert den Urlaubsmodus bis zu einem bestimmten Zeitpunkt.",
+            "fields": {
+                "accesspoint_id": {
+                    "description": "Die ID des Homematic IP Access Points.",
+                    "name": "Accesspoint-ID"
+                },
+                "endtime": {
+                    "description": "Der Zeitpunkt, zu dem der Urlaubsmodus automatisch deaktiviert werden soll.",
+                    "name": "Endzeit"
+                },
+                "temperature": {
+                    "description": "Die eingestellte Temperatur w\u00e4hrend des Urlaubsmodus.",
+                    "name": "Temperatur"
+                }
+            },
+            "name": "Urlaub aktivieren"
+        },
+        "deactivate_eco_mode": {
+            "description": "Deaktiviert den Eco-Modus sofort.",
+            "fields": {
+                "accesspoint_id": {
+                    "description": "Die ID des Homematic IP Access Points.",
+                    "name": "Accesspoint-ID"
+                }
+            },
+            "name": "Eco-Modus deaktivieren"
+        },
+        "deactivate_vacation": {
+            "description": "Deaktiviert den Urlaubsmodus sofort.",
+            "fields": {
+                "accesspoint_id": {
+                    "description": "Die ID des Homematic IP Access Points.",
+                    "name": "Accesspoint-ID"
+                }
+            },
+            "name": "Urlaub deaktivieren"
+        },
+        "dump_hap_config": {
+            "description": "Gibt die Konfiguration des/der Homematic IP Access Points aus.",
+            "fields": {
+                "anonymize": {
+                    "description": "Soll die Konfiguration anonymisiert werden?",
+                    "name": "Anonymisieren"
+                },
+                "config_output_file_prefix": {
+                    "description": "Name der Konfigurationsdatei. Die SGTIN des HAP wird immer angeh\u00e4ngt.",
+                    "name": "Pr\u00e4fix der Konfigurationsausgabedatei"
+                },
+                "config_output_path": {
+                    "description": "Pfad, in dem die Konfiguration gespeichert werden soll. Standard ist 'Dein Home Assistant Config-Verzeichnis'.",
+                    "name": "Ausgabepfad f\u00fcr Konfiguration"
+                }
+            },
+            "name": "HAP-Konfiguration ausgeben"
+        },
+        "reset_energy_counter": {
+            "description": "Setzt den Energiez\u00e4hler einer Messeinheit zur\u00fcck.",
+            "fields": {
+                "entity_id": {
+                    "description": "Die ID der Mess-Entit\u00e4t. Verwende das Schl\u00fcsselwort \u201eall\u201c, um alle Energiez\u00e4hler zur\u00fcckzusetzen.",
+                    "name": "Entit\u00e4t"
+                }
+            },
+            "name": "Energiez\u00e4hler zur\u00fccksetzen"
+        },
+        "set_active_climate_profile": {
+            "description": "Legt den aktiven Klimaprofilindex fest.",
+            "fields": {
+                "climate_profile_index": {
+                    "description": "Der Index des Klimaprofils.",
+                    "name": "Klimaprofilindex"
+                },
+                "entity_id": {
+                    "description": "Die ID der Klima-Entit\u00e4t. Verwende das Schl\u00fcsselwort \u201eall\u201c, um das Profil f\u00fcr alle Entit\u00e4ten zu \u00e4ndern.",
+                    "name": "Entit\u00e4t"
+                }
+            },
+            "name": "Aktives Klimaprofil einstellen"
+        },
+        "set_home_cooling_mode": {
+            "description": "Stellt den Heiz-/K\u00fchlmodus f\u00fcr das gesamte Zuhause ein",
+            "fields": {
+                "accesspoint_id": {
+                    "description": "Die ID des Homematic IP Access Points.",
+                    "name": "Accesspoint-ID"
+                },
+                "cooling": {
+                    "description": "Aktivieren f\u00fcr K\u00fchlbetrieb, deaktivieren f\u00fcr Heizbetrieb",
+                    "name": "K\u00fchlung"
+                }
+            },
+            "name": "Zuhause-K\u00fchlmodus einstellen"
+        }
+    }
+}

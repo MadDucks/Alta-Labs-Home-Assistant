@@ -1,0 +1,654 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Configura\u00e7\u00e3o atualizada para o perfil.",
+            "missing_configuration": "O componente n\u00e3o est\u00e1 configurado. Por favor, siga a documenta\u00e7\u00e3o.",
+            "reauth_account_mismatch": "A conta de reautentica\u00e7\u00e3o n\u00e3o corresponde \u00e0 conta original"
+        },
+        "create_entry": {
+            "default": "Autenticado com sucesso na Tesla."
+        },
+        "error": {
+            "cannot_connect": "Falha ao conectar",
+            "invalid_domain": "Formato de dom\u00ednio inv\u00e1lido. Insira um nome de dom\u00ednio v\u00e1lido.",
+            "invalid_response": "O registro foi rejeitado pela Tesla",
+            "precondition_failed": "O dom\u00ednio n\u00e3o corresponde \u00e0s origens permitidas do aplicativo.",
+            "public_key_mismatch": "A chave p\u00fablica hospedada no seu dom\u00ednio n\u00e3o corresponde \u00e0 chave esperada. Certifique-se de que a chave p\u00fablica correta esteja hospedada no local especificado.",
+            "public_key_not_found": "Chave p\u00fablica n\u00e3o encontrada.",
+            "unknown_error": "Ocorreu um erro desconhecido: {error}"
+        },
+        "step": {
+            "domain_input": {
+                "data": {
+                    "domain": "Dom\u00ednio"
+                },
+                "data_description": {
+                    "domain": "O dom\u00ednio que hospeda sua chave p\u00fablica para autentica\u00e7\u00e3o da API Tesla Fleet."
+                },
+                "description": "Insira o dom\u00ednio que hospedar\u00e1 sua chave p\u00fablica. Normalmente, \u00e9 o dom\u00ednio da origem que voc\u00ea especificou durante o registro em {dashboard}.",
+                "title": "Registro de dom\u00ednio Tesla Fleet"
+            },
+            "domain_registration": {
+                "description": "Voc\u00ea deve hospedar a chave p\u00fablica em:\n\n{public_key_url}\n\n```\n{pem}\n```",
+                "title": "Registrando chave p\u00fablica"
+            },
+            "pick_implementation": {
+                "data": {
+                    "implementation": "Credenciais de aplicativo"
+                },
+                "data_description": {
+                    "implementation": "As credenciais que voc\u00ea deseja usar para autenticar."
+                },
+                "title": "Escolha o m\u00e9todo de autentica\u00e7\u00e3o"
+            },
+            "reauth_confirm": {
+                "description": "A integra\u00e7\u00e3o {name} precisa autenticar novamente sua conta. A reautentica\u00e7\u00e3o atualiza as permiss\u00f5es da API da Tesla concedidas ao Home Assistant, incluindo quaisquer escopos rec\u00e9m-habilitados.",
+                "title": "Autentica\u00e7\u00e3o expirada para {name}"
+            },
+            "region": {
+                "data": {
+                    "region": "Regi\u00e3o"
+                },
+                "data_description": {
+                    "region": "A regi\u00e3o na qual registrar seu aplicativo. O padr\u00e3o \u00e9 a regi\u00e3o detectada na sua conta Tesla e s\u00f3 precisa ser alterada se seus ve\u00edculos ou instala\u00e7\u00f5es de energia estiverem em uma regi\u00e3o diferente."
+                },
+                "title": "Selecionar regi\u00e3o"
+            },
+            "registration_complete": {
+                "data": {
+                    "qr_code": "C\u00f3digo QR"
+                },
+                "data_description": {
+                    "qr_code": "Escaneie este c\u00f3digo QR com seu celular para configurar a chave virtual."
+                },
+                "description": "Para habilitar a assinatura de comandos, voc\u00ea deve abrir o aplicativo Tesla, selecionar seu ve\u00edculo e, em seguida, acessar a seguinte URL para configurar uma chave virtual. Voc\u00ea deve repetir esse processo para cada ve\u00edculo.\n\n{virtual_key_url}\n\nSe posteriormente voc\u00ea habilitar permiss\u00f5es adicionais da API da Tesla, autentique novamente a integra\u00e7\u00e3o para atualizar os escopos concedidos.",
+                "title": "Assinatura de comandos"
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "backup_capable": {
+                "name": "Com capacidade de backup"
+            },
+            "charge_state_battery_heater_on": {
+                "name": "Aquecedor da bateria"
+            },
+            "charge_state_charger_phases": {
+                "name": "O carregador tem v\u00e1rias fases"
+            },
+            "charge_state_conn_charge_cable": {
+                "name": "Cabo de carga"
+            },
+            "charge_state_preconditioning_enabled": {
+                "name": "Pr\u00e9-condicionamento habilitado"
+            },
+            "charge_state_scheduled_charging_pending": {
+                "name": "Carregamento agendado pendente"
+            },
+            "charge_state_trip_charging": {
+                "name": "Carregamento de viagem"
+            },
+            "climate_state_cabin_overheat_protection_actively_cooling": {
+                "name": "Prote\u00e7\u00e3o contra superaquecimento da cabine com resfriamento ativo"
+            },
+            "climate_state_is_preconditioning": {
+                "name": "Pr\u00e9-condicionamento"
+            },
+            "components_grid_services_enabled": {
+                "name": "Servi\u00e7os de rede habilitados"
+            },
+            "grid_services_active": {
+                "name": "Servi\u00e7os de rede ativos"
+            },
+            "state": {
+                "name": "Status"
+            },
+            "storm_mode_active": {
+                "name": "Alerta de tempestade ativo"
+            },
+            "vehicle_state_dashcam_state": {
+                "name": "Dashcam"
+            },
+            "vehicle_state_df": {
+                "name": "Porta dianteira do motorista"
+            },
+            "vehicle_state_dr": {
+                "name": "Porta traseira do motorista"
+            },
+            "vehicle_state_fd_window": {
+                "name": "Janela dianteira do motorista"
+            },
+            "vehicle_state_fp_window": {
+                "name": "Janela do passageiro dianteiro"
+            },
+            "vehicle_state_is_user_present": {
+                "name": "Usu\u00e1rio presente"
+            },
+            "vehicle_state_pf": {
+                "name": "Porta dianteira do passageiro"
+            },
+            "vehicle_state_pr": {
+                "name": "Porta traseira do passageiro"
+            },
+            "vehicle_state_rd_window": {
+                "name": "Janela traseira do motorista"
+            },
+            "vehicle_state_rp_window": {
+                "name": "Janela traseira do passageiro"
+            },
+            "vehicle_state_tpms_soft_warning_fl": {
+                "name": "Aviso de press\u00e3o do pneu dianteiro esquerdo"
+            },
+            "vehicle_state_tpms_soft_warning_fr": {
+                "name": "Aviso de press\u00e3o do pneu dianteiro direito"
+            },
+            "vehicle_state_tpms_soft_warning_rl": {
+                "name": "Aviso de press\u00e3o do pneu traseiro esquerdo"
+            },
+            "vehicle_state_tpms_soft_warning_rr": {
+                "name": "Aviso de press\u00e3o do pneu traseiro direito"
+            }
+        },
+        "button": {
+            "boombox": {
+                "name": "Reproduzir peido"
+            },
+            "enable_keyless_driving": {
+                "name": "Condu\u00e7\u00e3o sem chave"
+            },
+            "flash_lights": {
+                "name": "Piscar luzes"
+            },
+            "homelink": {
+                "name": "Homelink"
+            },
+            "honk": {
+                "name": "Buzinar"
+            },
+            "wake": {
+                "name": "Despertar"
+            }
+        },
+        "climate": {
+            "climate_state_cabin_overheat_protection": {
+                "name": "Prote\u00e7\u00e3o contra superaquecimento da cabine"
+            },
+            "driver_temp": {
+                "name": "Climatiza\u00e7\u00e3o",
+                "state_attributes": {
+                    "preset_mode": {
+                        "state": {
+                            "camp": "Modo acampamento",
+                            "keep": "Modo manter",
+                            "off": "Normal"
+                        }
+                    }
+                }
+            }
+        },
+        "cover": {
+            "charge_state_charge_port_door_open": {
+                "name": "Porta do compartimento de carga"
+            },
+            "vehicle_state_ft": {
+                "name": "Frunk"
+            },
+            "vehicle_state_rt": {
+                "name": "Porta-malas"
+            },
+            "vehicle_state_sun_roof_state": {
+                "name": "Teto solar"
+            },
+            "windows": {
+                "name": "Janelas"
+            }
+        },
+        "device_tracker": {
+            "location": {
+                "name": "Localiza\u00e7\u00e3o"
+            },
+            "route": {
+                "name": "Rota"
+            }
+        },
+        "lock": {
+            "charge_state_charge_port_latch": {
+                "name": "Trava do cabo de carga"
+            },
+            "vehicle_state_locked": {
+                "name": "Fechadura"
+            }
+        },
+        "media_player": {
+            "media": {
+                "name": "Reprodutor de m\u00eddia"
+            }
+        },
+        "number": {
+            "backup_reserve_percent": {
+                "name": "Reserva de backup"
+            },
+            "charge_state_charge_current_request": {
+                "name": "Corrente de carga"
+            },
+            "charge_state_charge_limit_soc": {
+                "name": "Limite de carga"
+            },
+            "off_grid_vehicle_charging_reserve_percent": {
+                "name": "Reserva fora da rede"
+            }
+        },
+        "select": {
+            "climate_state_seat_heater_left": {
+                "name": "Aquecedor do banco dianteiro esquerdo",
+                "state": {
+                    "high": "Alto",
+                    "low": "Baixo",
+                    "medium": "M\u00e9dio",
+                    "off": "Desligado"
+                }
+            },
+            "climate_state_seat_heater_rear_center": {
+                "name": "Aquecedor do banco traseiro central",
+                "state": {
+                    "high": "Alto",
+                    "low": "Baixo",
+                    "medium": "M\u00e9dio",
+                    "off": "Desligado"
+                }
+            },
+            "climate_state_seat_heater_rear_left": {
+                "name": "Aquecedor do banco traseiro esquerdo",
+                "state": {
+                    "high": "Alto",
+                    "low": "Baixo",
+                    "medium": "M\u00e9dio",
+                    "off": "Desligado"
+                }
+            },
+            "climate_state_seat_heater_rear_right": {
+                "name": "Aquecedor do banco traseiro direito",
+                "state": {
+                    "high": "Alto",
+                    "low": "Baixo",
+                    "medium": "M\u00e9dio",
+                    "off": "Desligado"
+                }
+            },
+            "climate_state_seat_heater_right": {
+                "name": "Aquecedor do banco dianteiro direito",
+                "state": {
+                    "high": "Alto",
+                    "low": "Baixo",
+                    "medium": "M\u00e9dio",
+                    "off": "Desligado"
+                }
+            },
+            "climate_state_seat_heater_third_row_left": {
+                "name": "Aquecedor do banco esquerdo da terceira fileira",
+                "state": {
+                    "high": "Alto",
+                    "low": "Baixo",
+                    "medium": "M\u00e9dio",
+                    "off": "Desligado"
+                }
+            },
+            "climate_state_seat_heater_third_row_right": {
+                "name": "Aquecedor do banco direito da terceira fileira",
+                "state": {
+                    "high": "Alto",
+                    "low": "Baixo",
+                    "medium": "M\u00e9dio",
+                    "off": "Desligado"
+                }
+            },
+            "climate_state_steering_wheel_heat_level": {
+                "name": "Aquecedor do volante",
+                "state": {
+                    "high": "Alto",
+                    "low": "Baixo",
+                    "off": "Desligado"
+                }
+            },
+            "components_customer_preferred_export_rule": {
+                "name": "Permitir exporta\u00e7\u00e3o",
+                "state": {
+                    "battery_ok": "Bateria",
+                    "never": "Nunca",
+                    "pv_only": "Apenas solar"
+                }
+            },
+            "default_real_mode": {
+                "name": "Modo de opera\u00e7\u00e3o",
+                "state": {
+                    "autonomous": "Aut\u00f4nomo",
+                    "backup": "Backup",
+                    "self_consumption": "Autoconsumo"
+                }
+            }
+        },
+        "sensor": {
+            "battery_energy_exported": {
+                "name": "Bateria exportada"
+            },
+            "battery_energy_imported_from_generator": {
+                "name": "Bateria importada de gerador"
+            },
+            "battery_energy_imported_from_grid": {
+                "name": "Bateria importada da rede"
+            },
+            "battery_energy_imported_from_solar": {
+                "name": "Bateria importada de energia solar"
+            },
+            "battery_power": {
+                "name": "Pot\u00eancia da bateria"
+            },
+            "charge_state_battery_level": {
+                "name": "N\u00edvel da bateria"
+            },
+            "charge_state_battery_range": {
+                "name": "Autonomia da bateria"
+            },
+            "charge_state_charge_energy_added": {
+                "name": "Energia de carga adicionada"
+            },
+            "charge_state_charge_rate": {
+                "name": "Taxa de carga"
+            },
+            "charge_state_charger_actual_current": {
+                "name": "Corrente do carregador"
+            },
+            "charge_state_charger_power": {
+                "name": "Pot\u00eancia do carregador"
+            },
+            "charge_state_charger_voltage": {
+                "name": "Tens\u00e3o do carregador"
+            },
+            "charge_state_charging_state": {
+                "name": "Carregando",
+                "state": {
+                    "charging": "Carregando",
+                    "complete": "Conclu\u00eddo",
+                    "disconnected": "Desconectado",
+                    "no_power": "Sem energia",
+                    "starting": "Iniciando",
+                    "stopped": "Parado"
+                }
+            },
+            "charge_state_conn_charge_cable": {
+                "name": "Cabo de carga"
+            },
+            "charge_state_est_battery_range": {
+                "name": "Autonomia estimada da bateria"
+            },
+            "charge_state_fast_charger_type": {
+                "name": "Tipo de carregador r\u00e1pido"
+            },
+            "charge_state_ideal_battery_range": {
+                "name": "Autonomia ideal da bateria"
+            },
+            "charge_state_minutes_to_full_charge": {
+                "name": "Tempo at\u00e9 a carga completa"
+            },
+            "charge_state_usable_battery_level": {
+                "name": "N\u00edvel de bateria utiliz\u00e1vel"
+            },
+            "climate_state_driver_temp_setting": {
+                "name": "Configura\u00e7\u00e3o de temperatura do motorista"
+            },
+            "climate_state_inside_temp": {
+                "name": "Temperatura interna"
+            },
+            "climate_state_outside_temp": {
+                "name": "Temperatura externa"
+            },
+            "climate_state_passenger_temp_setting": {
+                "name": "Configura\u00e7\u00e3o de temperatura do passageiro"
+            },
+            "consumer_energy_imported_from_battery": {
+                "name": "Consumidor importado da bateria"
+            },
+            "consumer_energy_imported_from_generator": {
+                "name": "Consumidor importado do gerador"
+            },
+            "consumer_energy_imported_from_grid": {
+                "name": "Consumidor importado da rede"
+            },
+            "consumer_energy_imported_from_solar": {
+                "name": "Consumidor importado da energia solar"
+            },
+            "drive_state_active_route_destination": {
+                "name": "Destino"
+            },
+            "drive_state_active_route_energy_at_arrival": {
+                "name": "Estado da carga na chegada"
+            },
+            "drive_state_active_route_miles_to_arrival": {
+                "name": "Dist\u00e2ncia at\u00e9 a chegada"
+            },
+            "drive_state_active_route_minutes_to_arrival": {
+                "name": "Tempo at\u00e9 a chegada"
+            },
+            "drive_state_active_route_traffic_minutes_delay": {
+                "name": "Atraso no tr\u00e2nsito"
+            },
+            "drive_state_power": {
+                "name": "Pot\u00eancia"
+            },
+            "drive_state_shift_state": {
+                "name": "Estado da marcha",
+                "state": {
+                    "d": "Dirigir",
+                    "n": "Neutro",
+                    "p": "Estacionar",
+                    "r": "R\u00e9"
+                }
+            },
+            "drive_state_speed": {
+                "name": "Velocidade"
+            },
+            "energy_left": {
+                "name": "Energia restante"
+            },
+            "generator_energy_exported": {
+                "name": "Gerador exportado"
+            },
+            "generator_power": {
+                "name": "Pot\u00eancia do gerador"
+            },
+            "grid_energy_exported_from_battery": {
+                "name": "Rede exportada da bateria"
+            },
+            "grid_energy_exported_from_generator": {
+                "name": "Rede exportada do gerador"
+            },
+            "grid_energy_exported_from_solar": {
+                "name": "Rede exportada da energia solar"
+            },
+            "grid_energy_imported": {
+                "name": "Rede importada"
+            },
+            "grid_power": {
+                "name": "Pot\u00eancia da rede"
+            },
+            "grid_services_energy_exported": {
+                "name": "Servi\u00e7os de rede exportados"
+            },
+            "grid_services_energy_imported": {
+                "name": "Servi\u00e7os de rede importados"
+            },
+            "grid_services_power": {
+                "name": "Pot\u00eancia de servi\u00e7os de rede"
+            },
+            "island_status": {
+                "name": "Status da rede",
+                "state": {
+                    "island_status_unknown": "Desconhecido",
+                    "off_grid": "Desconectado",
+                    "off_grid_intentional": "Desconectado intencionalmente",
+                    "off_grid_unintentional": "Desconectado involuntariamente",
+                    "on_grid": "Conectado"
+                }
+            },
+            "load_power": {
+                "name": "Pot\u00eancia da carga"
+            },
+            "percentage_charged": {
+                "name": "Porcentagem carregada"
+            },
+            "solar_energy_exported": {
+                "name": "Energia solar exportada"
+            },
+            "solar_power": {
+                "name": "Pot\u00eancia solar"
+            },
+            "storm_mode_active": {
+                "name": "Alerta de tempestade ativo"
+            },
+            "total_battery_charge": {
+                "name": "Bateria carregada"
+            },
+            "total_battery_discharge": {
+                "name": "Bateria descarregada"
+            },
+            "total_grid_energy_exported": {
+                "name": "Rede exportada"
+            },
+            "total_home_usage": {
+                "name": "Uso dom\u00e9stico"
+            },
+            "total_pack_energy": {
+                "name": "Energia total do pacote"
+            },
+            "total_solar_generation": {
+                "name": "Energia solar gerada"
+            },
+            "vehicle_state_odometer": {
+                "name": "Od\u00f4metro"
+            },
+            "vehicle_state_tpms_pressure_fl": {
+                "name": "Press\u00e3o do pneu dianteiro esquerdo"
+            },
+            "vehicle_state_tpms_pressure_fr": {
+                "name": "Press\u00e3o do pneu dianteiro direito"
+            },
+            "vehicle_state_tpms_pressure_rl": {
+                "name": "Press\u00e3o do pneu traseiro esquerdo"
+            },
+            "vehicle_state_tpms_pressure_rr": {
+                "name": "Press\u00e3o do pneu traseiro direito"
+            },
+            "version": {
+                "name": "Vers\u00e3o"
+            },
+            "vin": {
+                "name": "Ve\u00edculo"
+            },
+            "vpp_backup_reserve_percent": {
+                "name": "Reserva de backup VPP"
+            },
+            "wall_connector_fault_state": {
+                "name": "C\u00f3digo de estado de falha"
+            },
+            "wall_connector_power": {
+                "name": "Pot\u00eancia"
+            },
+            "wall_connector_state": {
+                "name": "C\u00f3digo do estado"
+            }
+        },
+        "switch": {
+            "charge_state_charging_state": {
+                "name": "Carga"
+            },
+            "climate_state_auto_seat_climate_left": {
+                "name": "Climatiza\u00e7\u00e3o autom\u00e1tica do banco esquerdo"
+            },
+            "climate_state_auto_seat_climate_right": {
+                "name": "Climatiza\u00e7\u00e3o autom\u00e1tica do banco direito"
+            },
+            "climate_state_auto_steering_wheel_heat": {
+                "name": "Aquecedor autom\u00e1tico do volante"
+            },
+            "climate_state_defrost_mode": {
+                "name": "Descongelar"
+            },
+            "components_disallow_charge_from_grid_with_solar_installed": {
+                "name": "Permitir carregamento a partir da rede"
+            },
+            "user_settings_storm_mode_enabled": {
+                "name": "Alerta de tempestade"
+            },
+            "vehicle_state_sentry_mode": {
+                "name": "Modo sentinela"
+            },
+            "vehicle_state_valet_mode": {
+                "name": "Modo valet"
+            }
+        },
+        "update": {
+            "vehicle_state_software_update_status": {
+                "name": "Atualiza\u00e7\u00e3o"
+            }
+        }
+    },
+    "exceptions": {
+        "command_error": {
+            "message": "O comando retornou um erro: {error}"
+        },
+        "command_failed": {
+            "message": "Falha no comando: {message}"
+        },
+        "command_no_reason": {
+            "message": "O comando n\u00e3o teve sucesso, mas n\u00e3o retornou um motivo."
+        },
+        "command_no_response": {
+            "message": "O comando n\u00e3o teve resposta"
+        },
+        "command_reason": {
+            "message": "O comando n\u00e3o teve sucesso: {reason}"
+        },
+        "homelink_no_location": {
+            "message": "A localiza\u00e7\u00e3o do ve\u00edculo n\u00e3o est\u00e1 dispon\u00edvel. Verifique se o ve\u00edculo est\u00e1 ativo e se o escopo de localiza\u00e7\u00e3o foi concedido."
+        },
+        "invalid_cop_temp": {
+            "message": "A prote\u00e7\u00e3o contra superaquecimento da cabine n\u00e3o suporta essa temperatura."
+        },
+        "invalid_data": {
+            "message": "Dados inv\u00e1lidos recebidos"
+        },
+        "missing_scope_energy_cmds": {
+            "message": "Escopo de comandos de energia ausente."
+        },
+        "missing_scope_vehicle_charging_cmds": {
+            "message": "Escopo de comandos de carregamento do ve\u00edculo ausente."
+        },
+        "missing_scope_vehicle_cmds": {
+            "message": "Escopo de comandos do ve\u00edculo ausente."
+        },
+        "missing_temperature": {
+            "message": "A temperatura \u00e9 necess\u00e1ria para esta a\u00e7\u00e3o."
+        },
+        "no_cable": {
+            "message": "O cabo de carregamento ser\u00e1 travado automaticamente quando conectado"
+        },
+        "update_failed": {
+            "message": "A solicita\u00e7\u00e3o de dados de {endpoint} falhou: {message}"
+        },
+        "wake_up_failed": {
+            "message": "Falha ao despertar o ve\u00edculo"
+        },
+        "wake_up_timeout": {
+            "message": "N\u00e3o foi poss\u00edvel despertar o ve\u00edculo"
+        }
+    },
+    "selector": {
+        "region": {
+            "options": {
+                "eu": "Europa, Oriente M\u00e9dio e \u00c1frica",
+                "na": "Am\u00e9rica do Norte e \u00c1sia-Pac\u00edfico"
+            }
+        }
+    }
+}

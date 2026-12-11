@@ -1,0 +1,1068 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Ure\u0111aj je ve\u0107 pode\u0161en",
+            "unique_id_mismatch": "MAC adresa ure\u0111aja se ne poklapa sa prethodnom MAC adresom"
+        },
+        "error": {
+            "api_error": "Do\u0161lo je do gre\u0161ke u API-ju",
+            "cannot_connect": "Povezivanje nije uspelo, proverite IP adresu kamere.",
+            "invalid_auth": "Neva\u017ee\u0107i podaci za prijavu",
+            "not_admin": "Korisnik mora biti administrator, korisnik \u201e{username}\u201c ima nivo ovla\u0161\u0107enja \u201e{userlevel}\u201c",
+            "password_incompatible": "Lozinka sadr\u017ei nedozvoljeni specijalni znak ili je preduga\u010dka. Maksimalna du\u017eina je 31 znak, a dozvoljeni su samo slede\u0107i znakovi: a-z, A-Z, 0-9 ili {special_chars}. Streaming protokoli zahtevaju ova dodatna ograni\u010denja lozinke.",
+            "unknown": "Neo\u010dekivana gre\u0161ka",
+            "update_needed": "Prijavljivanje nije uspelo zbog zastarelog firmvera. A\u017eurirajte firmver na verziju {needed_firmware} pomo\u0107u Reolink centra za preuzimanje: {download_center_url}. Trenutno je instalirana verzija {current_firmware}.",
+            "webhook_exception": "Home Assistant URL nije dostupan. Idite na Pode\u0161avanja > Sistem > Mre\u017ea > Home Assistant URL i ispravite URL adrese. Pogledajte {more_info}."
+        },
+        "flow_title": "{hostname} ({ip_address})",
+        "step": {
+            "privacy": {
+                "description": "Re\u017eim privatnosti je omogu\u0107en na Reolink ure\u0111aju {host}. Pritiskom na POTVRDI, re\u017eim privatnosti \u0107e biti onemogu\u0107en kako bi se preuzele neophodne informacije sa Reolink ure\u0111aja. Mo\u017eete prekinuti pode\u0161avanje pritiskom na X i ponoviti ga u vreme kada re\u017eim privatnosti mo\u017ee biti isklju\u010den. Nakon ove konfiguracije, slobodni ste da ponovo omogu\u0107ite re\u017eim privatnosti koriste\u0107i entitet prekida\u010da za re\u017eim privatnosti. Tokom normalnog pokretanja sistema, re\u017eim privatnosti ne\u0107e biti onemogu\u0107en. Imajte na umu, me\u0111utim, da \u0107e svi entiteti biti ozna\u010deni kao nedostupni sve dok je re\u017eim privatnosti aktivan.",
+                "title": "Dozvola za isklju\u010divanje Reolink re\u017eima privatnosti"
+            },
+            "user": {
+                "data": {
+                    "baichuan_port": "Osnovni servisni port",
+                    "host": "Adresa hosta",
+                    "password": "Lozinka",
+                    "port": "Port",
+                    "use_https": "Omogu\u0107i HTTPS",
+                    "username": "Korisni\u010dko ime"
+                },
+                "data_description": {
+                    "baichuan_port": "Osnovni servisni port za povezivanje sa Reolink ure\u0111ajem preko TCP-a. Podrazumevano je '9000', osim ako nije ru\u010dno promenjeno u Reolink desktop klijentu.",
+                    "host": "Naziv hosta ili IP adresa va\u0161eg Reolink ure\u0111aja. Na primer: '192.168.1.25'.",
+                    "password": "Lozinka za prijavu na sam Reolink ure\u0111aj. Ne odnosi se na Reolink cloud nalog.",
+                    "port": "HTTP(s) port za povezivanje sa Reolink API-jem. Za HTTP je obi\u010dno: '80', a za HTTPS obi\u010dno '443'.",
+                    "use_https": "Koristite HTTPS (SSL) vezu sa Reolink ure\u0111ajem.",
+                    "username": "Korisni\u010dko ime za prijavu direktno na Reolink ure\u0111aj. Ne odnosi se na Reolink cloud nalog."
+                },
+                "description": "Pogledajte [korake za re\u0161avanje problema]({troubleshooting_link}) ako nai\u0111ete na pote\u0161ko\u0107e. {error}"
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "animal": {
+                "name": "\u017divotinja",
+                "state": {
+                    "off": "Bezbedno",
+                    "on": "Detektovano"
+                }
+            },
+            "crossline_dog_cat": {
+                "name": "Prelazak linije \u017eivotinje {zone_name}",
+                "state": {
+                    "off": "Bezbedno",
+                    "on": "Detektovano"
+                }
+            },
+            "crossline_person": {
+                "name": "Prelazak linije osobe {zone_name}",
+                "state": {
+                    "off": "Bezbedno",
+                    "on": "Detektovano"
+                }
+            },
+            "crossline_vehicle": {
+                "name": "Prelazak linije vozila {zone_name}",
+                "state": {
+                    "off": "Bezbedno",
+                    "on": "Detektovano"
+                }
+            },
+            "cry": {
+                "name": "Pla\u010d bebe",
+                "state": {
+                    "off": "Bezbedno",
+                    "on": "Detektovano"
+                }
+            },
+            "face": {
+                "name": "Lice",
+                "state": {
+                    "off": "Bezbedno",
+                    "on": "Detektovano"
+                }
+            },
+            "forgotten_item": {
+                "name": "Zaboravljena stavka {zone_name}",
+                "state": {
+                    "off": "Bezbedno",
+                    "on": "Detektovano"
+                }
+            },
+            "intrusion_dog_cat": {
+                "name": "Upad \u017eivotinje {zone_name}",
+                "state": {
+                    "off": "Bezbedno",
+                    "on": "Detektovano"
+                }
+            },
+            "intrusion_person": {
+                "name": "Upad osobe {zone_name}",
+                "state": {
+                    "off": "Bezbedno",
+                    "on": "Detektovano"
+                }
+            },
+            "intrusion_vehicle": {
+                "name": "Upad vozila {zone_name}",
+                "state": {
+                    "off": "Bezbedno",
+                    "on": "Detektovano"
+                }
+            },
+            "io_input": {
+                "name": "IO ulaz {index}",
+                "state": {
+                    "off": "Nepovezano",
+                    "on": "Povezano"
+                }
+            },
+            "linger_dog_cat": {
+                "name": "Zadr\u017eana \u017eivotinja {zone_name}",
+                "state": {
+                    "off": "Bezbedno",
+                    "on": "Detektovano"
+                }
+            },
+            "linger_person": {
+                "name": "Zadr\u017eana osoba {zone_name}",
+                "state": {
+                    "off": "Bezbedno",
+                    "on": "Detektovano"
+                }
+            },
+            "linger_vehicle": {
+                "name": "Zadr\u017eano vozilo {zone_name}",
+                "state": {
+                    "off": "Bezbedno",
+                    "on": "Detektovano"
+                }
+            },
+            "non-motor_vehicle": {
+                "name": "Bicikl",
+                "state": {
+                    "off": "Bezbedno",
+                    "on": "Detektovano"
+                }
+            },
+            "package": {
+                "name": "Paket",
+                "state": {
+                    "off": "Bezbedno",
+                    "on": "Detektovano"
+                }
+            },
+            "person": {
+                "name": "Osoba",
+                "state": {
+                    "off": "Bezbedno",
+                    "on": "Detektovano"
+                }
+            },
+            "pet": {
+                "name": "Ljubimac",
+                "state": {
+                    "off": "Bezbedno",
+                    "on": "Detektovano"
+                }
+            },
+            "sleep": {
+                "name": "Status spavanja",
+                "state": {
+                    "off": "Budan",
+                    "on": "Spava"
+                }
+            },
+            "taken_item": {
+                "name": "Preuzeta stavka {zone_name}",
+                "state": {
+                    "off": "Bezbedno",
+                    "on": "Detektovano"
+                }
+            },
+            "vehicle": {
+                "name": "Vozilo",
+                "state": {
+                    "off": "Bezbedno",
+                    "on": "Detektovano"
+                }
+            },
+            "visitor": {
+                "name": "Posetilac"
+            }
+        },
+        "button": {
+            "guard_go_to": {
+                "name": "Idi na \u010duvarski polo\u017eaj"
+            },
+            "guard_set": {
+                "name": "Postavi trenutni polo\u017eaj \u010duvara"
+            },
+            "pre_siren": {
+                "name": "Pret-sirena"
+            },
+            "ptz_auto": {
+                "name": "PTZ kontinuirana rotacija"
+            },
+            "ptz_calibrate": {
+                "name": "Kalibracija PTZ"
+            },
+            "ptz_down": {
+                "name": "PTZ dole"
+            },
+            "ptz_left": {
+                "name": "PTZ levo"
+            },
+            "ptz_left_down": {
+                "name": "PTZ levo dole"
+            },
+            "ptz_left_up": {
+                "name": "PTZ levo gore"
+            },
+            "ptz_right": {
+                "name": "PTZ desno"
+            },
+            "ptz_right_down": {
+                "name": "PTZ desno dole"
+            },
+            "ptz_right_up": {
+                "name": "PTZ desno gore"
+            },
+            "ptz_stop": {
+                "name": "PTZ zaustavi"
+            },
+            "ptz_up": {
+                "name": "PTZ gore"
+            },
+            "ptz_zoom_in": {
+                "name": "PTZ uve\u0107aj"
+            },
+            "ptz_zoom_out": {
+                "name": "PTZ umanji"
+            },
+            "sync_time": {
+                "name": "Sinhronizuj vreme"
+            }
+        },
+        "camera": {
+            "ext": {
+                "name": "Balansirano"
+            },
+            "ext_lens_0": {
+                "name": "Uravnote\u017een objektiv 0"
+            },
+            "ext_lens_1": {
+                "name": "Uravnote\u017een objektiv 1"
+            },
+            "main": {
+                "name": "\u010cist"
+            },
+            "main_lens_0": {
+                "name": "\u010cist objektiv 0"
+            },
+            "main_lens_1": {
+                "name": "\u010cist objektiv 1"
+            },
+            "snapshots_main": {
+                "name": "Brisanje snimaka"
+            },
+            "snapshots_main_lens_0": {
+                "name": "Brisanje snimaka \u2013 objektiv 0"
+            },
+            "snapshots_main_lens_1": {
+                "name": "Brisanje snimaka \u2013 objektiv 1"
+            },
+            "snapshots_sub": {
+                "name": "Slike (Fluent)"
+            },
+            "snapshots_sub_lens_0": {
+                "name": "Slike (Fluent, objektiv 0)"
+            },
+            "snapshots_sub_lens_1": {
+                "name": "Slike (Fluent, objektiv 1)"
+            },
+            "sub": {
+                "name": "Te\u010dni prikaz"
+            },
+            "sub_lens_0": {
+                "name": "Te\u010dni prikaz (objektiv 0)"
+            },
+            "sub_lens_1": {
+                "name": "Te\u010dni prikaz (objektiv 1)"
+            },
+            "telephoto_main": {
+                "name": "Teleobjektiv (visoka rezolucija)"
+            },
+            "telephoto_snapshots_main": {
+                "name": "\u010cisti snimci teleobjektiva"
+            },
+            "telephoto_snapshots_sub": {
+                "name": "Tele-snimci (niska rezolucija)"
+            },
+            "telephoto_sub": {
+                "name": "Teleobjektiva (niska rezolucija)"
+            }
+        },
+        "light": {
+            "floodlight": {
+                "name": "Reflektora"
+            },
+            "status_led": {
+                "name": "Statusna LED lampica"
+            }
+        },
+        "number": {
+            "ai_animal_delay": {
+                "name": "Odlaganje detekcije \u017eivotinja (AI)"
+            },
+            "ai_animal_sensitivity": {
+                "name": "Osetljivost ve\u0161ta\u010dke inteligencije na detekciju \u017eivotinja"
+            },
+            "ai_face_delay": {
+                "name": "AI ka\u0161njenje detekcije lica"
+            },
+            "ai_face_sensitivity": {
+                "name": "Osetljivost ve\u0161ta\u010dke inteligencije na prepoznavanje lica"
+            },
+            "ai_non_motor_vehicle_delay": {
+                "name": "Odlaganje AI detekcije bicikla"
+            },
+            "ai_non_motor_vehicle_sensitivity": {
+                "name": "Osetljivost AI detekcije bicikla"
+            },
+            "ai_package_delay": {
+                "name": "Ka\u0161njenje AI detekcije paketa"
+            },
+            "ai_package_sensitivity": {
+                "name": "Osetljivost ve\u0161ta\u010dke inteligencije na detekciju paketa"
+            },
+            "ai_person_delay": {
+                "name": "AI ka\u0161njenje detekcije osobe"
+            },
+            "ai_person_sensitivity": {
+                "name": "Osetljivost ve\u0161ta\u010dke inteligencije na detekciju osoba"
+            },
+            "ai_pet_delay": {
+                "name": "AI ka\u0161njenje detekcije ljubimaca"
+            },
+            "ai_pet_sensitivity": {
+                "name": "Osetljivost ve\u0161ta\u010dke inteligencije na ku\u0107ne ljubimce"
+            },
+            "ai_vehicle_delay": {
+                "name": "AI ka\u0161njenje detekcije vozila"
+            },
+            "ai_vehicle_sensitivity": {
+                "name": "Osetljivost ve\u0161ta\u010dke inteligencije na detekciju vozila"
+            },
+            "alarm_volume": {
+                "name": "Ja\u010dina alarma"
+            },
+            "audio_noise_reduction": {
+                "name": "Smanjenje audio \u0161uma"
+            },
+            "auto_quick_reply_time": {
+                "name": "Vreme automatskog brzog odgovora"
+            },
+            "auto_track_disappear_time": {
+                "name": "Vreme nestanka automatskog pra\u0107enja"
+            },
+            "auto_track_limit_left": {
+                "name": "Leva granica automatskog pra\u0107enja"
+            },
+            "auto_track_limit_right": {
+                "name": "Desna granica automatskog pra\u0107enja"
+            },
+            "auto_track_stop_time": {
+                "name": "Vreme zaustavljanja automatskog pra\u0107enja"
+            },
+            "crossline_sensitivity": {
+                "name": "Osetljivost AI prelaska linije u zoni {zone_name}"
+            },
+            "cry_sensitivity": {
+                "name": "Osetljivost na pla\u010d bebe"
+            },
+            "day_night_switch_threshold": {
+                "name": "Grani\u010dna vrednost za prebacivanje dan/no\u0107"
+            },
+            "floodlight_brightness": {
+                "name": "Osvetljenost reflektora pri uklju\u010divanju"
+            },
+            "floodlight_event_brightness": {
+                "name": "Osvetljenost reflektora pri doga\u0111aju"
+            },
+            "floodlight_event_flash_time": {
+                "name": "Vreme blica reflektora pri doga\u0111aju"
+            },
+            "floodlight_event_on_time": {
+                "name": "Vreme uklju\u010divanja reflektora pri doga\u0111aju"
+            },
+            "focus": {
+                "name": "Fokus"
+            },
+            "forgotten_item_delay": {
+                "name": "Ka\u0161njenje AI detekcije zaboravljenog predmeta u zoni {zone_name}"
+            },
+            "forgotten_item_sensitivity": {
+                "name": "Osetljivost AI detekcije zaboravljenog predmeta u zoni {zone_name}"
+            },
+            "guard_return_time": {
+                "name": "Vreme povratka u \u010duvarsku poziciju"
+            },
+            "image_brightness": {
+                "name": "Osvetljenost slike"
+            },
+            "image_contrast": {
+                "name": "Kontrast slike"
+            },
+            "image_hue": {
+                "name": "Nijansa slike"
+            },
+            "image_saturation": {
+                "name": "Zasi\u0107enost slike"
+            },
+            "image_sharpness": {
+                "name": "O\u0161trina slike"
+            },
+            "intrusion_delay": {
+                "name": "Ka\u0161njenje AI upada u zonu {zone_name}"
+            },
+            "intrusion_sensitivity": {
+                "name": "Osetljivost AI upada u zonu {zone_name}"
+            },
+            "ir_brightness": {
+                "name": "Osvetljenost infracrvenog svetla"
+            },
+            "linger_delay": {
+                "name": "Ka\u0161njenje AI zadr\u017eavanja u zoni {zone_name}"
+            },
+            "linger_sensitivity": {
+                "name": "Osetljivost AI zadr\u017eavanja u zoni {zone_name}"
+            },
+            "message_volume": {
+                "name": "Ja\u010dina poruka"
+            },
+            "motion_sensitivity": {
+                "name": "Osetljivost na pokret"
+            },
+            "pir_interval": {
+                "name": "Interval PIR senzora"
+            },
+            "pir_sensitivity": {
+                "name": "Osetljivost PIR senzora"
+            },
+            "pre_record_battery_stop": {
+                "name": "Nivo baterije za prekid pre-snimanja"
+            },
+            "pre_record_time": {
+                "name": "Vreme snimanja pre detekcije"
+            },
+            "silent_time": {
+                "name": "Period ti\u0161ine"
+            },
+            "taken_item_delay": {
+                "name": "Ka\u0161njenje AI detekcije nestanka predmeta u zoni {zone_name}"
+            },
+            "taken_item_sensitivity": {
+                "name": "Osetljivost AI detekcije nestanka predmeta u zoni {zone_name}"
+            },
+            "volume": {
+                "name": "Ja\u010dina zvuka"
+            },
+            "volume_doorbell": {
+                "name": "Ja\u010dina zvuka zvona"
+            },
+            "volume_speak": {
+                "name": "Ja\u010dina zvuka govora"
+            },
+            "zoom": {
+                "name": "Uve\u0107anje"
+            }
+        },
+        "select": {
+            "anti_flicker": {
+                "name": "Protiv treperenja",
+                "state": {
+                    "f50": "50 Hz",
+                    "f60": "60 Hz",
+                    "off": "Isklju\u010deno",
+                    "other": "Ostalo"
+                }
+            },
+            "auto_quick_reply_message": {
+                "name": "Poruka automatskog brzog odgovora",
+                "state": {
+                    "off": "Isklju\u010deno"
+                }
+            },
+            "auto_track_method": {
+                "name": "Metod automatskog pra\u0107enja",
+                "state": {
+                    "digital": "Digitalno",
+                    "digitalfirst": "Digitalno prvo",
+                    "pantiltfirst": "Prvo pozicioniranje, pa zumiranje"
+                }
+            },
+            "binning_mode": {
+                "name": "Re\u017eim sa\u017eimanja piksela",
+                "state": {
+                    "auto": "Automatski",
+                    "off": "Isklju\u010deno",
+                    "on": "Uklju\u010deno"
+                }
+            },
+            "day_night_mode": {
+                "name": "Re\u017eim dan/no\u0107",
+                "state": {
+                    "auto": "Automatski",
+                    "blackwhite": "Crno i belo",
+                    "color": "Boja"
+                }
+            },
+            "doorbell_led": {
+                "name": "LED zvono na vratima",
+                "state": {
+                    "always": "Uvek uklju\u010deno",
+                    "alwayson": "Uvek uklju\u010den",
+                    "alwaysonatnight": "Automatski i uvek uklju\u010den no\u0107u",
+                    "auto": "Automatski",
+                    "stayoff": "Ostani isklju\u010den"
+                }
+            },
+            "exposure": {
+                "name": "Re\u017eim ekspozicije slike",
+                "state": {
+                    "antismearing": "Protiv razmazivanja",
+                    "auto": "Automatski",
+                    "lownoise": "Nizak nivo \u0161uma",
+                    "manual": "Ru\u010dno"
+                }
+            },
+            "floodlight_event_mode": {
+                "name": "Re\u017eim doga\u0111aja reflektora",
+                "state": {
+                    "flash": "Blic",
+                    "off": "Isklju\u010deno",
+                    "on": "Uklju\u010deno"
+                }
+            },
+            "floodlight_mode": {
+                "name": "Re\u017eim reflektora",
+                "state": {
+                    "adaptive": "Prilagodljivo",
+                    "auto": "Automatski",
+                    "auto_pir": "Automatski PIR",
+                    "autoadaptive": "Automatski prilagodljivo",
+                    "off": "Isklju\u010deno",
+                    "onatnight": "Uklju\u010deno no\u0107u",
+                    "schedule": "Raspored",
+                    "scheduleplus": "Dodatni raspored"
+                }
+            },
+            "hdr": {
+                "name": "HDR",
+                "state": {
+                    "auto": "Automatski",
+                    "off": "Isklju\u010deno",
+                    "on": "Uklju\u010deno"
+                }
+            },
+            "hub_alarm_ringtone": {
+                "name": "Zvono alarma huba",
+                "state": {
+                    "alarm": "Alarm",
+                    "attraction": "Atrakcija",
+                    "citybird": "Gradska ptica",
+                    "goodday": "Dobar dan",
+                    "hophop": "Hop hop",
+                    "loop": "Ponavljanje",
+                    "moonlight": "Mese\u010dina",
+                    "operetta": "Opereta",
+                    "originaltune": "Originalna melodija",
+                    "pianokey": "Dirka klavira",
+                    "waybackhome": "Put nazad ku\u0107i"
+                }
+            },
+            "hub_visitor_ringtone": {
+                "name": "Melodija posetioca na bazi",
+                "state": {
+                    "alarm": "Alarm",
+                    "attraction": "Atrakcija",
+                    "citybird": "Gradska ptica",
+                    "goodday": "Dobar dan",
+                    "hophop": "Hop hop",
+                    "loop": "Ponavljanje",
+                    "moonlight": "Mese\u010dina",
+                    "operetta": "Opereta",
+                    "originaltune": "Originalna melodija",
+                    "pianokey": "Dirka klavira",
+                    "waybackhome": "Put nazad ku\u0107i"
+                }
+            },
+            "main_bit_rate": {
+                "name": "Protok podataka"
+            },
+            "main_encoding": {
+                "name": "Obri\u0161i kodiranje"
+            },
+            "main_frame_rate": {
+                "name": "Broj slika u sekundi"
+            },
+            "motion_tone": {
+                "name": "Melodija za detekciju pokreta",
+                "state": {
+                    "attraction": "Atrakcija",
+                    "citybird": "Gradska ptica",
+                    "goodday": "Dobar dan",
+                    "hophop": "Hop hop",
+                    "loop": "Ponavljanje",
+                    "moonlight": "Mese\u010dina",
+                    "off": "Isklju\u010deno",
+                    "operetta": "Opereta",
+                    "originaltune": "Originalna melodija",
+                    "pianokey": "Dirka klavira",
+                    "waybackhome": "Put nazad ku\u0107i"
+                }
+            },
+            "package_tone": {
+                "name": "Zvono za paket",
+                "state": {
+                    "attraction": "Atrakcija",
+                    "citybird": "Gradska ptica",
+                    "goodday": "Dobar dan",
+                    "hophop": "Hop hop",
+                    "loop": "Ponavljanje",
+                    "moonlight": "Mese\u010dina",
+                    "off": "Isklju\u010deno",
+                    "operetta": "Opereta",
+                    "originaltune": "Originalna melodija",
+                    "pianokey": "Dirka klavira",
+                    "waybackhome": "Put nazad ku\u0107i"
+                }
+            },
+            "packing_time": {
+                "name": "Bele\u017eenje vremena pakovanja"
+            },
+            "people_tone": {
+                "name": "Melodija za detekciju osobe",
+                "state": {
+                    "attraction": "Atrakcija",
+                    "citybird": "Gradska ptica",
+                    "goodday": "Dobar dan",
+                    "hophop": "Hop hop",
+                    "loop": "Ponavljanje",
+                    "moonlight": "Mese\u010dina",
+                    "off": "Isklju\u010deno",
+                    "operetta": "Opereta",
+                    "originaltune": "Originalna melodija",
+                    "pianokey": "Dirka klavira",
+                    "waybackhome": "Put nazad ku\u0107i"
+                }
+            },
+            "pet_tone": {
+                "name": "Zvonjava za ljubimce",
+                "state": {
+                    "attraction": "Atrakcija",
+                    "citybird": "Gradska ptica",
+                    "goodday": "Dobar dan",
+                    "hophop": "Hop hop",
+                    "loop": "Ponavljanje",
+                    "moonlight": "Mese\u010dina",
+                    "off": "Isklju\u010deno",
+                    "operetta": "Opereta",
+                    "originaltune": "Originalna melodija",
+                    "pianokey": "Dirka klavira",
+                    "waybackhome": "Put nazad ku\u0107i"
+                }
+            },
+            "play_quick_reply_message": {
+                "name": "Pusti brzu poruku za odgovor"
+            },
+            "post_rec_time": {
+                "name": "Vreme snimanja nakon detekcije"
+            },
+            "pre_record_fps": {
+                "name": "Broj kadrova pre-snimanja"
+            },
+            "ptz_preset": {
+                "name": "PTZ unapred pode\u0161ena pozicija"
+            },
+            "scene_mode": {
+                "name": "Re\u017eim scene",
+                "state": {
+                    "away": "Van ku\u0107e",
+                    "disarm": "Deaktivirano",
+                    "home": "Kod ku\u0107e",
+                    "off": "Isklju\u010deno"
+                }
+            },
+            "sub_bit_rate": {
+                "name": "Protok podataka"
+            },
+            "sub_encoding": {
+                "name": "Fluent \u0161ifrovanje"
+            },
+            "sub_frame_rate": {
+                "name": "Broj slika u sekundi"
+            },
+            "vehicle_tone": {
+                "name": "Melodija zvona vozila",
+                "state": {
+                    "attraction": "Atrakcija",
+                    "citybird": "Gradska ptica",
+                    "goodday": "Dobar dan",
+                    "hophop": "Hop hop",
+                    "loop": "Ponavljanje",
+                    "moonlight": "Mese\u010dina",
+                    "off": "Isklju\u010deno",
+                    "operetta": "Opereta",
+                    "originaltune": "Originalna melodija",
+                    "pianokey": "Dirka klavira",
+                    "waybackhome": "Put nazad ku\u0107i"
+                }
+            },
+            "visitor_tone": {
+                "name": "Melodija posetioca",
+                "state": {
+                    "attraction": "Atrakcija",
+                    "citybird": "Gradska ptica",
+                    "goodday": "Dobar dan",
+                    "hophop": "Hop hop",
+                    "loop": "Ponavljanje",
+                    "moonlight": "Mese\u010dina",
+                    "off": "Isklju\u010deno",
+                    "operetta": "Opereta",
+                    "originaltune": "Originalna melodija",
+                    "pianokey": "Dirka klavira",
+                    "waybackhome": "Put nazad ku\u0107i"
+                }
+            },
+            "work_mode_battery": {
+                "name": "Re\u017eim rada na bateriju",
+                "state": {
+                    "always_on_custom": "Uvek uklju\u010deno prilago\u0111eno snimanje",
+                    "continuous_recording": "Uvek uklju\u010deno neprekidno snimanje",
+                    "custom": "Prilago\u0111eno",
+                    "detection_priority": "Prioritet detekcije",
+                    "extended_recording": "AI produ\u017eeno snimanje",
+                    "optimal_surveillance": "Optimalni nadzor",
+                    "power_saving": "U\u0161teda energije",
+                    "pre_recording": "Uvek uklju\u010deno predsnimanje",
+                    "smart": "Pametno napajanje"
+                }
+            },
+            "work_mode_powered": {
+                "name": "Re\u017eim rada sa stalnim napajanjem",
+                "state": {
+                    "alarm_based": "Snimanje alarma",
+                    "continuous": "Neprekidno snimanje",
+                    "custom": "Prilago\u0111eno"
+                }
+            }
+        },
+        "sensor": {
+            "animal_type": {
+                "name": "Tip \u017eivotinje",
+                "state": {
+                    "bear": "Medved",
+                    "cat": "Ma\u010dka",
+                    "cow": "Krava",
+                    "dog": "Pas",
+                    "fox": "Lisica",
+                    "squirrel": "Veverica"
+                }
+            },
+            "battery_state": {
+                "name": "Stanje baterije",
+                "state": {
+                    "chargecomplete": "Punjenje zavr\u0161eno",
+                    "charging": "Punjenje",
+                    "discharging": "Pra\u017enjenje"
+                }
+            },
+            "battery_temperature": {
+                "name": "Temperatura baterije"
+            },
+            "cpu_usage": {
+                "name": "Iskori\u0161\u0107enost CPU-a"
+            },
+            "day_night_state": {
+                "name": "Stanje dan/no\u0107",
+                "state": {
+                    "day": "Boja",
+                    "led_day": "Reflektor u boji",
+                    "night": "Crno i belo"
+                }
+            },
+            "hdd_storage": {
+                "name": "Hard disk {hdd_index}"
+            },
+            "person_type": {
+                "name": "Tip osobe",
+                "state": {
+                    "child": "Dete",
+                    "man": "Mu\u0161karac",
+                    "woman": "\u017dena"
+                }
+            },
+            "ptz_pan_position": {
+                "name": "PTZ pozicija pomeranja (horizontalno)"
+            },
+            "ptz_tilt_position": {
+                "name": "PTZ nagib"
+            },
+            "sd_storage": {
+                "name": "SD {hdd_index} memorija"
+            },
+            "vehicle_type": {
+                "name": "Tip vozila",
+                "state": {
+                    "bus": "Bus",
+                    "motorcycle": "Motocikl",
+                    "pickup_truck": "Pikap kamionet",
+                    "sedan": "Sedan",
+                    "suv": "SUV",
+                    "truck": "Kamion",
+                    "van": "Kombi"
+                }
+            },
+            "wifi_signal": {
+                "name": "Wi-Fi signal"
+            }
+        },
+        "siren": {
+            "siren": {
+                "name": "Sirena"
+            }
+        },
+        "switch": {
+            "auto_focus": {
+                "name": "Automatski fokus"
+            },
+            "auto_tracking": {
+                "name": "Automatsko pra\u0107enje"
+            },
+            "doorbell_button_sound": {
+                "name": "Zvuk dugmeta zvona"
+            },
+            "email": {
+                "name": "Slanje e\u2011po\u0161te na doga\u0111aj"
+            },
+            "ftp_upload": {
+                "name": "Slanje na FTP server"
+            },
+            "guard_return": {
+                "name": "Povratak na po\u010detnu ta\u010dku"
+            },
+            "hardwired_chime_enabled": {
+                "name": "\u017di\u010dano unutra\u0161nje zvono je omogu\u0107eno"
+            },
+            "hdr": {
+                "name": "HDR"
+            },
+            "hub_ringtone_on_event": {
+                "name": "Zvono huba pri doga\u0111aju"
+            },
+            "ir_lights": {
+                "name": "Infracrvena svetla u no\u0107nom re\u017eimu"
+            },
+            "led": {
+                "name": "LED"
+            },
+            "manual_record": {
+                "name": "Ru\u010dno snimanje"
+            },
+            "pir_enabled": {
+                "name": "PIR omogu\u0107en"
+            },
+            "pir_reduce_alarm": {
+                "name": "PIR smanjenje la\u017enih alarma"
+            },
+            "pre_record": {
+                "name": "Snimanje pre detekcije"
+            },
+            "pre_siren_on_event": {
+                "name": "Pret-sirena pri doga\u0111aju"
+            },
+            "privacy_mask": {
+                "name": "Maska privatnosti"
+            },
+            "privacy_mask_lens": {
+                "name": "Objektiv maske privatnosti {channel}"
+            },
+            "privacy_mode": {
+                "name": "Re\u017eim privatnosti"
+            },
+            "ptz_patrol": {
+                "name": "PTZ patrola"
+            },
+            "push_notifications": {
+                "name": "Push obave\u0161tenja"
+            },
+            "record": {
+                "name": "Snimaj"
+            },
+            "record_audio": {
+                "name": "Snimanje zvuka"
+            },
+            "rule": {
+                "name": "Pravilo nadzora {name}"
+            },
+            "siren_on_event": {
+                "name": "Sirena pri doga\u0111aju"
+            },
+            "tamper_enabled": {
+                "name": "Alarm neovla\u0161\u0107enog otvaranja"
+            }
+        },
+        "time": {
+            "floodlight_schedule_end": {
+                "name": "Kraj rasporeda reflektora"
+            },
+            "floodlight_schedule_start": {
+                "name": "Po\u010detak rasporeda reflektora"
+            }
+        }
+    },
+    "exceptions": {
+        "api_error": {
+            "message": "Ure\u0111aj je odgovorio gre\u0161kom: {err}"
+        },
+        "config_entry_not_ready": {
+            "message": "Gre\u0161ka prilikom poku\u0161aja pode\u0161avanja {host}: {err}"
+        },
+        "connection_error": {
+            "message": "Povezivanje sa ure\u0111ajem nije uspelo: {err}"
+        },
+        "firmware_install_error": {
+            "message": "Gre\u0161ka prilikom poku\u0161aja a\u017euriranja Reolink firmvera: {err}"
+        },
+        "firmware_rate_limit": {
+            "message": "Server za a\u017euriranje Reolink firmvera je dostigao satno ograni\u010denje protoka: a\u017euriranje mo\u017eete poku\u0161ati ponovo za 1 sat"
+        },
+        "invalid_content_type": {
+            "message": "Primljen je druga\u010diji tip sadr\u017eaja od o\u010dekivanog: {err}"
+        },
+        "invalid_credentials": {
+            "message": "Neispravni pristupni podaci: {err}"
+        },
+        "invalid_parameter": {
+            "message": "Neispravan ulazni parametar: {err}"
+        },
+        "login_error": {
+            "message": "Gre\u0161ka prilikom poku\u0161aja prijave: {err}"
+        },
+        "no_data": {
+            "message": "Ure\u0111aj nije vratio podatke: {err}"
+        },
+        "not_supported": {
+            "message": "Ovaj ure\u0111aj ne podr\u017eava funkciju: {err}"
+        },
+        "service_not_chime": {
+            "message": "Reolink play_chime gre\u0161ka: {device_name} nije zvono"
+        },
+        "subscription_error": {
+            "message": "Gre\u0161ka prilikom ONVIF pretplate: {err}"
+        },
+        "timeout": {
+            "message": "Isteklo je vreme za odgovor: {err}"
+        },
+        "uid_mismatch": {
+            "message": "UID {uid} Reolink kamere \u201e{name}\u201c ne odgovara sa\u010duvanom UID-u konfiguracije {conf_uid}, proverite detalje o vezi"
+        },
+        "unexpected": {
+            "message": "Neo\u010dekivana Reolink gre\u0161ka: {err}"
+        },
+        "unexpected_data": {
+            "message": "Ure\u0111aj je vratio neo\u010dekivane podatke: {err}"
+        },
+        "update_already_running": {
+            "message": "A\u017euriranje Reolink firmvera je ve\u0107 u toku; sa\u010dekajte zavr\u0161etak pre nego \u0161to pokrenete novo"
+        },
+        "webhook_no_url": {
+            "message": "Gre\u0161ka pri registrovanju URL adrese za veb-huk {event_id}: URL adresa Home Assistant-a nije dostupna."
+        }
+    },
+    "issues": {
+        "enable_port": {
+            "description": "Nije uspelo automatsko omogu\u0107avanje {ports} porta na {name}. Koristite [Reolink klijent]({info_link}) da ga ru\u010dno uklju\u010dite.",
+            "title": "Reolink port nije omogu\u0107en"
+        },
+        "firmware_update": {
+            "description": "\u201e{name}\u201c sa modelom \u201e{model}\u201c i hardverskom verzijom \u201e{hw_version}\u201c koristi staru verziju firmvera \u201e{current_firmware}\u201c, dok je za ispravan rad Reolink integracije potrebna najmanje verzija firmvera \u201e{required_firmware}\u201c. Firmver se mo\u017ee a\u017eurirati pritiskom na \u201einstall\u201c u dijalogu sa dodatnim informacijama (more info) entiteta za a\u017euriranje \u201e{name}\u201c unutar Home Assistant-a. Alternativno, najnoviji firmver se mo\u017ee preuzeti sa [Reolink centra za preuzimanje]({download_link}).",
+            "title": "Potrebno je a\u017euriranje firmvera za Reolink"
+        },
+        "https_webhook": {
+            "description": "Reolink proizvodi ne mogu da \u0161alju (push) doga\u0111aje pokreta na HTTPS adresu (SSL). Molimo konfiguri\u0161ite (lokalnu) HTTP adresu pod \u201eHome Assistant URL\u201c u [mre\u017enim postavkama]({network_link}). Trenutna (lokalna) adresa je: {base_url}, a va\u017ee\u0107a adresa bi, na primer, mogla biti {example_url} gde je {example_ip} IP adresa Home Assistant ure\u0111aja.",
+            "title": "Reolink webhook URL koristi HTTPS (SSL)"
+        },
+        "password_too_long": {
+            "description": "Lozinka za \u201e{name}\u201d ima vi\u0161e od 31 karaktera i vi\u0161e nije kompatibilna sa Reolink API\u2011jem. Molimo vas da promenite lozinku pomo\u0107u Reolink aplikacije/klijenta na lozinku kra\u0107u od 32 karaktera. Nakon promene lozinke, unesite novu lozinku u Reolink procesu ponovne prijave da biste nastavili da koristite ovu integraciju. Najnovija verzija Reolink aplikacije/klijenta tako\u0111e ima ograni\u010denje lozinke od 31 karakter.",
+            "title": "Reolink lozinka je preduga\u010dka"
+        },
+        "ssl": {
+            "description": "Globalna SSL potvrda je pode\u0161ena u [configuration.yaml pod http]({ssl_link}), dok je lokalna HTTP adresa `{base_url}` pode\u0161ena pod \u201eHome Assistant URL\u201d u [mre\u017enim pode\u0161avanjima]({network_link}). Zbog toga Reolink ure\u0111aj ne mo\u017ee da pristupi Home Assistant\u2011u radi slanja svojih doga\u0111aja pokreta/AI. Molimo vas da se uverite da lokalna HTTP adresa nije obuhva\u0107ena SSL potvrdom, na primer kori\u0161\u0107enjem [NGINX aplikacije za Home Assistant]({nginx_link}) umesto globalno nametnute SSL potvrde.",
+            "title": "Reolink nije kompatibilan sa globalnom SSL potvrdom"
+        },
+        "webhook_url": {
+            "description": "Nije primljeno po\u010detno ONVIF stanje sa {name}. Najverovatnije Reolink kamera ne mo\u017ee da pristupi trenutnom (lokalnom) Home Assistant URL-u {base_url}. Molimo konfiguri\u0161ite (lokalnu) HTTP adresu pod \u201eHome Assistant URL\u201c u [mre\u017enim postavkama]({network_link}) koja upu\u0107uje na Home Assistant. Na primer {example_url}, gde je {example_ip} IP adresa Home Assistant ure\u0111aja. Tako\u0111e, uverite se da Reolink kamera mo\u017ee da pristupi tom URL-u. Koristi se brzo osve\u017eavanje stanja pokreta/AI dok ne stigne prvi ONVIF potisak.",
+            "title": "Reolink webhook URL nije dostupan"
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "protocol": "Protokol"
+                },
+                "data_description": {
+                    "protocol": "Protokol za strimovanje koji \u0107e se koristiti za entitete kamere. RTSP podr\u017eava 4K strimove (H.265 kodiranje), dok RTMP i FLV ne podr\u017eavaju. FLV najmanje optere\u0107uje kameru."
+                }
+            }
+        }
+    },
+    "selector": {
+        "ringtone": {
+            "options": {
+                "attraction": "Atrakcija",
+                "citybird": "Gradska ptica",
+                "goodday": "Dobar dan",
+                "hophop": "Hop hop",
+                "loop": "Ponavljanje",
+                "moonlight": "Mese\u010dina",
+                "operetta": "Opereta",
+                "originaltune": "Originalna melodija",
+                "pianokey": "Dirka klavira",
+                "waybackhome": "Put nazad ku\u0107i"
+            }
+        }
+    },
+    "services": {
+        "play_chime": {
+            "description": "Pu\u0161ta melodiju na Reolink zvonu.",
+            "fields": {
+                "device_id": {
+                    "description": "Reolink zvono na kojem treba pustiti melodiju.",
+                    "name": "Ciljno zvono"
+                },
+                "ringtone": {
+                    "description": "Melodija zvona za reprodukciju.",
+                    "name": "Zvono"
+                }
+            },
+            "name": "Pusti melodiju zvona"
+        },
+        "ptz_move": {
+            "description": "Pomeranje kamere odre\u0111enom brzinom.",
+            "fields": {
+                "speed": {
+                    "description": "Brzina pomeranja PTZ kamere.",
+                    "name": "Brzina"
+                }
+            },
+            "name": "Pomeranje PTZ kamere"
+        }
+    }
+}

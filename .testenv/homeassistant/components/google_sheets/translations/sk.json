@@ -1,0 +1,84 @@
+{
+    "application_credentials": {
+        "description": "Postupujte pod\u013ea [pokynov]({more_info_url}) pre [obrazovku s\u00fahlasu OAuth]({oauth_consent_url}), aby ste poskytli asistentovi Home Assistant pr\u00edstup k va\u0161im h\u00e1rkom Google. Mus\u00edte tie\u017e vytvori\u0165 aplika\u010dn\u00e9 poverenia prepojen\u00e9 s va\u0161\u00edm \u00fa\u010dtom:\n1. Prejdite na str\u00e1nku [Poverenia]({oauth_creds_url}) a vyberte mo\u017enos\u0165 **Vytvori\u0165 poverenia**.\n1. Z rozba\u013eovacieho zoznamu vyberte polo\u017eku **OAuth client ID**.\n1. Pre typ aplik\u00e1cie vyberte **Webov\u00e1 aplik\u00e1cia**."
+    },
+    "config": {
+        "abort": {
+            "already_configured": "\u00da\u010det je u\u017e nakonfigurovan\u00fd",
+            "create_spreadsheet_failure": "Chyba pri vytv\u00e1ran\u00ed tabu\u013eky, podrobnosti n\u00e1jdete v protokole ch\u00fdb",
+            "missing_configuration": "Komponent nie je nakonfigurovan\u00fd. Postupujte pod\u013ea dokument\u00e1cie.",
+            "open_spreadsheet_failure": "Chyba pri otv\u00e1ran\u00ed tabu\u013eky, podrobnosti n\u00e1jdete v protokole ch\u00fdb"
+        },
+        "create_entry": {
+            "default": "\u00daspe\u0161ne overen\u00e9 a tabu\u013eka vytvoren\u00e1 na: {url}"
+        },
+        "step": {
+            "auth": {
+                "title": "Prepoji\u0165 \u00fa\u010det Google"
+            },
+            "pick_implementation": {
+                "data": {
+                    "implementation": "Prihlasovacie \u00fadaje aplik\u00e1cie"
+                },
+                "data_description": {
+                    "implementation": "Poverenia, ktor\u00e9 chcete pou\u017ei\u0165 na overenie."
+                },
+                "title": "Vyberte met\u00f3du overenia"
+            },
+            "reauth_confirm": {
+                "description": "Integr\u00e1cia Tabuliek Google vy\u017eaduje op\u00e4tovn\u00e9 overenie v\u00e1\u0161ho \u00fa\u010dtu",
+                "title": "Vypr\u0161ala platnos\u0165 overenia pre {name}"
+            }
+        }
+    },
+    "exceptions": {
+        "append_failed": {
+            "message": "Nepodarilo sa zap\u00edsa\u0165 \u00fadaje do dokumentu Google Sheets"
+        },
+        "get_failed": {
+            "message": "Nepodarilo sa na\u010d\u00edta\u0165 \u00fadaje z dokumentu Google Sheets"
+        }
+    },
+    "services": {
+        "append_sheet": {
+            "description": "Pripoj\u00ed \u00fadaje do pracovn\u00e9ho h\u00e1rka v h\u00e1rkoch Google.",
+            "fields": {
+                "add_created_column": {
+                    "description": "Pridanie st\u013apca \"vytvoren\u00e9\" s aktu\u00e1lnym d\u00e1tumom a \u010dasom do pripojen\u00fdch \u00fadajov.",
+                    "name": "Prida\u0165 vytvoren\u00fd st\u013apec"
+                },
+                "config_entry": {
+                    "description": "H\u00e1rok, do ktor\u00e9ho sa maj\u00fa prida\u0165 \u00fadaje.",
+                    "name": "List"
+                },
+                "data": {
+                    "description": "\u00dadaje, ktor\u00e9 sa maj\u00fa pripoji\u0165 k pracovn\u00e9mu h\u00e1rku. T\u00fdm sa hodnoty umiestnia do nov\u00fdch riadkov pod zodpovedaj\u00faci st\u013apec (k\u013e\u00fa\u010d). Ka\u017ed\u00fd nov\u00fd k\u013e\u00fa\u010d sa umiestni na vrch nov\u00e9ho st\u013apca.",
+                    "name": "\u00dadaje"
+                },
+                "worksheet": {
+                    "description": "N\u00e1zov pracovn\u00e9ho listu. Predvolen\u00e9 nastavenie je prv\u00e9 v dokumente.",
+                    "name": "Pracovn\u00fd list"
+                }
+            },
+            "name": "Prida\u0165 \u00fadaje do tabu\u013eky Google"
+        },
+        "get_sheet": {
+            "description": "Z\u00edskava \u00fadaje z h\u00e1rka v Tabu\u013ek\u00e1ch Google.",
+            "fields": {
+                "config_entry": {
+                    "description": "H\u00e1rok na z\u00edskanie \u00fadajov.",
+                    "name": "List"
+                },
+                "rows": {
+                    "description": "Maxim\u00e1lny po\u010det riadkov od konca h\u00e1rka, ktor\u00fd sa m\u00e1 vr\u00e1ti\u0165.",
+                    "name": "Riadky"
+                },
+                "worksheet": {
+                    "description": "N\u00e1zov pracovn\u00e9ho listu. Predvolen\u00e9 nastavenie je prv\u00e9 v dokumente.",
+                    "name": "Pracovn\u00fd list"
+                }
+            },
+            "name": "Z\u00edska\u0165 \u00fadaje z tabu\u013eky Google"
+        }
+    }
+}

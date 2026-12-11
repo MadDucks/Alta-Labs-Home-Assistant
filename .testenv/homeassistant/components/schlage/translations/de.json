@@ -1,0 +1,121 @@
+{
+    "common": {
+        "data_description_password": "Das Passwort deines Schlage-Kontos.",
+        "data_description_username": "Die E-Mail-Adresse deines Schlage-Kontos."
+    },
+    "config": {
+        "abort": {
+            "already_configured": "Ger\u00e4t ist bereits konfiguriert",
+            "wrong_account": "Die angegebenen Benutzer-Anmeldedaten passen nicht zu diesem Schlage-Konto."
+        },
+        "error": {
+            "invalid_auth": "Ung\u00fcltige Authentifizierung",
+            "unknown": "Unerwarteter Fehler"
+        },
+        "step": {
+            "reauth_confirm": {
+                "data": {
+                    "password": "Passwort"
+                },
+                "data_description": {
+                    "password": "Das Passwort deines Schlage-Kontos."
+                },
+                "description": "Die Schlage-Integration muss dein Konto erneut authentifizieren",
+                "title": "Authentifizierung f\u00fcr {name} abgelaufen"
+            },
+            "user": {
+                "data": {
+                    "password": "Passwort",
+                    "username": "Benutzername"
+                },
+                "data_description": {
+                    "password": "Das Passwort deines Schlage-Kontos.",
+                    "username": "Die E-Mail-Adresse deines Schlage-Kontos."
+                }
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "keypad_disabled": {
+                "name": "Bedienfeld deaktiviert"
+            }
+        },
+        "select": {
+            "auto_lock_time": {
+                "name": "Zeit f\u00fcr autom. Sperre",
+                "state": {
+                    "0": "Deaktiviert",
+                    "120": "2 Minuten",
+                    "15": "15 Sekunden",
+                    "240": "4 Minuten",
+                    "30": "30 Sekunden",
+                    "300": "5 Minuten",
+                    "360": "6 Minuten",
+                    "5": "5 Sekunden",
+                    "60": "1 Minute",
+                    "600": "10 Minuten"
+                }
+            }
+        },
+        "switch": {
+            "beeper": {
+                "name": "Tastenton"
+            },
+            "lock_and_leave": {
+                "name": "1-Touch-Sperrung"
+            }
+        }
+    },
+    "exceptions": {
+        "schlage_add_code_failed": {
+            "message": "PIN-Code konnte dem Schloss nicht hinzugef\u00fcgt werden."
+        },
+        "schlage_code_exists": {
+            "message": "Ein PIN-Code mit diesem Wert ist bereits auf dem Schloss vorhanden."
+        },
+        "schlage_delete_code_failed": {
+            "message": "PIN-Code konnte nicht vom Schloss gel\u00f6scht werden."
+        },
+        "schlage_name_exists": {
+            "message": "Ein PIN-Code mit dem Namen \u201e{name}\u201c ist bereits auf dem Schloss vorhanden."
+        },
+        "schlage_refresh_failed": {
+            "message": "Aktualisierung der Schlage-Daten fehlgeschlagen."
+        }
+    },
+    "services": {
+        "add_code": {
+            "description": "F\u00fcgt einem Schloss einen PIN-Code hinzu.",
+            "fields": {
+                "code": {
+                    "description": "Der hinzuzuf\u00fcgende PIN-Code. Er muss auf dem Schloss eindeutig und zwischen 4 und 8 Ziffern lang sein.",
+                    "name": "PIN-Code"
+                },
+                "name": {
+                    "description": "Name f\u00fcr den PIN-Code. Muss unabh\u00e4ngig von Gro\u00df- und Kleinschreibung auf dem Schloss eindeutig sein.",
+                    "name": "PIN-Name"
+                },
+                "notify_on_use": {
+                    "description": "Ob die native Schlage-Benachrichtigung gesendet werden soll, wenn diese PIN verwendet wird.",
+                    "name": "Bei PIN-Verwendung benachrichtigen"
+                }
+            },
+            "name": "PIN-Code hinzuf\u00fcgen"
+        },
+        "delete_code": {
+            "description": "L\u00f6scht einen PIN-Code von einem Schloss.",
+            "fields": {
+                "name": {
+                    "description": "Name des zu l\u00f6schenden PIN-Codes.",
+                    "name": "PIN-Name"
+                }
+            },
+            "name": "PIN-Code l\u00f6schen"
+        },
+        "get_codes": {
+            "description": "Ruft alle PIN-Codes eines Schlosses ab.",
+            "name": "PIN-Codes abrufen"
+        }
+    }
+}

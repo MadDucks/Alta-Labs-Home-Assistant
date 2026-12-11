@@ -1,0 +1,846 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Enheten \u00e4r redan konfigurerad",
+            "reauth_successful": "\u00c5terautentisering lyckades",
+            "unique_id_mismatch": "Enhetens serienummer st\u00e4mmer inte \u00f6verens med det tidigare serienumret"
+        },
+        "error": {
+            "cannot_connect": "Kunde inte ansluta: {reason}",
+            "invalid_auth": "Ogiltig autentisering: {reason}",
+            "unknown": "Ov\u00e4ntat fel"
+        },
+        "flow_title": "{serial} ({host})",
+        "step": {
+            "reauth_confirm": {
+                "data": {
+                    "password": "L\u00f6senord",
+                    "token": "Envoy-\u00e5tkomsttoken",
+                    "use_manual_token": "Ange Envoy-\u00e5tkomsttoken manuellt",
+                    "username": "Anv\u00e4ndarnamn"
+                },
+                "data_description": {
+                    "password": "L\u00e4mnas tomt eller Enphase Cloud-l\u00f6senord",
+                    "token": "G\u00e5 till [inloggningen f\u00f6r Enphase]({enphase_url}) f\u00f6r att h\u00e4mta en ny token. Den aktuella tokenens giltighetstid \u00e4r {token_life} dagar.",
+                    "use_manual_token": "Om ditt Enphase Cloud-konto har aktiverat flerfaktorsautentisering markerar du det h\u00e4r alternativet f\u00f6r att l\u00e4gga till eller uppdatera din token manuellt.",
+                    "username": "Anv\u00e4ndarnamn f\u00f6r installat\u00f6r eller Enphase Cloud"
+                },
+                "description": "Fr\u00e5n Firmwareversion 7.0 och senare, ange anv\u00e4ndarnamnet \"envoy\" utan l\u00f6senord. F\u00f6r \u00e4ldre modeller, ange anv\u00e4ndarnamnet `installer` utan l\u00f6senord. F\u00f6r alla andra modeller, ange ett giltigt anv\u00e4ndarnamn och l\u00f6senord."
+            },
+            "reconfigure": {
+                "data": {
+                    "host": "V\u00e4rd",
+                    "password": "L\u00f6senord",
+                    "token": "Envoy-\u00e5tkomsttoken",
+                    "use_manual_token": "Ange Envoy-\u00e5tkomsttoken manuellt",
+                    "username": "Anv\u00e4ndarnamn"
+                },
+                "data_description": {
+                    "host": "V\u00e4rdnamn eller IP-adress f\u00f6r din Enphase Envoy-gateway.",
+                    "password": "L\u00e4mnas tomt eller Enphase Cloud-l\u00f6senord",
+                    "token": "G\u00e5 till [inloggningen f\u00f6r Enphase]({enphase_url}) f\u00f6r att h\u00e4mta en ny token. Den aktuella tokenens giltighetstid \u00e4r {token_life} dagar.",
+                    "use_manual_token": "Om ditt Enphase Cloud-konto har aktiverat flerfaktorsautentisering markerar du det h\u00e4r alternativet f\u00f6r att l\u00e4gga till eller uppdatera din token manuellt.",
+                    "username": "Anv\u00e4ndarnamn f\u00f6r installat\u00f6r eller Enphase Cloud"
+                },
+                "description": "Fr\u00e5n Firmwareversion 7.0 och senare, ange anv\u00e4ndarnamnet \"envoy\" utan l\u00f6senord. F\u00f6r \u00e4ldre modeller, ange anv\u00e4ndarnamnet `installer` utan l\u00f6senord. F\u00f6r alla andra modeller, ange ett giltigt anv\u00e4ndarnamn och l\u00f6senord."
+            },
+            "user": {
+                "data": {
+                    "host": "V\u00e4rd",
+                    "password": "L\u00f6senord",
+                    "token": "Envoy-\u00e5tkomsttoken",
+                    "use_manual_token": "Ange Envoy-\u00e5tkomsttoken manuellt",
+                    "username": "Anv\u00e4ndarnamn"
+                },
+                "data_description": {
+                    "host": "V\u00e4rdnamn eller IP-adress f\u00f6r din Enphase Envoy-gateway.",
+                    "password": "L\u00e4mnas tomt eller Enphase Cloud-l\u00f6senord",
+                    "token": "G\u00e5 till [inloggningen f\u00f6r Enphase]({enphase_url}) f\u00f6r att h\u00e4mta en ny token. Den aktuella tokenens giltighetstid \u00e4r {token_life} dagar.",
+                    "use_manual_token": "Om ditt Enphase Cloud-konto har aktiverat flerfaktorsautentisering markerar du det h\u00e4r alternativet f\u00f6r att l\u00e4gga till eller uppdatera din token manuellt.",
+                    "username": "Anv\u00e4ndarnamn f\u00f6r installat\u00f6r eller Enphase Cloud"
+                },
+                "description": "Fr\u00e5n Firmwareversion 7.0 och senare, ange anv\u00e4ndarnamnet \"envoy\" utan l\u00f6senord. F\u00f6r \u00e4ldre modeller, ange anv\u00e4ndarnamnet `installer` utan l\u00f6senord. F\u00f6r alla andra modeller, ange ett giltigt anv\u00e4ndarnamn och l\u00f6senord."
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "communicating": {
+                "name": "Kommunicerar"
+            },
+            "dc_switch": {
+                "name": "DC-brytare"
+            },
+            "grid_status": {
+                "name": "Status f\u00f6r eln\u00e4t"
+            },
+            "operating": {
+                "name": "Drift"
+            },
+            "producing": {
+                "name": "Producerar"
+            }
+        },
+        "button": {
+            "acb_sleep": {
+                "name": "Sova"
+            },
+            "acb_wake": {
+                "name": "Vakna"
+            }
+        },
+        "number": {
+            "cutoff_battery_level": {
+                "name": "Batteriniv\u00e5 f\u00f6r avst\u00e4ngning"
+            },
+            "reserve_soc": {
+                "name": "Reservbatteri niv\u00e5"
+            },
+            "restore_battery_level": {
+                "name": "\u00c5terst\u00e4ll batteriniv\u00e5"
+            }
+        },
+        "select": {
+            "acb_sleep_soc": {
+                "name": "SOC m\u00e5l f\u00f6r batterivila",
+                "state": {
+                    "0-5": "0 - 5%",
+                    "10-15": "10 - 15%",
+                    "15-20": "15 - 20%",
+                    "20-25": "20 - 25%",
+                    "25-30": "25 - 30%",
+                    "30-35": "30 - 35%",
+                    "35-40": "35 - 40%",
+                    "40-45": "40 - 45%",
+                    "45-50": "45 - 50%",
+                    "5-10": "5 - 10%",
+                    "50-55": "50 - 55%",
+                    "55-60": "55 - 60%",
+                    "60-65": "60 - 65%",
+                    "65-70": "65 - 70%",
+                    "70-75": "70 - 75%",
+                    "75-80": "75 - 80%",
+                    "80-85": "80 - 85%",
+                    "85-90": "85 - 90%",
+                    "90-95": "90 - 95%",
+                    "95-100": "95 - 100%"
+                }
+            },
+            "relay_generator_action": {
+                "name": "Generator\u00e5tg\u00e4rd",
+                "state": {
+                    "none": "Ingen",
+                    "not_powered": "Ej str\u00f6msatt",
+                    "powered": "Str\u00f6msatt",
+                    "schedule": "F\u00f6lj schema"
+                }
+            },
+            "relay_grid_action": {
+                "name": "Eln\u00e4ts\u00e5tg\u00e4rd",
+                "state": {
+                    "none": "Ingen",
+                    "not_powered": "Ej str\u00f6msatt",
+                    "powered": "Str\u00f6msatt",
+                    "schedule": "F\u00f6lj schema"
+                }
+            },
+            "relay_microgrid_action": {
+                "name": "Mikron\u00e4t-\u00e5tg\u00e4rd",
+                "state": {
+                    "none": "Ingen",
+                    "not_powered": "Ej str\u00f6msatt",
+                    "powered": "Str\u00f6msatt",
+                    "schedule": "F\u00f6lj schema"
+                }
+            },
+            "relay_mode": {
+                "name": "L\u00e4ge",
+                "state": {
+                    "battery": "Batteriniv\u00e5",
+                    "standard": "Standard"
+                }
+            },
+            "storage_mode": {
+                "name": "Lagringsl\u00e4ge",
+                "state": {
+                    "backup": "Fullst\u00e4ndig backup",
+                    "savings": "Sparl\u00e4ge",
+                    "self_consumption": "Egenf\u00f6rbrukning"
+                }
+            }
+        },
+        "sensor": {
+            "ac_current": {
+                "name": "AC-str\u00f6m"
+            },
+            "ac_voltage": {
+                "name": "AC-sp\u00e4nning"
+            },
+            "acb_aggregate_sleep_state": {
+                "name": "S\u00f6mnl\u00e4ge",
+                "state": {
+                    "asleep": "Sover",
+                    "awake": "Vaken",
+                    "going_to_sleep": "Somnar",
+                    "mixed": "Blandad",
+                    "waking": "Vaknar"
+                }
+            },
+            "acb_available_energy": {
+                "name": "Tillg\u00e4nglig ACB-batterienergi"
+            },
+            "acb_battery_charge_status": {
+                "name": "Laddningsstatus",
+                "state": {
+                    "charging": "Laddar",
+                    "discharging": "Laddar ur",
+                    "idle": "Inaktiv"
+                }
+            },
+            "acb_battery_sleep_soc_target": {
+                "name": "S\u00f6mn SOC-m\u00e5l"
+            },
+            "acb_battery_sleep_state": {
+                "name": "S\u00f6mnl\u00e4ge",
+                "state": {
+                    "asleep": "Sover",
+                    "awake": "Vaken",
+                    "going_to_sleep": "Somnar",
+                    "waking": "Vaknar"
+                }
+            },
+            "acb_battery_soc": {
+                "name": "Laddningstillst\u00e5nd"
+            },
+            "acb_battery_state": {
+                "name": "Batteristatus",
+                "state": {
+                    "charging": "Laddar",
+                    "discharging": "Laddar ur",
+                    "full": "Full",
+                    "idle": "Inaktiv"
+                }
+            },
+            "acb_max_capacity": {
+                "name": "ACB Batterikapacitet"
+            },
+            "admin_state": {
+                "name": "Administrat\u00f6rsstatus",
+                "state": {
+                    "off_grid": "Utanf\u00f6r n\u00e4tet",
+                    "on_grid": "P\u00e5 rutn\u00e4tet"
+                }
+            },
+            "aggregated_available_energy": {
+                "name": "Aggregerad tillg\u00e4nglig batterienergi"
+            },
+            "aggregated_max_capacity": {
+                "name": "Aggregerad batterikapacitet"
+            },
+            "aggregated_soc": {
+                "name": "Sammanlagd batteriladdningsniv\u00e5"
+            },
+            "available_energy": {
+                "name": "Tillg\u00e4nglig energi i batteriet"
+            },
+            "backfeed_ct_current": {
+                "name": "Backmatning CT-str\u00f6m"
+            },
+            "backfeed_ct_current_phase": {
+                "name": "Backmatning CT-str\u00f6m {phase_name}"
+            },
+            "backfeed_ct_energy_delivered": {
+                "name": "Backmatning CT-energi levererad"
+            },
+            "backfeed_ct_energy_delivered_phase": {
+                "name": "Backmatning CT-energi levererad {phase_name}"
+            },
+            "backfeed_ct_energy_received": {
+                "name": "Backmatning CT-energi mottagen"
+            },
+            "backfeed_ct_energy_received_phase": {
+                "name": "Backmatning CT-energi mottagen {phase_name}"
+            },
+            "backfeed_ct_frequency": {
+                "name": "Frekvens backmatning CT"
+            },
+            "backfeed_ct_frequency_phase": {
+                "name": "Frekvens backmatning CT {phase_name}"
+            },
+            "backfeed_ct_metering_status": {
+                "name": "M\u00e4tstatus backmatning CT"
+            },
+            "backfeed_ct_metering_status_phase": {
+                "name": "M\u00e4tstatus backmatning CT {phase_name}"
+            },
+            "backfeed_ct_power": {
+                "name": "Backmatning CT-effekt"
+            },
+            "backfeed_ct_power_phase": {
+                "name": "Backmatning CT-effekt {phase_name}"
+            },
+            "backfeed_ct_powerfactor": {
+                "name": "Effektfaktor backmatning CT"
+            },
+            "backfeed_ct_powerfactor_phase": {
+                "name": "Effektfaktor backmatning CT{phase_name}"
+            },
+            "backfeed_ct_status_flags": {
+                "name": "M\u00e4tstatus flaggor aktiv backmatning CT"
+            },
+            "backfeed_ct_status_flags_phase": {
+                "name": "M\u00e4tstatus flaggor aktiv backmatning CT {phase_name}"
+            },
+            "backfeed_ct_voltage": {
+                "name": "Sp\u00e4nning backmatning CT"
+            },
+            "backfeed_ct_voltage_phase": {
+                "name": "Sp\u00e4nning backmatning CT {phase_name}"
+            },
+            "balanced_net_consumption": {
+                "name": "Balanserad nettostr\u00f6mf\u00f6rbrukning"
+            },
+            "balanced_net_consumption_phase": {
+                "name": "Balanserad nettostr\u00f6mf\u00f6rbrukning {phase_name}"
+            },
+            "battery_discharge": {
+                "name": "Aktuell batteriurladdning"
+            },
+            "battery_discharge_phase": {
+                "name": "Aktuell batteriurladdning {phase_name}"
+            },
+            "configured_reserve_soc": {
+                "name": "Konfigurerad reservbatteriniv\u00e5"
+            },
+            "current_power_consumption": {
+                "name": "Aktuell elf\u00f6rbrukning"
+            },
+            "current_power_consumption_phase": {
+                "name": "Aktuell elf\u00f6rbrukning {phase_name}"
+            },
+            "current_power_production": {
+                "name": "Aktuell elproduktion"
+            },
+            "current_power_production_phase": {
+                "name": "Aktuell elproduktion {phase_name}"
+            },
+            "daily_consumption": {
+                "name": "Elkonsumtion i dag"
+            },
+            "daily_consumption_phase": {
+                "name": "Elf\u00f6rbrukning i dag {phase_name}"
+            },
+            "daily_production": {
+                "name": "Elproduktion i dag"
+            },
+            "daily_production_phase": {
+                "name": "Elproduktion i dag {phase_name}"
+            },
+            "dc_current": {
+                "name": "DC-str\u00f6m"
+            },
+            "dc_voltage": {
+                "name": "DC-sp\u00e4nning"
+            },
+            "energy_produced": {
+                "name": "Energiproduktion sedan f\u00f6reg\u00e5ende rapport"
+            },
+            "energy_today": {
+                "name": "Elproduktion i dag"
+            },
+            "evse_ct_current": {
+                "name": "EVSE CT-str\u00f6m"
+            },
+            "evse_ct_current_phase": {
+                "name": "EVSE CT-str\u00f6m {phase_name}"
+            },
+            "evse_ct_energy_delivered": {
+                "name": "EVSE CT-energi levererad"
+            },
+            "evse_ct_energy_delivered_phase": {
+                "name": "EVSE CT-energi levererad {phase_name}"
+            },
+            "evse_ct_energy_received": {
+                "name": "EVSE CT-energi mottagen"
+            },
+            "evse_ct_energy_received_phase": {
+                "name": "EVSE CT-energi mottagen {phase_name}"
+            },
+            "evse_ct_frequency": {
+                "name": "Frekvens EVSE CT"
+            },
+            "evse_ct_frequency_phase": {
+                "name": "Frekvens EVSE CT {phase_name}"
+            },
+            "evse_ct_metering_status": {
+                "name": "M\u00e4tstatus EVSE CT"
+            },
+            "evse_ct_metering_status_phase": {
+                "name": "M\u00e4tstatus EVSE CT {phase_name}"
+            },
+            "evse_ct_power": {
+                "name": "EVSE CT-effekt"
+            },
+            "evse_ct_power_phase": {
+                "name": "EVSE CT-effekt {phase_name}"
+            },
+            "evse_ct_powerfactor": {
+                "name": "Effektfaktor EVSE CT"
+            },
+            "evse_ct_powerfactor_phase": {
+                "name": "Effektfaktor EVSE CT {phase_name}"
+            },
+            "evse_ct_status_flags": {
+                "name": "M\u00e4tstatus flaggor aktiv EVSE CT"
+            },
+            "evse_ct_status_flags_phase": {
+                "name": "M\u00e4tstatus flaggor aktiv EVSE CT {phase_name}"
+            },
+            "evse_ct_voltage": {
+                "name": "Sp\u00e4nning EVSE CT"
+            },
+            "evse_ct_voltage_phase": {
+                "name": "Sp\u00e4nning EVSE CT {phase_name}"
+            },
+            "grid_status": {
+                "name": "Status f\u00f6r eln\u00e4t",
+                "state": {
+                    "off_grid": "Utanf\u00f6r n\u00e4tet",
+                    "on_grid": "P\u00e5 rutn\u00e4tet",
+                    "synchronizing": "Synkronisera med rutn\u00e4t"
+                }
+            },
+            "last_report_duration": {
+                "name": "Senaste rapportens varaktighet"
+            },
+            "last_reported": {
+                "name": "Senast rapporterad"
+            },
+            "lifetime_balanced_net_consumption": {
+                "name": "Livstid balanserad nettoenergif\u00f6rbrukning"
+            },
+            "lifetime_balanced_net_consumption_phase": {
+                "name": "Livstidsbalanserad nettoenergif\u00f6rbrukning {phase_name}"
+            },
+            "lifetime_battery_charged": {
+                "name": "Livstid batteri energi laddat"
+            },
+            "lifetime_battery_charged_phase": {
+                "name": "Livstid batteri energi laddat {phase_name}"
+            },
+            "lifetime_battery_discharged": {
+                "name": "Livstid batteri energi urladdat"
+            },
+            "lifetime_battery_discharged_phase": {
+                "name": "Livstid batteri energi urladdat {phase_name}"
+            },
+            "lifetime_consumption": {
+                "name": "Elkonsumtion total livstid"
+            },
+            "lifetime_consumption_phase": {
+                "name": "Livstid energif\u00f6rbrukning {phase_name}"
+            },
+            "lifetime_energy": {
+                "name": "Elproduktion total livstid"
+            },
+            "lifetime_net_consumption": {
+                "name": "Livstid nettoenergif\u00f6rbrukning"
+            },
+            "lifetime_net_consumption_phase": {
+                "name": "Livstid nettoenergif\u00f6rbrukning {phase_name}"
+            },
+            "lifetime_net_production": {
+                "name": "Livstid nettoenergiproduktion"
+            },
+            "lifetime_net_production_phase": {
+                "name": "Livstid nettoenergiproduktion {phase_name}"
+            },
+            "lifetime_production": {
+                "name": "Elproduktion total livstid"
+            },
+            "lifetime_production_phase": {
+                "name": "Livstid energiproduktion {phase_name}"
+            },
+            "load_ct_current": {
+                "name": "Last CT-str\u00f6m"
+            },
+            "load_ct_current_phase": {
+                "name": "Last CT-str\u00f6m {phase_name}"
+            },
+            "load_ct_energy_delivered": {
+                "name": "Last CT-str\u00f6m levererad"
+            },
+            "load_ct_energy_delivered_phase": {
+                "name": "Last CT-str\u00f6m levererad {phase_name}"
+            },
+            "load_ct_energy_received": {
+                "name": "Last CT-str\u00f6m mottagen"
+            },
+            "load_ct_energy_received_phase": {
+                "name": "Last CT-str\u00f6m mottagen {phase_name}"
+            },
+            "load_ct_frequency": {
+                "name": "Frekvens last CT"
+            },
+            "load_ct_frequency_phase": {
+                "name": "Frekvens last CT {phase_name}"
+            },
+            "load_ct_metering_status": {
+                "name": "M\u00e4tstatus last CT"
+            },
+            "load_ct_metering_status_phase": {
+                "name": "M\u00e4tstatus last CT {phase_name}"
+            },
+            "load_ct_power": {
+                "name": "Last CT-effekt"
+            },
+            "load_ct_power_phase": {
+                "name": "Last CT-effekt {phase_name}"
+            },
+            "load_ct_powerfactor": {
+                "name": "Effektfaktor last CT"
+            },
+            "load_ct_powerfactor_phase": {
+                "name": "Effektfaktor last CT {phase_name}"
+            },
+            "load_ct_status_flags": {
+                "name": "M\u00e4tstatus flaggor aktiv last CT"
+            },
+            "load_ct_status_flags_phase": {
+                "name": "M\u00e4tstatus flaggor aktiv last CT {phase_name}"
+            },
+            "load_ct_voltage": {
+                "name": "Sp\u00e4nning last CT"
+            },
+            "load_ct_voltage_phase": {
+                "name": "Sp\u00e4nning last CT {phase_name}"
+            },
+            "max_capacity": {
+                "name": "Batterikapacitet"
+            },
+            "max_reported": {
+                "name": "Maximal effekt under livsl\u00e4ngd"
+            },
+            "mid_state": {
+                "name": "MID-tillst\u00e5nd",
+                "state": {
+                    "close": "St\u00e4ngd",
+                    "open": "\u00d6ppen"
+                }
+            },
+            "net_consumption": {
+                "name": "Aktuell nettostr\u00f6mf\u00f6rbrukning"
+            },
+            "net_consumption_phase": {
+                "name": "Aktuell nettostr\u00f6mf\u00f6rbrukning {phase_name}"
+            },
+            "net_ct_current": {
+                "name": "Nettof\u00f6rbrukning CT-str\u00f6m"
+            },
+            "net_ct_current_phase": {
+                "name": "Nettof\u00f6rbrukning CT-str\u00f6m {phase_name}"
+            },
+            "net_ct_frequency": {
+                "name": "Frekvens nettof\u00f6rbrukning CT"
+            },
+            "net_ct_frequency_phase": {
+                "name": "Frekvens nettof\u00f6rbrukning CT {phase_name}"
+            },
+            "net_ct_metering_status": {
+                "name": "M\u00e4tstatus nettof\u00f6rbrukning CT"
+            },
+            "net_ct_metering_status_phase": {
+                "name": "M\u00e4tstatus nettof\u00f6rbrukning CT {phase_name}"
+            },
+            "net_ct_powerfactor": {
+                "name": "Effektfaktor nettof\u00f6rbrukning CT"
+            },
+            "net_ct_powerfactor_phase": {
+                "name": "Effektfaktor nettof\u00f6rbrukning CT {phase_name}"
+            },
+            "net_ct_status_flags": {
+                "name": "M\u00e4tstatus flaggor aktiv nettof\u00f6rbrukning CT"
+            },
+            "net_ct_status_flags_phase": {
+                "name": "M\u00e4tstatus flaggor aktiv nettof\u00f6rbrukning CT {phase_name}"
+            },
+            "net_ct_voltage": {
+                "name": "Sp\u00e4nning nettof\u00f6rbrukning CT"
+            },
+            "net_ct_voltage_phase": {
+                "name": "Sp\u00e4nning nettof\u00f6rbrukning CT {phase_name}"
+            },
+            "production_ct_current": {
+                "name": "Produktion CT-str\u00f6m"
+            },
+            "production_ct_current_phase": {
+                "name": "Produktion CT-str\u00f6m {phase_name}"
+            },
+            "production_ct_energy_delivered": {
+                "name": "Produktion CT-str\u00f6m levererad"
+            },
+            "production_ct_energy_delivered_phase": {
+                "name": "Produktion CT-str\u00f6m levererad {phase_name}"
+            },
+            "production_ct_energy_received": {
+                "name": "Produktion CT-str\u00f6m mottagen"
+            },
+            "production_ct_energy_received_phase": {
+                "name": "Produktion CT-str\u00f6m mottagen {phase_name}"
+            },
+            "production_ct_frequency": {
+                "name": "Frekvens produktion CT"
+            },
+            "production_ct_frequency_phase": {
+                "name": "Frekvens produktion CT {phase_name}"
+            },
+            "production_ct_metering_status": {
+                "name": "M\u00e4tstatus produktion CT"
+            },
+            "production_ct_metering_status_phase": {
+                "name": "M\u00e4tstatus produktion CT {phase_name}"
+            },
+            "production_ct_power": {
+                "name": "Produktion CT-effekt"
+            },
+            "production_ct_power_phase": {
+                "name": "Produktion CT-effekt {phase_name}"
+            },
+            "production_ct_powerfactor": {
+                "name": "Effektfaktor produktion CT"
+            },
+            "production_ct_powerfactor_phase": {
+                "name": "Effektfaktor produktion CT {phase_name}"
+            },
+            "production_ct_status_flags": {
+                "name": "M\u00e4tstatus flaggor aktiv produktion CT"
+            },
+            "production_ct_status_flags_phase": {
+                "name": "M\u00e4tstatus flaggor aktiv produktion CT {phase_name}"
+            },
+            "production_ct_voltage": {
+                "name": "Sp\u00e4nning produktion CT"
+            },
+            "production_ct_voltage_phase": {
+                "name": "Sp\u00e4nning produktion CT {phase_name}"
+            },
+            "pv3p_ct_current": {
+                "name": "PV3P CT-str\u00f6m"
+            },
+            "pv3p_ct_current_phase": {
+                "name": "PV3P CT-str\u00f6m {phase_name}"
+            },
+            "pv3p_ct_energy_delivered": {
+                "name": "PV3P CT-energi levererad"
+            },
+            "pv3p_ct_energy_delivered_phase": {
+                "name": "PV3P CT-energi levererad {phase_name}"
+            },
+            "pv3p_ct_energy_received": {
+                "name": "PV3P CT-energi mottagen"
+            },
+            "pv3p_ct_energy_received_phase": {
+                "name": "PV3P CT-energi mottagen {phase_name}"
+            },
+            "pv3p_ct_frequency": {
+                "name": "Frekvens PV3P CT"
+            },
+            "pv3p_ct_frequency_phase": {
+                "name": "Frekvens PV3P CT {phase_name}"
+            },
+            "pv3p_ct_metering_status": {
+                "name": "M\u00e4tstatus PV3P CT"
+            },
+            "pv3p_ct_metering_status_phase": {
+                "name": "M\u00e4tstatus PV3P CT {phase_name}"
+            },
+            "pv3p_ct_power": {
+                "name": "PV3P CT-effekt"
+            },
+            "pv3p_ct_power_phase": {
+                "name": "PV3P CT-effekt {phase_name}"
+            },
+            "pv3p_ct_powerfactor": {
+                "name": "Effektfaktor PV3P CT"
+            },
+            "pv3p_ct_powerfactor_phase": {
+                "name": "Effektfaktor PV3P CT {phase_name}"
+            },
+            "pv3p_ct_status_flags": {
+                "name": "M\u00e4tstatus flaggor aktiv PV3P CT"
+            },
+            "pv3p_ct_status_flags_phase": {
+                "name": "M\u00e4tstatus flaggor aktiv PV3P CT {phase_name}"
+            },
+            "pv3p_ct_voltage": {
+                "name": "Sp\u00e4nning PV3P CT"
+            },
+            "pv3p_ct_voltage_phase": {
+                "name": "Sp\u00e4nning PV3P CT {phase_name}"
+            },
+            "reserve_energy": {
+                "name": "Reservbatteri energi"
+            },
+            "reserve_soc": {
+                "name": "Reservbatteri niv\u00e5"
+            },
+            "seven_days_consumption": {
+                "name": "Elkonsumtion senaste sju dagarna"
+            },
+            "seven_days_consumption_phase": {
+                "name": "Energif\u00f6rbrukning senaste sju dagarna {phase_name}"
+            },
+            "seven_days_production": {
+                "name": "Elproduktion senaste sju dagarna"
+            },
+            "seven_days_production_phase": {
+                "name": "Energiproduktion senaste sju dagarna {phase_name}"
+            },
+            "storage_ct_current": {
+                "name": "Lagring CT-str\u00f6m"
+            },
+            "storage_ct_current_phase": {
+                "name": "Lagring CT-str\u00f6m {phase_name}"
+            },
+            "storage_ct_frequency": {
+                "name": "Frekvens lagring CT"
+            },
+            "storage_ct_frequency_phase": {
+                "name": "Frekvens lagring CT {phase_name}"
+            },
+            "storage_ct_metering_status": {
+                "name": "M\u00e4tstatus lagring CT"
+            },
+            "storage_ct_metering_status_phase": {
+                "name": "M\u00e4tstatus lagring CT {phase_name}"
+            },
+            "storage_ct_powerfactor": {
+                "name": "Effektfaktor lagring CT"
+            },
+            "storage_ct_powerfactor_phase": {
+                "name": "Effektfaktor lagring CT {phase_name}"
+            },
+            "storage_ct_status_flags": {
+                "name": "M\u00e4tstatus flaggor aktiv lagring CT"
+            },
+            "storage_ct_status_flags_phase": {
+                "name": "M\u00e4tstatus flaggor aktiv lagring CT {phase_name}"
+            },
+            "storage_ct_voltage": {
+                "name": "Sp\u00e4nning lagring CT"
+            },
+            "storage_ct_voltage_phase": {
+                "name": "Sp\u00e4nning lagring CT {phase_name}"
+            },
+            "total_consumption_ct_current": {
+                "name": "Total f\u00f6rbrukning CT-str\u00f6m"
+            },
+            "total_consumption_ct_current_phase": {
+                "name": "Total f\u00f6rbrukning CT-str\u00f6m {phase_name}"
+            },
+            "total_consumption_ct_energy_delivered": {
+                "name": "Total f\u00f6rbrukning CT-energi levererad"
+            },
+            "total_consumption_ct_energy_delivered_phase": {
+                "name": "Total f\u00f6rbrukning CT-energi levererad {phase_name}"
+            },
+            "total_consumption_ct_energy_received": {
+                "name": "Total f\u00f6rbrukning CT-energi mottagen"
+            },
+            "total_consumption_ct_energy_received_phase": {
+                "name": "Total f\u00f6rbrukning CT-energi mottagen {phase_name}"
+            },
+            "total_consumption_ct_frequency": {
+                "name": "Frekvens total f\u00f6rbrukning CT"
+            },
+            "total_consumption_ct_frequency_phase": {
+                "name": "Frekvens total f\u00f6rbrukning CT {phase_name}"
+            },
+            "total_consumption_ct_metering_status": {
+                "name": "M\u00e4tstatus total f\u00f6rbrukning CT"
+            },
+            "total_consumption_ct_metering_status_phase": {
+                "name": "M\u00e4tstatus total f\u00f6rbrukning CT {phase_name}"
+            },
+            "total_consumption_ct_power": {
+                "name": "Total f\u00f6rbrukning CT-effekt"
+            },
+            "total_consumption_ct_power_phase": {
+                "name": "Total f\u00f6rbrukning CT-effekt {phase_name}"
+            },
+            "total_consumption_ct_powerfactor": {
+                "name": "Effektfaktor total f\u00f6rbrukning CT"
+            },
+            "total_consumption_ct_powerfactor_phase": {
+                "name": "Effektfaktor total f\u00f6rbrukning CT {phase_name}"
+            },
+            "total_consumption_ct_status_flags": {
+                "name": "M\u00e4tstatus flaggor aktiv total f\u00f6rbrukning CT"
+            },
+            "total_consumption_ct_status_flags_phase": {
+                "name": "M\u00e4tstatus flaggor aktiv total f\u00f6rbrukning CT {phase_name}"
+            },
+            "total_consumption_ct_voltage": {
+                "name": "Sp\u00e4nning total f\u00f6rbrukning CT"
+            },
+            "total_consumption_ct_voltage_phase": {
+                "name": "Sp\u00e4nning total f\u00f6rbrukning CT {phase_name}"
+            }
+        },
+        "switch": {
+            "charge_from_grid": {
+                "name": "Ladda fr\u00e5n eln\u00e4tet"
+            },
+            "grid_enabled": {
+                "name": "Eln\u00e4t aktiverat"
+            }
+        }
+    },
+    "exceptions": {
+        "action_error": {
+            "message": "Misslyckades med att k\u00f6ra {action} f\u00f6r {entity}, v\u00e4rd: {host}: {args}"
+        },
+        "authentication_error": {
+            "message": "Fel i Envoy-autentiseringen p\u00e5 {host}: {args}"
+        },
+        "envoy_error": {
+            "message": "Fel vid kommunikation med Envoy API p\u00e5 {host}: {args}"
+        },
+        "envoy_token_lifetime_service_envoy_not_found": {
+            "message": "Ingen Envoy hittades av \u00e5tg\u00e4rden \u201dtoken lifetime\u201d f\u00f6r enhets-ID:t {device_id}."
+        },
+        "envoy_token_lifetime_service_no_device_id": {
+            "message": "Ingen Envoy hittades av \u00e5tg\u00e4rden \u201dtoken lifetime\u201d. Konfigurera en Envoy eller ange ett `device_id` om fler \u00e4n en Envoy \u00e4r konfigurerad."
+        },
+        "no_token_auth": {
+            "message": "{service}: Auktorisering med Envoy-token anv\u00e4nds endast med firmwareversion 7.0 och senare."
+        },
+        "not_initialized": {
+            "message": "{service}: Enphase Envoy har \u00e4nnu inte initialiserats"
+        },
+        "unexpected_device": {
+            "message": "Ov\u00e4ntat Envoy serienummer hittat p\u00e5 {host}; f\u00f6rv\u00e4ntat {expected_serial}, hittat {actual_serial}"
+        }
+    },
+    "issues": {
+        "token_expiry": {
+            "description": "\u00c5tkomsttokenet f\u00f6r {name} l\u00f6per ut om {token_lifetime} dagar och \u00e4r konfigurerat f\u00f6r manuell inmatning av token. Se till att ange ett nytt token innan den sista utg\u00e5ngsdagen. F\u00f6r att uppdatera din token, g\u00e5 till integrationssidan f\u00f6r Home Assistant och Enphase Envoy och anv\u00e4nd menyalternativet \u201dKonfigurera om\u201d.",
+            "title": "{name} \u00e5tkomsttoken upph\u00f6r att g\u00e4lla om {token_lifetime} dagar."
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "diagnostics_include_fixtures": "Inkludera testfixturdata i diagnostikrapporten. Anv\u00e4nds p\u00e5 beg\u00e4ran f\u00f6r att tillhandah\u00e5lla testdata f\u00f6r fels\u00f6kning eller utvecklingsaktiviteter. N\u00e4r det h\u00e4r alternativet \u00e4r aktiverat kan det ta l\u00e4ngre tid att ladda ner diagnostikrapporten. N\u00e4r rapporten har skapats \u00e4r det b\u00e4st att inaktivera det h\u00e4r alternativet igen.",
+                    "disable_keep_alive": "Anv\u00e4nd alltid en ny anslutning n\u00e4r du beg\u00e4r data fr\u00e5n Envoy. Kan l\u00f6sa kommunikationsproblem med vissa Firmwares f\u00f6r Envoy."
+                },
+                "data_description": {
+                    "diagnostics_include_fixtures": "Inkludera fixturer i diagnostikrapporten",
+                    "disable_keep_alive": "Kan l\u00f6sa kommunikationsproblem med vissa Envoy-firmwares."
+                },
+                "title": "Envoy {serial} {host} alternativ"
+            }
+        }
+    }
+}

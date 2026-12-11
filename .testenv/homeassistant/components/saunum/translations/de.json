@@ -1,0 +1,175 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Ger\u00e4t ist bereits konfiguriert"
+        },
+        "error": {
+            "cannot_connect": "Verbindung fehlgeschlagen",
+            "unknown": "Unerwarteter Fehler"
+        },
+        "step": {
+            "reconfigure": {
+                "data": {
+                    "host": "IP-Adresse"
+                },
+                "data_description": {
+                    "host": "IP-Adresse deiner Saunum Leil Sauna-Steuereinheit"
+                },
+                "description": "Um die IP-Adresse zu finden, navigiere auf deinem Leil-Touchpanel zu Einstellungen \u2192 Modbus-Einstellungen."
+            },
+            "user": {
+                "data": {
+                    "host": "IP-Adresse"
+                },
+                "data_description": {
+                    "host": "IP-Adresse deiner Saunum Leil Sauna-Steuereinheit"
+                },
+                "description": "Um die IP-Adresse zu finden, navigiere auf deinem Leil-Touchpanel zu Einstellungen \u2192 Modbus-Einstellungen."
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "alarm_door_open": {
+                "name": "Alarm: T\u00fcr\u00f6ffnung bei Heizbetrieb"
+            },
+            "alarm_door_sensor": {
+                "name": "Alarm: Zu lange ge\u00f6ffnete T\u00fcr"
+            },
+            "alarm_internal_temp": {
+                "name": "Alarm: Interne Temperatur"
+            },
+            "alarm_temp_sensor_open": {
+                "name": "Alarm: Temperatursensor nicht angeschlossen"
+            },
+            "alarm_temp_sensor_short": {
+                "name": "Alarm: Kurzschluss des Temperatursensors"
+            },
+            "alarm_thermal_cutoff": {
+                "name": "Alarm: Thermische Abschaltung"
+            }
+        },
+        "climate": {
+            "saunum_climate": {
+                "state_attributes": {
+                    "preset_mode": {
+                        "state": {
+                            "type_1": "Sauna Typ 1",
+                            "type_2": "Sauna Typ 2",
+                            "type_3": "Sauna Typ 3"
+                        }
+                    }
+                }
+            }
+        },
+        "light": {
+            "light": {
+                "name": "Leuchte"
+            }
+        },
+        "number": {
+            "fan_duration": {
+                "name": "Ventilatordauer"
+            },
+            "sauna_duration": {
+                "name": "Saunadauer"
+            }
+        },
+        "sensor": {
+            "heater_elements_active": {
+                "name": "Heizelemente aktiv",
+                "unit_of_measurement": "Heizelemente"
+            },
+            "on_time": {
+                "name": "Gesamte Einschaltdauer"
+            }
+        }
+    },
+    "exceptions": {
+        "cannot_connect": {
+            "message": "Fehler beim Verbinden mit {host}"
+        },
+        "communication_error": {
+            "message": "Kommunikationsfehler mit Sauna-Steuereinheit"
+        },
+        "door_open": {
+            "message": "Saunagang kann nicht gestartet werden, wenn die Saunat\u00fcr ge\u00f6ffnet ist."
+        },
+        "preset_session_active": {
+            "message": "Die Voreinstellung kann nicht ge\u00e4ndert werden, w\u00e4hrend der Saunagang aktiv ist"
+        },
+        "session_active_cannot_change_fan_duration": {
+            "message": "Die Ventilatordauer kann w\u00e4hrend eines aktiven Saunagangs nicht ge\u00e4ndert werden"
+        },
+        "session_active_cannot_change_sauna_duration": {
+            "message": "Die Saunadauer kann w\u00e4hrend eines aktiven Saunagangs nicht ge\u00e4ndert werden"
+        },
+        "session_not_active": {
+            "message": "Der Ventilatormodus kann nicht ge\u00e4ndert werden, wenn der Saunagang nicht aktiv ist"
+        },
+        "set_fan_duration_failed": {
+            "message": "Ventilatordauer konnte nicht eingestellt werden"
+        },
+        "set_fan_mode_failed": {
+            "message": "Ventilatormodus konnte nicht eingestellt werden"
+        },
+        "set_hvac_mode_failed": {
+            "message": "Einstellen des HLK-Modus auf {hvac_mode} fehlgeschlagen"
+        },
+        "set_light_off_failed": {
+            "message": "Leuchte konnte nicht ausgeschaltet werden"
+        },
+        "set_light_on_failed": {
+            "message": "Leuchte konnte nicht eingeschaltet werden"
+        },
+        "set_preset_failed": {
+            "message": "Voreinstellung konnte nicht auf {preset_mode} gesetzt werden"
+        },
+        "set_sauna_duration_failed": {
+            "message": "Saunadauer konnte nicht eingestellt werden"
+        },
+        "set_temperature_failed": {
+            "message": "Einstellen der Temperatur auf {temperature} fehlgeschlagen"
+        },
+        "start_session_failed": {
+            "message": "Saunagang konnte nicht gestartet werden"
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "preset_name_type_1": "Voreinstellungsname f\u00fcr Saunatyp 1",
+                    "preset_name_type_2": "Voreinstellungsname f\u00fcr Saunatyp 2",
+                    "preset_name_type_3": "Voreinstellungsname f\u00fcr Saunatyp 3"
+                },
+                "data_description": {
+                    "preset_name_type_1": "Benutzerdefinierter Name f\u00fcr Voreinstellung des Saunatyps 1",
+                    "preset_name_type_2": "Benutzerdefinierter Name f\u00fcr Voreinstellung des Saunatyps 2",
+                    "preset_name_type_3": "Benutzerdefinierter Name f\u00fcr Voreinstellung des Saunatyps 3"
+                },
+                "description": "Passe die Namen der drei Saunatyp-Voreinstellungen an"
+            }
+        }
+    },
+    "services": {
+        "start_session": {
+            "description": "Startet einen Saunagang mit individueller Dauer, Solltemperatur und Laufzeit des Ventilators.",
+            "fields": {
+                "duration": {
+                    "description": "Dauer des Saunagangs in Minuten.",
+                    "name": "Dauer"
+                },
+                "fan_duration": {
+                    "description": "Laufzeit des Ventilators in Minuten.",
+                    "name": "Ventilatordauer"
+                },
+                "target_temperature": {
+                    "description": "Solltemperatur in Grad Celsius.",
+                    "name": "Solltemperatur"
+                }
+            },
+            "name": "Saunagang starten"
+        }
+    }
+}

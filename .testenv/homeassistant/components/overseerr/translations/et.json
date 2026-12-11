@@ -1,0 +1,202 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Teenus on juba seadistatud"
+        },
+        "error": {
+            "cannot_connect": "\u00dchendamine nurjus",
+            "invalid_auth": "Tuvastamine nurjus. API-v\u00f5ti on kehtetu v\u00f5i on sisse  l\u00fclitatud CSRF-kaitse  mis takistab tuvastamist.",
+            "invalid_host": "Esitatud URL ei ole kehtiv host."
+        },
+        "step": {
+            "reauth_confirm": {
+                "data": {
+                    "api_key": "API v\u00f5ti"
+                },
+                "data_description": {
+                    "api_key": "Seerr'i instantsi API v\u00f5ti."
+                }
+            },
+            "user": {
+                "data": {
+                    "api_key": "API v\u00f5ti",
+                    "url": "URL"
+                },
+                "data_description": {
+                    "api_key": "Seerr'i instantsi API v\u00f5ti.",
+                    "url": "Seerr'i instantsi URL."
+                }
+            }
+        }
+    },
+    "entity": {
+        "event": {
+            "last_media_event": {
+                "name": "Viimane meedias\u00fcndmus",
+                "state_attributes": {
+                    "event_type": {
+                        "state": {
+                            "approved": "Kinnitatud",
+                            "auto_approved": "Automaatselt kinnitatud",
+                            "available": "Saadaval",
+                            "declined": "Tagasi l\u00fckatud",
+                            "failed": "Nurjunud",
+                            "pending": "Ootel"
+                        }
+                    }
+                }
+            }
+        },
+        "sensor": {
+            "audio_issues": {
+                "name": "Heliprobleemid",
+                "state": {
+                    "measurement": "probleemi"
+                }
+            },
+            "available_requests": {
+                "name": "Saadaolevad taotlused"
+            },
+            "closed_issues": {
+                "name": "Lahendatud probleemid",
+                "state": {
+                    "measurement": "probleemi"
+                }
+            },
+            "declined_requests": {
+                "name": "Tagasil\u00fckatud taotlused"
+            },
+            "movie_requests": {
+                "name": "Filmisoovid"
+            },
+            "open_issues": {
+                "name": "Lahendamata probleemid",
+                "state": {
+                    "measurement": "probleemi"
+                }
+            },
+            "pending_requests": {
+                "name": "Ootel olevad taotlused"
+            },
+            "processing_requests": {
+                "name": "Taotluste t\u00f6\u00f6tlemine"
+            },
+            "subtitle_issues": {
+                "name": "Subtiitrite probleemid",
+                "state": {
+                    "measurement": "probleemi"
+                }
+            },
+            "total_issues": {
+                "name": "Probleeme kokku",
+                "state": {
+                    "measurement": "probleemi"
+                }
+            },
+            "total_requests": {
+                "name": "Taotlusi kokku"
+            },
+            "tv_requests": {
+                "name": "TV taotlused"
+            },
+            "video_issues": {
+                "name": "Video probleemid",
+                "state": {
+                    "measurement": "probleemi"
+                }
+            }
+        }
+    },
+    "exceptions": {
+        "auth_error": {
+            "message": "Vale API v\u00f5ti"
+        },
+        "connection_error": {
+            "message": "T\u00f5rge Seerri eksemplariga \u00fchenduse loomisel: {error}"
+        }
+    },
+    "selector": {
+        "request_media_type": {
+            "options": {
+                "movie": "Film",
+                "tv": "TV"
+            }
+        },
+        "request_sort_order": {
+            "options": {
+                "added": "Lisatud",
+                "modified": "Muudetud"
+            }
+        },
+        "request_status": {
+            "options": {
+                "approved": "Kinnitatud",
+                "available": "Saadaval",
+                "failed": "Nurjunud",
+                "pending": "Ootel",
+                "processing": "T\u00f6\u00f6tlemine",
+                "unavailable": "Kadunud"
+            }
+        }
+    },
+    "services": {
+        "get_requests": {
+            "description": "Hangib Seerr'ilt meediap\u00e4ringute loendi.",
+            "fields": {
+                "config_entry_id": {
+                    "description": "Seerr'i eksemplar millelt taotlusi saada.",
+                    "name": "Seerr'i eksemplar"
+                },
+                "requested_by": {
+                    "description": "Filtreeri p\u00e4ringud neid taotlenud kasutaja ID j\u00e4rgi.",
+                    "name": "Taotluse on esitanud"
+                },
+                "sort_order": {
+                    "description": "Sorteeri taotlused lisamise v\u00f5i muutmise kuup\u00e4eva j\u00e4rgi.",
+                    "name": "Sortimisalus"
+                },
+                "status": {
+                    "description": "Filtreeri p\u00e4ringuid oleku j\u00e4rgi.",
+                    "name": "Taotle olekut"
+                }
+            },
+            "name": "Hangi taotlusi"
+        },
+        "request_media": {
+            "description": "Loob Seerris meediap\u00e4ringu.",
+            "fields": {
+                "config_entry_id": {
+                    "description": "Seerri eksemplar, millele p\u00e4ring luua.",
+                    "name": "Seerr'i eksemplar"
+                },
+                "media_id": {
+                    "description": "Taotletava meedia TMDB ID v\u00f5i TVDB ID.",
+                    "name": "Meedia ID"
+                },
+                "media_type": {
+                    "description": "Taotletava meedia t\u00fc\u00fcp.",
+                    "name": "Meedia t\u00fc\u00fcp"
+                },
+                "seasons": {
+                    "description": "Telesaadete taotluste puhul: taotletavad hooajad. Valikuline t\u00e4isarvude loend (nt [1, 2, 4]). Kui see puudub, taotletakse k\u00f5iki hooaegu.",
+                    "name": "Hooajad"
+                }
+            },
+            "name": "Meediap\u00e4ring"
+        },
+        "search_media": {
+            "description": "Meediaotsingud Seerris.",
+            "fields": {
+                "config_entry_id": {
+                    "description": "Seerri eksemplar kust otsida.",
+                    "name": "Seerr'i eksemplar"
+                },
+                "query": {
+                    "description": "Otsingup\u00e4ring.",
+                    "name": "P\u00e4ring"
+                }
+            },
+            "name": "Otsi meediat"
+        }
+    }
+}

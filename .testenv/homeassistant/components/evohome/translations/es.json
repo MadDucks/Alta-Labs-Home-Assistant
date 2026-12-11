@@ -1,0 +1,114 @@
+{
+    "exceptions": {
+        "controller_only_service": {
+            "message": "Solo los controladores Evohome admiten la acci\u00f3n `{service}`"
+        },
+        "entity_not_found": {
+            "message": "La entidad especificada `{entity_id} no se pudo encontrar"
+        },
+        "invalid_system_mode": {
+            "message": "El modo de sistema solicitado no es compatible: {error}"
+        },
+        "mode_cant_be_temporary": {
+            "message": "El modo `{mode}` no admite 'Duraci\u00f3n' ni 'Periodo'"
+        },
+        "mode_cant_have_duration": {
+            "message": "El modo `{mode}` no admite 'Duraci\u00f3n'; utiliza 'Per\u00edodo' en su lugar"
+        },
+        "mode_cant_have_period": {
+            "message": "El modo `{mode}` no admite 'Per\u00edodo'; utiliza 'Duraci\u00f3n' en su lugar"
+        },
+        "mode_not_supported": {
+            "message": "El modo `{mode}` no es compatible con este controlador"
+        },
+        "zone_only_service": {
+            "message": "S\u00f3lo las zonas admiten la acci\u00f3n `{service}`"
+        }
+    },
+    "issues": {
+        "deprecated_clear_zone_override_service": {
+            "description": "La acci\u00f3n `clear_zone_override` est\u00e1 obsoleta y dejar\u00e1 de funcionar en Home Assistant {breaks_in_ha_version}. Utiliza el bot\u00f3n de reinicio de la zona en su lugar.",
+            "title": "La acci\u00f3n \"Borrar anulaci\u00f3n de zona\" de Evohome est\u00e1 obsoleta"
+        },
+        "deprecated_controller_service": {
+            "description": "La acci\u00f3n `{service}` sin `entity_id` est\u00e1 obsoleta y dejar\u00e1 de funcionar en Home Assistant {breaks_in_ha_version}. Actualiza cualquier automatizaci\u00f3n o script para incluir `entity_id`, apuntando a la entidad de climatizaci\u00f3n del controlador.",
+            "title": "La acci\u00f3n no dirigida del controlador Evohome est\u00e1 obsoleta"
+        },
+        "deprecated_preset_reset": {
+            "description": "El uso del preajuste `Reset` en un controlador Evohome est\u00e1 obsoleto y dejar\u00e1 de funcionar en Home Assistant {breaks_in_ha_version}. Utiliza el bot\u00f3n Reset del sistema en su lugar.",
+            "title": "El preajuste Evohome Reset est\u00e1 obsoleto"
+        },
+        "deprecated_refresh_system_service": {
+            "description": "La acci\u00f3n `refresh_system` est\u00e1 obsoleta y dejar\u00e1 de funcionar en Home Assistant {breaks_in_ha_version}. En su lugar, utiliza la acci\u00f3n `homeassistant.update_entity`, dirigida a la entidad de climatizaci\u00f3n del controlador.",
+            "title": "La acci\u00f3n \"Actualizar sistema\" de Evohome est\u00e1 obsoleta."
+        },
+        "deprecated_reset_system_service": {
+            "description": "La acci\u00f3n `reset_system` est\u00e1 obsoleta y dejar\u00e1 de funcionar en Home Assistant {breaks_in_ha_version}. Utiliza el bot\u00f3n Restablecer del sistema en su lugar.",
+            "title": "La acci\u00f3n \"Reiniciar sistema\" de Evohome est\u00e1 obsoleta."
+        }
+    },
+    "services": {
+        "clear_zone_override": {
+            "description": "Establece una zona para que siga su horario (obsoleto).",
+            "name": "Borrar anulaci\u00f3n de zona"
+        },
+        "refresh_system": {
+            "description": "Obtiene ahora los datos m\u00e1s recientes de los servidores del proveedor, en lugar de esperar a la siguiente actualizaci\u00f3n programada (obsoleto).",
+            "name": "Actualizar sistema"
+        },
+        "reset_system": {
+            "description": "Establece el modo de un sistema en `Auto` y restablece todas sus zonas para que sigan sus horarios (obsoleto). Es posible que algunos sistemas antiguos no admitan esta funci\u00f3n.",
+            "name": "Restablecer sistema"
+        },
+        "set_dhw_override": {
+            "description": "Anula el estado de ACS, de forma indefinida o durante un tiempo determinado, tras el cual volver\u00e1 a seguir su programaci\u00f3n.",
+            "fields": {
+                "duration": {
+                    "description": "El ACS volver\u00e1 a su programaci\u00f3n despu\u00e9s de este tiempo. Si es 0 el cambio es hasta la siguiente consigna programada.",
+                    "name": "Duraci\u00f3n"
+                },
+                "state": {
+                    "description": "El estado del ACS: Verdadero (encendido: calienta el agua hasta la consigna) o Falso (apagado).",
+                    "name": "Estado"
+                }
+            },
+            "name": "Configurar la anulaci\u00f3n de ACS"
+        },
+        "set_system_mode": {
+            "description": "Establece el modo de un sistema, ya sea indefinidamente o hasta una hora de finalizaci\u00f3n especificada, tras lo cual volver\u00e1 a \"Autom\u00e1tico\". No todos los sistemas admiten todos los modos.",
+            "fields": {
+                "duration": {
+                    "description": "La duraci\u00f3n en horas; se utiliza \u00fanicamente con el modo `AutoWithEco` (hasta 24 horas).",
+                    "name": "Duraci\u00f3n"
+                },
+                "entity_id": {
+                    "description": "La entidad de climatizaci\u00f3n del controlador Evohome.",
+                    "name": "Entidad"
+                },
+                "mode": {
+                    "description": "Modo para configurar el sistema.",
+                    "name": "Modo"
+                },
+                "period": {
+                    "description": "Periodo de tiempo en d\u00edas; se utiliza \u00fanicamente con los modos `Ausente`, `D\u00eda libre` o `Personalizado`. El sistema volver\u00e1 al modo `Autom\u00e1tico` a medianoche (hasta 99 d\u00edas; hoy es el d\u00eda 1).",
+                    "name": "Per\u00edodo"
+                }
+            },
+            "name": "Configurar el modo del sistema"
+        },
+        "set_zone_override": {
+            "description": "Anula la consigna de una zona, de forma indefinida o durante un tiempo determinado, tras el cual volver\u00e1 a seguir su programaci\u00f3n.",
+            "fields": {
+                "duration": {
+                    "description": "La zona volver\u00e1 a su programaci\u00f3n despu\u00e9s de este tiempo. Si es 0 el cambio es hasta el siguiente punto de consigna programado.",
+                    "name": "Duraci\u00f3n"
+                },
+                "setpoint": {
+                    "description": "La temperatura que se utilizar\u00e1 en lugar de la consigna programada.",
+                    "name": "Consigna"
+                }
+            },
+            "name": "Ajustar anulaci\u00f3n de zona"
+        }
+    }
+}

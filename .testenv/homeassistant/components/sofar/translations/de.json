@@ -1,0 +1,722 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Ger\u00e4t ist bereits konfiguriert",
+            "unique_id_mismatch": "Bitte konfiguriere denselben Wechselrichter erneut, den du urspr\u00fcnglich eingerichtet hast."
+        },
+        "error": {
+            "cannot_connect": "Verbindung fehlgeschlagen: {error}",
+            "unrecognized_inverter": "Das Ger\u00e4t hat geantwortet, doch weder seine Seriennummer noch seine Registermasken lassen auf ein bekanntes Sofar-Modell schlie\u00dfen."
+        },
+        "step": {
+            "reconfigure": {
+                "data": {
+                    "host": "Host",
+                    "port": "Port",
+                    "unit_id": "Modbus Unit-ID"
+                },
+                "data_description": {
+                    "host": "Der Hostname oder die IP-Adresse des Wechselrichters oder der Modbus-TCP-Bridge, \u00fcber die er verbunden ist.",
+                    "port": "Der Modbus-TCP-Port, \u00fcber den die Verbindung hergestellt werden soll.",
+                    "unit_id": "Die Modbus-Ger\u00e4te-ID des Wechselrichters, auch Modbus-Ger\u00e4teadresse genannt."
+                }
+            },
+            "user": {
+                "data": {
+                    "host": "Host",
+                    "port": "Port",
+                    "unit_id": "Modbus Unit-ID"
+                },
+                "data_description": {
+                    "host": "Der Hostname oder die IP-Adresse des Wechselrichters oder der Modbus-TCP-Bridge, \u00fcber die er verbunden ist.",
+                    "port": "Der Modbus-TCP-Port, \u00fcber den die Verbindung hergestellt werden soll.",
+                    "unit_id": "Die Modbus-Ger\u00e4te-ID des Wechselrichters, auch Modbus-Ger\u00e4teadresse genannt."
+                },
+                "description": "Ein Sofar-Wechselrichter kann in Home Assistant auf zwei verschiedene Arten eingerichtet werden.\n\nDu kannst ihn entweder \u00fcber das Netzwerk erreichen; dies umfasst eine Modbus-TCP-Bridge oder einen Modbus-TCP-f\u00e4higen Stick. Oder \u00fcber eine serielle Schnittstelle, an die seine RS485-Anschl\u00fcsse angeschlossen sind; dies umfasst auch Schnittstellen, die \u00fcber einen seriellen Proxy im Netzwerk geteilt werden."
+            }
+        }
+    },
+    "device": {
+        "battery": {
+            "name": "Batterie {number}"
+        },
+        "pv_string": {
+            "name": "PV-String {number}"
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "active_power_limit_enabled": {
+                "name": "Wirkleistungsbegrenzung aktiviert"
+            },
+            "fault_ac_output": {
+                "name": "Fehler am Wechselstromausgang"
+            },
+            "fault_arc_fault": {
+                "name": "Lichtbogenfehler (AFCI)"
+            },
+            "fault_battery": {
+                "name": "Akku-St\u00f6rung"
+            },
+            "fault_battery_pack": {
+                "name": "Kommunikationsfehler des Akkus"
+            },
+            "fault_combiner_box": {
+                "name": "Fehler im Anschlusskasten"
+            },
+            "fault_communication": {
+                "name": "Kommunikationsfehler"
+            },
+            "fault_dc_bus": {
+                "name": "Gleichstrombusfehler"
+            },
+            "fault_derating": {
+                "name": "Abregelung"
+            },
+            "fault_fan": {
+                "name": "L\u00fcfterfehler"
+            },
+            "fault_grid": {
+                "name": "Netzst\u00f6rung"
+            },
+            "fault_input_fuse": {
+                "name": "Eingangssicherung unterbrochen"
+            },
+            "fault_insulation": {
+                "name": "Isolationsfehler"
+            },
+            "fault_internal": {
+                "name": "Interne St\u00f6rung"
+            },
+            "fault_pv": {
+                "name": "PV-St\u00f6rung"
+            },
+            "fault_shutdown": {
+                "name": "Herunterfahren"
+            },
+            "fault_string_fuse": {
+                "name": "Stringsicherung unterbrochen"
+            },
+            "fault_thermal": {
+                "name": "Thermische St\u00f6rung"
+            }
+        },
+        "button": {
+            "iv_curve_scan": {
+                "name": "IV-Kurvenscan"
+            },
+            "rtc_sync": {
+                "name": "RTC-Synchronisation"
+            }
+        },
+        "select": {
+            "charger_use_mode": {
+                "name": "Betriebsmodus des Ladeger\u00e4ts",
+                "state": {
+                    "feed_in_priority_mode": "Einspeisepriorit\u00e4tsmodus",
+                    "generator_mode": "Generatormodus",
+                    "off_grid_mode": "Netzunabh\u00e4ngiger Modus",
+                    "passive_mode": "Passivmodus",
+                    "peak_cut_mode": "Spitzenkappungsmodus",
+                    "self_use": "Eigenverbrauchsmodus",
+                    "time_of_use": "Nutzungszeit",
+                    "timing_mode": "Timing-Modus"
+                }
+            },
+            "eps_control": {
+                "name": "EPS-Modus",
+                "state": {
+                    "turn_off": "Ausschalten",
+                    "turn_on_enable_cold_start": "Einschalten, Kaltstart aktivieren",
+                    "turn_on_prohibit_cold_start": "Einschalten, Kaltstart unterbinden"
+                }
+            }
+        },
+        "sensor": {
+            "active_power_export_limit": {
+                "name": "Wirkleistungsbegrenzung"
+            },
+            "active_power_load_sys": {
+                "name": "Wirkleistungslast System"
+            },
+            "active_power_offgrid_total": {
+                "name": "Wirkleistung gesamt (netzunabh\u00e4ngig)"
+            },
+            "active_power_output_l1": {
+                "name": "Wirkleistungsabgabe L1"
+            },
+            "active_power_output_l1n": {
+                "name": "Wirkleistungsabgabe L1N"
+            },
+            "active_power_output_l2": {
+                "name": "Wirkleistungsabgabe L2"
+            },
+            "active_power_output_l2n": {
+                "name": "Wirkleistungsabgabe L2N"
+            },
+            "active_power_output_l3": {
+                "name": "Wirkleistungsabgabe L3"
+            },
+            "active_power_output_total": {
+                "name": "Wirkleistungsabgabe gesamt"
+            },
+            "active_power_pcc_l1": {
+                "name": "Wirkleistung PCC L1"
+            },
+            "active_power_pcc_l1n": {
+                "name": "Wirkleistung PCC L1N"
+            },
+            "active_power_pcc_l2": {
+                "name": "Wirkleistung PCC L2"
+            },
+            "active_power_pcc_l2n": {
+                "name": "Wirkleistung PCC L2N"
+            },
+            "active_power_pcc_l3": {
+                "name": "Wirkleistung PCC L3"
+            },
+            "active_power_pcc_total": {
+                "name": "Wirkleistung PCC gesamt"
+            },
+            "active_power_pv_ext": {
+                "name": "Wirkleistung PV extern"
+            },
+            "apparent_power_offgrid_total": {
+                "name": "Scheinleistung insgesamt (netzunabh\u00e4ngig)"
+            },
+            "apparent_power_output_total": {
+                "name": "Scheinleistungsabgabe gesamt"
+            },
+            "apparent_power_pcc_total": {
+                "name": "Scheinleistung PCC gesamt"
+            },
+            "bat_config_capacity": {
+                "name": "Batteriekonfiguration - Kapazit\u00e4t"
+            },
+            "bat_config_cell_type": {
+                "name": "Batteriekonfiguration \u2013 Zelltyp",
+                "state": {
+                    "agm": "AGM",
+                    "flooded": "Fl\u00fcssigelektrolyt",
+                    "gel": "Gel",
+                    "lead_acid": "Blei-S\u00e4ure",
+                    "lithium_iron_phosphate": "Lithium-Eisenphosphat",
+                    "lithium_titanate": "Lithiumtitanat",
+                    "ternary": "Tern\u00e4r"
+                }
+            },
+            "bat_config_charging_voltage": {
+                "name": "Batteriekonfiguration \u2013 Ladespannung"
+            },
+            "bat_config_depth_of_discharge": {
+                "name": "Batteriekonfiguration \u2013 Entladetiefe"
+            },
+            "bat_config_end_of_discharge": {
+                "name": "Batteriekonfiguration \u2013 Ende der Entladung"
+            },
+            "bat_config_eps_buffer": {
+                "name": "Batteriekonfiguration \u2013 EPS-Puffer"
+            },
+            "bat_config_maximum_charge_current_limit": {
+                "name": "Batteriekonfiguration \u2013 Ladestrombegrenzung"
+            },
+            "bat_config_maximum_discharge_current_limit": {
+                "name": "Batteriekonfiguration \u2013 Entladestrombegrenzung"
+            },
+            "bat_config_minimum_discharge_voltage": {
+                "name": "Batteriekonfiguration - Minimale Entladespannung"
+            },
+            "bat_config_overvoltage_protection": {
+                "name": "Batteriekonfiguration \u2013 \u00dcberspannungsschutz"
+            },
+            "bat_config_protocol": {
+                "name": "Batteriekonfiguration \u2013 Protokoll",
+                "state": {
+                    "alphaess": "AlphaESS",
+                    "amass": "Amass",
+                    "bts_5k": "BTS 5K",
+                    "catl": "CATL",
+                    "ems": "EMS",
+                    "first_flight_built_in_bms_default": "First Flight integriertes BMS (Standard)",
+                    "first_flight_protocol_general": "First Flight-Protokoll (allgemein)",
+                    "fronus": "Fronus",
+                    "lg": "LG",
+                    "move_for": "Move For",
+                    "nilar": "Nilar",
+                    "pie_energy_protocol_pylon": "Pie Energy-Protokoll (Pylon)",
+                    "weco": "WeCo"
+                }
+            },
+            "bat_config_rated_battery_voltage": {
+                "name": "Batteriekonfiguration \u2013 Nennspannung"
+            },
+            "bat_config_tempco": {
+                "name": "Batteriekonfiguration \u2013 Blei-S\u00e4ure Temperaturkompensationsfaktor"
+            },
+            "bat_config_undervoltage_protection": {
+                "name": "Batteriekonfiguration \u2013 Unterspannungsschutz"
+            },
+            "bat_config_voltage_float": {
+                "name": "Batteriekonfiguration \u2013 Blei-S\u00e4ure-Erhaltungsspannung"
+            },
+            "battery_input_energy_today": {
+                "name": "Batterieladeenergie heute"
+            },
+            "battery_input_energy_total": {
+                "name": "Batterieladeenergie gesamt"
+            },
+            "battery_output_energy_today": {
+                "name": "Batterieentladeenergie heute"
+            },
+            "battery_output_energy_total": {
+                "name": "Batterieentladeenergie gesamt"
+            },
+            "battery_power_total": {
+                "name": "Batterie-Leistung gesamt"
+            },
+            "battery_state_of_charge_total": {
+                "name": "Batterie-Ladezustand gesamt"
+            },
+            "battery_state_of_health_total": {
+                "name": "Batterie-Zustandsbewertung gesamt"
+            },
+            "charge_cycle": {
+                "name": "Ladezyklus"
+            },
+            "current": {
+                "name": "Stromst\u00e4rke"
+            },
+            "current_output_l1": {
+                "name": "Ausgangsstromst\u00e4rke L1"
+            },
+            "current_output_l1n": {
+                "name": "Ausgangsstromst\u00e4rke L1N"
+            },
+            "current_output_l2": {
+                "name": "Ausgangsstromst\u00e4rke L2"
+            },
+            "current_output_l2n": {
+                "name": "Ausgangsstromst\u00e4rke L2N"
+            },
+            "current_output_l3": {
+                "name": "Ausgangsstromst\u00e4rke L3"
+            },
+            "current_pcc_l1": {
+                "name": "Stromst\u00e4rke PCC L1"
+            },
+            "current_pcc_l1n": {
+                "name": "Stromst\u00e4rke PCC L1N"
+            },
+            "current_pcc_l2": {
+                "name": "Stromst\u00e4rke PCC L2"
+            },
+            "current_pcc_l2n": {
+                "name": "Stromst\u00e4rke PCC L2N"
+            },
+            "current_pcc_l3": {
+                "name": "Stromst\u00e4rke PCC L3"
+            },
+            "export_energy_today": {
+                "name": "Eingespeiste Energie heute"
+            },
+            "export_energy_total": {
+                "name": "Eingespeiste Energie gesamt"
+            },
+            "feedin_limitation_mode": {
+                "name": "Modus f\u00fcr Einspeisebegrenzung",
+                "state": {
+                    "disabled": "Deaktiviert",
+                    "enabled_3_phase_limit": "Aktiviert, dreiphasige Begrenzung",
+                    "enabled_feed_in_limitation": "Aktiviert"
+                }
+            },
+            "feedin_max_power": {
+                "name": "Maximale Einspeiseleistung"
+            },
+            "grid_frequency": {
+                "name": "Netzfrequenz"
+            },
+            "heatsink_temperature_1": {
+                "name": "K\u00fchlk\u00f6rpertemperatur 1"
+            },
+            "heatsink_temperature_2": {
+                "name": "K\u00fchlk\u00f6rpertemperatur 2"
+            },
+            "import_energy_today": {
+                "name": "Bezogene Energie heute"
+            },
+            "import_energy_total": {
+                "name": "Bezogene Energie gesamt"
+            },
+            "inverter_temperature_1": {
+                "name": "Wechselrichtertemperatur 1"
+            },
+            "inverter_temperature_2": {
+                "name": "Wechselrichtertemperatur 2"
+            },
+            "load_consumption_today": {
+                "name": "Lastverbrauch heute"
+            },
+            "load_consumption_total": {
+                "name": "Lastverbrauch gesamt"
+            },
+            "module_temperature_1": {
+                "name": "Modultemperatur 1"
+            },
+            "module_temperature_2": {
+                "name": "Modultemperatur 2"
+            },
+            "offgrid_active_power_output": {
+                "name": "Wirkleistungsabgabe (netzunabh\u00e4ngig)"
+            },
+            "offgrid_active_power_output_l1": {
+                "name": "Wirkleistungsabgabe L1 (netzunabh\u00e4ngig)"
+            },
+            "offgrid_active_power_output_l1n": {
+                "name": "Wirkleistungsabgabe L1N (netzunabh\u00e4ngig)"
+            },
+            "offgrid_active_power_output_l2": {
+                "name": "Wirkleistungsabgabe L2 (netzunabh\u00e4ngig)"
+            },
+            "offgrid_active_power_output_l2n": {
+                "name": "Wirkleistungsabgabe L2N (netzunabh\u00e4ngig)"
+            },
+            "offgrid_active_power_output_l3": {
+                "name": "Wirkleistungsabgabe L3 (netzunabh\u00e4ngig)"
+            },
+            "offgrid_apparent_power_output": {
+                "name": "Scheinleistungsabgabe (netzunabh\u00e4ngig)"
+            },
+            "offgrid_apparent_power_output_l1": {
+                "name": "Scheinleistungsabgabe L1 (netzunabh\u00e4ngig)"
+            },
+            "offgrid_apparent_power_output_l2": {
+                "name": "Scheinleistungsabgabe L2 (netzunabh\u00e4ngig)"
+            },
+            "offgrid_apparent_power_output_l3": {
+                "name": "Scheinleistungsabgabe L3 (netzunabh\u00e4ngig)"
+            },
+            "offgrid_current_output": {
+                "name": "Ausgangsstromst\u00e4rke (netzunabh\u00e4ngig)"
+            },
+            "offgrid_current_output_l1": {
+                "name": "Ausgangsstromst\u00e4rke L1 (netzunabh\u00e4ngig)"
+            },
+            "offgrid_current_output_l1n": {
+                "name": "Ausgangsstromst\u00e4rke L1N (netzunabh\u00e4ngig)"
+            },
+            "offgrid_current_output_l2": {
+                "name": "Ausgangsstromst\u00e4rke L2 (netzunabh\u00e4ngig)"
+            },
+            "offgrid_current_output_l2n": {
+                "name": "Ausgangsstromst\u00e4rke L2N (netzunabh\u00e4ngig)"
+            },
+            "offgrid_current_output_l3": {
+                "name": "Ausgangsstromst\u00e4rke L3 (netzunabh\u00e4ngig)"
+            },
+            "offgrid_frequency": {
+                "name": "Frequenz im netzunabh\u00e4ngigen Betrieb"
+            },
+            "offgrid_load_peak_ratio": {
+                "name": "Spitzenlastanteil (netzunabh\u00e4ngig)"
+            },
+            "offgrid_load_peak_ratio_l1": {
+                "name": "Spitzenlastanteil L1 (netzunabh\u00e4ngig)"
+            },
+            "offgrid_load_peak_ratio_l2": {
+                "name": "Spitzenlastanteil L2 (netzunabh\u00e4ngig)"
+            },
+            "offgrid_load_peak_ratio_l3": {
+                "name": "Spitzenlastanteil L3 (netzunabh\u00e4ngig)"
+            },
+            "offgrid_reactive_power_output": {
+                "name": "Blindleistungsabgabe (netzunabh\u00e4ngig)"
+            },
+            "offgrid_reactive_power_output_l1": {
+                "name": "Blindleistungsabgabe L1 (netzunabh\u00e4ngig)"
+            },
+            "offgrid_reactive_power_output_l2": {
+                "name": "Blindleistungsabgabe L2 (netzunabh\u00e4ngig)"
+            },
+            "offgrid_reactive_power_output_l3": {
+                "name": "Blindleistungsabgabe L3 (netzunabh\u00e4ngig)"
+            },
+            "offgrid_voltage": {
+                "name": "Spannung (netzunabh\u00e4ngig)"
+            },
+            "offgrid_voltage_l1": {
+                "name": "Spannung L1 (netzunabh\u00e4ngig)"
+            },
+            "offgrid_voltage_l2": {
+                "name": "Spannung L2 (netzunabh\u00e4ngig)"
+            },
+            "offgrid_voltage_l3": {
+                "name": "Spannung L3 (netzunabh\u00e4ngig)"
+            },
+            "offgrid_voltage_output_l1n": {
+                "name": "Ausgangsspannung L1N (netzunabh\u00e4ngig)"
+            },
+            "offgrid_voltage_output_l2n": {
+                "name": "Ausgangsspannung L2N (netzunabh\u00e4ngig)"
+            },
+            "passive_eps_wait_time": {
+                "name": "EPS-Wartezeit"
+            },
+            "passive_mode_battery_power_max": {
+                "name": "Maximale Akkuleistung im Passivmodus"
+            },
+            "passive_mode_battery_power_min": {
+                "name": "Minimale Akkuleistung im Passivmodus"
+            },
+            "passive_mode_grid_power": {
+                "name": "Netzleistung im Passivmodus"
+            },
+            "passive_mode_timeout": {
+                "name": "Zeitlimit im Passivmodus"
+            },
+            "passive_mode_timeout_action": {
+                "name": "Zeitlimit-Aktion im Passivmodus",
+                "state": {
+                    "force_standby": "Standby erzwingen",
+                    "return_to_previous_mode": "Zum vorherigen Modus zur\u00fcckkehren"
+                }
+            },
+            "power": {
+                "name": "Leistung"
+            },
+            "power_factor_output_l1": {
+                "name": "Ausgangsleistungsfaktor L1"
+            },
+            "power_factor_output_l2": {
+                "name": "Ausgangsleistungsfaktor L2"
+            },
+            "power_factor_output_l3": {
+                "name": "Ausgangsleistungsfaktor L3"
+            },
+            "power_factor_pcc_l1": {
+                "name": "Leistungsfaktor PCC L1"
+            },
+            "power_factor_pcc_l2": {
+                "name": "Leistungsfaktor PCC L2"
+            },
+            "power_factor_pcc_l3": {
+                "name": "Leistungsfaktor PCC L3"
+            },
+            "pv_power_total": {
+                "name": "PV-Leistung gesamt"
+            },
+            "reactive_power_offgrid_total": {
+                "name": "Blindleistung insgesamt (netzunabh\u00e4ngig)"
+            },
+            "reactive_power_output_l1": {
+                "name": "Blindleistungsabgabe L1"
+            },
+            "reactive_power_output_l2": {
+                "name": "Blindleistungsabgabe L2"
+            },
+            "reactive_power_output_l3": {
+                "name": "Blindleistungsabgabe L3"
+            },
+            "reactive_power_output_total": {
+                "name": "Blindleistungsabgabe gesamt"
+            },
+            "reactive_power_pcc_l1": {
+                "name": "Blindleistung PCC L1"
+            },
+            "reactive_power_pcc_l2": {
+                "name": "Blindleistung PCC L2"
+            },
+            "reactive_power_pcc_l3": {
+                "name": "Blindleistung PCC L3"
+            },
+            "reactive_power_pcc_total": {
+                "name": "Blindleistung PCC gesamt"
+            },
+            "solar_generation_today": {
+                "name": "PV-Erzeugung heute"
+            },
+            "solar_generation_total": {
+                "name": "PV-Erzeugung gesamt"
+            },
+            "state_of_charge": {
+                "name": "Ladezustand"
+            },
+            "state_of_health": {
+                "name": "Zustandsbewertung"
+            },
+            "sync_rtc_result": {
+                "name": "Ergebnis der Aktualisierung der Systemuhrzeit",
+                "state": {
+                    "disabled": "Deaktiviert",
+                    "enabled_discharging": "Entladung aktiviert",
+                    "operation_failed_controller_refused_to_respond": "Vorgang fehlgeschlagen: Controller hat nicht reagiert",
+                    "operation_failed_current_function_disabled": "Vorgang fehlgeschlagen: Aktuelle Funktion ist deaktiviert",
+                    "operation_failed_input_parameters_incorrect": "Vorgang fehlgeschlagen: Eingabeparameter falsch",
+                    "operation_failed_no_response_from_the_controller": "Vorgang fehlgeschlagen: Keine Antwort vom Controller",
+                    "operation_failed_parameter_access_failed": "Vorgang fehlgeschlagen: Parameterzugriff fehlgeschlagen",
+                    "operation_in_progress": "Vorgang l\u00e4uft",
+                    "successful": "Erfolgreich"
+                }
+            },
+            "system_state": {
+                "name": "Systemzustand",
+                "state": {
+                    "checking": "Wird \u00fcberpr\u00fcft",
+                    "emergency_power_supply": "Notstromversorgung",
+                    "grid_connected": "Netzgekoppelt",
+                    "permanent_fault": "Dauerhafter Fehler",
+                    "recoverable_fault": "Behebbarer Fehler",
+                    "self_charging": "Selbstaufladung",
+                    "upgrading": "Wird aktualisiert",
+                    "waiting": "Warten"
+                }
+            },
+            "temperature": {
+                "name": "Temperatur"
+            },
+            "voltage": {
+                "name": "Spannung"
+            },
+            "voltage_l1": {
+                "name": "Spannung L1"
+            },
+            "voltage_l2": {
+                "name": "Spannung L2"
+            },
+            "voltage_l3": {
+                "name": "Spannung L3"
+            },
+            "voltage_line_l1": {
+                "name": "Spannung Leitung L1"
+            },
+            "voltage_line_l2": {
+                "name": "Spannung Leitung L2"
+            },
+            "voltage_line_l3": {
+                "name": "Spannung Leitung L3"
+            },
+            "voltage_phase_l1n": {
+                "name": "Spannung Phase L1N"
+            },
+            "voltage_phase_l2n": {
+                "name": "Spannung Phase L2N"
+            }
+        }
+    },
+    "exceptions": {
+        "invalid_action_value": {
+            "message": "Der angegebene Wert ist f\u00fcr diese Aktion ung\u00fcltig."
+        },
+        "max_power_not_a_multiple_of_100": {
+            "message": "Die maximale Leistung muss ein Vielfaches von 100 W sein."
+        },
+        "modbus_error": {
+            "message": "Fehler bei der Kommunikation mit dem Wechselrichter."
+        },
+        "no_component_answered": {
+            "message": "Keine Komponente hat geantwortet."
+        },
+        "unrecognized_inverter_model": {
+            "message": "Weder die Seriennummer noch die Registermasken geben Aufschluss \u00fcber das Modell des Sofar-Wechselrichters."
+        },
+        "unsupported_action": {
+            "message": "{title} unterst\u00fctzt diese Aktion nicht."
+        },
+        "write_failed": {
+            "message": "Das Schreiben auf den Wechselrichter ist fehlgeschlagen."
+        }
+    },
+    "selector": {
+        "feedin_limitation_mode": {
+            "options": {
+                "disabled": "Deaktiviert",
+                "enabled_3_phase_limit": "Aktiviert, dreiphasige Begrenzung",
+                "enabled_feed_in_limitation": "Aktiviert"
+            }
+        },
+        "passive_mode_timeout_action": {
+            "options": {
+                "force_standby": "Standby erzwingen",
+                "return_to_previous_mode": "Zum vorherigen Modus zur\u00fcckkehren"
+            }
+        }
+    },
+    "services": {
+        "set_active_power_limit": {
+            "description": "Begrenzt die eigene Ausgangsleistung des Wechselrichters auf einen Prozentsatz seiner Nennleistung, d.\u202fh. der auf dem Typenschild des Wechselrichters angegebenen Nennleistung, die in der Regel auch im Modellnamen enthalten ist.",
+            "fields": {
+                "config_entry_id": {
+                    "description": "Der Sofar-Wechselrichter, an den dies gesendet werden soll.",
+                    "name": "Wechselrichter"
+                },
+                "enabled": {
+                    "description": "Ob der Wechselrichter die Begrenzung anwendet. Der Grenzwert ist in jedem Fall erforderlich: Auch bei Deaktivierung wird er weiterhin geschrieben, aber das Ger\u00e4t ignoriert ihn, bis er wieder aktiviert wird.",
+                    "name": "Aktiviert"
+                },
+                "limit": {
+                    "description": "Die Leistungsbegrenzung, ausgedr\u00fcckt als Prozentsatz der Nennleistung. Bei einem 4,4-kW-Wechselrichter liegt die Obergrenze bei 50 % bei 2,2 kW.",
+                    "name": "Grenzwert"
+                }
+            },
+            "name": "Wirkleistungsbegrenzung einstellen"
+        },
+        "set_feed_in_limit": {
+            "description": "Begrenzt die Leistung, die der Wechselrichter ins Netz einspeist.",
+            "fields": {
+                "config_entry_id": {
+                    "description": "Der Sofar-Wechselrichter, an den dies gesendet werden soll.",
+                    "name": "Wechselrichter"
+                },
+                "max_power": {
+                    "description": "Die Leistungsbegrenzung in Watt. Der Wechselrichter akzeptiert nur Vielfache von 100 W.",
+                    "name": "Maximalleistung"
+                },
+                "mode": {
+                    "description": "Ob die Gesamteinspeiseleistung begrenzt werden soll oder pro Phase.",
+                    "name": "Modus"
+                }
+            },
+            "name": "Einspeisebegrenzung einstellen"
+        },
+        "set_passive_mode_power": {
+            "description": "Steuert die Sollwerte im Passivmodus. Nur f\u00fcr Wechselrichter mit Batteriespeicher.",
+            "fields": {
+                "battery_power_max": {
+                    "description": "Die Obergrenze des Akkuleistungsbereichs.",
+                    "name": "Maximale Akkuleistung"
+                },
+                "battery_power_min": {
+                    "description": "Die Untergrenze des Akkuleistungsbereichs.",
+                    "name": "Minimale Akkuleistung"
+                },
+                "config_entry_id": {
+                    "description": "Der Sofar-Wechselrichter, an den dies gesendet werden soll.",
+                    "name": "Wechselrichter"
+                },
+                "grid_power": {
+                    "description": "Die Leistung, die aus dem Netz bezogen oder, wenn negativ, ins Netz eingespeist werden soll.",
+                    "name": "Netzleistung"
+                }
+            },
+            "name": "Leistung im Passivmodus einstellen"
+        },
+        "set_passive_mode_timeout": {
+            "description": "Legt fest, wie lange ein Befehl im Passivmodus g\u00fcltig bleibt und wie der Wechselrichter nach Ablauf dieser Zeit reagiert. Nur f\u00fcr Wechselrichter mit Batteriespeicher.",
+            "fields": {
+                "action": {
+                    "description": "Was der Wechselrichter tut, sobald das Zeitlimit \u00fcberschritten ist.",
+                    "name": "Aktion bei Zeit\u00fcberschreitung"
+                },
+                "config_entry_id": {
+                    "description": "Der Sofar-Wechselrichter, an den dies gesendet werden soll.",
+                    "name": "Wechselrichter"
+                },
+                "timeout": {
+                    "description": "Wie lange ein Befehl im Passivmodus aktiv bleibt, in Sekunden.",
+                    "name": "Zeitlimit"
+                }
+            },
+            "name": "Zeitlimit f\u00fcr Passivmodus einstellen"
+        }
+    }
+}

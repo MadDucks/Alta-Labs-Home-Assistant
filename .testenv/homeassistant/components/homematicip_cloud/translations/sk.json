@@ -1,0 +1,267 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Zariadenie u\u017e je nakonfigurovan\u00e9",
+            "connection_aborted": "Nepodarilo sa pripoji\u0165",
+            "unknown": "Neo\u010dak\u00e1van\u00e1 chyba"
+        },
+        "error": {
+            "connection_aborted": "Registr\u00e1cia zlyhala, sk\u00faste to znova.",
+            "invalid_sgtin_or_pin": "Neplatn\u00fd k\u00f3d SGTIN alebo PIN, sk\u00faste to znova.",
+            "press_the_button": "Stla\u010dte pros\u00edm modr\u00e9 tla\u010didlo.",
+            "register_failed": "Registr\u00e1cia zlyhala, sk\u00faste to znova.",
+            "timeout_button": "\u010casov\u00fd limit stla\u010denia modr\u00e9ho tla\u010didla vypr\u0161al, sk\u00faste to znova."
+        },
+        "step": {
+            "init": {
+                "data": {
+                    "hapid": "ID pr\u00edstupov\u00e9ho bodu (SGTIN)",
+                    "name": "N\u00e1zov (volite\u013en\u00e9, pou\u017e\u00edva sa ako predpona n\u00e1zvu pre v\u0161etky zariadenia)",
+                    "pin": "PIN k\u00f3d"
+                },
+                "description": "Ak sa chyst\u00e1te zaregistrova\u0165 **Homematic IP HCU1**, pred pokra\u010dovan\u00edm stla\u010dte tla\u010didlo na hornej strane zariadenia.\n\nProces registr\u00e1cie mus\u00ed by\u0165 dokon\u010den\u00fd do 5 min\u00fat.",
+                "title": "V\u00fdber pr\u00edstupov\u00e9ho bodu Homematic IP"
+            },
+            "link": {
+                "description": "Stla\u010den\u00edm modr\u00e9ho tla\u010didla na pr\u00edstupovom bode a tla\u010didla **Odosla\u0165** zaregistrujete zariadenie Homematic IP v Home Assistant.\n\n![Umiestnenie tla\u010didla na most\u00edku](/static/images/config_flows/config_homematicip_cloud.png)",
+                "title": "Pr\u00edstupov\u00fd bod prepojenia"
+            },
+            "reauth_confirm": {
+                "data": {
+                    "pin": "PIN k\u00f3d"
+                },
+                "description": "Overovac\u00ed token pre v\u00e1\u0161 pr\u00edstupov\u00fd bod HomematicIP u\u017e nie je platn\u00fd. Stla\u010dte tla\u010didlo **Odosla\u0165** a potom stla\u010dte modr\u00e9 tla\u010didlo na pr\u00edstupovom bode, aby ste sa znovu zaregistrovali.",
+                "title": "Znovu overte pr\u00edstupov\u00fd bod HomematicIP"
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "chamber_degraded": {
+                "name": "Komora degradovan\u00e1"
+            },
+            "cloud_connection": {
+                "name": "Cloudov\u00e9 pripojenie"
+            },
+            "raining": {
+                "name": "Pr\u0161\u00ed"
+            }
+        },
+        "event": {
+            "button": {
+                "name": "Tla\u010didlo {channel}",
+                "state_attributes": {
+                    "event_type": {
+                        "state": {
+                            "long_press": "Dlh\u00e9 stla\u010denie",
+                            "long_release": "Dlh\u00e9 uvo\u013enenie",
+                            "short_release": "Kr\u00e1tke stla\u010denie"
+                        }
+                    }
+                }
+            }
+        },
+        "light": {
+            "optical_signal_light": {
+                "state_attributes": {
+                    "effect": {
+                        "state": {
+                            "billow": "Morsk\u00e1 vlna",
+                            "blinking": "Blik\u00e1",
+                            "flash": "Blesk",
+                            "on": "Akt\u00edvny"
+                        }
+                    }
+                }
+            }
+        },
+        "sensor": {
+            "channel_1_temperature": {
+                "name": "Teplota kan\u00e1la 1"
+            },
+            "channel_2_temperature": {
+                "name": "Teplota kan\u00e1la 2"
+            },
+            "delta_temperature": {
+                "name": "Teplotn\u00fd rozdiel"
+            },
+            "duty_cycle": {
+                "name": "Pracovn\u00fd cyklus"
+            },
+            "heating": {
+                "name": "K\u00farenie"
+            },
+            "smoke_detector_alarm_counter": {
+                "name": "Po\u010d\u00edtadlo alarmov"
+            },
+            "smoke_detector_dirt_level": {
+                "name": "\u00darove\u0148 zne\u010distenia"
+            },
+            "smoke_detector_last_alarm": {
+                "name": "Posledn\u00fd alarm"
+            },
+            "smoke_detector_last_test": {
+                "name": "Posledn\u00fd test"
+            },
+            "smoke_detector_test_counter": {
+                "name": "Po\u010d\u00edtadlo testov"
+            },
+            "tilt_angle": {
+                "name": "Uhol sklonu"
+            },
+            "tilt_state": {
+                "state": {
+                    "neutral": "Neutr\u00e1lne",
+                    "non_neutral": "Nie-neutr\u00e1lne",
+                    "tilted": "Naklonen\u00e9"
+                }
+            },
+            "today_rain": {
+                "name": "Dnes d\u00e1\u017e\u010f"
+            },
+            "window_state": {
+                "name": "Stav okna",
+                "state": {
+                    "closed": "Zatvoren\u00e9",
+                    "open": "Otvoren\u00e9",
+                    "tilted": "Naklonen\u00e9"
+                }
+            }
+        }
+    },
+    "exceptions": {
+        "access_point_not_found": {
+            "message": "Pre ID pr\u00edstupov\u00e9ho bodu nebol n\u00e1jden\u00fd \u017eiadny zodpovedaj\u00faci pr\u00edstupov\u00fd bod {id}"
+        },
+        "alarm_activation_blocked": {
+            "message": "Poplachov\u00fd syst\u00e9m nebol aktivovan\u00fd, preto\u017ee nasleduj\u00face zariadenia hl\u00e1sia probl\u00e9m: {devices}"
+        },
+        "alarm_activation_failed": {
+            "message": "Poplachov\u00fd syst\u00e9m neakceptoval po\u017eadovan\u00fd stav"
+        }
+    },
+    "services": {
+        "activate_eco_mode_with_duration": {
+            "description": "Aktivuje \u00fasporn\u00fd re\u017eim na zadan\u00fa dobu.",
+            "fields": {
+                "accesspoint_id": {
+                    "description": "ID pr\u00edstupov\u00e9ho bodu Homematic IP.",
+                    "name": "ID pr\u00edstupov\u00e9ho bodu"
+                },
+                "duration": {
+                    "description": "Trvanie \u00fasporn\u00e9ho re\u017eimu v min\u00fatach.",
+                    "name": "Trvanie"
+                }
+            },
+            "name": "Aktiv\u00e1cia ekologick\u00e9ho re\u017eimu s trvan\u00edm"
+        },
+        "activate_eco_mode_with_period": {
+            "description": "Aktivuje \u00fasporn\u00fd re\u017eim do ur\u010dit\u00e9ho \u010dasu.",
+            "fields": {
+                "accesspoint_id": {
+                    "description": "ID pr\u00edstupov\u00e9ho bodu Homematic IP.",
+                    "name": "ID pr\u00edstupov\u00e9ho bodu"
+                },
+                "endtime": {
+                    "description": "\u010cas, kedy sa m\u00e1 automaticky vypn\u00fa\u0165 re\u017eim eco.",
+                    "name": "\u010cas ukon\u010denia"
+                }
+            },
+            "name": "Aktivujte eko viac s peri\u00f3dou"
+        },
+        "activate_vacation": {
+            "description": "Aktivuje re\u017eim dovolenky do dan\u00e9ho \u010dasu.",
+            "fields": {
+                "accesspoint_id": {
+                    "description": "ID pr\u00edstupov\u00e9ho bodu Homematic IP.",
+                    "name": "ID pr\u00edstupov\u00e9ho bodu"
+                },
+                "endtime": {
+                    "description": "\u010cas, kedy sa m\u00e1 automaticky vypn\u00fa\u0165 re\u017eim dovolenky.",
+                    "name": "\u010cas ukon\u010denia"
+                },
+                "temperature": {
+                    "description": "Nastaven\u00e1 teplota po\u010das dovolenkov\u00e9ho re\u017eimu.",
+                    "name": "Teplota"
+                }
+            },
+            "name": "Aktiv\u00e1cia dovolenky"
+        },
+        "deactivate_eco_mode": {
+            "description": "Okam\u017eite deaktivuje \u00fasporn\u00fd re\u017eim.",
+            "fields": {
+                "accesspoint_id": {
+                    "description": "ID pr\u00edstupov\u00e9ho bodu Homematic IP.",
+                    "name": "ID pr\u00edstupov\u00e9ho bodu"
+                }
+            },
+            "name": "Deaktiv\u00e1cia ekologick\u00e9ho re\u017eimu"
+        },
+        "deactivate_vacation": {
+            "description": "Okam\u017eite deaktivuje re\u017eim dovolenky.",
+            "fields": {
+                "accesspoint_id": {
+                    "description": "ID pr\u00edstupov\u00e9ho bodu Homematic IP.",
+                    "name": "ID pr\u00edstupov\u00e9ho bodu"
+                }
+            },
+            "name": "Deaktiv\u00e1cia dovolenky"
+        },
+        "dump_hap_config": {
+            "description": "Vyp\u00ed\u0161e konfigur\u00e1ciu pr\u00edstupov\u00e9ho bodu (bodov) Homematic IP.",
+            "fields": {
+                "anonymize": {
+                    "description": "Mala by by\u0165 konfigur\u00e1cia anonymizovan\u00e1?",
+                    "name": "Anonymizova\u0165"
+                },
+                "config_output_file_prefix": {
+                    "description": "N\u00e1zov konfigura\u010dn\u00e9ho s\u00faboru. V\u017edy sa pripoj\u00ed SGTIN HAP.",
+                    "name": "Predpona v\u00fdstupn\u00e9ho s\u00faboru konfigur\u00e1cie"
+                },
+                "config_output_path": {
+                    "description": "Cesta, kam sa m\u00e1 ulo\u017ei\u0165 konfigur\u00e1cia. Predvolen\u00e9 nastavenie je 'Konfigura\u010dn\u00fd adres\u00e1r v\u00e1\u0161ho Home Assistant'.",
+                    "name": "Konfigur\u00e1cia v\u00fdstupnej cesty"
+                }
+            },
+            "name": "V\u00fdpis konfigur\u00e1cie HAP"
+        },
+        "reset_energy_counter": {
+            "description": "Vynuluje po\u010d\u00edtadlo energie meracej jednotky.",
+            "fields": {
+                "entity_id": {
+                    "description": "ID meracej entity. Na vynulovanie v\u0161etk\u00fdch po\u010d\u00edtadiel energie pou\u017eite k\u013e\u00fa\u010dov\u00e9 slovo \"all\".",
+                    "name": "Entita"
+                }
+            },
+            "name": "Vynulujte po\u010d\u00edtadlo energie"
+        },
+        "set_active_climate_profile": {
+            "description": "Nastavuje index akt\u00edvneho klimatick\u00e9ho profilu.",
+            "fields": {
+                "climate_profile_index": {
+                    "description": "Index klimatick\u00e9ho profilu.",
+                    "name": "Index klimatick\u00e9ho profilu"
+                },
+                "entity_id": {
+                    "description": "ID klimatickej entity. K\u013e\u00fa\u010dov\u00e9 slovo \"all\" pou\u017eite na prepnutie profilu pre v\u0161etky entity.",
+                    "name": "Entita"
+                }
+            },
+            "name": "Nastavenie akt\u00edvneho klimatick\u00e9ho profilu"
+        },
+        "set_home_cooling_mode": {
+            "description": "Nastavenie re\u017eimu vykurovania/chladenia pre cel\u00fa dom\u00e1cnos\u0165",
+            "fields": {
+                "accesspoint_id": {
+                    "description": "ID pr\u00edstupov\u00e9ho bodu Homematic IP.",
+                    "name": "ID pr\u00edstupov\u00e9ho bodu"
+                },
+                "cooling": {
+                    "description": "Zapn\u00fa\u0165 pre re\u017eim chladenia, vypn\u00fa\u0165 pre re\u017eim vykurovania",
+                    "name": "Chladenie"
+                }
+            },
+            "name": "Nastavenie re\u017eimu dom\u00e1ceho chladenia"
+        }
+    }
+}

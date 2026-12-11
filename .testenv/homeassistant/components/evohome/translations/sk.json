@@ -1,0 +1,114 @@
+{
+    "exceptions": {
+        "controller_only_service": {
+            "message": "Iba ovl\u00e1da\u010de Evohome podporuj\u00fa akciu `{service}`"
+        },
+        "entity_not_found": {
+            "message": "Zadan\u00fa entitu `{entity_id}` sa nepodarilo n\u00e1js\u0165"
+        },
+        "invalid_system_mode": {
+            "message": "Po\u017eadovan\u00fd re\u017eim syst\u00e9mu nie je podporovan\u00fd: {error}"
+        },
+        "mode_cant_be_temporary": {
+            "message": "Re\u017eim `{mode}` nepodporuje 'Trvanie' alebo 'Doba'"
+        },
+        "mode_cant_have_duration": {
+            "message": "Re\u017eim `{mode}` nepodporuje 'Duration'; namiesto toho pou\u017eite 'Doba'"
+        },
+        "mode_cant_have_period": {
+            "message": "Re\u017eim `{mode}` nepodporuje 'Doba'; namiesto toho pou\u017eite 'Trvanie'"
+        },
+        "mode_not_supported": {
+            "message": "Re\u017eim `{mode}` nie je t\u00fdmto ovl\u00e1da\u010dom podporovan\u00fd"
+        },
+        "zone_only_service": {
+            "message": "Iba z\u00f3ny podporuj\u00fa akciu `{service}`"
+        }
+    },
+    "issues": {
+        "deprecated_clear_zone_override_service": {
+            "description": "Akcia `clear_zone_override` je zastaran\u00e1 a prestane fungova\u0165 v Home Assistant {breaks_in_ha_version}. Namiesto toho pou\u017eite tla\u010didlo Obnovi\u0165 z\u00f3nu.",
+            "title": "Akcia Evohome \u201ePrep\u00edsanie vy\u010distenej z\u00f3ny\u201c je zastaran\u00e1"
+        },
+        "deprecated_controller_service": {
+            "description": "Akcia `{service}` bez `entity_id` je zastaran\u00e1 a prestane fungova\u0165 v Home Assistant {breaks_in_ha_version}. Aktualizujte v\u0161etky automatiz\u00e1cie alebo skripty tak, aby obsahovali `entity_id`, zameran\u00e9 na klimatick\u00fa entitu kontrol\u00e9ra.",
+            "title": "Akcia necielen\u00e9ho ovl\u00e1da\u010da Evohome je zastaran\u00e1"
+        },
+        "deprecated_preset_reset": {
+            "description": "Pou\u017e\u00edvanie predvo\u013eby `Reset` na ovl\u00e1da\u010di Evohome je zastaran\u00e9 a prestane fungova\u0165 v Home Assistant {breaks_in_ha_version}. Namiesto toho pou\u017eite tla\u010didlo Reset syst\u00e9mu.",
+            "title": "Predvo\u013eba Evohome Reset je zastaran\u00e1"
+        },
+        "deprecated_refresh_system_service": {
+            "description": "Akcia `refresh_system` je zastaran\u00e1 a prestane fungova\u0165 v Home Assistant {breaks_in_ha_version}. Namiesto toho pou\u017eite akciu `homeassistant.update_entity` zameran\u00fa na klimatick\u00fa entitu kontrol\u00e9ra.",
+            "title": "Akcia Evohome 'Obnovi\u0165 syst\u00e9m' je zastaran\u00e1"
+        },
+        "deprecated_reset_system_service": {
+            "description": "Akcia `reset_system` je zastaran\u00e1 a prestane fungova\u0165 v Home Assistant {breaks_in_ha_version}. Namiesto toho pou\u017eite tla\u010didlo Obnovi\u0165 syst\u00e9m.",
+            "title": "Akcia 'Resetova\u0165 syst\u00e9m' v Evohome je zastaran\u00e1"
+        }
+    },
+    "services": {
+        "clear_zone_override": {
+            "description": "Nastav\u00ed z\u00f3nu tak, aby sa riadila svoj\u00edm pl\u00e1nom (zastaran\u00e9).",
+            "name": "Prep\u00edsanie vo\u013enej z\u00f3ny"
+        },
+        "refresh_system": {
+            "description": "Stiahne najnov\u0161ie \u00fadaje zo serverov dod\u00e1vate\u013ea teraz, namiesto \u010dakania na \u010fal\u0161iu pl\u00e1novan\u00fa aktualiz\u00e1ciu (zastaran\u00e9).",
+            "name": "Obnovi\u0165 syst\u00e9m"
+        },
+        "reset_system": {
+            "description": "Nastav\u00ed re\u017eim syst\u00e9mu na re\u017eim `Auto` a vynuluje v\u0161etky jeho z\u00f3ny tak, aby sa riadili svojimi pl\u00e1nmi (zastaran\u00e9). Niektor\u00e9 star\u0161ie syst\u00e9my nemusia t\u00fato funkciu podporova\u0165.",
+            "name": "Obnovenie syst\u00e9mu"
+        },
+        "set_dhw_override": {
+            "description": "Prep\u00ed\u0161e stav T\u00daV, a to bu\u010f na dobu neur\u010dit\u00fa, alebo na ur\u010dit\u00fa dobu, po ktorej sa vr\u00e1ti k dodr\u017eiavaniu svojho pl\u00e1nu.",
+            "fields": {
+                "duration": {
+                    "description": "Po uplynut\u00ed tohto \u010dasu sa T\u00daV vr\u00e1ti k svojmu pl\u00e1nu. Ak je hodnota 0, zmena nastane a\u017e do \u010fal\u0161ej pl\u00e1novanej nastavenej hodnoty.",
+                    "name": "Trvanie"
+                },
+                "state": {
+                    "description": "Stav T\u00daV: (zapnut\u00e9: ohrev vody na nastaven\u00fa hodnotu) alebo False (vypnut\u00e9).",
+                    "name": "Stav"
+                }
+            },
+            "name": "Nastavenie prep\u00edsania T\u00daV"
+        },
+        "set_system_mode": {
+            "description": "Nastav\u00ed re\u017eim syst\u00e9mu bu\u010f na dobu neur\u010dit\u00fa, alebo do zadan\u00e9ho \u010dasu ukon\u010denia, po ktorom sa vr\u00e1ti na `Auto`. Nie v\u0161etky syst\u00e9my podporuj\u00fa v\u0161etky re\u017eimy.",
+            "fields": {
+                "duration": {
+                    "description": "Doba trvania v hodin\u00e1ch; pou\u017e\u00edva sa len v re\u017eime `AutoWithEco` (a\u017e 24 hod\u00edn).",
+                    "name": "Trvanie"
+                },
+                "entity_id": {
+                    "description": "Klimatick\u00fd regul\u00e1tor Evohome.",
+                    "name": "Entita"
+                },
+                "mode": {
+                    "description": "Re\u017eim na nastavenie syst\u00e9mu.",
+                    "name": "Re\u017eim"
+                },
+                "period": {
+                    "description": "\u010casov\u00fd \u00fasek v d\u0148och; pou\u017e\u00edva sa len v re\u017eime `Away`, `DayOff` alebo `Custom`. Syst\u00e9m sa vr\u00e1ti do re\u017eimu `Auto` o polnoci (a\u017e 99 dn\u00ed, dnes je de\u0148 1).",
+                    "name": "Obdobie"
+                }
+            },
+            "name": "Nastavenie re\u017eimu syst\u00e9mu"
+        },
+        "set_zone_override": {
+            "description": "Prep\u00ed\u0161e nastaven\u00fa hodnotu z\u00f3ny, a to bu\u010f na dobu neur\u010dit\u00fa, alebo na ur\u010dit\u00fa dobu, po ktorej sa vr\u00e1ti k dodr\u017eiavaniu svojho pl\u00e1nu.",
+            "fields": {
+                "duration": {
+                    "description": "Po tomto \u010dase sa z\u00f3na vr\u00e1ti k svojmu pl\u00e1nu. Ak je hodnota 0, zmena trv\u00e1 do nasleduj\u00facej pl\u00e1novanej po\u017eadovanej hodnoty.",
+                    "name": "Trvanie"
+                },
+                "setpoint": {
+                    "description": "Teplota, ktor\u00e1 sa m\u00e1 pou\u017ei\u0165 namiesto pl\u00e1novanej po\u017eadovanej hodnoty.",
+                    "name": "Nastaven\u00e1 hodnota"
+                }
+            },
+            "name": "Nastavenie potla\u010denia z\u00f3ny"
+        }
+    }
+}

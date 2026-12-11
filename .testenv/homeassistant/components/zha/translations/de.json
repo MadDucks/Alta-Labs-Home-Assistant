@@ -1,0 +1,2738 @@
+{
+    "config": {
+        "abort": {
+            "cannot_form_network": "Es konnte kein neues Zigbee-Netzwerk erstellt werden. \n \nFehler: {error}",
+            "cannot_resolve_path": "Ger\u00e4tepfad konnte nicht aufgel\u00f6st werden: {path}",
+            "cannot_restore_backup": "Der Adapter, auf dem du die Wiederherstellung durchf\u00fchrst, unterst\u00fctzt die Wiederherstellung von Backups nicht ordnungsgem\u00e4\u00df. Bitte aktualisiere die Firmware.\n\nFehler: {error}",
+            "cannot_restore_backup_no_ieee_confirm": "Der Adapter, auf dem du die Wiederherstellung durchf\u00fchrst, verf\u00fcgt \u00fcber eine veraltete Firmware und kann die IEEE-Adresse des Adapters nicht mehrmals schreiben. Bitte aktualisiere die Firmware oder best\u00e4tige das dauerhafte \u00dcberschreiben im vorherigen Schritt.",
+            "invalid_zeroconf_data": "Der Koordinator hat ung\u00fcltige Daten zum Zeroconf-Dienst und kann von ZHA nicht identifiziert werden",
+            "not_zha_device": "Dieses Ger\u00e4t ist kein ZHA-Ger\u00e4t",
+            "reconfigure_successful": "ZHA wurde erfolgreich von deinem alten auf den neuen Adapter migriert. Gib deinem Zigbee-Netzwerk einige Minuten Zeit, um sich zu stabilisieren.\n\nWenn du den alten Adapter nicht mehr ben\u00f6tigst, kannst du ihn jetzt ausstecken.",
+            "usb_probe_failed": "Fehler beim Testen des USB-Ger\u00e4ts",
+            "wrong_firmware_installed": "Auf deinem Ger\u00e4t wird die falsche Firmware ausgef\u00fchrt und es kann nicht mit ZHA verwendet werden, bis die richtige Firmware installiert ist. [Eine Reparatur wurde erstellt]({repair_url}) mit weiteren Informationen und Anweisungen zur Behebung dieses Problems."
+        },
+        "error": {
+            "cannot_connect": "Verbindung fehlgeschlagen",
+            "invalid_backup_json": "Ung\u00fcltige Backup-JSON"
+        },
+        "flow_title": "{name}",
+        "progress": {
+            "form_new_network": "Aufbau eines neuen Zigbee-Netzwerks.\n\nDabei wird nach einem freien Netzwerkkanal gesucht, was eine Minute dauern kann.",
+            "maybe_reset_old_radio": "Zur\u00fccksetzen des alten Adapters.\n\nDein alter Adapter wurde gesichert und wird nun auf die Werkseinstellungen zur\u00fcckgesetzt.",
+            "restore_backup": "Wiederherstellen der Netzwerkeinstellungen auf dem neuen Adapter.\n\nDies dauert eine Minute."
+        },
+        "step": {
+            "choose_automatic_backup": {
+                "data": {
+                    "choose_automatic_backup": "W\u00e4hle ein automatisches Backup"
+                },
+                "description": "Wiederherstellung der Netzwerkeinstellungen aus einer automatischen Sicherung",
+                "title": "Automatisches Backup wiederherstellen"
+            },
+            "choose_formation_strategy": {
+                "description": "W\u00e4hle die Netzwerkeinstellungen f\u00fcr deinen Adapter.",
+                "menu_option_descriptions": {
+                    "choose_automatic_backup": "Damit kannst du die Netzwerkeinstellungen deines Adapters auf einen fr\u00fcheren Stand zur\u00fccksetzen, falls du diese ge\u00e4ndert hast.",
+                    "form_initial_network": "Dadurch wird ein neues Zigbee-Netzwerk erstellt.",
+                    "form_new_network": "Dadurch wird ein neues Zigbee-Netzwerk erstellt.",
+                    "reuse_settings": "Dadurch kann ZHA die Einstellungen von einem Stick importieren, der mit anderer Software verwendet wurde, wodurch ein Teil des Netzwerks automatisch migriert wird.",
+                    "upload_manual_backup": "Damit kannst du eine Backup-JSON-Datei von ZHA oder die Zigbee2MQTT-Datei `coordinator_backup.json` hochladen."
+                },
+                "menu_options": {
+                    "choose_automatic_backup": "Ein automatisches Backup wiederherstellen",
+                    "form_initial_network": "Ein Netzwerk erstellen",
+                    "form_new_network": "Netzwerkeinstellungen l\u00f6schen und ein neues Netzwerk erstellen",
+                    "reuse_settings": "Netzwerkeinstellungen des Adapters beibehalten",
+                    "upload_manual_backup": "Ein manuelles Backup hochladen"
+                },
+                "title": "Netzwerkaufbau"
+            },
+            "choose_migration_strategy": {
+                "description": "W\u00e4hle, wie du dein Zigbee-Netzwerk-Backup von deinem alten Adapter auf einen neuen migrieren m\u00f6chtest.",
+                "menu_option_descriptions": {
+                    "migration_strategy_advanced": "Damit kannst du eine bestimmtes Netzwerkbackup wiederherstellen oder dein eigenes hochladen.",
+                    "migration_strategy_recommended": "Dies ist die schnellste M\u00f6glichkeit, auf einen neuen Adapter zu migrieren."
+                },
+                "menu_options": {
+                    "migration_strategy_advanced": "Manuelle Migration",
+                    "migration_strategy_recommended": "Automatisch migrieren (empfohlen)"
+                },
+                "title": "Auf einen neuen Adapter migrieren"
+            },
+            "choose_serial_port": {
+                "data": {
+                    "path": "Pfad des seriellen Ger\u00e4ts"
+                },
+                "description": "W\u00e4hle den seriellen Anschluss f\u00fcr deinen Zigbee-Adapter",
+                "title": "Auswahl des seriellen Ports"
+            },
+            "choose_setup_strategy": {
+                "description": "W\u00e4hle, wie du Zigbee einrichten m\u00f6chtest. Die automatische Einrichtung wird empfohlen, es sei denn, du stellst dein Netzwerk aus einem Backup wieder her oder richtest einen Adapter mit nicht standardm\u00e4\u00dfigen Einstellungen ein.",
+                "menu_option_descriptions": {
+                    "setup_strategy_advanced": "Damit kannst du eine Wiederherstellung aus einem Backup durchf\u00fchren.",
+                    "setup_strategy_recommended": "Dies ist die schnellste M\u00f6glichkeit, ein neues Netzwerk zu erstellen und loszulegen."
+                },
+                "menu_options": {
+                    "setup_strategy_advanced": "Manuelle Einrichtung",
+                    "setup_strategy_recommended": "Automatisch einrichten (empfohlen)"
+                },
+                "title": "Zigbee einrichten"
+            },
+            "confirm": {
+                "description": "M\u00f6chtest du {name} einrichten?"
+            },
+            "confirm_ezsp_ieee_overwrite": {
+                "data": {
+                    "overwrite_coordinator_ieee": "Die IEEE-Adresse des Adapters dauerhaft ersetzen"
+                },
+                "description": "Dein Backup hat eine andere IEEE-Adresse als dein Adapter. Damit dein Netzwerk ordnungsgem\u00e4\u00df funktioniert, sollte auch die IEEE-Adresse deines Adapters ge\u00e4ndert werden.\n\nDies ist ein permanenter Vorgang.",
+                "title": "IEEE-Adresse des Adapters \u00fcberschreiben"
+            },
+            "form_new_network": {
+                "title": "Bildung eines neuen Netzwerks"
+            },
+            "manual_pick_radio_type": {
+                "data": {
+                    "radio_type": "Adaptertyp"
+                },
+                "description": "W\u00e4hle den Typ deines Zigbee-Adapters aus",
+                "title": "Auswahl des Adaptertyps"
+            },
+            "manual_port_config": {
+                "data": {
+                    "baudrate": "Geschwindigkeit der seriellen Schnittstelle",
+                    "flow_control": "Flusssteuerung der seriellen Schnittstelle",
+                    "path": "Serieller Ger\u00e4tepfad"
+                },
+                "data_description": {
+                    "baudrate": "Baudrate zur Kommunikation mit der seriellen Schnittstelle, normalerweise 115200 oder 460800",
+                    "flow_control": "Schaue in der Dokumentation deines Adapters nach der richtigen Option, normalerweise `None` oder `Hardware`",
+                    "path": "Pfad zur seriellen Schnittstelle oder `socket://` TCP-Adresse"
+                },
+                "description": "ZHA konnte die Einstellungen der seriellen Schnittstelle f\u00fcr deinen Adapter nicht automatisch erkennen. Dies liegt normalerweise an der Firmware oder den Berechtigungen.\n\nWenn du Firmware mit nicht standardm\u00e4\u00dfigen Einstellungen verwendest, gib die Einstellungen f\u00fcr die serielle Schnittstelle ein.",
+                "title": "Einstellungen der seriellen Schnittstelle"
+            },
+            "maybe_reset_old_radio": {
+                "title": "Alten Adapter zur\u00fccksetzen"
+            },
+            "plug_in_new_radio": {
+                "description": "Dein neuer Adapter unter `{device_path}` wurde nicht gefunden. Bitte schlie\u00dfe ihn an und w\u00e4hle **OK**, um fortzufahren.",
+                "title": "Neuer Adapter nicht gefunden"
+            },
+            "plug_in_old_radio": {
+                "description": "Dein alter Adapter unter `{device_path}` wurde nicht gefunden. Du kannst es erneut versuchen, nachdem du ihn wieder eingesteckt hast, oder das Zur\u00fccksetzen des alten Adapters \u00fcberspringen.\n\n**Achtung:** Wenn du das Zur\u00fccksetzen des alten Adapters \u00fcberspringst, stelle sicher, dass er dauerhaft getrennt bleibt. Ein sp\u00e4teres Wiedereinstecken kann zu Netzwerkproblemen f\u00fchren.",
+                "menu_option_descriptions": {
+                    "retry_old_radio": "Erneut versuchen, die Verbindung mit dem alten Adapter wiederherzustellen, um ihn im Rahmen der Migration zur\u00fcckzusetzen.",
+                    "skip_reset_old_radio": "Das Zur\u00fccksetzen des alten Adapters \u00fcberspringen und mit der Migration fortfahren."
+                },
+                "menu_options": {
+                    "retry_old_radio": "Wiederholen",
+                    "skip_reset_old_radio": "Zur\u00fccksetzen \u00fcberspringen"
+                },
+                "title": "Alter Adapter nicht gefunden"
+            },
+            "restore_backup": {
+                "title": "Wiederherstellung des Netzwerks auf neuem Adapter"
+            },
+            "upload_manual_backup": {
+                "data": {
+                    "uploaded_backup_file": "Datei hochladen"
+                },
+                "description": "Stelle deine Netzwerkeinstellungen aus einer hochgeladenen Backup-JSON-Datei wieder her. Du kannst eine von einer anderen ZHA Installation unter **Netzwerkeinstellungen** herunterladen oder eine Zigbee2MQTT-Datei `coordinator_backup.json` verwenden.",
+                "title": "Manuelles Backup hochladen"
+            },
+            "verify_radio": {
+                "description": "Der von dir verwendete Adapter ({name}) wird nicht empfohlen und wird m\u00f6glicherweise in Zukunft nicht mehr unterst\u00fctzt. In der Dokumentation der Zigbee Home Automation-Integration findest du [eine Liste der empfohlenen Adapter]({docs_recommended_adapters_url}).",
+                "title": "Adapter wird nicht empfohlen"
+            }
+        }
+    },
+    "config_panel": {
+        "zha_alarm_options": {
+            "alarm_arm_requires_code": "Code f\u00fcr Scharfschaltaktionen erforderlich",
+            "alarm_failed_tries": "Die Anzahl aufeinanderfolgender fehlgeschlagener Codeeintr\u00e4ge, um einen Alarm auszul\u00f6sen",
+            "alarm_master_code": "Mastercode f\u00fcr die Alarmzentrale(n)",
+            "title": "Optionen f\u00fcr die Alarmzentrale"
+        },
+        "zha_options": {
+            "consider_unavailable_battery": "Batteriebetriebene Ger\u00e4te als nicht verf\u00fcgbar betrachten nach (Sekunden)",
+            "consider_unavailable_mains": "Netzbetriebene Ger\u00e4te als nicht verf\u00fcgbar betrachten nach (Sekunden)",
+            "default_light_transition": "Standardzeit f\u00fcr Licht\u00fcbergang (Sekunden)",
+            "enable_identify_on_join": "Identifikationseffekt aktivieren, wenn Ger\u00e4te dem Netzwerk beitreten",
+            "enable_mains_startup_polling": "Zustand netzbetriebener Ger\u00e4te beim Start aktualisieren",
+            "enhanced_light_transition": "Verbesserten \u00dcbergang f\u00fcr Lichtfarbe/Temperatur aus einem Aus-Zustand aktivieren",
+            "group_members_assume_state": "Gruppenmitglieder nehmen den Status der Gruppe optimistisch an",
+            "light_transitioning_flag": "Verbesserten Helligkeitsregler w\u00e4hrend eines Licht\u00fcbergangs aktivieren",
+            "title": "Globale Optionen"
+        }
+    },
+    "device_automation": {
+        "action_type": {
+            "issue_all_led_effect": "Effekt f\u00fcr alle LEDs senden",
+            "issue_individual_led_effect": "Effekt f\u00fcr einzelne LED senden",
+            "squawk": "Heulton aktivieren",
+            "warn": "Warnung aktivieren"
+        },
+        "extra_fields": {
+            "color": "Farbton",
+            "duration": "Dauer in Sekunden",
+            "effect_type": "Effekt-Typ",
+            "led_number": "LED-Nummer",
+            "level": "Helligkeit (%)"
+        },
+        "trigger_subtype": {
+            "both_buttons": "Beide Tasten",
+            "button": "Taste",
+            "button_1": "Erste Taste",
+            "button_2": "Zweite Taste",
+            "button_3": "Dritte Taste",
+            "button_4": "Vierte Taste",
+            "button_5": "F\u00fcnfte Taste",
+            "button_6": "Sechste Taste",
+            "button_7": "Siebte Taste",
+            "button_8": "Achte Taste",
+            "close": "Schlie\u00dfen",
+            "dim_down": "Dimmer runter",
+            "dim_up": "Dimmer hoch",
+            "face_1": "Mit Fl\u00e4che 1 aktiviert",
+            "face_2": "Mit Fl\u00e4che 2 aktiviert",
+            "face_3": "Mit Fl\u00e4che 3 aktiviert",
+            "face_4": "Mit Fl\u00e4che 4 aktiviert",
+            "face_5": "Mit Fl\u00e4che 5 aktiviert",
+            "face_6": "Mit Fl\u00e4che 6 aktiviert",
+            "face_any": "Mit (einer) beliebigen/bestimmten Seite(n) aktiviert",
+            "left": "Links",
+            "open": "\u00d6ffnen",
+            "right": "Rechts",
+            "rotary_knob": "Drehknopf",
+            "turn_off": "Ausschalten",
+            "turn_on": "Einschalten"
+        },
+        "trigger_type": {
+            "device_dropped": "Sobald das Ger\u00e4t heruntergefallen ist",
+            "device_flipped": "Sobald das Ger\u00e4t umgedreht wird \u201e{subtype}\u201c",
+            "device_knocked": "Sobald auf das Ger\u00e4t geklopft wird \u201e{subtype}\u201c",
+            "device_offline": "Sobald das Ger\u00e4t offline ist",
+            "device_rotated": "Sobald das Ger\u00e4t gedreht wurde \u201e{subtype}\u201c",
+            "device_shaken": "Sobald das Ger\u00e4t gesch\u00fcttelt wird",
+            "device_slid": "Sobald das Ger\u00e4t gerutscht wird \u201e{subtype}\u201c",
+            "device_tilted": "Sobald das Ger\u00e4t gekippt wird",
+            "remote_button_alt_double_press": "Sobald \u201e{subtype}\u201c doppelt gedr\u00fcckt wird (Alternativer Modus)",
+            "remote_button_alt_long_press": "Sobald \u201e{subtype}\u201c kontinuierlich gedr\u00fcckt wird (Alternativer Modus)",
+            "remote_button_alt_long_release": "Sobald \u201e{subtype}\u201c nach langem Dr\u00fccken losgelassen wird (Alternativer Modus)",
+            "remote_button_alt_quadruple_press": "Sobald \u201e{subtype}\u201c vierfach gedr\u00fcckt wird (Alternativer Modus)",
+            "remote_button_alt_quintuple_press": "Sobald \u201e{subtype}\u201c f\u00fcnffach gedr\u00fcckt wird (Alternativer Modus)",
+            "remote_button_alt_short_press": "Sobald \u201e{subtype}\u201c gedr\u00fcckt wird (Alternativer Modus)",
+            "remote_button_alt_short_release": "Sobald \u201e{subtype}\u201c losgelassen wird (Alternativer Modus)",
+            "remote_button_alt_triple_press": "Sobald \u201e{subtype}\u201c dreifach angeklickt wird (Alternativer Modus)",
+            "remote_button_double_press": "Sobald \u201e{subtype}\u201c doppelt gedr\u00fcckt wird",
+            "remote_button_long_press": "Sobald \u201e{subtype}\u201c kontinuierlich gedr\u00fcckt wird",
+            "remote_button_long_release": "Sobald \u201e{subtype}\u201c nach langem Dr\u00fccken losgelassen wird",
+            "remote_button_quadruple_press": "Sobald \u201e{subtype}\u201c vierfach gedr\u00fcckt wird",
+            "remote_button_quintuple_press": "Sobald \u201e{subtype}\u201c f\u00fcnffach gedr\u00fcckt wird",
+            "remote_button_short_press": "Sobald \u201e{subtype}\u201c gedr\u00fcckt wird",
+            "remote_button_short_release": "Sobald \u201e{subtype}\u201c losgelassen wird",
+            "remote_button_triple_press": "Sobald \u201e{subtype}\u201c dreifach gedr\u00fcckt wird",
+            "rotary_knob_continued_rotating": "Sobald der Drehknopf sich weiter dreht \u201e{subtype}\u201c",
+            "rotary_knob_started_rotating": "Sobald der Drehknopf beginnt sich zu drehen \u201e{subtype}\u201c",
+            "rotary_knob_stopped_rotating": "Sobald \u201e{subtype}\u201c sich nicht mehr dreht"
+        }
+    },
+    "entity": {
+        "alarm_control_panel": {
+            "alarm_control_panel": {
+                "name": "Alarmzentrale"
+            }
+        },
+        "binary_sensor": {
+            "accelerometer": {
+                "name": "Beschleunigungsmesser"
+            },
+            "binary_input": {
+                "name": "Bin\u00e4rer Eingang"
+            },
+            "calibrated": {
+                "name": "Kalibriert"
+            },
+            "consumer_connected": {
+                "name": "Verbraucher verbunden"
+            },
+            "error_or_battery_low": {
+                "name": "Fehler oder schwache Batterie"
+            },
+            "external_sensor": {
+                "name": "Externer Sensor"
+            },
+            "fault_alarm": {
+                "name": "St\u00f6rungsalarm"
+            },
+            "flow_switch": {
+                "name": "Str\u00f6mungsschalter"
+            },
+            "frient_in_1": {
+                "name": "IN1"
+            },
+            "frient_in_2": {
+                "name": "IN2"
+            },
+            "frient_in_3": {
+                "name": "IN3"
+            },
+            "frient_in_4": {
+                "name": "IN4"
+            },
+            "frost_lock": {
+                "name": "Frostsperre"
+            },
+            "hand_open": {
+                "name": "Von Hand ge\u00f6ffnet"
+            },
+            "heat_required": {
+                "name": "W\u00e4rmebedarf"
+            },
+            "ias_zone": {
+                "name": "IAS-Zone"
+            },
+            "interconnectable": {
+                "name": "Zusammenschaltbar"
+            },
+            "led_indicator": {
+                "name": "LED-Anzeige"
+            },
+            "lifecycle": {
+                "name": "Lebenszyklus"
+            },
+            "linkage_alarm_state": {
+                "name": "Zustand des Kopplungsalarms"
+            },
+            "mounting_mode_active": {
+                "name": "Montagemodus aktiv"
+            },
+            "muted": {
+                "name": "Stummgeschaltet"
+            },
+            "open_window_detection_status": {
+                "name": "Status der Fenster-offen-Erkennung"
+            },
+            "preheat": {
+                "name": "Vorheizen"
+            },
+            "preheat_active": {
+                "name": "Vorheizen aktiv"
+            },
+            "preheat_status": {
+                "name": "Vorheizstatus"
+            },
+            "rain_detected": {
+                "name": "Regen erkannt"
+            },
+            "replace_filter": {
+                "name": "Filter ersetzen"
+            },
+            "self_test_state": {
+                "name": "Selbsttest"
+            },
+            "silence_alarm": {
+                "name": "Alarm stummschalten"
+            },
+            "test": {
+                "name": "Test"
+            },
+            "tilt": {
+                "name": "Gekippt"
+            },
+            "valve_alarm": {
+                "name": "Ventilalarm"
+            },
+            "valve_state": {
+                "name": "Ventilzustand"
+            },
+            "water_leak": {
+                "name": "Wasserleck"
+            },
+            "water_supply": {
+                "name": "Wasserversorgung"
+            },
+            "window_detection": {
+                "name": "Fenster-offen-Erkennung"
+            }
+        },
+        "button": {
+            "allow_remote_binding": {
+                "name": "Remote-Bindung zulassen"
+            },
+            "boost_mode": {
+                "name": "Boost-Modus"
+            },
+            "calibrate_sensor": {
+                "name": "Sensor kalibrieren"
+            },
+            "calibrate_tvoc_sensor": {
+                "name": "TVOC-Sensor kalibrieren"
+            },
+            "calibrate_valve": {
+                "name": "Ventil kalibrieren"
+            },
+            "calibrate_z_axis": {
+                "name": "Z-Achse kalibrieren"
+            },
+            "configure_limits": {
+                "name": "Abdeckungsendpunkte konfigurieren"
+            },
+            "delete_all_limits": {
+                "name": "Alle Endlagen l\u00f6schen"
+            },
+            "delete_lower_limit": {
+                "name": "Untere Endlage l\u00f6schen"
+            },
+            "delete_upper_limit": {
+                "name": "Obere Endlage l\u00f6schen"
+            },
+            "enter_calibration_mode": {
+                "name": "Kalibrierungsmodus aufrufen"
+            },
+            "exit_calibration_mode": {
+                "name": "Kalibrierungsmodus beenden"
+            },
+            "feed": {
+                "name": "F\u00fcttern"
+            },
+            "frost_lock_reset": {
+                "name": "Frostsperre zur\u00fccksetzen"
+            },
+            "prepare_manual_calibration": {
+                "name": "Manuelle Kalibrierung vorbereiten"
+            },
+            "remote_test": {
+                "name": "Ferntest"
+            },
+            "reset_alarm": {
+                "name": "Alarm zur\u00fccksetzen"
+            },
+            "reset_energy": {
+                "name": "Energie zur\u00fccksetzen"
+            },
+            "reset_frost_lock": {
+                "name": "Frostsperre zur\u00fccksetzen"
+            },
+            "reset_no_presence_status": {
+                "name": "Pr\u00e4senzstatus zur\u00fccksetzen"
+            },
+            "reset_summation_delivered": {
+                "name": "Gelieferte Summierung zur\u00fccksetzen"
+            },
+            "reset_summation_delivered_left": {
+                "name": "Summe der linken Seite zur\u00fccksetzen"
+            },
+            "reset_summation_delivered_right": {
+                "name": "Summe der rechten Seite zur\u00fccksetzen"
+            },
+            "reset_total_energy": {
+                "name": "Gesamtenergie zur\u00fccksetzen"
+            },
+            "reset_total_energy_bottom": {
+                "name": "Gesamtenergie unten zur\u00fccksetzen"
+            },
+            "reset_total_energy_left": {
+                "name": "Gesamtenergie links zur\u00fccksetzen"
+            },
+            "reset_total_energy_right": {
+                "name": "Gesamtenergie rechts zur\u00fccksetzen"
+            },
+            "reset_total_energy_top": {
+                "name": "Gesamtenergie oben zur\u00fccksetzen"
+            },
+            "restart_device": {
+                "name": "Ger\u00e4t neu starten"
+            },
+            "run_auto_calibration": {
+                "name": "Auto-Kalibrierung durchf\u00fchren"
+            },
+            "self_test": {
+                "name": "Selbsttest"
+            },
+            "set_lower_limit": {
+                "name": "Untere Endlage einstellen"
+            },
+            "set_upper_limit": {
+                "name": "Obere Endlage einstellen"
+            },
+            "timer_mode": {
+                "name": "Timer-Modus"
+            }
+        },
+        "climate": {
+            "thermostat": {
+                "name": "Thermostat"
+            }
+        },
+        "cover": {
+            "cover": {
+                "name": "Abdeckung"
+            },
+            "keen_vent": {
+                "name": "Keen-L\u00fcftungsklappe"
+            },
+            "shade": {
+                "name": "Rollo"
+            }
+        },
+        "fan": {
+            "fan": {
+                "name": "Ventilator",
+                "state_attributes": {
+                    "preset_mode": {
+                        "state": {
+                            "auto": "Auto",
+                            "smart": "Smart"
+                        }
+                    }
+                }
+            },
+            "fan_group": {
+                "name": "Ventilator-Gruppe"
+            }
+        },
+        "light": {
+            "light": {
+                "name": "Leuchte",
+                "state_attributes": {
+                    "effect": {
+                        "state": {
+                            "colorloop": "Farbschleife"
+                        }
+                    }
+                }
+            },
+            "light_group": {
+                "name": "Leuchten-Gruppe"
+            }
+        },
+        "lock": {
+            "door_lock": {
+                "name": "T\u00fcrschloss"
+            }
+        },
+        "number": {
+            "additional_steps": {
+                "name": "Zus\u00e4tzliche Schritte"
+            },
+            "air_threshold": {
+                "name": "Luft-Schwellenwert"
+            },
+            "alarm_duration": {
+                "name": "Alarmdauer"
+            },
+            "alarm_humidity_max": {
+                "name": "Alarm Luftfeuchtigkeit max"
+            },
+            "alarm_humidity_min": {
+                "name": "Alarm Luftfeuchtigkeit min"
+            },
+            "alarm_temperature_max": {
+                "name": "Alarm Temperatur max"
+            },
+            "alarm_temperature_min": {
+                "name": "Alarm Temperatur min"
+            },
+            "ambient_sensor_correction": {
+                "name": "Umgebungssensor-Korrektur"
+            },
+            "antifrost_temperature": {
+                "name": "Frostschutztemperatur"
+            },
+            "approach_distance": {
+                "name": "Ann\u00e4herungsdistanz"
+            },
+            "auto_off_timer": {
+                "name": "Timer f\u00fcr die automatische Abschaltung des Schalters"
+            },
+            "away_preset_temperature": {
+                "name": "Voreingestellte Abwesenheitstemperatur"
+            },
+            "block_time": {
+                "name": "Blockzeit"
+            },
+            "boost_amount": {
+                "name": "Boost-Menge"
+            },
+            "boost_time": {
+                "name": "Boost-Zeit"
+            },
+            "breath_detection_max": {
+                "name": "Atemerkennung max"
+            },
+            "breath_detection_min": {
+                "name": "Atemerkennung min"
+            },
+            "breath_sensitivity": {
+                "name": "Atemempfindlichkeit"
+            },
+            "button_delay": {
+                "name": "Tasten-Verz\u00f6gerung"
+            },
+            "calibration_rotation_run_time_down": {
+                "name": "Kalibrierung der Abw\u00e4rts-Drehlaufzeit"
+            },
+            "calibration_rotation_run_time_up": {
+                "name": "Kalibrierung der Aufw\u00e4rts-Drehlaufzeit"
+            },
+            "calibration_vertical_run_time_down": {
+                "name": "Kalibrierung der vertikalen Abw\u00e4rts-Laufzeit"
+            },
+            "calibration_vertical_run_time_up": {
+                "name": "Kalibrierung der vertikalen Aufw\u00e4rts-Laufzeit"
+            },
+            "closed_limit_lift": {
+                "name": "Hub-Endlage geschlossen"
+            },
+            "closed_limit_tilt": {
+                "name": "Kipp-Endlage geschlossen"
+            },
+            "closing_duration": {
+                "name": "Schlie\u00dfdauer"
+            },
+            "comfort_humidity_max": {
+                "name": "Komfort-Luftfeuchtigkeit max"
+            },
+            "comfort_humidity_min": {
+                "name": "Komfort-Luftfeuchtigkeit min"
+            },
+            "comfort_temperature": {
+                "name": "Komforttemperatur"
+            },
+            "comfort_temperature_max": {
+                "name": "Komfort-Temperatur max"
+            },
+            "comfort_temperature_min": {
+                "name": "Komfort-Temperatur min"
+            },
+            "compensation_speed": {
+                "name": "Kompensationsgeschwindigkeit"
+            },
+            "countdown_to_turn_off": {
+                "name": "Countdown zum Ausschalten"
+            },
+            "countdown_to_turn_off_bottom": {
+                "name": "Countdown zum Ausschalten unten"
+            },
+            "countdown_to_turn_off_left": {
+                "name": "Countdown zum Ausschalten links"
+            },
+            "countdown_to_turn_off_right": {
+                "name": "Countdown zum Ausschalten rechts"
+            },
+            "countdown_to_turn_off_top": {
+                "name": "Countdown zum Ausschalten oben"
+            },
+            "countdown_to_turn_on": {
+                "name": "Countdown zum Einschalten"
+            },
+            "countdown_to_turn_on_bottom": {
+                "name": "Countdown zum Einschalten unten"
+            },
+            "countdown_to_turn_on_left": {
+                "name": "Countdown zum Einschalten links"
+            },
+            "countdown_to_turn_on_right": {
+                "name": "Countdown zum Einschalten rechts"
+            },
+            "countdown_to_turn_on_top": {
+                "name": "Countdown zum Einschalten oben"
+            },
+            "deadzone_temperature": {
+                "name": "Totzonentemperatur"
+            },
+            "default_level_local": {
+                "name": "Standard-Dimmstufe lokal"
+            },
+            "default_level_remote": {
+                "name": "Standard-Dimmstufe per Fernbedienung"
+            },
+            "default_move_rate": {
+                "name": "Standardbewegungsrate"
+            },
+            "detection_delay": {
+                "name": "Erkennungsverz\u00f6gerung"
+            },
+            "detection_distance_max": {
+                "name": "Maximale Reichweite"
+            },
+            "detection_distance_min": {
+                "name": "Minimale Reichweite"
+            },
+            "detection_interval": {
+                "name": "Erkennungsintervall"
+            },
+            "dimming_speed_down_local": {
+                "name": "Lokale Runterdimmgeschwindigkeit"
+            },
+            "dimming_speed_down_remote": {
+                "name": "Entfernte Runterdimmgeschwindigkeit"
+            },
+            "dimming_speed_up_local": {
+                "name": "Lokale Hochdimmgeschwindigkeit"
+            },
+            "dimming_speed_up_remote": {
+                "name": "Entfernte Hochdimmgeschwindigkeit"
+            },
+            "display_activity_timeout": {
+                "name": "Display-Timeout"
+            },
+            "display_brightness": {
+                "name": "Displayhelligkeit"
+            },
+            "display_inactive_brightness": {
+                "name": "Displayhelligkeit bei Inaktivit\u00e4t"
+            },
+            "display_on_time": {
+                "name": "Display-Einschaltzeit"
+            },
+            "double_tap_down_level": {
+                "name": "Abw\u00e4rts-Doppeltipp-Level"
+            },
+            "double_tap_up_level": {
+                "name": "Aufw\u00e4rts-Doppeltipp-Level"
+            },
+            "down_movement": {
+                "name": "Abw\u00e4rtsbewegung"
+            },
+            "eco_temperature": {
+                "name": "Eco-Temperatur"
+            },
+            "entry_distance_indentation": {
+                "name": "Einr\u00fcckung der Eingangsdistanz"
+            },
+            "entry_sensitivity": {
+                "name": "Eingangsempfindlichkeit"
+            },
+            "exercise_trigger_time": {
+                "name": "Beginn der \u00dcbung"
+            },
+            "external_sensor_correction": {
+                "name": "Korrektur des externen Sensors"
+            },
+            "external_temperature_sensor": {
+                "name": "Externer Temperatursensor"
+            },
+            "external_temperature_sensor_value": {
+                "name": "Wert des externen Temperatursensors"
+            },
+            "fading_time": {
+                "name": "\u00dcbergangszeit"
+            },
+            "fallback_timeout": {
+                "name": "Fallback-Timeout"
+            },
+            "filter_life_time": {
+                "name": "Lebensdauer des Filters"
+            },
+            "fixed_load_demand": {
+                "name": "Fester Lastbedarf"
+            },
+            "frost_protection_temperature": {
+                "name": "Frostschutztemperatur"
+            },
+            "hold_delay_time": {
+                "name": "Halteverz\u00f6gerungszeit"
+            },
+            "holiday_temperature": {
+                "name": "Urlaubstemperatur"
+            },
+            "humidity_offset": {
+                "name": "Luftfeuchtigkeits-Korrekturwert"
+            },
+            "humidity_report_interval": {
+                "name": "Intervall der Luftfeuchtigkeitsmeldung"
+            },
+            "humidity_sensitivity": {
+                "name": "Empfindlichkeit der Luftfeuchtigkeit"
+            },
+            "hush_duration": {
+                "name": "Dauer der Stille"
+            },
+            "illuminance_interval": {
+                "name": "Beleuchtungsst\u00e4rke-Intervall"
+            },
+            "illuminance_threshold": {
+                "name": "Beleuchtungsst\u00e4rke-Schwellenwert"
+            },
+            "impulse_mode_duration": {
+                "name": "Dauer des Impulsmodus"
+            },
+            "inactive_power_threshold": {
+                "name": "Leistungsschwellenwert f\u00fcr inaktiv"
+            },
+            "installation_height": {
+                "name": "H\u00f6he vom Sensor bis zum Tankboden"
+            },
+            "integral_factor": {
+                "name": "Integralfaktor"
+            },
+            "interval_time": {
+                "name": "Intervallzeit"
+            },
+            "irrigation_cycles": {
+                "name": "Bew\u00e4sserungszyklen"
+            },
+            "irrigation_interval": {
+                "name": "Bew\u00e4sserungsintervall"
+            },
+            "irrigation_target": {
+                "name": "Bew\u00e4sserungsziel"
+            },
+            "large_motion_detection_distance": {
+                "name": "Abstand der Bewegungserkennung"
+            },
+            "large_motion_detection_sensitivity": {
+                "name": "Empfindlichkeit der Bewegungserkennung"
+            },
+            "led_color_when_off": {
+                "name": "Standardfarbe f\u00fcr alle LEDs aus"
+            },
+            "led_color_when_on": {
+                "name": "Standardfarbe f\u00fcr alle LEDs ein"
+            },
+            "led_intensity_when_off": {
+                "name": "Standardintensit\u00e4t f\u00fcr alle LEDs aus"
+            },
+            "led_intensity_when_on": {
+                "name": "Standardintensit\u00e4t f\u00fcr alle LEDs ein"
+            },
+            "length": {
+                "name": "L\u00e4nge"
+            },
+            "lift_drive_down_time": {
+                "name": "Abw\u00e4rtsfahrzeit"
+            },
+            "lift_drive_up_time": {
+                "name": "Aufw\u00e4rtsfahrzeit"
+            },
+            "limit_position": {
+                "name": "Endlage"
+            },
+            "liquid_depth_max": {
+                "name": "H\u00f6he vom Sensor bis zum Fl\u00fcssigkeitsstand"
+            },
+            "load_level_indicator_timeout": {
+                "name": "Zeit\u00fcberschreitung der Ladezustandsanzeige"
+            },
+            "load_room_mean": {
+                "name": "Laderaummittelwert"
+            },
+            "local_temperature_calibration": {
+                "name": "Lokaler Temperatur-Offset"
+            },
+            "long_press_duration": {
+                "name": "Langdr\u00fcck-Dauer"
+            },
+            "max_brightness": {
+                "name": "Maximale Helligkeit"
+            },
+            "max_cool_setpoint_limit": {
+                "name": "Maximaler K\u00fchlsollwert"
+            },
+            "max_heat_setpoint_limit": {
+                "name": "Max. Heizungssollwertgrenze"
+            },
+            "max_set": {
+                "name": "Maximaler Fl\u00fcssigkeitsanteil"
+            },
+            "max_temperature": {
+                "name": "Maximale Temperatur"
+            },
+            "maximum_dimming_level": {
+                "name": "Maximaler Dimmwert"
+            },
+            "maximum_level": {
+                "name": "Maximaler Last-Dimmpegel"
+            },
+            "measurement_interval": {
+                "name": "Messintervall"
+            },
+            "medium_motion_detection_distance": {
+                "name": "Abstand der Erkennung mittlerer Bewegung"
+            },
+            "medium_motion_detection_sensitivity": {
+                "name": "Empfindlichkeit der Erkennung mittlerer Bewegung"
+            },
+            "min_brightness": {
+                "name": "Minimale Helligkeit"
+            },
+            "min_cool_setpoint_limit": {
+                "name": "Minimaler K\u00fchlsollwert"
+            },
+            "min_heat_setpoint_limit": {
+                "name": "Min. Heizungssollwertgrenze"
+            },
+            "min_temperature": {
+                "name": "Minimale Temperatur"
+            },
+            "mini_set": {
+                "name": "Minimaler Fl\u00fcssigkeitsanteil"
+            },
+            "minimum_dimming_level": {
+                "name": "Minimaler Dimmwert"
+            },
+            "minimum_level": {
+                "name": "Minimaler Last-Dimmpegel"
+            },
+            "minimum_on_level": {
+                "name": "Minimaler Einschaltwert"
+            },
+            "mmwave_depth_maximum_far": {
+                "name": "mmWave-Tiefenmaximum (fern)"
+            },
+            "mmwave_depth_minimum_near": {
+                "name": "mmWave-Tiefenminimum (nah)"
+            },
+            "mmwave_height_maximum_ceiling": {
+                "name": "mmWave-H\u00f6henmaximum (Decke)"
+            },
+            "mmwave_height_minimum_floor": {
+                "name": "mmWave-H\u00f6henminimum (Boden)"
+            },
+            "mmwave_hold_time": {
+                "name": "mmWave-Haltezeit"
+            },
+            "mmwave_width_maximum_right": {
+                "name": "mmWave-Breitenmaximum (rechts)"
+            },
+            "mmwave_width_minimum_left": {
+                "name": "mmWave-Breitenminimum (links)"
+            },
+            "motion_detection_sensitivity": {
+                "name": "Empfindlichkeit der Bewegungserkennung"
+            },
+            "motion_sensitivity": {
+                "name": "Bewegungsempfindlichkeit"
+            },
+            "motionless_detection": {
+                "name": "Bewegungslosigkeit-Erkennung"
+            },
+            "motionless_sensitivity": {
+                "name": "Empfindlichkeit der Bewegungslosigkeit-Erkennung"
+            },
+            "motor_start_delay": {
+                "name": "Motorstart-Verz\u00f6gerung"
+            },
+            "move_sensitivity": {
+                "name": "Bewegungsempfindlichkeit"
+            },
+            "number": {
+                "name": "Zahl"
+            },
+            "off_led_intensity": {
+                "name": "Aus LED-Helligkeit"
+            },
+            "off_transition_time": {
+                "name": "Aus-\u00dcbergangszeit"
+            },
+            "on_led_intensity": {
+                "name": "Ein LED-Helligkeit"
+            },
+            "on_level": {
+                "name": "Einschalthelligkeit"
+            },
+            "on_off_transition_time": {
+                "name": "Ein/Aus-\u00dcbergangszeit"
+            },
+            "on_time": {
+                "name": "Einschaltzeit"
+            },
+            "on_transition_time": {
+                "name": "Ein-\u00dcbergangszeit"
+            },
+            "open_delay_time": {
+                "name": "\u00d6ffnungsverz\u00f6gerungszeit"
+            },
+            "open_limit_lift": {
+                "name": "Hub-Endlage ge\u00f6ffnet"
+            },
+            "open_limit_tilt": {
+                "name": "Kipp-Endlage ge\u00f6ffnet"
+            },
+            "open_window_detection_guard_period": {
+                "name": "Schutzdauer bei Fenster-offen-Erkennung"
+            },
+            "open_window_detection_threshold": {
+                "name": "Schwellenwert f\u00fcr die Fenster-offen-Erkennung"
+            },
+            "open_window_event_duration": {
+                "name": "Dauer des Fenster-offen-Ereignisses"
+            },
+            "opening_duration": {
+                "name": "\u00d6ffnungsdauer"
+            },
+            "outdoor_temperature": {
+                "name": "Au\u00dfentemperatur"
+            },
+            "output_time": {
+                "name": "Ausgabezeit"
+            },
+            "pir_o_to_u_delay": {
+                "name": "Verz\u00f6gerung von belegt zu frei"
+            },
+            "pir_u_to_o_delay": {
+                "name": "Verz\u00f6gerung von frei zu belegt"
+            },
+            "portion_weight": {
+                "name": "Portionsgewicht"
+            },
+            "power_drop_threshold": {
+                "name": "Schwellenwert Leistungsabfall"
+            },
+            "power_rise_threshold": {
+                "name": "Schwellenwert Leistungsanstieg"
+            },
+            "presence_detection_timeout": {
+                "name": "Zeit\u00fcberschreitung bei der Pr\u00e4senzerkennung"
+            },
+            "presence_sensitivity": {
+                "name": "Pr\u00e4senzempfindlichkeit"
+            },
+            "presence_sensor_sensitivity": {
+                "name": "Pr\u00e4senzsensor-Empfindlichkeit"
+            },
+            "presence_timeout": {
+                "name": "\u00dcberblendzeit"
+            },
+            "proportional_gain": {
+                "name": "Proportionale Verst\u00e4rkung (Kp)"
+            },
+            "proportional_shift": {
+                "name": "Proportionale Verschiebung (N)"
+            },
+            "pulse_configuration": {
+                "name": "Impuls-Konfiguration"
+            },
+            "quantitative_watering": {
+                "name": "Quantitative Bew\u00e4sserung"
+            },
+            "quick_start_time": {
+                "name": "Schnellstartzeit"
+            },
+            "radar_sensitivity": {
+                "name": "Radar-Empfindlichkeit"
+            },
+            "ramp_rate_off_to_on_local": {
+                "name": "Lokale Rampenrate von Aus auf Ein"
+            },
+            "ramp_rate_off_to_on_remote": {
+                "name": "Ferngesteuerte Rampenrate von Aus auf Ein"
+            },
+            "ramp_rate_on_to_off_local": {
+                "name": "Lokale Rampenrate von Ein auf Aus"
+            },
+            "ramp_rate_on_to_off_remote": {
+                "name": "Ferngesteuerte Rampenrate von Ein auf Aus"
+            },
+            "red_led_brightness": {
+                "name": "Helligkeit rote LED"
+            },
+            "regulation_setpoint_offset": {
+                "name": "Regelungssollwert-Offset"
+            },
+            "regulator_set_point": {
+                "name": "Reglersollwert"
+            },
+            "reporting_interval": {
+                "name": "Meldeintervall"
+            },
+            "sensitivity": {
+                "name": "Empfindlichkeit"
+            },
+            "sensitivity_level": {
+                "name": "Empfindlichkeitsstufe"
+            },
+            "sensor_sensitivity": {
+                "name": "Sensorempfindlichkeit"
+            },
+            "serving_size": {
+                "name": "Servieren am Dosierer"
+            },
+            "shutdown_timer": {
+                "name": "Abschalt-Timer"
+            },
+            "siren_time": {
+                "name": "Sirenenzeit"
+            },
+            "small_motion_detection_distance": {
+                "name": "Abstand der Erkennung geringer Bewegung"
+            },
+            "small_motion_detection_sensitivity": {
+                "name": "Empfindlichkeit der Erkennung geringer Bewegung"
+            },
+            "small_move_detection_max": {
+                "name": "Erkennung kleiner Bewegungen max"
+            },
+            "small_move_detection_min": {
+                "name": "Erkennung kleiner Bewegungen min"
+            },
+            "small_move_sensitivity": {
+                "name": "Empfindlichkeit bei kleinen Bewegungen"
+            },
+            "sound_volume": {
+                "name": "Lautst\u00e4rke"
+            },
+            "speed": {
+                "name": "Geschwindigkeit"
+            },
+            "start_up_color_temperature": {
+                "name": "Start-Farbtemperatur"
+            },
+            "start_up_current_level": {
+                "name": "Wiedereinschalt-Level"
+            },
+            "startup_time": {
+                "name": "Startzeit"
+            },
+            "state_after_power_restored": {
+                "name": "Standard-Dimmstufe beim Start"
+            },
+            "static_detection_distance": {
+                "name": "Abstand f\u00fcr Erkennung von Bewegungslosigkeit"
+            },
+            "static_detection_sensitivity": {
+                "name": "Empfindlichkeit f\u00fcr Erkennung von Bewegungslosigkeit"
+            },
+            "summer_backup_heating_demand": {
+                "name": "Zusatzheizbedarf Sommer"
+            },
+            "sustain_time": {
+                "name": "Haltezeit"
+            },
+            "target_distance": {
+                "name": "Zielentfernung"
+            },
+            "temperature_control_accuracy": {
+                "name": "Genauigkeit der Temperaturregelung"
+            },
+            "temperature_offset": {
+                "name": "Temperatur-Korrekturwert"
+            },
+            "temperature_report_interval": {
+                "name": "Intervall der Temperaturmeldungen"
+            },
+            "temperature_sensitivity": {
+                "name": "Temperatur-Empfindlichkeit"
+            },
+            "temporary_mode_duration": {
+                "name": "Dauer des tempor\u00e4ren Modus"
+            },
+            "tilt_open_close_and_step_time": {
+                "name": "Kippstellung \u00f6ffnen/schlie\u00dfen und Schrittzeit"
+            },
+            "tilt_position_percentage_after_move_to_level": {
+                "name": "Kippstellung in Prozent nach Bewegung auf Niveau"
+            },
+            "tilt_turn_time_close_to_open": {
+                "name": "Kippdrehzeit (geschlossen bis ge\u00f6ffnet)"
+            },
+            "tilt_turn_time_open_to_close": {
+                "name": "Kippdrehzeit (ge\u00f6ffnet bis geschlossen)"
+            },
+            "timer_duration": {
+                "name": "Timerdauer"
+            },
+            "timer_mode_target_temperature": {
+                "name": "Timer-Modus Solltemperatur"
+            },
+            "timer_time_left": {
+                "name": "Verbleibende Timerzeit"
+            },
+            "total_cycle_times": {
+                "name": "Zykluszeiten insgesamt"
+            },
+            "transmit_power": {
+                "name": "Sendeleistung"
+            },
+            "travel_time_close_to_open": {
+                "name": "Fahrzeit (geschlossen bis ge\u00f6ffnet)"
+            },
+            "travel_time_open_to_close": {
+                "name": "Fahrzeit (ge\u00f6ffnet bis geschlossen)"
+            },
+            "turn_off_delay": {
+                "name": "Ausschaltverz\u00f6gerung"
+            },
+            "turn_off_delay_left": {
+                "name": "Ausschaltverz\u00f6gerung links"
+            },
+            "turn_off_delay_right": {
+                "name": "Ausschaltverz\u00f6gerung rechts"
+            },
+            "turn_on_delay": {
+                "name": "Einschaltverz\u00f6gerung"
+            },
+            "turn_on_delay_left": {
+                "name": "Einschaltverz\u00f6gerung links"
+            },
+            "turn_on_delay_right": {
+                "name": "Einschaltverz\u00f6gerung rechts"
+            },
+            "turnaround_guard_time": {
+                "name": "Umschalt-Schutzzeit"
+            },
+            "up_movement": {
+                "name": "Aufw\u00e4rtsbewegung"
+            },
+            "update_frequency": {
+                "name": "Aktualisierungsh\u00e4ufigkeit"
+            },
+            "valve_closing_degree": {
+                "name": "Ventilschlie\u00dfwinkel"
+            },
+            "valve_countdown": {
+                "name": "Bew\u00e4sserungszeit"
+            },
+            "valve_countdown_1": {
+                "name": "Bew\u00e4sserungszeit 1"
+            },
+            "valve_countdown_2": {
+                "name": "Bew\u00e4sserungszeit 2"
+            },
+            "valve_duration": {
+                "name": "Bew\u00e4sserungsdauer"
+            },
+            "valve_opening_degree": {
+                "name": "Ventil\u00f6ffnungswinkel"
+            },
+            "valve_position": {
+                "name": "Ventilstellung"
+            },
+            "valve_state_auto_shutdown": {
+                "name": "Ventilzustand bei Auto-Abschaltung"
+            },
+            "water_duration": {
+                "name": "Bew\u00e4sserungsdauer"
+            },
+            "water_interval": {
+                "name": "Bew\u00e4sserungsintervall"
+            },
+            "winter_backup_heating_demand": {
+                "name": "Zusatzheizbedarf Winter"
+            }
+        },
+        "select": {
+            "actuator_type": {
+                "name": "Aktuator-Typ"
+            },
+            "adaptation_run_command": {
+                "name": "Anpassungslaufbefehl"
+            },
+            "alarm_mode": {
+                "name": "Alarmmodus"
+            },
+            "alarm_ringtone": {
+                "name": "Alarmklingelton"
+            },
+            "alarm_sound_level": {
+                "name": "Alarmlautst\u00e4rke"
+            },
+            "alarm_sound_mode": {
+                "name": "Alarmtonmodus"
+            },
+            "alarm_volume": {
+                "name": "Alarmlautst\u00e4rke"
+            },
+            "approach_distance": {
+                "name": "Ann\u00e4herungsdistanz"
+            },
+            "audio": {
+                "name": "Audio"
+            },
+            "audio_effect": {
+                "name": "Audioeffekt"
+            },
+            "audio_sensitivity": {
+                "name": "Audioempfindlichkeit"
+            },
+            "backlight_mode": {
+                "name": "Hintergrundbeleuchtungsmodus"
+            },
+            "breaker_mode": {
+                "name": "Unterbrecher-Modus"
+            },
+            "breaker_polarity": {
+                "name": "Unterbrecher-Polarit\u00e4t"
+            },
+            "breaker_status": {
+                "name": "Unterbrecher-Status"
+            },
+            "calibration_mode": {
+                "name": "Kalibrierungsmodus"
+            },
+            "click_mode": {
+                "name": "Klickmodus"
+            },
+            "color_temperature_channel": {
+                "name": "Farbtemperatur-Kanal"
+            },
+            "control_type": {
+                "name": "Steuerungstyp"
+            },
+            "ctrl_sequence_of_oper": {
+                "name": "Steuerungssequenz"
+            },
+            "decoupled_mode": {
+                "name": "Entkoppelter Modus"
+            },
+            "default_siren_level": {
+                "name": "Standard-Sirenenlautst\u00e4rke"
+            },
+            "default_siren_tone": {
+                "name": "Standard-Sirenenton"
+            },
+            "default_strobe": {
+                "name": "Standard-Blitzlicht"
+            },
+            "default_strobe_level": {
+                "name": "Standard-Blitzlichtst\u00e4rke"
+            },
+            "detach_relay": {
+                "name": "Relais abtrennen"
+            },
+            "detection_distance": {
+                "name": "Erkennungsabstand"
+            },
+            "detection_sensitivity": {
+                "name": "Erkennungsempfindlichkeit"
+            },
+            "device_mode": {
+                "name": "Ger\u00e4temodus"
+            },
+            "display_brightness": {
+                "name": "Display-Helligkeit"
+            },
+            "display_orientation": {
+                "name": "Display-Ausrichtung"
+            },
+            "display_unit": {
+                "name": "Display-Einheit"
+            },
+            "displayed_temperature": {
+                "name": "Angezeigte Temperatur"
+            },
+            "eco_mode": {
+                "name": "Eco-Modus"
+            },
+            "exercise_day_of_week": {
+                "name": "Trainingstag der Woche"
+            },
+            "external_switch_type": {
+                "name": "Typ des externen Schalters"
+            },
+            "external_temperature_sensor_type": {
+                "name": "Typ des externen Temperatursensors"
+            },
+            "external_trigger_mode": {
+                "name": "Modus f\u00fcr externen Ausl\u00f6ser"
+            },
+            "fading_time": {
+                "name": "\u00dcberblendzeit"
+            },
+            "feeding_mode": {
+                "name": "Modus"
+            },
+            "heat_transfer_medium": {
+                "name": "W\u00e4rme\u00fcbertragungsmedium"
+            },
+            "heater_type": {
+                "name": "Heizger\u00e4tetyp"
+            },
+            "heating_emitter_type": {
+                "name": "Typ des Heizstrahlers"
+            },
+            "heating_fuel": {
+                "name": "Brennstoff der Heizung"
+            },
+            "hysteresis_mode": {
+                "name": "Hysterese-Modus"
+            },
+            "increased_non_neutral_output": {
+                "name": "Erh\u00f6hte Leistung ohne Neutralleiter"
+            },
+            "input_mode": {
+                "name": "Eingangsmodus"
+            },
+            "input_mode_id": {
+                "name": "Eingangsmodus {input_id}"
+            },
+            "irrigation_mode": {
+                "name": "Bew\u00e4sserungsmodus"
+            },
+            "keypad_lockout": {
+                "name": "Bedienfeld-Sperre"
+            },
+            "leading_or_trailing_edge": {
+                "name": "Dimm-Modus"
+            },
+            "led_brightness": {
+                "name": "LED-Helligkeit"
+            },
+            "led_scaling_mode": {
+                "name": "LED-Skalierungsmodus"
+            },
+            "light_on_presence_behavior": {
+                "name": "Lichtverhalten bei Pr\u00e4senz"
+            },
+            "liquid_state": {
+                "name": "Fl\u00fcssiger Zustand"
+            },
+            "local_temperature_source": {
+                "name": "Lokale Temperaturquelle"
+            },
+            "mmwave_detect_sensitivity": {
+                "name": "mmWave-Empfindlichkeit"
+            },
+            "mmwave_detect_trigger": {
+                "name": "mmWave-Zielgeschwindigkeit"
+            },
+            "mmwave_room_size_preset": {
+                "name": "mmWave-Raumgr\u00f6\u00dfenvoreinstellung"
+            },
+            "mode": {
+                "name": "Modus"
+            },
+            "mode_switch": {
+                "name": "Modusschalter"
+            },
+            "monitoring_mode": {
+                "name": "\u00dcberwachungsmodus"
+            },
+            "motion_detection_mode": {
+                "name": "Modus der Bewegungserkennung"
+            },
+            "motion_sensitivity": {
+                "name": "Bewegungsempfindlichkeit"
+            },
+            "motion_state": {
+                "name": "Bewegungszustand"
+            },
+            "motor_direction": {
+                "name": "Motordrehrichtung"
+            },
+            "motor_thrust": {
+                "name": "Motorschub"
+            },
+            "off_led_color": {
+                "name": "Aus LED-Farbe"
+            },
+            "on_led_color": {
+                "name": "Ein LED-Farbe"
+            },
+            "operating_mode": {
+                "name": "Betriebsart"
+            },
+            "operation_mode": {
+                "name": "Betriebsart"
+            },
+            "output_mode": {
+                "name": "Ausgabemodus"
+            },
+            "phase": {
+                "name": "Phase"
+            },
+            "phase_control": {
+                "name": "Phasensteuerung"
+            },
+            "pilot_wire_mode": {
+                "name": "Pilotdrahtmodus"
+            },
+            "power_on_state": {
+                "name": "Einschaltzustand"
+            },
+            "presence_sensitivity": {
+                "name": "Pr\u00e4senzempfindlichkeit"
+            },
+            "preset": {
+                "name": "Voreinstellung"
+            },
+            "preset_mode": {
+                "name": "Voreinstellung"
+            },
+            "regulator_period": {
+                "name": "Regulierungszeitraum"
+            },
+            "reverse": {
+                "name": "Umkehren"
+            },
+            "screen_orientation": {
+                "name": "Bildschirmausrichtung"
+            },
+            "sensor_connection": {
+                "name": "Sensorverbindung"
+            },
+            "sensor_mode": {
+                "name": "Sensormodus"
+            },
+            "setpoint_response_time": {
+                "name": "Sollwert-Reaktionszeit"
+            },
+            "smart_fan_led_display_levels": {
+                "name": "LED-Anzeigestufen f\u00fcr Smart Fan"
+            },
+            "speed": {
+                "name": "Geschwindigkeit"
+            },
+            "start_up_on_off": {
+                "name": "Wiedereinschaltverhalten"
+            },
+            "status_indication": {
+                "name": "Statusanzeige"
+            },
+            "switch_action_l1": {
+                "name": "Schalterfunktion L1"
+            },
+            "switch_action_l2": {
+                "name": "Schalterfunktion L2"
+            },
+            "switch_actions": {
+                "name": "Schalteraktionen"
+            },
+            "switch_actions_id": {
+                "name": "{id} Schalteraktionen"
+            },
+            "switch_indication": {
+                "name": "Schalteranzeige"
+            },
+            "switch_mode": {
+                "name": "Schaltmodus"
+            },
+            "switch_type": {
+                "name": "Schaltertyp"
+            },
+            "switch_type_id": {
+                "name": "{id} Schaltertyp"
+            },
+            "switch_type_l1": {
+                "name": "Schaltertyp L1"
+            },
+            "switch_type_l2": {
+                "name": "Schaltertyp L2"
+            },
+            "temperature_display_mode": {
+                "name": "Temperaturanzeigemodus"
+            },
+            "thermostat_application": {
+                "name": "Thermostatanwendung"
+            },
+            "thermostat_mode": {
+                "name": "Thermostatmodus"
+            },
+            "valve_orientation": {
+                "name": "Ventilausrichtung"
+            },
+            "valve_status_led": {
+                "name": "Ventilstatus-LED"
+            },
+            "viewing_direction": {
+                "name": "Blickrichtung"
+            },
+            "weather_delay": {
+                "name": "Wetterverz\u00f6gerung"
+            },
+            "window_covering_mode": {
+                "name": "Vorhangmodus"
+            },
+            "window_covering_type": {
+                "name": "Art der Fensterabdeckung"
+            },
+            "work_mode": {
+                "name": "Arbeitsmodus"
+            },
+            "working_day": {
+                "name": "Arbeitstag"
+            }
+        },
+        "sensor": {
+            "ac_frequency": {
+                "name": "Wechselstromfrequenz"
+            },
+            "acceleration_x": {
+                "name": "Beschleunigung X"
+            },
+            "acceleration_y": {
+                "name": "Beschleunigung Y"
+            },
+            "acceleration_z": {
+                "name": "Beschleunigung Z"
+            },
+            "active_power_ph_b": {
+                "name": "Leistung Phase B"
+            },
+            "active_power_ph_c": {
+                "name": "Leistung Phase C"
+            },
+            "adaptation_run_status": {
+                "name": "Status des Anpassungslaufs",
+                "state": {
+                    "nothing": "Leerlauf",
+                    "something": "Zustand"
+                },
+                "state_attributes": {
+                    "in_progress": {
+                        "name": "In Arbeit"
+                    },
+                    "run_successful": {
+                        "name": "Erfolgreicher Lauf"
+                    },
+                    "valve_characteristic_lost": {
+                        "name": "Ventilkennlinie verloren"
+                    }
+                }
+            },
+            "alarm_level": {
+                "name": "Alarmstufe"
+            },
+            "alarm_state": {
+                "name": "Alarmzustand"
+            },
+            "analog_input": {
+                "name": "Analoger Eingang"
+            },
+            "auto_calibration_state": {
+                "name": "Zustand der Autokalibrierung"
+            },
+            "average_light_intensity_20mins": {
+                "name": "Durchschnittliche Lichtintensit\u00e4t letzte 20 Min."
+            },
+            "brightness_level": {
+                "name": "Helligkeitsstufe"
+            },
+            "calibrated": {
+                "name": "Kalibriert"
+            },
+            "chamber_contamination": {
+                "name": "Kontamination der Kammer"
+            },
+            "control_status": {
+                "name": "Status der Steuerung"
+            },
+            "dc_current": {
+                "name": "DC-Stromst\u00e4rke"
+            },
+            "dc_power": {
+                "name": "DC-Leistung"
+            },
+            "dc_voltage": {
+                "name": "DC-Spannung"
+            },
+            "device_run_time": {
+                "name": "Ger\u00e4telaufzeit"
+            },
+            "device_status": {
+                "name": "Ger\u00e4testatus"
+            },
+            "device_temperature": {
+                "name": "Ger\u00e4tetemperatur"
+            },
+            "distance": {
+                "name": "Zielentfernung"
+            },
+            "energy_ph_a": {
+                "name": "Energie Phase A"
+            },
+            "energy_ph_b": {
+                "name": "Energie Phase B"
+            },
+            "energy_ph_c": {
+                "name": "Energie Phase C"
+            },
+            "energy_produced": {
+                "name": "Erzeugte Energie"
+            },
+            "energy_produced_ph_a": {
+                "name": "Erzeugte Energie Phase A"
+            },
+            "energy_produced_ph_b": {
+                "name": "Erzeugte Energie Phase B"
+            },
+            "energy_produced_ph_c": {
+                "name": "Erzeugte Energie Phase C"
+            },
+            "error_code": {
+                "name": "Fehlercode"
+            },
+            "error_status": {
+                "name": "Fehlerstatus"
+            },
+            "external_temperature": {
+                "name": "Externe Temperatur"
+            },
+            "fault_code": {
+                "name": "St\u00f6rungscode"
+            },
+            "filter_run_time": {
+                "name": "Filterlaufzeit"
+            },
+            "formaldehyde": {
+                "name": "Formaldehyd-Konzentration"
+            },
+            "gust_speed": {
+                "name": "B\u00f6engeschwindigkeit"
+            },
+            "heating_demand": {
+                "name": "Heizbedarf"
+            },
+            "hooks_state": {
+                "name": "Zustand der Haken"
+            },
+            "human_motion_state": {
+                "name": "Zustand menschlicher Bewegung"
+            },
+            "humidity_alarm": {
+                "name": "Luftfeuchtigkeitsalarm"
+            },
+            "hvac_action": {
+                "name": "HLK-Aktion"
+            },
+            "instantaneous_demand": {
+                "name": "Sofortiger Bedarf"
+            },
+            "internal_temp_monitor": {
+                "name": "Interne Temperatur"
+            },
+            "irriation_duration_2": {
+                "name": "Bew\u00e4sserungsdauer 2"
+            },
+            "irrigation_duration": {
+                "name": "Letzte Bew\u00e4sserungsdauer"
+            },
+            "irrigation_duration_1": {
+                "name": "Bew\u00e4sserungsdauer 1"
+            },
+            "irrigation_end_time": {
+                "name": "Endzeit der Bew\u00e4sserung"
+            },
+            "irrigation_start_time": {
+                "name": "Startzeit der Bew\u00e4sserung"
+            },
+            "last_action": {
+                "name": "Letzte Aktion",
+                "state": {
+                    "lock": "Verriegelt",
+                    "unlock": "Entriegelt"
+                }
+            },
+            "last_action_source": {
+                "name": "Quelle der letzten Aktion",
+                "state": {
+                    "fingerprint": "Fingerabdruck",
+                    "keypad": "Tastenfeld",
+                    "rfid": "RFID",
+                    "self": "Selbst",
+                    "zigbee": "Zigbee"
+                }
+            },
+            "last_action_user": {
+                "name": "Nutzer der letzten Aktion"
+            },
+            "last_feeding_size": {
+                "name": "Letzte F\u00fctterungsgr\u00f6\u00dfe"
+            },
+            "last_feeding_source": {
+                "name": "Letzte Futterquelle"
+            },
+            "last_illumination_state": {
+                "name": "Letzter Beleuchtungszustand"
+            },
+            "last_pin_code": {
+                "name": "Letzter PIN-Code"
+            },
+            "last_remaining_battery_percentage": {
+                "name": "Letzter verbleibender Akkuprozentsatz"
+            },
+            "last_valve_open_duration": {
+                "name": "Letzte Ventil\u00f6ffnungsdauer"
+            },
+            "last_watering_duration": {
+                "name": "Letzte Bew\u00e4sserungsdauer"
+            },
+            "leaf_wetness": {
+                "name": "Blattn\u00e4sse"
+            },
+            "lifetime": {
+                "name": "Lebensdauer"
+            },
+            "light_level": {
+                "name": "Lichtst\u00e4rke"
+            },
+            "liquid_depth": {
+                "name": "Fl\u00fcssigkeitstiefe"
+            },
+            "liquid_level_percent": {
+                "name": "Anteil Fl\u00fcssigkeitsstand"
+            },
+            "load_estimate": {
+                "name": "Lastsch\u00e4tzung"
+            },
+            "local_temperature": {
+                "name": "Lokale Temperatur"
+            },
+            "local_temperature_floor": {
+                "name": "Fu\u00dfbodentemperatur"
+            },
+            "lower_explosive_limit": {
+                "name": "% Untere Explosionsgrenze"
+            },
+            "lqi": {
+                "name": "LQI"
+            },
+            "motion_distance": {
+                "name": "Bewegungsdistanz"
+            },
+            "motor_state": {
+                "name": "Motorzustand"
+            },
+            "motor_stepcount": {
+                "name": "Motorschrittzahl"
+            },
+            "open_window_detected": {
+                "name": "Ge\u00f6ffnetes Fenster erkannt"
+            },
+            "opening": {
+                "name": "\u00d6ffnung"
+            },
+            "operating_mode": {
+                "name": "Betriebsart"
+            },
+            "overheated": {
+                "name": "\u00dcberhitzungsschutz"
+            },
+            "pi_heating_demand": {
+                "name": "Pi-W\u00e4rmebedarf"
+            },
+            "portions_dispensed_today": {
+                "name": "Heute ausgegebene Portionen"
+            },
+            "power_factor_ph_b": {
+                "name": "Leistungsfaktor Phase B"
+            },
+            "power_factor_ph_c": {
+                "name": "Leistungsfaktor Phase C"
+            },
+            "power_source": {
+                "name": "Stromquelle"
+            },
+            "power_type": {
+                "name": "Art der Stromversorgung"
+            },
+            "preheat_time": {
+                "name": "Vorheizzeit"
+            },
+            "rebooted_count": {
+                "name": "Anzahl der Neustarts"
+            },
+            "rejoined_count": {
+                "name": "Anzahl der Wiedereinbindungen"
+            },
+            "remaining_watering_time": {
+                "name": "Verbleibende Bew\u00e4sserungszeit"
+            },
+            "reported_packages": {
+                "name": "Gemeldete Pakete"
+            },
+            "rms_current_ph_b": {
+                "name": "Stromst\u00e4rke Phase B"
+            },
+            "rms_current_ph_c": {
+                "name": "Stromst\u00e4rke Phase C"
+            },
+            "rms_voltage_ph_b": {
+                "name": "Spannung Phase B"
+            },
+            "rms_voltage_ph_c": {
+                "name": "Spannung Phase C"
+            },
+            "rssi": {
+                "name": "RSSI"
+            },
+            "self_test": {
+                "name": "Selbsttest-Ergebnis"
+            },
+            "self_test_result": {
+                "name": "Ergebnis des Selbsttests"
+            },
+            "sensor_expiration": {
+                "name": "Ablaufdatum des Sensors"
+            },
+            "setpoint_change_source": {
+                "name": "Quelle der Sollwert\u00e4nderung"
+            },
+            "single_watering_amount": {
+                "name": "Einzelbew\u00e4sserungsmenge"
+            },
+            "single_watering_duration": {
+                "name": "Einzelbew\u00e4sserungsdauer"
+            },
+            "smart_irrigation": {
+                "name": "Intelligente Bew\u00e4sserung"
+            },
+            "smoke_density": {
+                "name": "Rauchdichte"
+            },
+            "smoke_level": {
+                "name": "Rauchpegel"
+            },
+            "software_error": {
+                "name": "Softwarefehler",
+                "state": {
+                    "nothing": "Gut",
+                    "something": "Fehler"
+                },
+                "state_attributes": {
+                    "critical_low_battery": {
+                        "name": "Kritisch schwache Batterie"
+                    },
+                    "encoder_jammed": {
+                        "name": "Encoder blockiert"
+                    },
+                    "invalid_clock_information": {
+                        "name": "Ung\u00fcltige Uhrzeitinformationen"
+                    },
+                    "invalid_internal_communication": {
+                        "name": "Ung\u00fcltige interne Kommunikation"
+                    },
+                    "low_battery": {
+                        "name": "Niedriger Batteriestand"
+                    },
+                    "motor_error": {
+                        "name": "Motorfehler"
+                    },
+                    "non_volatile_memory_error": {
+                        "name": "Fehler im nichtfl\u00fcchtigen Speicher"
+                    },
+                    "radio_communication_error": {
+                        "name": "Fehler bei der Funkkommunikation"
+                    },
+                    "side_pcb_sensor_error": {
+                        "name": "Fehler im seitlichen PCB-Sensor"
+                    },
+                    "top_pcb_sensor_error": {
+                        "name": "Fehler im oberen PCB-Sensor"
+                    },
+                    "unknown_hw_error": {
+                        "name": "Unbekannter HW-Fehler"
+                    }
+                }
+            },
+            "soil_moisture": {
+                "name": "Bodenfeuchtigkeit"
+            },
+            "summation_delivered": {
+                "name": "Summe verbraucht"
+            },
+            "summation_received": {
+                "name": "Summe eingespeist"
+            },
+            "surplus_flow": {
+                "name": "\u00dcberschussfluss"
+            },
+            "target_distance": {
+                "name": "Zielentfernung"
+            },
+            "temperature_alarm": {
+                "name": "Temperaturalarm"
+            },
+            "tier1_summation_delivered": {
+                "name": "Stufe 1 Summe verbraucht"
+            },
+            "tier2_summation_delivered": {
+                "name": "Stufe 2 Summe verbraucht"
+            },
+            "tier3_summation_delivered": {
+                "name": "Stufe 3 Summe verbraucht"
+            },
+            "tier4_summation_delivered": {
+                "name": "Stufe 4 Summe verbraucht"
+            },
+            "tier5_summation_delivered": {
+                "name": "Stufe 5 Summe verbraucht"
+            },
+            "tier6_summation_delivered": {
+                "name": "Stufe 6 Summe verbraucht"
+            },
+            "time_left": {
+                "name": "Verbleibende Zeit"
+            },
+            "timer_state": {
+                "name": "Timerstatus"
+            },
+            "timer_time_left": {
+                "name": "Verbleibende Zeit"
+            },
+            "todays_max_light_intensity": {
+                "name": "Heutige maximale Lichtintensit\u00e4t"
+            },
+            "total_active_power": {
+                "name": "Gesamtleistung"
+            },
+            "total_power_factor": {
+                "name": "Gesamtleistungsfaktor"
+            },
+            "total_volatile_organic_compounds": {
+                "name": "Gesamt-VOCs"
+            },
+            "uv_index": {
+                "name": "UV-Index"
+            },
+            "valve_adapt_status": {
+                "name": "Status der Ventilanpassung"
+            },
+            "valve_duration": {
+                "name": "Bew\u00e4sserungsdauer"
+            },
+            "valve_position": {
+                "name": "Ventilstellung"
+            },
+            "valve_status": {
+                "name": "Ventilstatus"
+            },
+            "valve_status_1": {
+                "name": "Status 1"
+            },
+            "valve_status_2": {
+                "name": "Status 2"
+            },
+            "voc_index": {
+                "name": "VOC-Index"
+            },
+            "water_flow": {
+                "name": "Wasserdurchfluss"
+            },
+            "weight_dispensed_today": {
+                "name": "Heute ausgegebenes Gewicht"
+            },
+            "window_covering_type": {
+                "name": "Art der Fensterabdeckung"
+            },
+            "work_mode": {
+                "name": "Arbeitsmodus"
+            }
+        },
+        "switch": {
+            "adaptation_run_enabled": {
+                "name": "Anpassungslauf aktiviert"
+            },
+            "adaptive_mode": {
+                "name": "Adaptiver Modus"
+            },
+            "alarm_switch": {
+                "name": "Alarmschalter"
+            },
+            "auto_clean": {
+                "name": "Automatische Reinigung"
+            },
+            "auto_relock": {
+                "name": "Auto-Wiederverriegelung"
+            },
+            "aux_switch_scenes": {
+                "name": "Aux-Switch-Szenen"
+            },
+            "away_mode": {
+                "name": "Abwesenheitsmodus"
+            },
+            "binding_off_to_on_sync_level": {
+                "name": "Bindung aus auf Synchronisationsebene"
+            },
+            "boost_heating": {
+                "name": "Boost-Heizung"
+            },
+            "buzzer_manual_alarm": {
+                "name": "Manueller Summeralarm"
+            },
+            "buzzer_manual_mute": {
+                "name": "Manuelle Stummschaltung des Summers"
+            },
+            "child_lock": {
+                "name": "Kindersicherung"
+            },
+            "detach_relay": {
+                "name": "Relais abtrennen"
+            },
+            "detach_relay_id": {
+                "name": "Relais {id} abtrennen"
+            },
+            "detached": {
+                "name": "Getrennter Modus"
+            },
+            "detached_id": {
+                "name": "Getrennter Modus {input_id}"
+            },
+            "dimmer_mode": {
+                "name": "Dimmer-Modus"
+            },
+            "disable_clear_notifications_double_tap": {
+                "name": "Doppeltipp zum L\u00f6schen von Benachrichtigungen deaktivieren"
+            },
+            "disable_double_click": {
+                "name": "Doppelklick deaktivieren"
+            },
+            "disable_led": {
+                "name": "LED deaktivieren"
+            },
+            "display_enabled": {
+                "name": "Anzeige aktiviert"
+            },
+            "distance_tracking": {
+                "name": "Abstandsverfolgung"
+            },
+            "double_tap_down_enabled": {
+                "name": "Abw\u00e4rts-Doppeltipp aktiviert"
+            },
+            "double_tap_up_enabled": {
+                "name": "Aufw\u00e4rts-Doppeltipp aktiviert"
+            },
+            "double_up_full": {
+                "name": "Ein-Doppeltipp - voll"
+            },
+            "enable_pir_mode": {
+                "name": "PIR-Fernbedienung aktivieren"
+            },
+            "enable_siren": {
+                "name": "Sirene aktivieren"
+            },
+            "enable_tamper_alarm": {
+                "name": "Manipulationsalarm aktivieren"
+            },
+            "external_temperature_sensor": {
+                "name": "Externer Temperatursensor"
+            },
+            "external_window_sensor": {
+                "name": "Externer Fenstersensor"
+            },
+            "extra_button_commands": {
+                "name": "Zus\u00e4tzliche Tastenbefehle"
+            },
+            "factory_reset": {
+                "name": "Auf Werkseinstellungen zur\u00fccksetzen"
+            },
+            "find_switch": {
+                "name": "Distanzschalter"
+            },
+            "firmware_progress_led": {
+                "name": "Firmware-Fortschritts-LED"
+            },
+            "flip_indicator_light": {
+                "name": "Kontrollleuchte umkehren"
+            },
+            "frient_com_1": {
+                "name": "COM 1"
+            },
+            "frient_com_2": {
+                "name": "COM 2"
+            },
+            "frost_lock": {
+                "name": "Frostsperre"
+            },
+            "frost_protection": {
+                "name": "Frostschutz"
+            },
+            "heartbeat_indicator": {
+                "name": "Heartbeat-Anzeige"
+            },
+            "heat_available": {
+                "name": "W\u00e4rme verf\u00fcgbar"
+            },
+            "heating_stop": {
+                "name": "Heizungsstopp"
+            },
+            "holiday_mode": {
+                "name": "Urlaubsmodus"
+            },
+            "hooks_locked": {
+                "name": "Haken verriegelt"
+            },
+            "humidity_alarm": {
+                "name": "Feuchtigkeitsalarm"
+            },
+            "invert_relay": {
+                "name": "Relais umkehren"
+            },
+            "invert_switch": {
+                "name": "Schalter umkehren"
+            },
+            "inverted": {
+                "name": "Invertiert"
+            },
+            "led_indicator": {
+                "name": "LED-Anzeige"
+            },
+            "linkage_alarm": {
+                "name": "Verbindungsalarm"
+            },
+            "local_control_id": {
+                "name": "{id} lokale Steuerung"
+            },
+            "local_protection": {
+                "name": "Lokaler Schutz"
+            },
+            "manual_mode": {
+                "name": "Manueller Modus"
+            },
+            "metering_only_mode": {
+                "name": "Nur-Messmodus"
+            },
+            "mounting_mode": {
+                "name": "Montageart"
+            },
+            "mute_siren": {
+                "name": "Sirene stummschalten"
+            },
+            "network_led": {
+                "name": "Netzwerk-LED"
+            },
+            "on_only_when_dark": {
+                "name": "Nur bei Dunkelheit eingeschaltet"
+            },
+            "one_led_mode": {
+                "name": "Nur 1 LED-Modus"
+            },
+            "open_window": {
+                "name": "Ge\u00f6ffnetes Fenster"
+            },
+            "output_switch": {
+                "name": "Ausgangsschalter"
+            },
+            "power_outage_memory": {
+                "name": "Speicher f\u00fcr Stromausfall"
+            },
+            "prioritize_external_temperature_sensor": {
+                "name": "Externen Temperatursensor priorisieren"
+            },
+            "relay_click_in_on_off_mode": {
+                "name": "Relais-Klick im Ein-Aus-Modus deaktivieren"
+            },
+            "remote_protection": {
+                "name": "Fernschutz"
+            },
+            "scale_protection": {
+                "name": "Verkalkungsschutz"
+            },
+            "schedule_enable": {
+                "name": "Zeitplan aktivieren"
+            },
+            "schedule_mode": {
+                "name": "Zeitplan-Modus"
+            },
+            "self_test_switch": {
+                "name": "Selbsttest"
+            },
+            "show_smiley": {
+                "name": "Smiley anzeigen"
+            },
+            "silence_alarm": {
+                "name": "Alarm stummschalten"
+            },
+            "siren_on": {
+                "name": "Sirene ein"
+            },
+            "smart_bulb_mode": {
+                "name": "Smart-Bulb-Modus"
+            },
+            "smart_fan_mode": {
+                "name": "Intelligenter L\u00fcftermodus"
+            },
+            "sound_enabled": {
+                "name": "Ton aktiviert"
+            },
+            "summer_mode": {
+                "name": "Sommermodus"
+            },
+            "switch": {
+                "name": "Schalter"
+            },
+            "switch_enabled": {
+                "name": "Schalter aktiviert"
+            },
+            "temperature_alarm": {
+                "name": "Temperaturalarm"
+            },
+            "test_mode": {
+                "name": "Testmodus"
+            },
+            "total_flow_reset_switch": {
+                "name": "R\u00fcckstellschalter f\u00fcr Gesamtdurchfluss"
+            },
+            "touch_control": {
+                "name": "Touch-Bedienung"
+            },
+            "trigger_indicator": {
+                "name": "LED-Ausl\u00f6seanzeige"
+            },
+            "turbo_mode": {
+                "name": "Turbo-Modus"
+            },
+            "turn_on_led_when_off": {
+                "name": "LED einschalten, wenn aus"
+            },
+            "turn_on_led_when_on": {
+                "name": "LED einschalten, wenn ein"
+            },
+            "use_internal_window_detection": {
+                "name": "Interne Fenstererkennung verwenden"
+            },
+            "use_load_balancing": {
+                "name": "Lastausgleich verwenden"
+            },
+            "valve_detection": {
+                "name": "Ventilerkennung"
+            },
+            "valve_on_off_1": {
+                "name": "Ventil 1"
+            },
+            "valve_on_off_2": {
+                "name": "Ventil 2"
+            },
+            "water_shortage_auto_close": {
+                "name": "Auto-Schlie\u00dfung bei Wassermangel"
+            },
+            "window_detection": {
+                "name": "Fenstererkennung"
+            },
+            "window_detection_function": {
+                "name": "Fenstererkennung umkehren"
+            },
+            "window_open": {
+                "name": "Fenster ge\u00f6ffnet"
+            }
+        }
+    },
+    "exceptions": {
+        "no_gateway": {
+            "message": "ZHA ist nicht geladen, daher kann diese Aktion nicht ausgef\u00fchrt werden."
+        }
+    },
+    "issues": {
+        "inconsistent_network_settings": {
+            "fix_flow": {
+                "step": {
+                    "init": {
+                        "description": "Die Netzwerkeinstellungen deines Zigbee-Adapters stimmen nicht mit dem letzten Netzwerk-Backup \u00fcberein. Dies passiert normalerweise, wenn eine andere Zigbee-Integration (z. B. Zigbee2MQTT oder deCONZ) diese \u00fcberschrieben hat. \n\n{diff}\n\nWenn du deine Netzwerkeinstellungen nicht absichtlich ge\u00e4ndert hast, f\u00fchre eine Wiederherstellung mit dem aktuellsten Backup durch: Andernfalls werden deine Ger\u00e4te nicht funktionieren.",
+                        "menu_option_descriptions": {
+                            "restore_old_settings": "Dadurch werden deine Netzwerkeinstellungen auf den letzten funktionierenden Zustand zur\u00fcckgesetzt.",
+                            "use_new_settings": "Dadurch bleiben die neuen Einstellungen auf dem Stick erhalten. W\u00e4hle diese Option nur, wenn du Einstellungen absichtlich ge\u00e4ndert hast."
+                        },
+                        "menu_options": {
+                            "restore_old_settings": "Backup wiederherstellen (empfohlen)",
+                            "use_new_settings": "Die neuen Einstellungen beibehalten"
+                        },
+                        "title": "Zigbee-Netzwerkeinstellungen haben sich ge\u00e4ndert"
+                    }
+                }
+            },
+            "title": "Zigbee-Netzwerkeinstellungen haben sich ge\u00e4ndert"
+        },
+        "wrong_silabs_firmware_installed_nabucasa": {
+            "description": "Dein Zigbee-Adapter befindet sich derzeit in einem falschen Zustand: {firmware_type}.\n\nAuf dem Ger\u00e4t ist m\u00f6glicherweise Thread- oder Multiprotokoll-Firmware installiert, oder es steckt im Bootloader fest. Um dies zu beheben, versuche, den Adapter vor\u00fcbergehend auszustecken.\n\nWenn das Problem weiterhin besteht und du die Zigbee-Firmware installieren musst:\n- Gehe zu Einstellungen \u2192 System \u2192 Hardware, w\u00e4hle das Ger\u00e4t aus und w\u00e4hle 'Konfigurieren'.\n- W\u00e4hle die Option 'Zigbee auf einen neuen Adapter migrieren' und folge den Anweisungen.",
+            "title": "Zigbee-Adapter im falschen Zustand"
+        },
+        "wrong_silabs_firmware_installed_other": {
+            "description": "Dein Zigbee-Adapter befindet sich derzeit in einem falschen Zustand: {firmware_type}.\n\nAuf dem Ger\u00e4t ist m\u00f6glicherweise Thread- oder Multiprotokoll-Firmware installiert, oder es steckt im Bootloader fest. Um dies zu beheben, versuche, den Adapter vor\u00fcbergehend auszustecken.\n\nWenn das Problem weiterhin besteht und du die Zigbee-Firmware installieren musst, folge dazu den Anweisungen des Herstellers deines Zigbee-Adapters.",
+            "title": "Zigbee-Adapter im falschen Zustand"
+        }
+    },
+    "options": {
+        "abort": {
+            "cannot_form_network": "Es konnte kein neues Zigbee-Netzwerk erstellt werden. \n \nFehler: {error}",
+            "cannot_resolve_path": "Ger\u00e4tepfad konnte nicht aufgel\u00f6st werden: {path}",
+            "cannot_restore_backup": "Der Adapter, auf dem du die Wiederherstellung durchf\u00fchrst, unterst\u00fctzt die Wiederherstellung von Backups nicht ordnungsgem\u00e4\u00df. Bitte aktualisiere die Firmware.\n\nFehler: {error}",
+            "cannot_restore_backup_no_ieee_confirm": "Der Adapter, auf dem du die Wiederherstellung durchf\u00fchrst, verf\u00fcgt \u00fcber eine veraltete Firmware und kann die IEEE-Adresse des Adapters nicht mehrmals schreiben. Bitte aktualisiere die Firmware oder best\u00e4tige das dauerhafte \u00dcberschreiben im vorherigen Schritt.",
+            "not_zha_device": "Dieses Ger\u00e4t ist kein ZHA-Ger\u00e4t",
+            "reconfigure_successful": "ZHA wurde erfolgreich von deinem alten auf den neuen Adapter migriert. Gib deinem Zigbee-Netzwerk einige Minuten Zeit, um sich zu stabilisieren.\n\nWenn du den alten Adapter nicht mehr ben\u00f6tigst, kannst du ihn jetzt ausstecken.",
+            "usb_probe_failed": "Fehler beim Testen des USB-Ger\u00e4ts",
+            "wrong_firmware_installed": "Auf deinem Ger\u00e4t wird die falsche Firmware ausgef\u00fchrt und es kann nicht mit ZHA verwendet werden, bis die richtige Firmware installiert ist. [Eine Reparatur wurde erstellt]({repair_url}) mit weiteren Informationen und Anweisungen zur Behebung dieses Problems."
+        },
+        "error": {
+            "cannot_connect": "Verbindung fehlgeschlagen",
+            "invalid_backup_json": "Ung\u00fcltige Backup-JSON"
+        },
+        "flow_title": "{name}",
+        "progress": {
+            "form_new_network": "Aufbau eines neuen Zigbee-Netzwerks.\n\nDabei wird nach einem freien Netzwerkkanal gesucht, was eine Minute dauern kann.",
+            "maybe_reset_old_radio": "Zur\u00fccksetzen des alten Adapters.\n\nDein alter Adapter wurde gesichert und wird nun auf die Werkseinstellungen zur\u00fcckgesetzt.",
+            "restore_backup": "Wiederherstellen der Netzwerkeinstellungen auf dem neuen Adapter.\n\nDies dauert eine Minute."
+        },
+        "step": {
+            "choose_automatic_backup": {
+                "data": {
+                    "choose_automatic_backup": "W\u00e4hle ein automatisches Backup"
+                },
+                "description": "Wiederherstellung der Netzwerkeinstellungen aus einer automatischen Sicherung",
+                "title": "Automatisches Backup wiederherstellen"
+            },
+            "choose_formation_strategy": {
+                "description": "W\u00e4hle die Netzwerkeinstellungen f\u00fcr deinen Adapter.",
+                "menu_option_descriptions": {
+                    "choose_automatic_backup": "Damit kannst du die Netzwerkeinstellungen deines Adapters auf einen fr\u00fcheren Stand zur\u00fccksetzen, falls du diese ge\u00e4ndert hast.",
+                    "form_initial_network": "Dadurch wird ein neues Zigbee-Netzwerk erstellt.",
+                    "form_new_network": "Dadurch wird ein neues Zigbee-Netzwerk erstellt.",
+                    "reuse_settings": "Dadurch kann ZHA die Einstellungen von einem Stick importieren, der mit anderer Software verwendet wurde, wodurch ein Teil des Netzwerks automatisch migriert wird.",
+                    "upload_manual_backup": "Damit kannst du eine Backup-JSON-Datei von ZHA oder die Zigbee2MQTT-Datei `coordinator_backup.json` hochladen."
+                },
+                "menu_options": {
+                    "choose_automatic_backup": "Ein automatisches Backup wiederherstellen",
+                    "form_initial_network": "Ein Netzwerk erstellen",
+                    "form_new_network": "Netzwerkeinstellungen l\u00f6schen und ein neues Netzwerk erstellen",
+                    "reuse_settings": "Netzwerkeinstellungen des Adapters beibehalten",
+                    "upload_manual_backup": "Ein manuelles Backup hochladen"
+                },
+                "title": "Netzwerkaufbau"
+            },
+            "choose_migration_strategy": {
+                "description": "W\u00e4hle, wie du dein Zigbee-Netzwerk-Backup von deinem alten Adapter auf einen neuen migrieren m\u00f6chtest.",
+                "menu_option_descriptions": {
+                    "migration_strategy_advanced": "Damit kannst du eine bestimmtes Netzwerkbackup wiederherstellen oder dein eigenes hochladen.",
+                    "migration_strategy_recommended": "Dies ist die schnellste M\u00f6glichkeit, auf einen neuen Adapter zu migrieren."
+                },
+                "menu_options": {
+                    "migration_strategy_advanced": "Manuelle Migration",
+                    "migration_strategy_recommended": "Automatisch migrieren (empfohlen)"
+                },
+                "title": "Auf einen neuen Adapter migrieren"
+            },
+            "choose_serial_port": {
+                "data": {
+                    "path": "Pfad des seriellen Ger\u00e4ts"
+                },
+                "description": "W\u00e4hle den seriellen Anschluss des Zigbee-Adapters aus, den Home Assistant verwenden soll. Bei der Migration ist dies dein neuer Adapter.",
+                "title": "Auswahl des seriellen Ports"
+            },
+            "confirm_ezsp_ieee_overwrite": {
+                "data": {
+                    "overwrite_coordinator_ieee": "Die IEEE-Adresse des Adapters dauerhaft ersetzen"
+                },
+                "description": "Dein Backup hat eine andere IEEE-Adresse als dein Adapter. Damit dein Netzwerk ordnungsgem\u00e4\u00df funktioniert, sollte auch die IEEE-Adresse deines Adapters ge\u00e4ndert werden.\n\nDies ist ein permanenter Vorgang.",
+                "title": "IEEE-Adresse des Adapters \u00fcberschreiben"
+            },
+            "form_new_network": {
+                "title": "Bildung eines neuen Netzwerks"
+            },
+            "init": {
+                "description": "Es wird ein Backup durchgef\u00fchrt und ZHA wird gestoppt. M\u00f6chtest du fortfahren?",
+                "title": "ZHA-Adapter-Einstellungen \u00e4ndern"
+            },
+            "intent_migrate": {
+                "description": "Bevor du deinen neuen Adapter anschlie\u00dft, muss dein alter Adapter zur\u00fcckgesetzt werden. Es wird ein automatisches Backup durchgef\u00fchrt. Wenn du einen kombinierten Z-Wave- und Zigbee-Adapter wie den HUSBZB-1 verwendest, wird nur der Zigbee-Teil zur\u00fcckgesetzt.\n\n*Hinweis: Wenn du von einem **ConBee/RaspBee** migrierst, stelle sicher, dass dieser mit der Firmware `0x26720700` oder neuer l\u00e4uft! Andernfalls kann es sein, dass einige Ger\u00e4te nach der Migration nicht mehr steuerbar sind, bis die Stromversorgung unterbrochen wird.*\n\nM\u00f6chtest du fortfahren?",
+                "title": "Auf einen neuen Adapter migrieren"
+            },
+            "manual_pick_radio_type": {
+                "data": {
+                    "radio_type": "Adaptertyp"
+                },
+                "description": "W\u00e4hle den Typ deines Zigbee-Adapters aus",
+                "title": "Adaptertyp"
+            },
+            "manual_port_config": {
+                "data": {
+                    "baudrate": "Geschwindigkeit der seriellen Schnittstelle",
+                    "flow_control": "Flusssteuerung der seriellen Schnittstelle",
+                    "path": "Serieller Ger\u00e4tepfad"
+                },
+                "description": "ZHA konnte die Einstellungen der seriellen Schnittstelle f\u00fcr deinen Adapter nicht automatisch erkennen. Dies liegt normalerweise an der Firmware oder den Berechtigungen.\n\nWenn du Firmware mit nicht standardm\u00e4\u00dfigen Einstellungen verwendest, gib die Einstellungen f\u00fcr die serielle Schnittstelle ein.",
+                "title": "Einstellungen der seriellen Schnittstelle"
+            },
+            "maybe_reset_old_radio": {
+                "title": "Alten Adapter zur\u00fccksetzen"
+            },
+            "plug_in_new_radio": {
+                "description": "Dein neuer Adapter unter `{device_path}` wurde nicht gefunden. Bitte schlie\u00dfe ihn an und w\u00e4hle **OK**, um fortzufahren.",
+                "title": "Neuer Adapter nicht gefunden"
+            },
+            "plug_in_old_radio": {
+                "description": "Dein alter Adapter unter `{device_path}` wurde nicht gefunden. Du kannst es erneut versuchen, nachdem du ihn wieder eingesteckt hast, oder das Zur\u00fccksetzen des alten Adapters \u00fcberspringen.\n\n**Achtung:** Wenn du das Zur\u00fccksetzen des alten Adapters \u00fcberspringst, stelle sicher, dass er dauerhaft getrennt bleibt. Ein sp\u00e4teres Wiedereinstecken kann zu Netzwerkproblemen f\u00fchren.",
+                "menu_option_descriptions": {
+                    "retry_old_radio": "Erneut versuchen, die Verbindung mit dem alten Adapter wiederherzustellen, um ihn im Rahmen der Migration zur\u00fcckzusetzen.",
+                    "skip_reset_old_radio": "Das Zur\u00fccksetzen des alten Adapters \u00fcberspringen und mit der Migration fortfahren."
+                },
+                "menu_options": {
+                    "retry_old_radio": "Wiederholen",
+                    "skip_reset_old_radio": "Zur\u00fccksetzen \u00fcberspringen"
+                },
+                "title": "Alter Adapter nicht gefunden"
+            },
+            "prompt_migrate_or_reconfigure": {
+                "description": "Wechselst du zu einem neuen Adapter oder \u00e4nderst die Einstellungen deines aktuellen Adapters?",
+                "menu_option_descriptions": {
+                    "intent_migrate": "Dies hilft dir, dein Zigbee-Netzwerk von deinem alten Adapter auf einen neuen zu migrieren.",
+                    "intent_reconfigure": "Damit kannst du den seriellen Anschluss f\u00fcr deinen aktuellen Zigbee-Adapter \u00e4ndern."
+                },
+                "menu_options": {
+                    "intent_migrate": "Auf einen neuen Adapter migrieren",
+                    "intent_reconfigure": "Die Einstellungen des aktuellen Adapters \u00e4ndern"
+                },
+                "title": "Adapter-Einstellungen migrieren oder \u00e4ndern"
+            },
+            "restore_backup": {
+                "title": "Wiederherstellung des Netzwerks auf neuem Adapter"
+            },
+            "upload_manual_backup": {
+                "data": {
+                    "uploaded_backup_file": "Datei hochladen"
+                },
+                "description": "Stelle deine Netzwerkeinstellungen aus einer hochgeladenen Backup-JSON-Datei wieder her. Du kannst eine von einer anderen ZHA Installation unter **Netzwerkeinstellungen** herunterladen oder eine Zigbee2MQTT-Datei `coordinator_backup.json` verwenden.",
+                "title": "Manuelles Backup hochladen"
+            },
+            "verify_radio": {
+                "description": "Der von dir verwendete Adapter ({name}) wird nicht empfohlen und wird m\u00f6glicherweise in Zukunft nicht mehr unterst\u00fctzt. In der Dokumentation der Zigbee Home Automation-Integration findest du [eine Liste der empfohlenen Adapter]({docs_recommended_adapters_url}).",
+                "title": "Adapter wird nicht empfohlen"
+            }
+        }
+    },
+    "services": {
+        "clear_lock_user_code": {
+            "description": "L\u00f6scht einen Benutzercode aus einem Schloss.",
+            "fields": {
+                "code_slot": {
+                    "description": "Code-Slot zum L\u00f6schen des Codes.",
+                    "name": "Code-Slot"
+                }
+            },
+            "name": "Schlossbenutzer l\u00f6schen"
+        },
+        "disable_lock_user_code": {
+            "description": "Deaktiviert einen Benutzercode f\u00fcr ein Schloss.",
+            "fields": {
+                "code_slot": {
+                    "description": "Zu deaktivierender Code-Slot.",
+                    "name": "Code-Slot"
+                }
+            },
+            "name": "Schlossbenutzer deaktivieren"
+        },
+        "enable_lock_user_code": {
+            "description": "Aktiviert einen Benutzercode f\u00fcr ein Schloss.",
+            "fields": {
+                "code_slot": {
+                    "description": "Zu aktivierender Code-Slot.",
+                    "name": "Code-Slot"
+                }
+            },
+            "name": "Benutzersperre aktivieren"
+        },
+        "issue_zigbee_cluster_command": {
+            "description": "Gibt einen Befehl f\u00fcr den angegebenen Cluster in der angegebenen Entit\u00e4t aus.",
+            "fields": {
+                "args": {
+                    "description": "Argumente, die an den Befehl \u00fcbergeben werden sollen.",
+                    "name": "Argumente"
+                },
+                "cluster_id": {
+                    "description": "ZCL-Cluster, f\u00fcr den Attribute abgerufen werden sollen.",
+                    "name": "Cluster-ID"
+                },
+                "cluster_type": {
+                    "description": "Typ des Clusters.",
+                    "name": "Clustertyp"
+                },
+                "command": {
+                    "description": "ID des auszuf\u00fchrenden Befehls.",
+                    "name": "Befehl"
+                },
+                "command_type": {
+                    "description": "Typ des auszuf\u00fchrenden Befehls.",
+                    "name": "Befehlstyp"
+                },
+                "endpoint_id": {
+                    "description": "Endpunkt-ID f\u00fcr den Cluster.",
+                    "name": "Endpunkt-ID"
+                },
+                "ieee": {
+                    "description": "IEEE-Adresse f\u00fcr das Ger\u00e4t.",
+                    "name": "IEEE"
+                },
+                "manufacturer": {
+                    "description": "Hersteller-Code. Verwende den Wert \u201e-1\u201c, um zu erzwingen, dass kein Code festgelegt wird.",
+                    "name": "Hersteller"
+                },
+                "params": {
+                    "description": "Parameter, die an den Befehl \u00fcbergeben werden sollen.",
+                    "name": "Parameter"
+                }
+            },
+            "name": "Zigbee-Cluster-Befehl ausgeben"
+        },
+        "issue_zigbee_group_command": {
+            "description": "Gibt einen Befehl f\u00fcr den angegebenen Cluster in der angegebenen Gruppe aus.",
+            "fields": {
+                "args": {
+                    "description": "Argumente, die an den Befehl \u00fcbergeben werden sollen.",
+                    "name": "Argumente"
+                },
+                "cluster_id": {
+                    "description": "ZCL-Cluster, an den der Befehl gesendet werden soll.",
+                    "name": "Cluster-ID"
+                },
+                "cluster_type": {
+                    "description": "Typ des Clusters.",
+                    "name": "Clustertyp"
+                },
+                "command": {
+                    "description": "ID des auszuf\u00fchrenden Befehls.",
+                    "name": "Befehl"
+                },
+                "group": {
+                    "description": "Hexadezimale Adresse der Gruppe.",
+                    "name": "Gruppe"
+                },
+                "manufacturer": {
+                    "description": "Hersteller-Code. Verwende den Wert \u201e-1\u201c, um zu erzwingen, dass kein Code festgelegt wird.",
+                    "name": "Hersteller"
+                }
+            },
+            "name": "Zigbee-Gruppenbefehl ausgeben"
+        },
+        "permit": {
+            "description": "Erm\u00f6glicht Knoten den Beitritt zum Zigbee-Netzwerk.",
+            "fields": {
+                "duration": {
+                    "description": "Zeitraum f\u00fcr die Zulassung von Beitritten.",
+                    "name": "Dauer"
+                },
+                "ieee": {
+                    "description": "IEEE-Adresse des Knotens, der neue Beitritte zul\u00e4sst.",
+                    "name": "IEEE"
+                },
+                "install_code": {
+                    "description": "Installationscode des beitretenden Ger\u00e4ts (muss mit dem Feld 'Quell-IEEE' kombiniert werden).",
+                    "name": "Installationscode"
+                },
+                "qr_code": {
+                    "description": "Enth\u00e4lt sowohl die IEEE-Adresse als auch den Installationscode des beitretenden Ger\u00e4ts (von Hersteller zu Hersteller unterschiedlich).",
+                    "name": "QR-Code"
+                },
+                "source_ieee": {
+                    "description": "IEEE-Adresse des beitretenden Ger\u00e4ts (muss mit dem Feld 'Installationscode' kombiniert werden).",
+                    "name": "Quell-IEEE"
+                }
+            },
+            "name": "Erlauben"
+        },
+        "reconfigure_device": {
+            "description": "Konfiguriert ein ZHA-Ger\u00e4t neu (Ger\u00e4t heilen). Verwende dies, wenn du Probleme mit dem Ger\u00e4t hast. Wenn das betreffende Ger\u00e4t ein batteriebetriebenes Ger\u00e4t ist, stelle sicher, dass es wach ist und Befehle annimmt, wenn du diese Aktion nutzt.",
+            "fields": {
+                "ieee": {
+                    "description": "IEEE-Adresse des neu zu konfigurierenden Ger\u00e4ts.",
+                    "name": "IEEE"
+                }
+            },
+            "name": "Ger\u00e4t neu konfigurieren"
+        },
+        "remove": {
+            "description": "Entfernt einen Knoten aus dem Zigbee-Netzwerk.",
+            "fields": {
+                "ieee": {
+                    "description": "IEEE-Adresse des zu entfernenden Knotens.",
+                    "name": "IEEE"
+                }
+            },
+            "name": "Entfernen"
+        },
+        "set_lock_user_code": {
+            "description": "Legt einen Benutzercode f\u00fcr ein Schloss fest.",
+            "fields": {
+                "code_slot": {
+                    "description": "Code-Slot zum Festlegen des Codes.",
+                    "name": "Code-Slot"
+                },
+                "user_code": {
+                    "description": "Code zum Festlegen.",
+                    "name": "Code"
+                }
+            },
+            "name": "Schloss-Benutzercode einstellen"
+        },
+        "set_zigbee_cluster_attribute": {
+            "description": "Legt einen Attributwert f\u00fcr den angegebenen Cluster f\u00fcr die angegebene Entit\u00e4t fest.",
+            "fields": {
+                "attribute": {
+                    "description": "ID des zu setzenden Attributs.",
+                    "name": "Attribute"
+                },
+                "cluster_id": {
+                    "description": "ZCL-Cluster, f\u00fcr den Attribute abgerufen werden sollen.",
+                    "name": "Cluster-ID"
+                },
+                "cluster_type": {
+                    "description": "Typ des Clusters.",
+                    "name": "Clustertyp"
+                },
+                "endpoint_id": {
+                    "description": "Endpunkt-ID f\u00fcr den Cluster.",
+                    "name": "Endpunkt-ID"
+                },
+                "ieee": {
+                    "description": "IEEE-Adresse f\u00fcr das Ger\u00e4t.",
+                    "name": "IEEE"
+                },
+                "manufacturer": {
+                    "description": "Hersteller-Code. Verwende den Wert \u201e-1\u201c, um zu erzwingen, dass kein Code festgelegt wird.",
+                    "name": "Hersteller"
+                },
+                "value": {
+                    "description": "Wert, der in das Attribut geschrieben werden soll.",
+                    "name": "Wert"
+                }
+            },
+            "name": "Zigbee-Cluster-Attribut einstellen"
+        },
+        "warning_device_squawk": {
+            "description": "Diese Aktion nutzt die Warnger\u00e4t-Funktionen, um einen schnellen h\u00f6rbaren/sichtbaren Puls auszusenden, der als \u201eHeulton\u201c bezeichnet wird. Die Aktion hat keine Auswirkung, wenn das Warnger\u00e4t gerade aktiv ist (Warnung l\u00e4uft).",
+            "fields": {
+                "ieee": {
+                    "description": "IEEE-Adresse f\u00fcr das Ger\u00e4t.",
+                    "name": "IEEE"
+                },
+                "level": {
+                    "description": "Das Feld Heulton-Lautst\u00e4rke wird als 2-Bit-Enumeration verwendet und gibt die Intensit\u00e4t des Heultons an, wie in Tabelle 8\u201326 (Squawk Level Field Values) der ZCL-Spezifikation dargestellt.",
+                    "name": "Lautst\u00e4rke"
+                },
+                "mode": {
+                    "description": "Das Modus-Feld f\u00fcr den Heulton wird als 4-Bit-Enumeration verwendet und kann einen der in Tabelle 8\u201324 der ZCL-Spezifikation \u2013 Feld \u201eSquawk Mode\u201c aufgef\u00fchrten Werte haben. Die genaue Funktionsweise jedes Modus (wie das Warnger\u00e4t \u201eheult\u201c) ist implementierungsspezifisch.",
+                    "name": "Modus"
+                },
+                "strobe": {
+                    "description": "Das Blitzlicht-Feld wird als boolescher Wert verwendet und bestimmt, ob zus\u00e4tzlich zum Heulton auch die visuelle Anzeige erforderlich ist, wie in Tabelle 8\u201325 (Strobe Bit) der ZCL-Spezifikation gezeigt.",
+                    "name": "Blitzlicht"
+                }
+            },
+            "name": "Heulton auf Warnger\u00e4t ausgeben"
+        },
+        "warning_device_warn": {
+            "description": "Diese Aktion startet den Betrieb des Warnger\u00e4ts. Das Warnger\u00e4t warnt die Umgebung durch akustische (Sirene) und visuelle (Blitzlicht) Signale.",
+            "fields": {
+                "duration": {
+                    "description": "Angeforderte Dauer der Warnung in Sekunden (16 Bit). Wenn sowohl der Blitzlicht- als auch der Warnmodus \u201e0\u201c sind, wird dieses Feld ignoriert.",
+                    "name": "Dauer"
+                },
+                "duty_cycle": {
+                    "description": "Gibt die L\u00e4nge des Blitzzyklus an. Damit kannst du die Blitzdauer f\u00fcr verschiedene Alarmarten (z. B. Feuer, Polizei, Einbruch) variieren. Der g\u00fcltige Bereich ist 0\u2013100 in 10er-Schritten. Alle anderen Werte m\u00fcssen auf den n\u00e4chsten g\u00fcltigen Wert gerundet werden. Das Blitzlicht berechnet das Tastverh\u00e4ltnis \u00fcber eine Dauer von einer Sekunde. Der EIN-Zustand muss dem AUS-Zustand vorausgehen. Wenn z. B. im Feld \u201eTastverh\u00e4ltnis\u201c der Wert \u201e40\u201c angegeben ist, schaltet sich das Blitzlicht f\u00fcr 4/10 Sekunden lang EIN und dann 6/10 Sekunden lang AUS.",
+                    "name": "Tastverh\u00e4ltnis"
+                },
+                "ieee": {
+                    "description": "IEEE-Adresse f\u00fcr das Ger\u00e4t.",
+                    "name": "IEEE"
+                },
+                "intensity": {
+                    "description": "Gibt die Intensit\u00e4t des Blitzlicht an, wie in Tabelle 8\u201323 der ZCL-Spezifikation angegeben. Dieses Attribut dient dazu, die Ausgabe des Blitzlicht (d. h. die Helligkeit) zu variieren und nicht seine Frequenz, die in Abschnitt 8.4.2.3.1.6 der ZCL-Spezifikation n\u00e4her erl\u00e4utert wird.",
+                    "name": "Intensit\u00e4t"
+                },
+                "level": {
+                    "description": "Das Lautst\u00e4rke-Feld der Sirene wird als 2-Bit-Enumeration verwendet und gibt die Intensit\u00e4t des Heultons an, wie in Tabelle 8\u201322 der ZCL-Spezifikation dargestellt.",
+                    "name": "Lautst\u00e4rke"
+                },
+                "mode": {
+                    "description": "Das Feld Warnmodus wird als 4-Bit-Enumeration verwendet und kann einen der unten in Tabelle 8\u201320 der ZCL-Spezifikation definierten Werte 0\u20136 annehmen. Das genaue Verhalten des Warnger\u00e4ts in jedem Modus richtet sich nach den einschl\u00e4gigen Sicherheitsstandards.",
+                    "name": "Modus"
+                },
+                "strobe": {
+                    "description": "Das Blitzlicht-Feld wird als 2-Bit-Enumeration verwendet und bestimmt, ob die visuelle Anzeige zus\u00e4tzlich zur akustischen Sirene erforderlich ist, wie in Tabelle 8\u201321 der ZCL-Spezifikation angegeben. \u201e0\u201c bedeutet kein Blitzlicht, \u201e1\u201c bedeutet Blitzlicht. Wenn das Blitzlicht-Feld \u201e1\u201c und der Warnmodus \u201e0\u201c (\u201eStopp\u201c) ist, ist nur das Blitzlicht aktiviert.",
+                    "name": "Blitzlicht"
+                }
+            },
+            "name": "Alarm des Warnger\u00e4ts starten"
+        }
+    }
+}

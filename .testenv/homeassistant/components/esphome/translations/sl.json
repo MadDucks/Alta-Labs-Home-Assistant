@@ -1,0 +1,183 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Naprava je \u017ee konfigurirana",
+            "already_configured_detailed": "Naprava `{name}` z naslovom MAC `{mac}` je \u017ee konfigurirana kot `{title}`.",
+            "already_configured_updates": "Naprava `{name}` z naslovom MAC `{mac}` je \u017ee konfigurirana kot `{title}`; obstoje\u010da konfiguracija bo posodobljena s preverjenimi podatki.",
+            "mdns_missing_mac": "V lastnostih MDNS manjka naslov MAC.",
+            "mqtt_missing_api": "V lastnostih MQTT manjkajo vrata API-ja.",
+            "mqtt_missing_ip": "V lastnostih MQTT manjka naslov IP.",
+            "mqtt_missing_mac": "V lastnostih MQTT manjka naslov MAC.",
+            "mqtt_missing_payload": "Manjka tovor MQQT.",
+            "name_conflict_migrated": "Konfiguracija za `{name}` je bila prenesena na novo napravo z naslovom MAC `{mac}` iz `{existing_mac}`.",
+            "reauth_unique_id_changed": "**Ponovna avtentikacija `{name}` je bila prekinjena**, ker naslov `{host}` ka\u017ee na drugo napravo: `{unexpected_device_name}` (MAC: `{unexpected_mac}`) namesto na pri\u010dakovano (MAC: `{expected_mac}`).",
+            "reconfigure_name_conflict": "**Ponovna konfiguracija `{name}` je bila prekinjena**, ker naslov `{host}` ka\u017ee na napravo z imenom `{name}` (MAC: `{expected_mac}`), ki jo \u017ee uporablja drug konfiguracijski vnos: `{existing_title}`.",
+            "reconfigure_unique_id_changed": "**Ponovna konfiguracija `{name}` je bila prekinjena**, ker naslov `{host}` ka\u017ee na drugo napravo: `{unexpected_device_name}` (MAC: `{unexpected_mac}`) namesto na pri\u010dakovano (MAC: `{expected_mac}`).",
+            "service_received": "Akcija prejeta"
+        },
+        "error": {
+            "connection_error": "Ni mogo\u010de vzpostaviti povezave z napravo ESPHome. Prepri\u010dajte se, da konfiguracija YAML naprave vklju\u010duje razdelek `api`.",
+            "invalid_auth": "Neveljavna avtentikacija",
+            "invalid_psk": "\u0160ifrirni klju\u010d ni veljaven. Prepri\u010dajte se, da se ujema z vrednostjo v konfiguraciji YAML naprave pod `api -> encryption -> key`.",
+            "requires_encryption_key": "Naprava ESPHome zahteva \u0161ifrirni klju\u010d. Vnesite klju\u010d, ki je definiran v konfiguraciji YAML naprave, pod `api -> encryption -> key`.",
+            "resolve_error": "Naslova naprave ESPHome ni mogo\u010de razre\u0161iti. \u010ce se te\u017eava ponavlja, razmislite o nastavitvi stati\u010dnega naslova IP."
+        },
+        "flow_title": "{name}",
+        "step": {
+            "authenticate": {
+                "data": {
+                    "password": "Geslo"
+                },
+                "data_description": {
+                    "password": "Gesla so zastarela in bodo odstranjena v prihodnji razli\u010dici. Posodobite konfiguracijo YAML va\u0161e naprave ESPHome, da bo namesto tega uporabljala \u0161ifrirni klju\u010d."
+                },
+                "description": "Vnesite geslo, ki ste ga nastavili v konfiguraciji YAML naprave ESPHome za `{name}`."
+            },
+            "discovery_confirm": {
+                "description": "Ali \u017eelite dodati napravo `{name}` v Home Assistant?",
+                "title": "Odkrite naprave ESPHome"
+            },
+            "encryption_key": {
+                "data": {
+                    "noise_psk": "\u0160ifrirni klju\u010d"
+                },
+                "data_description": {
+                    "noise_psk": "\u0160ifrirni klju\u010d se uporablja za \u0161ifriranje povezave med Home Assistantom in napravo ESPHome. Najdete ga v razdelku api: v konfiguraciji YAML va\u0161e naprave ESPHome."
+                },
+                "description": "Vnesite \u0161ifrirni klju\u010d za `{name}`. Najdete ga na nadzorni plo\u0161\u010di ESPHome ali v konfiguraciji YAML va\u0161e naprave ESPHome."
+            },
+            "name_conflict": {
+                "description": "**Ime `{name}` \u017ee uporablja druga naprava: {existing_title} (naslov MAC: `{existing_mac}`)**\n\nZa nadaljevanje izberite eno od naslednjih mo\u017enosti:\n\n**Prenesi konfiguracijo na novo napravo:** \u010ce gre za zamenjavo, obstoje\u010de nastavitve prenesite na novo napravo (`{mac}`).\n\n**Prepi\u0161i obstoje\u010do konfiguracijo:** \u010ce gre za zamenjavo, izbri\u0161i staro konfiguracijo za `{existing_mac}` in namesto tega uporabi novo napravo.",
+                "menu_options": {
+                    "name_conflict_migrate": "Prenesi konfiguracijo na novo napravo",
+                    "name_conflict_overwrite": "Prepi\u0161i obstoje\u010do konfiguracijo"
+                },
+                "title": "Konflikt imen"
+            },
+            "reauth_confirm": {
+                "data": {
+                    "noise_psk": "\u0160ifrirni klju\u010d"
+                },
+                "data_description": {
+                    "noise_psk": "\u0160ifrirni klju\u010d se uporablja za \u0161ifriranje povezave med Home Assistantom in napravo ESPHome. Najdete ga v razdelku api: v konfiguraciji YAML va\u0161e naprave ESPHome."
+                },
+                "description": "Naprava ESPHome `{name}` je omogo\u010dila \u0161ifriranje prenosa ali spremenila \u0161ifrirni klju\u010d. Vnesite posodobljen klju\u010d. Najdete ga na nadzorni plo\u0161\u010di ESPHome ali v konfiguraciji YAML va\u0161e naprave ESPHome."
+            },
+            "reauth_encryption_removed_confirm": {
+                "description": "Naprava ESPHome `{name}` je onemogo\u010dila \u0161ifriranje prenosa. Prosimo, potrdite, da \u017eelite odstraniti \u0161ifrirni klju\u010d in dovoliti ne\u0161ifrirane povezave."
+            },
+            "user": {
+                "data": {
+                    "host": "Gostitelj",
+                    "port": "Vrata"
+                },
+                "data_description": {
+                    "host": "IP-naslov ali ime gostitelja naprave ESPHome",
+                    "port": "Vrata, na katerih se izvaja izvorni API"
+                },
+                "description": "Vnesite nastavitve povezave va\u0161e naprave ESPHome."
+            }
+        }
+    },
+    "entity": {
+        "assist_satellite": {
+            "assist_satellite": {
+                "name": "Asisten\u010dni satelit"
+            }
+        },
+        "climate": {
+            "climate": {
+                "state_attributes": {
+                    "fan_mode": {
+                        "state": {
+                            "quiet": "Tiho"
+                        }
+                    }
+                }
+            }
+        },
+        "select": {
+            "pipeline": {
+                "state": {
+                    "preferred": "Prednostno"
+                }
+            },
+            "vad_sensitivity": {
+                "name": "Zaznavanje govora je kon\u010dano",
+                "state": {
+                    "aggressive": "Agresivno",
+                    "default": "Privzeto",
+                    "relaxed": "Spro\u0161\u010deno"
+                }
+            },
+            "wake_word": {
+                "state": {
+                    "okay_nabu": "Okay Nabu"
+                }
+            }
+        }
+    },
+    "exceptions": {
+        "action_call_failed": {
+            "message": "Izvedba klica akcije {call_name} na napravi {device_name} ni uspela: {error}"
+        },
+        "error_communicating_with_device": {
+            "message": "Napaka pri komunikaciji z napravo {device_name}: {error}"
+        },
+        "error_compiling": {
+            "message": "Napaka pri prevajanju {configuration}; Za ve\u010d informacij poskusite znova na nadzorni plo\u0161\u010di ESPHome."
+        },
+        "error_uploading": {
+            "message": "Napaka med OTA posodobitvijo za {configuration}; Za ve\u010d informacij poskusite znova na nadzorni plo\u0161\u010di ESPHome."
+        }
+    },
+    "issues": {
+        "api_password_deprecated": {
+            "description": "Geslo API za ESPHome je zastarelo in namesto tega je priporo\u010dljiva uporaba \u0161ifrirnega klju\u010da API.\n\nOdstranite geslo za API in dodajte \u0161ifrirni klju\u010d va\u0161i napravi ESPHome, da odpravite to te\u017eavo."
+        },
+        "ble_firmware_outdated": {
+            "title": "Posodobite {name} z ESPHome {version} ali novej\u0161o"
+        },
+        "device_conflict": {
+            "fix_flow": {
+                "step": {
+                    "init": {
+                        "description": "**Naprava `{name}` (`{model}`) na `{ip}` je sporo\u010dila spremembo naslova MAC iz `{stored_mac}` v `{mac}`.**\n\n\u010ce imate ve\u010d naprav z istim imenom, preimenujte ali odstranite tisto z naslovom MAC `{mac}`, da se izognete konfliktom.\n\n\u010ce gre za zamenjavo strojne opreme, potrdite, da \u017eelite konfiguracijo Home Assistanta prenesti na novo napravo z naslovom MAC `{mac}`.",
+                        "menu_options": {
+                            "manual": "Odstrani ali preimenuj napravo",
+                            "migrate": "Prenesi konfiguracijo na novo napravo"
+                        },
+                        "title": "Konflikt naprav za {name}"
+                    },
+                    "manual": {
+                        "description": "\u010ce \u017eelite odpraviti konflikt, odstranite napravo z naslovom MAC `{mac}` iz omre\u017eja in znova za\u017eenite tisto z naslovom MAC `{stored_mac}` ali pa ponovno nalo\u017eite napravo z naslovom MAC `{mac}` z drugim imenom kot `{name}`. Ko kon\u010date, znova po\u0161ljite.",
+                        "title": "Odstrani ali preimenuj napravo {name}"
+                    },
+                    "migrate": {
+                        "description": "Ali ste prepri\u010dani, da \u017eelite preseliti konfiguracijo Home Assistantaa za `{name}` (`{model}`) na `{ip}` iz `{stored_mac}` v `{mac}`?",
+                        "title": "Potrdite zamenjavo naprave za {name}"
+                    }
+                }
+            },
+            "title": "Konflikt naprav za {name}"
+        },
+        "service_calls_not_allowed": {
+            "description": "Naprava ESPHome je posku\u0161ala izvesti akcijo Home Assistanta, vendar ta funkcija ni omogo\u010dena.\n\n\u010ce zaupate tej napravi in ji \u017eelite dovoliti izvajanje akcij Home Assistanta, lahko to funkcijo omogo\u010dite v toku mo\u017enosti.",
+            "title": "{name} nima dovoljenja za izvajanje akcij Home Assistanta"
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "allow_service_calls": "Dovolite napravi, da izvaja akcije Home Assistanta.",
+                    "subscribe_logs": "Naro\u010dite se na dnevnike iz naprave."
+                },
+                "data_description": {
+                    "allow_service_calls": "Ko je omogo\u010deno, lahko naprave ESPHome izvajajo dejanja programa Home Assistant ali po\u0161iljajo dogodke. To omogo\u010dite le, \u010de napravi zaupate.",
+                    "subscribe_logs": "Ko je omogo\u010deno, bo naprava po\u0161iljala dnevnike v Home Assistant. Ogledate si jih lahko na plo\u0161\u010di z dnevniki."
+                }
+            }
+        }
+    }
+}

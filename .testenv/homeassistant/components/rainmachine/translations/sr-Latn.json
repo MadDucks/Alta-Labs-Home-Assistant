@@ -1,0 +1,263 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Ure\u0111aj je ve\u0107 pode\u0161en"
+        },
+        "error": {
+            "invalid_auth": "Neva\u017ee\u0107i podaci za prijavu"
+        },
+        "flow_title": "{ip}",
+        "step": {
+            "user": {
+                "data": {
+                    "ip_address": "Naziv hosta ili IP adresa",
+                    "password": "Lozinka",
+                    "port": "Port"
+                },
+                "title": "Unos va\u0161ih podataka"
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "flow_sensor": {
+                "name": "Senzor protoka"
+            },
+            "freeze": {
+                "name": "Ograni\u010denja zbog mraza"
+            },
+            "hourly": {
+                "name": "Ograni\u010denja po satu"
+            },
+            "month": {
+                "name": "Ograni\u010denja po mesecu"
+            },
+            "raindelay": {
+                "name": "Ograni\u010denja odlaganja zbog ki\u0161e"
+            },
+            "rainsensor": {
+                "name": "Ograni\u010denja senzora za ki\u0161u"
+            },
+            "weekday": {
+                "name": "Ograni\u010denja po danima u nedelji"
+            }
+        },
+        "select": {
+            "freeze_protection_temperature": {
+                "name": "Temperatura za\u0161tite od mraza"
+            }
+        },
+        "sensor": {
+            "flow_sensor_clicks_cubic_meter": {
+                "name": "Impulsi senzora protoka po kubnom metru"
+            },
+            "flow_sensor_consumed_liters": {
+                "name": "Potro\u0161eni litri senzora protoka"
+            },
+            "flow_sensor_leak_clicks": {
+                "name": "Impulsi curenja senzora protoka"
+            },
+            "flow_sensor_leak_volume": {
+                "name": "Zapremina curenja senzora protoka"
+            },
+            "flow_sensor_start_index": {
+                "name": "Po\u010detni indeks senzora protoka"
+            },
+            "flow_sensor_watering_clicks": {
+                "name": "Impulsi senzora protoka"
+            },
+            "last_leak_detected": {
+                "name": "Poslednje detektovano curenje"
+            },
+            "rain_sensor_rain_start": {
+                "name": "Senzor za ki\u0161u \u2013 po\u010detak padavina"
+            }
+        },
+        "switch": {
+            "freeze_protect_enabled": {
+                "name": "Za\u0161tita od smrzavanja"
+            },
+            "hot_days_extra_watering": {
+                "name": "Dodatno zalivanje tokom vrelih dana"
+            }
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "allow_inactive_zones_to_run": "Dozvoli ru\u010dno pokretanje onemogu\u0107enih zona",
+                    "use_app_run_times": "Koristi vremena rada zona iz RainMachine aplikacije",
+                    "zone_run_time": "Podrazumevano vreme rada zone (u sekundama)"
+                },
+                "title": "Pode\u0161avanje RainMachine-a"
+            }
+        }
+    },
+    "services": {
+        "pause_watering": {
+            "description": "Pauzira sva zalivanja na odre\u0111eni broj sekundi.",
+            "fields": {
+                "device_id": {
+                    "description": "Kontroler \u010dije aktivnosti zalivanja treba pauzirati.",
+                    "name": "Kontroler"
+                },
+                "seconds": {
+                    "description": "Vreme pauziranja zalivanja (u sekundama).",
+                    "name": "Trajanje"
+                }
+            },
+            "name": "Pauziraj svako zalivanje"
+        },
+        "push_flow_meter_data": {
+            "description": "\u0160alje podatke sa mera\u010da protoka iz Home Assistant-a na RainMachine ure\u0111aj.",
+            "fields": {
+                "device_id": {
+                    "description": "Kontroler kojem se \u0161alju podaci o protoku.",
+                    "name": "Kontroler"
+                },
+                "unit_of_measurement": {
+                    "description": "Jedinice mera\u010da protoka za slanje.",
+                    "name": "Jedinica mere"
+                },
+                "value": {
+                    "description": "Vrednost mera\u010da protoka za slanje.",
+                    "name": "Vrednost"
+                }
+            },
+            "name": "Slanje podataka sa mera\u010da protoka"
+        },
+        "push_weather_data": {
+            "description": "\u0160alje podatke o vremenu iz Home Assistant-a na RainMachine ure\u0111aj. \nUsluga Local Weather Push mora biti omogu\u0107ena u Pode\u0161avanja > Vreme > Developer kartica da bi RainMachine uzeo u obzir poslate vrednosti. Jedinice moraju biti u metri\u010dkom sistemu; integracija ne vr\u0161i konverzije. \nDetalje o RainMachine API-ju pogledajte ovde: {api_url}",
+            "fields": {
+                "condition": {
+                    "description": "Trenutni kod vremenskih uslova (WNUM)",
+                    "name": "Kod vremenskih uslova"
+                },
+                "device_id": {
+                    "description": "Kontroler za slanje vremenskih podataka.",
+                    "name": "Kontroler"
+                },
+                "dewpoint": {
+                    "description": "Trenutna ta\u010dka rose (\u00b0C).",
+                    "name": "Ta\u010dka rose"
+                },
+                "et": {
+                    "description": "Evapotranspiracija (mm).",
+                    "name": "Evapotranspiracija"
+                },
+                "maxrh": {
+                    "description": "Maksimalna relativna vla\u017enost u teku\u0107em periodu (%RH).",
+                    "name": "Maksimalna relativna vla\u017enost"
+                },
+                "maxtemp": {
+                    "description": "Maksimalna temperatura u teku\u0107em periodu (\u00b0C).",
+                    "name": "Maksimalna temperatura"
+                },
+                "minrh": {
+                    "description": "Minimalna relativna vla\u017enost u teku\u0107em periodu (%RH).",
+                    "name": "Minimalna relativna vla\u017enost"
+                },
+                "mintemp": {
+                    "description": "Minimalna temperatura u teku\u0107em periodu (\u00b0C).",
+                    "name": "Minimalna temperatura"
+                },
+                "pressure": {
+                    "description": "Trenutni barometarski pritisak (kPa).",
+                    "name": "Barometarski pritisak"
+                },
+                "qpf": {
+                    "description": "Kvantitativna prognoza padavina (mm), ili QPF. Napomena: QPF vrednosti ne treba slati kao kumulativne, ve\u0107 kao izmerene/prognozirane vrednosti za svaki sat ili dan. RainMachine Mixer \u0107e sabrati sve QPF vrednosti u teku\u0107em danu da bi dobio dnevni zbir padavina.",
+                    "name": "Kvantitativna prognoza padavina"
+                },
+                "rain": {
+                    "description": "Izmerene padavine (mm). Napomena: RAIN vrednosti ne treba slati kao kumulativne, ve\u0107 kao izmerene/prognozirane vrednosti za svaki sat ili dan. RainMachine Mixer \u0107e sabrati sve RAIN vrednosti u teku\u0107em danu da bi dobio dnevni zbir padavina.",
+                    "name": "Izmerene padavine"
+                },
+                "solarrad": {
+                    "description": "Trenutno sun\u010devo zra\u010denje (MJ/m\u00b2/h).",
+                    "name": "Sun\u010devo zra\u010denje"
+                },
+                "temperature": {
+                    "description": "Trenutna temperatura (\u00b0C).",
+                    "name": "Temperatura"
+                },
+                "timestamp": {
+                    "description": "UNIX vremenska oznaka za podatke o vremenu. Ako se izostavi, koristi se lokalno vreme RainMachine ure\u0111aja u trenutku poziva.",
+                    "name": "Vremenska oznaka"
+                },
+                "wind": {
+                    "description": "Trenutna brzina vetra (m/s).",
+                    "name": "Brzina vetra"
+                }
+            },
+            "name": "Prika\u017ei podatke o vremenu"
+        },
+        "restrict_watering": {
+            "description": "Onemogu\u0107ava pokretanje svih zalivanja u odre\u0111enom vremenskom periodu.",
+            "fields": {
+                "device_id": {
+                    "description": "Kontroler \u010dije aktivnosti zalivanja treba ograni\u010diti.",
+                    "name": "Kontroler"
+                },
+                "duration": {
+                    "description": "Vremenski period u kojem je zabranjeno pokretanje zalivanja.",
+                    "name": "Trajanje"
+                }
+            },
+            "name": "Zabrani svako zalivanje."
+        },
+        "start_program": {
+            "description": "Pokre\u0107e program.",
+            "name": "Pokreni program"
+        },
+        "start_zone": {
+            "description": "Pokre\u0107e zonu.",
+            "fields": {
+                "zone_run_time": {
+                    "description": "Trajanje (u sekundama) za pokretanje zone.",
+                    "name": "Vreme rada"
+                }
+            },
+            "name": "Pokreni zonu"
+        },
+        "stop_all": {
+            "description": "Zaustavlja sva zalivanja.",
+            "fields": {
+                "device_id": {
+                    "description": "Kontroler \u010dije aktivnosti zalivanja treba prekinuti.",
+                    "name": "Kontroler"
+                }
+            },
+            "name": "Zaustavi sva zalivanja"
+        },
+        "stop_program": {
+            "description": "Zaustavlja program.",
+            "name": "Zaustavi program"
+        },
+        "stop_zone": {
+            "description": "Zaustavlja zonu.",
+            "name": "Zaustavi zonu"
+        },
+        "unpause_watering": {
+            "description": "Nastavlja sve pauzirane aktivnosti zalivanja.",
+            "fields": {
+                "device_id": {
+                    "description": "Kontroler \u010dije aktivnosti zalivanja treba nastaviti.",
+                    "name": "Kontroler"
+                }
+            },
+            "name": "Nastavi sva zalivanja"
+        },
+        "unrestrict_watering": {
+            "description": "Uklanja sva ograni\u010denja navodnjavanja.",
+            "fields": {
+                "device_id": {
+                    "description": "Kontroler \u010dije aktivnosti zalivanja treba osloboditi od ograni\u010denja.",
+                    "name": "Kontroler"
+                }
+            },
+            "name": "Poni\u0161ti sva ograni\u010denja zalivanja"
+        }
+    }
+}

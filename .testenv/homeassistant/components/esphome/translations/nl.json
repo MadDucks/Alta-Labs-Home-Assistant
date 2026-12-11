@@ -1,0 +1,191 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Apparaat is al geconfigureerd",
+            "already_configured_detailed": "Een apparaat {name}`, met MAC-adres `{mac}` is al geconfigureerd als `{title}`.",
+            "already_configured_updates": "Een apparaat {name}`, met MAC-adres `{mac}` is al geconfigureerd als `{title}`; de bestaande configuratie wordt bijgewerkt met de gevalideerde gegevens.",
+            "mqtt_missing_api": "API poort mist in MQTT eigenschappen.",
+            "mqtt_missing_ip": "IP adres mist in MQTT eigenschappen.",
+            "mqtt_missing_mac": "MAC adres mist in MQTT eigenschappen.",
+            "name_conflict_migrated": "De configuratie voor `{name}` is overgezet naar een nieuw apparaat met MAC-adres `{mac}` van `{existing_mac}`.",
+            "reauth_unique_id_changed": "**Vernieuwen van authenticatie van `{name}` is afgebroken** omdat het adres `{host}` naar een ander apparaat verwijst: `{unexpected_device_name}` (MAC: `{unexpected_mac}`) in plaats van het verwachte adres (MAC: `{expected_mac}`).",
+            "reconfigure_already_configured": "Een apparaat `{name}` met MAC-adres `{mac}` is al geconfigureerd als `{title}`. De herconfiguratie is afgebroken omdat de nieuwe configuratie naar een ander apparaat lijkt te verwijzen.",
+            "reconfigure_name_conflict": "**Herconfiguratie van `{name}` is afgebroken** omdat het adres `{host}` verwijst naar een apparaat met de naam `{name}` (MAC: `{expected_mac}`), dat al in gebruik is door een ander configuratie-item: `{existing_title}`.",
+            "reconfigure_unique_id_changed": "**Herconfiguratie van `{name}` is afgebroken** omdat het adres `{host}` naar een ander apparaat verwijst: `{unexpected_device_name}` (MAC: `{unexpected_mac}`) in plaats van het verwachte adres (MAC: `{expected_mac}`).",
+            "service_received": "Actie ontvangen"
+        },
+        "error": {
+            "connection_error": "Kan geen verbinding maken met het ESPHome-apparaat. Controleer of de YAML-configuratie van het apparaat een sectie `api` bevat.",
+            "invalid_auth": "Ongeldige authenticatie",
+            "invalid_psk": "De transportcoderingssleutel is ongeldig. Zorg ervoor dat het overeenkomt met wat je in je configuratie hebt",
+            "requires_encryption_key": "Het ESPHome-apparaat vereist een encryptiesleutel. Voer de sleutel in die is gedefinieerd in de YAML-configuratie van het apparaat onder `api -> encryption -> key`.",
+            "resolve_error": "Kan het adres van de ESP niet vinden. Als deze fout zich blijft voordoen, stel dan een statisch IP-adres in."
+        },
+        "flow_title": "{name}",
+        "step": {
+            "authenticate": {
+                "data": {
+                    "password": "Wachtwoord"
+                },
+                "data_description": {
+                    "password": "Wachtwoorden zijn verouderd en zullen in een toekomstige versie worden verwijderd. Werk de YAML-configuratie van het ESPHome-apparaat bij om in plaats daarvan een versleutelingssleutel te gebruiken."
+                },
+                "description": "Voer het wachtwoord in dat je hebt ingesteld in de YAML-configuratie van je ESPHome-apparaat voor `{name}`."
+            },
+            "discovery_confirm": {
+                "description": "Wil je het apparaat `{name}` toevoegen aan Home Assistant?",
+                "title": "ESPHome-apparaat ontdekt"
+            },
+            "encryption_key": {
+                "data": {
+                    "noise_psk": "Coderingssleutel"
+                },
+                "data_description": {
+                    "noise_psk": "De encryptiesleutel wordt gebruikt om de verbinding tussen Home Assistant en het ESPHome-apparaat te versleutelen. Je vindt deze in het gedeelte 'api:' van de YAML-configuratie van je ESPHome-apparaat."
+                },
+                "description": "Voer de encryptiesleutel voor `{name}` in. Je vindt deze in het ESPHome-dashboard of in de YAML-configuratiebestand van je ESPHome-apparaat."
+            },
+            "name_conflict": {
+                "description": "**De naam {name}` wordt al door een ander apparaat gebruikt: {existing_title} (MAC-adres: `{existing_mac}`)** \n \n Om verder te gaan, kies een van de volgende opties: \n \n **Configuratie migreren naar nieuw apparaat:** Als dit een vervanging is, migreer dan de bestaande instellingen naar het nieuwe apparaat (`{mac}`). \n **Overschrijf de bestaande configuratie:** Als dit geen vervanging is, verwijder dan de oude configuratie voor `{existing_mac}` en gebruik in plaats daarvan het nieuwe apparaat.",
+                "menu_options": {
+                    "name_conflict_migrate": "Migreer de configuratie naar het nieuwe apparaat.",
+                    "name_conflict_overwrite": "De bestaande configuratie overschrijven"
+                },
+                "title": "Naamconflict"
+            },
+            "reauth_confirm": {
+                "data": {
+                    "noise_psk": "Coderingssleutel"
+                },
+                "data_description": {
+                    "noise_psk": "De encryptiesleutel wordt gebruikt om de verbinding tussen Home Assistant en het ESPHome-apparaat te versleutelen. Je vindt deze in het gedeelte 'api:' van de YAML-configuratie van je ESPHome-apparaat."
+                },
+                "description": "Het ESPHome-apparaat `{name}` heeft transportversleuteling ingeschakeld of de encryptiesleutel gewijzigd. Voer de bijgewerkte sleutel in. Je vindt deze in het ESPHome-dashboard of in de YAML-configuratiebestand van je ESPHome-apparaat."
+            },
+            "user": {
+                "data": {
+                    "host": "Host",
+                    "port": "Poort"
+                },
+                "data_description": {
+                    "host": "IP-adres of hostnaam van het ESPHome-apparaat",
+                    "port": "De poort waarop de native API draait"
+                },
+                "description": "Voer de verbindingsinstellingen van je ESPHome apparaat in."
+            }
+        }
+    },
+    "entity": {
+        "climate": {
+            "climate": {
+                "state_attributes": {
+                    "fan_mode": {
+                        "state": {
+                            "quiet": "Stil"
+                        }
+                    }
+                }
+            }
+        },
+        "select": {
+            "pipeline": {
+                "name": "Assistent",
+                "state": {
+                    "preferred": "Voorkeur"
+                }
+            },
+            "pipeline_n": {
+                "name": "Assistent {index}",
+                "state": {
+                    "preferred": "Voorkeur"
+                }
+            },
+            "vad_sensitivity": {
+                "name": "Klaar met spraakdetectie",
+                "state": {
+                    "aggressive": "Agressief",
+                    "default": "Standaard",
+                    "relaxed": "Relaxed"
+                }
+            },
+            "wake_word": {
+                "name": "Wekwoord",
+                "state": {
+                    "no_wake_word": "Geen wekwoord",
+                    "okay_nabu": "Okay Nabu"
+                }
+            },
+            "wake_word_n": {
+                "name": "Wekwoord {index}",
+                "state": {
+                    "no_wake_word": "Geen wekwoord",
+                    "okay_nabu": "Okay Nabu"
+                }
+            }
+        }
+    },
+    "exceptions": {
+        "action_call_failed": {
+            "message": "Het uitvoeren van de actie is mislukt. {call_name} op {device_name}: {error}"
+        },
+        "action_call_timeout": {
+            "message": "Time-out tijdens het wachten op een reactie van de actieaanroep {call_name} op {device_name}"
+        },
+        "error_communicating_with_device": {
+            "message": "Fout bij de communicatie met het apparaat. {device_name}: {error}"
+        },
+        "error_compiling": {
+            "message": "Fout bij het compileren {configuration}. Probeer het opnieuw in het ESPHome-dashboard voor meer informatie."
+        },
+        "error_uploading": {
+            "message": "Fout tijdens OTA-update (Over-The-Air) van {configuration}. Probeer het opnieuw in het ESPHome-dashboard voor meer informatie."
+        },
+        "ota_in_progress": {
+            "message": "Een OTA-update (Over-The-Air) is al bezig voor {configuration}."
+        }
+    },
+    "issues": {
+        "api_password_deprecated": {
+            "description": "Het gebruik van een API wachtwoord voor ESPHome is verouderd en het gebruik van een API encryptiesleutel wordt aangeraden.\n\nVerwijder het API wachtwoord en voeg een encryptiesleutel aan je ESPHome apparaat toe om dit probleem op te lossen."
+        },
+        "ble_firmware_outdated": {
+            "description": "ESPHome {version} introduceert gebeurtenisverwerking met ultralage latentie, waardoor de vertraging bij BLE-gebeurtenissen wordt teruggebracht van 0-16 milliseconden tot ongeveer 12 microseconden. Dit lost stabiliteitsproblemen op bij het koppelen, verbinden of handshaken met apparaten die een lage latentie vereisen, en zorgt ervoor dat de prestaties van de Bluetooth-proxy die van lokale adapters evenaren of overtreffen. We raden ten zeerste aan om {name} bij te werken om van deze verbeteringen te profiteren.",
+            "title": "Werk {name} bij naar ESPHome {version} of later"
+        },
+        "device_conflict": {
+            "fix_flow": {
+                "step": {
+                    "init": {
+                        "menu_options": {
+                            "migrate": "Migreer de configuratie naar het nieuwe apparaat."
+                        },
+                        "title": "Apparaatconflict voor {name}"
+                    },
+                    "manual": {
+                        "description": "Om het conflict op te lossen, verwijdert u het apparaat met het MAC-adres `{mac}` van het netwerk en herstart het apparaat met het MAC-adres`{stored_mac}`, of flash het apparaat met het MAC-adres `{mac}` opnieuw met een andere naam dan `{name}`. Verzend opnieuw zodra u klaar bent.",
+                        "title": "Apparaat verwijderen of hernoemen {name}"
+                    },
+                    "migrate": {
+                        "description": "Weet je zeker dat je de Home Assistant-configuratie wil migreren voor `{name}` (`{model}`) op `{ip}` van `{stored_mac}` naar `{mac}`?",
+                        "title": "Bevestig de vervanging van het apparaat voor {name}"
+                    }
+                }
+            },
+            "title": "Apparaatconflict voor {name}"
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "allow_service_calls": "Toestaan dat het apparaat Home Assistant-acties uitvoert.",
+                    "subscribe_logs": "Abonneren op logs van het apparaat."
+                },
+                "data_description": {
+                    "allow_service_calls": "Wanneer deze functie is ingeschakeld, kunnen ESPHome-apparaten acties uitvoeren in Home Assistant of gebeurtenissen verzenden. Schakel deze functie alleen in als u het apparaat vertrouwt.",
+                    "subscribe_logs": "Wanneer deze functie is ingeschakeld, stuurt het apparaat logbestanden naar Home Assistant, die u vervolgens in het logpaneel kunt bekijken."
+                }
+            }
+        }
+    }
+}

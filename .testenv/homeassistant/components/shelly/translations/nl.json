@@ -1,0 +1,642 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Apparaat is al geconfigureerd",
+            "already_on_wifi": "Het apparaat is al verbonden met wifi en is via het netwerk gedetecteerd.",
+            "another_device": "Herconfiguratie is mislukt, het IP-adres of hostnaam van een ander Shelly-apparaat is gebruikt.",
+            "ble_not_permitted": "Het apparaat is gekoppeld aan een Shelly Cloud-account en kan niet via Bluetooth worden geconfigureerd. Gebruik de Shelly-app om de wifi-inloggegevens in te voeren en voeg het apparaat vervolgens toe zodra het in je netwerk verschijnt.",
+            "custom_port_not_supported": "Gen1-apparaat ondersteunt geen aangepaste poort.",
+            "firmware_not_fully_provisioned": "Apparaat kon niet ingesteld worden. Neem contact op met de Shelly klantenservice",
+            "ipv6_not_supported": "IPv6 wordt niet ondersteund.",
+            "mac_address_mismatch": "Het MAC-adres van het apparaat komt niet overeen met het adres in de configuratie. Herstart het apparaat en probeer het opnieuw.",
+            "no_wifi_networks": "Er zijn tijdens de scan geen wifi-netwerken gevonden.",
+            "reauth_unsuccessful": "Herauthenticatie mislukt. Verwijder de integratie en stel deze opnieuw in.",
+            "unknown": "Onverwachte fout",
+            "unsupported_device": "{model} wordt niet ondersteund door de Shelly-integratie omdat het een niet ondersteund protocol gebruikt.",
+            "wifi_provisioned": "De wifi-inloggegevens voor {ssid} zijn toegewezen aan {name}. Het apparaat maakt verbinding met het wifi-netwerk en zal de installatie automatisch voltooien."
+        },
+        "error": {
+            "cannot_connect": "Kan geen verbinding maken",
+            "custom_port_not_supported": "Gen1-apparaat ondersteunt geen aangepaste poort.",
+            "invalid_auth": "Ongeldige authenticatie",
+            "invalid_host": "Ongeldige hostnaam of IP-adres",
+            "mac_address_mismatch": "Het MAC-adres van het apparaat komt niet overeen met het adres in de configuratie. Herstart het apparaat en probeer het opnieuw.",
+            "unknown": "Onverwachte fout"
+        },
+        "flow_title": "{name}",
+        "progress": {
+            "provisioning": "De wifi-gegevens worden ingesteld en er wordt gewacht tot het apparaat verbinding maakt."
+        },
+        "step": {
+            "bluetooth_confirm": {
+                "data": {
+                    "disable_ap": "Schakel wifi-toegangspunt uit na de configuratie.",
+                    "disable_ble_rpc": "Schakel Bluetooth RPC uit na de configuratie."
+                },
+                "data_description": {
+                    "disable_ap": "Voor een betere beveiliging, schakel het wifi-toegangspunt uit nadat het succesvol verbinding heeft gemaakt met het netwerk.",
+                    "disable_ble_rpc": "Voor betere beveiliging, schakel de Bluetooth RPC-toegang uit nadat de wifi is geconfigureerd. Bluetooth blijft ingeschakeld voor BLE-sensoren en -knoppen."
+                },
+                "description": "Het Shelly-apparaat {name} is via Bluetooth gedetecteerd, maar is niet verbonden met wifi.\n\nWil je de wifi-inloggegevens voor dit apparaat instellen?",
+                "title": "Wifi instellen via Bluetooth"
+            },
+            "confirm_discovery": {
+                "description": "Wil je de {model} op {host} instellen?\n\nApparaten op batterijen die beveiligd zijn met een wachtwoord moeten worden gewekt voordat je verder kunt gaan met instellen.\nApparaten op batterijen die niet met een wachtwoord zijn beveiligd, worden toegevoegd wanneer het apparaat ontwaakt. Je kunt het apparaat nu handmatig wekken met een knop op het apparaat of wachten op de volgende gegevensupdate van het apparaat."
+            },
+            "credentials": {
+                "data": {
+                    "password": "Wachtwoord",
+                    "username": "Gebruikersnaam"
+                },
+                "data_description": {
+                    "password": "Wachtwoord voor het webpaneel van het apparaat.",
+                    "username": "Gebruikersnaam voor het webpaneel van het apparaat."
+                }
+            },
+            "reauth_confirm": {
+                "data": {
+                    "password": "Wachtwoord",
+                    "username": "Gebruikersnaam"
+                },
+                "data_description": {
+                    "password": "Wachtwoord voor het webpaneel van het apparaat.",
+                    "username": "Gebruikersnaam voor het webpaneel van het apparaat."
+                }
+            },
+            "reconfigure": {
+                "data": {
+                    "host": "Host",
+                    "port": "Poort",
+                    "verify_ssl": "SSL-certificaat verifi\u00ebren"
+                },
+                "data_description": {
+                    "host": "De hostnaam of IP-adres van je Shelly apparaat om mee te verbinden.",
+                    "port": "De TCP-poort van het Shelly-apparaat waarmee verbinding moet worden gemaakt (Gen2+).",
+                    "verify_ssl": "Controleer het SSL/TLS-certificaat bij het verbinden via HTTPS (poort 443, Gen2+)."
+                },
+                "description": "Configuratie bijwerken voor {device_name}.\n\nVoor de installatie moeten apparaten die op batterijen werken worden gewekt, je kunt het apparaat nu wekken met een knop op het apparaat."
+            },
+            "user": {
+                "data": {
+                    "device": "Apparaat"
+                },
+                "data_description": {
+                    "device": "Selecteer een gevonden apparaat of voer handmatig een adres in."
+                },
+                "description": "Kies een Shelly-apparaat uit de lijst of voer handmatig een adres in.\n\nVoordat je het apparaat kunt instellen, moet je apparaten die op batterijen werken eerst activeren. Je kunt het apparaat nu activeren met een knop op het apparaat zelf."
+            },
+            "user_manual": {
+                "data": {
+                    "host": "Host",
+                    "port": "Poort",
+                    "verify_ssl": "SSL-certificaat verifi\u00ebren"
+                },
+                "data_description": {
+                    "host": "De hostnaam of IP-adres van je Shelly apparaat om mee te verbinden.",
+                    "port": "De TCP-poort van het Shelly-apparaat waarmee verbinding moet worden gemaakt (Gen2+).",
+                    "verify_ssl": "Controleer het SSL/TLS-certificaat bij het verbinden via HTTPS (poort 443, Gen2+)."
+                },
+                "description": "Voor de installatie moeten apparaten die op batterijen werken worden gewekt. Je kunt het apparaat nu wekken met een knop op het apparaat."
+            },
+            "wifi_scan": {
+                "data": {
+                    "password": "Wachtwoord",
+                    "ssid": "Wifi-netwerk"
+                },
+                "data_description": {
+                    "password": "Wachtwoord voor het wifi-netwerk.",
+                    "ssid": "Selecteer een wifi-netwerk uit de lijst of voer een aangepaste SSID in voor verborgen netwerken."
+                },
+                "description": "Selecteer een wifi-netwerk en voer het wachtwoord in om het apparaat te configureren."
+            },
+            "wifi_scan_failed": {
+                "description": "Kan geen wifi-netwerken scannen via Bluetooth. Het apparaat kan buiten bereik zijn of de Bluetooth-verbinding is mislukt. Wil je het opnieuw proberen?"
+            }
+        }
+    },
+    "device_automation": {
+        "trigger_subtype": {
+            "button": "Knop",
+            "button1": "Eerste knop",
+            "button2": "Tweede knop",
+            "button3": "Derde knop",
+            "button4": "Vierde knop",
+            "button5": "Vijfde knop"
+        },
+        "trigger_type": {
+            "btn_down": "{subtype} knop omlaag",
+            "btn_up": "{subtype} knop omhoog",
+            "double": "{subtype} dubbel geklikt",
+            "double_push": "{subtype} dubbel gedrukt",
+            "long": "{subtype} lang geklikt",
+            "long_push": "{subtype} lang ingedrukt",
+            "long_single": "{subtype} lang geklikt en daarna \u00e9\u00e9n keer geklikt",
+            "single": "{subtype} enkel geklikt",
+            "single_long": "{subtype} een keer geklikt en daarna lang geklikt",
+            "single_push": "{subtype} enkelvoudig gedrukt",
+            "triple": "{subtype} driemaal geklikt",
+            "triple_push": "{subtype} drievoudig gedrukt"
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "cable_unplugged": {
+                "name": "Kabel losgekoppeld"
+            },
+            "calibration": {
+                "name": "Kalibratie"
+            },
+            "cloud": {
+                "name": "Cloud"
+            },
+            "door": {
+                "name": "Deur"
+            },
+            "external_input": {
+                "name": "Externe invoer"
+            },
+            "external_power": {
+                "name": "Externe voeding"
+            },
+            "input": {
+                "name": "Invoer"
+            },
+            "mute": {
+                "name": "Stil"
+            },
+            "overheating": {
+                "name": "Oververhitting"
+            },
+            "overvoltage": {
+                "name": "Overspanning"
+            },
+            "restart_required": {
+                "name": "Herstart vereist"
+            },
+            "safety_switch": {
+                "name": "Veiligheidsschakelaar"
+            },
+            "safety_switch_with_channel_name": {
+                "name": "{channel_name} veiligheidsschakelaar"
+            }
+        },
+        "button": {
+            "calibrate": {
+                "name": "Kalibreren"
+            },
+            "close": {
+                "name": "Sluiten"
+            },
+            "mute_alarm": {
+                "name": "Alarm dempen"
+            },
+            "open": {
+                "name": "Openen"
+            },
+            "self_test": {
+                "name": "Zelftest"
+            },
+            "turn_off_the_screen": {
+                "name": "Schakel het scherm uit."
+            }
+        },
+        "climate": {
+            "thermostat": {
+                "state_attributes": {
+                    "preset_mode": {
+                        "state": {
+                            "frost_protection": "Vorstbeveiliging"
+                        }
+                    }
+                }
+            }
+        },
+        "event": {
+            "input": {
+                "name": "Ingang {input_number}",
+                "state_attributes": {
+                    "event_type": {
+                        "state": {
+                            "btn_down": "Knop omlaag",
+                            "btn_up": "Knop omhoog",
+                            "double": "Dubbele klik",
+                            "double_push": "Dubbele klik",
+                            "long": "Lange klik",
+                            "long_push": "Lange klik",
+                            "long_single": "Lange klik en dan korte klik",
+                            "single": "Enkelvoudige klik",
+                            "single_long": "Korte klik en dan lange klik",
+                            "single_push": "Enkelvoudige klik",
+                            "triple": "Drievoudige klik",
+                            "triple_push": "Drievoudige klik"
+                        }
+                    }
+                }
+            }
+        },
+        "number": {
+            "current_limit": {
+                "name": "Huidige limiet"
+            },
+            "target_humidity": {
+                "name": "Doelluchtvochtigheid"
+            },
+            "target_temperature": {
+                "name": "Doeltemperatuur"
+            },
+            "valve_position": {
+                "name": "Klep positie"
+            }
+        },
+        "select": {
+            "cury_mode": {
+                "state": {
+                    "bedroom": "Slaapkamer",
+                    "hall": "Hal",
+                    "lavatory_room": "Toilet",
+                    "living_room": "Woonkamer",
+                    "workplace": "Kantoor"
+                }
+            }
+        },
+        "sensor": {
+            "analog": {
+                "name": "Analoog"
+            },
+            "analog_value": {
+                "name": "Analoge waarde"
+            },
+            "average_temperature": {
+                "name": "Gemiddelde temperatuur"
+            },
+            "charger_state": {
+                "name": "Laadstatus",
+                "state": {
+                    "charger_charging": "Opladen",
+                    "charger_end": "Opladen voltooid",
+                    "charger_fault": "Fout tijdens opladen",
+                    "charger_free": "Losgekoppeld",
+                    "charger_insert": "Ingeplugd",
+                    "charger_pause": "Opladen onderbroken door oplader",
+                    "charger_wait": "Opladen onderbroken door voertuig"
+                }
+            },
+            "detected_objects": {
+                "name": "Gedetecteerde objecten",
+                "unit_of_measurement": "objecten"
+            },
+            "detected_objects_with_channel_name": {
+                "unit_of_measurement": "objecten"
+            },
+            "device_temperature": {
+                "name": "Temperatuur van het apparaat"
+            },
+            "energy_consumed": {
+                "name": "Verbruikte energie"
+            },
+            "energy_returned": {
+                "name": "Teruggeleverde energie"
+            },
+            "gas_concentration": {
+                "name": "Gasconcentratie"
+            },
+            "gas_detected": {
+                "name": "Gas gedetecteerd",
+                "state": {
+                    "heavy": "Zwaar",
+                    "mild": "Mild",
+                    "none": "Geen",
+                    "test": "Test"
+                },
+                "state_attributes": {
+                    "options": {
+                        "state": {
+                            "heavy": "Zwaar",
+                            "mild": "Mild",
+                            "none": "Geen",
+                            "test": "Test"
+                        }
+                    }
+                }
+            },
+            "illuminance_level": {
+                "name": "Verlichtingssterkte",
+                "state": {
+                    "bright": "Helder",
+                    "dark": "Donker",
+                    "twilight": "Schemering"
+                }
+            },
+            "lamp_life": {
+                "name": "Levensduur lamp"
+            },
+            "operation": {
+                "state": {
+                    "fault": "Fout",
+                    "normal": "Normaal",
+                    "warmup": "Opwarmen"
+                }
+            },
+            "pulse_counter": {
+                "name": "Pulsteller"
+            },
+            "pulse_counter_frequency": {
+                "name": "Frequentie pulsteller"
+            },
+            "rainfall": {
+                "name": "Neerslag"
+            },
+            "self_test": {
+                "name": "Zelftest",
+                "state": {
+                    "completed": "Voltooid",
+                    "not_completed": "Niet voltooid",
+                    "pending": "Wacht",
+                    "running": "Loopt"
+                },
+                "state_attributes": {
+                    "options": {
+                        "state": {
+                            "completed": "Voltooid",
+                            "not_completed": "Niet voltooid",
+                            "pending": "Wacht",
+                            "running": "Loopt"
+                        }
+                    }
+                }
+            },
+            "valve_position": {
+                "name": "Klep positie"
+            },
+            "valve_status": {
+                "name": "Klepstatus",
+                "state": {
+                    "checking": "Controleren",
+                    "closed": "Dicht",
+                    "closing": "Sluiten",
+                    "failure": "Storing",
+                    "opened": "Geopend",
+                    "opening": "Openen"
+                }
+            },
+            "voltmeter": {
+                "name": "Voltmeter"
+            },
+            "voltmeter_value": {
+                "name": "Waarde voltmeter"
+            },
+            "water_consumption": {
+                "name": "Waterverbruik"
+            },
+            "water_pressure": {
+                "name": "Waterdruk"
+            },
+            "water_temperature": {
+                "name": "Watertemperatuur"
+            }
+        },
+        "switch": {
+            "camera_privacy": {
+                "name": "Privacy"
+            },
+            "charging": {
+                "name": "Opladen"
+            },
+            "child_lock": {
+                "name": "Kinderslot"
+            },
+            "cury_away_mode": {
+                "name": "Afwezigheidsmodus"
+            },
+            "frost_protection": {
+                "name": "Vorstbeveiliging"
+            },
+            "left_slot": {
+                "name": "Linker slot"
+            },
+            "left_slot_boost": {
+                "name": "Linker slot boost"
+            },
+            "motion_detection": {
+                "name": "Bewegingsdetectie"
+            },
+            "right_slot": {
+                "name": "Rechter slot"
+            },
+            "right_slot_boost": {
+                "name": "Recht slot boost"
+            },
+            "thermostat_enabled": {
+                "name": "Thermostaat ingeschakeld"
+            },
+            "valve_opened": {
+                "name": "Klep geopend"
+            },
+            "zone_with_number": {
+                "name": "Zone {zone_number}"
+            }
+        },
+        "update": {
+            "beta_firmware": {
+                "name": "Beta firmware"
+            }
+        },
+        "valve": {
+            "gas_valve": {
+                "name": "Klep"
+            }
+        }
+    },
+    "exceptions": {
+        "auth_error": {
+            "message": "Authenticatie mislukt voor {device}, werk de inloggegevens bij"
+        },
+        "circuit_breaker_remote_disabled": {
+            "message": "De groep voor {entity} van {device} is gesprongen en kan niet op afstand worden ingeschakeld"
+        },
+        "device_communication_action_error": {
+            "message": "Er is een apparaatcommunicatiefout opgetreden tijdens het aanroepen van de actie entity {entity} voor het apparaat {device}"
+        },
+        "device_communication_error": {
+            "message": "Communicatiefout met apparaat opgetreden voor {device}"
+        },
+        "device_not_found": {
+            "message": "{device} niet gevonden tijdens het configureren van triggers voor apparaatautomatisering"
+        },
+        "device_not_initialized": {
+            "message": "{device} niet ge\u00efnitialiseerd"
+        },
+        "firmware_unsupported": {
+            "message": "{device} gebruikt een niet-ondersteunde firmware, werk de firmware bij"
+        },
+        "invalid_trigger": {
+            "message": "Ongeldige trigger voor apparaatautomatisering (type, subtype): {trigger}"
+        },
+        "ota_update_connection_error": {
+            "message": "Er is een apparaatcommunicatiefout opgetreden tijdens het activeren van de OTA-update voor {device}"
+        },
+        "ota_update_rpc_error": {
+            "message": "RPC-aanroepfout opgetreden tijdens het activeren van OTA-update voor {device}"
+        },
+        "rpc_call_action_error": {
+            "message": "Er is een RPC-fout opgetreden bij het aanroepen van de entiteit {entity}-actie van {device}"
+        },
+        "update_error": {
+            "message": "Er is een fout opgetreden tijdens het ophalen van gegevens van {device}"
+        },
+        "update_error_device_disconnected": {
+            "message": "Er is een fout opgetreden bij het ophalen van gegevens van {device} omdat de verbinding is verbroken"
+        },
+        "update_error_reconnect_error": {
+            "message": "Er is een fout opgetreden tijdens het opnieuw verbinden met {device}"
+        },
+        "update_error_sleeping_device": {
+            "message": "Het slapende apparaat {device} is niet binnen een interval van {period} seconden bijgewerkt"
+        }
+    },
+    "issues": {
+        "ble_scanner_firmware_unsupported": {
+            "fix_flow": {
+                "abort": {
+                    "cannot_connect": "Kan geen verbinding maken",
+                    "update_not_available": "Het apparaat biedt geen firmware-update aan. Controleer de internetverbinding (gateway, DNS, tijd) en herstart het apparaat."
+                },
+                "step": {
+                    "confirm": {
+                        "title": "{device_name} gebruikt niet-ondersteunde firmware"
+                    }
+                }
+            },
+            "title": "{device_name} gebruikt niet-ondersteunde firmware"
+        },
+        "coiot_unconfigured": {
+            "fix_flow": {
+                "abort": {
+                    "cannot_connect": "Kan geen verbinding maken",
+                    "issue_ignored": "Probleem genegeerd"
+                },
+                "step": {
+                    "init": {
+                        "menu_options": {
+                            "confirm": "CoIoT configureren",
+                            "ignore": "Negeer"
+                        },
+                        "title": "CoIoT is uitgeschakeld of onjuist geconfigureerd op {device_name}"
+                    }
+                }
+            },
+            "title": "CoIoT is uitgeschakeld of onjuist geconfigureerd op {device_name}"
+        },
+        "deprecated_firmware": {
+            "fix_flow": {
+                "abort": {
+                    "cannot_connect": "Kan geen verbinding maken",
+                    "update_not_available": "Het apparaat biedt geen firmware-update aan. Controleer de internetverbinding (gateway, DNS, tijd) en herstart het apparaat."
+                },
+                "step": {
+                    "confirm": {
+                        "title": "{device_name} gebruikt verouderde firmware"
+                    }
+                }
+            },
+            "title": "{device_name} gebruikt verouderde firmware"
+        },
+        "device_not_calibrated": {
+            "description": "Shelly apparaat {device_name} met IP address {ip_address} vereist kalibratie. Om het apparaat te kalibreren, moet het worden herstart na een goed uitgevoerde plaatsing op de klep. Je kunt het apparaat herstarten vanuit het web panel van het apparaat, ga naar 'Settings' > 'Device Reboot'.",
+            "title": "Shelly apparaat {device_name} is niet gekalibreerd"
+        },
+        "open_wifi_ap": {
+            "fix_flow": {
+                "abort": {
+                    "cannot_connect": "Kan geen verbinding maken"
+                },
+                "step": {
+                    "init": {
+                        "description": "Het Shelly-apparaat {device_name} met IP-adres {ip_address} heeft een open wifi-toegangspunt ingeschakeld zonder wachtwoord. Dit is een veiligheidsrisico, aangezien iedereen in de buurt verbinding kan maken met het apparaat.\n\nLet op: Als het toegangspunt wordt uitgeschakelt, moet het apparaat mogelijk opnieuw worden opgestart.",
+                        "menu_options": {
+                            "confirm": "Wifi-toegangspunt uitschakelen"
+                        },
+                        "title": "Open wifi-toegangspunt op {device_name}"
+                    }
+                }
+            },
+            "title": "Open wifi-toegangspunt op {device_name}"
+        },
+        "outbound_websocket_incorrectly_enabled": {
+            "fix_flow": {
+                "abort": {
+                    "cannot_connect": "Kan geen verbinding maken"
+                },
+                "step": {
+                    "confirm": {
+                        "title": "Uitgaande WebSocket is ingeschakeld voor {device_name}"
+                    }
+                }
+            },
+            "title": "Uitgaande WebSocket is ingeschakeld voor {device_name}"
+        },
+        "push_update_failure": {
+            "description": "Home Assistant ontvangt geen push updates van Shelly apparaat {device_name} met IP adres {ip_address}. Controleer de CoIoT configuratie in the web paneel van het apparaat en je netwerkconfiguratie.",
+            "title": "Shelly apparaat {device_name} push update fout"
+        },
+        "rtsp_disabled": {
+            "fix_flow": {
+                "abort": {
+                    "cannot_connect": "Kan geen verbinding maken",
+                    "issue_ignored": "Probleem genegeerd"
+                },
+                "step": {
+                    "init": {
+                        "menu_options": {
+                            "ignore": "Negeer"
+                        }
+                    }
+                }
+            }
+        },
+        "unsupported_firmware": {
+            "description": "Je Shelly-apparaat {device_name} met IP-adres {ip_address} gebruikt niet-ondersteunde firmware. Werk de firmware bij.\n\nAls het apparaat geen update biedt, controleer dan de internetverbinding (gateway, DNS, tijd) en start het apparaat opnieuw op.",
+            "title": "Niet-ondersteunde firmware voor apparaat {device_name}"
+        }
+    },
+    "options": {
+        "abort": {
+            "cannot_connect": "Kan geen verbinding maken",
+            "no_scripts_support": "Het apparaat ondersteunt geen scripts en kan niet als Bluetooth-scanner worden gebruikt."
+        },
+        "step": {
+            "init": {
+                "data": {
+                    "ble_scanner_mode": "Bluetooth scannermodus"
+                },
+                "data_description": {
+                    "ble_scanner_mode": "De scannermodus die gebruikt moet worden voor Bluetooth-scannen."
+                },
+                "description": "De automatische modus wordt aanbevolen voor de meeste configuraties; de Shelly luistert passief en schakelt slechts kortstondig over naar de actieve modus wanneer dat nodig is, waardoor de batterij van de Bluetooth-apparaten wordt gespaard."
+            }
+        }
+    },
+    "selector": {
+        "ble_scanner_mode": {
+            "options": {
+                "active": "Actief (verbruikt meer batterij, snelste updates)",
+                "disabled": "Uitgeschakeld",
+                "passive": "Passief (laagste batterijverbruik, sommige details kunnen ontbreken)"
+            }
+        },
+        "device": {
+            "options": {
+                "manual": "Adres handmatig invoeren"
+            }
+        }
+    },
+    "services": {
+        "get_kvs_value": {
+            "fields": {
+                "device_id": {
+                    "name": "Apparaat"
+                }
+            }
+        }
+    }
+}

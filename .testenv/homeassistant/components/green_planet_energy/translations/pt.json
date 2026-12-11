@@ -1,0 +1,89 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Servi\u00e7o j\u00e1 configurado"
+        },
+        "error": {
+            "cannot_connect": "Falha na liga\u00e7\u00e3o \u00e0 API da Green Planet Energy",
+            "invalid_auth": "Autentica\u00e7\u00e3o inv\u00e1lida",
+            "unknown": "Ocorreu um erro inesperado"
+        },
+        "step": {
+            "user": {
+                "description": "Configura\u00e7\u00e3o da integra\u00e7\u00e3o do pre\u00e7o da eletricidade da Green Planet Energy"
+            }
+        }
+    },
+    "entity": {
+        "sensor": {
+            "current_price": {
+                "name": "Pre\u00e7o atual"
+            },
+            "highest_price_time": {
+                "name": "Tempo de pre\u00e7o mais elevado"
+            },
+            "highest_price_today": {
+                "name": "Pre\u00e7o mais alto hoje"
+            },
+            "lowest_price_day": {
+                "name": "Dia do pre\u00e7o mais baixo {time_range}"
+            },
+            "lowest_price_day_time": {
+                "name": "Pre\u00e7o mais baixo durante o dia {time_range}"
+            },
+            "lowest_price_night": {
+                "name": "Pre\u00e7o mais baixo da noite {time_range}"
+            },
+            "lowest_price_night_time": {
+                "name": "Pre\u00e7o mais baixo durante a noite {time_range}"
+            }
+        }
+    },
+    "exceptions": {
+        "api_error": {
+            "message": "Erro de API: {error}"
+        },
+        "config_entry_not_loaded": {
+            "message": "Esta inst\u00e2ncia de integra\u00e7\u00e3o n\u00e3o est\u00e1 carregada neste momento"
+        },
+        "connection_error": {
+            "message": "Erro de liga\u00e7\u00e3o: {error}"
+        },
+        "no_config_entry": {
+            "message": "N\u00e3o foi encontrada nenhuma inst\u00e2ncia de integra\u00e7\u00e3o correspondente"
+        },
+        "no_data_available": {
+            "message": "N\u00e3o existem dados de pre\u00e7os dispon\u00edveis para o per\u00edodo e intervalo de tempo solicitados"
+        }
+    },
+    "services": {
+        "get_cheapest_duration": {
+            "description": "Recupera dados relativos aos pre\u00e7os da eletricidade e identifica o intervalo de tempo consecutivo mais barato para uma determinada dura\u00e7\u00e3o.",
+            "fields": {
+                "duration": {
+                    "description": "Dura\u00e7\u00e3o, em horas, para a qual se pretende encontrar o intervalo de tempo mais barato.",
+                    "name": "Dura\u00e7\u00e3o"
+                },
+                "time_range": {
+                    "description": "Intervalo de tempo em que se pretende efetuar a pesquisa.",
+                    "name": "Intervalo de tempo"
+                }
+            },
+            "name": "Obter o intervalo de tempo mais barato"
+        },
+        "get_prices": {
+            "description": "Devolve os intervalos de pre\u00e7os da eletricidade em tempo real, com dura\u00e7\u00e3o de 15 minutos, para as pr\u00f3ximas N horas. Os intervalos que excedem o horizonte da API s\u00e3o omitidos.",
+            "fields": {
+                "config_entry_id": {
+                    "description": "A inst\u00e2ncia de integra\u00e7\u00e3o da Green Planet Energy a utilizar.",
+                    "name": "Entrada de configura\u00e7\u00e3o"
+                },
+                "hours": {
+                    "description": "Quantas horas de dados de pre\u00e7os devem ser apresentadas, a partir do intervalo atual de 15 minutos. M\u00ednimo 0,25, m\u00e1ximo 24.",
+                    "name": "Horas"
+                }
+            },
+            "name": "Obter pre\u00e7os da energia"
+        }
+    }
+}

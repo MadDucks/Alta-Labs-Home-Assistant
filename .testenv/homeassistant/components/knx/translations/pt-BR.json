@@ -1,0 +1,238 @@
+{
+    "config": {
+        "error": {
+            "cannot_connect": "Falha ao conectar",
+            "invalid_individual_address": "O valor n\u00e3o corresponde ao padr\u00e3o de endere\u00e7o individual KNX.\n'area.line.device'",
+            "invalid_ip_address": "Endere\u00e7o IPv4 inv\u00e1lido.",
+            "keyfile_invalid_signature": "A senha para descriptografar o arquivo `.knxkeys` est\u00e1 incorreta.",
+            "keyfile_no_backbone_key": "O arquivo `.knxkeys` n\u00e3o cont\u00e9m uma chave de backbone para roteamento seguro.",
+            "keyfile_no_tunnel_for_host": "O arquivo `.knxkeys` n\u00e3o cont\u00e9m credenciais para o host `{host}`.",
+            "keyfile_not_found": "O arquivo `.knxkeys` especificado n\u00e3o foi encontrado no caminho config/.storage/knx/",
+            "no_router_discovered": "Nenhum roteador KNXnet/IP foi descoberto na rede.",
+            "no_tunnel_discovered": "N\u00e3o foi poss\u00edvel encontrar um servidor de encapsulamento KNX em sua rede."
+        },
+        "step": {
+            "connection_type": {
+                "data_description": {
+                    "connection_type": "Selecione o tipo de conex\u00e3o que deseja usar para sua conex\u00e3o KNX."
+                },
+                "title": "Conex\u00e3o KNX"
+            },
+            "knxkeys_tunnel_select": {
+                "data": {
+                    "tunnel_endpoint_ia": "Selecione o endpoint do t\u00fanel usado para a conex\u00e3o."
+                },
+                "data_description": {
+                    "tunnel_endpoint_ia": "'Autom\u00e1tico' seleciona um endpoint de t\u00fanel livre para voc\u00ea ao conectar. Se voc\u00ea n\u00e3o tiver certeza, esta \u00e9 a melhor op\u00e7\u00e3o."
+                }
+            },
+            "manual_tunnel": {
+                "data": {
+                    "host": "Host",
+                    "local_ip": "Interface IP local",
+                    "port": "Porta",
+                    "route_back": "Rota de volta / modo NAT"
+                },
+                "data_description": {
+                    "host": "Endere\u00e7o IP ou nome de host do dispositivo de tunelamento KNX/IP.",
+                    "local_ip": "IP local ou nome da interface usado para a conex\u00e3o do Home Assistant. Deixe em branco para usar a descoberta autom\u00e1tica.",
+                    "route_back": "Habilite se o servidor de encapsulamento KNXnet/IP estiver atr\u00e1s de NAT. Aplica-se apenas a conex\u00f5es UDP.",
+                    "tunneling_type": "Selecione o tipo de tunelamento do seu dispositivo de tunelamento KNX/IP. Interfaces mais antigas podem ser compat\u00edveis apenas com `UDP`."
+                },
+                "description": "Insira as informa\u00e7\u00f5es de conex\u00e3o do seu dispositivo de tunelamento.",
+                "title": "Configura\u00e7\u00f5es do t\u00fanel"
+            },
+            "routing": {
+                "data": {
+                    "individual_address": "Endere\u00e7o individual",
+                    "local_ip": "Interface IP local",
+                    "multicast_group": "Grupo multicast",
+                    "multicast_port": "Porta multicast"
+                },
+                "data_description": {
+                    "individual_address": "Endere\u00e7o KNX a ser usado pelo Home Assistant, por exemplo, `0.0.4`",
+                    "local_ip": "IP local ou nome da interface usado para a conex\u00e3o do Home Assistant. Deixe em branco para usar a descoberta autom\u00e1tica.",
+                    "multicast_group": "Grupo multicast usado pela sua instala\u00e7\u00e3o. O padr\u00e3o \u00e9 `224.0.23.12`",
+                    "multicast_port": "Porta multicast usada pela sua instala\u00e7\u00e3o. O padr\u00e3o \u00e9 `3671`",
+                    "routing_secure": "Selecione se sua instala\u00e7\u00e3o usa comunica\u00e7\u00e3o criptografada de acordo com o padr\u00e3o KNX IP Secure. Esta configura\u00e7\u00e3o requer dispositivos e configura\u00e7\u00e3o compat\u00edveis. Voc\u00ea ser\u00e1 solicitado a fornecer credenciais na pr\u00f3xima etapa."
+                },
+                "description": "Por favor, configure as op\u00e7\u00f5es de roteamento.",
+                "title": "Roteamento"
+            },
+            "secure_key_source_menu_routing": {
+                "description": "Como voc\u00ea deseja configurar o KNX/IP Secure?",
+                "menu_options": {
+                    "secure_knxkeys": "Usar um arquivo `.knxkeys` que forne\u00e7a chaves IP Secure"
+                },
+                "title": "KNX IP Secure"
+            },
+            "secure_knxkeys": {
+                "data": {
+                    "knxkeys_file": "Arquivo knxkeys"
+                },
+                "data_description": {
+                    "knxkeys_file": "Selecione um arquivo `.knxkeys`. Ele pode ser exportado do ETS."
+                },
+                "title": "Importar Chaveiro KNX"
+            },
+            "secure_routing_manual": {
+                "data": {
+                    "backbone_key": "Chave de backbone",
+                    "sync_latency_tolerance": "Toler\u00e2ncia de lat\u00eancia de rede"
+                },
+                "description": "Por favor, insira suas informa\u00e7\u00f5es do IP Secure.",
+                "title": "Roteamento seguro"
+            },
+            "secure_tunnel_manual": {
+                "data": {
+                    "device_authentication": "Senha de autentica\u00e7\u00e3o do dispositivo",
+                    "user_id": "ID de usu\u00e1rio",
+                    "user_password": "Senha do usu\u00e1rio"
+                },
+                "data_description": {
+                    "device_authentication": "Isso \u00e9 definido no painel 'IP' da interface no ETS.",
+                    "user_password": "Senha para a conex\u00e3o de t\u00fanel espec\u00edfica definida no painel 'Propriedades' do t\u00fanel no ETS."
+                }
+            },
+            "tcp_tunnel_endpoint": {
+                "data": {
+                    "tunnel_endpoint_ia": "Selecione o endpoint do t\u00fanel usado para a conex\u00e3o."
+                },
+                "data_description": {
+                    "tunnel_endpoint_ia": "'Autom\u00e1tico' seleciona um endpoint de t\u00fanel livre para voc\u00ea ao conectar. Se voc\u00ea n\u00e3o tiver certeza, esta \u00e9 a melhor op\u00e7\u00e3o."
+                },
+                "title": "Endpoint do t\u00fanel"
+            },
+            "tunnel": {
+                "data_description": {
+                    "gateway": "Selecione uma interface de tunelamento KNX que voc\u00ea deseja usar para a conex\u00e3o."
+                },
+                "title": "T\u00fanel"
+            }
+        }
+    },
+    "config_panel": {
+        "dashboard": {
+            "project_upload": {
+                "title": "Importar projeto ETS"
+            }
+        },
+        "dialogs": {
+            "project_upload": {
+                "description": "Detalhes como nomes de endere\u00e7os de grupo, tipos de pontos de dados, dispositivos e objetos de grupo s\u00e3o extra\u00eddos do seu arquivo de projeto. O pr\u00f3prio arquivo de projeto ETS e sua senha opcional n\u00e3o s\u00e3o armazenados.\n\nArquivos `.knxproj` exportados pelo ETS 4, 5 ou 6 s\u00e3o compat\u00edveis.",
+                "file_upload_label": "Arquivo de projeto ETS",
+                "title": "Importar projeto ETS"
+            }
+        }
+    },
+    "entity": {
+        "sensor": {
+            "connected_since": {
+                "name": "Conex\u00e3o estabelecida"
+            },
+            "connection_type": {
+                "name": "Tipo de conex\u00e3o"
+            },
+            "individual_address": {
+                "name": "Endere\u00e7o individual"
+            },
+            "telegram_count": {
+                "name": "Telegramas"
+            },
+            "telegrams_incoming": {
+                "name": "Telegramas recebidos"
+            },
+            "telegrams_incoming_error": {
+                "name": "Erros de telegramas recebidos"
+            },
+            "telegrams_outgoing": {
+                "name": "Telegramas enviados"
+            },
+            "telegrams_outgoing_error": {
+                "name": "Erros de telegrama enviados"
+            }
+        }
+    },
+    "options": {
+        "error": {
+            "cannot_connect": "Falha ao conectar"
+        },
+        "step": {
+            "communication_settings": {
+                "data": {
+                    "rate_limit": "Limite de taxa",
+                    "state_updater": "Atualizador de estado"
+                }
+            }
+        }
+    },
+    "services": {
+        "event_register": {
+            "fields": {
+                "address": {
+                    "description": "Endere\u00e7o(s) de grupo que deve(m) ser adicionado(s) ou removido(s). Listas s\u00e3o permitidas."
+                },
+                "remove": {
+                    "name": "Remover registro do evento"
+                },
+                "type": {
+                    "name": "Tipo de valor"
+                }
+            }
+        },
+        "exposure_register": {
+            "fields": {
+                "address": {
+                    "description": "As atualiza\u00e7\u00f5es de estado ou atributo do endere\u00e7o do grupo ser\u00e3o enviadas para. As solicita\u00e7\u00f5es de GroupValueRead ser\u00e3o respondidas. Por endere\u00e7o, apenas uma exposi\u00e7\u00e3o pode ser registrada."
+                },
+                "attribute": {
+                    "name": "Atributo da entidade"
+                },
+                "default": {
+                    "description": "Valor padr\u00e3o a ser enviado ao barramento se o valor do estado ou atributo for None. Por exemplo, uma luz com estado \u201cdesligado\u201d n\u00e3o tem atributo de brilho, ent\u00e3o um valor padr\u00e3o de 0 pode ser usado. Se n\u00e3o definido (ou None), nenhum valor seria enviado ao barramento e um GroupReadRequest para o endere\u00e7o retornaria o \u00faltimo valor conhecido.",
+                    "name": "Valor padr\u00e3o"
+                },
+                "entity_id": {
+                    "name": "Entidade"
+                },
+                "remove": {
+                    "name": "Remover exposi\u00e7\u00e3o"
+                },
+                "type": {
+                    "name": "Tipo de valor"
+                }
+            },
+            "name": "Expor ao barramento KNX"
+        },
+        "read": {
+            "fields": {
+                "address": {
+                    "description": "Endere\u00e7o(s) de grupo para enviar a solicita\u00e7\u00e3o de leitura. As listas ler\u00e3o v\u00e1rios endere\u00e7os de grupo."
+                }
+            }
+        },
+        "reload": {
+            "description": "Recarrega a integra\u00e7\u00e3o KNX.",
+            "name": "Recarregar"
+        },
+        "send": {
+            "description": "Envia dados arbitr\u00e1rios diretamente para o barramento KNX.",
+            "fields": {
+                "address": {
+                    "description": "Endere\u00e7o(s) de grupo para onde escrever. As listas ser\u00e3o enviadas para v\u00e1rios endere\u00e7os de grupo sucessivamente."
+                },
+                "payload": {
+                    "description": "Payload para enviar ao barramento. N\u00fameros inteiros s\u00e3o tratados como payloads DPT 1/2/3. Para DPTs > 6 bits envie uma lista. Cada valor representa 1 octeto (0-255). Preencha com 0 at\u00e9 o comprimento de byte do DPT.",
+                    "name": "Payload"
+                },
+                "response": {
+                    "name": "Enviar como resposta"
+                },
+                "type": {
+                    "name": "Tipo de valor"
+                }
+            },
+            "name": "Enviar para o barramento KNX"
+        }
+    }
+}

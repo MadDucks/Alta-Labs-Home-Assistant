@@ -1,0 +1,203 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Lokacija je ve\u0107 konfigurisana"
+        },
+        "error": {
+            "cannot_connect": "Povezivanje nije uspelo",
+            "invalid_auth": "Neva\u017ee\u0107i podaci za prijavu",
+            "permission_denied": "Routes API nije omogu\u0107ena za ovaj API klju\u010d. Pogledajte uputstva za pode\u0161avanje za detaljne informacije.",
+            "timeout_connect": "Isteklo je vreme za uspostavljanje veze"
+        },
+        "step": {
+            "reconfigure": {
+                "data": {
+                    "api_key": "API klju\u010d",
+                    "destination": "Odredi\u0161te",
+                    "origin": "Polazi\u0161te"
+                },
+                "description": "Mo\u017eete da navedete polaznu i odredi\u0161nu ta\u010dku u obliku adrese, koordinata geografske \u0161irine/du\u017eine ili ID entiteta koji pru\u017ea ove informacije u svom stanju, ID entiteta sa atributima geografske \u0161irine i du\u017eine, ili prijateljsko ime zone (uz razlikovanje velikih i malih slova)."
+            },
+            "user": {
+                "data": {
+                    "api_key": "API klju\u010d",
+                    "destination": "Odredi\u0161te",
+                    "origin": "Polazi\u0161te"
+                },
+                "description": "Mo\u017eete da navedete polaznu i odredi\u0161nu ta\u010dku u obliku adrese, koordinata geografske \u0161irine/du\u017eine ili ID entiteta koji pru\u017ea ove informacije u svom stanju, ID entiteta sa atributima geografske \u0161irine i du\u017eine, ili prijateljsko ime zone (uz razlikovanje velikih i malih slova)."
+            }
+        }
+    },
+    "exceptions": {
+        "api_error": {
+            "message": "Gre\u0161ka Google API-ja: {error}"
+        },
+        "permission_denied": {
+            "message": "Routes API nije omogu\u0107ena za ovaj API klju\u010d. Pogledajte uputstva za pode\u0161avanje za detaljne informacije."
+        }
+    },
+    "issues": {
+        "routes_api_disabled": {
+            "description": "Va\u0161a Google Travel Time integracija `{entry_title}` koristi API klju\u010d koji nema omogu\u0107enu opciju Routes API.\n\nPratite uputstva da biste [omogu\u0107ili API za svoj projekat]({enable_api_url}) i proverite da li va\u0161a [ograni\u010denja API klju\u010da]({api_key_restrictions_url})  dozvoljavaju pristup za Routes API.\n\nNakon \u0161to omogu\u0107ite API, ovaj problem \u0107e biti automatski re\u0161en.",
+            "title": "Routes API mora biti omogu\u0107ena"
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "avoid": "Izbegni",
+                    "language": "Jezik",
+                    "mode": "Re\u017eim putovanja",
+                    "time": "Vreme",
+                    "time_type": "Tip vremena",
+                    "traffic_model": "Saobra\u0107ajni model",
+                    "transit_mode": "Na\u010din prevoza",
+                    "transit_routing_preference": "Pode\u0161avanje rute prevoza",
+                    "units": "Jedinice"
+                },
+                "description": "Mo\u017eete opciono odrediti vreme polaska ili vreme dolaska u obliku 24-\u010dasovnog zapisa vremena, kao \u0161to je 08:00:00."
+            }
+        }
+    },
+    "selector": {
+        "avoid": {
+            "options": {
+                "ferries": "Trajekti",
+                "highways": "Autoputevi",
+                "indoor": "Unutra",
+                "none": "Ne izbegavaj ni\u0161ta",
+                "tolls": "Putarina"
+            }
+        },
+        "mode": {
+            "options": {
+                "bicycling": "Vo\u017enja bicikla",
+                "driving": "Vo\u017enja",
+                "transit": "Javni prevoz",
+                "walking": "Hodanje"
+            }
+        },
+        "time_type": {
+            "options": {
+                "arrival_time": "Vreme dolaska",
+                "departure_time": "Vreme polaska"
+            }
+        },
+        "traffic_model": {
+            "options": {
+                "best_guess": "Najbolja pretpostavka",
+                "optimistic": "Optimisti\u010dan",
+                "pessimistic": "Pesimisti\u010dan"
+            }
+        },
+        "transit_mode": {
+            "options": {
+                "bus": "Autobus",
+                "rail": "\u017deleznica",
+                "subway": "Metro",
+                "train": "Voz",
+                "tram": "Tramvaj"
+            }
+        },
+        "transit_routing_preference": {
+            "options": {
+                "fewer_transfers": "Manje presedanja",
+                "less_walking": "Manje hodanja"
+            }
+        },
+        "units": {
+            "options": {
+                "imperial": "Imperijalni sistem",
+                "metric": "Metri\u010dki sistem"
+            }
+        }
+    },
+    "services": {
+        "get_transit_times": {
+            "description": "Prikazuje alternativne rute i vremena putovanja izme\u0111u dve lokacije koriste\u0107i javni prevoz.",
+            "fields": {
+                "arrival_time": {
+                    "description": "\u017deljeno vreme dolaska.",
+                    "name": "Vreme dolaska"
+                },
+                "config_entry_id": {
+                    "description": "Konfiguracioni unos koji se koristi za ovu akciju.",
+                    "name": "Konfiguracioni unos"
+                },
+                "departure_time": {
+                    "description": "\u017deljeno vreme polaska.",
+                    "name": "Vreme polaska"
+                },
+                "destination": {
+                    "description": "Odredi\u0161te rute.",
+                    "name": "Odredi\u0161te"
+                },
+                "language": {
+                    "description": "Jezik za odgovore.",
+                    "name": "Jezik"
+                },
+                "origin": {
+                    "description": "Polazi\u0161te rute.",
+                    "name": "Polazi\u0161te"
+                },
+                "transit_mode": {
+                    "description": "\u017deljeni na\u010din prevoza.",
+                    "name": "Na\u010din prevoza"
+                },
+                "transit_routing_preference": {
+                    "description": "Pode\u0161avanje rutiranja u javnom prevozu.",
+                    "name": "Pode\u0161avanje rute prevoza"
+                },
+                "units": {
+                    "description": "Koji sistem jedinica koristiti.",
+                    "name": "Jedinice"
+                }
+            },
+            "name": "Prika\u017ei vremena putovanja javnim prevozom"
+        },
+        "get_travel_times": {
+            "description": "Prikazuje alternativne rute i vremena putovanja izme\u0111u dve lokacije.",
+            "fields": {
+                "avoid": {
+                    "description": "Elementi koje treba izbegavati pri ra\u010dunanju rute.",
+                    "name": "Izbegni"
+                },
+                "config_entry_id": {
+                    "description": "Konfiguracioni unos koji se koristi za ovu akciju.",
+                    "name": "Konfiguracioni unos"
+                },
+                "departure_time": {
+                    "description": "\u017deljeno vreme polaska.",
+                    "name": "Vreme polaska"
+                },
+                "destination": {
+                    "description": "Odredi\u0161te rute.",
+                    "name": "Odredi\u0161te"
+                },
+                "language": {
+                    "description": "Jezik za odgovore.",
+                    "name": "Jezik"
+                },
+                "mode": {
+                    "description": "Na\u010din prevoza.",
+                    "name": "Re\u017eim putovanja"
+                },
+                "origin": {
+                    "description": "Polazi\u0161te rute.",
+                    "name": "Polazi\u0161te"
+                },
+                "traffic_model": {
+                    "description": "Model saobra\u0107aja koji se koristi pri ra\u010dunanju ruta vo\u017enje.",
+                    "name": "Saobra\u0107ajni model"
+                },
+                "units": {
+                    "description": "Koji sistem jedinica koristiti.",
+                    "name": "Jedinice"
+                }
+            },
+            "name": "Preuzmi vreme putovanja"
+        }
+    },
+    "title": "Google Maps vreme putovanja"
+}

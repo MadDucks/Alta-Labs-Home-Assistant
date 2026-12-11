@@ -1,0 +1,236 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Prietaisas jau sukonfig\u016bruotas",
+            "already_configured_detailed": "\u012erenginys {name} su MAC adresu {mac} jau sukonfig\u016bruotas kaip {title}.",
+            "already_configured_updates": "\u012erenginys {name} su MAC adresu {mac} jau sukonfig\u016bruotas kaip {title} ; esama konfig\u016bracija bus atnaujinta patvirtintais duomenimis.",
+            "mdns_missing_mac": "Tr\u016bksta MAC adreso mDNS ypatyb\u0117se.",
+            "mqtt_missing_api": "Tr\u016bksta API prievado MQTT ypatyb\u0117se.",
+            "mqtt_missing_ip": "Tr\u016bksta IP adreso MQTT ypatyb\u0117se.",
+            "mqtt_missing_mac": "Tr\u016bksta MAC adreso MQTT ypatyb\u0117se.",
+            "mqtt_missing_payload": "Tr\u016bksta MQTT naudingosios apkrovos.",
+            "name_conflict_migrated": "' {name} ' konfig\u016bracija buvo perkelta \u012f nauj\u0105 \u012frengin\u012f su MAC adresu ' {mac} ' i\u0161 ' {existing_mac} '.",
+            "reauth_unique_id_changed": "**Autenti\u0161kumo patvirtinimas `{name}` buvo nutrauktas**, nes adresas `{host}` nurodo \u012f kit\u0105 \u012frengin\u012f: `{unexpected_device_name}` (MAC: `{unexpected_mac}`), o ne \u012f numatyt\u0105j\u012f (MAC: `{expected_mac}`).",
+            "reconfigure_already_configured": "\u012erenginys ` {name} `, kurio MAC adresas ` {mac} `, jau sukonfig\u016bruotas kaip ` {title} `. Pakartotinis konfig\u016bravimas buvo nutrauktas, nes nauja konfig\u016bracija, atrodo, nurodo kit\u0105 \u012frengin\u012f.",
+            "reconfigure_name_conflict": "**Konfig\u016bravimas `{name}` buvo nutrauktas**, nes adresas `{host}` nurodo \u012f \u012frengin\u012f pavadinimu `{name}` (MAC: `{expected_mac}`), kuris jau naudojamas kitame konfig\u016bracijos \u012fra\u0161e: `{existing_title}`.",
+            "reconfigure_unique_id_changed": "**Konfig\u016bravimas `{name}` buvo nutrauktas**, nes adresas `{host}` nurodo \u012f kit\u0105 \u012frengin\u012f: `{unexpected_device_name}` (MAC: `{unexpected_mac}`), o ne \u012f numatyt\u0105j\u012f (MAC: `{expected_mac}`).",
+            "service_received": "Gautas veiksmas"
+        },
+        "error": {
+            "connection_error": "Nepavyko prisijungti prie ESPHome \u012frenginio. \u012esitikinkite, kad \u012frenginio YAML konfig\u016bracijoje yra \u201eapi\u201c skiltis.",
+            "invalid_auth": "Neteisingas autentifikavimas",
+            "invalid_psk": "\u0160ifravimo raktas neteisingas. \u012esitikinkite, kad ji atitinka \u012frenginio YAML konfig\u016bracijos vert\u0119, esan\u010di\u0105 skiltyje \u201eapi -> \u0161ifravimas -> raktas\u201c.",
+            "provisioning_closed": "ESPHome \u012frenginys u\u017edar\u0117 s\u0105rankos lang\u0105 ir nebepriima nauj\u0173 jung\u010di\u0173. I\u0161junkite ir v\u0117l \u012fjunkite \u012frengin\u012f, tada bandykite dar kart\u0105.",
+            "requires_encryption_key": "ESPHome \u012frenginiui reikalingas \u0161ifravimo raktas. \u012eveskite rakt\u0105, apibr\u0117\u017et\u0105 \u012frenginio YAML konfig\u016bracijoje \u201eapi -> \u0161ifravimas -> raktas\u201c.",
+            "resolve_error": "Nepavyko nustatyti ESPHome \u012frenginio adreso. Jei \u0161i problema i\u0161lieka, apsvarstykite galimyb\u0119 nustatyti statin\u012f IP adres\u0105."
+        },
+        "flow_title": "{name}",
+        "step": {
+            "authenticate": {
+                "data": {
+                    "password": "Slapta\u017eodis"
+                },
+                "data_description": {
+                    "password": "Slapta\u017eod\u017eiai nebenaudojami ir bus pa\u0161alinti b\u016bsimoje versijoje. Atnaujinkite savo ESPHome \u012frenginio YAML konfig\u016bracij\u0105, kad vietoj jos b\u016bt\u0173 naudojamas \u0161ifravimo raktas."
+                },
+                "description": "\u012eveskite slapta\u017eod\u012f, kur\u012f nustat\u0117te ESPHome \u012frenginio YAML konfig\u016bracijoje ` {name} `."
+            },
+            "discovery_confirm": {
+                "description": "Ar norite prid\u0117ti \u012frengin\u012f `{name}` prie Home Assistant?",
+                "title": "Atrastas ESPHome \u012frenginys"
+            },
+            "encryption_key": {
+                "data": {
+                    "noise_psk": "\u0160ifravimo raktas"
+                },
+                "data_description": {
+                    "noise_psk": "\u0160ifravimo raktas naudojamas ry\u0161iui tarp Home Assistant ir ESPHome \u012frenginio u\u017e\u0161ifruoti. Tai galite rasti savo ESPHome \u012frenginio YAML konfig\u016bracijos API: skyriuje."
+                },
+                "description": "\u012eveskite  {name} \u201c \u0161ifravimo rakt\u0105. J\u012f galite rasti ESPHome prietais\u0173 skydelyje arba savo ESPHome \u012frenginio YAML konfig\u016bracijoje."
+            },
+            "name_conflict": {
+                "description": "**Pavadinim\u0105 ` {name} ` jau naudoja kitas \u012frenginys: {existing_title} (MAC adresas: ` {existing_mac} `)** \n \n Nor\u0117dami t\u0119sti, pasirinkite vien\u0105 i\u0161 \u0161i\u0173 parink\u010di\u0173: \n \n **Perkelti \u0161i\u0105 konfig\u016bracij\u0105 \u012f nauj\u0105 \u012frengin\u012f:** {mac} `). \n **Perra\u0161yti esam\u0105 konfig\u016bracij\u0105:** jei tai n\u0117ra pakaitalas, i\u0161trinkite sen\u0105 {existing_mac} konfig\u016bracij\u0105 ir naudokite nauj\u0105 \u012frengin\u012f.",
+                "menu_options": {
+                    "name_conflict_migrate": "Perkelti konfig\u016bracij\u0105 \u012f nauj\u0105 \u012frengin\u012f",
+                    "name_conflict_overwrite": "Perra\u0161yti esam\u0105 konfig\u016bracij\u0105"
+                },
+                "title": "Vard\u0173 konfliktas"
+            },
+            "reauth_confirm": {
+                "data": {
+                    "noise_psk": "\u0160ifravimo raktas"
+                },
+                "data_description": {
+                    "noise_psk": "\u0160ifravimo raktas naudojamas ry\u0161iui tarp Home Assistant ir ESPHome \u012frenginio u\u017e\u0161ifruoti. Tai galite rasti savo ESPHome \u012frenginio YAML konfig\u016bracijos API: skyriuje."
+                },
+                "description": "ESPHome \u012frenginys ' {name} ' \u012fgalino perdavimo \u0161ifravim\u0105 arba pakeit\u0117 \u0161ifravimo rakt\u0105. \u012eveskite atnaujint\u0105 rakt\u0105. J\u012f galite rasti ESPHome prietais\u0173 skydelyje arba savo ESPHome \u012frenginio YAML konfig\u016bracijoje."
+            },
+            "reauth_encryption_removed_confirm": {
+                "description": "ESPHome \u012frenginys ' {name} ' i\u0161jung\u0117 perdavimo \u0161ifravim\u0105. Patvirtinkite, kad norite pa\u0161alinti \u0161ifravimo rakt\u0105 ir leisti ne\u0161ifruotus ry\u0161ius."
+            },
+            "user": {
+                "data": {
+                    "host": "Host",
+                    "port": "Prievadas"
+                },
+                "data_description": {
+                    "host": "ESPHome \u012frenginio IP adresas arba pagrindinio kompiuterio pavadinimas",
+                    "port": "Prievadas, kuriame veikia savoji API"
+                },
+                "description": "\u012eveskite savo ESPHome \u012frenginio ry\u0161io nustatymus."
+            }
+        }
+    },
+    "entity": {
+        "assist_satellite": {
+            "assist_satellite": {
+                "name": "Assist satellite"
+            }
+        },
+        "climate": {
+            "climate": {
+                "state_attributes": {
+                    "fan_mode": {
+                        "state": {
+                            "quiet": "Tyliai"
+                        }
+                    }
+                }
+            }
+        },
+        "select": {
+            "pipeline": {
+                "name": "Asistentas",
+                "state": {
+                    "preferred": "Pageidautina"
+                }
+            },
+            "pipeline_n": {
+                "name": "Asistentas {index}",
+                "state": {
+                    "preferred": "Pageidautina"
+                }
+            },
+            "vad_sensitivity": {
+                "name": "Baigtas kalb\u0117jimo aptikimas",
+                "state": {
+                    "aggressive": "Agresyvus",
+                    "default": "Numatytas",
+                    "relaxed": "Atsipalaidav\u0119s"
+                }
+            },
+            "wake_word": {
+                "name": "\u017dadinimo \u017eodis",
+                "state": {
+                    "no_wake_word": "Joki\u0173 pa\u017eadinimo \u017eod\u017ei\u0173",
+                    "okay_nabu": "Gerai Nabu"
+                }
+            },
+            "wake_word_n": {
+                "name": "\u017dadinimo \u017eodis {index}",
+                "state": {
+                    "no_wake_word": "Joki\u0173 pa\u017eadinimo \u017eod\u017ei\u0173",
+                    "okay_nabu": "Gerai Nabu"
+                }
+            }
+        }
+    },
+    "exceptions": {
+        "action_call_failed": {
+            "message": "Nepavyko atlikti veiksmo skambu\u010dio {call_name} \u012frenginyje {device_name} : {error}"
+        },
+        "action_call_timeout": {
+            "message": "Laukiant atsakymo i\u0161 veiksmo i\u0161kvietimo, laikas baig\u0117si {call_name} \u012fjungta {device_name}"
+        },
+        "enqueue_mode_not_supported": {
+            "message": "\u012etraukimo \u012f eil\u0119 re\u017eimas {enqueue} n\u0117ra palaikomas."
+        },
+        "error_communicating_with_device": {
+            "message": "Klaida u\u017emezgant ry\u0161\u012f su \u012frenginiu {device_name} : {error}"
+        },
+        "error_compiling": {
+            "message": "Kompiliuojant {configuration} \u012fvyko klaida. Nor\u0117dami gauti daugiau informacijos, bandykite dar kart\u0105 ESPHome prietais\u0173 skydelyje."
+        },
+        "error_uploading": {
+            "message": "Klaida atnaujinant {configuration} belaid\u017eiu b\u016bdu (OTA). Nor\u0117dami gauti daugiau informacijos, bandykite dar kart\u0105 ESPHome prietais\u0173 skydelyje."
+        },
+        "ota_in_progress": {
+            "message": "Jau atliekamas OTA (Over-The-Air) atnaujinimas {configuration}."
+        },
+        "repeat_mode_not_supported": {
+            "message": "Kartojimo re\u017eimas {repeat_mode} n\u0117ra palaikomas."
+        }
+    },
+    "issues": {
+        "api_password_deprecated": {
+            "description": "ESPHome API slapta\u017eodis nebenaudojamas, tod\u0117l rekomenduojama naudoti API \u0161ifravimo rakt\u0105. \n\n Pa\u0161alinkite API slapta\u017eod\u012f ir prid\u0117kite \u0161ifravimo rakt\u0105 prie savo ESPHome prietaiso, kad i\u0161spr\u0119stum\u0117te \u0161i\u0105 problem\u0105.",
+            "title": "API slapta\u017eodis nebenaudojamas {name}"
+        },
+        "assist_in_progress_deprecated": {
+            "fix_flow": {
+                "step": {
+                    "confirm_disable_entity": {
+                        "description": "The {integration_name} dvejetainis jutiklis veikia ' {entity_id} ` yra nebenaudojamas.\n\nPerkelkite konfig\u016bracij\u0105, kad naudotum\u0117te atitinkam\u0105 `{assist_satellite_domain} ', tada pasirinkite **Pateikti**, kad i\u0161jungtum\u0117te vykdom\u0105 dvejetain\u012f jutikl\u012f ir i\u0161spr\u0119stum\u0117te \u0161i\u0105 problem\u0105."
+                    }
+                }
+            },
+            "title": "Vykdomi dvejetainiai jutikliai {integration_name} yra nebenaudojami"
+        },
+        "ble_firmware_outdated": {
+            "description": "ESPHome {version} pristato itin ma\u017eo delsos laiko \u012fvyki\u0173 apdorojim\u0105, suma\u017einant\u012f BLE \u012fvyki\u0173 v\u0117lavim\u0105 nuo 0\u201316 milisekund\u017ei\u0173 iki ma\u017edaug 12 mikrosekund\u017ei\u0173. Tai i\u0161sprend\u017eia stabilumo problemas, kai susiejamas, jungiamasi arba paspaud\u017eiamas ry\u0161ys su \u012frenginiais, kuriems reikalinga ma\u017ea delsa, ir leid\u017eia Bluetooth tarpinio serverio operacijoms konkuruoti su vietiniais adapteriais arba juos pranokti. Primygtinai rekomenduojame atnaujinti. {name} pasinaudoti \u0161iais patobulinimais.",
+            "title": "Atnaujinkite {name} naudodami ESPHome {version} arba naujesn\u0119 versij\u0105"
+        },
+        "device_conflict": {
+            "fix_flow": {
+                "step": {
+                    "init": {
+                        "description": "**\u012erenginys ` {name} ` (` {model} `), esantis ` {ip} ` prane\u0161\u0117 apie MAC adreso pasikeitim\u0105 i\u0161 ` {stored_mac} ` \u012f ` {mac} `.** \n \n Jei turite kelis \u012frenginius tuo pa\u010diu pavadinimu, pervardykite arba pa\u0161alinkite t\u0105, kurio MAC adresas ` {mac} nesuderinamas. \n \n Jei tai aparatin\u0117s \u012frangos pakeitimas, patvirtinkite, kad norite perkelti nam\u0173 asistento konfig\u016bracij\u0105 \u012f nauj\u0105 \u012frengin\u012f su MAC adresu ` {mac} `.",
+                        "menu_options": {
+                            "manual": "Pa\u0161alinkite arba pervardykite \u012frengin\u012f",
+                            "migrate": "Perkelti konfig\u016bracij\u0105 \u012f nauj\u0105 \u012frengin\u012f"
+                        },
+                        "title": "\u012erenginio nesuderinamas {name}"
+                    },
+                    "manual": {
+                        "description": "Nor\u0117dami i\u0161spr\u0119sti konflikt\u0105, pa\u0161alinkite \u012frengin\u012f su MAC adresu {mac} i\u0161 tinklo ir i\u0161 naujo paleiskite \u012frengin\u012f su MAC adresu {stored_mac} arba i\u0161 naujo paleiskite \u012frengin\u012f naudodami MAC adres\u0105 {mac} naudodami kit\u0105 pavadinim\u0105 nei {name}. Pateikite dar kart\u0105, kai baigsite.",
+                        "title": "Pa\u0161alinkite arba pervardykite \u012frengin\u012f {name}"
+                    },
+                    "migrate": {
+                        "description": "Ar tikrai norite perkelti nam\u0173 asistento konfig\u016bracij\u0105 ` {name} ` (` {model} `) adresu ` {ip} ` i\u0161 ` {stored_mac} ` \u012f ` {mac} `?",
+                        "title": "Patvirtinkite {name} \u012frenginio pakeitim\u0105"
+                    }
+                }
+            },
+            "title": "\u012erenginio nesuderinamas {name}"
+        },
+        "service_calls_not_allowed": {
+            "description": "ESPHome \u012frenginys band\u0117 atlikti nam\u0173 asistento veiksm\u0105, bet \u0161i funkcija ne\u012fjungta. \n \n Jei pasitikite \u0161iuo \u012frenginiu ir norite leisti jam atlikti nam\u0173 asistento veiksm\u0105, galite \u012fgalinti \u0161i\u0105 funkcij\u0105 parink\u010di\u0173 sraute.",
+            "title": "{name} neleid\u017eiama atlikti \u201eHome Assistant\u201c veiksm\u0173"
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "allow_service_calls": "Leiskite prietaisui atlikti \u201eHome Assistant\u201c veiksmus.",
+                    "bluetooth_scanning_mode": "Bluetooth nuskaitymo re\u017eimas",
+                    "subscribe_logs": "Prenumeruokite \u017eurnalus i\u0161 \u012frenginio."
+                },
+                "data_description": {
+                    "allow_service_calls": "Kai \u0161i funkcija \u012fjungta, ESPHome \u012frenginiai gali atlikti Home Assistant veiksmus arba si\u0173sti \u012fvykius. \u012ejunkite \u0161i\u0105 funkcij\u0105 tik tuo atveju, jei pasitikite \u012frenginiu.",
+                    "bluetooth_scanning_mode": "Daugumai nustatym\u0173 rekomenduojamas automatinis re\u017eimas. Jis taupo Bluetooth \u012frengini\u0173 akumuliatoriaus energij\u0105 ir tuo pa\u010diu metu greitai aptinka naujus \u012frenginius bei atnaujinimus.",
+                    "subscribe_logs": "Kai \u012fjungta, \u012frenginys si\u0173s \u017eurnalus \u012f Home Assistant ir gal\u0117site juos per\u017ei\u016br\u0117ti \u017eurnal\u0173 skydelyje."
+                }
+            }
+        }
+    },
+    "selector": {
+        "bluetooth_scanning_mode": {
+            "options": {
+                "active": "Aktyvus (naudoja daugiau \u012frenginio akumuliatoriaus, grei\u010diausi atnaujinimai)",
+                "auto": "Automatinis (rekomenduojama, taupo \u012frenginio akumuliatoriaus energij\u0105)",
+                "passive": "Pasyvus (ma\u017eiausiai \u012frenginio baterijos naudoja, gali tr\u016bkti kai kuri\u0173 duomen\u0173)"
+            }
+        }
+    }
+}

@@ -1,0 +1,358 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Ger\u00e4t ist bereits konfiguriert",
+            "cannot_connect": "Verbindung fehlgeschlagen",
+            "ev_charger": "Bei diesem Ger\u00e4t handelt es sich um eine SolarEdge-Ladestation f\u00fcr Elektrofahrzeuge. Es antwortet wie ein Wechselrichter, \u00fcbermittelt jedoch keine Messdaten \u00fcber Modbus.",
+            "no_serial_number": "Der Wechselrichter hat keine Seriennummer gemeldet, die zu seiner Identifizierung ben\u00f6tigt wird.",
+            "no_solaredge_device": "\u00dcber diese Verbindung und Ger\u00e4te-ID meldet sich kein SolarEdge-Wechselrichter.",
+            "wrong_device": "Der Wechselrichter, der auf diese Verbindung und diese Ger\u00e4te-ID reagiert, ist ein anderer als der, f\u00fcr den dieser Eintrag eingerichtet ist."
+        },
+        "error": {
+            "cannot_connect": "Verbindung fehlgeschlagen",
+            "ev_charger": "Bei diesem Ger\u00e4t handelt es sich um eine SolarEdge-Ladestation f\u00fcr Elektrofahrzeuge. Es antwortet wie ein Wechselrichter, \u00fcbermittelt jedoch keine Messdaten \u00fcber Modbus.",
+            "no_serial_number": "Der Wechselrichter hat keine Seriennummer gemeldet, die zu seiner Identifizierung ben\u00f6tigt wird.",
+            "no_solaredge_device": "\u00dcber diese Verbindung und Ger\u00e4te-ID meldet sich kein SolarEdge-Wechselrichter."
+        },
+        "step": {
+            "reconfigure": {
+                "data": {
+                    "baudrate": "Baudrate",
+                    "device": "Serieller Anschluss",
+                    "host": "Host",
+                    "port": "Port"
+                },
+                "data_description": {
+                    "baudrate": "Die Baudrate des RS485-Busses, wie am Wechselrichter konfiguriert. Der Standardwert von SolarEdge ist 115200.",
+                    "device": "Der serielle Anschluss, an den der RS485-Bus des Wechselrichters angeschlossen ist.",
+                    "host": "Der Hostname oder die IP-Adresse deines SolarEdge-Wechselrichters. Modbus TCP muss zun\u00e4chst in den Installateur-Einstellungen des Wechselrichters aktiviert werden.",
+                    "port": "Der TCP-Port, auf dem der Wechselrichter auf Modbus-Anfragen wartet. Die SolarEdge-Standardeinstellung ist 1502."
+                },
+                "description": "Aktualisiere die Angaben dazu, wie dieser Wechselrichter erreichbar ist, beispielsweise nachdem er an eine andere Adresse umgezogen ist oder sein Bus neu verkabelt wurde.",
+                "sections": {
+                    "more_options": {
+                        "data": {
+                            "unit_id": "Ger\u00e4te-ID"
+                        },
+                        "data_description": {
+                            "unit_id": "Die Modbus-Ger\u00e4te-ID des Wechselrichters, wie sie am Wechselrichter selbst konfiguriert ist. Der Standardwert von SolarEdge ist 1."
+                        },
+                        "name": "Weitere Optionen"
+                    }
+                }
+            },
+            "serial": {
+                "data": {
+                    "baudrate": "Baudrate",
+                    "device": "Serieller Anschluss"
+                },
+                "data_description": {
+                    "baudrate": "Die Baudrate des RS485-Busses, wie am Wechselrichter konfiguriert. Der Standardwert von SolarEdge ist 115200.",
+                    "device": "Der serielle Anschluss, an den der RS485-Bus des Wechselrichters angeschlossen ist."
+                },
+                "description": "Richte einen Wechselrichter ein, der \u00fcber RS485 an dieses Ger\u00e4t angeschlossen ist.",
+                "sections": {
+                    "more_options": {
+                        "data": {
+                            "unit_id": "Ger\u00e4te-ID"
+                        },
+                        "data_description": {
+                            "unit_id": "Die Modbus-Ger\u00e4te-ID des Wechselrichters, wie sie am Wechselrichter selbst konfiguriert ist. Der Standardwert von SolarEdge ist 1."
+                        },
+                        "name": "Weitere Optionen"
+                    }
+                }
+            },
+            "tcp": {
+                "data": {
+                    "host": "Host",
+                    "port": "Port"
+                },
+                "data_description": {
+                    "host": "Der Hostname oder die IP-Adresse deines SolarEdge-Wechselrichters. Modbus TCP muss zun\u00e4chst in den Installateur-Einstellungen des Wechselrichters aktiviert werden.",
+                    "port": "Der TCP-Port, auf dem der Wechselrichter auf Modbus-Anfragen wartet. Die SolarEdge-Standardeinstellung ist 1502."
+                },
+                "description": "Richte einen Wechselrichter ein, der \u00fcber das Netzwerk angebunden ist.",
+                "sections": {
+                    "more_options": {
+                        "data": {
+                            "unit_id": "Ger\u00e4te-ID"
+                        },
+                        "data_description": {
+                            "unit_id": "Die Modbus-Ger\u00e4te-ID des Wechselrichters, wie sie am Wechselrichter selbst konfiguriert ist. Der Standardwert von SolarEdge ist 1."
+                        },
+                        "name": "Weitere Optionen"
+                    }
+                }
+            },
+            "user": {
+                "description": "Stelle \u00fcber Modbus eine Verbindung zu deinem SolarEdge-Wechselrichter her, um deine PV-Energieerzeugung lokal zu \u00fcberwachen.",
+                "menu_options": {
+                    "serial": "Seriell (RS485)",
+                    "tcp": "Netzwerk (Modbus TCP)"
+                }
+            },
+            "zeroconf_confirm": {
+                "description": "M\u00f6chtest du {name} unter {host} einrichten?",
+                "title": "SolarEdge-Wechselrichter entdeckt"
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "on_grid": {
+                "name": "Netzparallel",
+                "state": {
+                    "off": "Nein",
+                    "on": "Ja"
+                }
+            }
+        },
+        "number": {
+            "active_power_limit": {
+                "name": "Wirkleistungsbegrenzung"
+            },
+            "backup_reserve": {
+                "name": "Backup-Reserve"
+            },
+            "charge_limit": {
+                "name": "Grenzwert f\u00fcr Speicherladung"
+            },
+            "cos_phi": {
+                "name": "Leistungsfaktor-Sollwert"
+            },
+            "discharge_limit": {
+                "name": "Grenzwert f\u00fcr Speicherentladung"
+            },
+            "external_production_max": {
+                "name": "Maximale externe Erzeugung"
+            },
+            "site_limit": {
+                "name": "Einspeisebegrenzung der Anlage"
+            }
+        },
+        "select": {
+            "export_control_limit_type": {
+                "name": "Art der Einspeisebegrenzung",
+                "state": {
+                    "per_phase": "Pro Phase",
+                    "total": "Gesamt"
+                }
+            },
+            "export_control_mode": {
+                "name": "Einspeisebegrenzung",
+                "state": {
+                    "disabled": "Deaktiviert",
+                    "export_control_consumption_meter": "Verbrauchsz\u00e4hler",
+                    "export_control_export_import_meter": "Zweirichtungsz\u00e4hler",
+                    "production_control": "Erzeugungssteuerung"
+                }
+            },
+            "storage_ac_charge_policy": {
+                "name": "Speicher AC-Laderichtlinie",
+                "state": {
+                    "always": "Immer",
+                    "disabled": "Deaktiviert",
+                    "fixed_energy_limit": "Feste Energiebegrenzung",
+                    "percent_of_production": "Erzeugungsprozentsatz"
+                }
+            },
+            "storage_command_mode": {
+                "name": "Speicherbefehlsmodus",
+                "state": {
+                    "charge_from_clipped_solar": "Von PV-\u00dcberschuss laden",
+                    "charge_from_solar": "Von PV laden",
+                    "charge_from_solar_and_grid": "Von PV und Netz laden",
+                    "discharge_to_maximize_export": "Zur Einspeisungsmaximierung entladen",
+                    "discharge_to_minimize_import": "Zur Einspeisungsminimierung entladen",
+                    "maximize_self_consumption": "Eigenverbrauch maximieren",
+                    "solar_only": "Nur PV"
+                }
+            },
+            "storage_control_mode": {
+                "name": "Speichersteuerungsmodus",
+                "state": {
+                    "backup_only": "Nur Backup",
+                    "disabled": "Deaktiviert",
+                    "maximize_self_consumption": "Eigenverbrauch maximieren",
+                    "remote_control": "Fernsteuerung",
+                    "time_of_use": "Nutzungszeit"
+                }
+            },
+            "storage_default_mode": {
+                "name": "Speicher-Standardmodus",
+                "state": {
+                    "charge_from_clipped_solar": "Von PV-\u00dcberschuss laden",
+                    "charge_from_solar": "Von PV laden",
+                    "charge_from_solar_and_grid": "Von PV und Netz laden",
+                    "discharge_to_maximize_export": "Zur Einspeisungsmaximierung entladen",
+                    "discharge_to_minimize_import": "Zur Einspeisungsminimierung entladen",
+                    "maximize_self_consumption": "Eigenverbrauch maximieren",
+                    "solar_only": "Nur PV"
+                }
+            }
+        },
+        "sensor": {
+            "battery_status": {
+                "name": "Status",
+                "state": {
+                    "charge": "Ladung",
+                    "discharge": "Entladung",
+                    "fault": "St\u00f6rung",
+                    "idle": "Leerlauf",
+                    "init": "Initialisierung",
+                    "off": "Aus",
+                    "power_saving": "Energieeinsparung",
+                    "preserve_charge": "Ladungserhaltung",
+                    "standby": "Standby"
+                }
+            },
+            "current_phase_a": {
+                "name": "Stromst\u00e4rke L1"
+            },
+            "current_phase_b": {
+                "name": "Stromst\u00e4rke L2"
+            },
+            "current_phase_c": {
+                "name": "Stromst\u00e4rke L3"
+            },
+            "dc_current": {
+                "name": "DC-Stromst\u00e4rke"
+            },
+            "dc_power": {
+                "name": "DC-Leistung"
+            },
+            "dc_voltage": {
+                "name": "DC-Spannung"
+            },
+            "energy_available": {
+                "name": "Verf\u00fcgbare Energie"
+            },
+            "energy_exported": {
+                "name": "Eingespeiste Energie"
+            },
+            "energy_exported_phase_a": {
+                "name": "Eingespeiste Energie L1"
+            },
+            "energy_exported_phase_b": {
+                "name": "Eingespeiste Energie L2"
+            },
+            "energy_exported_phase_c": {
+                "name": "Eingespeiste Energie L3"
+            },
+            "energy_imported": {
+                "name": "Bezogene Energie"
+            },
+            "energy_imported_phase_a": {
+                "name": "Bezogene Energie L1"
+            },
+            "energy_imported_phase_b": {
+                "name": "Bezogene Energie L2"
+            },
+            "energy_imported_phase_c": {
+                "name": "Bezogene Energie L3"
+            },
+            "energy_max": {
+                "name": "Nutzbare Kapazit\u00e4t"
+            },
+            "inverter_status": {
+                "name": "Status",
+                "state": {
+                    "fault": "St\u00f6rung",
+                    "off": "Aus",
+                    "producing": "Erzeugung",
+                    "shutting_down": "Wird heruntergefahren",
+                    "sleeping": "Ruhezustand",
+                    "standby": "Standby",
+                    "starting": "Wird gestartet",
+                    "throttled": "Gedrosselt"
+                }
+            },
+            "max_charge_peak_power": {
+                "name": "Maximale Ladespitzenleistung"
+            },
+            "max_charge_power": {
+                "name": "Maximale Ladeleistung"
+            },
+            "max_discharge_peak_power": {
+                "name": "Maximale Entladespitzenleistung"
+            },
+            "max_discharge_power": {
+                "name": "Maximale Entladeleistung"
+            },
+            "power_phase_a": {
+                "name": "Leistung L1"
+            },
+            "power_phase_b": {
+                "name": "Leistung L2"
+            },
+            "power_phase_c": {
+                "name": "Leistung L3"
+            },
+            "rated_energy": {
+                "name": "Nennleistung"
+            },
+            "state_of_energy": {
+                "name": "Energiezustand"
+            },
+            "state_of_health": {
+                "name": "Zustandsbewertung"
+            },
+            "storage_state_of_charge": {
+                "name": "Speicher-Ladezustand"
+            },
+            "temperature_max": {
+                "name": "Maximaltemperatur"
+            },
+            "voltage_phase_ab": {
+                "name": "Spannung L1-L2"
+            },
+            "voltage_phase_an": {
+                "name": "Spannung L1-N"
+            },
+            "voltage_phase_bc": {
+                "name": "Spannung L2-L3"
+            },
+            "voltage_phase_bn": {
+                "name": "Spannung L2-N"
+            },
+            "voltage_phase_ca": {
+                "name": "Spannung L3-L1"
+            },
+            "voltage_phase_cn": {
+                "name": "Spannung L3-N"
+            }
+        },
+        "switch": {
+            "external_production": {
+                "name": "Externe Erzeugung"
+            },
+            "negative_site_limit": {
+                "name": "Negative Anlagenbegrenzung"
+            }
+        }
+    },
+    "exceptions": {
+        "communication_error": {
+            "message": "Bei der Kommunikation mit dem SolarEdge-Wechselrichter ist ein Fehler aufgetreten: {error}"
+        },
+        "identity_unavailable": {
+            "message": "Der Wechselrichter hat seine Identit\u00e4t nicht gemeldet, daher kann nicht best\u00e4tigt werden, dass es sich um den Wechselrichter handelt, f\u00fcr den dieser Eintrag erstellt wurde."
+        },
+        "link_settings_in_use": {
+            "message": "Der Wechselrichter kann mit diesen Verbindungseinstellungen nicht eingerichtet werden: {error}"
+        },
+        "measurements_unavailable": {
+            "message": "Der Wechselrichter hat seine Messwerte nicht \u00fcbermittelt, daher ist noch nicht bekannt, \u00fcber welche Sensoren er verf\u00fcgt."
+        },
+        "no_solaredge_device": {
+            "message": "Das konfigurierte Modbus-Ger\u00e4t meldet sich nicht als SolarEdge-Wechselrichter."
+        },
+        "rejected_value": {
+            "message": "Der Wert f\u00fcr den SolarEdge-Wechselrichter wurde abgelehnt: {error}"
+        },
+        "wrong_inverter": {
+            "message": "Es antwortet ein anderer Wechselrichter als der, f\u00fcr den dieser Eintrag eingerichtet wurde.  Passe den Eintrag so an, dass er auf das richtige Ger\u00e4t verweist."
+        }
+    }
+}

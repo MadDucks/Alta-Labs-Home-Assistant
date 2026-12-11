@@ -1,0 +1,1399 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "T\u00e1 an tseirbh\u00eds cumraithe cheana f\u00e9in"
+        },
+        "error": {
+            "bot_logout_failed": "Theip ar log\u00e1il amach as bota Telegram. D\u00e9an iarracht ar\u00eds ar ball.",
+            "invalid_api_key": "Eochair API neamhbhail\u00ed",
+            "invalid_proxy_url": "{proxy_url_error}",
+            "invalid_trusted_networks": "L\u00edonra iontaofa neamhbhail\u00ed: {error_message}",
+            "invalid_url": "N\u00ed m\u00f3r don URL tos\u00fa le https",
+            "no_url_available": "T\u00e1 URL ag teast\u00e1il \u00f3s rud \u00e9 nach bhfuil URL seachtrach cumraithe agat i Home Assistant",
+            "telegram_error": "Earr\u00e1id \u00f3 Telegram: {error_message}"
+        },
+        "step": {
+            "reauth_confirm": {
+                "data": {
+                    "api_key": "Eochair API"
+                },
+                "data_description": {
+                    "api_key": "Comhartha API do bhota."
+                },
+                "title": "Ath-fh\u00edordheimhni\u00fa bot Telegram"
+            },
+            "reconfigure": {
+                "data": {
+                    "platform": "Ard\u00e1n"
+                },
+                "data_description": {
+                    "platform": "Cur i bhfeidhm bot Telegram"
+                },
+                "description": "Athchumraigh bot Telegram",
+                "sections": {
+                    "additional_settings": {
+                        "data": {
+                            "api_endpoint": "Cr\u00edochphointe API",
+                            "proxy_url": "URL seachfhreastala\u00ed"
+                        },
+                        "data_description": {
+                            "api_endpoint": "Cr\u00edochphointe freastala\u00ed API bot Telegram.\nBeidh an bot **glas\u00e1ilte amach ar feadh 10 n\u00f3im\u00e9ad** m\u00e1 athra\u00edonn t\u00fa ar ais go dt\u00ed an r\u00e9amhshocr\u00fa.\nR\u00e9amhshocr\u00fa: `{default_api_endpoint}`.",
+                            "proxy_url": "URL seachfhreastala\u00ed m\u00e1 t\u00e1 ceann \u00e1 \u00fas\u00e1id, agus ainm \u00fas\u00e1ideora agus pasfhocal san \u00e1ireamh m\u00e1s mian leat.\n({socks_url})"
+                        },
+                        "name": "Socruithe breise"
+                    }
+                },
+                "title": "Socr\u00fa bot Telegram"
+            },
+            "user": {
+                "data": {
+                    "platform": "Ard\u00e1n"
+                },
+                "data_description": {
+                    "api_key": "Comhartha API do bhota.",
+                    "platform": "Cur i bhfeidhm bot Telegram"
+                },
+                "description": "Chun bot Telegram a chruth\u00fa, lean na c\u00e9imeanna seo:\n\n1. Oscail Telegram agus cuir t\u00fas le comhr\u00e1 le [{botfather_username}]({botfather_url}).\n1. Seol an t-ord\u00fa `/newbot`.\n1. Lean na treoracha chun do bot a chruth\u00fa agus do chomhartha API a fh\u00e1il.",
+                "sections": {
+                    "additional_settings": {
+                        "data": {
+                            "api_endpoint": "Cr\u00edochphointe API",
+                            "proxy_url": "URL seachfhreastala\u00ed"
+                        },
+                        "data_description": {
+                            "api_endpoint": "Cr\u00edochphointe freastala\u00ed API bot Telegram.\nBeidh an bot **glas\u00e1ilte amach ar feadh 10 n\u00f3im\u00e9ad** m\u00e1 athra\u00edonn t\u00fa ar ais go dt\u00ed an r\u00e9amhshocr\u00fa.\nR\u00e9amhshocr\u00fa: `{default_api_endpoint}`.",
+                            "proxy_url": "URL seachfhreastala\u00ed m\u00e1 t\u00e1 ceann \u00e1 \u00fas\u00e1id, agus ainm \u00fas\u00e1ideora agus pasfhocal san \u00e1ireamh m\u00e1s mian leat.\n({socks_url})"
+                        },
+                        "name": "Socruithe breise"
+                    }
+                }
+            },
+            "webhooks": {
+                "data": {
+                    "trusted_networks": "L\u00edonra\u00ed iontaofa",
+                    "url": "URL"
+                },
+                "data_description": {
+                    "trusted_networks": "ACL rochtana freastala\u00ed Telegram mar liosta.\nR\u00e9amhshocr\u00fa: 149.154.160.0/20, 91.108.4.0/22",
+                    "url": "Ceadaigh an URL seachtrach a athscr\u00edobh \u00f3 chumra\u00edocht an Ch\u00fant\u00f3ra Baile le haghaidh socruithe \u00e9ags\u00fala."
+                },
+                "title": "Cumra\u00edocht l\u00edonra Webhooks"
+            }
+        }
+    },
+    "config_subentries": {
+        "allowed_chat_ids": {
+            "abort": {
+                "already_configured": "Comhr\u00e1 cumraithe cheana f\u00e9in",
+                "entry_not_loaded": "N\u00edl {telegram_bot} luchtaithe"
+            },
+            "entry_type": "ID comhr\u00e1 ceadaithe",
+            "error": {
+                "chat_not_found": "N\u00edor aims\u00edodh an comhr\u00e1",
+                "telegram_error": "Earr\u00e1id \u00f3 Telegram: {error_message}"
+            },
+            "initiate_flow": {
+                "user": "Cuir ID comhr\u00e1 ceadaithe leis"
+            },
+            "step": {
+                "user": {
+                    "data": {
+                        "chat_id": "Aitheantas Comhr\u00e1"
+                    },
+                    "data_description": {
+                        "chat_id": "Aitheantas a l\u00e9ir\u00edonn an t-\u00fas\u00e1ideoir n\u00f3 an gr\u00fapa comhr\u00e1 ar f\u00e9idir teachtaireachta\u00ed a sheoladh chuige."
+                    },
+                    "description": "Sula dt\u00e9ann t\u00fa ar aghaidh, seol aon teachtaireacht chuig do bhot: [{bot_username}]({bot_url}). T\u00e1 s\u00e9 seo riachtanach mar go gcuireann Telegram cosc \u200b\u200bar bhota\u00ed comhr\u00e1ite a thionscnamh le h\u00fas\u00e1ideoir\u00ed.\n\nAnsin lean na c\u00e9imeanna seo chun d\u2019aitheantas comhr\u00e1 a fh\u00e1il:\n\n1. Oscail Telegram agus cuir t\u00fas le comhr\u00e1 le [{id_bot_username}]({id_bot_url}).\n\n1. Seol aon teachtaireacht chuig an mbot.\n\n1. T\u00e1 d\u2019aitheantas comhr\u00e1 i r\u00e9imse `ID` fhreagra an bhot.\n\nAn comhr\u00e1 is d\u00e9ana\u00ed: {most_recent_chat}",
+                    "title": "Cuir comhr\u00e1 leis"
+                }
+            }
+        }
+    },
+    "entity": {
+        "event": {
+            "update_event": {
+                "name": "Nuashonraigh imeacht",
+                "state_attributes": {
+                    "args": {
+                        "name": "Arg\u00f3int\u00ed ordaithe faighte"
+                    },
+                    "chat_id": {
+                        "name": "Aitheantas Comhr\u00e1"
+                    },
+                    "command": {
+                        "name": "Ord\u00fa faighte"
+                    },
+                    "data": {
+                        "name": "Iarratas ar ghlao ar ais faighte"
+                    },
+                    "date": {
+                        "name": "D\u00e1ta/am faighte"
+                    },
+                    "event_type": {
+                        "state": {
+                            "telegram_attachment": "Ceangalt\u00e1n faighte",
+                            "telegram_callback": "Iarratas ar aisghlao faighte",
+                            "telegram_command": "Ord\u00fa faighte",
+                            "telegram_sent": "Teachtaireacht seolta",
+                            "telegram_text": "Teachtaireacht t\u00e9acs faighte"
+                        }
+                    },
+                    "file_id": {
+                        "name": "Aitheantas comhaid faighte"
+                    },
+                    "file_mime_type": {
+                        "name": "Cine\u00e1l MIME comhaid a fuarthas"
+                    },
+                    "file_name": {
+                        "name": "Ainm comhaid faighte"
+                    },
+                    "file_size": {
+                        "name": "M\u00e9id an chomhaid a fuarthas (b\u00e9iteanna)"
+                    },
+                    "from_first": {
+                        "name": "Faighte \u00d3 ch\u00e9adainm"
+                    },
+                    "from_last": {
+                        "name": "Fuarthas \u00f3 shloinne"
+                    },
+                    "id": {
+                        "name": "Aitheantas"
+                    },
+                    "message_id": {
+                        "name": "Aitheantas teachtaireachta seolta"
+                    },
+                    "message_tag": {
+                        "name": "Clib teachtaireachta seolta"
+                    },
+                    "message_thread_id": {
+                        "name": "Aitheantas sn\u00e1ithe teachtaireachta a fuarthas"
+                    },
+                    "text": {
+                        "name": "T\u00e9acs/fotheideal faighte"
+                    },
+                    "user_id": {
+                        "name": "Fuarthas \u00f3 ID \u00fas\u00e1ideora"
+                    }
+                }
+            }
+        }
+    },
+    "exceptions": {
+        "action_failed": {
+            "message": "Theip ar an ngn\u00edomh. {error}"
+        },
+        "allowlist_external_dirs_error": {
+            "message": "N\u00edl cos\u00e1n an chomhaid cumraithe in allowlist_external_dirs."
+        },
+        "cannot_connect": {
+            "message": "N\u00edorbh fh\u00e9idir nascadh le Telegram."
+        },
+        "entry_not_loaded": {
+            "message": "N\u00edl {telegram_bot} luchtaithe"
+        },
+        "failed_to_load_url": {
+            "message": "Theip ar an URL a l\u00f3d\u00e1il: {error}"
+        },
+        "invalid_chat_ids": {
+            "message": "Aitheant\u00f3ir\u00ed comhr\u00e1 neamhbhail\u00ed: {chat_ids}. Cumraigh na haitheantais comhr\u00e1 do {bot_name} le do thoil."
+        },
+        "invalid_directory_path": {
+            "message": "Cos\u00e1n eolaire neamhbhail\u00ed: {directory_path}. N\u00ed f\u00e9idir `~` n\u00e1 `..` a bheith sa chos\u00e1n."
+        },
+        "invalid_file_name": {
+            "message": "Ainm comhaid neamhbhail\u00ed: {file_name}. N\u00ed f\u00e9idir `~`, `..`, `/` n\u00e1 `\\` a bheith san ainm comhaid."
+        },
+        "invalid_inline_keyboard": {
+            "message": "Luach neamhbhail\u00ed don mh\u00e9archl\u00e1r inl\u00edne. N\u00ed ghlactar ach le teaghr\u00e1in n\u00f3 liosta\u00ed."
+        },
+        "invalid_notify_entity": {
+            "message": "Eintiteas f\u00f3gra neamhbhail\u00ed: {entity_id}"
+        },
+        "missing_allowed_chat_ids": {
+            "message": "N\u00edor aims\u00edodh aon aitheant\u00f3ir\u00ed comhr\u00e1 ceadaithe. Cuir aitheant\u00f3ir\u00ed comhr\u00e1 ceadaithe leis do {bot_name}."
+        },
+        "missing_input": {
+            "message": "T\u00e1 {field} riachtanach."
+        },
+        "missing_notify_entities": {
+            "message": "Sonraigh eintiteas f\u00f3gra amh\u00e1in ar a laghad."
+        },
+        "multiple_errors": {
+            "message": "Theip ar an ngn\u00edomh le roinnt earr\u00e1id\u00ed.\n{errors}"
+        }
+    },
+    "issues": {
+        "deprecated_timeout_parameter": {
+            "fix_flow": {
+                "step": {
+                    "confirm": {
+                        "title": "T\u00e1 an paraim\u00e9adar `timeout` do {integration_title} \u00e1 bhaint"
+                    }
+                }
+            },
+            "title": "T\u00e1 an paraim\u00e9adar `timeout` do {integration_title} \u00e1 bhaint"
+        },
+        "migrate_chat_ids_in_target": {
+            "fix_flow": {
+                "step": {
+                    "confirm": {
+                        "title": "T\u00e1 an paraim\u00e9adar `target` do {integration_title} \u00e1 bhaint"
+                    }
+                }
+            },
+            "title": "T\u00e1 an paraim\u00e9adar `target` do {integration_title} \u00e1 bhaint"
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "parse_mode": "M\u00f3d pars\u00e1la"
+                },
+                "data_description": {
+                    "parse_mode": "M\u00f3d pars\u00e1la r\u00e9amhshocraithe do theachtaireachta\u00ed mura bhfuil s\u00e9 sainr\u00e1ite i sonra\u00ed an teachtaireachta."
+                },
+                "title": "Cumraigh bot Telegram"
+            }
+        }
+    },
+    "selector": {
+        "authentication": {
+            "options": {
+                "basic": "Bun\u00fasach",
+                "bearer_token": "Comhartha iompr\u00f3ra",
+                "digest": "D\u00edolaim"
+            }
+        },
+        "chat_action": {
+            "options": {
+                "choose_sticker": "Ag roghn\u00fa gream\u00e1in",
+                "find_location": "Su\u00edomh a aimsi\u00fa",
+                "record_video": "F\u00edse\u00e1n a thaifeadadh",
+                "record_video_note": "N\u00f3ta f\u00edse a thaifeadadh",
+                "record_voice": "Taifeadadh gutha",
+                "typing": "Cl\u00f3scr\u00edobh",
+                "upload_document": "Doicim\u00e9ad \u00e1 uasl\u00f3d\u00e1il",
+                "upload_photo": "Ag uasl\u00f3d\u00e1il grianghraf",
+                "upload_video": "Ag uasl\u00f3d\u00e1il f\u00edse\u00e1in",
+                "upload_video_note": "N\u00f3ta f\u00edse \u00e1 uasl\u00f3d\u00e1il",
+                "upload_voice": "Ag uasl\u00f3d\u00e1il gutha"
+            }
+        },
+        "media": {
+            "fields": {
+                "authentication": "F\u00edordheimhni\u00fa",
+                "caption": "Fotheideal",
+                "file": "Comhad",
+                "media_type": "Cine\u00e1l me\u00e1n",
+                "password": "Pasfhocal",
+                "url": "URL",
+                "username": "Ainm \u00fas\u00e1ideora",
+                "verify_ssl": "F\u00edoraigh SSL"
+            }
+        },
+        "media_type": {
+            "options": {
+                "animation": "Beochan",
+                "audio": "Fuaim",
+                "document": "Doicim\u00e9ad",
+                "photo": "Grianghraf",
+                "video": "F\u00edse\u00e1n"
+            }
+        },
+        "parse_mode": {
+            "options": {
+                "html": "HTML",
+                "markdown": "Markdown (Oidhreacht)",
+                "markdownv2": "MarkdownV2",
+                "plain_text": "T\u00e9acs simpl\u00ed"
+            }
+        },
+        "platforms": {
+            "options": {
+                "broadcast": "Craoladh",
+                "polling": "V\u00f3ta\u00edocht",
+                "webhooks": "Cr\u00faca\u00ed Gr\u00e9as\u00e1in"
+            }
+        }
+    },
+    "services": {
+        "answer_callback_query": {
+            "description": "Freagra\u00edonn s\u00e9 seo d\u2019fhiosr\u00fach\u00e1n glao-ar-ais a th\u00e1inig tr\u00ed chlice\u00e1il ar chnaipe m\u00e9archl\u00e1ir ar l\u00edne. Taispe\u00e1nfar an freagra don \u00fas\u00e1ideoir mar fh\u00f3gra ag barr an sc\u00e1ile\u00e1in comhr\u00e1 n\u00f3 mar fhol\u00e1ireamh.",
+            "fields": {
+                "callback_query_id": {
+                    "description": "Aitheantas uath\u00fail an fhreagra ar aisghlao.",
+                    "name": "ID fiosr\u00fach\u00e1in ar aisghlao"
+                },
+                "config_entry_id": {
+                    "description": "An iontr\u00e1il chumra\u00edochta a l\u00e9ir\u00edonn an bot Telegram chun an fiosr\u00fach\u00e1n glao ar ais a fhreagairt.",
+                    "name": "ID iontr\u00e1la cumra\u00edochta"
+                },
+                "message": {
+                    "description": "Corp teachtaireachta t\u00e9acs neamhfhorm\u00e1idithe an fh\u00f3gra.",
+                    "name": "Teachtaireacht"
+                },
+                "show_alert": {
+                    "description": "Taispe\u00e1in f\u00f3gra buan.",
+                    "name": "Taispe\u00e1in fol\u00e1ireamh"
+                }
+            },
+            "name": "Freagair fiosr\u00fach\u00e1n ar aisghlao"
+        },
+        "delete_message": {
+            "description": "Scriosann s\u00e9 teachtaireacht a seoladh roimhe seo.",
+            "fields": {
+                "chat_id": {
+                    "description": "ID an chomhr\u00e1 inar cheart an teachtaireacht a scriosadh.",
+                    "name": "Aitheantas Comhr\u00e1"
+                },
+                "config_entry_id": {
+                    "description": "An iontr\u00e1il chumra\u00edochta a l\u00e9ir\u00edonn an bot Telegram chun an teachtaireacht a scriosadh.",
+                    "name": "ID iontr\u00e1la cumra\u00edochta"
+                },
+                "entity_id": {
+                    "description": "Spriocanna f\u00f3gra.",
+                    "name": "F\u00f3gra a thabhairt don sprioc"
+                },
+                "message_id": {
+                    "description": "Aitheantas an teachtaireachta at\u00e1 le scriosadh.",
+                    "name": "Aitheantas Teachtaireachta"
+                }
+            },
+            "name": "Scrios an teachtaireacht",
+            "sections": {
+                "additional_fields": {
+                    "name": "Roghanna breise"
+                }
+            }
+        },
+        "download_file": {
+            "description": "\u00cdosl\u00f3d\u00e1il an comhad chuig cos\u00e1n \u00e1iti\u00fail.",
+            "fields": {
+                "config_entry_id": {
+                    "description": "An iontr\u00e1il chumra\u00edochta a l\u00e9ir\u00edonn an bot Telegram chun an comhad a fh\u00e1il.",
+                    "name": "ID iontr\u00e1la cumra\u00edochta"
+                },
+                "directory_path": {
+                    "description": "Cos\u00e1n eolaire \u00e1iti\u00fail chun an comhad a sh\u00e1bh\u00e1il ann. Is \u00e9 an r\u00e9amhshocr\u00fa n\u00e1 an t-eolaire 'telegram_bot' laistigh d'eolaire cumra\u00edochta Home Assistant.",
+                    "example": "/config/telegram_bot",
+                    "name": "Cos\u00e1n eolaire"
+                },
+                "file_id": {
+                    "description": "ID an chomhaid at\u00e1 le f\u00e1il.",
+                    "name": "Aitheantas Comhaid"
+                },
+                "file_name": {
+                    "description": "Ainm le an comhad a sh\u00e1bh\u00e1il mar. Mura gcuirtear ar f\u00e1il \u00e9, \u00fas\u00e1idfear an t-ainm comhaid bunaidh.",
+                    "name": "Ainm comhaid"
+                }
+            },
+            "name": "\u00cdosl\u00f3d\u00e1il comhad"
+        },
+        "edit_caption": {
+            "description": "Cuireann s\u00e9 fotheideal teachtaireachta a seoladh roimhe seo in eagar.",
+            "fields": {
+                "caption": {
+                    "description": "Corp teachtaireachta an fh\u00f3gra.",
+                    "name": "Fotheideal"
+                },
+                "chat_id": {
+                    "description": "Aitheantas an chomhr\u00e1 inar cheart an fotheideal a chur in eagar.",
+                    "name": "Aitheantas Comhr\u00e1"
+                },
+                "config_entry_id": {
+                    "description": "An iontr\u00e1il chumra\u00edochta a l\u00e9ir\u00edonn an bot Telegram chun an fotheideal a chur in eagar.",
+                    "name": "ID iontr\u00e1la cumra\u00edochta"
+                },
+                "entity_id": {
+                    "description": "Spriocanna f\u00f3gra.",
+                    "name": "F\u00f3gra a thabhairt don sprioc"
+                },
+                "inline_keyboard": {
+                    "description": "Liosta sraitheanna orduithe, scartha le cam\u00f3ga, chun m\u00e9archl\u00e1r saincheaptha inl\u00edne a chruth\u00fa le cnaip\u00ed agus sonra\u00ed glaonna ar ais gaolmhara leo.",
+                    "name": "M\u00e9archl\u00e1r inl\u00edne"
+                },
+                "message_id": {
+                    "description": "Aitheantas an teachtaireachta at\u00e1 le heagarth\u00f3ireacht.",
+                    "name": "Aitheantas Teachtaireachta"
+                }
+            },
+            "name": "Cuir an fotheideal in eagar",
+            "sections": {
+                "additional_fields": {
+                    "name": "Roghanna breise"
+                }
+            }
+        },
+        "edit_message": {
+            "description": "Cuireann s\u00e9 teachtaireacht a seoladh roimhe seo in eagar.",
+            "fields": {
+                "chat_id": {
+                    "description": "ID an chomhr\u00e1 inar cheart an teachtaireacht a chur in eagar.",
+                    "name": "Aitheantas Comhr\u00e1"
+                },
+                "config_entry_id": {
+                    "description": "An iontr\u00e1il chumra\u00edochta a l\u00e9ir\u00edonn an bot Telegram chun an teachtaireacht a chur in eagar.",
+                    "name": "ID iontr\u00e1la cumra\u00edochta"
+                },
+                "disable_web_page_preview": {
+                    "description": "D\u00edchumasaigh r\u00e9amhamhairc nasc le haghaidh naisc sa teachtaireacht.",
+                    "name": "D\u00edchumasaigh r\u00e9amhamharc leathanaigh ghr\u00e9as\u00e1in"
+                },
+                "entity_id": {
+                    "description": "Spriocanna f\u00f3gra.",
+                    "name": "F\u00f3gra a thabhairt don sprioc"
+                },
+                "inline_keyboard": {
+                    "description": "Liosta sraitheanna orduithe, scartha le cam\u00f3ga, chun m\u00e9archl\u00e1r saincheaptha inl\u00edne a chruth\u00fa le cnaip\u00ed agus sonra\u00ed glaonna ar ais gaolmhara leo.",
+                    "name": "M\u00e9archl\u00e1r inl\u00edne"
+                },
+                "message": {
+                    "description": "Corp teachtaireachta an fh\u00f3gra.",
+                    "name": "Teachtaireacht"
+                },
+                "message_id": {
+                    "description": "Aitheantas an teachtaireachta at\u00e1 le heagarth\u00f3ireacht.",
+                    "name": "Aitheantas Teachtaireachta"
+                },
+                "parse_mode": {
+                    "description": "Pars\u00e1la\u00ed don t\u00e9acs teachtaireachta.\nF\u00e9ach [roghanna form\u00e1idithe]({formatting_options_url}) le haghaidh tuilleadh sonra\u00ed.",
+                    "name": "M\u00f3d pars\u00e1la"
+                },
+                "title": {
+                    "description": "Teideal roghnach do d\u2019fh\u00f3gra. Comhd\u00f3far \u00e9 mar '%title\n%message'.",
+                    "name": "Teideal"
+                }
+            },
+            "name": "Cuir teachtaireacht in eagar",
+            "sections": {
+                "additional_fields": {
+                    "name": "Roghanna breise"
+                }
+            }
+        },
+        "edit_message_media": {
+            "description": "Cuireann s\u00e9 \u00e1bhar me\u00e1n teachtaireachta a seoladh roimhe seo in eagar.",
+            "fields": {
+                "authentication": {
+                    "description": "Sainigh c\u00e9n modh f\u00edordheimhnithe at\u00e1 le h\u00fas\u00e1id. Socraigh go 'Bun\u00fasach' le haghaidh f\u00edordheimhni\u00fa bun\u00fasach HTTP, 'Digest' le haghaidh f\u00edordheimhni\u00fa d\u00edolama HTTP, n\u00f3 'Comhartha iompr\u00f3ra' le haghaidh f\u00edordheimhni\u00fa comhartha iompr\u00f3ra OAuth 2.0.",
+                    "name": "Modh f\u00edordheimhnithe"
+                },
+                "caption": {
+                    "name": "Fotheideal"
+                },
+                "chat_id": {
+                    "description": "ID an chomhr\u00e1 inar cheart an teachtaireacht a chur in eagar.",
+                    "name": "Aitheantas Comhr\u00e1"
+                },
+                "config_entry_id": {
+                    "description": "An iontr\u00e1il chumra\u00edochta a l\u00e9ir\u00edonn an bot Telegram chun me\u00e1in an teachtaireachta a chur in eagar.",
+                    "name": "ID iontr\u00e1la cumra\u00edochta"
+                },
+                "entity_id": {
+                    "description": "Spriocanna f\u00f3gra.",
+                    "name": "F\u00f3gra a thabhairt don sprioc"
+                },
+                "file": {
+                    "description": "Cos\u00e1n \u00e1iti\u00fail chuig na me\u00e1in.",
+                    "name": "Comhad"
+                },
+                "inline_keyboard": {
+                    "description": "Liosta sraitheanna orduithe, scartha le cam\u00f3ga, chun m\u00e9archl\u00e1r saincheaptha inl\u00edne a chruth\u00fa le cnaip\u00ed agus sonra\u00ed glaonna ar ais gaolmhara leo.",
+                    "name": "M\u00e9archl\u00e1r inl\u00edne"
+                },
+                "media_type": {
+                    "description": "Cl\u00f3scr\u00edobh don mhe\u00e1n nua.",
+                    "name": "Cine\u00e1l me\u00e1n"
+                },
+                "message_id": {
+                    "description": "Aitheantas an teachtaireachta at\u00e1 le heagarth\u00f3ireacht.",
+                    "name": "Aitheantas Teachtaireachta"
+                },
+                "password": {
+                    "description": "Pasfhocal (n\u00f3 comhartha iompr\u00f3ra) le haghaidh URL a \u00e9il\u00edonn f\u00edordheimhni\u00fa.",
+                    "name": "Pasfhocal"
+                },
+                "url": {
+                    "description": "Cos\u00e1n iarg\u00falta chuig na me\u00e1in.",
+                    "name": "URL"
+                },
+                "username": {
+                    "description": "Ainm \u00fas\u00e1ideora le haghaidh URL a bhfuil f\u00edordheimhni\u00fa 'Bun\u00fasach' n\u00f3 'Digest' ag teast\u00e1il leis.",
+                    "name": "Ainm \u00fas\u00e1ideora"
+                },
+                "verify_ssl": {
+                    "description": "Cumasaigh n\u00f3 d\u00edchumasaigh f\u00edor\u00fa teastais SSL. D\u00edchumasaigh m\u00e1 t\u00e1 t\u00fa ag \u00edosl\u00f3d\u00e1il an chomhaid \u00f3 URL agus mura mian leat teastas SSL an fhreastala\u00ed a bhail\u00edocht\u00fa.",
+                    "name": "F\u00edoraigh SSL"
+                }
+            },
+            "name": "Cuir me\u00e1in teachtaireachta in eagar",
+            "sections": {
+                "additional_fields": {
+                    "name": "Roghanna breise"
+                },
+                "url_options": {
+                    "name": "Roghanna URL"
+                }
+            }
+        },
+        "edit_replymarkup": {
+            "description": "Cuireann s\u00e9 m\u00e9archl\u00e1r inl\u00edne teachtaireachta a seoladh roimhe seo in eagar.",
+            "fields": {
+                "chat_id": {
+                    "description": "ID an chomhr\u00e1 inar cheart an marc\u00e1il freagra a chur in eagar.",
+                    "name": "Aitheantas Comhr\u00e1"
+                },
+                "config_entry_id": {
+                    "description": "An iontr\u00e1il chumra\u00edochta a l\u00e9ir\u00edonn an bot Telegram chun an marc\u00e1il freagra a chur in eagar.",
+                    "name": "ID iontr\u00e1la cumra\u00edochta"
+                },
+                "entity_id": {
+                    "description": "Spriocanna f\u00f3gra.",
+                    "name": "F\u00f3gra a thabhairt don sprioc"
+                },
+                "inline_keyboard": {
+                    "description": "Liosta sraitheanna orduithe, scartha le cam\u00f3ga, chun m\u00e9archl\u00e1r saincheaptha inl\u00edne a chruth\u00fa le cnaip\u00ed agus sonra\u00ed glaonna ar ais gaolmhara leo.",
+                    "name": "M\u00e9archl\u00e1r inl\u00edne"
+                },
+                "message_id": {
+                    "description": "Aitheantas an teachtaireachta at\u00e1 le heagarth\u00f3ireacht.",
+                    "name": "Aitheantas Teachtaireachta"
+                }
+            },
+            "name": "Cuir marc\u00e1il freagra in eagar",
+            "sections": {
+                "additional_fields": {
+                    "name": "Roghanna breise"
+                }
+            }
+        },
+        "leave_chat": {
+            "description": "Baintear an bot as an gcomhr\u00e1.",
+            "fields": {
+                "chat_id": {
+                    "description": "Aitheantas comhr\u00e1 an ghr\u00fapa ar cheart an bot a bhaint as.",
+                    "name": "Aitheantas Comhr\u00e1"
+                },
+                "config_entry_id": {
+                    "description": "An iontr\u00e1il chumra\u00edochta a l\u00e9ir\u00edonn an bot Telegram chun an comhr\u00e1 a fh\u00e1g\u00e1il.",
+                    "name": "ID iontr\u00e1la cumra\u00edochta"
+                },
+                "entity_id": {
+                    "description": "Spriocanna f\u00f3gra.",
+                    "name": "F\u00f3gra a thabhairt don sprioc"
+                }
+            },
+            "name": "F\u00e1g an comhr\u00e1",
+            "sections": {
+                "additional_fields": {
+                    "name": "Roghanna breise"
+                }
+            }
+        },
+        "send_animation": {
+            "description": "Seolann beochan.",
+            "fields": {
+                "authentication": {
+                    "description": "Sainigh c\u00e9n modh f\u00edordheimhnithe at\u00e1 le h\u00fas\u00e1id. Socraigh go 'Bun\u00fasach' le haghaidh f\u00edordheimhni\u00fa bun\u00fasach HTTP, 'Digest' le haghaidh f\u00edordheimhni\u00fa d\u00edolama HTTP, n\u00f3 'Comhartha iompr\u00f3ra' le haghaidh f\u00edordheimhni\u00fa comhartha iompr\u00f3ra OAuth 2.0.",
+                    "name": "Modh f\u00edordheimhnithe"
+                },
+                "caption": {
+                    "name": "Fotheideal"
+                },
+                "chat_id": {
+                    "description": "Sraith d\u2019aitheantais comhr\u00e1 r\u00e9amh\u00fadaraithe chun an f\u00f3gra a sheoladh chucu. Mura bhfuil siad i l\u00e1thair, is \u00e9 an ch\u00e9ad aitheantas comhr\u00e1 ceadaithe an r\u00e9amhshocr\u00fa.",
+                    "name": "Aitheantas Comhr\u00e1"
+                },
+                "config_entry_id": {
+                    "description": "An iontr\u00e1il chumra\u00edochta a l\u00e9ir\u00edonn an bot Telegram chun an beochan a sheoladh.",
+                    "name": "ID iontr\u00e1la cumra\u00edochta"
+                },
+                "disable_notification": {
+                    "description": "Seolann s\u00e9 an teachtaireacht go ci\u00fain. N\u00ed bhfaighidh \u00fas\u00e1ideoir\u00ed iOS n\u00e1 \u00fas\u00e1ideoir\u00ed Gr\u00e9as\u00e1in f\u00f3gra, gheobhaidh \u00fas\u00e1ideoir\u00ed Android f\u00f3gra gan fhuaim.",
+                    "name": "D\u00edchumasaigh f\u00f3gra"
+                },
+                "entity_id": {
+                    "description": "Spriocanna f\u00f3gra.",
+                    "name": "F\u00f3gra a thabhairt don sprioc"
+                },
+                "file": {
+                    "description": "Cos\u00e1n \u00e1iti\u00fail chuig f\u00edse\u00e1n GIF n\u00f3 H.264/MPEG-4 AVC gan fhuaim.",
+                    "name": "Comhad"
+                },
+                "inline_keyboard": {
+                    "description": "Liosta sraitheanna orduithe, scartha le cam\u00f3ga, chun m\u00e9archl\u00e1r saincheaptha inl\u00edne a chruth\u00fa le cnaip\u00ed agus sonra\u00ed glaonna ar ais gaolmhara leo.",
+                    "name": "M\u00e9archl\u00e1r inl\u00edne"
+                },
+                "keyboard": {
+                    "description": "Liosta sraitheanna orduithe, scartha le cam\u00f3ga, chun m\u00e9archl\u00e1r saincheaptha a chruth\u00fa.",
+                    "name": "M\u00e9archl\u00e1r"
+                },
+                "message_tag": {
+                    "description": "Clib le haghaidh teachtaireachta seolta.",
+                    "name": "Clib teachtaireachta"
+                },
+                "message_thread_id": {
+                    "description": "Aitheant\u00f3ir uath\u00fail don sn\u00e1ithe teachtaireachta sprice (topaic) den fh\u00f3ram; do sh\u00e1rghr\u00fapa\u00ed f\u00f3ram amh\u00e1in.",
+                    "name": "Aitheantas sn\u00e1ithe teachtaireachta"
+                },
+                "parse_mode": {
+                    "description": "Pars\u00e1la\u00ed don t\u00e9acs teachtaireachta.\nF\u00e9ach [roghanna form\u00e1idithe]({formatting_options_url}) le haghaidh tuilleadh sonra\u00ed.",
+                    "name": "M\u00f3d Pars\u00e1la"
+                },
+                "password": {
+                    "description": "Pasfhocal (n\u00f3 comhartha iompr\u00f3ra) le haghaidh URL a \u00e9il\u00edonn f\u00edordheimhni\u00fa.",
+                    "name": "Pasfhocal"
+                },
+                "reply_to_message_id": {
+                    "description": "Marc\u00e1il an teachtaireacht mar fhreagra ar theachtaireacht roimhe seo.",
+                    "name": "Freagra ar ID teachtaireachta"
+                },
+                "url": {
+                    "description": "Cos\u00e1n cianda chuig f\u00edse\u00e1n GIF n\u00f3 H.264/MPEG-4 AVC gan fhuaim.",
+                    "name": "URL"
+                },
+                "username": {
+                    "description": "Ainm \u00fas\u00e1ideora le haghaidh URL a bhfuil f\u00edordheimhni\u00fa 'Bun\u00fasach' n\u00f3 'Digest' ag teast\u00e1il leis.",
+                    "name": "Ainm \u00fas\u00e1ideora"
+                },
+                "verify_ssl": {
+                    "description": "Cumasaigh n\u00f3 d\u00edchumasaigh f\u00edor\u00fa teastais SSL. D\u00edchumasaigh m\u00e1 t\u00e1 t\u00fa ag \u00edosl\u00f3d\u00e1il an chomhaid \u00f3 URL agus mura mian leat teastas SSL an fhreastala\u00ed a bhail\u00edocht\u00fa.",
+                    "name": "F\u00edoraigh SSL"
+                }
+            },
+            "name": "Seol beochan",
+            "sections": {
+                "additional_fields": {
+                    "name": "Roghanna breise"
+                },
+                "url_options": {
+                    "name": "Roghanna URL"
+                }
+            }
+        },
+        "send_chat_action": {
+            "description": "Seolann gn\u00edomh comhr\u00e1.",
+            "fields": {
+                "chat_action": {
+                    "description": "Gn\u00edomh comhr\u00e1 le seoladh.",
+                    "name": "Gn\u00edomh comhr\u00e1"
+                },
+                "chat_id": {
+                    "description": "Sraith d\u2019aitheantais comhr\u00e1 r\u00e9amh\u00fadaraithe chun an f\u00f3gra a sheoladh chucu. Mura bhfuil siad i l\u00e1thair, is \u00e9 an ch\u00e9ad aitheantas comhr\u00e1 ceadaithe an r\u00e9amhshocr\u00fa.",
+                    "name": "Aitheantas Comhr\u00e1"
+                },
+                "config_entry_id": {
+                    "description": "An iontr\u00e1il chumra\u00edochta a l\u00e9ir\u00edonn an bot Telegram chun an gn\u00edomh comhr\u00e1 a sheoladh.",
+                    "name": "ID iontr\u00e1la cumra\u00edochta"
+                },
+                "entity_id": {
+                    "description": "Spriocanna f\u00f3gra.",
+                    "name": "F\u00f3gra a thabhairt don sprioc"
+                },
+                "message_thread_id": {
+                    "description": "Aitheant\u00f3ir uath\u00fail don sn\u00e1ithe teachtaireachta sprice (topaic) den fh\u00f3ram; do sh\u00e1rghr\u00fapa\u00ed f\u00f3ram amh\u00e1in.",
+                    "name": "Aitheantas sn\u00e1ithe teachtaireachta"
+                }
+            },
+            "name": "Seol gn\u00edomh comhr\u00e1",
+            "sections": {
+                "additional_fields": {
+                    "name": "Roghanna breise"
+                }
+            }
+        },
+        "send_document": {
+            "description": "Seolann s\u00e9 doicim\u00e9ad.",
+            "fields": {
+                "authentication": {
+                    "description": "Sainigh c\u00e9n modh f\u00edordheimhnithe at\u00e1 le h\u00fas\u00e1id. Socraigh go 'Bun\u00fasach' le haghaidh f\u00edordheimhni\u00fa bun\u00fasach HTTP, 'Digest' le haghaidh f\u00edordheimhni\u00fa d\u00edolama HTTP, n\u00f3 'Comhartha iompr\u00f3ra' le haghaidh f\u00edordheimhni\u00fa comhartha iompr\u00f3ra OAuth 2.0.",
+                    "name": "Modh f\u00edordheimhnithe"
+                },
+                "caption": {
+                    "name": "Fotheideal"
+                },
+                "chat_id": {
+                    "description": "Sraith d\u2019aitheantais comhr\u00e1 r\u00e9amh\u00fadaraithe chun an f\u00f3gra a sheoladh chucu. Mura bhfuil siad i l\u00e1thair, is \u00e9 an ch\u00e9ad aitheantas comhr\u00e1 ceadaithe an r\u00e9amhshocr\u00fa.",
+                    "name": "Aitheantas Comhr\u00e1"
+                },
+                "config_entry_id": {
+                    "description": "An iontr\u00e1il chumra\u00edochta a l\u00e9ir\u00edonn an bot Telegram chun an doicim\u00e9ad a sheoladh.",
+                    "name": "ID iontr\u00e1la cumra\u00edochta"
+                },
+                "disable_notification": {
+                    "description": "Seolann s\u00e9 an teachtaireacht go ci\u00fain. N\u00ed bhfaighidh \u00fas\u00e1ideoir\u00ed iOS n\u00e1 \u00fas\u00e1ideoir\u00ed Gr\u00e9as\u00e1in f\u00f3gra, gheobhaidh \u00fas\u00e1ideoir\u00ed Android f\u00f3gra gan fhuaim.",
+                    "name": "D\u00edchumasaigh f\u00f3gra"
+                },
+                "entity_id": {
+                    "description": "Spriocanna f\u00f3gra.",
+                    "name": "F\u00f3gra a thabhairt don sprioc"
+                },
+                "file": {
+                    "description": "Cos\u00e1n \u00e1iti\u00fail chuig doicim\u00e9ad.",
+                    "name": "Comhad"
+                },
+                "inline_keyboard": {
+                    "description": "Liosta sraitheanna orduithe, scartha le cam\u00f3ga, chun m\u00e9archl\u00e1r saincheaptha inl\u00edne a chruth\u00fa le cnaip\u00ed agus sonra\u00ed glaonna ar ais gaolmhara leo.",
+                    "name": "M\u00e9archl\u00e1r inl\u00edne"
+                },
+                "keyboard": {
+                    "description": "Liosta sraitheanna orduithe, scartha le cam\u00f3ga, chun m\u00e9archl\u00e1r saincheaptha a chruth\u00fa.",
+                    "name": "M\u00e9archl\u00e1r"
+                },
+                "message_tag": {
+                    "description": "Clib le haghaidh teachtaireachta seolta.",
+                    "name": "Clib teachtaireachta"
+                },
+                "message_thread_id": {
+                    "description": "Aitheant\u00f3ir uath\u00fail don sn\u00e1ithe teachtaireachta sprice (topaic) den fh\u00f3ram; do sh\u00e1rghr\u00fapa\u00ed f\u00f3ram amh\u00e1in.",
+                    "name": "Aitheantas sn\u00e1ithe teachtaireachta"
+                },
+                "parse_mode": {
+                    "description": "Pars\u00e1la\u00ed don t\u00e9acs teachtaireachta.\nF\u00e9ach [roghanna form\u00e1idithe]({formatting_options_url}) le haghaidh tuilleadh sonra\u00ed.",
+                    "name": "M\u00f3d pars\u00e1la"
+                },
+                "password": {
+                    "description": "Pasfhocal (n\u00f3 comhartha iompr\u00f3ra) le haghaidh URL a \u00e9il\u00edonn f\u00edordheimhni\u00fa.",
+                    "name": "Pasfhocal"
+                },
+                "reply_to_message_id": {
+                    "description": "Marc\u00e1il an teachtaireacht mar fhreagra ar theachtaireacht roimhe seo.",
+                    "name": "Freagra ar ID teachtaireachta"
+                },
+                "url": {
+                    "description": "Cos\u00e1n iarg\u00falta chuig doicim\u00e9ad.",
+                    "name": "URL"
+                },
+                "username": {
+                    "description": "Ainm \u00fas\u00e1ideora le haghaidh URL a bhfuil f\u00edordheimhni\u00fa 'Bun\u00fasach' n\u00f3 'Digest' ag teast\u00e1il leis.",
+                    "name": "Ainm \u00fas\u00e1ideora"
+                },
+                "verify_ssl": {
+                    "description": "Cumasaigh n\u00f3 d\u00edchumasaigh f\u00edor\u00fa teastais SSL. D\u00edchumasaigh m\u00e1 t\u00e1 t\u00fa ag \u00edosl\u00f3d\u00e1il an chomhaid \u00f3 URL agus mura mian leat teastas SSL an fhreastala\u00ed a bhail\u00edocht\u00fa.",
+                    "name": "F\u00edoraigh SSL"
+                }
+            },
+            "name": "Seol doicim\u00e9ad",
+            "sections": {
+                "additional_fields": {
+                    "name": "Roghanna breise"
+                },
+                "url_options": {
+                    "name": "Roghanna URL"
+                }
+            }
+        },
+        "send_location": {
+            "description": "Seolann su\u00edomh.",
+            "fields": {
+                "chat_id": {
+                    "description": "Sraith d\u2019aitheantais comhr\u00e1 r\u00e9amh\u00fadaraithe chun an f\u00f3gra a sheoladh chucu. Mura bhfuil siad i l\u00e1thair, is \u00e9 an ch\u00e9ad aitheantas comhr\u00e1 ceadaithe an r\u00e9amhshocr\u00fa.",
+                    "name": "Aitheantas Comhr\u00e1"
+                },
+                "config_entry_id": {
+                    "description": "An iontr\u00e1il chumra\u00edochta a l\u00e9ir\u00edonn an bot Telegram chun an su\u00edomh a sheoladh.",
+                    "name": "ID iontr\u00e1la cumra\u00edochta"
+                },
+                "disable_notification": {
+                    "description": "Seolann s\u00e9 an teachtaireacht go ci\u00fain. N\u00ed bhfaighidh \u00fas\u00e1ideoir\u00ed iOS n\u00e1 \u00fas\u00e1ideoir\u00ed Gr\u00e9as\u00e1in f\u00f3gra, gheobhaidh \u00fas\u00e1ideoir\u00ed Android f\u00f3gra gan fhuaim.",
+                    "name": "D\u00edchumasaigh f\u00f3gra"
+                },
+                "entity_id": {
+                    "description": "Spriocanna f\u00f3gra.",
+                    "name": "F\u00f3gra a thabhairt don sprioc"
+                },
+                "inline_keyboard": {
+                    "description": "Liosta sraitheanna orduithe, scartha le cam\u00f3ga, chun m\u00e9archl\u00e1r saincheaptha inl\u00edne a chruth\u00fa le cnaip\u00ed agus sonra\u00ed glaonna ar ais gaolmhara leo.",
+                    "name": "M\u00e9archl\u00e1r inl\u00edne"
+                },
+                "keyboard": {
+                    "description": "Liosta sraitheanna orduithe, scartha le cam\u00f3ga, chun m\u00e9archl\u00e1r saincheaptha a chruth\u00fa.",
+                    "name": "M\u00e9archl\u00e1r"
+                },
+                "latitude": {
+                    "description": "An domhanleithead le seoladh.",
+                    "name": "Domhanleithead"
+                },
+                "longitude": {
+                    "description": "An domhanfhad le seoladh.",
+                    "name": "Domhanfhad"
+                },
+                "message_tag": {
+                    "description": "Clib le haghaidh teachtaireachta seolta.",
+                    "name": "Clib teachtaireachta"
+                },
+                "message_thread_id": {
+                    "description": "Aitheant\u00f3ir uath\u00fail don sn\u00e1ithe teachtaireachta sprice (topaic) den fh\u00f3ram; do sh\u00e1rghr\u00fapa\u00ed f\u00f3ram amh\u00e1in.",
+                    "name": "Aitheantas sn\u00e1ithe teachtaireachta"
+                },
+                "reply_to_message_id": {
+                    "description": "Marc\u00e1il an teachtaireacht mar fhreagra ar theachtaireacht roimhe seo.",
+                    "name": "Freagra ar ID teachtaireachta"
+                }
+            },
+            "name": "Seol su\u00edomh",
+            "sections": {
+                "additional_fields": {
+                    "name": "Roghanna breise"
+                }
+            }
+        },
+        "send_media_group": {
+            "description": "Seolann s\u00e9 gr\u00fapa grianghraf, f\u00edse\u00e1n, doicim\u00e9ad n\u00f3 fuaime mar albam. N\u00ed f\u00e9idir doicim\u00e9id agus comhaid fuaime a ghr\u00fap\u00e1il in albam ach amh\u00e1in le teachtaireachta\u00ed den chine\u00e1l c\u00e9anna.",
+            "fields": {
+                "chat_id": {
+                    "description": "Sraith d\u2019aitheantais comhr\u00e1 r\u00e9amh\u00fadaraithe chun an f\u00f3gra a sheoladh chucu. Mura bhfuil siad i l\u00e1thair, is \u00e9 an ch\u00e9ad aitheantas comhr\u00e1 ceadaithe an r\u00e9amhshocr\u00fa.",
+                    "name": "Aitheantas Comhr\u00e1"
+                },
+                "config_entry_id": {
+                    "description": "An iontr\u00e1il chumra\u00edochta a l\u00e9ir\u00edonn an bot Telegram le seoladh chuig an ngr\u00fapa me\u00e1n.",
+                    "name": "ID iontr\u00e1la cumra\u00edochta"
+                },
+                "disable_notification": {
+                    "description": "Seolann s\u00e9 an teachtaireacht go ci\u00fain. N\u00ed bhfaighidh \u00fas\u00e1ideoir\u00ed iOS n\u00e1 \u00fas\u00e1ideoir\u00ed Gr\u00e9as\u00e1in f\u00f3gra, gheobhaidh \u00fas\u00e1ideoir\u00ed Android f\u00f3gra gan fhuaim.",
+                    "name": "D\u00edchumasaigh f\u00f3gra"
+                },
+                "entity_id": {
+                    "description": "Spriocanna f\u00f3gra.",
+                    "name": "F\u00f3gra a thabhairt don sprioc"
+                },
+                "media": {
+                    "description": "Liosta me\u00e1n le seoladh.",
+                    "name": "Me\u00e1in"
+                },
+                "message_thread_id": {
+                    "description": "Aitheant\u00f3ir uath\u00fail don sn\u00e1ithe teachtaireachta sprice (topaic) den fh\u00f3ram; do sh\u00e1rghr\u00fapa\u00ed f\u00f3ram amh\u00e1in.",
+                    "name": "Aitheantas sn\u00e1ithe teachtaireachta"
+                },
+                "parse_mode": {
+                    "description": "Pars\u00e1la\u00ed don t\u00e9acs teachtaireachta.\nF\u00e9ach [roghanna form\u00e1idithe]({formatting_options_url}) le haghaidh tuilleadh sonra\u00ed.",
+                    "name": "M\u00f3d pars\u00e1la"
+                },
+                "protect_content": {
+                    "description": "Cosna\u00edonn s\u00e9 \u00e1bhar na teachtaireachta seolta \u00f3 bheith curtha ar aghaidh agus s\u00e1bh\u00e1ilte.",
+                    "name": "Cosain \u00e1bhar"
+                },
+                "reply_to_message_id": {
+                    "description": "Marc\u00e1il an teachtaireacht mar fhreagra ar theachtaireacht roimhe seo.",
+                    "name": "Freagra ar ID teachtaireachta"
+                }
+            },
+            "name": "Seol gr\u00fapa me\u00e1n",
+            "sections": {
+                "additional_fields": {
+                    "name": "Roghanna breise"
+                }
+            }
+        },
+        "send_message": {
+            "description": "Seolann s\u00e9 f\u00f3gra.",
+            "fields": {
+                "chat_id": {
+                    "description": "Sraith d\u2019aitheantais comhr\u00e1 r\u00e9amh\u00fadaraithe chun an f\u00f3gra a sheoladh chucu. Mura bhfuil siad i l\u00e1thair, is \u00e9 an ch\u00e9ad aitheantas comhr\u00e1 ceadaithe an r\u00e9amhshocr\u00fa.",
+                    "name": "Aitheantas Comhr\u00e1"
+                },
+                "config_entry_id": {
+                    "description": "An iontr\u00e1il chumra\u00edochta a l\u00e9ir\u00edonn an bot Telegram chun an teachtaireacht a sheoladh.",
+                    "name": "ID iontr\u00e1la cumra\u00edochta"
+                },
+                "disable_notification": {
+                    "description": "Seolann s\u00e9 an teachtaireacht go ci\u00fain. N\u00ed bhfaighidh \u00fas\u00e1ideoir\u00ed iOS n\u00e1 \u00fas\u00e1ideoir\u00ed Gr\u00e9as\u00e1in f\u00f3gra, gheobhaidh \u00fas\u00e1ideoir\u00ed Android f\u00f3gra gan fhuaim.",
+                    "name": "D\u00edchumasaigh f\u00f3gra"
+                },
+                "disable_web_page_preview": {
+                    "description": "D\u00edchumasaigh r\u00e9amhamhairc nasc le haghaidh naisc sa teachtaireacht.",
+                    "name": "D\u00edchumasaigh r\u00e9amhamharc leathanaigh ghr\u00e9as\u00e1in"
+                },
+                "entity_id": {
+                    "description": "Spriocanna f\u00f3gra.",
+                    "name": "F\u00f3gra a thabhairt don sprioc"
+                },
+                "inline_keyboard": {
+                    "description": "Liosta sraitheanna orduithe, scartha le cam\u00f3ga, chun m\u00e9archl\u00e1r saincheaptha inl\u00edne a chruth\u00fa le cnaip\u00ed agus sonra\u00ed glaonna ar ais gaolmhara leo.",
+                    "name": "M\u00e9archl\u00e1r inl\u00edne"
+                },
+                "keyboard": {
+                    "description": "Liosta sraitheanna orduithe, scartha le cam\u00f3ga, chun m\u00e9archl\u00e1r saincheaptha a chruth\u00fa. Glanann liosta folamh m\u00e9archl\u00e1r a socra\u00edodh roimhe seo.",
+                    "name": "M\u00e9archl\u00e1r"
+                },
+                "message": {
+                    "description": "Corp teachtaireachta an fh\u00f3gra.\nN\u00ed f\u00e9idir leat na heintitis a phars\u00e1il? Form\u00e1idigh do theachtaireacht de r\u00e9ir na [roghanna form\u00e1idithe]({formatting_options_url}).",
+                    "name": "Teachtaireacht"
+                },
+                "message_tag": {
+                    "description": "Clib le haghaidh teachtaireachta seolta.",
+                    "name": "Clib teachtaireachta"
+                },
+                "message_thread_id": {
+                    "description": "Aitheant\u00f3ir uath\u00fail don sn\u00e1ithe teachtaireachta sprice (topaic) den fh\u00f3ram; do sh\u00e1rghr\u00fapa\u00ed f\u00f3ram amh\u00e1in.",
+                    "name": "Aitheantas sn\u00e1ithe teachtaireachta"
+                },
+                "parse_mode": {
+                    "description": "Pars\u00e1la\u00ed don t\u00e9acs teachtaireachta.\nF\u00e9ach [roghanna form\u00e1idithe]({formatting_options_url}) le haghaidh tuilleadh sonra\u00ed.",
+                    "name": "M\u00f3d pars\u00e1la"
+                },
+                "reply_to_message_id": {
+                    "description": "Marc\u00e1il an teachtaireacht mar fhreagra ar theachtaireacht roimhe seo.",
+                    "name": "Freagra ar ID teachtaireachta"
+                },
+                "title": {
+                    "description": "Teideal roghnach do d\u2019fh\u00f3gra. Comhd\u00f3far \u00e9 mar '%title\n%message'.",
+                    "name": "Teideal"
+                }
+            },
+            "name": "Seol teachtaireacht",
+            "sections": {
+                "additional_fields": {
+                    "name": "Roghanna breise"
+                }
+            }
+        },
+        "send_message_draft": {
+            "fields": {
+                "chat_id": {
+                    "description": "Aitheant\u00f3ir comhr\u00e1 r\u00e9amh\u00fadaraithe amh\u00e1in n\u00f3 n\u00edos m\u00f3 chun dr\u00e9acht an teachtaireachta a sheoladh chucu.",
+                    "name": "Aitheantas Comhr\u00e1"
+                },
+                "config_entry_id": {
+                    "description": "An iontr\u00e1il chumra\u00edochta a l\u00e9ir\u00edonn an bota Telegram chun dr\u00e9acht an teachtaireachta a sheoladh.",
+                    "name": "ID iontr\u00e1la cumra\u00edochta"
+                },
+                "draft_id": {
+                    "description": "Aitheant\u00f3ir uath\u00fail dhr\u00e9acht an teachtaireachta. D\u00e9antar athruithe ar dhr\u00e9achta\u00ed leis an aitheant\u00f3ir c\u00e9anna a bheochan.",
+                    "name": "Dr\u00e9acht-aitheantas"
+                },
+                "entity_id": {
+                    "description": "Spriocanna f\u00f3gra.",
+                    "name": "F\u00f3gra a thabhairt don sprioc"
+                },
+                "message": {
+                    "description": "Cuid den teachtaireacht at\u00e1 ar f\u00e1il le haghaidh f\u00f3gra sealadach.\nNach f\u00e9idir leat eintitis a phars\u00e1il? Form\u00e1idigh do theachtaireacht de r\u00e9ir na [roghanna form\u00e1idithe]({formatting_options_url}).",
+                    "name": "Teachtaireacht"
+                },
+                "message_thread_id": {
+                    "description": "Aitheant\u00f3ir uath\u00fail don sn\u00e1ithe teachtaireachta sprice (topaic) den fh\u00f3ram; do sh\u00e1rghr\u00fapa\u00ed f\u00f3ram amh\u00e1in.",
+                    "name": "Aitheantas sn\u00e1ithe teachtaireachta"
+                },
+                "parse_mode": {
+                    "description": "Pars\u00e1la\u00ed don t\u00e9acs teachtaireachta.\nF\u00e9ach [roghanna form\u00e1idithe]({formatting_options_url}) le haghaidh tuilleadh sonra\u00ed.",
+                    "name": "M\u00f3d pars\u00e1la"
+                }
+            },
+            "name": "Seol dr\u00e9acht teachtaireachta",
+            "sections": {
+                "additional_fields": {
+                    "name": "Roghanna breise"
+                }
+            }
+        },
+        "send_photo": {
+            "description": "Seolann grianghraf.",
+            "fields": {
+                "authentication": {
+                    "description": "Sainigh c\u00e9n modh f\u00edordheimhnithe at\u00e1 le h\u00fas\u00e1id. Socraigh go 'Bun\u00fasach' le haghaidh f\u00edordheimhni\u00fa bun\u00fasach HTTP, 'Digest' le haghaidh f\u00edordheimhni\u00fa d\u00edolama HTTP, n\u00f3 'Comhartha iompr\u00f3ra' le haghaidh f\u00edordheimhni\u00fa comhartha iompr\u00f3ra OAuth 2.0.",
+                    "name": "Modh f\u00edordheimhnithe"
+                },
+                "caption": {
+                    "description": "Teideal na me\u00e1n.\nNach f\u00e9idir leat eintitis a phars\u00e1il? Form\u00e1idigh do theachtaireacht de r\u00e9ir na [roghanna form\u00e1idithe]({formatting_options_url}).",
+                    "name": "Fotheideal"
+                },
+                "chat_id": {
+                    "description": "Sraith d\u2019aitheantais comhr\u00e1 r\u00e9amh\u00fadaraithe chun an f\u00f3gra a sheoladh chucu. Mura bhfuil siad i l\u00e1thair, is \u00e9 an ch\u00e9ad aitheantas comhr\u00e1 ceadaithe an r\u00e9amhshocr\u00fa.",
+                    "name": "Aitheantas Comhr\u00e1"
+                },
+                "config_entry_id": {
+                    "description": "An iontr\u00e1il chumra\u00edochta a l\u00e9ir\u00edonn an bot Telegram chun an grianghraf a sheoladh.",
+                    "name": "ID iontr\u00e1la cumra\u00edochta"
+                },
+                "disable_notification": {
+                    "description": "Seolann s\u00e9 an teachtaireacht go ci\u00fain. N\u00ed bhfaighidh \u00fas\u00e1ideoir\u00ed iOS n\u00e1 \u00fas\u00e1ideoir\u00ed Gr\u00e9as\u00e1in f\u00f3gra, gheobhaidh \u00fas\u00e1ideoir\u00ed Android f\u00f3gra gan fhuaim.",
+                    "name": "D\u00edchumasaigh f\u00f3gra"
+                },
+                "entity_id": {
+                    "description": "Spriocanna f\u00f3gra.",
+                    "name": "F\u00f3gra a thabhairt don sprioc"
+                },
+                "file": {
+                    "description": "Cos\u00e1n \u00e1iti\u00fail chuig \u00edomh\u00e1.",
+                    "name": "Comhad"
+                },
+                "inline_keyboard": {
+                    "description": "Liosta sraitheanna orduithe, scartha le cam\u00f3ga, chun m\u00e9archl\u00e1r saincheaptha inl\u00edne a chruth\u00fa le cnaip\u00ed agus sonra\u00ed glaonna ar ais gaolmhara leo.",
+                    "name": "M\u00e9archl\u00e1r inl\u00edne"
+                },
+                "keyboard": {
+                    "description": "Liosta sraitheanna orduithe, scartha le cam\u00f3ga, chun m\u00e9archl\u00e1r saincheaptha a chruth\u00fa.",
+                    "name": "M\u00e9archl\u00e1r"
+                },
+                "message_tag": {
+                    "description": "Clib le haghaidh teachtaireachta seolta.",
+                    "name": "Clib teachtaireachta"
+                },
+                "message_thread_id": {
+                    "description": "Aitheant\u00f3ir uath\u00fail don sn\u00e1ithe teachtaireachta sprice (topaic) den fh\u00f3ram; do sh\u00e1rghr\u00fapa\u00ed f\u00f3ram amh\u00e1in.",
+                    "name": "Aitheantas sn\u00e1ithe teachtaireachta"
+                },
+                "parse_mode": {
+                    "description": "Pars\u00e1la\u00ed don t\u00e9acs teachtaireachta.\nF\u00e9ach [roghanna form\u00e1idithe]({formatting_options_url}) le haghaidh tuilleadh sonra\u00ed.",
+                    "name": "M\u00f3d pars\u00e1la"
+                },
+                "password": {
+                    "description": "Pasfhocal (n\u00f3 comhartha iompr\u00f3ra) le haghaidh URL a \u00e9il\u00edonn f\u00edordheimhni\u00fa.",
+                    "name": "Pasfhocal"
+                },
+                "reply_to_message_id": {
+                    "description": "Marc\u00e1il an teachtaireacht mar fhreagra ar theachtaireacht roimhe seo.",
+                    "name": "Freagra ar ID teachtaireachta"
+                },
+                "url": {
+                    "description": "Cos\u00e1n iarg\u00falta chuig \u00edomh\u00e1.",
+                    "name": "URL"
+                },
+                "username": {
+                    "description": "Ainm \u00fas\u00e1ideora le haghaidh URL a bhfuil f\u00edordheimhni\u00fa 'Bun\u00fasach' n\u00f3 'Digest' ag teast\u00e1il leis.",
+                    "name": "Ainm \u00fas\u00e1ideora"
+                },
+                "verify_ssl": {
+                    "description": "Cumasaigh n\u00f3 d\u00edchumasaigh f\u00edor\u00fa teastais SSL. D\u00edchumasaigh m\u00e1 t\u00e1 t\u00fa ag \u00edosl\u00f3d\u00e1il an chomhaid \u00f3 URL agus mura mian leat teastas SSL an fhreastala\u00ed a bhail\u00edocht\u00fa.",
+                    "name": "F\u00edoraigh SSL"
+                }
+            },
+            "name": "Seol grianghraf",
+            "sections": {
+                "additional_fields": {
+                    "name": "Roghanna breise"
+                },
+                "url_options": {
+                    "name": "Roghanna URL"
+                }
+            }
+        },
+        "send_poll": {
+            "description": "Seolann pobalbhreith.",
+            "fields": {
+                "allows_multiple_answers": {
+                    "description": "M\u00e1 cheada\u00edonn an pobalbhreith freagra\u00ed iolracha.",
+                    "name": "Ceadaigh freagra\u00ed iolracha"
+                },
+                "chat_id": {
+                    "description": "Sraith d\u2019aitheantais comhr\u00e1 r\u00e9amh\u00fadaraithe chun an f\u00f3gra a sheoladh chucu. Mura bhfuil siad i l\u00e1thair, is \u00e9 an ch\u00e9ad aitheantas comhr\u00e1 ceadaithe an r\u00e9amhshocr\u00fa.",
+                    "name": "Aitheantas Comhr\u00e1"
+                },
+                "config_entry_id": {
+                    "description": "An iontr\u00e1il chumra\u00edochta a l\u00e9ir\u00edonn an bot Telegram chun an pobalbhreith a sheoladh.",
+                    "name": "ID iontr\u00e1la cumra\u00edochta"
+                },
+                "disable_notification": {
+                    "description": "Seolann s\u00e9 an teachtaireacht go ci\u00fain. N\u00ed bhfaighidh \u00fas\u00e1ideoir\u00ed iOS n\u00e1 \u00fas\u00e1ideoir\u00ed Gr\u00e9as\u00e1in f\u00f3gra, gheobhaidh \u00fas\u00e1ideoir\u00ed Android f\u00f3gra gan fhuaim.",
+                    "name": "D\u00edchumasaigh f\u00f3gra"
+                },
+                "entity_id": {
+                    "description": "Spriocanna f\u00f3gra.",
+                    "name": "F\u00f3gra a thabhairt don sprioc"
+                },
+                "is_anonymous": {
+                    "description": "M\u00e1s g\u00e1 don v\u00f3ta\u00edocht a bheith gan ainm. Seo an rogha r\u00e9amhshocraithe.",
+                    "name": "Gan ainm"
+                },
+                "message_thread_id": {
+                    "description": "Aitheant\u00f3ir uath\u00fail don sn\u00e1ithe teachtaireachta sprice (topaic) den fh\u00f3ram; do sh\u00e1rghr\u00fapa\u00ed f\u00f3ram amh\u00e1in.",
+                    "name": "Aitheantas sn\u00e1ithe teachtaireachta"
+                },
+                "open_period": {
+                    "description": "An m\u00e9id ama i soicind\u00ed a bheidh an pobalbhreith gn\u00edomhach tar \u00e9is a cruthaithe, 5-600.",
+                    "name": "Tr\u00e9imhse oscailte"
+                },
+                "options": {
+                    "description": "Liosta roghanna freagra\u00ed, 2-10 teaghr\u00e1n 1-100 carachtar an ceann.",
+                    "name": "Roghanna"
+                },
+                "question": {
+                    "description": "Ceist pobalbhreithe, 1-300 carachtar.",
+                    "name": "Ceist"
+                },
+                "reply_to_message_id": {
+                    "description": "Marc\u00e1il an teachtaireacht mar fhreagra ar theachtaireacht roimhe seo.",
+                    "name": "Freagra ar ID teachtaireachta"
+                }
+            },
+            "name": "Seol pobalbhreith",
+            "sections": {
+                "additional_fields": {
+                    "name": "Roghanna breise"
+                }
+            }
+        },
+        "send_sticker": {
+            "description": "Seolann gream\u00e1n.",
+            "fields": {
+                "authentication": {
+                    "description": "Sainigh c\u00e9n modh f\u00edordheimhnithe at\u00e1 le h\u00fas\u00e1id. Socraigh go 'Bun\u00fasach' le haghaidh f\u00edordheimhni\u00fa bun\u00fasach HTTP, 'Digest' le haghaidh f\u00edordheimhni\u00fa d\u00edolama HTTP, n\u00f3 'Comhartha iompr\u00f3ra' le haghaidh f\u00edordheimhni\u00fa comhartha iompr\u00f3ra OAuth 2.0.",
+                    "name": "Modh f\u00edordheimhnithe"
+                },
+                "chat_id": {
+                    "description": "Sraith d\u2019aitheantais comhr\u00e1 r\u00e9amh\u00fadaraithe chun an f\u00f3gra a sheoladh chucu. Mura bhfuil siad i l\u00e1thair, is \u00e9 an ch\u00e9ad aitheantas comhr\u00e1 ceadaithe an r\u00e9amhshocr\u00fa.",
+                    "name": "Aitheantas Comhr\u00e1"
+                },
+                "config_entry_id": {
+                    "description": "An iontr\u00e1il chumra\u00edochta a l\u00e9ir\u00edonn an bot Telegram chun an gream\u00e1n a sheoladh.",
+                    "name": "ID iontr\u00e1la cumra\u00edochta"
+                },
+                "disable_notification": {
+                    "description": "Seolann s\u00e9 an teachtaireacht go ci\u00fain. N\u00ed bhfaighidh \u00fas\u00e1ideoir\u00ed iOS n\u00e1 \u00fas\u00e1ideoir\u00ed Gr\u00e9as\u00e1in f\u00f3gra, gheobhaidh \u00fas\u00e1ideoir\u00ed Android f\u00f3gra gan fhuaim.",
+                    "name": "D\u00edchumasaigh f\u00f3gra"
+                },
+                "entity_id": {
+                    "description": "Spriocanna f\u00f3gra.",
+                    "name": "F\u00f3gra a thabhairt don sprioc"
+                },
+                "file": {
+                    "description": "Cos\u00e1n \u00e1iti\u00fail chuig gream\u00e1n .webp statach n\u00f3 .tgs beoite.",
+                    "name": "Comhad"
+                },
+                "inline_keyboard": {
+                    "description": "Liosta sraitheanna orduithe, scartha le cam\u00f3ga, chun m\u00e9archl\u00e1r saincheaptha inl\u00edne a chruth\u00fa le cnaip\u00ed agus sonra\u00ed glaonna ar ais gaolmhara leo.",
+                    "name": "M\u00e9archl\u00e1r inl\u00edne"
+                },
+                "keyboard": {
+                    "description": "Liosta sraitheanna orduithe, scartha le cam\u00f3ga, chun m\u00e9archl\u00e1r saincheaptha a chruth\u00fa.",
+                    "name": "M\u00e9archl\u00e1r"
+                },
+                "message_tag": {
+                    "description": "Clib le haghaidh teachtaireachta seolta.",
+                    "name": "Clib teachtaireachta"
+                },
+                "message_thread_id": {
+                    "description": "Aitheant\u00f3ir uath\u00fail don sn\u00e1ithe teachtaireachta sprice (topaic) den fh\u00f3ram; do sh\u00e1rghr\u00fapa\u00ed f\u00f3ram amh\u00e1in.",
+                    "name": "Aitheantas sn\u00e1ithe teachtaireachta"
+                },
+                "password": {
+                    "description": "Pasfhocal (n\u00f3 comhartha iompr\u00f3ra) le haghaidh URL a \u00e9il\u00edonn f\u00edordheimhni\u00fa.",
+                    "name": "Pasfhocal"
+                },
+                "reply_to_message_id": {
+                    "description": "Marc\u00e1il an teachtaireacht mar fhreagra ar theachtaireacht roimhe seo.",
+                    "name": "Freagra ar ID teachtaireachta"
+                },
+                "sticker_id": {
+                    "description": "Aitheantas gream\u00e1in at\u00e1 ann ar fhreastalaithe teileagram.",
+                    "name": "Aitheantas gream\u00e1in"
+                },
+                "url": {
+                    "description": "Cos\u00e1n cianda chuig gream\u00e1n .webp statach n\u00f3 .tgs beoite.",
+                    "name": "URL"
+                },
+                "username": {
+                    "description": "Ainm \u00fas\u00e1ideora le haghaidh URL a bhfuil f\u00edordheimhni\u00fa 'Bun\u00fasach' n\u00f3 'Digest' ag teast\u00e1il leis.",
+                    "name": "Ainm \u00fas\u00e1ideora"
+                },
+                "verify_ssl": {
+                    "description": "Cumasaigh n\u00f3 d\u00edchumasaigh f\u00edor\u00fa teastais SSL. D\u00edchumasaigh m\u00e1 t\u00e1 t\u00fa ag \u00edosl\u00f3d\u00e1il an chomhaid \u00f3 URL agus mura mian leat teastas SSL an fhreastala\u00ed a bhail\u00edocht\u00fa.",
+                    "name": "F\u00edoraigh SSL"
+                }
+            },
+            "name": "Seol gream\u00e1n",
+            "sections": {
+                "additional_fields": {
+                    "name": "Roghanna breise"
+                },
+                "url_options": {
+                    "name": "Roghanna URL"
+                }
+            }
+        },
+        "send_video": {
+            "description": "Seolann f\u00edse\u00e1n.",
+            "fields": {
+                "authentication": {
+                    "description": "Sainigh c\u00e9n modh f\u00edordheimhnithe at\u00e1 le h\u00fas\u00e1id. Socraigh go 'Bun\u00fasach' le haghaidh f\u00edordheimhni\u00fa bun\u00fasach HTTP, 'Digest' le haghaidh f\u00edordheimhni\u00fa d\u00edolama HTTP, n\u00f3 'Comhartha iompr\u00f3ra' le haghaidh f\u00edordheimhni\u00fa comhartha iompr\u00f3ra OAuth 2.0.",
+                    "name": "Modh f\u00edordheimhnithe"
+                },
+                "caption": {
+                    "name": "Fotheideal"
+                },
+                "chat_id": {
+                    "description": "Sraith d\u2019aitheantais comhr\u00e1 r\u00e9amh\u00fadaraithe chun an f\u00f3gra a sheoladh chucu. Mura bhfuil siad i l\u00e1thair, is \u00e9 an ch\u00e9ad aitheantas comhr\u00e1 ceadaithe an r\u00e9amhshocr\u00fa.",
+                    "name": "Aitheantas Comhr\u00e1"
+                },
+                "config_entry_id": {
+                    "description": "An iontr\u00e1il chumra\u00edochta a l\u00e9ir\u00edonn an bot Telegram chun an f\u00edse\u00e1n a sheoladh.",
+                    "name": "ID iontr\u00e1la cumra\u00edochta"
+                },
+                "disable_notification": {
+                    "description": "Seolann s\u00e9 an teachtaireacht go ci\u00fain. N\u00ed bhfaighidh \u00fas\u00e1ideoir\u00ed iOS n\u00e1 \u00fas\u00e1ideoir\u00ed Gr\u00e9as\u00e1in f\u00f3gra, gheobhaidh \u00fas\u00e1ideoir\u00ed Android f\u00f3gra gan fhuaim.",
+                    "name": "D\u00edchumasaigh f\u00f3gra"
+                },
+                "entity_id": {
+                    "description": "Spriocanna f\u00f3gra.",
+                    "name": "F\u00f3gra a thabhairt don sprioc"
+                },
+                "file": {
+                    "description": "Cos\u00e1n \u00e1iti\u00fail chuig f\u00edse\u00e1n.",
+                    "name": "Comhad"
+                },
+                "inline_keyboard": {
+                    "description": "Liosta sraitheanna orduithe, scartha le cam\u00f3ga, chun m\u00e9archl\u00e1r saincheaptha inl\u00edne a chruth\u00fa le cnaip\u00ed agus sonra\u00ed glaonna ar ais gaolmhara leo.",
+                    "name": "M\u00e9archl\u00e1r inl\u00edne"
+                },
+                "keyboard": {
+                    "description": "Liosta sraitheanna orduithe, scartha le cam\u00f3ga, chun m\u00e9archl\u00e1r saincheaptha a chruth\u00fa.",
+                    "name": "M\u00e9archl\u00e1r"
+                },
+                "message_tag": {
+                    "description": "Clib le haghaidh teachtaireachta seolta.",
+                    "name": "Clib teachtaireachta"
+                },
+                "message_thread_id": {
+                    "description": "Aitheant\u00f3ir uath\u00fail don sn\u00e1ithe teachtaireachta sprice (topaic) den fh\u00f3ram; do sh\u00e1rghr\u00fapa\u00ed f\u00f3ram amh\u00e1in.",
+                    "name": "Aitheantas sn\u00e1ithe teachtaireachta"
+                },
+                "parse_mode": {
+                    "description": "Pars\u00e1la\u00ed don t\u00e9acs teachtaireachta.\nF\u00e9ach [roghanna form\u00e1idithe]({formatting_options_url}) le haghaidh tuilleadh sonra\u00ed.",
+                    "name": "M\u00f3d pars\u00e1la"
+                },
+                "password": {
+                    "description": "Pasfhocal (n\u00f3 comhartha iompr\u00f3ra) le haghaidh URL a \u00e9il\u00edonn f\u00edordheimhni\u00fa.",
+                    "name": "Pasfhocal"
+                },
+                "reply_to_message_id": {
+                    "description": "Marc\u00e1il an teachtaireacht mar fhreagra ar theachtaireacht roimhe seo.",
+                    "name": "Freagra ar ID teachtaireachta"
+                },
+                "url": {
+                    "description": "Cos\u00e1n iarg\u00falta chuig f\u00edse\u00e1n.",
+                    "name": "URL"
+                },
+                "username": {
+                    "description": "Ainm \u00fas\u00e1ideora le haghaidh URL a bhfuil f\u00edordheimhni\u00fa 'Bun\u00fasach' n\u00f3 'Digest' ag teast\u00e1il leis.",
+                    "name": "Ainm \u00fas\u00e1ideora"
+                },
+                "verify_ssl": {
+                    "description": "Cumasaigh n\u00f3 d\u00edchumasaigh f\u00edor\u00fa teastais SSL. D\u00edchumasaigh m\u00e1 t\u00e1 t\u00fa ag \u00edosl\u00f3d\u00e1il an chomhaid \u00f3 URL agus mura mian leat teastas SSL an fhreastala\u00ed a bhail\u00edocht\u00fa.",
+                    "name": "F\u00edoraigh SSL"
+                }
+            },
+            "name": "Seol f\u00edse\u00e1n",
+            "sections": {
+                "additional_fields": {
+                    "name": "Roghanna breise"
+                },
+                "url_options": {
+                    "name": "Roghanna URL"
+                }
+            }
+        },
+        "send_voice": {
+            "description": "Seolann s\u00e9 teachtaireacht gutha.",
+            "fields": {
+                "authentication": {
+                    "description": "Sainigh c\u00e9n modh f\u00edordheimhnithe at\u00e1 le h\u00fas\u00e1id. Socraigh go 'Bun\u00fasach' le haghaidh f\u00edordheimhni\u00fa bun\u00fasach HTTP, 'Digest' le haghaidh f\u00edordheimhni\u00fa d\u00edolama HTTP, n\u00f3 'Comhartha iompr\u00f3ra' le haghaidh f\u00edordheimhni\u00fa comhartha iompr\u00f3ra OAuth 2.0.",
+                    "name": "Modh f\u00edordheimhnithe"
+                },
+                "caption": {
+                    "name": "Fotheideal"
+                },
+                "chat_id": {
+                    "description": "Sraith d\u2019aitheantais comhr\u00e1 r\u00e9amh\u00fadaraithe chun an f\u00f3gra a sheoladh chucu. Mura bhfuil siad i l\u00e1thair, is \u00e9 an ch\u00e9ad aitheantas comhr\u00e1 ceadaithe an r\u00e9amhshocr\u00fa.",
+                    "name": "Aitheantas Comhr\u00e1"
+                },
+                "config_entry_id": {
+                    "description": "An iontr\u00e1il chumra\u00edochta a l\u00e9ir\u00edonn an bot Telegram chun an teachtaireacht ghutha a sheoladh.",
+                    "name": "ID iontr\u00e1la cumra\u00edochta"
+                },
+                "disable_notification": {
+                    "description": "Seolann s\u00e9 an teachtaireacht go ci\u00fain. N\u00ed bhfaighidh \u00fas\u00e1ideoir\u00ed iOS n\u00e1 \u00fas\u00e1ideoir\u00ed Gr\u00e9as\u00e1in f\u00f3gra, gheobhaidh \u00fas\u00e1ideoir\u00ed Android f\u00f3gra gan fhuaim.",
+                    "name": "D\u00edchumasaigh f\u00f3gra"
+                },
+                "entity_id": {
+                    "description": "Spriocanna f\u00f3gra.",
+                    "name": "F\u00f3gra a thabhairt don sprioc"
+                },
+                "file": {
+                    "description": "Cos\u00e1n \u00e1iti\u00fail chuig teachtaireacht ghutha.",
+                    "name": "Comhad"
+                },
+                "inline_keyboard": {
+                    "description": "Liosta sraitheanna orduithe, scartha le cam\u00f3ga, chun m\u00e9archl\u00e1r saincheaptha inl\u00edne a chruth\u00fa le cnaip\u00ed agus sonra\u00ed glaonna ar ais gaolmhara leo.",
+                    "name": "M\u00e9archl\u00e1r inl\u00edne"
+                },
+                "keyboard": {
+                    "description": "Liosta sraitheanna orduithe, scartha le cam\u00f3ga, chun m\u00e9archl\u00e1r saincheaptha a chruth\u00fa.",
+                    "name": "M\u00e9archl\u00e1r"
+                },
+                "message_tag": {
+                    "description": "Clib le haghaidh teachtaireachta seolta.",
+                    "name": "Clib teachtaireachta"
+                },
+                "message_thread_id": {
+                    "description": "Aitheant\u00f3ir uath\u00fail don sn\u00e1ithe teachtaireachta sprice (topaic) den fh\u00f3ram; do sh\u00e1rghr\u00fapa\u00ed f\u00f3ram amh\u00e1in.",
+                    "name": "Aitheantas sn\u00e1ithe teachtaireachta"
+                },
+                "password": {
+                    "description": "Pasfhocal (n\u00f3 comhartha iompr\u00f3ra) le haghaidh URL a \u00e9il\u00edonn f\u00edordheimhni\u00fa.",
+                    "name": "Pasfhocal"
+                },
+                "reply_to_message_id": {
+                    "description": "Marc\u00e1il an teachtaireacht mar fhreagra ar theachtaireacht roimhe seo.",
+                    "name": "Freagra ar ID teachtaireachta"
+                },
+                "url": {
+                    "description": "Cos\u00e1n iarg\u00falta chuig teachtaireacht ghutha.",
+                    "name": "URL"
+                },
+                "username": {
+                    "description": "Ainm \u00fas\u00e1ideora le haghaidh URL a bhfuil f\u00edordheimhni\u00fa 'Bun\u00fasach' n\u00f3 'Digest' ag teast\u00e1il leis.",
+                    "name": "Ainm \u00fas\u00e1ideora"
+                },
+                "verify_ssl": {
+                    "description": "Cumasaigh n\u00f3 d\u00edchumasaigh f\u00edor\u00fa teastais SSL. D\u00edchumasaigh m\u00e1 t\u00e1 t\u00fa ag \u00edosl\u00f3d\u00e1il an chomhaid \u00f3 URL agus mura mian leat teastas SSL an fhreastala\u00ed a bhail\u00edocht\u00fa.",
+                    "name": "F\u00edoraigh SSL"
+                }
+            },
+            "name": "Seol guth",
+            "sections": {
+                "additional_fields": {
+                    "name": "Roghanna breise"
+                },
+                "url_options": {
+                    "name": "Roghanna URL"
+                }
+            }
+        },
+        "set_message_reaction": {
+            "description": "Socra\u00edonn s\u00e9 seo imoibri\u00fa an bhota i gc\u00e1s teachtaireachta ar leith.",
+            "fields": {
+                "chat_id": {
+                    "description": "Aitheantas an chomhr\u00e1 ina bhfuil an teachtaireacht.",
+                    "name": "Aitheantas Comhr\u00e1"
+                },
+                "config_entry_id": {
+                    "description": "An iontr\u00e1il chumra\u00edochta a l\u00e9ir\u00edonn bot Telegram chun imoibri\u00fa an teachtaireachta a shocr\u00fa.",
+                    "name": "ID iontr\u00e1la cumra\u00edochta"
+                },
+                "entity_id": {
+                    "description": "Spriocanna f\u00f3gra.",
+                    "name": "F\u00f3gra a thabhairt don sprioc"
+                },
+                "is_big": {
+                    "description": "Cib\u00e9 acu ba ch\u00f3ir go mbeadh an beochan imoibrithe m\u00f3r.",
+                    "name": "Beochan m\u00f3r"
+                },
+                "message_id": {
+                    "description": "Aitheantas an teachtaireachta le freagairt di.",
+                    "name": "Aitheantas Teachtaireachta"
+                },
+                "reaction": {
+                    "description": "Imoibri\u00fa emoji le h\u00fas\u00e1id.",
+                    "name": "Imoibri\u00fa"
+                }
+            },
+            "name": "Socraigh imoibri\u00fa teachtaireachta",
+            "sections": {
+                "additional_fields": {
+                    "name": "Roghanna breise"
+                }
+            }
+        }
+    }
+}

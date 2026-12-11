@@ -1,0 +1,1411 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Slu\u017eba u\u017e je nakonfigurovan\u00e1"
+        },
+        "error": {
+            "bot_logout_failed": "Odhl\u00e1senie z Telegram bota zlyhalo. Sk\u00faste to znova nesk\u00f4r.",
+            "invalid_api_key": "Neplatn\u00fd API k\u013e\u00fa\u010d",
+            "invalid_proxy_url": "{proxy_url_error}",
+            "invalid_trusted_networks": "Neplatn\u00e1 d\u00f4veryhodn\u00e1 sie\u0165: {error_message}",
+            "invalid_url": "Adresa URL mus\u00ed za\u010d\u00edna\u0165 https",
+            "no_url_available": "Adresa URL je potrebn\u00e1, preto\u017ee ste nenakonfigurovali extern\u00fa adresu URL v Home Assistant",
+            "telegram_error": "Chyba z Telegramu: {error_message}"
+        },
+        "step": {
+            "reauth_confirm": {
+                "data": {
+                    "api_key": "API k\u013e\u00fa\u010d"
+                },
+                "data_description": {
+                    "api_key": "API token v\u00e1\u0161ho bota."
+                },
+                "title": "Znovu overi\u0165 Telegram bota"
+            },
+            "reconfigure": {
+                "data": {
+                    "platform": "Platforma"
+                },
+                "data_description": {
+                    "platform": "Implement\u00e1cia bota Telegram"
+                },
+                "description": "Rekonfigur\u00e1cia bota Telegram",
+                "sections": {
+                    "additional_settings": {
+                        "data": {
+                            "api_endpoint": "Koncov\u00fd bod API",
+                            "proxy_url": "Proxy URL"
+                        },
+                        "data_description": {
+                            "api_endpoint": "Koncov\u00fd bod servera API bota Telegram.\nBot bude **zablokovan\u00fd na 10 min\u00fat**, ak sa vr\u00e1tite k predvolen\u00e9mu nastaveniu.\nPredvolen\u00e9: `{default_api_endpoint}`.",
+                            "proxy_url": "Adresa URL proxy servera, ak za n\u00edm pracuje, volite\u013ene vr\u00e1tane pou\u017e\u00edvate\u013esk\u00e9ho mena a hesla. ({socks_url})"
+                        },
+                        "name": "Roz\u0161\u00edren\u00e9 nastavenia"
+                    }
+                },
+                "title": "Nastavenie bota Telegram"
+            },
+            "user": {
+                "data": {
+                    "api_key": "API token",
+                    "platform": "Platforma"
+                },
+                "data_description": {
+                    "api_key": "API token v\u00e1\u0161ho bota.",
+                    "platform": "Implement\u00e1cia bota Telegram"
+                },
+                "description": "Ak chcete vytvori\u0165 bota Telegramu, postupujte pod\u013ea nasleduj\u00facich krokov: \n\n1. Otvorte program Telegram a spustite chat s [{botfather_username}]({botfather_url}). \n1. Odo\u0161lite pr\u00edkaz `/newbot`. \n1. Pod\u013ea pokynov vytvorte bota a z\u00edskajte token API.",
+                "sections": {
+                    "additional_settings": {
+                        "data": {
+                            "api_endpoint": "Koncov\u00fd bod API",
+                            "proxy_url": "Proxy URL"
+                        },
+                        "data_description": {
+                            "api_endpoint": "Koncov\u00fd bod servera API bota Telegram.\nBot bude **zablokovan\u00fd na 10 min\u00fat**, ak sa vr\u00e1tite k predvolen\u00e9mu nastaveniu.\nPredvolen\u00e9: `{default_api_endpoint}`.",
+                            "proxy_url": "Adresa URL proxy servera, ak za n\u00edm pracuje, volite\u013ene vr\u00e1tane pou\u017e\u00edvate\u013esk\u00e9ho mena a hesla. ({socks_url})"
+                        },
+                        "name": "Roz\u0161\u00edren\u00e9 nastavenia"
+                    }
+                }
+            },
+            "webhooks": {
+                "data": {
+                    "trusted_networks": "D\u00f4veryhodn\u00e9 siete",
+                    "url": "URL"
+                },
+                "data_description": {
+                    "trusted_networks": "Pr\u00edstupov\u00e9 ACL servera Telegram ako zoznam. Predvolen\u00e9: 149.154.160.0/20, 91.108.4.0/22",
+                    "url": "Umo\u017e\u0148uje prep\u00edsa\u0165 extern\u00fa adresu URL z konfigur\u00e1cie Home Assistant pre r\u00f4zne nastavenia."
+                },
+                "title": "Konfigur\u00e1cia siete Webhooks"
+            }
+        }
+    },
+    "config_subentries": {
+        "allowed_chat_ids": {
+            "abort": {
+                "already_configured": "Chat je u\u017e nakonfigurovan\u00fd",
+                "entry_not_loaded": "{telegram_bot} nie je na\u010d\u00edtan\u00fd"
+            },
+            "entry_type": "Povolen\u00e9 ID chatu",
+            "error": {
+                "chat_not_found": "Chat nebol n\u00e1jden\u00fd",
+                "telegram_error": "Chyba z Telegramu: {error_message}"
+            },
+            "initiate_flow": {
+                "user": "Prida\u0165 povolen\u00e9 ID chatu"
+            },
+            "step": {
+                "user": {
+                    "data": {
+                        "chat_id": "Chat ID"
+                    },
+                    "data_description": {
+                        "chat_id": "ID reprezentuj\u00face pou\u017e\u00edvate\u013ea alebo skupinov\u00fd chat, ktor\u00e9mu mo\u017eno posiela\u0165 spr\u00e1vy."
+                    },
+                    "description": "Predt\u00fdm, ako budete pokra\u010dova\u0165, po\u0161lite botovi ak\u00fako\u013evek spr\u00e1vu: [{bot_username}]({bot_url}). Je to potrebn\u00e9, preto\u017ee Telegram zabra\u0148uje botom iniciova\u0165 chaty s pou\u017e\u00edvate\u013emi. \n\nPotom postupujte pod\u013ea nasleduj\u00facich krokov, aby ste z\u00edskali svoje chatovacie ID: \n\n1. Otvorte program Telegram a za\u010dnite chat s [{id_bot_username}]({id_bot_url}). \n1. Odo\u0161lite botovi \u013eubovo\u013en\u00fa spr\u00e1vu. \n1. Va\u0161e chatov\u00e9 ID sa nach\u00e1dza v poli `ID` v odpovedi bota.\n\nNajnov\u0161\u00ed chat: {most_recent_chat}",
+                    "title": "Prida\u0165 chat"
+                }
+            }
+        }
+    },
+    "entity": {
+        "event": {
+            "update_event": {
+                "name": "Aktualiz\u00e1cia udalosti",
+                "state_attributes": {
+                    "args": {
+                        "name": "Prijat\u00e9 argumenty pr\u00edkazu"
+                    },
+                    "chat_id": {
+                        "name": "Chat ID"
+                    },
+                    "command": {
+                        "name": "Prijat\u00fd pr\u00edkaz"
+                    },
+                    "data": {
+                        "name": "Prijat\u00e1 sp\u00e4tn\u00e1 po\u017eiadavka"
+                    },
+                    "date": {
+                        "name": "D\u00e1tum a \u010das prijatia"
+                    },
+                    "event_type": {
+                        "state": {
+                            "telegram_attachment": "Pr\u00edloha prijat\u00e1",
+                            "telegram_callback": "Prijat\u00e1 sp\u00e4tn\u00e1 po\u017eiadavka",
+                            "telegram_command": "Pr\u00edkaz prijat\u00fd",
+                            "telegram_sent": "Spr\u00e1va odoslan\u00e1",
+                            "telegram_text": "Prijat\u00e1 textov\u00e1 spr\u00e1va"
+                        }
+                    },
+                    "file_id": {
+                        "name": "ID s\u00faboru prijat\u00e9"
+                    },
+                    "file_mime_type": {
+                        "name": "Typ MIME prijat\u00e9ho s\u00faboru"
+                    },
+                    "file_name": {
+                        "name": "Prijat\u00fd n\u00e1zov s\u00faboru"
+                    },
+                    "file_size": {
+                        "name": "Ve\u013ekos\u0165 prijat\u00e9ho s\u00faboru (bajty)"
+                    },
+                    "from_first": {
+                        "name": "Prijat\u00e9 Od krstn\u00e9ho mena"
+                    },
+                    "from_last": {
+                        "name": "Prijat\u00e9 od priezviska"
+                    },
+                    "id": {
+                        "name": "ID"
+                    },
+                    "message_id": {
+                        "name": "ID odoslanej spr\u00e1vy"
+                    },
+                    "message_tag": {
+                        "name": "Zna\u010dka odoslanej spr\u00e1vy"
+                    },
+                    "message_thread_id": {
+                        "name": "ID vl\u00e1kna prijat\u00fdch spr\u00e1v"
+                    },
+                    "text": {
+                        "name": "Prijat\u00fd text/titulok"
+                    },
+                    "user_id": {
+                        "name": "Prijat\u00e9 od ID pou\u017e\u00edvate\u013ea"
+                    }
+                }
+            }
+        }
+    },
+    "exceptions": {
+        "action_failed": {
+            "message": "Akcia zlyhala. {error}"
+        },
+        "allowlist_external_dirs_error": {
+            "message": "Cesta k s\u00faboru nebola nakonfigurovan\u00e1 v allowlist_external_dirs."
+        },
+        "cannot_connect": {
+            "message": "Nepodarilo sa pripoji\u0165 k Telegram."
+        },
+        "entry_not_loaded": {
+            "message": "{telegram_bot} nie je na\u010d\u00edtan\u00fd"
+        },
+        "failed_to_load_file": {
+            "message": "Nepodarilo sa na\u010d\u00edta\u0165 s\u00fabor {file_path}."
+        },
+        "failed_to_load_url": {
+            "message": "Nepodarilo sa na\u010d\u00edta\u0165 URL: {error}"
+        },
+        "invalid_chat_ids": {
+            "message": "Neplatn\u00e9 ID chatu: {chat_ids}. Pros\u00edm, nakonfigurujte ID chatu pre {bot_name}."
+        },
+        "invalid_directory_path": {
+            "message": "Neplatn\u00e1 cesta k adres\u00e1ru: {directory_path}Cesta nesmie obsahova\u0165 znaky `~` alebo `..`."
+        },
+        "invalid_file_name": {
+            "message": "Neplatn\u00fd n\u00e1zov s\u00faboru: {file_name}N\u00e1zov s\u00faboru nesmie obsahova\u0165 znaky `~`, `..`, `/` alebo `\\`."
+        },
+        "invalid_inline_keyboard": {
+            "message": "Neplatn\u00e1 hodnota pre riadkov\u00fa kl\u00e1vesnicu. Akceptovan\u00e9 s\u00fa len re\u0165azce alebo zoznamy."
+        },
+        "invalid_notify_entity": {
+            "message": "Neplatn\u00e1 entita upozornenia: {entity_id}"
+        },
+        "missing_allowed_chat_ids": {
+            "message": "Nena\u0161li sa \u017eiadne povolen\u00e9 ID chatu. Pros\u00edm, pridajte povolen\u00e9 ID chatu pre {bot_name}."
+        },
+        "missing_input": {
+            "message": "{field} je povinn\u00e9."
+        },
+        "missing_notify_entities": {
+            "message": "Pros\u00edm, uve\u010fte aspo\u0148 1 entitu ozn\u00e1menia."
+        },
+        "multiple_errors": {
+            "message": "Akcia zlyhala s viacer\u00fdmi chybami.\n{errors}"
+        }
+    },
+    "issues": {
+        "deprecated_timeout_parameter": {
+            "fix_flow": {
+                "step": {
+                    "confirm": {
+                        "description": "Aktualizujte v\u0161etky dotknut\u00e9 automatiz\u00e1cie a skripty, aby ste odstr\u00e1nili parameter `timeout`, a potom vyberte **Odosla\u0165**, aby ste tento probl\u00e9m vyrie\u0161ili.\n\nZastaran\u00fd parameter bol naposledy viden\u00fd v `{action}`akcia poch\u00e1dzaj\u00faca z`{action_origin}`.",
+                        "title": "Parameter `timeout` pre {integration_title} sa odstra\u0148uje"
+                    }
+                }
+            },
+            "title": "Parameter `timeout` pre {integration_title} sa odstra\u0148uje"
+        },
+        "migrate_chat_ids_in_target": {
+            "fix_flow": {
+                "step": {
+                    "confirm": {
+                        "description": "Parameter `target` sa ru\u0161\u00ed. Mali by ste aktualizova\u0165 v\u0161etky automatiz\u00e1cie a skripty, ktor\u00e9 pou\u017e\u00edvaj\u00fa tento parameter v akci\u00e1ch Telegram bota. Na ur\u010denie ent\u00edt upozornen\u00ed Telegram bota pou\u017eite `entity_id` alebo `chat_id` na nahradenie `target`.\n\nNa vyrie\u0161enie tohto probl\u00e9mu,\n1. Prejdite na `{action_origin}`.\n1. Aktualizujte `{action}` akciu pomocou jednej z nasleduj\u00facich met\u00f3d:\n - Odstr\u00e1\u0148te parameter `target` a pridajte nov\u00fd parameter `entity_id`, ktor\u00fd ur\u010duje [entity upozor\u0148ovan\u00e9 botom Telegramu]({telegram_bot_entities_url}).\n - Nahra\u010fte parameter `target` parametrom `chat_id`.\n1. Vyberte mo\u017enos\u0165 **Odosla\u0165**, \u010d\u00edm tento probl\u00e9m vyrie\u0161ite.\n\n**Pr\u00edklad starej akcie:**\n{example_old}\n\n**Pr\u00edklad novej akcie (s pou\u017eit\u00edm ent\u00edt upozornenia):**\n{example_new_entity_id}\n\n**Pr\u00edklad novej akcie (nahradenie `target` za `chat_id`):**\n{example_new_chat_id}",
+                        "title": "Odstra\u0148uje sa parameter `cie\u013e` pre {integration_title}"
+                    }
+                }
+            },
+            "title": "Odstra\u0148uje sa parameter `cie\u013e` pre {integration_title}"
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "parse_mode": "Re\u017eim anal\u00fdzy"
+                },
+                "data_description": {
+                    "parse_mode": "Predvolen\u00fd re\u017eim rozboru spr\u00e1v, ak nie je explicitne uveden\u00fd v \u00fadajoch spr\u00e1vy."
+                },
+                "title": "Konfigur\u00e1cia bota Telegram"
+            }
+        }
+    },
+    "selector": {
+        "authentication": {
+            "options": {
+                "basic": "Z\u00e1kladn\u00fd",
+                "bearer_token": "Token na doru\u010dite\u013ea",
+                "digest": "Digest"
+            }
+        },
+        "chat_action": {
+            "options": {
+                "choose_sticker": "V\u00fdber n\u00e1lepky",
+                "find_location": "Vyh\u013ead\u00e1vanie polohy",
+                "record_video": "Nahr\u00e1vanie videa",
+                "record_video_note": "Nahr\u00e1vanie videopozn\u00e1mky",
+                "record_voice": "Nahr\u00e1vanie hlasu",
+                "typing": "P\u00edsanie",
+                "upload_document": "Nahr\u00e1vanie dokumentu",
+                "upload_photo": "Nahr\u00e1vanie fotografie",
+                "upload_video": "Nahr\u00e1vanie videa",
+                "upload_video_note": "Nahr\u00e1va sa videopozn\u00e1mka",
+                "upload_voice": "Nahr\u00e1vanie hlasu"
+            }
+        },
+        "media": {
+            "fields": {
+                "authentication": "Overenie",
+                "caption": "Titulok",
+                "file": "S\u00fabor",
+                "media_type": "Typ m\u00e9dia",
+                "password": "Heslo",
+                "url": "URL",
+                "username": "U\u017e\u00edvate\u013esk\u00e9 meno",
+                "verify_ssl": "Overenie SSL"
+            }
+        },
+        "media_type": {
+            "options": {
+                "animation": "Anim\u00e1cia",
+                "audio": "Zvuk",
+                "document": "Dokument",
+                "photo": "Foto",
+                "video": "Video"
+            }
+        },
+        "parse_mode": {
+            "options": {
+                "html": "HTML",
+                "markdown": "Ozna\u010dovanie (Legacy)",
+                "markdownv2": "MarkdownV2",
+                "plain_text": "Oby\u010dajn\u00fd text"
+            }
+        },
+        "platforms": {
+            "options": {
+                "broadcast": "Broadcast",
+                "polling": "Prieskum verejnej mienky",
+                "webhooks": "Webhooks"
+            }
+        }
+    },
+    "services": {
+        "answer_callback_query": {
+            "description": "Reaguje na sp\u00e4tn\u00fa po\u017eiadavku vyvolan\u00fa kliknut\u00edm na tla\u010didlo online kl\u00e1vesnice. Odpove\u010f sa pou\u017e\u00edvate\u013eovi zobraz\u00ed ako upozornenie v hornej \u010dasti obrazovky chatu alebo ako upozornenie.",
+            "fields": {
+                "callback_query_id": {
+                    "description": "Jedine\u010dn\u00e9 ID odpovede na sp\u00e4tn\u00e9 volanie.",
+                    "name": "ID sp\u00e4tn\u00e9ho dotazu"
+                },
+                "config_entry_id": {
+                    "description": "Z\u00e1znam konfigur\u00e1cie predstavuj\u00faci bota Telegramu, ktor\u00fd m\u00e1 odpoveda\u0165 na sp\u00e4tn\u00fa po\u017eiadavku.",
+                    "name": "ID polo\u017eky konfigur\u00e1cie"
+                },
+                "message": {
+                    "description": "Neform\u00e1tovan\u00e9 telo textovej spr\u00e1vy ozn\u00e1menia.",
+                    "name": "Spr\u00e1va"
+                },
+                "show_alert": {
+                    "description": "Zobrazenie trval\u00e9ho ozn\u00e1menia.",
+                    "name": "Zobrazi\u0165 upozornenie"
+                }
+            },
+            "name": "Odpove\u010f na sp\u00e4tn\u00fd dotaz"
+        },
+        "delete_message": {
+            "description": "Odstr\u00e1ni predt\u00fdm odoslan\u00fa spr\u00e1vu.",
+            "fields": {
+                "chat_id": {
+                    "description": "ID chatu, kde sa m\u00e1 spr\u00e1va odstr\u00e1ni\u0165.",
+                    "name": "ID chatu"
+                },
+                "config_entry_id": {
+                    "description": "Z\u00e1znam v konfigur\u00e1cii, ktor\u00fd predstavuje bota Telegramu na vymazanie spr\u00e1vy.",
+                    "name": "ID polo\u017eky konfigur\u00e1cie"
+                },
+                "entity_id": {
+                    "description": "Ciele ozn\u00e1men\u00ed.",
+                    "name": "Upozorni\u0165 cie\u013e"
+                },
+                "message_id": {
+                    "description": "ID spr\u00e1vy, ktor\u00e1 sa m\u00e1 odstr\u00e1ni\u0165.",
+                    "name": "ID spr\u00e1vy"
+                }
+            },
+            "name": "Odstr\u00e1ni\u0165 spr\u00e1vu",
+            "sections": {
+                "additional_fields": {
+                    "name": "\u010eal\u0161ie mo\u017enosti"
+                }
+            }
+        },
+        "download_file": {
+            "description": "Stiahnite s\u00fabor do lok\u00e1lneho prie\u010dinka.",
+            "fields": {
+                "config_entry_id": {
+                    "description": "Z\u00e1znam v konfigur\u00e1cii, ktor\u00fd predstavuje bota Telegramu na z\u00edskanie s\u00faboru.",
+                    "name": "ID polo\u017eky konfigur\u00e1cie"
+                },
+                "directory_path": {
+                    "description": "Cesta k miestnemu adres\u00e1ru, do ktor\u00e9ho sa m\u00e1 s\u00fabor ulo\u017ei\u0165. Predvolen\u00e9 nastavenie je adres\u00e1r 'telegram_bot' v r\u00e1mci konfigura\u010dn\u00e9ho adres\u00e1ra Home Assistant.",
+                    "example": "/config/telegram_bot",
+                    "name": "Cesta k adres\u00e1ru"
+                },
+                "file_id": {
+                    "description": "ID s\u00faboru, ktor\u00fd sa m\u00e1 z\u00edska\u0165.",
+                    "name": "ID s\u00faboru"
+                },
+                "file_name": {
+                    "description": "N\u00e1zov, pod ktor\u00fdm sa m\u00e1 s\u00fabor ulo\u017ei\u0165. Ak nie je zadan\u00fd, pou\u017eije sa p\u00f4vodn\u00fd n\u00e1zov s\u00faboru.",
+                    "name": "N\u00e1zov s\u00faboru"
+                }
+            },
+            "name": "Stiahnu\u0165 s\u00fabor"
+        },
+        "edit_caption": {
+            "description": "Uprav\u00ed nadpis predt\u00fdm odoslanej spr\u00e1vy.",
+            "fields": {
+                "caption": {
+                    "description": "Telo spr\u00e1vy ozn\u00e1menia.",
+                    "name": "Titulok"
+                },
+                "chat_id": {
+                    "description": "ID chatu, kde sa m\u00e1 upravi\u0165 popis.",
+                    "name": "ID chatu"
+                },
+                "config_entry_id": {
+                    "description": "Polo\u017eka konfigur\u00e1cie, ktor\u00e1 predstavuje bota Telegramu na \u00fapravu nadpisu.",
+                    "name": "ID polo\u017eky konfigur\u00e1cie"
+                },
+                "entity_id": {
+                    "description": "Ciele ozn\u00e1men\u00ed.",
+                    "name": "Upozorni\u0165 cie\u013e"
+                },
+                "inline_keyboard": {
+                    "description": "Zoznam riadkov pr\u00edkazov oddelen\u00fdch \u010diarkami na vytvorenie vlastnej riadkovej kl\u00e1vesnice s tla\u010didlami s pr\u00edslu\u0161n\u00fdmi \u00fadajmi sp\u00e4tn\u00e9ho volania.",
+                    "name": "Vstavan\u00e1 kl\u00e1vesnica"
+                },
+                "message_id": {
+                    "description": "ID spr\u00e1vy, ktor\u00fa chcete upravi\u0165.",
+                    "name": "ID spr\u00e1vy"
+                }
+            },
+            "name": "Upravi\u0165 titulok",
+            "sections": {
+                "additional_fields": {
+                    "name": "\u010eal\u0161ie mo\u017enosti"
+                }
+            }
+        },
+        "edit_message": {
+            "description": "Uprav\u00ed predt\u00fdm odoslan\u00fa spr\u00e1vu.",
+            "fields": {
+                "chat_id": {
+                    "description": "ID chatu, kde sa m\u00e1 spr\u00e1va upravi\u0165.",
+                    "name": "ID chatu"
+                },
+                "config_entry_id": {
+                    "description": "Polo\u017eka konfigur\u00e1cie, ktor\u00e1 predstavuje bota Telegramu na \u00fapravu spr\u00e1vy.",
+                    "name": "ID polo\u017eky konfigur\u00e1cie"
+                },
+                "disable_web_page_preview": {
+                    "description": "Zak\u00e1\u017ee n\u00e1h\u013eady odkazov v spr\u00e1ve.",
+                    "name": "Zak\u00e1zanie n\u00e1h\u013eadu webovej str\u00e1nky"
+                },
+                "entity_id": {
+                    "description": "Ciele ozn\u00e1men\u00ed.",
+                    "name": "Upozorni\u0165 cie\u013e"
+                },
+                "inline_keyboard": {
+                    "description": "Zoznam riadkov pr\u00edkazov oddelen\u00fdch \u010diarkami na vytvorenie vlastnej riadkovej kl\u00e1vesnice s tla\u010didlami s pr\u00edslu\u0161n\u00fdmi \u00fadajmi sp\u00e4tn\u00e9ho volania.",
+                    "name": "Vstavan\u00e1 kl\u00e1vesnica"
+                },
+                "message": {
+                    "description": "Telo spr\u00e1vy ozn\u00e1menia.",
+                    "name": "Spr\u00e1va"
+                },
+                "message_id": {
+                    "description": "ID spr\u00e1vy, ktor\u00fa chcete upravi\u0165.",
+                    "name": "ID spr\u00e1vy"
+                },
+                "parse_mode": {
+                    "description": "Analyz\u00e1tor pre text spr\u00e1vy. Viac inform\u00e1ci\u00ed n\u00e1jdete v \u010dasti [mo\u017enosti form\u00e1tovania]({formatting_options_url}).",
+                    "name": "Re\u017eim anal\u00fdzy"
+                },
+                "title": {
+                    "description": "Volite\u013en\u00fd n\u00e1zov ozn\u00e1menia. Bude zlo\u017een\u00fd ako '%title\n%message'.",
+                    "name": "N\u00e1zov"
+                }
+            },
+            "name": "Upravi\u0165 spr\u00e1vu",
+            "sections": {
+                "additional_fields": {
+                    "name": "\u010eal\u0161ie mo\u017enosti"
+                }
+            }
+        },
+        "edit_message_media": {
+            "description": "Uprav\u00ed medi\u00e1lny obsah predt\u00fdm odoslanej spr\u00e1vy.",
+            "fields": {
+                "authentication": {
+                    "description": "Definujte, ktor\u00e1 met\u00f3da overovania sa m\u00e1 pou\u017ei\u0165. Nastavte na 'Basic' pre z\u00e1kladn\u00e9 overenie HTTP, 'Digest' pre overenie HTTP digest alebo 'Bearer token' pre overenie OAuth 2.0 bearer token.",
+                    "name": "Sp\u00f4sob overovania"
+                },
+                "caption": {
+                    "description": "N\u00e1zov m\u00e9dia. Neviete analyzova\u0165 entity? Svoju spr\u00e1vu naform\u00e1tujte pod\u013ea [mo\u017enost\u00ed form\u00e1tovania]({formatting_options_url}).",
+                    "name": "Titulok"
+                },
+                "chat_id": {
+                    "description": "ID chatu, kde sa m\u00e1 spr\u00e1va upravi\u0165.",
+                    "name": "ID chatu"
+                },
+                "config_entry_id": {
+                    "description": "Polo\u017eka konfigur\u00e1cie, ktor\u00e1 predstavuje bota Telegramu na \u00fapravu m\u00e9di\u00ed spr\u00e1vy.",
+                    "name": "ID polo\u017eky konfigur\u00e1cie"
+                },
+                "entity_id": {
+                    "description": "Ciele ozn\u00e1men\u00ed.",
+                    "name": "Upozorni\u0165 cie\u013e"
+                },
+                "file": {
+                    "description": "Lok\u00e1lna cesta k m\u00e9di\u00e1m.",
+                    "name": "S\u00fabor"
+                },
+                "inline_keyboard": {
+                    "description": "Zoznam riadkov pr\u00edkazov oddelen\u00fdch \u010diarkami na vytvorenie vlastnej riadkovej kl\u00e1vesnice s tla\u010didlami s pr\u00edslu\u0161n\u00fdmi \u00fadajmi sp\u00e4tn\u00e9ho volania.",
+                    "name": "Vstavan\u00e1 kl\u00e1vesnica"
+                },
+                "media_type": {
+                    "description": "Zadajte nov\u00e9 m\u00e9dium.",
+                    "name": "Typ m\u00e9dia"
+                },
+                "message_id": {
+                    "description": "ID spr\u00e1vy, ktor\u00fa chcete upravi\u0165.",
+                    "name": "ID spr\u00e1vy"
+                },
+                "password": {
+                    "description": "Heslo (alebo token nosi\u010da) pre adresu URL, ktor\u00e1 vy\u017eaduje overenie.",
+                    "name": "Heslo"
+                },
+                "url": {
+                    "description": "Vzdialen\u00e1 cesta k m\u00e9diu.",
+                    "name": "URL"
+                },
+                "username": {
+                    "description": "Pou\u017e\u00edvate\u013esk\u00e9 meno pre adresu URL, ktor\u00e1 vy\u017eaduje overenie 'Basic' alebo 'Digest'.",
+                    "name": "Pou\u017e\u00edvate\u013esk\u00e9 meno"
+                },
+                "verify_ssl": {
+                    "description": "Povolenie alebo zak\u00e1zanie overovania certifik\u00e1tu SSL. Zak\u00e1\u017ete, ak s\u0165ahujete s\u00fabor z adresy URL a nechcete overova\u0165 certifik\u00e1t SSL servera.",
+                    "name": "Overenie SSL"
+                }
+            },
+            "name": "Upravi\u0165 m\u00e9di\u00e1 spr\u00e1vy",
+            "sections": {
+                "additional_fields": {
+                    "name": "\u010eal\u0161ie mo\u017enosti"
+                },
+                "url_options": {
+                    "name": "Mo\u017enosti URL"
+                }
+            }
+        },
+        "edit_replymarkup": {
+            "description": "Uprav\u00ed riadkov\u00fa kl\u00e1vesnicu predt\u00fdm odoslanej spr\u00e1vy.",
+            "fields": {
+                "chat_id": {
+                    "description": "ID chatu, v ktorom sa m\u00e1 upravi\u0165 zna\u010dka odpovede.",
+                    "name": "ID chatu"
+                },
+                "config_entry_id": {
+                    "description": "Polo\u017eka konfigur\u00e1cie, ktor\u00e1 predstavuje bota Telegramu na \u00fapravu zna\u010dky odpovede.",
+                    "name": "ID polo\u017eky konfigur\u00e1cie"
+                },
+                "entity_id": {
+                    "description": "Ciele ozn\u00e1men\u00ed.",
+                    "name": "Upozorni\u0165 cie\u013e"
+                },
+                "inline_keyboard": {
+                    "description": "Zoznam riadkov pr\u00edkazov oddelen\u00fdch \u010diarkami na vytvorenie vlastnej riadkovej kl\u00e1vesnice s tla\u010didlami s pr\u00edslu\u0161n\u00fdmi \u00fadajmi sp\u00e4tn\u00e9ho volania.",
+                    "name": "Vstavan\u00e1 kl\u00e1vesnica"
+                },
+                "message_id": {
+                    "description": "ID spr\u00e1vy, ktor\u00fa chcete upravi\u0165.",
+                    "name": "ID spr\u00e1vy"
+                }
+            },
+            "name": "Upravi\u0165 ozna\u010denie odpovede",
+            "sections": {
+                "additional_fields": {
+                    "name": "\u010eal\u0161ie mo\u017enosti"
+                }
+            }
+        },
+        "leave_chat": {
+            "description": "Odstr\u00e1ni bota z chatu.",
+            "fields": {
+                "chat_id": {
+                    "description": "ID chatu skupiny, z ktorej m\u00e1 by\u0165 bot odstr\u00e1nen\u00fd.",
+                    "name": "ID chatu"
+                },
+                "config_entry_id": {
+                    "description": "Konfigura\u010dn\u00fd z\u00e1znam predstavuj\u00faci telegramov\u00e9ho bota na opustenie chatu.",
+                    "name": "ID polo\u017eky konfigur\u00e1cie"
+                },
+                "entity_id": {
+                    "description": "Ciele ozn\u00e1men\u00ed.",
+                    "name": "Upozorni\u0165 cie\u013e"
+                }
+            },
+            "name": "Opusti\u0165 chat",
+            "sections": {
+                "additional_fields": {
+                    "name": "\u010eal\u0161ie mo\u017enosti"
+                }
+            }
+        },
+        "send_animation": {
+            "description": "Odo\u0161le anim\u00e1ciu.",
+            "fields": {
+                "authentication": {
+                    "description": "Definujte, ktor\u00e1 met\u00f3da overovania sa m\u00e1 pou\u017ei\u0165. Nastavte na 'Basic' pre z\u00e1kladn\u00e9 overenie HTTP, 'Digest' pre overenie HTTP digest alebo 'Bearer token' pre overenie OAuth 2.0 bearer token.",
+                    "name": "Sp\u00f4sob overovania"
+                },
+                "caption": {
+                    "description": "N\u00e1zov m\u00e9dia. Neviete analyzova\u0165 entity? Svoju spr\u00e1vu naform\u00e1tujte pod\u013ea [mo\u017enost\u00ed form\u00e1tovania]({formatting_options_url}).",
+                    "name": "Titulok"
+                },
+                "chat_id": {
+                    "description": "Pole vopred schv\u00e1len\u00fdch ID chatu, na ktor\u00e9 sa m\u00e1 odosla\u0165 ozn\u00e1menie. Ak nie je k dispoz\u00edcii, predvolen\u00e9 je prv\u00e9 povolen\u00e9 ID chatu.",
+                    "name": "Chat ID"
+                },
+                "config_entry_id": {
+                    "description": "Polo\u017eka konfigur\u00e1cie predstavuj\u00faca bota Telegramu na odoslanie anim\u00e1cie.",
+                    "name": "ID polo\u017eky konfigur\u00e1cie"
+                },
+                "disable_notification": {
+                    "description": "Odo\u0161le spr\u00e1vu potichu. pou\u017e\u00edvatelia iOS a pou\u017e\u00edvatelia webu nedostan\u00fa ozn\u00e1menie, pou\u017e\u00edvatelia Androidu dostan\u00fa ozn\u00e1menie bez zvuku.",
+                    "name": "Zak\u00e1za\u0165 upozornenie"
+                },
+                "entity_id": {
+                    "description": "Ciele ozn\u00e1men\u00ed.",
+                    "name": "Upozorni\u0165 cie\u013e"
+                },
+                "file": {
+                    "description": "Miestna cesta k videu GIF alebo H.264/MPEG-4 AVC bez zvuku.",
+                    "name": "S\u00fabor"
+                },
+                "inline_keyboard": {
+                    "description": "Zoznam riadkov pr\u00edkazov oddelen\u00fdch \u010diarkami na vytvorenie vlastnej riadkovej kl\u00e1vesnice s tla\u010didlami s pr\u00edslu\u0161n\u00fdmi \u00fadajmi sp\u00e4tn\u00e9ho volania.",
+                    "name": "Vstavan\u00e1 kl\u00e1vesnica"
+                },
+                "keyboard": {
+                    "description": "Zoznam riadkov pr\u00edkazov oddelen\u00fdch \u010diarkami na vytvorenie vlastnej kl\u00e1vesnice.",
+                    "name": "Kl\u00e1vesnica"
+                },
+                "message_tag": {
+                    "description": "Zna\u010dka pre odoslan\u00fa spr\u00e1vu.",
+                    "name": "Zna\u010dka spr\u00e1vy"
+                },
+                "message_thread_id": {
+                    "description": "Jedine\u010dn\u00fd identifik\u00e1tor cie\u013eov\u00e9ho vl\u00e1kna spr\u00e1vy (t\u00e9my) f\u00f3ra; len pre nadskupiny f\u00f3ra.",
+                    "name": "ID vl\u00e1kna spr\u00e1vy"
+                },
+                "parse_mode": {
+                    "description": "Analyz\u00e1tor pre text spr\u00e1vy. Viac inform\u00e1ci\u00ed n\u00e1jdete v \u010dasti [mo\u017enosti form\u00e1tovania]({formatting_options_url}).",
+                    "name": "Re\u017eim anal\u00fdzy"
+                },
+                "password": {
+                    "description": "Heslo (alebo token nosi\u010da) pre adresu URL, ktor\u00e1 vy\u017eaduje overenie.",
+                    "name": "Heslo"
+                },
+                "reply_to_message_id": {
+                    "description": "Ozna\u010di\u0165 spr\u00e1vu ako odpove\u010f na predch\u00e1dzaj\u00facu spr\u00e1vu.",
+                    "name": "Odpoveda\u0165 na ID spr\u00e1vy"
+                },
+                "url": {
+                    "description": "Vzdialen\u00e1 cesta k videu GIF alebo H.264/MPEG-4 AVC bez zvuku.",
+                    "name": "URL"
+                },
+                "username": {
+                    "description": "Pou\u017e\u00edvate\u013esk\u00e9 meno pre adresu URL, ktor\u00e1 vy\u017eaduje overenie 'Basic' alebo 'Digest'.",
+                    "name": "Pou\u017e\u00edvate\u013esk\u00e9 meno"
+                },
+                "verify_ssl": {
+                    "description": "Povolenie alebo zak\u00e1zanie overovania certifik\u00e1tu SSL. Zak\u00e1\u017ete, ak s\u0165ahujete s\u00fabor z adresy URL a nechcete overova\u0165 certifik\u00e1t SSL servera.",
+                    "name": "Overenie SSL"
+                }
+            },
+            "name": "Odosla\u0165 anim\u00e1ciu",
+            "sections": {
+                "additional_fields": {
+                    "name": "\u010eal\u0161ie mo\u017enosti"
+                },
+                "url_options": {
+                    "name": "Mo\u017enosti URL"
+                }
+            }
+        },
+        "send_chat_action": {
+            "description": "Odo\u0161le akciu chatu.",
+            "fields": {
+                "chat_action": {
+                    "description": "Akcia chatu, ktor\u00e1 sa m\u00e1 odosla\u0165.",
+                    "name": "Akcia v chate"
+                },
+                "chat_id": {
+                    "description": "Pole vopred schv\u00e1len\u00fdch ID chatu, na ktor\u00e9 sa m\u00e1 odosla\u0165 ozn\u00e1menie. Ak nie je k dispoz\u00edcii, predvolen\u00e9 je prv\u00e9 povolen\u00e9 ID chatu.",
+                    "name": "Chat ID"
+                },
+                "config_entry_id": {
+                    "description": "Z\u00e1znam v konfigur\u00e1cii, ktor\u00fd predstavuje bota Telegramu na odoslanie akcie chatu.",
+                    "name": "ID polo\u017eky konfigur\u00e1cie"
+                },
+                "entity_id": {
+                    "description": "Ciele ozn\u00e1men\u00ed.",
+                    "name": "Upozorni\u0165 cie\u013e"
+                },
+                "message_thread_id": {
+                    "description": "Jedine\u010dn\u00fd identifik\u00e1tor cie\u013eov\u00e9ho vl\u00e1kna spr\u00e1vy (t\u00e9my) f\u00f3ra; len pre nadskupiny f\u00f3ra.",
+                    "name": "ID vl\u00e1kna spr\u00e1vy"
+                }
+            },
+            "name": "Odosla\u0165 akciu chatu",
+            "sections": {
+                "additional_fields": {
+                    "name": "\u010eal\u0161ie mo\u017enosti"
+                }
+            }
+        },
+        "send_document": {
+            "description": "Odo\u0161le dokument.",
+            "fields": {
+                "authentication": {
+                    "description": "Definujte, ktor\u00e1 met\u00f3da overovania sa m\u00e1 pou\u017ei\u0165. Nastavte na 'Basic' pre z\u00e1kladn\u00e9 overenie HTTP, 'Digest' pre overenie HTTP digest alebo 'Bearer token' pre overenie OAuth 2.0 bearer token.",
+                    "name": "Sp\u00f4sob overovania"
+                },
+                "caption": {
+                    "description": "N\u00e1zov m\u00e9dia. Neviete analyzova\u0165 entity? Svoju spr\u00e1vu naform\u00e1tujte pod\u013ea [mo\u017enost\u00ed form\u00e1tovania]({formatting_options_url}).",
+                    "name": "Titulok"
+                },
+                "chat_id": {
+                    "description": "Pole vopred schv\u00e1len\u00fdch ID chatu, na ktor\u00e9 sa m\u00e1 odosla\u0165 ozn\u00e1menie. Ak nie je k dispoz\u00edcii, predvolen\u00e9 je prv\u00e9 povolen\u00e9 ID chatu.",
+                    "name": "Chat ID"
+                },
+                "config_entry_id": {
+                    "description": "Z\u00e1znam v konfigur\u00e1cii, ktor\u00fd predstavuje bota Telegramu na odoslanie dokumentu.",
+                    "name": "ID polo\u017eky konfigur\u00e1cie"
+                },
+                "disable_notification": {
+                    "description": "Odo\u0161le spr\u00e1vu potichu. pou\u017e\u00edvatelia iOS a pou\u017e\u00edvatelia webu nedostan\u00fa ozn\u00e1menie, pou\u017e\u00edvatelia Androidu dostan\u00fa ozn\u00e1menie bez zvuku.",
+                    "name": "Zak\u00e1za\u0165 upozornenie"
+                },
+                "entity_id": {
+                    "description": "Ciele ozn\u00e1men\u00ed.",
+                    "name": "Upozorni\u0165 cie\u013e"
+                },
+                "file": {
+                    "description": "Miestna cesta k dokumentu.",
+                    "name": "S\u00fabor"
+                },
+                "inline_keyboard": {
+                    "description": "Zoznam riadkov pr\u00edkazov oddelen\u00fdch \u010diarkami na vytvorenie vlastnej riadkovej kl\u00e1vesnice s tla\u010didlami s pr\u00edslu\u0161n\u00fdmi \u00fadajmi sp\u00e4tn\u00e9ho volania.",
+                    "name": "Vstavan\u00e1 kl\u00e1vesnica"
+                },
+                "keyboard": {
+                    "description": "Zoznam riadkov pr\u00edkazov oddelen\u00fdch \u010diarkami na vytvorenie vlastnej kl\u00e1vesnice.",
+                    "name": "Kl\u00e1vesnica"
+                },
+                "message_tag": {
+                    "description": "Zna\u010dka pre odoslan\u00fa spr\u00e1vu.",
+                    "name": "Zna\u010dka spr\u00e1vy"
+                },
+                "message_thread_id": {
+                    "description": "Jedine\u010dn\u00fd identifik\u00e1tor cie\u013eov\u00e9ho vl\u00e1kna spr\u00e1vy (t\u00e9my) f\u00f3ra; len pre nadskupiny f\u00f3ra.",
+                    "name": "ID vl\u00e1kna spr\u00e1vy"
+                },
+                "parse_mode": {
+                    "description": "Analyz\u00e1tor pre text spr\u00e1vy. Viac inform\u00e1ci\u00ed n\u00e1jdete v \u010dasti [mo\u017enosti form\u00e1tovania]({formatting_options_url}).",
+                    "name": "Re\u017eim anal\u00fdzy"
+                },
+                "password": {
+                    "description": "Heslo (alebo token nosi\u010da) pre adresu URL, ktor\u00e1 vy\u017eaduje overenie.",
+                    "name": "Heslo"
+                },
+                "reply_to_message_id": {
+                    "description": "Ozna\u010di\u0165 spr\u00e1vu ako odpove\u010f na predch\u00e1dzaj\u00facu spr\u00e1vu.",
+                    "name": "Odpoveda\u0165 na ID spr\u00e1vy"
+                },
+                "url": {
+                    "description": "Vzdialen\u00e1 cesta k dokumentu.",
+                    "name": "URL"
+                },
+                "username": {
+                    "description": "Pou\u017e\u00edvate\u013esk\u00e9 meno pre adresu URL, ktor\u00e1 vy\u017eaduje overenie 'Basic' alebo 'Digest'.",
+                    "name": "Pou\u017e\u00edvate\u013esk\u00e9 meno"
+                },
+                "verify_ssl": {
+                    "description": "Povolenie alebo zak\u00e1zanie overovania certifik\u00e1tu SSL. Zak\u00e1\u017ete, ak s\u0165ahujete s\u00fabor z adresy URL a nechcete overova\u0165 certifik\u00e1t SSL servera.",
+                    "name": "Overenie SSL"
+                }
+            },
+            "name": "Odosla\u0165 dokument",
+            "sections": {
+                "additional_fields": {
+                    "name": "\u010eal\u0161ie mo\u017enosti"
+                },
+                "url_options": {
+                    "name": "Mo\u017enosti URL"
+                }
+            }
+        },
+        "send_location": {
+            "description": "Odo\u0161le polohu.",
+            "fields": {
+                "chat_id": {
+                    "description": "Pole vopred schv\u00e1len\u00fdch ID chatu, na ktor\u00e9 sa m\u00e1 odosla\u0165 ozn\u00e1menie. Ak nie je k dispoz\u00edcii, predvolen\u00e9 je prv\u00e9 povolen\u00e9 ID chatu.",
+                    "name": "Chat ID"
+                },
+                "config_entry_id": {
+                    "description": "Z\u00e1znam v konfigur\u00e1cii, ktor\u00fd predstavuje bota Telegramu na odoslanie polohy.",
+                    "name": "ID polo\u017eky konfigur\u00e1cie"
+                },
+                "disable_notification": {
+                    "description": "Odo\u0161le spr\u00e1vu potichu. pou\u017e\u00edvatelia iOS a pou\u017e\u00edvatelia webu nedostan\u00fa ozn\u00e1menie, pou\u017e\u00edvatelia Androidu dostan\u00fa ozn\u00e1menie bez zvuku.",
+                    "name": "Zak\u00e1za\u0165 upozornenie"
+                },
+                "entity_id": {
+                    "description": "Ciele ozn\u00e1men\u00ed.",
+                    "name": "Upozorni\u0165 cie\u013e"
+                },
+                "inline_keyboard": {
+                    "description": "Zoznam riadkov pr\u00edkazov oddelen\u00fdch \u010diarkami na vytvorenie vlastnej riadkovej kl\u00e1vesnice s tla\u010didlami s pr\u00edslu\u0161n\u00fdmi \u00fadajmi sp\u00e4tn\u00e9ho volania.",
+                    "name": "Vstavan\u00e1 kl\u00e1vesnica"
+                },
+                "keyboard": {
+                    "description": "Zoznam riadkov pr\u00edkazov oddelen\u00fdch \u010diarkami na vytvorenie vlastnej kl\u00e1vesnice.",
+                    "name": "Kl\u00e1vesnica"
+                },
+                "latitude": {
+                    "description": "Zemepisn\u00e1 \u0161\u00edrka na odoslanie.",
+                    "name": "Zemepisn\u00e1 \u0161\u00edrka"
+                },
+                "longitude": {
+                    "description": "Zemepisn\u00e1 d\u013a\u017eka na odoslanie.",
+                    "name": "Zemepisn\u00e1 d\u013a\u017eka"
+                },
+                "message_tag": {
+                    "description": "Zna\u010dka pre odoslan\u00fa spr\u00e1vu.",
+                    "name": "Zna\u010dka spr\u00e1vy"
+                },
+                "message_thread_id": {
+                    "description": "Jedine\u010dn\u00fd identifik\u00e1tor cie\u013eov\u00e9ho vl\u00e1kna spr\u00e1vy (t\u00e9my) f\u00f3ra; len pre nadskupiny f\u00f3ra.",
+                    "name": "ID vl\u00e1kna spr\u00e1vy"
+                },
+                "reply_to_message_id": {
+                    "description": "Ozna\u010di\u0165 spr\u00e1vu ako odpove\u010f na predch\u00e1dzaj\u00facu spr\u00e1vu.",
+                    "name": "Odpoveda\u0165 na ID spr\u00e1vy"
+                }
+            },
+            "name": "Odosla\u0165 polohu",
+            "sections": {
+                "additional_fields": {
+                    "name": "\u010eal\u0161ie mo\u017enosti"
+                }
+            }
+        },
+        "send_media_group": {
+            "description": "Odo\u0161le skupinu fotografi\u00ed, vide\u00ed, dokumentov alebo zvukov\u00fdch z\u00e1znamov ako album. Dokumenty a zvukov\u00e9 s\u00fabory mo\u017eno zoskupi\u0165 do albumu len so spr\u00e1vami rovnak\u00e9ho typu.",
+            "fields": {
+                "chat_id": {
+                    "description": "Pole vopred schv\u00e1len\u00fdch ID chatu, na ktor\u00e9 sa m\u00e1 odosla\u0165 ozn\u00e1menie. Ak nie je k dispoz\u00edcii, predvolen\u00e9 je prv\u00e9 povolen\u00e9 ID chatu.",
+                    "name": "Chat ID"
+                },
+                "config_entry_id": {
+                    "description": "Z\u00e1znam v konfigur\u00e1cii, ktor\u00fd predstavuje bota Telegramu na odoslanie medi\u00e1lnej skupiny.",
+                    "name": "ID polo\u017eky konfigur\u00e1cie"
+                },
+                "disable_notification": {
+                    "description": "Odo\u0161le spr\u00e1vu potichu. pou\u017e\u00edvatelia iOS a pou\u017e\u00edvatelia webu nedostan\u00fa ozn\u00e1menie, pou\u017e\u00edvatelia Androidu dostan\u00fa ozn\u00e1menie bez zvuku.",
+                    "name": "Zak\u00e1za\u0165 upozornenie"
+                },
+                "entity_id": {
+                    "description": "Ciele ozn\u00e1men\u00ed.",
+                    "name": "Upozorni\u0165 cie\u013e"
+                },
+                "media": {
+                    "description": "Zoznam m\u00e9di\u00ed, ktor\u00e9 sa maj\u00fa odosla\u0165.",
+                    "name": "M\u00e9di\u00e1"
+                },
+                "message_thread_id": {
+                    "description": "Jedine\u010dn\u00fd identifik\u00e1tor cie\u013eov\u00e9ho vl\u00e1kna spr\u00e1vy (t\u00e9my) f\u00f3ra; len pre nadskupiny f\u00f3ra.",
+                    "name": "ID vl\u00e1kna spr\u00e1vy"
+                },
+                "parse_mode": {
+                    "description": "Analyz\u00e1tor pre text spr\u00e1vy. Viac inform\u00e1ci\u00ed n\u00e1jdete v \u010dasti [mo\u017enosti form\u00e1tovania]({formatting_options_url}).",
+                    "name": "Re\u017eim anal\u00fdzy"
+                },
+                "protect_content": {
+                    "description": "Chr\u00e1ni obsah odoslanej spr\u00e1vy pred preposlan\u00edm a ulo\u017een\u00edm.",
+                    "name": "Ochrana obsahu"
+                },
+                "reply_to_message_id": {
+                    "description": "Ozna\u010di\u0165 spr\u00e1vu ako odpove\u010f na predch\u00e1dzaj\u00facu spr\u00e1vu.",
+                    "name": "Odpoveda\u0165 na ID spr\u00e1vy"
+                }
+            },
+            "name": "Odosla\u0165 medi\u00e1lnu skupinu",
+            "sections": {
+                "additional_fields": {
+                    "name": "\u010eal\u0161ie mo\u017enosti"
+                }
+            }
+        },
+        "send_message": {
+            "description": "Odo\u0161le upozornenie.",
+            "fields": {
+                "chat_id": {
+                    "description": "Pole vopred schv\u00e1len\u00fdch ID chatu, na ktor\u00e9 sa m\u00e1 odosla\u0165 ozn\u00e1menie. Ak nie je k dispoz\u00edcii, predvolen\u00e9 je prv\u00e9 povolen\u00e9 ID chatu.",
+                    "name": "Chat ID"
+                },
+                "config_entry_id": {
+                    "description": "Z\u00e1znam v konfigur\u00e1cii, ktor\u00fd predstavuje bota Telegramu na odoslanie spr\u00e1vy.",
+                    "name": "ID polo\u017eky konfigur\u00e1cie"
+                },
+                "disable_notification": {
+                    "description": "Odo\u0161le spr\u00e1vu potichu. pou\u017e\u00edvatelia iOS a pou\u017e\u00edvatelia webu nedostan\u00fa ozn\u00e1menie, pou\u017e\u00edvatelia Androidu dostan\u00fa ozn\u00e1menie bez zvuku.",
+                    "name": "Zak\u00e1za\u0165 upozornenie"
+                },
+                "disable_web_page_preview": {
+                    "description": "Zak\u00e1\u017ee n\u00e1h\u013eady odkazov v spr\u00e1ve.",
+                    "name": "Zak\u00e1zanie n\u00e1h\u013eadu webovej str\u00e1nky"
+                },
+                "entity_id": {
+                    "description": "Ciele ozn\u00e1men\u00ed.",
+                    "name": "Upozorni\u0165 cie\u013e"
+                },
+                "inline_keyboard": {
+                    "description": "Zoznam riadkov pr\u00edkazov oddelen\u00fdch \u010diarkami na vytvorenie vlastnej riadkovej kl\u00e1vesnice s tla\u010didlami s pr\u00edslu\u0161n\u00fdmi \u00fadajmi sp\u00e4tn\u00e9ho volania.",
+                    "name": "Vstavan\u00e1 kl\u00e1vesnica"
+                },
+                "keyboard": {
+                    "description": "Zoznam riadkov pr\u00edkazov oddelen\u00fdch \u010diarkami na vytvorenie vlastnej kl\u00e1vesnice. Pr\u00e1zdny zoznam vyma\u017ee predt\u00fdm nastaven\u00fa kl\u00e1vesnicu.",
+                    "name": "Kl\u00e1vesnica"
+                },
+                "message": {
+                    "description": "Telo spr\u00e1vy v ozn\u00e1men\u00ed. Nem\u00f4\u017eete analyzova\u0165 entity? Form\u00e1tujte spr\u00e1vu pod\u013ea [mo\u017enost\u00ed form\u00e1tovania]({formatting_options_url}).",
+                    "name": "Spr\u00e1va"
+                },
+                "message_tag": {
+                    "description": "Zna\u010dka pre odoslan\u00fa spr\u00e1vu.",
+                    "name": "Zna\u010dka spr\u00e1vy"
+                },
+                "message_thread_id": {
+                    "description": "Jedine\u010dn\u00fd identifik\u00e1tor cie\u013eov\u00e9ho vl\u00e1kna spr\u00e1vy (t\u00e9my) f\u00f3ra; len pre nadskupiny f\u00f3ra.",
+                    "name": "ID vl\u00e1kna spr\u00e1vy"
+                },
+                "parse_mode": {
+                    "description": "Analyz\u00e1tor pre text spr\u00e1vy. Viac inform\u00e1ci\u00ed n\u00e1jdete v \u010dasti [mo\u017enosti form\u00e1tovania]({formatting_options_url}).",
+                    "name": "Re\u017eim anal\u00fdzy"
+                },
+                "reply_to_message_id": {
+                    "description": "Ozna\u010di\u0165 spr\u00e1vu ako odpove\u010f na predch\u00e1dzaj\u00facu spr\u00e1vu.",
+                    "name": "Odpoveda\u0165 na ID spr\u00e1vy"
+                },
+                "title": {
+                    "description": "Volite\u013en\u00fd n\u00e1zov ozn\u00e1menia. Bude zlo\u017een\u00fd ako '%title\n%message'.",
+                    "name": "N\u00e1zov"
+                }
+            },
+            "name": "Odosla\u0165 spr\u00e1vu",
+            "sections": {
+                "additional_fields": {
+                    "name": "\u010eal\u0161ie mo\u017enosti"
+                }
+            }
+        },
+        "send_message_draft": {
+            "description": "Zobrazuje \u010diasto\u010dn\u00fa spr\u00e1vu (koncept) v Telegrame, zatia\u013e \u010do sa cel\u00e1 spr\u00e1va e\u0161te generuje.",
+            "fields": {
+                "chat_id": {
+                    "description": "Jedno alebo viacero vopred schv\u00e1len\u00fdch ID chatu, na ktor\u00e9 sa m\u00e1 posla\u0165 n\u00e1vrh spr\u00e1vy.",
+                    "name": "ID chatu"
+                },
+                "config_entry_id": {
+                    "description": "Polo\u017eka konfigur\u00e1cie predstavuj\u00faca bota Telegramu na odoslanie n\u00e1vrhu spr\u00e1vy.",
+                    "name": "ID polo\u017eky konfigur\u00e1cie"
+                },
+                "draft_id": {
+                    "description": "Jedine\u010dn\u00fd identifik\u00e1tor n\u00e1vrhu spr\u00e1vy. Zmeny n\u00e1vrhov s rovnak\u00fdm identifik\u00e1torom s\u00fa animovan\u00e9.",
+                    "name": "ID konceptu"
+                },
+                "entity_id": {
+                    "description": "Ciele ozn\u00e1men\u00ed.",
+                    "name": "Upozorni\u0165 cie\u013e"
+                },
+                "message": {
+                    "description": "Dostupn\u00e1 \u010das\u0165 spr\u00e1vy pre do\u010dasn\u00e9 ozn\u00e1menie. Nem\u00f4\u017eete analyzova\u0165 entity? Form\u00e1tujte spr\u00e1vu pod\u013ea [mo\u017enost\u00ed form\u00e1tovania]({formatting_options_url}).",
+                    "name": "Spr\u00e1va"
+                },
+                "message_thread_id": {
+                    "description": "Jedine\u010dn\u00fd identifik\u00e1tor cie\u013eov\u00e9ho vl\u00e1kna spr\u00e1vy (t\u00e9my) f\u00f3ra; len pre nadskupiny f\u00f3ra.",
+                    "name": "ID vl\u00e1kna spr\u00e1vy"
+                },
+                "parse_mode": {
+                    "description": "Analyz\u00e1tor pre text spr\u00e1vy. Viac inform\u00e1ci\u00ed n\u00e1jdete v \u010dasti [mo\u017enosti form\u00e1tovania]({formatting_options_url}).",
+                    "name": "Re\u017eim anal\u00fdzy"
+                }
+            },
+            "name": "Odosla\u0165 n\u00e1vrh spr\u00e1vy",
+            "sections": {
+                "additional_fields": {
+                    "name": "\u010eal\u0161ie mo\u017enosti"
+                }
+            }
+        },
+        "send_photo": {
+            "description": "Odo\u0161le fotografiu.",
+            "fields": {
+                "authentication": {
+                    "description": "Definujte, ktor\u00e1 met\u00f3da overovania sa m\u00e1 pou\u017ei\u0165. Nastavte na 'Basic' pre z\u00e1kladn\u00e9 overenie HTTP, 'Digest' pre overenie HTTP digest alebo 'Bearer token' pre overenie OAuth 2.0 bearer token.",
+                    "name": "Sp\u00f4sob overovania"
+                },
+                "caption": {
+                    "description": "N\u00e1zov m\u00e9dia. Neviete analyzova\u0165 entity? Svoju spr\u00e1vu naform\u00e1tujte pod\u013ea [mo\u017enost\u00ed form\u00e1tovania]({formatting_options_url}).",
+                    "name": "Titulok"
+                },
+                "chat_id": {
+                    "description": "Pole vopred schv\u00e1len\u00fdch ID chatu, na ktor\u00e9 sa m\u00e1 odosla\u0165 ozn\u00e1menie. Ak nie je k dispoz\u00edcii, predvolen\u00e9 je prv\u00e9 povolen\u00e9 ID chatu.",
+                    "name": "Chat ID"
+                },
+                "config_entry_id": {
+                    "description": "Polo\u017eka konfigur\u00e1cie predstavuj\u00faca bota Telegramu na odoslanie fotografie.",
+                    "name": "ID polo\u017eky konfigur\u00e1cie"
+                },
+                "disable_notification": {
+                    "description": "Odo\u0161le spr\u00e1vu potichu. pou\u017e\u00edvatelia iOS a pou\u017e\u00edvatelia webu nedostan\u00fa ozn\u00e1menie, pou\u017e\u00edvatelia Androidu dostan\u00fa ozn\u00e1menie bez zvuku.",
+                    "name": "Zak\u00e1za\u0165 upozornenie"
+                },
+                "entity_id": {
+                    "description": "Ciele ozn\u00e1men\u00ed.",
+                    "name": "Upozorni\u0165 cie\u013e"
+                },
+                "file": {
+                    "description": "Miestna cesta k obr\u00e1zku.",
+                    "name": "S\u00fabor"
+                },
+                "inline_keyboard": {
+                    "description": "Zoznam riadkov pr\u00edkazov oddelen\u00fdch \u010diarkami na vytvorenie vlastnej riadkovej kl\u00e1vesnice s tla\u010didlami s pr\u00edslu\u0161n\u00fdmi \u00fadajmi sp\u00e4tn\u00e9ho volania.",
+                    "name": "Vstavan\u00e1 kl\u00e1vesnica"
+                },
+                "keyboard": {
+                    "description": "Zoznam riadkov pr\u00edkazov oddelen\u00fdch \u010diarkami na vytvorenie vlastnej kl\u00e1vesnice.",
+                    "name": "Kl\u00e1vesnica"
+                },
+                "message_tag": {
+                    "description": "Zna\u010dka pre odoslan\u00fa spr\u00e1vu.",
+                    "name": "Zna\u010dka spr\u00e1vy"
+                },
+                "message_thread_id": {
+                    "description": "Jedine\u010dn\u00fd identifik\u00e1tor cie\u013eov\u00e9ho vl\u00e1kna spr\u00e1vy (t\u00e9my) f\u00f3ra; len pre nadskupiny f\u00f3ra.",
+                    "name": "ID vl\u00e1kna spr\u00e1vy"
+                },
+                "parse_mode": {
+                    "description": "Analyz\u00e1tor pre text spr\u00e1vy. Viac inform\u00e1ci\u00ed n\u00e1jdete v \u010dasti [mo\u017enosti form\u00e1tovania]({formatting_options_url}).",
+                    "name": "Re\u017eim anal\u00fdzy"
+                },
+                "password": {
+                    "description": "Heslo (alebo token nosi\u010da) pre adresu URL, ktor\u00e1 vy\u017eaduje overenie.",
+                    "name": "Heslo"
+                },
+                "reply_to_message_id": {
+                    "description": "Ozna\u010di\u0165 spr\u00e1vu ako odpove\u010f na predch\u00e1dzaj\u00facu spr\u00e1vu.",
+                    "name": "Odpoveda\u0165 na ID spr\u00e1vy"
+                },
+                "url": {
+                    "description": "Vzdialen\u00e1 cesta k obr\u00e1zku.",
+                    "name": "URL"
+                },
+                "username": {
+                    "description": "Pou\u017e\u00edvate\u013esk\u00e9 meno pre adresu URL, ktor\u00e1 vy\u017eaduje overenie 'Basic' alebo 'Digest'.",
+                    "name": "Pou\u017e\u00edvate\u013esk\u00e9 meno"
+                },
+                "verify_ssl": {
+                    "description": "Povolenie alebo zak\u00e1zanie overovania certifik\u00e1tu SSL. Zak\u00e1\u017ete, ak s\u0165ahujete s\u00fabor z adresy URL a nechcete overova\u0165 certifik\u00e1t SSL servera.",
+                    "name": "Overenie SSL"
+                }
+            },
+            "name": "Odosla\u0165 fotografiu",
+            "sections": {
+                "additional_fields": {
+                    "name": "\u010eal\u0161ie mo\u017enosti"
+                },
+                "url_options": {
+                    "name": "Mo\u017enosti URL"
+                }
+            }
+        },
+        "send_poll": {
+            "description": "Posiela poll.",
+            "fields": {
+                "allows_multiple_answers": {
+                    "description": "Ak anketa umo\u017e\u0148uje viacero odpoved\u00ed.",
+                    "name": "Povoli\u0165 viacero odpoved\u00ed"
+                },
+                "chat_id": {
+                    "description": "Pole vopred schv\u00e1len\u00fdch ID chatu, na ktor\u00e9 sa m\u00e1 odosla\u0165 ozn\u00e1menie. Ak nie je k dispoz\u00edcii, predvolen\u00e9 je prv\u00e9 povolen\u00e9 ID chatu.",
+                    "name": "Chat ID"
+                },
+                "config_entry_id": {
+                    "description": "Z\u00e1znam v konfigur\u00e1cii, ktor\u00fd predstavuje bota Telegramu na odoslanie ankety.",
+                    "name": "ID polo\u017eky konfigur\u00e1cie"
+                },
+                "disable_notification": {
+                    "description": "Odo\u0161le spr\u00e1vu potichu. pou\u017e\u00edvatelia iOS a pou\u017e\u00edvatelia webu nedostan\u00fa ozn\u00e1menie, pou\u017e\u00edvatelia Androidu dostan\u00fa ozn\u00e1menie bez zvuku.",
+                    "name": "Zak\u00e1za\u0165 upozornenie"
+                },
+                "entity_id": {
+                    "description": "Ciele ozn\u00e1men\u00ed.",
+                    "name": "Upozorni\u0165 cie\u013e"
+                },
+                "is_anonymous": {
+                    "description": "Ak m\u00e1 by\u0165 anketa anonymn\u00e1. Toto je predvolen\u00e9 nastavenie.",
+                    "name": "Je anonymn\u00fd"
+                },
+                "message_thread_id": {
+                    "description": "Jedine\u010dn\u00fd identifik\u00e1tor cie\u013eov\u00e9ho vl\u00e1kna spr\u00e1vy (t\u00e9my) f\u00f3ra; len pre nadskupiny f\u00f3ra.",
+                    "name": "ID vl\u00e1kna spr\u00e1vy"
+                },
+                "open_period": {
+                    "description": "\u010cas v sekund\u00e1ch, po\u010das ktor\u00e9ho bude anketa akt\u00edvna po vytvoren\u00ed, 5-600.",
+                    "name": "Otvoren\u00e9 obdobie"
+                },
+                "options": {
+                    "description": "Zoznam mo\u017enost\u00ed odpovede, 2-10 re\u0165azcov po 1-100 znakov.",
+                    "name": "Mo\u017enosti"
+                },
+                "question": {
+                    "description": "Poll ot\u00e1zka, 1-300 znakov.",
+                    "name": "Ot\u00e1zka"
+                },
+                "reply_to_message_id": {
+                    "description": "Ozna\u010di\u0165 spr\u00e1vu ako odpove\u010f na predch\u00e1dzaj\u00facu spr\u00e1vu.",
+                    "name": "Odpoveda\u0165 na ID spr\u00e1vy"
+                }
+            },
+            "name": "Posla\u0165 poll",
+            "sections": {
+                "additional_fields": {
+                    "name": "\u010eal\u0161ie mo\u017enosti"
+                }
+            }
+        },
+        "send_sticker": {
+            "description": "Odo\u0161le n\u00e1lepku.",
+            "fields": {
+                "authentication": {
+                    "description": "Definujte, ktor\u00e1 met\u00f3da overovania sa m\u00e1 pou\u017ei\u0165. Nastavte na 'Basic' pre z\u00e1kladn\u00e9 overenie HTTP, 'Digest' pre overenie HTTP digest alebo 'Bearer token' pre overenie OAuth 2.0 bearer token.",
+                    "name": "Sp\u00f4sob overovania"
+                },
+                "chat_id": {
+                    "description": "Pole vopred schv\u00e1len\u00fdch ID chatu, na ktor\u00e9 sa m\u00e1 odosla\u0165 ozn\u00e1menie. Ak nie je k dispoz\u00edcii, predvolen\u00e9 je prv\u00e9 povolen\u00e9 ID chatu.",
+                    "name": "Chat ID"
+                },
+                "config_entry_id": {
+                    "description": "Polo\u017eka konfigur\u00e1cie predstavuj\u00faca bota Telegramu na odoslanie n\u00e1lepky.",
+                    "name": "ID polo\u017eky konfigur\u00e1cie"
+                },
+                "disable_notification": {
+                    "description": "Odo\u0161le spr\u00e1vu potichu. pou\u017e\u00edvatelia iOS a pou\u017e\u00edvatelia webu nedostan\u00fa ozn\u00e1menie, pou\u017e\u00edvatelia Androidu dostan\u00fa ozn\u00e1menie bez zvuku.",
+                    "name": "Zak\u00e1za\u0165 upozornenie"
+                },
+                "entity_id": {
+                    "description": "Ciele ozn\u00e1men\u00ed.",
+                    "name": "Upozorni\u0165 cie\u013e"
+                },
+                "file": {
+                    "description": "Miestna cesta k statickej n\u00e1lepke .webp alebo animovanej n\u00e1lepke .tgs.",
+                    "name": "S\u00fabor"
+                },
+                "inline_keyboard": {
+                    "description": "Zoznam riadkov pr\u00edkazov oddelen\u00fdch \u010diarkami na vytvorenie vlastnej riadkovej kl\u00e1vesnice s tla\u010didlami s pr\u00edslu\u0161n\u00fdmi \u00fadajmi sp\u00e4tn\u00e9ho volania.",
+                    "name": "Vstavan\u00e1 kl\u00e1vesnica"
+                },
+                "keyboard": {
+                    "description": "Zoznam riadkov pr\u00edkazov oddelen\u00fdch \u010diarkami na vytvorenie vlastnej kl\u00e1vesnice.",
+                    "name": "Kl\u00e1vesnica"
+                },
+                "message_tag": {
+                    "description": "Zna\u010dka pre odoslan\u00fa spr\u00e1vu.",
+                    "name": "Zna\u010dka spr\u00e1vy"
+                },
+                "message_thread_id": {
+                    "description": "Jedine\u010dn\u00fd identifik\u00e1tor cie\u013eov\u00e9ho vl\u00e1kna spr\u00e1vy (t\u00e9my) f\u00f3ra; len pre nadskupiny f\u00f3ra.",
+                    "name": "ID vl\u00e1kna spr\u00e1vy"
+                },
+                "password": {
+                    "description": "Heslo (alebo token nosi\u010da) pre adresu URL, ktor\u00e1 vy\u017eaduje overenie.",
+                    "name": "Heslo"
+                },
+                "reply_to_message_id": {
+                    "description": "Ozna\u010di\u0165 spr\u00e1vu ako odpove\u010f na predch\u00e1dzaj\u00facu spr\u00e1vu.",
+                    "name": "Odpoveda\u0165 na ID spr\u00e1vy"
+                },
+                "sticker_id": {
+                    "description": "ID n\u00e1lepky, ktor\u00e1 existuje na telegramov\u00fdch serveroch.",
+                    "name": "ID n\u00e1lepky"
+                },
+                "url": {
+                    "description": "Vzdialen\u00e1 cesta k statickej n\u00e1lepke .webp alebo animovanej n\u00e1lepke .tgs.",
+                    "name": "URL"
+                },
+                "username": {
+                    "description": "Pou\u017e\u00edvate\u013esk\u00e9 meno pre adresu URL, ktor\u00e1 vy\u017eaduje overenie 'Basic' alebo 'Digest'.",
+                    "name": "Pou\u017e\u00edvate\u013esk\u00e9 meno"
+                },
+                "verify_ssl": {
+                    "description": "Povolenie alebo zak\u00e1zanie overovania certifik\u00e1tu SSL. Zak\u00e1\u017ete, ak s\u0165ahujete s\u00fabor z adresy URL a nechcete overova\u0165 certifik\u00e1t SSL servera.",
+                    "name": "Overenie SSL"
+                }
+            },
+            "name": "Odosla\u0165 n\u00e1lepku",
+            "sections": {
+                "additional_fields": {
+                    "name": "\u010eal\u0161ie mo\u017enosti"
+                },
+                "url_options": {
+                    "name": "Mo\u017enosti URL"
+                }
+            }
+        },
+        "send_video": {
+            "description": "Odo\u0161le video.",
+            "fields": {
+                "authentication": {
+                    "description": "Definujte, ktor\u00e1 met\u00f3da overovania sa m\u00e1 pou\u017ei\u0165. Nastavte na 'Basic' pre z\u00e1kladn\u00e9 overenie HTTP, 'Digest' pre overenie HTTP digest alebo 'Bearer token' pre overenie OAuth 2.0 bearer token.",
+                    "name": "Sp\u00f4sob overovania"
+                },
+                "caption": {
+                    "description": "N\u00e1zov m\u00e9dia. Neviete analyzova\u0165 entity? Svoju spr\u00e1vu naform\u00e1tujte pod\u013ea [mo\u017enost\u00ed form\u00e1tovania]({formatting_options_url}).",
+                    "name": "Titulok"
+                },
+                "chat_id": {
+                    "description": "Pole vopred schv\u00e1len\u00fdch ID chatu, na ktor\u00e9 sa m\u00e1 odosla\u0165 ozn\u00e1menie. Ak nie je k dispoz\u00edcii, predvolen\u00e9 je prv\u00e9 povolen\u00e9 ID chatu.",
+                    "name": "Chat ID"
+                },
+                "config_entry_id": {
+                    "description": "Polo\u017eka konfigur\u00e1cie predstavuj\u00faca bota Telegramu na odoslanie videa.",
+                    "name": "ID polo\u017eky konfigur\u00e1cie"
+                },
+                "disable_notification": {
+                    "description": "Odo\u0161le spr\u00e1vu potichu. pou\u017e\u00edvatelia iOS a pou\u017e\u00edvatelia webu nedostan\u00fa ozn\u00e1menie, pou\u017e\u00edvatelia Androidu dostan\u00fa ozn\u00e1menie bez zvuku.",
+                    "name": "Zak\u00e1za\u0165 upozornenie"
+                },
+                "entity_id": {
+                    "description": "Ciele ozn\u00e1men\u00ed.",
+                    "name": "Upozorni\u0165 cie\u013e"
+                },
+                "file": {
+                    "description": "Miestna cesta k videu.",
+                    "name": "S\u00fabor"
+                },
+                "inline_keyboard": {
+                    "description": "Zoznam riadkov pr\u00edkazov oddelen\u00fdch \u010diarkami na vytvorenie vlastnej riadkovej kl\u00e1vesnice s tla\u010didlami s pr\u00edslu\u0161n\u00fdmi \u00fadajmi sp\u00e4tn\u00e9ho volania.",
+                    "name": "Vstavan\u00e1 kl\u00e1vesnica"
+                },
+                "keyboard": {
+                    "description": "Zoznam riadkov pr\u00edkazov oddelen\u00fdch \u010diarkami na vytvorenie vlastnej kl\u00e1vesnice.",
+                    "name": "Kl\u00e1vesnica"
+                },
+                "message_tag": {
+                    "description": "Zna\u010dka pre odoslan\u00fa spr\u00e1vu.",
+                    "name": "Zna\u010dka spr\u00e1vy"
+                },
+                "message_thread_id": {
+                    "description": "Jedine\u010dn\u00fd identifik\u00e1tor cie\u013eov\u00e9ho vl\u00e1kna spr\u00e1vy (t\u00e9my) f\u00f3ra; len pre nadskupiny f\u00f3ra.",
+                    "name": "ID vl\u00e1kna spr\u00e1vy"
+                },
+                "parse_mode": {
+                    "description": "Analyz\u00e1tor pre text spr\u00e1vy. Viac inform\u00e1ci\u00ed n\u00e1jdete v \u010dasti [mo\u017enosti form\u00e1tovania]({formatting_options_url}).",
+                    "name": "Re\u017eim anal\u00fdzy"
+                },
+                "password": {
+                    "description": "Heslo (alebo token nosi\u010da) pre adresu URL, ktor\u00e1 vy\u017eaduje overenie.",
+                    "name": "Heslo"
+                },
+                "reply_to_message_id": {
+                    "description": "Ozna\u010di\u0165 spr\u00e1vu ako odpove\u010f na predch\u00e1dzaj\u00facu spr\u00e1vu.",
+                    "name": "Odpoveda\u0165 na ID spr\u00e1vy"
+                },
+                "url": {
+                    "description": "Vzdialen\u00e1 cesta k videu.",
+                    "name": "URL"
+                },
+                "username": {
+                    "description": "Pou\u017e\u00edvate\u013esk\u00e9 meno pre adresu URL, ktor\u00e1 vy\u017eaduje overenie 'Basic' alebo 'Digest'.",
+                    "name": "Pou\u017e\u00edvate\u013esk\u00e9 meno"
+                },
+                "verify_ssl": {
+                    "description": "Povolenie alebo zak\u00e1zanie overovania certifik\u00e1tu SSL. Zak\u00e1\u017ete, ak s\u0165ahujete s\u00fabor z adresy URL a nechcete overova\u0165 certifik\u00e1t SSL servera.",
+                    "name": "Overenie SSL"
+                }
+            },
+            "name": "Odosla\u0165 video",
+            "sections": {
+                "additional_fields": {
+                    "name": "\u010eal\u0161ie mo\u017enosti"
+                },
+                "url_options": {
+                    "name": "Mo\u017enosti URL"
+                }
+            }
+        },
+        "send_voice": {
+            "description": "Odo\u0161le hlasov\u00fa spr\u00e1vu.",
+            "fields": {
+                "authentication": {
+                    "description": "Definujte, ktor\u00e1 met\u00f3da overovania sa m\u00e1 pou\u017ei\u0165. Nastavte na 'Basic' pre z\u00e1kladn\u00e9 overenie HTTP, 'Digest' pre overenie HTTP digest alebo 'Bearer token' pre overenie OAuth 2.0 bearer token.",
+                    "name": "Sp\u00f4sob overovania"
+                },
+                "caption": {
+                    "description": "N\u00e1zov m\u00e9dia. Neviete analyzova\u0165 entity? Svoju spr\u00e1vu naform\u00e1tujte pod\u013ea [mo\u017enost\u00ed form\u00e1tovania]({formatting_options_url}).",
+                    "name": "Titulok"
+                },
+                "chat_id": {
+                    "description": "Pole vopred schv\u00e1len\u00fdch ID chatu, na ktor\u00e9 sa m\u00e1 odosla\u0165 ozn\u00e1menie. Ak nie je k dispoz\u00edcii, predvolen\u00e9 je prv\u00e9 povolen\u00e9 ID chatu.",
+                    "name": "Chat ID"
+                },
+                "config_entry_id": {
+                    "description": "Polo\u017eka konfigur\u00e1cie predstavuj\u00faca bota Telegramu na odoslanie hlasovej spr\u00e1vy.",
+                    "name": "ID polo\u017eky konfigur\u00e1cie"
+                },
+                "disable_notification": {
+                    "description": "Odo\u0161le spr\u00e1vu potichu. pou\u017e\u00edvatelia iOS a pou\u017e\u00edvatelia webu nedostan\u00fa ozn\u00e1menie, pou\u017e\u00edvatelia Androidu dostan\u00fa ozn\u00e1menie bez zvuku.",
+                    "name": "Zak\u00e1za\u0165 upozornenie"
+                },
+                "entity_id": {
+                    "description": "Ciele ozn\u00e1men\u00ed.",
+                    "name": "Upozorni\u0165 cie\u013e"
+                },
+                "file": {
+                    "description": "Miestna cesta k hlasovej spr\u00e1ve.",
+                    "name": "S\u00fabor"
+                },
+                "inline_keyboard": {
+                    "description": "Zoznam riadkov pr\u00edkazov oddelen\u00fdch \u010diarkami na vytvorenie vlastnej riadkovej kl\u00e1vesnice s tla\u010didlami s pr\u00edslu\u0161n\u00fdmi \u00fadajmi sp\u00e4tn\u00e9ho volania.",
+                    "name": "Vstavan\u00e1 kl\u00e1vesnica"
+                },
+                "keyboard": {
+                    "description": "Zoznam riadkov pr\u00edkazov oddelen\u00fdch \u010diarkami na vytvorenie vlastnej kl\u00e1vesnice.",
+                    "name": "Kl\u00e1vesnica"
+                },
+                "message_tag": {
+                    "description": "Zna\u010dka pre odoslan\u00fa spr\u00e1vu.",
+                    "name": "Zna\u010dka spr\u00e1vy"
+                },
+                "message_thread_id": {
+                    "description": "Jedine\u010dn\u00fd identifik\u00e1tor cie\u013eov\u00e9ho vl\u00e1kna spr\u00e1vy (t\u00e9my) f\u00f3ra; len pre nadskupiny f\u00f3ra.",
+                    "name": "ID vl\u00e1kna spr\u00e1vy"
+                },
+                "password": {
+                    "description": "Heslo (alebo token nosi\u010da) pre adresu URL, ktor\u00e1 vy\u017eaduje overenie.",
+                    "name": "Heslo"
+                },
+                "reply_to_message_id": {
+                    "description": "Ozna\u010di\u0165 spr\u00e1vu ako odpove\u010f na predch\u00e1dzaj\u00facu spr\u00e1vu.",
+                    "name": "Odpoveda\u0165 na ID spr\u00e1vy"
+                },
+                "url": {
+                    "description": "Vzdialen\u00e1 cesta k hlasovej spr\u00e1ve.",
+                    "name": "URL"
+                },
+                "username": {
+                    "description": "Pou\u017e\u00edvate\u013esk\u00e9 meno pre adresu URL, ktor\u00e1 vy\u017eaduje overenie 'Basic' alebo 'Digest'.",
+                    "name": "Pou\u017e\u00edvate\u013esk\u00e9 meno"
+                },
+                "verify_ssl": {
+                    "description": "Povolenie alebo zak\u00e1zanie overovania certifik\u00e1tu SSL. Zak\u00e1\u017ete, ak s\u0165ahujete s\u00fabor z adresy URL a nechcete overova\u0165 certifik\u00e1t SSL servera.",
+                    "name": "Overenie SSL"
+                }
+            },
+            "name": "Odosla\u0165 hlas",
+            "sections": {
+                "additional_fields": {
+                    "name": "\u010eal\u0161ie mo\u017enosti"
+                },
+                "url_options": {
+                    "name": "Mo\u017enosti URL"
+                }
+            }
+        },
+        "set_message_reaction": {
+            "description": "Nastav\u00ed reakciu bota na dan\u00fa spr\u00e1vu.",
+            "fields": {
+                "chat_id": {
+                    "description": "ID chatu, ktor\u00fd obsahuje spr\u00e1vu.",
+                    "name": "ID chatu"
+                },
+                "config_entry_id": {
+                    "description": "Polo\u017eka konfigur\u00e1cie predstavuj\u00faca bota Telegramu na nastavenie reakcie na spr\u00e1vu.",
+                    "name": "ID polo\u017eky konfigur\u00e1cie"
+                },
+                "entity_id": {
+                    "description": "Ciele ozn\u00e1men\u00ed.",
+                    "name": "Upozorni\u0165 cie\u013e"
+                },
+                "is_big": {
+                    "description": "\u010ci m\u00e1 by\u0165 anim\u00e1cia reakcie ve\u013ek\u00e1.",
+                    "name": "Ve\u013ek\u00e1 anim\u00e1cia"
+                },
+                "message_id": {
+                    "description": "ID spr\u00e1vy, na ktor\u00fa sa m\u00e1 reagova\u0165.",
+                    "name": "ID spr\u00e1vy"
+                },
+                "reaction": {
+                    "description": "Emoji reakcia na pou\u017eitie.",
+                    "name": "Reakcia"
+                }
+            },
+            "name": "Nastavenie reakcie na spr\u00e1vu",
+            "sections": {
+                "additional_fields": {
+                    "name": "\u010eal\u0161ie mo\u017enosti"
+                }
+            }
+        }
+    }
+}

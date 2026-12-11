@@ -1,0 +1,110 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Ger\u00e4t ist bereits konfiguriert",
+            "cannot_connect": "Verbindung fehlgeschlagen",
+            "unknown": "Unerwarteter Fehler"
+        },
+        "error": {
+            "cannot_connect": "Verbindung fehlgeschlagen",
+            "unknown": "Unerwarteter Fehler"
+        },
+        "step": {
+            "user": {
+                "data": {
+                    "host": "Host",
+                    "infer_arming_state": "Aktivierungszustand ableiten",
+                    "port": "Port"
+                },
+                "data_description": {
+                    "host": "Die IP-Adresse oder der Hostname deiner Ness-Alarmzentrale.",
+                    "infer_arming_state": "Versuchen, den Aktivierungszustand aus der Zonenaktivit\u00e4t abzuleiten.",
+                    "port": "Der Port, \u00fcber den die Ness-Alarmzentrale erreichbar ist."
+                },
+                "description": "Konfiguriere die Verbindung zu deiner Ness D8X/D16X Alarmzentrale.",
+                "title": "Ness Alarm einrichten"
+            }
+        }
+    },
+    "config_subentries": {
+        "zone": {
+            "entry_type": "Zone",
+            "error": {
+                "already_configured": "Zone mit dieser Nummer ist bereits konfiguriert"
+            },
+            "initiate_flow": {
+                "user": "Zone hinzuf\u00fcgen"
+            },
+            "step": {
+                "reconfigure": {
+                    "data": {
+                        "type": "Zonentyp"
+                    },
+                    "data_description": {
+                        "type": "Die Ger\u00e4teklasse ausw\u00e4hlen, als die der Sensor angezeigt werden soll"
+                    },
+                    "title": "Zone {zone_number} neu konfigurieren"
+                },
+                "user": {
+                    "data": {
+                        "type": "Zonentyp",
+                        "zone_number": "Zonennummer"
+                    },
+                    "data_description": {
+                        "type": "Die Ger\u00e4teklasse ausw\u00e4hlen, als die der Sensor angezeigt werden soll",
+                        "zone_number": "Zonennummer zur Konfiguration eingeben (1\u201332)"
+                    },
+                    "title": "Zone konfigurieren"
+                }
+            }
+        }
+    },
+    "issues": {
+        "deprecated_yaml_import_issue_cannot_connect": {
+            "description": "Die Konfiguration von {integration_title} \u00fcber YAML ist veraltet und wird in einer zuk\u00fcnftigen Version entfernt. Beim Importieren deiner Konfiguration ist ein Verbindungsfehler aufgetreten. Bitte korrigiere deine YAML-Konfiguration und starte Home Assistant neu, oder entferne den {domain}-Schl\u00fcssel aus deiner Konfiguration und konfiguriere die Integration \u00fcber die Benutzeroberfl\u00e4che.",
+            "title": "Die {integration_title} YAML-Konfiguration wird entfernt"
+        },
+        "deprecated_yaml_import_issue_unknown": {
+            "description": "Die Konfiguration von {integration_title} \u00fcber YAML ist veraltet und wird in einer zuk\u00fcnftigen Version entfernt. Beim Importieren deiner Konfiguration ist ein unbekannter Fehler aufgetreten. Bitte korrigiere deine YAML-Konfiguration und starte Home Assistant neu, oder entferne den {domain}-Schl\u00fcssel aus deiner Konfiguration und konfiguriere die Integration \u00fcber die Benutzeroberfl\u00e4che.",
+            "title": "Die {integration_title} YAML-Konfiguration wird entfernt"
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "show_home_mode": "Zuhausemodus anzeigen"
+                },
+                "data_description": {
+                    "show_home_mode": "Aktiviere diese Option, um den Zuhausemodus auf der Alarmzentrale anzuzeigen."
+                }
+            }
+        }
+    },
+    "services": {
+        "aux": {
+            "description": "\u00c4ndert den Zustand eines Aux-Ausgangs.",
+            "fields": {
+                "output_id": {
+                    "description": "Der Aux-Ausgang, den du \u00e4ndern m\u00f6chtest.",
+                    "name": "Ausgangs-ID"
+                },
+                "state": {
+                    "description": "Der Ein/Aus-Zustand des Ausgangs. Wenn P14xE 8E aktiviert ist, pulsiert der Ausgang beim Einschalten f\u00fcr die in P14(x+4)E angegebene Zeit.",
+                    "name": "Zustand"
+                }
+            },
+            "name": "Aux"
+        },
+        "panic": {
+            "description": "L\u00f6st einen Panik-Alarm aus.",
+            "fields": {
+                "code": {
+                    "description": "Der Benutzercode, der zum Ausl\u00f6sen des Panik-Alarms verwendet werden soll.",
+                    "name": "Code"
+                }
+            },
+            "name": "Panik"
+        }
+    }
+}

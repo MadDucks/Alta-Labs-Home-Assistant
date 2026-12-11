@@ -1,0 +1,490 @@
+{
+    "common": {
+        "add_topic_description": "Configurar um t\u00f3pico para notifica\u00e7\u00f5es.",
+        "sequence_id": "ID da sequ\u00eancia",
+        "topic": "T\u00f3pico"
+    },
+    "config": {
+        "abort": {
+            "account_mismatch": "O token de acesso fornecido corresponde \u00e0 conta {wrong_username}. Por favor, volte a autenticar-se com a conta **{username}**",
+            "already_configured": "Servi\u00e7o j\u00e1 configurado"
+        },
+        "error": {
+            "cannot_connect": "A liga\u00e7\u00e3o falhou",
+            "invalid_auth": "Autentica\u00e7\u00e3o inv\u00e1lida",
+            "unknown": "Erro inesperado"
+        },
+        "step": {
+            "reauth_confirm": {
+                "data": {
+                    "password": "Palavra-passe",
+                    "token": "Token de Acesso"
+                },
+                "data_description": {
+                    "password": "Introduzir a palavra-passe correspondente ao nome de utilizador acima mencionado para criar automaticamente um token de acesso",
+                    "token": "Introduzir um novo token de acesso. Para criar um novo token de acesso, navegue at\u00e9 Conta \u2192 Tokens de acesso e selecione 'Criar token de acesso'"
+                },
+                "description": "O token de acesso para **{username}** \u00e9 inv\u00e1lido. Para se autenticar novamente no servi\u00e7o ntfy, pode iniciar sess\u00e3o com a sua palavra-passe (ser\u00e1 criado automaticamente um novo token de acesso) ou pode fornecer diretamente um token de acesso v\u00e1lido",
+                "title": "Reautenticar com ntfy ({name})"
+            },
+            "reconfigure": {
+                "data": {
+                    "password": "Palavra-passe",
+                    "token": "Token de Acesso",
+                    "username": "Nome de Utilizador"
+                },
+                "data_description": {
+                    "password": "Introduzir a palavra-passe correspondente ao nome de utilizador fornecido para autentica\u00e7\u00e3o",
+                    "token": "Insira um token de acesso novo ou existente. Para criar um novo token de acesso, aceda a Conta \u2192 Tokens de acesso e selecione \"Criar token de acesso\".",
+                    "username": "Introduza o nome de utilizador necess\u00e1rio para se autenticar com t\u00f3picos ntfy protegidos"
+                },
+                "description": "Pode iniciar sess\u00e3o com o seu nome de utilizador e palavra-passe **ntfy**, e o Home Assistant criar\u00e1 automaticamente um token de acesso para autenticar com **ntfy**, ou pode fornecer um token de acesso diretamente",
+                "title": "Configura\u00e7\u00e3o para {name}"
+            },
+            "reconfigure_user": {
+                "data": {
+                    "password": "Palavra-passe",
+                    "token": "Token de Acesso"
+                },
+                "data_description": {
+                    "password": "Introduzir a palavra-passe correspondente ao nome de utilizador acima mencionado para criar automaticamente um token de acesso",
+                    "token": "Insira um token de acesso novo ou existente. Para criar um novo token de acesso, aceda a Conta \u2192 Tokens de acesso e selecione \"Criar token de acesso\"."
+                },
+                "description": "Introduza a palavra-passe para **{username}** abaixo. O Home Assistant criar\u00e1 automaticamente um novo token de acesso para autenticar com **ntfy**. Tamb\u00e9m pode fornecer diretamente um token de acesso v\u00e1lido",
+                "title": "Configura\u00e7\u00e3o para {name}"
+            },
+            "user": {
+                "data": {
+                    "url": "URL do servi\u00e7o",
+                    "verify_ssl": "Verificar o certificado SSL"
+                },
+                "data_description": {
+                    "url": "Endere\u00e7o do servi\u00e7o ntfy. Modifique-o se pretender utilizar um servidor diferente",
+                    "verify_ssl": "Ativar a verifica\u00e7\u00e3o do certificado SSL para liga\u00e7\u00f5es seguras. Desativar apenas se estiver a ligar a uma inst\u00e2ncia ntfy utilizando um certificado auto-assinado"
+                },
+                "description": "Configurar o servi\u00e7o de notifica\u00e7\u00e3o push **ntfy**",
+                "sections": {
+                    "auth": {
+                        "data": {
+                            "password": "Palavra-passe",
+                            "username": "Nome de Utilizador"
+                        },
+                        "data_description": {
+                            "password": "Introduzir a palavra-passe correspondente ao nome de utilizador fornecido para autentica\u00e7\u00e3o",
+                            "username": "Introduza o nome de utilizador necess\u00e1rio para se autenticar com t\u00f3picos ntfy protegidos"
+                        },
+                        "description": "Dependendo de o servidor estar configurado para suportar o controlo de acesso, alguns t\u00f3picos podem estar protegidos contra leitura/escrita, de modo que apenas os utilizadores com as credenciais corretas possam subscrever ou publicar nos mesmos. Para publicar/assinar t\u00f3picos protegidos, pode fornecer um nome de utilizador e uma palavra-passe. O Home Assistant gerar\u00e1 automaticamente um token de acesso para autenticar com o ntfy.",
+                        "name": "Autentica\u00e7\u00e3o"
+                    }
+                }
+            }
+        }
+    },
+    "config_subentries": {
+        "topic": {
+            "abort": {
+                "already_configured": "O t\u00f3pico j\u00e1 est\u00e1 configurado"
+            },
+            "entry_type": "T\u00f3pico",
+            "error": {
+                "cannot_connect": "A liga\u00e7\u00e3o falhou",
+                "invalid_topic": "T\u00f3pico inv\u00e1lido. S\u00f3 s\u00e3o permitidas letras, n\u00fameros, sublinhados ou tra\u00e7os.",
+                "publish_forbidden": "\u00c9 proibido publicar neste t\u00f3pico",
+                "unknown": "Erro inesperado"
+            },
+            "initiate_flow": {
+                "user": "Adicionar t\u00f3pico"
+            },
+            "step": {
+                "add_topic": {
+                    "data": {
+                        "name": "Nome vis\u00edvel",
+                        "topic": "T\u00f3pico"
+                    },
+                    "data_description": {
+                        "name": "Define um nome alternativo para ser exibido em vez do nome do t\u00f3pico. Isto ajuda a identificar mais facilmente t\u00f3picos com nomes complexos ou dif\u00edceis de ler.",
+                        "topic": "Introduza o nome do t\u00f3pico que pretende utilizar para as notifica\u00e7\u00f5es. Os t\u00f3picos podem n\u00e3o estar protegidos por palavra-passe, por isso escolha um nome que n\u00e3o seja f\u00e1cil de adivinhar."
+                    },
+                    "description": "Configurar um t\u00f3pico para notifica\u00e7\u00f5es.",
+                    "sections": {
+                        "filter": {
+                            "data": {
+                                "filter_message": "Filtrar por conte\u00fado da mensagem",
+                                "filter_priority": "Filtrar por prioridade",
+                                "filter_tags": "Filtrar por etiquetas",
+                                "filter_title": "Filtrar por t\u00edtulo"
+                            },
+                            "data_description": {
+                                "filter_message": "Incluir mensagens com conte\u00fado que corresponda exatamente ao texto especificado",
+                                "filter_priority": "Incluir mensagens que correspondam a qualquer um dos n\u00edveis de prioridade selecionados. Se n\u00e3o for selecionada nenhuma prioridade, todas as mensagens s\u00e3o inclu\u00eddas por predefini\u00e7\u00e3o",
+                                "filter_tags": "Incluir apenas mensagens que tenham todas as etiquetas selecionadas",
+                                "filter_title": "Incluir mensagens com um t\u00edtulo que corresponda exatamente ao texto especificado"
+                            },
+                            "description": "Aplique filtros para restringir as mensagens recebidas quando o Home Assistant subscreve o t\u00f3pico. Os filtros aplicam-se apenas \u00e0 entidade do evento.",
+                            "name": "Filtros de mensagens (opcional)"
+                        }
+                    },
+                    "title": "T\u00f3pico"
+                },
+                "reconfigure": {
+                    "data": {
+                        "filter_message": "Filtrar por conte\u00fado da mensagem",
+                        "filter_priority": "Filtrar por prioridade",
+                        "filter_tags": "Filtrar por etiquetas",
+                        "filter_title": "Filtrar por t\u00edtulo"
+                    },
+                    "data_description": {
+                        "filter_message": "Incluir mensagens com conte\u00fado que corresponda exatamente ao texto especificado",
+                        "filter_priority": "Incluir mensagens que correspondam a qualquer um dos n\u00edveis de prioridade selecionados. Se n\u00e3o for selecionada nenhuma prioridade, todas as mensagens s\u00e3o inclu\u00eddas por predefini\u00e7\u00e3o",
+                        "filter_tags": "Incluir apenas mensagens que tenham todas as etiquetas selecionadas",
+                        "filter_title": "Incluir mensagens com um t\u00edtulo que corresponda exatamente ao texto especificado"
+                    },
+                    "description": "Aplique filtros para restringir as mensagens recebidas quando o Home Assistant subscreve o t\u00f3pico. Os filtros aplicam-se apenas \u00e0 entidade do evento.",
+                    "title": "Filtros de mensagens para {topic}"
+                },
+                "user": {
+                    "description": "Configurar um t\u00f3pico para notifica\u00e7\u00f5es.",
+                    "menu_options": {
+                        "add_topic": "Inserir t\u00f3pico",
+                        "generate_topic": "Gerar nome do t\u00f3pico"
+                    },
+                    "title": "T\u00f3pico"
+                }
+            }
+        }
+    },
+    "entity": {
+        "event": {
+            "subscribe": {
+                "state_attributes": {
+                    "actions": {
+                        "name": "A\u00e7\u00f5es"
+                    },
+                    "attachment": {
+                        "name": "Anexo"
+                    },
+                    "click": {
+                        "name": "Clique"
+                    },
+                    "event_type": {
+                        "state": {
+                            "triggered": "Disparado"
+                        }
+                    },
+                    "expires": {
+                        "name": "Expira"
+                    },
+                    "icon": {
+                        "name": "\u00cdcone"
+                    },
+                    "message": {
+                        "name": "Mensagem"
+                    },
+                    "priority": {
+                        "name": "Prioridade"
+                    },
+                    "sequence_id": {
+                        "name": "ID da sequ\u00eancia"
+                    },
+                    "tags": {
+                        "name": "Etiquetas"
+                    },
+                    "time": {
+                        "name": "Hora"
+                    },
+                    "title": {
+                        "name": "T\u00edtulo"
+                    },
+                    "topic": {
+                        "name": "T\u00f3pico"
+                    }
+                }
+            }
+        },
+        "sensor": {
+            "attachment_bandwidth": {
+                "name": "Limite de largura de banda do anexo"
+            },
+            "attachment_expiry_duration": {
+                "name": "Dura\u00e7\u00e3o da expira\u00e7\u00e3o do anexo"
+            },
+            "attachment_file_size": {
+                "name": "Limite de tamanho do ficheiro de anexo"
+            },
+            "attachment_total_size": {
+                "name": "Armazenamento de anexos"
+            },
+            "attachment_total_size_limit": {
+                "name": "Limite de armazenamento de anexos"
+            },
+            "attachment_total_size_remaining": {
+                "name": "Armazenamento de anexos restante"
+            },
+            "calls": {
+                "name": "Chamadas telef\u00f3nicas efetuadas",
+                "unit_of_measurement": "chamadas"
+            },
+            "calls_limit": {
+                "name": "Limite de utiliza\u00e7\u00e3o de chamadas telef\u00f3nicas",
+                "unit_of_measurement": "chamadas"
+            },
+            "calls_remaining": {
+                "name": "Chamadas telef\u00f3nicas restantes",
+                "unit_of_measurement": "chamadas"
+            },
+            "emails": {
+                "name": "Emails enviados",
+                "unit_of_measurement": "emails"
+            },
+            "emails_limit": {
+                "name": "Limite de utiliza\u00e7\u00e3o do email",
+                "unit_of_measurement": "emails"
+            },
+            "emails_remaining": {
+                "name": "Emails restantes",
+                "unit_of_measurement": "emails"
+            },
+            "messages": {
+                "name": "Mensagens publicadas",
+                "unit_of_measurement": "mensagens"
+            },
+            "messages_expiry_duration": {
+                "name": "Dura\u00e7\u00e3o da expira\u00e7\u00e3o das mensagens"
+            },
+            "messages_limit": {
+                "name": "Limite de utiliza\u00e7\u00e3o de mensagens",
+                "unit_of_measurement": "mensagens"
+            },
+            "messages_remaining": {
+                "name": "Mensagens restantes",
+                "unit_of_measurement": "mensagens"
+            },
+            "reservations": {
+                "name": "T\u00f3picos reservados",
+                "unit_of_measurement": "t\u00f3picos"
+            },
+            "reservations_limit": {
+                "name": "Limite de t\u00f3picos reservados",
+                "unit_of_measurement": "t\u00f3picos"
+            },
+            "reservations_remaining": {
+                "name": "T\u00f3picos reservados restantes",
+                "unit_of_measurement": "t\u00f3picos"
+            },
+            "tier": {
+                "name": "N\u00edvel de subscri\u00e7\u00e3o",
+                "state": {
+                    "business": "Neg\u00f3cios",
+                    "free": "Gr\u00e1tis",
+                    "pro": "Pro",
+                    "supporter": "Apoiante"
+                }
+            }
+        },
+        "update": {
+            "update": {
+                "name": "Vers\u00e3o ntfy"
+            }
+        }
+    },
+    "exceptions": {
+        "authentication_error": {
+            "message": "Falha na autentica\u00e7\u00e3o com o servi\u00e7o ntfy. Por favor, verifique as suas credenciais"
+        },
+        "clear_failed": {
+            "message": "Falha na notifica\u00e7\u00e3o de despedimento"
+        },
+        "connection_error": {
+            "message": "Falha na liga\u00e7\u00e3o ao servi\u00e7o ntfy devido a um erro de liga\u00e7\u00e3o"
+        },
+        "delay_no_call": {
+            "message": "As notifica\u00e7\u00f5es de chamadas atrasadas n\u00e3o s\u00e3o suportadas"
+        },
+        "delay_no_email": {
+            "message": "As notifica\u00e7\u00f5es por correio eletr\u00f3nico com atraso n\u00e3o s\u00e3o suportadas"
+        },
+        "delete_failed": {
+            "message": "Falha ao eliminar a notifica\u00e7\u00e3o"
+        },
+        "entity_not_found": {
+            "message": "N\u00e3o foi poss\u00edvel encontrar a entidade ntfy selecionada."
+        },
+        "entry_not_loaded": {
+            "message": "O servi\u00e7o ntfy selecionado n\u00e3o est\u00e1 atualmente carregado ou est\u00e1 desativado no Home Assistant."
+        },
+        "media_source_not_supported": {
+            "message": "Fonte de multim\u00e9dia atualmente n\u00e3o suportada"
+        },
+        "publish_failed_exception": {
+            "message": "Falha ao publicar a notifica\u00e7\u00e3o devido a um erro de liga\u00e7\u00e3o"
+        },
+        "publish_failed_request_error": {
+            "message": "Falha na publica\u00e7\u00e3o da notifica\u00e7\u00e3o: {error_msg}"
+        },
+        "server_error": {
+            "message": "Falha na liga\u00e7\u00e3o ao servi\u00e7o ntfy devido a um erro do servidor: {error_msg}"
+        },
+        "timeout_error": {
+            "message": "Falha na liga\u00e7\u00e3o ao servi\u00e7o ntfy devido a um tempo limite de liga\u00e7\u00e3o"
+        },
+        "update_check_failed": {
+            "message": "Falha ao verificar a atualiza\u00e7\u00e3o mais recente do ntfy"
+        }
+    },
+    "issues": {
+        "topic_protected": {
+            "fix_flow": {
+                "step": {
+                    "confirm": {
+                        "description": "O t\u00f3pico **{topic}** est\u00e1 protegido e requer autentica\u00e7\u00e3o para subscri\u00e7\u00e3o.\n\nPara resolver este problema, tem duas op\u00e7\u00f5es:\n\n1. **Reconfigurar a integra\u00e7\u00e3o ntfy**\nAdicione um nome de utilizador e uma palavra-passe com permiss\u00e3o para aceder a este t\u00f3pico.\n\n2. **Desativar a entidade de evento**\nIsto impedir\u00e1 o Home Assistant de subscrever o t\u00f3pico.\nSelecione **Enviar** para desativar a entidade.",
+                        "title": "T\u00f3pico {topic} est\u00e1 protegido"
+                    }
+                }
+            },
+            "title": "A subscri\u00e7\u00e3o falhou: O t\u00f3pico {topic} est\u00e1 protegido"
+        }
+    },
+    "selector": {
+        "actions": {
+            "fields": {
+                "action": {
+                    "description": "Selecionar o tipo de a\u00e7\u00e3o a adicionar \u00e0 notifica\u00e7\u00e3o",
+                    "name": "Tipo de a\u00e7\u00e3o"
+                },
+                "body": {
+                    "description": "O corpo do pedido HTTP para a\u00e7\u00f5es `http`.",
+                    "name": "Corpo HTTP"
+                },
+                "clear": {
+                    "description": "Limpar a notifica\u00e7\u00e3o depois de tocar no bot\u00e3o de a\u00e7\u00e3o",
+                    "name": "Limpar notifica\u00e7\u00e3o"
+                },
+                "extras": {
+                    "description": "Extras a incluir na inten\u00e7\u00e3o como pares de valores chave para a\u00e7\u00f5es de \"difus\u00e3o",
+                    "name": "Extras de inten\u00e7\u00e3o"
+                },
+                "headers": {
+                    "description": "Cabe\u00e7alhos HTTP adicionais como pares chave-valor para a\u00e7\u00f5es 'http'",
+                    "name": "Cabe\u00e7alhos HTTP"
+                },
+                "intent": {
+                    "description": "Inten\u00e7\u00e3o de envio do Android quando a a\u00e7\u00e3o 'broadcast' dispara",
+                    "name": "Inten\u00e7\u00e3o"
+                },
+                "label": {
+                    "description": "R\u00f3tulo do bot\u00e3o de a\u00e7\u00e3o",
+                    "name": "R\u00f3tulo"
+                },
+                "method": {
+                    "description": "M\u00e9todo HTTP a utilizar para a a\u00e7\u00e3o 'http'",
+                    "name": "M\u00e9todo HTTP"
+                },
+                "url": {
+                    "description": "URL a abrir para a a\u00e7\u00e3o 'view' ou a solicitar para a a\u00e7\u00e3o 'http'",
+                    "name": "URL"
+                },
+                "value": {
+                    "description": "Valor a copiar para a \u00e1rea de transfer\u00eancia quando a a\u00e7\u00e3o 'copy' dispara",
+                    "name": "Valor"
+                }
+            }
+        },
+        "priority": {
+            "options": {
+                "1": "M\u00ednimo",
+                "2": "Baixo",
+                "3": "Predefini\u00e7\u00e3o",
+                "4": "Alto",
+                "5": "M\u00e1ximo"
+            }
+        }
+    },
+    "services": {
+        "clear": {
+            "description": "Descarta uma mensagem enviada anteriormente de um t\u00f3pico ntfy marcando-a como lida.",
+            "fields": {
+                "sequence_id": {
+                    "description": "O ID da mensagem ou o ID da sequ\u00eancia da notifica\u00e7\u00e3o a rejeitar.",
+                    "name": "ID da sequ\u00eancia"
+                }
+            },
+            "name": "Notifica\u00e7\u00e3o de rejei\u00e7\u00e3o"
+        },
+        "delete": {
+            "description": "Elimina uma mensagem de um t\u00f3pico ntfy.",
+            "fields": {
+                "sequence_id": {
+                    "description": "O ID da mensagem ou o ID da sequ\u00eancia da notifica\u00e7\u00e3o a eliminar.",
+                    "name": "ID da sequ\u00eancia"
+                }
+            },
+            "name": "Eliminar a notifica\u00e7\u00e3o"
+        },
+        "publish": {
+            "description": "Publica uma mensagem de notifica\u00e7\u00e3o num t\u00f3pico ntfy.",
+            "fields": {
+                "actions": {
+                    "description": "Podem ser adicionadas at\u00e9 tr\u00eas a\u00e7\u00f5es (`view`, `broadcast`, `http`, ou `copy`) como bot\u00f5es por baixo da notifica\u00e7\u00e3o. As a\u00e7\u00f5es s\u00e3o executadas quando o bot\u00e3o correspondente \u00e9 tocado ou clicado.",
+                    "name": "Bot\u00f5es de a\u00e7\u00e3o"
+                },
+                "attach": {
+                    "description": "Anexar imagens ou outros ficheiros por URL.",
+                    "name": "URL do anexo"
+                },
+                "attach_file": {
+                    "description": "Anexe imagens ou outros ficheiros atrav\u00e9s do upload a partir de um ficheiro local, da c\u00e2mara, da funcionalidade de convers\u00e3o de texto em voz ou de uma fonte multim\u00e9dia de imagens. Ao selecionar a op\u00e7\u00e3o da c\u00e2mara, ser\u00e1 capturada uma imagem instant\u00e2nea da vista atual e anexada \u00e0 notifica\u00e7\u00e3o.",
+                    "name": "Anexar ficheiro local"
+                },
+                "call": {
+                    "description": "N\u00famero de telefone para ligar e ler a mensagem em voz alta utilizando a convers\u00e3o de texto em voz. Requer o ntfy Pro e a verifica\u00e7\u00e3o pr\u00e9via do n\u00famero de telefone.",
+                    "name": "Chamada telef\u00f3nica"
+                },
+                "click": {
+                    "description": "URL que \u00e9 aberto quando se clica na notifica\u00e7\u00e3o.",
+                    "name": "Clique no URL"
+                },
+                "delay": {
+                    "description": "Define um atraso para a entrega de mensagens. O atraso m\u00ednimo \u00e9 de 10 segundos, o m\u00e1ximo \u00e9 de 3 dias.",
+                    "name": "Atraso na entrega"
+                },
+                "email": {
+                    "description": "Especificar o endere\u00e7o para onde encaminhar a notifica\u00e7\u00e3o, por exemplo: mail@example.com",
+                    "name": "Encaminhar para email"
+                },
+                "filename": {
+                    "description": "Especifique um nome de ficheiro personalizado para o anexo, incluindo a extens\u00e3o do ficheiro (por exemplo, anexo.jpg). Se n\u00e3o for fornecido, ser\u00e1 utilizado o nome de ficheiro original.",
+                    "name": "Nome de ficheiro do anexo"
+                },
+                "icon": {
+                    "description": "Incluir um \u00edcone que aparecer\u00e1 junto ao texto da notifica\u00e7\u00e3o. Apenas s\u00e3o suportadas imagens JPEG e PNG.",
+                    "name": "URL do \u00edcone"
+                },
+                "markdown": {
+                    "description": "Ative a formata\u00e7\u00e3o Markdown para o corpo da mensagem. Consulte o [guia de Markdown]({markdown_guide_url}) para detalhes de sintaxe.",
+                    "name": "Formatar como Markdown"
+                },
+                "message": {
+                    "description": "A sua mensagem de notifica\u00e7\u00e3o.",
+                    "name": "Mensagem"
+                },
+                "priority": {
+                    "description": "Todas as mensagens t\u00eam uma prioridade que define a urg\u00eancia com que o telem\u00f3vel o notifica, dependendo dos padr\u00f5es de vibra\u00e7\u00e3o configurados, dos sons de notifica\u00e7\u00e3o e da visibilidade na gaveta de notifica\u00e7\u00f5es ou na janela pop-over.",
+                    "name": "Prioridade da mensagem"
+                },
+                "sequence_id": {
+                    "description": "Entrar uma mensagem ou ID de sequ\u00eancia para atualizar uma nota existente, ou especificar uma ID de sequ\u00eancia para referenciar mais tarde ao atualizar, limpar (marcar como lida e rejeitar), ou eliminar uma nota.",
+                    "name": "ID da sequ\u00eancia"
+                },
+                "tags": {
+                    "description": "Adicionar etiquetas ou emojis \u00e0 notifica\u00e7\u00e3o. Os emojis (utilizando c\u00f3digos curtos como `smile`) aparecer\u00e3o no t\u00edtulo ou na mensagem da notifica\u00e7\u00e3o. Outras etiquetas ser\u00e3o apresentadas por baixo do conte\u00fado da notifica\u00e7\u00e3o. Consulte a [refer\u00eancia de c\u00f3digo curto de emoji]({emoji_reference_url}) para obter uma lista de emojis suportados.",
+                    "name": "Etiquetas/Emojis"
+                },
+                "title": {
+                    "description": "T\u00edtulo para a sua mensagem de notifica\u00e7\u00e3o.",
+                    "name": "T\u00edtulo"
+                }
+            },
+            "name": "Publicar notifica\u00e7\u00e3o"
+        }
+    }
+}

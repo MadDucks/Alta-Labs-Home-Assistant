@@ -1,0 +1,81 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Enheten \u00e4r redan konfigurerad",
+            "reauth_successful": "\u00c5terautentisering lyckades"
+        },
+        "error": {
+            "cannot_connect": "Det gick inte att ansluta",
+            "invalid_auth": "Ogiltig autentisering",
+            "unknown": "Ov\u00e4ntat fel"
+        },
+        "step": {
+            "reauth_confirm": {
+                "data": {
+                    "encrypt_token": "Anv\u00e4nd en krypterad token f\u00f6r autentisering.",
+                    "token": "\u00c5tkomsttoken"
+                },
+                "description": "Nuki-integrationen m\u00e5ste autentiseras p\u00e5 nytt med din brygga.",
+                "title": "Autentiseringen har upph\u00f6rt att g\u00e4lla f\u00f6r {name}"
+            },
+            "user": {
+                "data": {
+                    "encrypt_token": "Anv\u00e4nd en krypterad token f\u00f6r autentisering.",
+                    "host": "V\u00e4rd",
+                    "port": "Port",
+                    "token": "\u00c5tkomsttoken"
+                },
+                "data_description": {
+                    "host": "V\u00e4rdnamnet eller IP-adressen f\u00f6r din Nuki-brygga. Till exempel: {sample_ip}."
+                }
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "ring_action": {
+                "name": "Ring-\u00e5tg\u00e4rd"
+            }
+        },
+        "lock": {
+            "nuki_lock": {
+                "state_attributes": {
+                    "battery_critical": {
+                        "state": {
+                            "off": "Normal",
+                            "on": "L\u00e5g"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "issues": {
+        "https_webhook": {
+            "description": "Nuki-bryggan kan inte skicka h\u00e4ndelser till en HTTPS-adress (SSL), konfigurera en (lokal) HTTP-adress under \"[%key_id:158946755%]\" i [n\u00e4tverksinst\u00e4llningarna]({network_link}). Den aktuella (lokala) adressen \u00e4r: `{base_url}`, en giltig adress kan till exempel vara `{sample_url}` d\u00e4r `{sample_ip}` \u00e4r IP-adressen f\u00f6r Home Assistant-enheten",
+            "title": "Nuki webhook URL anv\u00e4nder HTTPS (SSL)"
+        }
+    },
+    "services": {
+        "lock_n_go": {
+            "description": "L\u00e5ser upp d\u00f6rren, v\u00e4ntar n\u00e5gra sekunder och l\u00e5ser sedan igen. V\u00e4ntetiden kan anpassas via appen.",
+            "fields": {
+                "unlatch": {
+                    "description": "Anger om d\u00f6rren ocks\u00e5 ska \u00f6ppna kolven n\u00e4r du l\u00e5ser upp den.",
+                    "name": "L\u00e5s upp"
+                }
+            },
+            "name": "Lock 'n' Go"
+        },
+        "set_continuous_mode": {
+            "description": "Aktiverar eller inaktiverar kontinuerligt l\u00e4ge f\u00f6r Nuki-\u00f6ppnaren.",
+            "fields": {
+                "enable": {
+                    "description": "Om funktionen ska aktiveras eller inaktiveras.",
+                    "name": "Aktivera"
+                }
+            },
+            "name": "St\u00e4ll in kontinuerligt l\u00e4ge"
+        }
+    }
+}

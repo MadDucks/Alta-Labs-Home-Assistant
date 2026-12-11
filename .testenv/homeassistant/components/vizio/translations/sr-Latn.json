@@ -1,0 +1,125 @@
+{
+    "config": {
+        "abort": {
+            "already_configured_device": "Ure\u0111aj je ve\u0107 pode\u0161en",
+            "cannot_connect": "Povezivanje nije uspelo",
+            "unique_id_mismatch": "Uverite se da ponovnu konfiguraciju vr\u0161ite za isti ure\u0111aj."
+        },
+        "error": {
+            "cannot_connect": "Povezivanje nije uspelo",
+            "cannot_determine_port": "Nije mogu\u0107e odrediti SmartCast API port za ovaj ure\u0111aj. Proverite da li su ime hosta ili IP adresa ispravni i da li je ure\u0111aj uklju\u010den, ili unesite adresu u formatu host:port ako znate port.",
+            "complete_pairing_failed": "Nije mogu\u0107e dovr\u0161iti uparivanje. Proverite da li je PIN koji ste uneli ta\u010dan i da li je TV i dalje uklju\u010den i povezan na mre\u017eu pre ponovnog slanja.",
+            "existing_config_entry_found": "Postoje\u0107i unos konfiguracije VIZIO SmartCast ure\u0111aja sa istim serijskim brojem je ve\u0107 pode\u0161en. Morate obrisati postoje\u0107i unos da biste mogli da podesite ovaj."
+        },
+        "step": {
+            "pair_tv": {
+                "data": {
+                    "pin": "PIN kod"
+                },
+                "data_description": {
+                    "pin": "K\u00f4d za uparivanje koji je trenutno prikazan na ekranu va\u0161eg TV-a."
+                },
+                "description": "Va\u0161 TV bi trebalo da prikazuje kod. Unesite taj kod u formular i nastavite na slede\u0107i korak da dovr\u0161ite uparivanje.",
+                "title": "Zavr\u0161etak procesa uparivanja"
+            },
+            "pairing_complete": {
+                "description": "Va\u0161 VIZIO SmartCast ure\u0111aj je sada povezan sa Home Assistant\u2011om.",
+                "title": "Uparivanje zavr\u0161eno"
+            },
+            "reauth_confirm": {
+                "description": "Sa\u010duvani pristupni token vi\u0161e nije va\u017ee\u0107i, pa je potrebno ponovo upariti ure\u0111aj. Proverite da li je TV uklju\u010den i povezan na mre\u017eu, a zatim nastavite kako bi se k\u00f4d za uparivanje prikazao na ekranu televizora.",
+                "title": "Prijava je istekla za {name}"
+            },
+            "reconfigure": {
+                "data": {
+                    "host": "Adresa hosta"
+                },
+                "data_description": {
+                    "host": "Naziv hosta ili IP adresa va\u0161eg VIZIO SmartCast ure\u0111aja. Opciono mo\u017eete uklju\u010diti i port u formatu host:port; u suprotnom \u0107e biti isprobani standardni SmartCast portovi."
+                },
+                "description": "A\u017eurirajte adresu svog VIZIO SmartCast ure\u0111aja. Ako televizor zahteva novi pristupni token, ponovo \u0107ete pro\u0107i kroz proces uparivanja."
+            },
+            "user": {
+                "data": {
+                    "access_token": "Pristupni token",
+                    "host": "Adresa hosta",
+                    "name": "Naziv"
+                },
+                "data_description": {
+                    "access_token": "Token pristupa koji se koristi za autentifikaciju sa va\u0161im televizorom. Ostavite prazno da biste pokrenuli proces uparivanja koji \u0107e generisati novi token.",
+                    "host": "Naziv hosta ili IP adresa va\u0161eg VIZIO SmartCast ure\u0111aja. Opciono mo\u017eete uklju\u010diti i port u formatu host:port; u suprotnom \u0107e biti isprobani standardni SmartCast portovi.",
+                    "name": "Naziv koji se koristi za ure\u0111aj i njegove entitete u Home Assistant-u."
+                },
+                "description": "Pristupni token je potreban samo za televizore. Ako konfiguri\u0161ete televizor i jo\u0161 nemate pristupni token, ostavite polje prazno da biste pokrenuli proces uparivanja."
+            }
+        }
+    },
+    "exceptions": {
+        "cannot_determine_port": {
+            "message": "Nije mogu\u0107e odrediti SmartCast API port za {host}. Ako je ure\u0111aj dostupan, konfiguri\u0161ite ga ponovo koriste\u0107i host:port."
+        },
+        "command_error": {
+            "message": "Slanje komande ure\u0111aju nije uspelo: {error}"
+        },
+        "invalid_sound_mode": {
+            "message": "Re\u017eim zvuka \"{sound_mode}\" nije validan. Validni re\u017eimi zvuka su navedeni u atributu sound_mode_list."
+        },
+        "invalid_source": {
+            "message": "Izvor \"{source}\" nije validan. Validni izvori su navedeni u atributu source_list."
+        },
+        "unknown_command": {
+            "message": "Nepoznata daljinska komanda {command}. Va\u017ee\u0107e komande za ovaj ure\u0111aj su navedene u dokumentaciji integracije."
+        },
+        "update_failed": {
+            "message": "Povezivanje sa {host} nije uspelo"
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "apps_to_include_or_exclude": "Aplikacije za uklju\u010divanje ili isklju\u010divanje",
+                    "include_or_exclude": "Uklju\u010diti ili isklju\u010diti aplikacije?",
+                    "volume_step": "Veli\u010dina koraka ja\u010dine zvuka"
+                },
+                "data_description": {
+                    "apps_to_include_or_exclude": "Aplikacije koje treba uklju\u010diti u listu izvora ili ih isklju\u010diti iz nje.",
+                    "include_or_exclude": "Da li izabrane aplikacije treba uklju\u010diti u listu izvora ili ih isklju\u010diti iz nje.",
+                    "volume_step": "Broj nivoa za koji se ja\u010dina zvuka menja prilikom svake komande za poja\u010davanje ili uti\u0161avanje."
+                },
+                "description": "Ako imate Smart TV, mo\u017eete opciono filtrirati listu izvora tako \u0161to \u0107ete izabrati koje aplikacije \u017eelite da uklju\u010dite ili isklju\u010dite u va\u0161oj listi izvora.",
+                "title": "A\u017euriranje opcija VIZIO SmartCast ure\u0111aja"
+            }
+        }
+    },
+    "services": {
+        "send_text": {
+            "description": "Unosi tekst u izabrano polje na ekranu, kao \u0161to je okvir za pretragu ili unos PIN koda. Podr\u017eani su samo ASCII znakovi.",
+            "fields": {
+                "text": {
+                    "description": "Tekst za unos.",
+                    "name": "Tekst"
+                }
+            },
+            "name": "Po\u0161alji tekst"
+        },
+        "update_setting": {
+            "description": "A\u017eurira vrednost pode\u0161avanja na Vizio media plejeru.",
+            "fields": {
+                "new_value": {
+                    "description": "Nova vrednost za pode\u0161avanje.",
+                    "name": "Nova vrednost"
+                },
+                "setting_name": {
+                    "description": "Naziv pode\u0161avanja koje treba promeniti. Dostupna pode\u0161avanja za dati tip pode\u0161avanja navedena su u svojstvu \u201e[setting_type]_settings\u201d.",
+                    "name": "Pode\u0161avanja naziva"
+                },
+                "setting_type": {
+                    "description": "Tip pode\u0161avanja koji treba promeniti. Dostupni tipovi su navedeni u svojstvu \u201esetting_types\u201d.",
+                    "name": "Pode\u0161avanja tipa"
+                }
+            },
+            "name": "A\u017euriraj pode\u0161avanje"
+        }
+    }
+}

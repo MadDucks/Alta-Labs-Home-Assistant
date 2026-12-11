@@ -1,0 +1,165 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Kasutaja on juba seadistatud",
+            "api_rate_limit_reached": "Tado API piirang on saavutatud. Oota ja proovi hiljem uuesti.",
+            "cannot_connect": "\u00dchendamine nurjus",
+            "could_not_authenticate": "Ei saanud Tadoga autentida.",
+            "no_homes": "Selle Tado kontoga pole \u00fchtegi kodu seotud."
+        },
+        "progress": {
+            "wait_for_device": "Autentimiseks ava j\u00e4rgmine URL ja logi Tados sisse: \n {url} \n Kui koodi automaatselt ei kopeerita, kleebi integreerimise autoriseerimiseks j\u00e4rgmine kood: \n \n ``` {code} ``` \n \n \n Kood aegub m\u00f6\u00f6dub p\u00e4rast viie minuti m\u00f6\u00f6dumist."
+        },
+        "step": {
+            "homekit": {
+                "description": "Seade on avastatud ja see tuleb Tadoga autentida. Autentimisprotsessi alustamiseks vajuta nuppu \"Esita\".",
+                "title": "Tuvasta Tadoga"
+            },
+            "reauth_confirm": {
+                "description": "Pead Tadoga uuesti autentima. Autentimisprotsessi alustamiseks vajuta nuppu \"Esita\".",
+                "title": "Tuvasta Tadoga"
+            },
+            "timeout": {
+                "description": "Autentimisprotsess aegus, proovi uuesti."
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "connection_state": {
+                "name": "\u00dchenduse olek"
+            },
+            "early_start": {
+                "name": "Varajane algus"
+            },
+            "overlay": {
+                "name": "\u00dclekate"
+            }
+        },
+        "climate": {
+            "tado": {
+                "state_attributes": {
+                    "preset_mode": {
+                        "state": {
+                            "auto": "Automaatne"
+                        }
+                    }
+                }
+            }
+        },
+        "select": {
+            "heating_circuit": {
+                "name": "K\u00fctteseade",
+                "state": {
+                    "no_heating_circuit": "Seade puudub"
+                }
+            }
+        },
+        "sensor": {
+            "ac": {
+                "name": "Vahelduvvool"
+            },
+            "automatic_geofencing": {
+                "name": "Automaatne geotarastus"
+            },
+            "geofencing_mode": {
+                "name": "Geopiirde re\u017eiim"
+            },
+            "heating": {
+                "name": "K\u00fcte"
+            },
+            "outdoor_temperature": {
+                "name": "V\u00e4listemperatuur"
+            },
+            "solar_percentage": {
+                "name": "P\u00e4ikese protsent"
+            },
+            "tado_mode": {
+                "name": "Tado re\u017eiim"
+            },
+            "weather_condition": {
+                "name": "Ilmastikuolud"
+            }
+        },
+        "switch": {
+            "child_lock": {
+                "name": "Lapselukk"
+            }
+        }
+    },
+    "issues": {
+        "water_heater_fallback": {
+            "description": "Veesoojendite olemite t\u00e4iendava toe t\u00f5ttu v\u00f5ivad need \u00fcksused kasutada teistsugust \u00fclekatet. Konfigureeri integreerimis\u00fcksuse ja tado rakenduse veesoojendi tsooni \u00fclekatte valikud. Muul juhul konfigureeri integreerimis\u00fcksus ja Tado rakenduse veesoojendi tsooni \u00fclekatte valikud (jaotises Seaded - > Ruumid ja seadmed - > Kuum vesi).",
+            "title": "Tado veesoojendi olemid toetavad n\u00fc\u00fcd varuvalikuid"
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "fallback": "Vali varure\u017eiim."
+                },
+                "description": "Varure\u017eiim v\u00f5imaldab valida millal naasta nutikale ajakavale k\u00e4sitsi tsooni \u00fclekattega. (NEXT_TIME_BLOCK:= Muuda j\u00e4rgmisel nutika ajakava muudatusel; MANUAL:= \u00c4ra muuda enne kui oled t\u00fchistanud; TADO_DEFAULT:= Muuda, l\u00e4htudes Tado rakenduse seadistustest).",
+                "title": "Kohanda Tado suvandeid."
+            }
+        }
+    },
+    "services": {
+        "add_meter_reading": {
+            "description": "Lisab Tado Energy IQ-le arvesti n\u00e4idu.",
+            "fields": {
+                "config_entry": {
+                    "description": "Seadekanne arvesti n\u00e4idu lisamiseks.",
+                    "name": "Seadekanne"
+                },
+                "reading": {
+                    "description": "N\u00e4it m\u00b3 v\u00f5i kWh ilma k\u00fcmnendkohtadeta.",
+                    "name": "N\u00e4it"
+                }
+            },
+            "name": "Lisa arvesti n\u00e4it"
+        },
+        "set_climate_temperature_offset": {
+            "description": "M\u00e4\u00e4rab kliimseadmete temperatuurinihke.",
+            "fields": {
+                "offset": {
+                    "description": "Soovitud nihe (olenevalt seadmest).",
+                    "name": "Nihe"
+                }
+            },
+            "name": "Kliimaseadme temperatuuri nihke m\u00e4\u00e4ramine"
+        },
+        "set_climate_timer": {
+            "description": "L\u00fclitab kliima\u00fcksused m\u00e4\u00e4ratud ajaks sisse.",
+            "fields": {
+                "requested_overlay": {
+                    "description": "Vali see v\u00f5i ajavahemik. V\u00f5imaldab valida k\u00fclekatte. MANUAL:=\u00dclekate kuni kasutaja eemaldab; NEXT_TIME_BLOCK:=\u00dclekate kuni j\u00e4rgmise ajaplokini; TADO_DEFAULT:=\u00dclekate p\u00f5hineb tado rakenduse seadistusel.",
+                    "name": "\u00dclekate"
+                },
+                "temperature": {
+                    "description": "Kliimaseadme sihttemperatuur.",
+                    "name": "Temperatuur"
+                },
+                "time_period": {
+                    "description": "Vali see v\u00f5i \u00fclekate. M\u00e4\u00e4ra muudatuse ajavahemik kui soovid olla konkreetne.",
+                    "name": "Ajavahemik"
+                }
+            },
+            "name": "Seadista kliimaseadme taimer"
+        },
+        "set_water_heater_timer": {
+            "description": "L\u00fclitab veesoojendi m\u00e4\u00e4ratud ajaks sisse.",
+            "fields": {
+                "temperature": {
+                    "description": "Veesoojendi sihttemperatuur.",
+                    "name": "Temperatuur"
+                },
+                "time_period": {
+                    "description": "M\u00e4\u00e4ra kiirkuumutuse ajavahemik.",
+                    "name": "Ajavahemik"
+                }
+            },
+            "name": "M\u00e4\u00e4ra veesoojendi taimer"
+        }
+    }
+}

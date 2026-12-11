@@ -1,0 +1,1068 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Ger\u00e4t ist bereits konfiguriert",
+            "unique_id_mismatch": "Die MAC-Adresse des Ger\u00e4ts stimmt nicht mit der vorherigen MAC-Adresse \u00fcberein"
+        },
+        "error": {
+            "api_error": "API-Fehler aufgetreten",
+            "cannot_connect": "Verbindung fehlgeschlagen, \u00fcberpr\u00fcfe die IP-Adresse der Kamera",
+            "invalid_auth": "Ung\u00fcltige Authentifizierung",
+            "not_admin": "Der Benutzer muss ein Administrator sein, der Benutzer \u201e{username}\u201c hat die Autorisierungsstufe \u201e{userlevel}\u201c",
+            "password_incompatible": "Das Passwort enth\u00e4lt inkompatible Sonderzeichen oder ist zu lang, maximal 31 Zeichen und nur diese Zeichen sind zul\u00e4ssig: a\u2013z, A\u2013Z, 0\u20139 oder {special_chars}. Die Streaming-Protokolle erfordern diese zus\u00e4tzlichen Passworteinschr\u00e4nkungen.",
+            "unknown": "Unerwarteter Fehler",
+            "update_needed": "Anmeldung aufgrund veralteter Firmware fehlgeschlagen. Bitte aktualisiere mithilfe des Reolink Download-Centers {download_center_url} die Firmware auf Version {needed_firmware}, momentan ist Version {current_firmware} installiert.",
+            "webhook_exception": "Die Home-Assistant-URL ist nicht verf\u00fcgbar. Gehe zu Einstellungen \u2192 System \u2192 Netzwerk \u2192 Home-Assistant-URL und korrigiere die URLs, siehe {more_info}"
+        },
+        "flow_title": "{hostname} ({ip_address})",
+        "step": {
+            "privacy": {
+                "description": "Der Privatsph\u00e4re-Modus ist auf dem Reolink-Ger\u00e4t {host} aktiviert. Durch Dr\u00fccken von OK wird der Privatsph\u00e4re-Modus deaktiviert, um die erforderlichen Informationen vom Reolink-Ger\u00e4t abzurufen. Du kannst die Einrichtung durch Dr\u00fccken von X abbrechen und die Einrichtung zu einem Zeitpunkt wiederholen, an dem der Privatsph\u00e4re-Modus deaktiviert werden kann. Nach dieser Konfiguration kannst du den Privatsph\u00e4re-Modus mithilfe der Schalter-Entit\u00e4t f\u00fcr den Privatsph\u00e4re-Modus erneut aktivieren. Beim normalen Start wird der Privatsph\u00e4re-Modus nicht deaktiviert. Beachte jedoch, dass alle Entit\u00e4ten als nicht verf\u00fcgbar markiert werden, solange der Privatsph\u00e4re-Modus aktiv ist.",
+                "title": "Berechtigung zum Deaktivieren des Reolink Privatsph\u00e4re-Modus"
+            },
+            "user": {
+                "data": {
+                    "baichuan_port": "Basic Service-Port",
+                    "host": "Host",
+                    "password": "Passwort",
+                    "port": "Port",
+                    "use_https": "HTTPS aktivieren",
+                    "username": "Benutzername"
+                },
+                "data_description": {
+                    "baichuan_port": "Der \u201eBasic Service-Port\u201c f\u00fcr die Verbindung mit dem Reolink-Ger\u00e4t \u00fcber TCP. Normalerweise \u201e9000\u201c, sofern nicht manuell im Reolink-Desktop-Client ge\u00e4ndert.",
+                    "host": "Der Hostname oder die IP-Adresse deines Reolink-Ger\u00e4ts. Beispiel: \u201e192.168.1.25\u201c.",
+                    "password": "Passwort zur Anmeldung am Reolink-Ger\u00e4t selbst. Nicht das Reolink Cloud-Konto.",
+                    "port": "Der HTTP(S)-Port zur Verbindung mit der Reolink Ger\u00e4te-API. F\u00fcr HTTP normalerweise: \u201e80\u201c, f\u00fcr HTTPS normalerweise \u201e443\u201c.",
+                    "use_https": "Eine HTTPS (SSL)-Verbindung zum Reolink-Ger\u00e4t verwenden.",
+                    "username": "Benutzername zur Anmeldung am Reolink-Ger\u00e4t selbst. Nicht das Reolink Cloud-Konto."
+                },
+                "description": "Sieh dir die [Schritte zur Fehlerbehebung]({troubleshooting_link}) an, wenn du auf Probleme st\u00f6\u00dft. {error}"
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "animal": {
+                "name": "Tier",
+                "state": {
+                    "off": "Frei",
+                    "on": "Erkannt"
+                }
+            },
+            "crossline_dog_cat": {
+                "name": "Tier-Grenzlinie {zone_name}",
+                "state": {
+                    "off": "Frei",
+                    "on": "Erkannt"
+                }
+            },
+            "crossline_person": {
+                "name": "Person-Grenzlinie {zone_name}",
+                "state": {
+                    "off": "Frei",
+                    "on": "Erkannt"
+                }
+            },
+            "crossline_vehicle": {
+                "name": "Fahrzeug-Grenzlinie {zone_name}",
+                "state": {
+                    "off": "Frei",
+                    "on": "Erkannt"
+                }
+            },
+            "cry": {
+                "name": "Babyschrei",
+                "state": {
+                    "off": "Frei",
+                    "on": "Erkannt"
+                }
+            },
+            "face": {
+                "name": "Gesicht",
+                "state": {
+                    "off": "Frei",
+                    "on": "Erkannt"
+                }
+            },
+            "forgotten_item": {
+                "name": "Gegenstand vergessen {zone_name}",
+                "state": {
+                    "off": "Frei",
+                    "on": "Erkannt"
+                }
+            },
+            "intrusion_dog_cat": {
+                "name": "Eindringen {zone_name} Tier",
+                "state": {
+                    "off": "Frei",
+                    "on": "Erkannt"
+                }
+            },
+            "intrusion_person": {
+                "name": "Eindringen {zone_name} Person",
+                "state": {
+                    "off": "Frei",
+                    "on": "Erkannt"
+                }
+            },
+            "intrusion_vehicle": {
+                "name": "Eindringen {zone_name} Fahrzeug",
+                "state": {
+                    "off": "Frei",
+                    "on": "Erkannt"
+                }
+            },
+            "io_input": {
+                "name": "IO-Eingang {index}",
+                "state": {
+                    "off": "Getrennt",
+                    "on": "Verbunden"
+                }
+            },
+            "linger_dog_cat": {
+                "name": "Verweilen {zone_name} Tier",
+                "state": {
+                    "off": "Frei",
+                    "on": "Erkannt"
+                }
+            },
+            "linger_person": {
+                "name": "Verweilen {zone_name} Person",
+                "state": {
+                    "off": "Frei",
+                    "on": "Erkannt"
+                }
+            },
+            "linger_vehicle": {
+                "name": "Verweilen {zone_name} Fahrzeug",
+                "state": {
+                    "off": "Frei",
+                    "on": "Erkannt"
+                }
+            },
+            "non-motor_vehicle": {
+                "name": "Fahrrad",
+                "state": {
+                    "off": "Frei",
+                    "on": "Erkannt"
+                }
+            },
+            "package": {
+                "name": "Paket",
+                "state": {
+                    "off": "Frei",
+                    "on": "Erkannt"
+                }
+            },
+            "person": {
+                "name": "Person",
+                "state": {
+                    "off": "Frei",
+                    "on": "Erkannt"
+                }
+            },
+            "pet": {
+                "name": "Haustier",
+                "state": {
+                    "off": "Frei",
+                    "on": "Erkannt"
+                }
+            },
+            "sleep": {
+                "name": "Schlafstatus",
+                "state": {
+                    "off": "Wach",
+                    "on": "Schlafend"
+                }
+            },
+            "taken_item": {
+                "name": "Gegenstand entfernt {zone_name}",
+                "state": {
+                    "off": "Frei",
+                    "on": "Erkannt"
+                }
+            },
+            "vehicle": {
+                "name": "Fahrzeug",
+                "state": {
+                    "off": "Frei",
+                    "on": "Erkannt"
+                }
+            },
+            "visitor": {
+                "name": "Besucher"
+            }
+        },
+        "button": {
+            "guard_go_to": {
+                "name": "Gehe zu Startposition"
+            },
+            "guard_set": {
+                "name": "Setze aktuelle Position als Startposition"
+            },
+            "pre_siren": {
+                "name": "Voralarm"
+            },
+            "ptz_auto": {
+                "name": "PTZ-Dauerrotation"
+            },
+            "ptz_calibrate": {
+                "name": "PTZ kalibrieren"
+            },
+            "ptz_down": {
+                "name": "PTZ abw\u00e4rts"
+            },
+            "ptz_left": {
+                "name": "PTZ links"
+            },
+            "ptz_left_down": {
+                "name": "PTZ links abw\u00e4rts"
+            },
+            "ptz_left_up": {
+                "name": "PTZ links aufw\u00e4rts"
+            },
+            "ptz_right": {
+                "name": "PTZ rechts"
+            },
+            "ptz_right_down": {
+                "name": "PTZ rechts abw\u00e4rts"
+            },
+            "ptz_right_up": {
+                "name": "PTZ rechts aufw\u00e4rts"
+            },
+            "ptz_stop": {
+                "name": "PTZ-Stopp"
+            },
+            "ptz_up": {
+                "name": "PTZ aufw\u00e4rts"
+            },
+            "ptz_zoom_in": {
+                "name": "PTZ einzoomen"
+            },
+            "ptz_zoom_out": {
+                "name": "PTZ auszoomen"
+            },
+            "sync_time": {
+                "name": "Uhrzeit synchronisieren"
+            }
+        },
+        "camera": {
+            "ext": {
+                "name": "Ausgewogen"
+            },
+            "ext_lens_0": {
+                "name": "Ausgewogen Objektiv 0"
+            },
+            "ext_lens_1": {
+                "name": "Ausgewogen Objektiv 1"
+            },
+            "main": {
+                "name": "Hochaufl\u00f6sung"
+            },
+            "main_lens_0": {
+                "name": "Hochaufl\u00f6sung Objektiv 0"
+            },
+            "main_lens_1": {
+                "name": "Hochaufl\u00f6sung Objektiv 1"
+            },
+            "snapshots_main": {
+                "name": "Schnappsch\u00fcsse in Hochaufl\u00f6sung"
+            },
+            "snapshots_main_lens_0": {
+                "name": "Schnappsch\u00fcsse in Hochaufl\u00f6sung Objektiv 0"
+            },
+            "snapshots_main_lens_1": {
+                "name": "Schnappsch\u00fcsse in Hochaufl\u00f6sung Objektiv 1"
+            },
+            "snapshots_sub": {
+                "name": "Schnappsch\u00fcsse in Standardaufl\u00f6sung"
+            },
+            "snapshots_sub_lens_0": {
+                "name": "Schnappsch\u00fcsse in Standardaufl\u00f6sung Objektiv 0"
+            },
+            "snapshots_sub_lens_1": {
+                "name": "Schnappsch\u00fcsse in Standardaufl\u00f6sung Objektiv 1"
+            },
+            "sub": {
+                "name": "Standardaufl\u00f6sung"
+            },
+            "sub_lens_0": {
+                "name": "Standardaufl\u00f6sung Objektiv 0"
+            },
+            "sub_lens_1": {
+                "name": "Standardaufl\u00f6sung Objektiv 1"
+            },
+            "telephoto_main": {
+                "name": "Tele in Hochaufl\u00f6sung"
+            },
+            "telephoto_snapshots_main": {
+                "name": "Tele-Schnappsch\u00fcsse in Hochaufl\u00f6sung"
+            },
+            "telephoto_snapshots_sub": {
+                "name": "Tele-Schnappsch\u00fcsse in Standardaufl\u00f6sung"
+            },
+            "telephoto_sub": {
+                "name": "Tele in Standardaufl\u00f6sung"
+            }
+        },
+        "light": {
+            "floodlight": {
+                "name": "Flutlicht"
+            },
+            "status_led": {
+                "name": "Status-LED"
+            }
+        },
+        "number": {
+            "ai_animal_delay": {
+                "name": "KI-Tier-Verz\u00f6gerung"
+            },
+            "ai_animal_sensitivity": {
+                "name": "KI-Tier-Empfindlichkeit"
+            },
+            "ai_face_delay": {
+                "name": "KI-Gesichter-Verz\u00f6gerung"
+            },
+            "ai_face_sensitivity": {
+                "name": "KI-Gesichter-Empfindlichkeit"
+            },
+            "ai_non_motor_vehicle_delay": {
+                "name": "KI-Verz\u00f6gerung Fahrrad"
+            },
+            "ai_non_motor_vehicle_sensitivity": {
+                "name": "KI-Empfindlichkeit Fahrrad"
+            },
+            "ai_package_delay": {
+                "name": "KI-Paket-Verz\u00f6gerung"
+            },
+            "ai_package_sensitivity": {
+                "name": "KI-Paket-Empfindlichkeit"
+            },
+            "ai_person_delay": {
+                "name": "KI-Personen-Verz\u00f6gerung"
+            },
+            "ai_person_sensitivity": {
+                "name": "KI-Personen-Empfindlichkeit"
+            },
+            "ai_pet_delay": {
+                "name": "KI-Haustier-Verz\u00f6gerung"
+            },
+            "ai_pet_sensitivity": {
+                "name": "KI-Haustier-Empfindlichkeit"
+            },
+            "ai_vehicle_delay": {
+                "name": "KI-Fahrzeug-Verz\u00f6gerung"
+            },
+            "ai_vehicle_sensitivity": {
+                "name": "KI-Fahrzeug-Empfindlichkeit"
+            },
+            "alarm_volume": {
+                "name": "Alarmlautst\u00e4rke"
+            },
+            "audio_noise_reduction": {
+                "name": "Audio-Rauschunterdr\u00fcckung"
+            },
+            "auto_quick_reply_time": {
+                "name": "Automatische Schnellantwortzeit"
+            },
+            "auto_track_disappear_time": {
+                "name": "Auto-Track-Verschwindenszeit"
+            },
+            "auto_track_limit_left": {
+                "name": "Auto-Track-Limit links"
+            },
+            "auto_track_limit_right": {
+                "name": "Auto-Track-Limit rechts"
+            },
+            "auto_track_stop_time": {
+                "name": "Auto-Track-Stoppzeit"
+            },
+            "crossline_sensitivity": {
+                "name": "KI-Empfindlichkeit Grenzlinie {zone_name}"
+            },
+            "cry_sensitivity": {
+                "name": "Babyschrei-Empfindlichkeit"
+            },
+            "day_night_switch_threshold": {
+                "name": "Schwelle f\u00fcr Tag-Nacht-Umschaltung"
+            },
+            "floodlight_brightness": {
+                "name": "Flutlicht-Helligkeit beim Einschalten"
+            },
+            "floodlight_event_brightness": {
+                "name": "Flutlichtereignis-Helligkeit"
+            },
+            "floodlight_event_flash_time": {
+                "name": "Flutlichtereignis-Blinkzeit"
+            },
+            "floodlight_event_on_time": {
+                "name": "Flutlichtereignis-Einschaltzeit"
+            },
+            "focus": {
+                "name": "Fokus"
+            },
+            "forgotten_item_delay": {
+                "name": "KI-Verz\u00f6gerung Gegenstand vergessen {zone_name}"
+            },
+            "forgotten_item_sensitivity": {
+                "name": "KI-Empfindlichkeit Gegenstand vergessen {zone_name}"
+            },
+            "guard_return_time": {
+                "name": "R\u00fcckkehrzeit zur Startposition"
+            },
+            "image_brightness": {
+                "name": "Bildhelligkeit"
+            },
+            "image_contrast": {
+                "name": "Bildkontrast"
+            },
+            "image_hue": {
+                "name": "Bildfarbton"
+            },
+            "image_saturation": {
+                "name": "Bilds\u00e4ttigung"
+            },
+            "image_sharpness": {
+                "name": "Bildsch\u00e4rfe"
+            },
+            "intrusion_delay": {
+                "name": "KI-Verz\u00f6gerung Eindringen {zone_name}"
+            },
+            "intrusion_sensitivity": {
+                "name": "KI-Empfindlichkeit Eindringen {zone_name}"
+            },
+            "ir_brightness": {
+                "name": "Helligkeit des Infrarotlichts"
+            },
+            "linger_delay": {
+                "name": "KI-Verz\u00f6gerung Verweilen {zone_name}"
+            },
+            "linger_sensitivity": {
+                "name": "KI-Empfindlichkeit Verweilen {zone_name}"
+            },
+            "message_volume": {
+                "name": "Nachrichtenlautst\u00e4rke"
+            },
+            "motion_sensitivity": {
+                "name": "Bewegungsempfindlichkeit"
+            },
+            "pir_interval": {
+                "name": "PIR-Intervall"
+            },
+            "pir_sensitivity": {
+                "name": "PIR-Empfindlichkeit"
+            },
+            "pre_record_battery_stop": {
+                "name": "Voraufzeichnungsstopp bei Batteriestand"
+            },
+            "pre_record_time": {
+                "name": "Voraufzeichnungszeit"
+            },
+            "silent_time": {
+                "name": "Stille Zeit"
+            },
+            "taken_item_delay": {
+                "name": "KI-Verz\u00f6gerung Gegenstand entfernt {zone_name}"
+            },
+            "taken_item_sensitivity": {
+                "name": "KI-Empfindlichkeit Gegenstand entfernt {zone_name}"
+            },
+            "volume": {
+                "name": "Lautst\u00e4rke"
+            },
+            "volume_doorbell": {
+                "name": "T\u00fcrklingellautst\u00e4rke"
+            },
+            "volume_speak": {
+                "name": "Sprechlautst\u00e4rke"
+            },
+            "zoom": {
+                "name": "Zoom"
+            }
+        },
+        "select": {
+            "anti_flicker": {
+                "name": "Anti-Flimmer",
+                "state": {
+                    "f50": "50 Hz",
+                    "f60": "60 Hz",
+                    "off": "Aus",
+                    "other": "Andere"
+                }
+            },
+            "auto_quick_reply_message": {
+                "name": "Automatische Schnellantwort",
+                "state": {
+                    "off": "Aus"
+                }
+            },
+            "auto_track_method": {
+                "name": "Auto-Track-Methode",
+                "state": {
+                    "digital": "Digital",
+                    "digitalfirst": "Zuerst digital",
+                    "pantiltfirst": "Zuerst schwenken/neigen"
+                }
+            },
+            "binning_mode": {
+                "name": "Binning-Modus",
+                "state": {
+                    "auto": "Auto",
+                    "off": "Aus",
+                    "on": "Ein"
+                }
+            },
+            "day_night_mode": {
+                "name": "Tag-Nacht-Modus",
+                "state": {
+                    "auto": "Auto",
+                    "blackwhite": "Schwarz-Wei\u00df",
+                    "color": "Farbe"
+                }
+            },
+            "doorbell_led": {
+                "name": "T\u00fcrklingel-LED",
+                "state": {
+                    "always": "Immer ein",
+                    "alwayson": "Immer eingeschaltet",
+                    "alwaysonatnight": "Auto & nachts immer an",
+                    "auto": "Auto",
+                    "stayoff": "Aus bleiben"
+                }
+            },
+            "exposure": {
+                "name": "Bildbelichtungsmodus",
+                "state": {
+                    "antismearing": "Anti-Verwischen",
+                    "auto": "Auto",
+                    "lownoise": "Rauscharm",
+                    "manual": "Manuell"
+                }
+            },
+            "floodlight_event_mode": {
+                "name": "Flutlichtereignis-Modus",
+                "state": {
+                    "flash": "Blinken",
+                    "off": "Aus",
+                    "on": "Ein"
+                }
+            },
+            "floodlight_mode": {
+                "name": "Flutlicht-Modus",
+                "state": {
+                    "adaptive": "Adaptiv",
+                    "auto": "Auto",
+                    "auto_pir": "Auto-PIR",
+                    "autoadaptive": "Automatisch adaptiv",
+                    "off": "Aus",
+                    "onatnight": "Nachts eingeschaltet",
+                    "schedule": "Zeitplan",
+                    "scheduleplus": "Zeitplan plus"
+                }
+            },
+            "hdr": {
+                "name": "HDR",
+                "state": {
+                    "auto": "Auto",
+                    "off": "Aus",
+                    "on": "Ein"
+                }
+            },
+            "hub_alarm_ringtone": {
+                "name": "Hub-Alarm-Klingelton",
+                "state": {
+                    "alarm": "Alarm",
+                    "attraction": "Attraktion",
+                    "citybird": "Stadtvogel",
+                    "goodday": "Guten Tag",
+                    "hophop": "Hopp, hopp",
+                    "loop": "Schleife",
+                    "moonlight": "Mondlicht",
+                    "operetta": "Operette",
+                    "originaltune": "Originalmelodie",
+                    "pianokey": "Klaviertaste",
+                    "waybackhome": "Zur\u00fcck nach Hause"
+                }
+            },
+            "hub_visitor_ringtone": {
+                "name": "Hub-Besucher-Klingelton",
+                "state": {
+                    "alarm": "Alarm",
+                    "attraction": "Attraktion",
+                    "citybird": "Stadtvogel",
+                    "goodday": "Guten Tag",
+                    "hophop": "Hopp, hopp",
+                    "loop": "Schleife",
+                    "moonlight": "Mondlicht",
+                    "operetta": "Operette",
+                    "originaltune": "Originalmelodie",
+                    "pianokey": "Klaviertaste",
+                    "waybackhome": "Zur\u00fcck nach Hause"
+                }
+            },
+            "main_bit_rate": {
+                "name": "Bitrate in Hochaufl\u00f6sung"
+            },
+            "main_encoding": {
+                "name": "Kodierung in Hochaufl\u00f6sung"
+            },
+            "main_frame_rate": {
+                "name": "Bildrate in Hochaufl\u00f6sung"
+            },
+            "motion_tone": {
+                "name": "Bewegungsklingelton",
+                "state": {
+                    "attraction": "Attraktion",
+                    "citybird": "Stadtvogel",
+                    "goodday": "Guten Tag",
+                    "hophop": "Hopp, hopp",
+                    "loop": "Schleife",
+                    "moonlight": "Mondlicht",
+                    "off": "Aus",
+                    "operetta": "Operette",
+                    "originaltune": "Originalmelodie",
+                    "pianokey": "Klaviertaste",
+                    "waybackhome": "Zur\u00fcck nach Hause"
+                }
+            },
+            "package_tone": {
+                "name": "Paket-Klingelton",
+                "state": {
+                    "attraction": "Attraktion",
+                    "citybird": "Stadtvogel",
+                    "goodday": "Guten Tag",
+                    "hophop": "Hopp, hopp",
+                    "loop": "Schleife",
+                    "moonlight": "Mondlicht",
+                    "off": "Aus",
+                    "operetta": "Operette",
+                    "originaltune": "Originalmelodie",
+                    "pianokey": "Klaviertaste",
+                    "waybackhome": "Zur\u00fcck nach Hause"
+                }
+            },
+            "packing_time": {
+                "name": "Paketdauer f\u00fcr Aufzeichnungen"
+            },
+            "people_tone": {
+                "name": "Personen-Klingelton",
+                "state": {
+                    "attraction": "Attraktion",
+                    "citybird": "Stadtvogel",
+                    "goodday": "Guten Tag",
+                    "hophop": "Hopp, hopp",
+                    "loop": "Schleife",
+                    "moonlight": "Mondlicht",
+                    "off": "Aus",
+                    "operetta": "Operette",
+                    "originaltune": "Originalmelodie",
+                    "pianokey": "Klaviertaste",
+                    "waybackhome": "Zur\u00fcck nach Hause"
+                }
+            },
+            "pet_tone": {
+                "name": "Haustier-Klingelton",
+                "state": {
+                    "attraction": "Attraktion",
+                    "citybird": "Stadtvogel",
+                    "goodday": "Guten Tag",
+                    "hophop": "Hopp, hopp",
+                    "loop": "Schleife",
+                    "moonlight": "Mondlicht",
+                    "off": "Aus",
+                    "operetta": "Operette",
+                    "originaltune": "Originalmelodie",
+                    "pianokey": "Klaviertaste",
+                    "waybackhome": "Zur\u00fcck nach Hause"
+                }
+            },
+            "play_quick_reply_message": {
+                "name": "Schnellantwort-Nachricht abspielen"
+            },
+            "post_rec_time": {
+                "name": "Nachaufzeichnungszeit"
+            },
+            "pre_record_fps": {
+                "name": "Voraufzeichnungsbildrate"
+            },
+            "ptz_preset": {
+                "name": "PTZ-Voreinstellung"
+            },
+            "scene_mode": {
+                "name": "Szenenmodus",
+                "state": {
+                    "away": "Abwesend",
+                    "disarm": "Deaktiviert",
+                    "home": "Zuhause",
+                    "off": "Aus"
+                }
+            },
+            "sub_bit_rate": {
+                "name": "Bitrate in Standardaufl\u00f6sung"
+            },
+            "sub_encoding": {
+                "name": "Kodierung in Standardaufl\u00f6sung"
+            },
+            "sub_frame_rate": {
+                "name": "Bildrate in Standardaufl\u00f6sung"
+            },
+            "vehicle_tone": {
+                "name": "Fahrzeug-Klingelton",
+                "state": {
+                    "attraction": "Attraktion",
+                    "citybird": "Stadtvogel",
+                    "goodday": "Guten Tag",
+                    "hophop": "Hopp, hopp",
+                    "loop": "Schleife",
+                    "moonlight": "Mondlicht",
+                    "off": "Aus",
+                    "operetta": "Operette",
+                    "originaltune": "Originalmelodie",
+                    "pianokey": "Klaviertaste",
+                    "waybackhome": "Zur\u00fcck nach Hause"
+                }
+            },
+            "visitor_tone": {
+                "name": "Besucher-Klingelton",
+                "state": {
+                    "attraction": "Attraktion",
+                    "citybird": "Stadtvogel",
+                    "goodday": "Guten Tag",
+                    "hophop": "Hopp, hopp",
+                    "loop": "Schleife",
+                    "moonlight": "Mondlicht",
+                    "off": "Aus",
+                    "operetta": "Operette",
+                    "originaltune": "Originalmelodie",
+                    "pianokey": "Klaviertaste",
+                    "waybackhome": "Zur\u00fcck nach Hause"
+                }
+            },
+            "work_mode_battery": {
+                "name": "Batterie-Betriebsmodus",
+                "state": {
+                    "always_on_custom": "Immer eingeschaltet (angepasst)",
+                    "continuous_recording": "Immer eingeschaltet (Daueraufnahme)",
+                    "custom": "Angepasst",
+                    "detection_priority": "Erkennungspriorit\u00e4t",
+                    "extended_recording": "KI-gest\u00fctzte erweiterte Aufzeichnung",
+                    "optimal_surveillance": "Optimale \u00dcberwachung",
+                    "power_saving": "Energieeinsparung",
+                    "pre_recording": "Immer eingeschaltet (Voraufzeichnung)",
+                    "smart": "Intelligente Stromversorgung"
+                }
+            },
+            "work_mode_powered": {
+                "name": "Betriebsmodus mit Stromversorgung",
+                "state": {
+                    "alarm_based": "Alarmaufzeichnung",
+                    "continuous": "Kontinuierliche Aufzeichnung",
+                    "custom": "Angepasst"
+                }
+            }
+        },
+        "sensor": {
+            "animal_type": {
+                "name": "Tierart",
+                "state": {
+                    "bear": "B\u00e4r",
+                    "cat": "Katze",
+                    "cow": "Kuh",
+                    "dog": "Hund",
+                    "fox": "Fuchs",
+                    "squirrel": "Eichh\u00f6rnchen"
+                }
+            },
+            "battery_state": {
+                "name": "Batteriestatus",
+                "state": {
+                    "chargecomplete": "Ladevorgang abgeschlossen",
+                    "charging": "Wird geladen",
+                    "discharging": "Wird entladen"
+                }
+            },
+            "battery_temperature": {
+                "name": "Batterietemperatur"
+            },
+            "cpu_usage": {
+                "name": "CPU-Auslastung"
+            },
+            "day_night_state": {
+                "name": "Tag-Nacht-Zustand",
+                "state": {
+                    "day": "Farbe",
+                    "led_day": "Farbe mit Flutlicht",
+                    "night": "Schwarzwei\u00df"
+                }
+            },
+            "hdd_storage": {
+                "name": "HDD-{hdd_index} Speicher"
+            },
+            "person_type": {
+                "name": "Personentyp",
+                "state": {
+                    "child": "Kind",
+                    "man": "Mann",
+                    "woman": "Frau"
+                }
+            },
+            "ptz_pan_position": {
+                "name": "PTZ-Schwenkposition"
+            },
+            "ptz_tilt_position": {
+                "name": "PTZ-Neigeposition"
+            },
+            "sd_storage": {
+                "name": "SD-{hdd_index} Speicher"
+            },
+            "vehicle_type": {
+                "name": "Fahrzeugtyp",
+                "state": {
+                    "bus": "Bus",
+                    "motorcycle": "Motorrad",
+                    "pickup_truck": "Pickup",
+                    "sedan": "Limousine",
+                    "suv": "SUV",
+                    "truck": "Lkw",
+                    "van": "Van"
+                }
+            },
+            "wifi_signal": {
+                "name": "WLAN-Signal"
+            }
+        },
+        "siren": {
+            "siren": {
+                "name": "Sirene"
+            }
+        },
+        "switch": {
+            "auto_focus": {
+                "name": "Autofokus"
+            },
+            "auto_tracking": {
+                "name": "Automatisches Tracking"
+            },
+            "doorbell_button_sound": {
+                "name": "Klingeltastenton"
+            },
+            "email": {
+                "name": "E-Mail bei Ereignis"
+            },
+            "ftp_upload": {
+                "name": "FTP-Upload"
+            },
+            "guard_return": {
+                "name": "Automatisch zur Startposition"
+            },
+            "hardwired_chime_enabled": {
+                "name": "Festverdrahtete T\u00fcrklingel aktiviert"
+            },
+            "hdr": {
+                "name": "HDR"
+            },
+            "hub_ringtone_on_event": {
+                "name": "Hub-Klingelton bei Ereignis"
+            },
+            "ir_lights": {
+                "name": "Infrarotlicht im Nachtmodus"
+            },
+            "led": {
+                "name": "LED"
+            },
+            "manual_record": {
+                "name": "Manuelle Aufzeichnung"
+            },
+            "pir_enabled": {
+                "name": "PIR aktiviert"
+            },
+            "pir_reduce_alarm": {
+                "name": "PIR-Fehlalarme reduzieren"
+            },
+            "pre_record": {
+                "name": "Voraufzeichnung"
+            },
+            "pre_siren_on_event": {
+                "name": "Voralarm bei Ereignis"
+            },
+            "privacy_mask": {
+                "name": "Privatsph\u00e4re-Maske"
+            },
+            "privacy_mask_lens": {
+                "name": "Privatsph\u00e4re-Maske Objektiv {channel}"
+            },
+            "privacy_mode": {
+                "name": "Privatsph\u00e4re-Modus"
+            },
+            "ptz_patrol": {
+                "name": "PTZ-Patrouille"
+            },
+            "push_notifications": {
+                "name": "Push-Benachrichtigungen"
+            },
+            "record": {
+                "name": "Aufzeichnen"
+            },
+            "record_audio": {
+                "name": "Audio aufnehmen"
+            },
+            "rule": {
+                "name": "\u00dcberwachungsregel {name}"
+            },
+            "siren_on_event": {
+                "name": "Sirene bei Ereignis"
+            },
+            "tamper_enabled": {
+                "name": "Manipulationsalarm"
+            }
+        },
+        "time": {
+            "floodlight_schedule_end": {
+                "name": "Ende Flutlicht-Zeitplan"
+            },
+            "floodlight_schedule_start": {
+                "name": "Start Flutlicht-Zeitplan"
+            }
+        }
+    },
+    "exceptions": {
+        "api_error": {
+            "message": "Das Ger\u00e4t hat mit einem Fehler geantwortet: {err}"
+        },
+        "config_entry_not_ready": {
+            "message": "Fehler beim Versuch {host} einzurichten: {err}"
+        },
+        "connection_error": {
+            "message": "Verbindung zum Ger\u00e4t konnte nicht hergestellt werden: {err}"
+        },
+        "firmware_install_error": {
+            "message": "Fehler beim Versuch, die Reolink-Firmware zu aktualisieren: {err}"
+        },
+        "firmware_rate_limit": {
+            "message": "Der Reolink-Firmware-Update-Server hat das st\u00fcndliche Limit erreicht: Das Update kann in einer Stunde erneut versucht werden."
+        },
+        "invalid_content_type": {
+            "message": "Anderen Inhaltstyp als erwartet erhalten: {err}"
+        },
+        "invalid_credentials": {
+            "message": "Ung\u00fcltige Anmeldedaten: {err}"
+        },
+        "invalid_parameter": {
+            "message": "Ung\u00fcltiger Eingabeparameter: {err}"
+        },
+        "login_error": {
+            "message": "Fehler beim Anmeldeversuch: {err}"
+        },
+        "no_data": {
+            "message": "Ger\u00e4t hat keine Daten zur\u00fcckgegeben: {err}"
+        },
+        "not_supported": {
+            "message": "Funktion wird von diesem Ger\u00e4t nicht unterst\u00fctzt: {err}"
+        },
+        "service_not_chime": {
+            "message": "Reolink 'play_chime'-Fehler: {device_name} ist kein Chime"
+        },
+        "subscription_error": {
+            "message": "Fehler beim ONVIF-Abonnement: {err}"
+        },
+        "timeout": {
+            "message": "Timeout beim Warten auf eine Antwort: {err}"
+        },
+        "uid_mismatch": {
+            "message": "Die UID {uid} der Reolink-Kamera \u201e{name}\u201c stimmte nicht mit der gespeicherten Konfigurations-UID {conf_uid} \u00fcberein. Bitte \u00fcberpr\u00fcfe die Verbindungsdaten."
+        },
+        "unexpected": {
+            "message": "Unerwarteter Reolink-Fehler: {err}"
+        },
+        "unexpected_data": {
+            "message": "Ger\u00e4t hat unerwartete Daten zur\u00fcckgegeben: {err}"
+        },
+        "update_already_running": {
+            "message": "Reolink-Firmware-Update l\u00e4uft bereits. Warte, bis es abgeschlossen ist, bevor du ein weiteres startest."
+        },
+        "webhook_no_url": {
+            "message": "Fehler beim Registrieren der URL f\u00fcr den Webhook {event_id}: Die Home-Assistant-URL ist nicht verf\u00fcgbar"
+        }
+    },
+    "issues": {
+        "enable_port": {
+            "description": "Fehler beim automatischen Aktivieren von {ports} Port(s) auf {name}. Verwende den [Reolink-Client]({info_link}), um ihn manuell auf EIN zu stellen.",
+            "title": "Reolink-Port nicht aktiviert"
+        },
+        "firmware_update": {
+            "description": "Auf \u201e{name}\u201c mit Modell \u201e{model}\u201c und Hardware-Version \u201e{hw_version}\u201c l\u00e4uft eine alte Firmware-Version \u201e{current_firmware}\u201c, w\u00e4hrend mindestens die Firmware-Version \u201e{required_firmware}\u201c f\u00fcr den ordnungsgem\u00e4\u00dfen Betrieb der Reolink-Integration erforderlich ist. Die Firmware kann durch Dr\u00fccken von \u201eInstallieren\u201c in der Detailansicht der Update-Entit\u00e4t von \u201e{name}\u201c innerhalb von Home Assistant aktualisiert werden. Alternativ kann die neueste Firmware im [Reolink Download Center]({download_link}) heruntergeladen werden.",
+            "title": "Reolink-Firmware-Update erforderlich"
+        },
+        "https_webhook": {
+            "description": "Reolink-Produkte k\u00f6nnen keine Bewegungsereignisse an eine HTTPS-Adresse (SSL) \u00fcbertragen, bitte konfiguriere eine (lokale) HTTP-Adresse unter \u201eHome Assistant URL\u201c in den [Netzwerkeinstellungen]({network_link}). Die aktuelle (lokale) Adresse lautet: `{base_url}`. Eine g\u00fcltige Adresse k\u00f6nnte z. B. `{example_url}` sein, wobei `{example_ip}` die IP des Home-Assistant-Ger\u00e4ts ist",
+            "title": "Reolink-Webhook-URL verwendet HTTPS (SSL)"
+        },
+        "password_too_long": {
+            "description": "Das Passwort f\u00fcr \u201e{name}\u201c ist l\u00e4nger als 31 Zeichen und nicht mehr mit der Reolink-API kompatibel. Bitte \u00e4ndere das Passwort mithilfe der Reolink-App/des Reolink-Clients in ein Passwort mit weniger als 32 Zeichen. Gib nach der Passwort\u00e4nderung das neue Passwort im Reolink-Authentifizierungsprozess ein, um die Integration weiterhin nutzen zu k\u00f6nnen. Die neueste Version der Reolink-App/des Reolink-Clients hat ebenfalls eine Passwortbegrenzung von 31 Zeichen.",
+            "title": "Reolink-Passwort zu lang"
+        },
+        "ssl": {
+            "description": "In der [configuration.yaml unter http]({ssl_link}) ist ein globales SSL-Zertifikat konfiguriert, w\u00e4hrend in den [Netzwerkeinstellungen]({network_link}) unter \u201eHome-Assistant-URL\u201c eine lokale HTTP-Adresse `{base_url}` konfiguriert ist. Daher kann das Reolink-Ger\u00e4t Home Assistant nicht erreichen, um seine Bewegungs-/KI-Ereignisse zu \u00fcbertragen. Bitte stelle sicher, dass die lokale HTTP-Adresse nicht durch das SSL-Zertifikat abgedeckt ist, indem du z. B. die [NGINX-App f\u00fcr Home Assistant]({nginx_link}) anstelle eines global erzwungenen SSL-Zertifikats verwendest.",
+            "title": "Reolink inkompatibel mit globalem SSL-Zertifikat"
+        },
+        "webhook_url": {
+            "description": "Der anf\u00e4ngliche ONVIF-Zustand von {name} wurde nicht empfangen. H\u00f6chstwahrscheinlich kann die Reolink-Kamera die aktuelle (lokale) Home Assistant URL `{base_url}` nicht erreichen. Bitte konfiguriere eine (lokale) HTTP-Adresse unter \u201eHome Assistant URL\u201c in den [Netzwerkeinstellungen]({network_link}), die auf Home Assistant verweist. Zum Beispiel `{example_url}`, wobei `{example_ip}` die IP-Adresse des Home-Assistant-Ger\u00e4ts ist. Stelle au\u00dferdem sicher, dass die Reolink-Kamera diese URL erreichen kann. Bis zum Empfang des ersten ONVIF-Pushs werden f\u00fcr Bewegung/KI schnelle Zustandsabfragen verwendet.",
+            "title": "Reolink-Webhook-URL nicht erreichbar"
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "protocol": "Protokoll"
+                },
+                "data_description": {
+                    "protocol": "Streaming-Protokoll, das f\u00fcr die Kamera-Entit\u00e4ten verwendet werden soll. RTSP unterst\u00fctzt 4K-Streams (H.265-Kodierung), RTMP und FLV hingegen nicht. FLV stellt die geringsten Anforderungen an die Kamera."
+                }
+            }
+        }
+    },
+    "selector": {
+        "ringtone": {
+            "options": {
+                "attraction": "Attraktion",
+                "citybird": "Stadtvogel",
+                "goodday": "Guten Tag",
+                "hophop": "Hopp, hopp",
+                "loop": "Schleife",
+                "moonlight": "Mondlicht",
+                "operetta": "Operette",
+                "originaltune": "Originalmelodie",
+                "pianokey": "Klaviertaste",
+                "waybackhome": "Zur\u00fcck nach Hause"
+            }
+        }
+    },
+    "services": {
+        "play_chime": {
+            "description": "Spielt einen Klingelton auf einem Reolink Chime ab.",
+            "fields": {
+                "device_id": {
+                    "description": "Der Reolink Chime, auf dem der Klingelton abgespielt werden soll.",
+                    "name": "Ziel-Chime"
+                },
+                "ringtone": {
+                    "description": "Abzuspielender Klingelton.",
+                    "name": "Klingelton"
+                }
+            },
+            "name": "Ton auf Chime abspielen"
+        },
+        "ptz_move": {
+            "description": "Bewegt die Kamera mit einer bestimmten Geschwindigkeit.",
+            "fields": {
+                "speed": {
+                    "description": "PTZ-Bewegungsgeschwindigkeit.",
+                    "name": "Geschwindigkeit"
+                }
+            },
+            "name": "PTZ-Bewegung"
+        }
+    }
+}

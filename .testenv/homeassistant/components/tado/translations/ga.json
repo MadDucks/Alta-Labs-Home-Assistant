@@ -1,0 +1,165 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "T\u00e1 an cuntas cumraithe cheana f\u00e9in",
+            "api_rate_limit_reached": "Teorainn r\u00e1ta API Tado sroichte. Fan le do thoil agus d\u00e9an iarracht ar\u00eds ar ball.",
+            "cannot_connect": "Theip ar an nascadh",
+            "could_not_authenticate": "N\u00edorbh fh\u00e9idir f\u00edordheimhni\u00fa le Tado.",
+            "no_homes": "N\u00edl aon tithe nasctha leis an gcuntas Tado seo."
+        },
+        "progress": {
+            "wait_for_device": "Chun f\u00edordheimhni\u00fa a dh\u00e9anamh, oscail an URL seo a leanas agus log\u00e1il isteach ag Tado:\n\n{url}\nMura nd\u00e9antar an c\u00f3d a ch\u00f3ipe\u00e1il go huathoibr\u00edoch, greamaigh an c\u00f3d seo a leanas chun an comhth\u00e1th\u00fa a \u00fadar\u00fa:\n\n```{code}```\n\nBeidh an iarracht log\u00e1la isteach cr\u00edochnaithe tar \u00e9is c\u00faig n\u00f3im\u00e9ad."
+        },
+        "step": {
+            "homekit": {
+                "description": "T\u00e1 do ghl\u00e9as aimsithe agus n\u00ed m\u00f3r \u00e9 a fh\u00edordheimhni\u00fa le Tado. Br\u00faigh `Cuir Isteach` chun an pr\u00f3iseas f\u00edordheimhnithe a thos\u00fa.",
+                "title": "F\u00edordheimhni\u00fa le Tado"
+            },
+            "reauth_confirm": {
+                "description": "N\u00ed m\u00f3r duit athfh\u00edordheimhni\u00fa le Tado. Br\u00faigh `Cuir Isteach` chun an pr\u00f3iseas f\u00edordheimhnithe a thos\u00fa.",
+                "title": "F\u00edordheimhni\u00fa le Tado"
+            },
+            "timeout": {
+                "description": "Chuaigh an pr\u00f3iseas f\u00edordheimhnithe in \u00e9ag. D\u00e9an iarracht ar\u00eds."
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "connection_state": {
+                "name": "St\u00e1das naisc"
+            },
+            "early_start": {
+                "name": "T\u00fas luath"
+            },
+            "overlay": {
+                "name": "Forleagan"
+            }
+        },
+        "climate": {
+            "tado": {
+                "state_attributes": {
+                    "preset_mode": {
+                        "state": {
+                            "auto": "Uath"
+                        }
+                    }
+                }
+            }
+        },
+        "select": {
+            "heating_circuit": {
+                "name": "Ciorcad t\u00e9imh",
+                "state": {
+                    "no_heating_circuit": "Gan ciorcad"
+                }
+            }
+        },
+        "sensor": {
+            "ac": {
+                "name": "AC"
+            },
+            "automatic_geofencing": {
+                "name": "Geof\u00e1l\u00fa uathoibr\u00edoch"
+            },
+            "geofencing_mode": {
+                "name": "M\u00f3d geo-fh\u00e1l\u00fach\u00e1in"
+            },
+            "heating": {
+                "name": "T\u00e9amh"
+            },
+            "outdoor_temperature": {
+                "name": "Teocht lasmuigh"
+            },
+            "solar_percentage": {
+                "name": "C\u00e9atad\u00e1n gr\u00e9ine"
+            },
+            "tado_mode": {
+                "name": "M\u00f3d Tado"
+            },
+            "weather_condition": {
+                "name": "Coinn\u00edoll aimsire"
+            }
+        },
+        "switch": {
+            "child_lock": {
+                "name": "Glas leana\u00ed"
+            }
+        }
+    },
+    "issues": {
+        "water_heater_fallback": {
+            "description": "Mar gheall ar thaca\u00edocht bhreise d\u2019eintitis t\u00e9itheoir\u00ed uisce, f\u00e9adfaidh na heintitis seo forleagan difri\u00fail a \u00fas\u00e1id. Cumraigh na roghanna forleagan crios t\u00e9itheoir uisce an eintitis chomhth\u00e1thaithe agus an aip Tado (faoi Socruithe -> Seomra\u00ed & Gl\u00e9asanna -> Uisce Te).",
+            "title": "Taca\u00edonn eintitis t\u00e9itheoir uisce Tado le roghanna c\u00faltaca anois"
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "fallback": "Roghnaigh m\u00f3d c\u00faltaca."
+                },
+                "description": "Ligeann m\u00f3d c\u00faltaca duit a roghn\u00fa cathain is mian leat Sceideal Cliste a \u00fas\u00e1id \u00f3 do fhorleagan crios l\u00e1imhe. (NEXT_TIME_BLOCK:= Athraigh ag an gc\u00e9ad athr\u00fa eile ar Sceideal Cliste; MANUAL:= N\u00e1 hathraigh go dt\u00ed go gceala\u00edonn t\u00fa; TADO_DEFAULT:= Athraigh bunaithe ar do shocr\u00fa san aip Tado).",
+                "title": "Coigeartaigh roghanna Tado."
+            }
+        }
+    },
+    "services": {
+        "add_meter_reading": {
+            "description": "Cuireann s\u00e9 l\u00e9amh m\u00e9adair le Tado Energy IQ.",
+            "fields": {
+                "config_entry": {
+                    "description": "Iontr\u00e1il chumra\u00edochta chun l\u00e9amh m\u00e9adair a chur leis.",
+                    "name": "Iontr\u00e1il chumra\u00edochta"
+                },
+                "reading": {
+                    "description": "L\u00e9amh i m\u00b3 n\u00f3 kWh gan deach\u00falacha.",
+                    "name": "L\u00e9itheoireacht"
+                }
+            },
+            "name": "Cuir l\u00e9amh m\u00e9adair leis"
+        },
+        "set_climate_temperature_offset": {
+            "description": "Socra\u00edonn s\u00e9 an fhrith\u00e1ireamh teochta d\u2019eintitis aer\u00e1ide.",
+            "fields": {
+                "offset": {
+                    "description": "An frith\u00e1ireamh is mian leat (ag brath ar do ghl\u00e9as).",
+                    "name": "Frith\u00e1ireamh"
+                }
+            },
+            "name": "Socraigh frith\u00e1ireamh teochta aer\u00e1ide"
+        },
+        "set_climate_timer": {
+            "description": "Casann s\u00e9 eintitis aer\u00e1ide air ar feadh tr\u00e9imhse socraithe.",
+            "fields": {
+                "requested_overlay": {
+                    "description": "Roghnaigh seo n\u00f3 'Tr\u00e9imhse ama'. Ligeann s\u00e9 seo duit forleagan a roghn\u00fa. MANUAL:=Forleagan go dt\u00ed go mbaintear \u00e9 leis an \u00fas\u00e1ideoir; NEXT_TIME_BLOCK:=Forleagan go dt\u00ed an ch\u00e9ad bhloc ama eile; TADO_DEFAULT:=Forleagan bunaithe ar shocr\u00fa aip Tado.",
+                    "name": "Forleagan"
+                },
+                "temperature": {
+                    "description": "Teocht le socr\u00fa a dh\u00e9anamh ar an eintiteas aer\u00e1ide.",
+                    "name": "Teocht"
+                },
+                "time_period": {
+                    "description": "Roghnaigh seo n\u00f3 'Forleagan'. Socraigh an tr\u00e9imhse ama don athr\u00fa m\u00e1s mian leat a bheith sonrach.",
+                    "name": "Tr\u00e9imhse ama"
+                }
+            },
+            "name": "Socraigh an lasc ama aer\u00e1ide"
+        },
+        "set_water_heater_timer": {
+            "description": "Casann s\u00e9 an t\u00e9itheoir uisce ar si\u00fal ar feadh tr\u00e9imhse socraithe.",
+            "fields": {
+                "temperature": {
+                    "description": "Teocht le t\u00e9itheoir a shocr\u00fa.",
+                    "name": "Teocht"
+                },
+                "time_period": {
+                    "description": "Socraigh an tr\u00e9imhse ama don borradh.",
+                    "name": "Tr\u00e9imhse ama"
+                }
+            },
+            "name": "Socraigh lasc ama t\u00e9itheoir uisce"
+        }
+    }
+}

@@ -1,0 +1,888 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "El dispositivo ya est\u00e1 configurado",
+            "already_on_wifi": "El dispositivo ya est\u00e1 conectado a Wi-Fi y fue detectado a trav\u00e9s de la red.",
+            "another_device": "No se pudo volver a configurar correctamente, se utiliz\u00f3 la direcci\u00f3n IP/nombre de host de otro dispositivo Shelly.",
+            "ble_not_permitted": "El dispositivo est\u00e1 vinculado a una cuenta en la nube de Shelly y no se puede configurar mediante Bluetooth. Por favor, utiliza la aplicaci\u00f3n Shelly para configurar las credenciales de Wi-Fi y, a continuaci\u00f3n, a\u00f1ade el dispositivo cuando aparezca en tu red.",
+            "cannot_connect": "No se pudo conectar con el dispositivo. Aseg\u00farate de que el dispositivo est\u00e9 encendido y dentro del alcance.",
+            "custom_port_not_supported": "El dispositivo Gen1 no soporta puertos personalizados.",
+            "firmware_not_fully_provisioned": "El dispositivo no est\u00e1 completamente aprovisionado. Por favor, ponte en contacto con el servicio de asistencia de Shelly",
+            "invalid_discovery_info": "Informaci\u00f3n de detecci\u00f3n Bluetooth no v\u00e1lida.",
+            "ipv6_not_supported": "IPv6 no es compatible.",
+            "mac_address_mismatch": "La direcci\u00f3n MAC del dispositivo no coincide con la de la configuraci\u00f3n, por favor, reinicia el dispositivo e int\u00e9ntalo de nuevo.",
+            "no_wifi_networks": "No se detectaron redes Wi-Fi durante el escaneo.",
+            "reauth_unsuccessful": "No se pudo volver a autenticar, por favor, elimina la integraci\u00f3n y vuelve a configurarla.",
+            "unknown": "Error inesperado",
+            "unsupported_device": "{model} no es compatible con la integraci\u00f3n Shelly, ya que utiliza un protocolo incompatible.",
+            "wifi_provisioned": "Las credenciales Wi-Fi para {ssid} se han proporcionado a {name}. El dispositivo se est\u00e1 conectando a Wi-Fi y completar\u00e1 la configuraci\u00f3n autom\u00e1ticamente."
+        },
+        "error": {
+            "cannot_connect": "No se pudo conectar",
+            "custom_port_not_supported": "El dispositivo Gen1 no soporta puertos personalizados.",
+            "invalid_auth": "Autenticaci\u00f3n no v\u00e1lida",
+            "invalid_host": "Nombre de host o direcci\u00f3n IP no v\u00e1lidos",
+            "mac_address_mismatch": "La direcci\u00f3n MAC del dispositivo no coincide con la de la configuraci\u00f3n, por favor, reinicia el dispositivo e int\u00e9ntalo de nuevo.",
+            "unknown": "Error inesperado"
+        },
+        "flow_title": "{name}",
+        "progress": {
+            "provisioning": "Configurando las credenciales de Wi-Fi y esperando a que el dispositivo se conecte."
+        },
+        "step": {
+            "bluetooth_confirm": {
+                "data": {
+                    "disable_ap": "Deshabilitar el punto de acceso Wi-Fi despu\u00e9s del aprovisionamiento.",
+                    "disable_ble_rpc": "Deshabilitar Bluetooth RPC despu\u00e9s del aprovisionamiento"
+                },
+                "data_description": {
+                    "disable_ap": "Para mayor seguridad, deshabilita el punto de acceso Wi-Fi despu\u00e9s de conectarse correctamente a tu red.",
+                    "disable_ble_rpc": "Para mayor seguridad, deshabilita el acceso RPC de Bluetooth despu\u00e9s de configurar la conexi\u00f3n Wi-Fi. Bluetooth permanecer\u00e1 activado para los sensores y botones BLE."
+                },
+                "description": "El dispositivo Shelly {name} se ha encontrado mediante Bluetooth, pero no est\u00e1 conectado a la red Wi-Fi.\n\n\u00bfQuieres proporcionar credenciales de Wi-Fi a este dispositivo?",
+                "title": "Proporcionar Wi-Fi a trav\u00e9s de Bluetooth"
+            },
+            "confirm_discovery": {
+                "description": "\u00bfQuieres configurar el {model} en {host}? \n \nLos dispositivos alimentados por bater\u00eda y protegidos con contrase\u00f1a deben reactivarse antes de continuar con la configuraci\u00f3n.\nLos dispositivos alimentados por bater\u00eda y no protegidos con contrase\u00f1a se a\u00f1adir\u00e1n al reactivarse el dispositivo. Ahora puedes reactivarlo manualmente con un bot\u00f3n o esperar a la siguiente actualizaci\u00f3n de datos."
+            },
+            "credentials": {
+                "data": {
+                    "password": "Contrase\u00f1a",
+                    "username": "Nombre de usuario"
+                },
+                "data_description": {
+                    "password": "Contrase\u00f1a para el panel web del dispositivo.",
+                    "username": "Nombre de usuario para el panel web del dispositivo."
+                }
+            },
+            "provision_failed": {
+                "description": "El dispositivo no se conect\u00f3 a {ssid}. Esto puede deberse a una contrase\u00f1a incorrecta o a que la red est\u00e1 fuera de alcance. \u00bfQuieres intentarlo de nuevo?"
+            },
+            "reauth_confirm": {
+                "data": {
+                    "password": "Contrase\u00f1a",
+                    "username": "Nombre de usuario"
+                },
+                "data_description": {
+                    "password": "Contrase\u00f1a para el panel web del dispositivo.",
+                    "username": "Nombre de usuario para el panel web del dispositivo."
+                }
+            },
+            "reconfigure": {
+                "data": {
+                    "host": "Host",
+                    "port": "Puerto",
+                    "verify_ssl": "Verificar el certificado SSL"
+                },
+                "data_description": {
+                    "host": "El nombre de host o la direcci\u00f3n IP del dispositivo Shelly con el que conectar.",
+                    "port": "El puerto TCP del dispositivo Shelly al cual conectarse (Gen2+).",
+                    "verify_ssl": "Verificar el certificado SSL/TLS al conectarse mediante HTTPS (puerto 443, Gen2+)."
+                },
+                "description": "Actualiza la configuraci\u00f3n de {device_name}.\n\nAntes de la configuraci\u00f3n, los dispositivos alimentados por bater\u00eda deben despertarse, puedes despertar ahora el dispositivo usando un bot\u00f3n en \u00e9l."
+            },
+            "user": {
+                "data": {
+                    "device": "Dispositivo"
+                },
+                "data_description": {
+                    "device": "Selecciona un dispositivo encontrado o introduce una direcci\u00f3n manualmente."
+                },
+                "description": "Selecciona un dispositivo Shelly de la lista o introduce una direcci\u00f3n manualmente. \n \nAntes de la configuraci\u00f3n, los dispositivos alimentados por bater\u00eda deben activarse; puedes activar el dispositivo ahora usando un bot\u00f3n en \u00e9l."
+            },
+            "user_manual": {
+                "data": {
+                    "host": "Host",
+                    "port": "Puerto",
+                    "verify_ssl": "Verificar el certificado SSL"
+                },
+                "data_description": {
+                    "host": "El nombre de host o la direcci\u00f3n IP del dispositivo Shelly con el que conectar.",
+                    "port": "El puerto TCP del dispositivo Shelly al cual conectarse (Gen2+).",
+                    "verify_ssl": "Verificar el certificado SSL/TLS al conectarse mediante HTTPS (puerto 443, Gen2+)."
+                },
+                "description": "Antes de realizar la configuraci\u00f3n, los dispositivos alimentados por bater\u00eda deben activarse; ahora puedes activar el dispositivo usando un bot\u00f3n en \u00e9l."
+            },
+            "wifi_scan": {
+                "data": {
+                    "password": "Contrase\u00f1a",
+                    "ssid": "Red Wi-Fi"
+                },
+                "data_description": {
+                    "password": "Contrase\u00f1a de la red Wi-Fi.",
+                    "ssid": "Selecciona una red Wi-Fi de la lista o introduce un SSID personalizado para redes ocultas."
+                },
+                "description": "Selecciona una red Wi-Fi e introduce la contrase\u00f1a para configurar el dispositivo."
+            },
+            "wifi_scan_failed": {
+                "description": "No se pudo buscar redes Wi-Fi mediante Bluetooth. Es posible que el dispositivo est\u00e9 fuera de alcance o que la conexi\u00f3n Bluetooth haya fallado. \u00bfQuieres intentarlo de nuevo?"
+            }
+        }
+    },
+    "device_automation": {
+        "trigger_subtype": {
+            "button": "Bot\u00f3n",
+            "button1": "Primer bot\u00f3n",
+            "button2": "Segundo bot\u00f3n",
+            "button3": "Tercer bot\u00f3n",
+            "button4": "Cuarto bot\u00f3n",
+            "button5": "Quinto bot\u00f3n"
+        },
+        "trigger_type": {
+            "btn_down": "Bot\u00f3n {subtype} pulsado",
+            "btn_up": "Bot\u00f3n {subtype} soltado",
+            "double": "Pulsaci\u00f3n doble de {subtype}",
+            "double_push": "Pulsaci\u00f3n doble de {subtype}",
+            "long": "Pulsaci\u00f3n larga de {subtype}",
+            "long_push": "Pulsaci\u00f3n larga de {subtype}",
+            "long_single": "Pulsaci\u00f3n larga de {subtype} seguida de una pulsaci\u00f3n simple",
+            "single": "Pulsaci\u00f3n simple de {subtype}",
+            "single_long": "Pulsaci\u00f3n simple de {subtype} seguida de una pulsaci\u00f3n larga",
+            "single_push": "Pulsaci\u00f3n simple de {subtype}",
+            "triple": "Pulsaci\u00f3n triple de {subtype}",
+            "triple_push": "{subtype} pulsaci\u00f3n triple"
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "cable_unplugged": {
+                "name": "Cable desenchufado"
+            },
+            "cable_unplugged_with_channel_name": {
+                "name": "Cable desenchufado en {channel_name}"
+            },
+            "calibration": {
+                "name": "Calibraci\u00f3n"
+            },
+            "cloud": {
+                "name": "En la nube"
+            },
+            "door": {
+                "name": "Puerta"
+            },
+            "external_input": {
+                "name": "Entrada externa"
+            },
+            "external_power": {
+                "name": "Alimentaci\u00f3n externa"
+            },
+            "flood": {
+                "name": "Inundaci\u00f3n"
+            },
+            "flood_with_channel_name": {
+                "name": "Inundaci\u00f3n en {channel_name}"
+            },
+            "input": {
+                "name": "Entrada"
+            },
+            "input_with_number": {
+                "name": "Entrada {input_number}"
+            },
+            "mute": {
+                "name": "Silenciar"
+            },
+            "mute_with_channel_name": {
+                "name": "Silenciar {channel_name}"
+            },
+            "occupancy_with_channel_name": {
+                "name": "Ocupaci\u00f3n en {channel_name}"
+            },
+            "output": {
+                "name": "Salida"
+            },
+            "output_with_channel_name": {
+                "name": "Salida de {channel_name}"
+            },
+            "overcurrent": {
+                "name": "Sobrecorriente"
+            },
+            "overcurrent_with_channel_name": {
+                "name": "Sobrecorriente en {channel_name}"
+            },
+            "overheating": {
+                "name": "Sobrecalentamiento"
+            },
+            "overheating_with_channel_name": {
+                "name": "{channel_name} sobrecalentado"
+            },
+            "overpowering": {
+                "name": "Sobrepotencia"
+            },
+            "overpowering_with_channel_name": {
+                "name": "Sobrepotencia en {channel_name}"
+            },
+            "overvoltage": {
+                "name": "Sobretensi\u00f3n"
+            },
+            "overvoltage_with_channel_name": {
+                "name": "Sobretensi\u00f3n en {channel_name}"
+            },
+            "restart_required": {
+                "name": "Reinicio necesario"
+            },
+            "rotation": {
+                "name": "Rotaci\u00f3n"
+            },
+            "safety_switch": {
+                "name": "Interruptor de seguridad"
+            },
+            "safety_switch_with_channel_name": {
+                "name": "Interruptor de seguridad de {channel_name}"
+            },
+            "smoke_with_channel_name": {
+                "name": "humo en {channel_name}"
+            },
+            "tilt": {
+                "name": "Inclinaci\u00f3n"
+            }
+        },
+        "button": {
+            "calibrate": {
+                "name": "Calibrar"
+            },
+            "close": {
+                "name": "Cerrar"
+            },
+            "mute_alarm": {
+                "name": "Silenciar alarma"
+            },
+            "open": {
+                "name": "Abrir"
+            },
+            "self_test": {
+                "name": "Autodiagn\u00f3stico"
+            },
+            "turn_off_the_screen": {
+                "name": "Apagar la pantalla"
+            },
+            "turn_on_the_screen": {
+                "name": "Encender la pantalla"
+            },
+            "unmute_alarm": {
+                "name": "Activar la alarma"
+            }
+        },
+        "camera": {
+            "stream": {
+                "name": "Transmisi\u00f3n {stream_id}"
+            }
+        },
+        "climate": {
+            "thermostat": {
+                "state_attributes": {
+                    "preset_mode": {
+                        "state": {
+                            "frost_protection": "Protecci\u00f3n contra las heladas"
+                        }
+                    }
+                }
+            }
+        },
+        "event": {
+            "input": {
+                "name": "Entrada {input_number}",
+                "state_attributes": {
+                    "event_type": {
+                        "state": {
+                            "btn_down": "Bot\u00f3n abajo",
+                            "btn_up": "Bot\u00f3n arriba",
+                            "double": "Pulsaci\u00f3n doble",
+                            "double_push": "Pulsaci\u00f3n doble",
+                            "long": "Pulsaci\u00f3n larga",
+                            "long_push": "Pulsaci\u00f3n larga",
+                            "long_single": "Pulsaci\u00f3n larga y a continuaci\u00f3n pulsaci\u00f3n corta",
+                            "single": "Pulsaci\u00f3n simple",
+                            "single_long": "Pulsaci\u00f3n corta y a continuaci\u00f3n pulsaci\u00f3n larga",
+                            "single_push": "Pulsaci\u00f3n simple",
+                            "triple": "Pulsaci\u00f3n triple",
+                            "triple_push": "Pulsaci\u00f3n triple"
+                        }
+                    }
+                }
+            }
+        },
+        "number": {
+            "current_limit": {
+                "name": "L\u00edmite de corriente"
+            },
+            "external_temperature": {
+                "name": "Temperatura exterior"
+            },
+            "left_slot_intensity": {
+                "name": "Intensidad de la ranura izquierda"
+            },
+            "right_slot_intensity": {
+                "name": "Intensidad de la ranura derecha"
+            },
+            "target_humidity": {
+                "name": "Humedad deseada"
+            },
+            "target_temperature": {
+                "name": "Temperatura deseada"
+            },
+            "valve_position": {
+                "name": "Posici\u00f3n de la v\u00e1lvula"
+            }
+        },
+        "select": {
+            "cury_mode": {
+                "name": "Modo",
+                "state": {
+                    "bedroom": "Dormitorio",
+                    "hall": "Sala",
+                    "lavatory_room": "Ba\u00f1o",
+                    "living_room": "Sal\u00f3n",
+                    "none": "Ninguno",
+                    "reception": "Recepci\u00f3n",
+                    "workplace": "Lugar de trabajo"
+                }
+            }
+        },
+        "sensor": {
+            "adc": {
+                "name": "Conversor A/D"
+            },
+            "analog": {
+                "name": "Anal\u00f3gico"
+            },
+            "analog_value": {
+                "name": "Valor anal\u00f3gico"
+            },
+            "analog_value_with_channel_name": {
+                "name": "Valor anal\u00f3gico de {channel_name}"
+            },
+            "analog_with_channel_name": {
+                "name": "{channel_name} anal\u00f3gico"
+            },
+            "apparent_power_with_channel_name": {
+                "name": "Potencia aparente de {channel_name}"
+            },
+            "average_temperature": {
+                "name": "Temperatura media"
+            },
+            "charger_state": {
+                "name": "Estado del cargador",
+                "state": {
+                    "charger_charging": "Cargando",
+                    "charger_end": "Carga completada",
+                    "charger_fault": "Error durante la carga",
+                    "charger_free": "Desenchufado",
+                    "charger_free_fault": "No se puede soltar el enchufe",
+                    "charger_insert": "Enchufado",
+                    "charger_pause": "Carga pausada por el cargador",
+                    "charger_wait": "Carga pausada por el veh\u00edculo"
+                }
+            },
+            "current_with_channel_name": {
+                "name": "intensidad de {channel_name}"
+            },
+            "current_with_phase_name": {
+                "name": "Intensidad de la fase {phase_name}"
+            },
+            "detected_objects": {
+                "name": "Objetos detectados",
+                "unit_of_measurement": "objetos"
+            },
+            "detected_objects_with_channel_name": {
+                "name": "Objetos detectados en {channel_name}",
+                "unit_of_measurement": "objetos"
+            },
+            "device_temperature": {
+                "name": "Temperatura del dispositivo"
+            },
+            "energy_consumed": {
+                "name": "Energ\u00eda consumida"
+            },
+            "energy_consumed_with_channel_name": {
+                "name": "Energ\u00eda consumida de {channel_name}"
+            },
+            "energy_returned": {
+                "name": "Retorno de energ\u00eda"
+            },
+            "energy_returned_with_channel_name": {
+                "name": "Retorno de energ\u00eda de {channel_name}"
+            },
+            "energy_with_channel_name": {
+                "name": "Energ\u00eda {channel_name}"
+            },
+            "frequency_with_channel_name": {
+                "name": "Frecuencia {channel_name}"
+            },
+            "gas_concentration": {
+                "name": "Concentraci\u00f3n de gas"
+            },
+            "gas_detected": {
+                "name": "Gas detectado",
+                "state": {
+                    "heavy": "Bastante",
+                    "mild": "Leve",
+                    "none": "Ninguno",
+                    "test": "Prueba"
+                },
+                "state_attributes": {
+                    "options": {
+                        "state": {
+                            "heavy": "Bastante",
+                            "mild": "Leve",
+                            "none": "Ninguno",
+                            "test": "Prueba"
+                        }
+                    }
+                }
+            },
+            "humidity_with_channel_name": {
+                "name": "Humedad de {channel_name}"
+            },
+            "illuminance_level": {
+                "name": "Nivel de iluminancia",
+                "state": {
+                    "bright": "Brillante",
+                    "dark": "Oscuro",
+                    "twilight": "Crep\u00fasculo"
+                }
+            },
+            "lamp_life": {
+                "name": "Vida \u00fatil de la l\u00e1mpara"
+            },
+            "left_slot_level": {
+                "name": "Nivel de la ranura izquierda"
+            },
+            "left_slot_vial": {
+                "name": "Vial de ranura izquierda"
+            },
+            "neutral_current": {
+                "name": "Corriente neutra"
+            },
+            "operation": {
+                "name": "Operaci\u00f3n",
+                "state": {
+                    "fault": "Fallo",
+                    "normal": "Normal",
+                    "warmup": "Calentamiento"
+                }
+            },
+            "power_factor_with_channel_name": {
+                "name": "Factor de potencia de {channel_name}"
+            },
+            "power_with_channel_name": {
+                "name": "Potencia de {channel_name}"
+            },
+            "power_with_phase_name": {
+                "name": "Potencia de fase {phase_name}"
+            },
+            "pulse_counter": {
+                "name": "Contador de pulsos"
+            },
+            "pulse_counter_frequency": {
+                "name": "Frecuencia del contador de pulsos"
+            },
+            "pulse_counter_frequency_value": {
+                "name": "Valor de la frecuencia del contador de pulsos"
+            },
+            "pulse_counter_frequency_value_with_channel_name": {
+                "name": "Valor de frecuencia del contador de pulsos {channel_name}"
+            },
+            "pulse_counter_frequency_with_channel_name": {
+                "name": "Frecuencia del contador de pulsos {channel_name}"
+            },
+            "pulse_counter_value": {
+                "name": "Valor del contador de pulsos"
+            },
+            "pulse_counter_value_with_channel_name": {
+                "name": "Valor del contador de pulsos {channel_name}"
+            },
+            "pulse_counter_with_channel_name": {
+                "name": "Contador de pulsos {channel_name}"
+            },
+            "rainfall": {
+                "name": "Precipitaciones"
+            },
+            "right_slot_level": {
+                "name": "Nivel de la ranura derecha"
+            },
+            "right_slot_vial": {
+                "name": "Vial de ranura derecha"
+            },
+            "self_test": {
+                "name": "Autodiagn\u00f3stico",
+                "state": {
+                    "completed": "Completado",
+                    "not_completed": "Sin completar",
+                    "pending": "Pendiente",
+                    "running": "En ejecuci\u00f3n"
+                },
+                "state_attributes": {
+                    "options": {
+                        "state": {
+                            "completed": "Completado",
+                            "not_completed": "Sin completar",
+                            "pending": "Pendiente",
+                            "running": "En ejecuci\u00f3n"
+                        }
+                    }
+                }
+            },
+            "session_duration": {
+                "name": "Duraci\u00f3n de la sesi\u00f3n"
+            },
+            "session_energy": {
+                "name": "Energ\u00eda de la sesi\u00f3n"
+            },
+            "storage_free_space": {
+                "name": "Espacio de almacenamiento libre"
+            },
+            "temperature_with_channel_name": {
+                "name": "Temperatura de {channel_name}"
+            },
+            "tilt": {
+                "name": "Inclinaci\u00f3n"
+            },
+            "valve_position": {
+                "name": "Posici\u00f3n de la v\u00e1lvula"
+            },
+            "valve_status": {
+                "name": "Estado de la v\u00e1lvula",
+                "state": {
+                    "checking": "Comprobando",
+                    "closed": "Cerrado",
+                    "closing": "Cerrando",
+                    "failure": "Fallo",
+                    "opened": "Abierto",
+                    "opening": "Abriendo"
+                }
+            },
+            "voltage_with_channel_name": {
+                "name": "Tensi\u00f3n de {channel_name}"
+            },
+            "voltage_with_phase_name": {
+                "name": "Tensi\u00f3n de la fase {phase_name}"
+            },
+            "voltmeter": {
+                "name": "Volt\u00edmetro"
+            },
+            "voltmeter_value": {
+                "name": "Valor del volt\u00edmetro"
+            },
+            "voltmeter_value_with_channel_name": {
+                "name": "Valor del volt\u00edmetro {channel_name}"
+            },
+            "voltmeter_with_channel_name": {
+                "name": "Volt\u00edmetro {channel_name}"
+            },
+            "water_consumption": {
+                "name": "Consumo de agua"
+            },
+            "water_flow_rate": {
+                "name": "Caudal de agua"
+            },
+            "water_pressure": {
+                "name": "Presi\u00f3n del agua"
+            },
+            "water_temperature": {
+                "name": "Temperatura del agua"
+            }
+        },
+        "switch": {
+            "camera_privacy": {
+                "name": "Privacidad"
+            },
+            "charging": {
+                "name": "Cargando"
+            },
+            "child_lock": {
+                "name": "Bloqueo infantil"
+            },
+            "cury_away_mode": {
+                "name": "Modo ausente"
+            },
+            "frost_protection": {
+                "name": "Protecci\u00f3n contra las heladas"
+            },
+            "left_slot": {
+                "name": "Ranura izquierda"
+            },
+            "left_slot_boost": {
+                "name": "Impulso de la ranura izquierda"
+            },
+            "motion_detection": {
+                "name": "Detecci\u00f3n de movimiento"
+            },
+            "right_slot": {
+                "name": "Ranura derecha"
+            },
+            "right_slot_boost": {
+                "name": "Impulso de ranura derecha"
+            },
+            "thermostat_enabled": {
+                "name": "Termostato habilitado"
+            },
+            "valve_opened": {
+                "name": "V\u00e1lvula abierta"
+            },
+            "zone_with_number": {
+                "name": "Zona {zone_number}"
+            }
+        },
+        "update": {
+            "beta_firmware": {
+                "name": "Firmware Beta"
+            },
+            "lora_firmware": {
+                "name": "Firmware del complemento LoRa"
+            }
+        },
+        "valve": {
+            "gas_valve": {
+                "name": "V\u00e1lvula"
+            }
+        }
+    },
+    "exceptions": {
+        "auth_error": {
+            "message": "La autenticaci\u00f3n fall\u00f3 para {device}, por favor, actualiza tus credenciales"
+        },
+        "circuit_breaker_remote_disabled": {
+            "message": "El interruptor autom\u00e1tico de {entity} de {device} ha saltado y no se puede activar de forma remota."
+        },
+        "device_communication_action_error": {
+            "message": "Se produjo un error de comunicaci\u00f3n del dispositivo al llamar a la acci\u00f3n para {entity} de {device}"
+        },
+        "device_communication_error": {
+            "message": "Se produjo un error de comunicaci\u00f3n del dispositivo para {device}"
+        },
+        "device_not_found": {
+            "message": "No se encontr\u00f3 {device} al configurar los disparadores de automatizaci\u00f3n de dispositivos"
+        },
+        "device_not_initialized": {
+            "message": "{device} no inicializado"
+        },
+        "firmware_unsupported": {
+            "message": "{device} est\u00e1 ejecutando un firmware no compatible, por favor, actualiza el firmware"
+        },
+        "http_call_error": {
+            "message": "Se produjo un error en la llamada HTTP para {device}"
+        },
+        "invalid_trigger": {
+            "message": "Disparador de automatizaci\u00f3n de dispositivo no v\u00e1lido (tipo, subtipo): {trigger}"
+        },
+        "kvs_not_supported": {
+            "message": "{device} no es compatible con KVS"
+        },
+        "ota_update_connection_error": {
+            "message": "Se produjo un error de comunicaci\u00f3n del dispositivo al activar la actualizaci\u00f3n OTA para {device}"
+        },
+        "ota_update_rpc_error": {
+            "message": "Se produjo un error en la llamada RPC al activar la actualizaci\u00f3n OTA para {device}"
+        },
+        "rpc_call_action_error": {
+            "message": "Se produjo un error en la llamada RPC al llamar a la acci\u00f3n para {entity} de {device}"
+        },
+        "rpc_call_error": {
+            "message": "Se produjo un error en la llamada RPC para {device}"
+        },
+        "unsupported_media_content_type": {
+            "message": "Tipo de contenido multimedia no compatible para el dispositivo Shelly: {media_content_type}"
+        },
+        "unsupported_media_id": {
+            "message": "ID de contenido no compatible para el dispositivo Shelly: {media_id}"
+        },
+        "unsupported_media_type": {
+            "message": "Tipo de contenido no compatible para el dispositivo Shelly: {media_type}"
+        },
+        "update_error": {
+            "message": "Se produjo un error al recuperar datos de {device}"
+        },
+        "update_error_device_disconnected": {
+            "message": "Se produjo un error al recuperar datos de {device} porque est\u00e1 desconectado"
+        },
+        "update_error_reconnect_error": {
+            "message": "Se produjo un error al volver a conectar con {device}"
+        },
+        "update_error_sleeping_device": {
+            "message": "El dispositivo en reposo {device} no se actualiz\u00f3 en el intervalo de {period} segundos"
+        }
+    },
+    "issues": {
+        "ble_scanner_firmware_unsupported": {
+            "fix_flow": {
+                "abort": {
+                    "cannot_connect": "No se pudo conectar",
+                    "update_not_available": "El dispositivo no ofrece actualizaci\u00f3n de firmware. Comprueba la conexi\u00f3n a internet (puerta de enlace, DNS, hora) y reinicia el dispositivo."
+                },
+                "step": {
+                    "confirm": {
+                        "description": "Tu dispositivo Shelly {device_name} con direcci\u00f3n IP {ip_address} est\u00e1 ejecutando firmware {firmware} y funciona como un esc\u00e1ner BLE en modo activo o autom\u00e1tico. Esta versi\u00f3n de firmware no es compatible con estos modos de esc\u00e1ner BLE.\n\nSelecciona el bot\u00f3n **Enviar** para iniciar la actualizaci\u00f3n OTA a la \u00faltima versi\u00f3n estable del firmware.",
+                        "title": "{device_name} est\u00e1 ejecutando un firmware no compatible"
+                    }
+                }
+            },
+            "title": "{device_name} est\u00e1 ejecutando un firmware no compatible"
+        },
+        "coiot_unconfigured": {
+            "fix_flow": {
+                "abort": {
+                    "cannot_configure": "No se pudo configurar CoIoT en el dispositivo. Aseg\u00farate de que el dispositivo est\u00e9 encendido y accesible.",
+                    "cannot_connect": "No se pudo conectar",
+                    "issue_ignored": "Problema ignorado"
+                },
+                "step": {
+                    "init": {
+                        "description": "Tu dispositivo Shelly {device_name} con direcci\u00f3n IP {ip_address} tiene CoIoT deshabilitado o mal configurado. Para habilitar las actualizaciones push, CoIoT debe estar habilitado con la direcci\u00f3n IP y el puerto CoIoT de Home Assistant.",
+                        "menu_options": {
+                            "confirm": "Configurar CoIoT",
+                            "ignore": "Ignorar"
+                        },
+                        "title": "CoIoT est\u00e1 deshabilitado o configurado incorrectamente en {device_name}"
+                    }
+                }
+            },
+            "title": "CoIoT est\u00e1 deshabilitado o configurado incorrectamente en {device_name}"
+        },
+        "deprecated_firmware": {
+            "fix_flow": {
+                "abort": {
+                    "cannot_connect": "No se pudo conectar",
+                    "update_not_available": "El dispositivo no ofrece actualizaci\u00f3n de firmware. Comprueba la conexi\u00f3n a internet (puerta de enlace, DNS, hora) y reinicia el dispositivo."
+                },
+                "step": {
+                    "confirm": {
+                        "description": "Tu dispositivo Shelly {device_name} con direcci\u00f3n IP {ip_address} ejecuta el firmware {firmware}. Esta versi\u00f3n de firmware no ser\u00e1 compatible con la integraci\u00f3n de Shelly a partir de Home Assistant {ha_version}. \n \nSelecciona el bot\u00f3n **Enviar** para iniciar la actualizaci\u00f3n OTA a la \u00faltima versi\u00f3n estable del firmware.",
+                        "title": "{device_name} est\u00e1 ejecutando un firmware desactualizado"
+                    }
+                }
+            },
+            "title": "{device_name} est\u00e1 ejecutando un firmware desactualizado"
+        },
+        "device_not_calibrated": {
+            "description": "El dispositivo Shelly {device_name} con direcci\u00f3n IP {ip_address} requiere calibraci\u00f3n. Para calibrar el dispositivo, debe reiniciarse despu\u00e9s de la instalaci\u00f3n adecuada en la v\u00e1lvula. Puedes reiniciar el dispositivo en su panel web, ve a 'Configuraci\u00f3n' > 'Reinicio del dispositivo'.",
+            "title": "El dispositivo Shelly {device_name} no est\u00e1 calibrado"
+        },
+        "open_wifi_ap": {
+            "fix_flow": {
+                "abort": {
+                    "cannot_connect": "No se pudo conectar",
+                    "issue_ignored": "Problema ignorado"
+                },
+                "step": {
+                    "init": {
+                        "description": "Tu dispositivo Shelly {device_name} con direcci\u00f3n IP {ip_address} tiene un punto de acceso Wi-Fi abierto habilitado sin contrase\u00f1a. Esto supone un riesgo de seguridad, ya que cualquier persona cercana puede conectarse al dispositivo.\n\nNota: Si deshabilitas el punto de acceso, es posible que el dispositivo deba reiniciarse.",
+                        "menu_options": {
+                            "confirm": "Deshabilitar el punto de acceso Wi-Fi",
+                            "ignore": "Ignorar"
+                        },
+                        "title": "Punto de acceso Wi-Fi abierto en {device_name}"
+                    }
+                }
+            },
+            "title": "Punto de acceso Wi-Fi abierto en {device_name}"
+        },
+        "outbound_websocket_incorrectly_enabled": {
+            "fix_flow": {
+                "abort": {
+                    "cannot_connect": "No se pudo conectar"
+                },
+                "step": {
+                    "confirm": {
+                        "description": "Tu dispositivo Shelly {device_name} con direcci\u00f3n IP {ip_address} es un dispositivo que no est\u00e1 inactivo y el WebSocket de salida debe estar deshabilitado en su configuraci\u00f3n. \n \nSelecciona el bot\u00f3n **Enviar** para deshabilitar el WebSocket de salida.",
+                        "title": "El WebSocket de salida est\u00e1 habilitado para {device_name}"
+                    }
+                }
+            },
+            "title": "El WebSocket de salida est\u00e1 habilitado para {device_name}"
+        },
+        "push_update_failure": {
+            "description": "Home Assistant no est\u00e1 recibiendo actualizaciones autom\u00e1ticas del dispositivo Shelly {device_name} con direcci\u00f3n IP {ip_address}. Consulta la configuraci\u00f3n de CoIoT en el panel web del dispositivo y tu configuraci\u00f3n de red.",
+            "title": "Fallo en la actualizaci\u00f3n push del dispositivo {device_name} de Shelly"
+        },
+        "rtsp_disabled": {
+            "fix_flow": {
+                "abort": {
+                    "cannot_connect": "No se pudo conectar",
+                    "issue_ignored": "Problema ignorado"
+                },
+                "step": {
+                    "init": {
+                        "description": "Tu dispositivo Shelly {device_name} con direcci\u00f3n IP {ip_address} tiene las transmisiones RTSP deshabilitadas. RTSP debe estar habilitado para poder crear las entidades de tipo c\u00e1mara.\n\nSelecciona **Habilitar transmisiones RTSP** para habilitar RTSP en todas las transmisiones de c\u00e1mara.",
+                        "menu_options": {
+                            "confirm": "Habilitar transmisiones RTSP",
+                            "ignore": "Ignorar"
+                        },
+                        "title": "Transmisiones RTSP deshabilitadas en {device_name}"
+                    }
+                }
+            },
+            "title": "Transmisiones RTSP deshabilitadas en {device_name}"
+        },
+        "unsupported_firmware": {
+            "description": "Tu dispositivo Shelly {device_name} con direcci\u00f3n IP {ip_address} ejecuta un firmware no compatible. Por favor, actualiza el firmware. \n\nSi el dispositivo no ofrece una actualizaci\u00f3n, comprueba la conectividad a Internet (puerta de enlace, DNS, hora) y reinicia el dispositivo.",
+            "title": "Firmware no compatible con el dispositivo {device_name}"
+        }
+    },
+    "options": {
+        "abort": {
+            "cannot_connect": "No se pudo conectar",
+            "no_scripts_support": "El dispositivo no admite scripts y no se puede utilizar como esc\u00e1ner Bluetooth.",
+            "zigbee_firmware": "Un dispositivo con firmware Zigbee no puede usarse como esc\u00e1ner Bluetooth. Por favor, cambia al firmware Matter para usarlo como esc\u00e1ner Bluetooth."
+        },
+        "step": {
+            "init": {
+                "data": {
+                    "ble_scanner_mode": "Modo de esc\u00e1ner Bluetooth"
+                },
+                "data_description": {
+                    "ble_scanner_mode": "El modo de esc\u00e1ner que se utilizar\u00e1 para el escaneo Bluetooth."
+                },
+                "description": "Se recomienda el modo Auto para la mayor\u00eda de las configuraciones; el Shelly escucha de forma pasiva y solo cambia brevemente al modo activo cuando es necesario, lo que ahorra bater\u00eda en tus dispositivos Bluetooth."
+            }
+        }
+    },
+    "selector": {
+        "ble_scanner_mode": {
+            "options": {
+                "active": "Activo (consume m\u00e1s bater\u00eda del dispositivo, actualizaciones m\u00e1s r\u00e1pidas)",
+                "auto": "Auto (recomendado, ahorra bater\u00eda del dispositivo)",
+                "disabled": "Deshabilitado",
+                "passive": "Modo pasivo (menor consumo de bater\u00eda del dispositivo; es posible que falten algunos detalles)."
+            }
+        },
+        "device": {
+            "options": {
+                "manual": "Introduce la direcci\u00f3n manualmente"
+            }
+        }
+    },
+    "services": {
+        "get_kvs_value": {
+            "description": "Obtiene un valor del almacenamiento clave-valor de un dispositivo Shelly.",
+            "fields": {
+                "device_id": {
+                    "description": "El ID del dispositivo Shelly del cual se obtendr\u00e1 el valor KVS.",
+                    "name": "Dispositivo"
+                },
+                "key": {
+                    "description": "El nombre de la clave para la que se recuperar\u00e1 el valor KVS.",
+                    "name": "Clave"
+                }
+            },
+            "name": "Obtener valor KVS de Shelly"
+        },
+        "set_kvs_value": {
+            "description": "Establece un valor en el almacenamiento clave-valor de un dispositivo Shelly.",
+            "fields": {
+                "device_id": {
+                    "description": "El ID del dispositivo Shelly para establecer el valor KVS.",
+                    "name": "Dispositivo"
+                },
+                "key": {
+                    "description": "El nombre de la clave bajo la cual se almacenar\u00e1 el valor KVS.",
+                    "name": "Clave"
+                },
+                "value": {
+                    "description": "Valor a establecer.",
+                    "name": "Valor"
+                }
+            },
+            "name": "Establecer valor KVS de Shelly"
+        }
+    }
+}

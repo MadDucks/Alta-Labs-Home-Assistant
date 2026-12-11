@@ -1,0 +1,125 @@
+{
+    "config": {
+        "abort": {
+            "already_configured_device": "Zariadenie u\u017e je nakonfigurovan\u00e9",
+            "cannot_connect": "Nepodarilo sa pripoji\u0165",
+            "unique_id_mismatch": "Uistite sa, \u017ee ste znova nakonfigurovali to ist\u00e9 zariadenie."
+        },
+        "error": {
+            "cannot_connect": "Nepodarilo sa pripoji\u0165",
+            "cannot_determine_port": "Nepodarilo sa ur\u010di\u0165 port SmartCast API pre toto zariadenie. Skontrolujte, \u010di je n\u00e1zov hostite\u013ea alebo IP adresa spr\u00e1vna a \u010di je zariadenie zapnut\u00e9, alebo zadajte adresu vo form\u00e1te host:port, ak pozn\u00e1te port.",
+            "complete_pairing_failed": "Nie je mo\u017en\u00e9 dokon\u010di\u0165 p\u00e1rovanie. Pred op\u00e4tovn\u00fdm odoslan\u00edm skontrolujte, \u010di je zadan\u00fd k\u00f3d PIN spr\u00e1vny a \u010di je telev\u00edzor st\u00e1le nap\u00e1jan\u00fd a pripojen\u00fd k sieti.",
+            "existing_config_entry_found": "Existuj\u00faca polo\u017eka konfigur\u00e1cie zariadenia VIZIO SmartCast s rovnak\u00fdm s\u00e9riov\u00fdm \u010d\u00edslom u\u017e bola nakonfigurovan\u00e1. Aby ste mohli nakonfigurova\u0165 t\u00fato polo\u017eku, mus\u00edte odstr\u00e1ni\u0165 existuj\u00facu polo\u017eku."
+        },
+        "step": {
+            "pair_tv": {
+                "data": {
+                    "pin": "PIN k\u00f3d"
+                },
+                "data_description": {
+                    "pin": "P\u00e1rovac\u00ed k\u00f3d, ktor\u00fd sa moment\u00e1lne zobrazuje na obrazovke v\u00e1\u0161ho telev\u00edzora."
+                },
+                "description": "V\u00e1\u0161 telev\u00edzor by mal zobrazova\u0165 k\u00f3d. Zadajte tento k\u00f3d do formul\u00e1ra a potom pokra\u010dujte \u010fal\u0161\u00edm krokom na dokon\u010denie p\u00e1rovania.",
+                "title": "Dokon\u010denie procesu p\u00e1rovania"
+            },
+            "pairing_complete": {
+                "description": "Va\u0161e zariadenie VIZIO SmartCast je teraz pripojen\u00e9 k Home Assistant.",
+                "title": "P\u00e1rovanie dokon\u010den\u00e9"
+            },
+            "reauth_confirm": {
+                "description": "Ulo\u017een\u00fd pr\u00edstupov\u00fd token u\u017e nie je platn\u00fd, tak\u017ee zariadenie je potrebn\u00e9 znova sp\u00e1rova\u0165. Uistite sa, \u017ee je telev\u00edzor zapnut\u00fd a pripojen\u00fd k sieti, a potom na telev\u00edznej obrazovke pokra\u010dujte v zobrazovan\u00ed p\u00e1rovacieho k\u00f3du.",
+                "title": "Vypr\u0161ala platnos\u0165 overenia pre {name}"
+            },
+            "reconfigure": {
+                "data": {
+                    "host": "Hostite\u013e"
+                },
+                "data_description": {
+                    "host": "N\u00e1zov hostite\u013ea alebo IP adresa v\u00e1\u0161ho zariadenia VIZIO SmartCast. Volite\u013ene m\u00f4\u017eete uvies\u0165 port vo form\u00e1te host:port; v opa\u010dnom pr\u00edpade sa vysk\u00fa\u0161aj\u00fa \u0161tandardn\u00e9 porty SmartCast."
+                },
+                "description": "Aktualizujte adresu v\u00e1\u0161ho zariadenia VIZIO SmartCast. Ak v\u00e1\u0161 telev\u00edzor vy\u017eaduje nov\u00fd pr\u00edstupov\u00fd token, budete op\u00e4\u0165 preveden\u00ed procesom sp\u00e1rovania."
+            },
+            "user": {
+                "data": {
+                    "access_token": "Pr\u00edstupov\u00fd token",
+                    "host": "Hostite\u013e",
+                    "name": "N\u00e1zov"
+                },
+                "data_description": {
+                    "access_token": "Pr\u00edstupov\u00fd token sl\u00fa\u017ei na overenie identity vo va\u0161om telev\u00edzore. Ak pole ponech\u00e1te pr\u00e1zdne, spust\u00ed sa proces p\u00e1rovania, v r\u00e1mci ktor\u00e9ho v\u00e1m bude token pridelen\u00fd.",
+                    "host": "N\u00e1zov hostite\u013ea alebo IP adresa v\u00e1\u0161ho zariadenia VIZIO SmartCast. Volite\u013ene m\u00f4\u017eete uvies\u0165 port vo form\u00e1te host:port; v opa\u010dnom pr\u00edpade sa vysk\u00fa\u0161aj\u00fa \u0161tandardn\u00e9 porty SmartCast.",
+                    "name": "N\u00e1zov, ktor\u00fd sa pou\u017e\u00edva pre zariadenie a jeho entity v Home Assistant."
+                },
+                "description": "Pr\u00edstupov\u00fd token je potrebn\u00fd iba pre telev\u00edzory. Ak konfigurujete telev\u00edzor a e\u0161te nem\u00e1te pr\u00edstupov\u00fd token, nechajte ho pr\u00e1zdne, aby ste pre\u0161li procesom p\u00e1rovania."
+            }
+        }
+    },
+    "exceptions": {
+        "cannot_determine_port": {
+            "message": "Nepodarilo sa zisti\u0165 port SmartCast API pre {host}. Ak je zariadenie dostupn\u00e9, prekonfigurujte ho pomocou host:port."
+        },
+        "command_error": {
+            "message": "Nepodarilo sa odosla\u0165 pr\u00edkaz do zariadenia: {error}"
+        },
+        "invalid_sound_mode": {
+            "message": "Re\u017eim zvuku \"{sound_mode}\" nie je platn\u00fd. Platn\u00e9 re\u017eimy zvuku s\u00fa uveden\u00e9 v atrib\u00fate sound_mode_list."
+        },
+        "invalid_source": {
+            "message": "Zdroj \"{source}\" nie je platn\u00fd. Platn\u00e9 zdroje s\u00fa uveden\u00e9 v atrib\u00fate source_list."
+        },
+        "unknown_command": {
+            "message": "Nezn\u00e1my vzdialen\u00fd pr\u00edkaz `{command}`. Platn\u00e9 pr\u00edkazy pre toto zariadenie s\u00fa uveden\u00e9 v integra\u010dnej dokument\u00e1cii."
+        },
+        "update_failed": {
+            "message": "Nie je mo\u017en\u00e9 sa pripoji\u0165 k {host}"
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "apps_to_include_or_exclude": "Aplik\u00e1cie, ktor\u00e9 chcete zahrn\u00fa\u0165 alebo vyl\u00fa\u010di\u0165",
+                    "include_or_exclude": "Zahrn\u00fa\u0165 alebo vyl\u00fa\u010di\u0165 aplik\u00e1cie?",
+                    "volume_step": "Ve\u013ekos\u0165 kroku hlasitosti"
+                },
+                "data_description": {
+                    "apps_to_include_or_exclude": "Aplik\u00e1cie, ktor\u00e9 by mali by\u0165 zaraden\u00e9 do zoznamu zdrojov alebo z neho vyl\u00fa\u010den\u00e9.",
+                    "include_or_exclude": "\u010ci by mali by\u0165 vybran\u00e9 aplik\u00e1cie zahrnut\u00e9 do zoznamu zdrojov, alebo z neho vyl\u00fa\u010den\u00e9.",
+                    "volume_step": "Po\u010det \u00farovn\u00ed, o ktor\u00e9 sa zmen\u00ed hlasitos\u0165 pri ka\u017edom pr\u00edkaze na zv\u00fd\u0161enie alebo zn\u00ed\u017eenie hlasitosti."
+                },
+                "description": "Ak m\u00e1te Smart TV, m\u00f4\u017eete volite\u013ene filtrova\u0165 zoznam zdrojov v\u00fdberom aplik\u00e1ci\u00ed, ktor\u00e9 chcete zahrn\u00fa\u0165 alebo vyl\u00fa\u010di\u0165 zo zoznamu zdrojov.",
+                "title": "Aktualizujte mo\u017enosti zariadenia VIZIO SmartCast"
+            }
+        }
+    },
+    "services": {
+        "send_text": {
+            "description": "Zadajte text do akt\u00edvneho po\u013ea na obrazovke, napr\u00edklad do vyh\u013ead\u00e1vacieho po\u013ea alebo pri zad\u00e1van\u00ed PIN k\u00f3du. Podporovan\u00e9 s\u00fa iba znaky ASCII.",
+            "fields": {
+                "text": {
+                    "description": "Text, ktor\u00fd sa m\u00e1 nap\u00edsa\u0165.",
+                    "name": "Text"
+                }
+            },
+            "name": "Odosla\u0165 text"
+        },
+        "update_setting": {
+            "description": "Aktualizuje hodnotu nastavenia v zariaden\u00ed Vizio media player.",
+            "fields": {
+                "new_value": {
+                    "description": "Nov\u00e1 hodnota nastavenia.",
+                    "name": "Nov\u00e1 hodnota"
+                },
+                "setting_name": {
+                    "description": "N\u00e1zov nastavenia, ktor\u00e9 sa m\u00e1 zmeni\u0165. Dostupn\u00e9 nastavenia pre dan\u00fd setting_type s\u00fa uveden\u00e9 vo vlastnosti '[setting_type]_settings'.",
+                    "name": "N\u00e1zov nastavenia"
+                },
+                "setting_type": {
+                    "description": "Typ nastavenia, ktor\u00e9 sa m\u00e1 zmeni\u0165. Dostupn\u00e9 typy s\u00fa uveden\u00e9 vo vlastnosti 'setting_types'.",
+                    "name": "Typ nastavenia"
+                }
+            },
+            "name": "Aktualiz\u00e1cia nastavenia"
+        }
+    }
+}

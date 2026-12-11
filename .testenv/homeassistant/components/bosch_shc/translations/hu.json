@@ -1,0 +1,193 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Az eszk\u00f6z m\u00e1r konfigur\u00e1lva van"
+        },
+        "error": {
+            "cannot_connect": "Sikertelen csatlakoz\u00e1s",
+            "invalid_auth": "\u00c9rv\u00e9nytelen hiteles\u00edt\u00e9s",
+            "pairing_failed": "A p\u00e1ros\u00edt\u00e1s nem siker\u00fclt; K\u00e9rem, ellen\u0151rizze, hogy a Bosch Smart Home Controller p\u00e1ros\u00edt\u00e1si m\u00f3dban van-e (villog a LED) \u00e9s hogy a jelszava helyes-e.",
+            "session_error": "Munkamenet hiba: Az API nem OK eredm\u00e9nyt ad vissza.",
+            "unknown": "V\u00e1ratlan hiba"
+        },
+        "flow_title": "Bosch SHC: {name}",
+        "step": {
+            "confirm_discovery": {
+                "description": "Smart Home Controller I: K\u00e9rem, nyomja meg az el\u00fcls\u0151 oldali gombot, am\u00edg a LED villogni nem kezd.\nSmart Home Controller II: Nyomja meg r\u00f6viden a funkci\u00f3gombot. A felh\u0151 \u00e9s a h\u00e1l\u00f3zat f\u00e9nyei narancss\u00e1rg\u00e1n villogni kezdenek.\nA k\u00e9sz\u00fcl\u00e9k most m\u00e1r k\u00e9szen \u00e1ll a p\u00e1ros\u00edt\u00e1sra.\n\nK\u00e9szen \u00e1ll a be\u00e1ll\u00edt\u00e1s folytat\u00e1s\u00e1ra {model} @ {host} a Home Assistant seg\u00edts\u00e9g\u00e9vel?"
+            },
+            "credentials": {
+                "data": {
+                    "password": "Jelsz\u00f3"
+                },
+                "data_description": {
+                    "password": "A Smart Home Controller jelszava"
+                }
+            },
+            "reauth_confirm": {
+                "data": {
+                    "host": "Hoszt"
+                },
+                "description": "A Bosch SHC integr\u00e1ci\u00f3nak \u00fajra kell hiteles\u00edtenie a fi\u00f3kj\u00e1t",
+                "title": "A(z) {name} hiteles\u00edt\u00e9se lej\u00e1rt"
+            },
+            "user": {
+                "data": {
+                    "host": "Hoszt"
+                },
+                "data_description": {
+                    "host": "A Bosch Smart Home Controller g\u00e9pneve vagy IP-c\u00edme."
+                },
+                "description": "\u00c1ll\u00edtsa be a Bosch intelligens otthoni vez\u00e9rl\u0151t, hogy lehet\u0151v\u00e9 tegye a fel\u00fcgyeletet \u00e9s a vez\u00e9rl\u00e9st Home Assistant seg\u00edts\u00e9g\u00e9vel.",
+                "title": "SHC hiteles\u00edt\u00e9si param\u00e9terek"
+            }
+        }
+    },
+    "entity": {
+        "event": {
+            "smoke_detector_alarm": {
+                "state_attributes": {
+                    "event_type": {
+                        "state": {
+                            "idle_off": "T\u00e9tlen",
+                            "intrusion_alarm": "Behatol\u00e1sjelz\u00e9s",
+                            "intrusion_alarm_off_requested": "Behatol\u00e1sjelz\u00e9s kikapcsol\u00e1sa k\u00e9rve",
+                            "intrusion_alarm_on_requested": "Behatol\u00e1sjelz\u00e9s bekapcsol\u00e1sa k\u00e9rve",
+                            "primary_alarm": "Els\u0151dleges riaszt\u00e1s",
+                            "secondary_alarm": "M\u00e1sodlagos riaszt\u00e1s"
+                        }
+                    }
+                }
+            }
+        },
+        "number": {
+            "bypass_timeout": {
+                "name": "Sz\u00fcneteltet\u00e9si funkci\u00f3 id\u0151korl\u00e1tja"
+            },
+            "energy_saving_power_threshold": {
+                "name": "Energiatakar\u00e9kos teljes\u00edtm\u00e9nyk\u00fcsz\u00f6b"
+            },
+            "impulse_length": {
+                "name": "Impulzus hossza"
+            }
+        },
+        "select": {
+            "siren_sound_level": {
+                "name": "Szir\u00e9na hangereje",
+                "state": {
+                    "high": "Hangos",
+                    "low": "Cs\u00f6kkentett",
+                    "medium": "K\u00f6zepes"
+                }
+            }
+        },
+        "sensor": {
+            "air_quality": {
+                "name": "Leveg\u0151min\u0151s\u00e9g"
+            },
+            "communication_quality": {
+                "name": "Kommunik\u00e1ci\u00f3s min\u0151s\u00e9g"
+            },
+            "humidity_rating": {
+                "name": "P\u00e1ratartalom besorol\u00e1s"
+            },
+            "open_windows_doors": {
+                "name": "Nyitott ajt\u00f3k \u00e9s ablakok"
+            },
+            "purity": {
+                "name": "Tisztas\u00e1g"
+            },
+            "purity_rating": {
+                "name": "Tisztas\u00e1gi besorol\u00e1s"
+            },
+            "temperature_rating": {
+                "name": "H\u0151m\u00e9rs\u00e9kleti besorol\u00e1s"
+            },
+            "valve_tappet_state": {
+                "name": "Szelepmotor \u00e1llapota",
+                "state": {
+                    "error": "Hiba",
+                    "fix_motor_logic_in_progress": "Motorlogika jav\u00edt\u00e1sa folyamatban",
+                    "fix_motor_logic_requested": "Motorlogika jav\u00edt\u00e1sa k\u00e9rve",
+                    "fix_motor_logic_successful": "Motorlogika jav\u00edt\u00e1sa sikeres",
+                    "in_start_position": "Kezd\u0151poz\u00edci\u00f3ban",
+                    "no_motor_error": "Hiba: nem tal\u00e1lhat\u00f3 motor",
+                    "no_valve_body_error": "Hiba: nem tal\u00e1lhat\u00f3 szeleptest",
+                    "not_available": "Nem el\u00e9rhet\u0151",
+                    "range_too_big": "A tartom\u00e1ny t\u00fal nagy",
+                    "range_too_small": "A tartom\u00e1ny t\u00fal kicsi",
+                    "run_to_start_position": "Fut\u00e1s a kezd\u0151poz\u00edci\u00f3ba",
+                    "start_position_requested": "Kezd\u0151poz\u00edci\u00f3 k\u00e9rve",
+                    "unknown": "Ismeretlen",
+                    "valve_adaption_in_progress": "Adapt\u00e1l\u00e1s folyamatban",
+                    "valve_adaption_requested": "Adapt\u00e1l\u00e1s k\u00e9rve",
+                    "valve_adaption_successful": "Adapt\u00e1l\u00e1s sikeres",
+                    "valve_too_tight": "A szelep t\u00fal szoros"
+                }
+            },
+            "valvetappet": {
+                "name": "\u00c9rint\u0151 szelep"
+            }
+        },
+        "switch": {
+            "bypass": {
+                "name": "Sz\u00fcnet funkci\u00f3"
+            },
+            "bypass_infinite": {
+                "name": "Sz\u00fcnet funkci\u00f3 korl\u00e1tlan ideig"
+            },
+            "camera_ambientlight": {
+                "name": "Hangulatf\u00e9ny"
+            },
+            "camera_frontlight": {
+                "name": "El\u0151l\u00e1mpa"
+            },
+            "camera_light": {
+                "name": "Kameral\u00e1mpa"
+            },
+            "child_lock": {
+                "name": "Gyerekz\u00e1r"
+            },
+            "energy_saving_mode_enabled": {
+                "name": "Energiatakar\u00e9kos m\u00f3d"
+            },
+            "humidity_warning_enabled": {
+                "name": "P\u00e1ratartalom-figyelmeztet\u00e9s"
+            },
+            "intrusion_alarm": {
+                "name": "Behatol\u00e1sjelz\u0151"
+            },
+            "nightly_promise_enabled": {
+                "name": "\u00c9letjel"
+            },
+            "pet_immunity_enabled": {
+                "name": "Kis\u00e1llat-immunit\u00e1s"
+            },
+            "routing": {
+                "name": "Hat\u00f3t\u00e1vols\u00e1g-n\u00f6vel\u00e9s"
+            },
+            "silent_mode": {
+                "name": "Suttog\u00f3 m\u00f3d"
+            },
+            "smart_sensitivity_enabled": {
+                "name": "Automatikus \u00e9rz\u00e9kenys\u00e9g"
+            },
+            "swap_inputs": {
+                "name": "Bemenetek felcser\u00e9l\u00e9se"
+            },
+            "swap_outputs": {
+                "name": "Kimenetek felcser\u00e9l\u00e9se"
+            },
+            "tamper_protection_enabled": {
+                "name": "Szabot\u00e1zs\u00e9rz\u00e9kel\u00e9s"
+            },
+            "vibration_enabled": {
+                "name": "Rezg\u00e9s\u00e9rz\u00e9kel\u00e9s"
+            }
+        },
+        "valve": {
+            "valve": {
+                "name": "Szelep"
+            }
+        }
+    }
+}

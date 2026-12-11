@@ -1,0 +1,76 @@
+{
+    "application_credentials": {
+        "description": "Suivez les [instructions]({more_info_url}) pour [l'\u00e9cran de consentement OAuth]({oauth_consent_url}) afin de donner \u00e0 Home Assistant l'acc\u00e8s \u00e0 vos Google Sheets. Vous devez \u00e9galement cr\u00e9er des identifiants d'application li\u00e9s \u00e0 votre compte\u00a0:\n\n1. Allez sur [Identifiants]({oauth_creds_url}) et cliquez sur **Cr\u00e9er des identifiants**.\n1. Dans la liste d\u00e9roulante, s\u00e9lectionnez **ID client OAuth**.\n1. S\u00e9lectionnez **Application Web** pour le type d'application."
+    },
+    "config": {
+        "abort": {
+            "already_configured": "Le compte est d\u00e9j\u00e0 configur\u00e9",
+            "create_spreadsheet_failure": "Erreur lors de la cr\u00e9ation de la feuille de calcul, consultez le journal des erreurs pour plus de d\u00e9tails",
+            "missing_configuration": "Le composant n'est pas configur\u00e9. Veuillez suivre la documentation.",
+            "open_spreadsheet_failure": "Erreur lors de l'ouverture de la feuille de calcul, consultez le journal des erreurs pour plus de d\u00e9tails"
+        },
+        "create_entry": {
+            "default": "Authentification r\u00e9ussie\u00a0; feuille de calcul cr\u00e9\u00e9e \u00e0 l'adresse\u00a0: {url}"
+        },
+        "step": {
+            "auth": {
+                "title": "Associer un compte Google"
+            },
+            "pick_implementation": {
+                "data": {
+                    "implementation": "Identifiants d'application"
+                },
+                "data_description": {
+                    "implementation": "Les identifiants que vous souhaitez utiliser pour vous authentifier."
+                },
+                "title": "Choisir la m\u00e9thode d'authentification"
+            },
+            "reauth_confirm": {
+                "description": "L'int\u00e9gration Google Sheets doit r\u00e9-authentifier votre compte",
+                "title": "L'authentification a expir\u00e9 pour {name}"
+            }
+        }
+    },
+    "services": {
+        "append_sheet": {
+            "description": "Ajoute des donn\u00e9es \u00e0 une feuille de calcul dans Google Sheets.",
+            "fields": {
+                "add_created_column": {
+                    "description": "Ajouter une colonne \u00ab\u00a0created\u00a0\u00bb contenant la date et l'heure actuelles aux donn\u00e9es ajout\u00e9es.",
+                    "name": "Ajouter la colonne \u00ab\u00a0created\u00a0\u00bb"
+                },
+                "config_entry": {
+                    "description": "La feuille \u00e0 laquelle ajouter des donn\u00e9es.",
+                    "name": "Feuille"
+                },
+                "data": {
+                    "description": "Donn\u00e9es \u00e0 ajouter \u00e0 la feuille de calcul. Les valeurs sont plac\u00e9es sur de nouvelles lignes sous la colonne correspondante (cl\u00e9). Toute nouvelle cl\u00e9 est plac\u00e9e en haut d'une nouvelle colonne.",
+                    "name": "Donn\u00e9es"
+                },
+                "worksheet": {
+                    "description": "Nom de la feuille de travail. Par d\u00e9faut, il s'agit de la premi\u00e8re feuille du document.",
+                    "name": "Feuille de travail"
+                }
+            },
+            "name": "Ajouter des donn\u00e9es \u00e0 la feuille Google"
+        },
+        "get_sheet": {
+            "description": "R\u00e9cup\u00e8re les donn\u00e9es d'une feuille de calcul dans Google Sheets.",
+            "fields": {
+                "config_entry": {
+                    "description": "La feuille depuis laquelle r\u00e9cup\u00e9rer les donn\u00e9es.",
+                    "name": "Feuille"
+                },
+                "rows": {
+                    "description": "Nombre maximal de lignes \u00e0 renvoyer depuis la fin de la feuille de calcul.",
+                    "name": "Lignes"
+                },
+                "worksheet": {
+                    "description": "Nom de la feuille de travail. Par d\u00e9faut, il s'agit de la premi\u00e8re feuille du document.",
+                    "name": "Feuille de travail"
+                }
+            },
+            "name": "R\u00e9cup\u00e9rer les donn\u00e9es de la feuille Google"
+        }
+    }
+}

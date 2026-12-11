@@ -1,0 +1,159 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Dispositivo j\u00e1 configurado",
+            "cannot_connect": "A liga\u00e7\u00e3o falhou",
+            "no_devices_found": "Nenhum dispositivo encontrado na rede",
+            "not_supported": "Dispositivo n\u00e3o suportado",
+            "unknown": "Erro inesperado"
+        },
+        "error": {
+            "cannot_connect": "A liga\u00e7\u00e3o falhou",
+            "invalid_auth": "Autentica\u00e7\u00e3o inv\u00e1lida",
+            "invalid_key_format": "A chave criptogr\u00e1fica deve ter exatamente 32 caracteres hexadecimais (0-9, a-f).",
+            "unknown": "Erro inesperado"
+        },
+        "flow_title": "{name}",
+        "step": {
+            "bluetooth_confirm": {
+                "description": "Pretende configurar {name}?"
+            },
+            "encryption_key": {
+                "data": {
+                    "encryption_key": "Chave criptogr\u00e1fica"
+                },
+                "data_description": {
+                    "encryption_key": "Introduza a chave de encripta\u00e7\u00e3o AES-128 hexadecimal de 32 caracteres para este dispositivo."
+                },
+                "description": "{name} requer uma chave de encripta\u00e7\u00e3o para estabelecer liga\u00e7\u00e3o.",
+                "title": "Encripta\u00e7\u00e3o necess\u00e1ria"
+            },
+            "reauth_confirm": {
+                "data": {
+                    "encryption_key": "Chave criptogr\u00e1fica"
+                },
+                "data_description": {
+                    "encryption_key": "Introduza a chave de encripta\u00e7\u00e3o AES-128 hexadecimal de 32 caracteres para este dispositivo."
+                },
+                "description": "A autentica\u00e7\u00e3o falhou para {name}. Introduza a chave criptogr\u00e1fica correta ou deixe em branco se a encripta\u00e7\u00e3o tiver sido desativada no dispositivo.",
+                "title": "\u00c9 necess\u00e1ria uma nova autentica\u00e7\u00e3o"
+            },
+            "user": {
+                "data": {
+                    "address": "Dispositivo"
+                },
+                "data_description": {
+                    "address": "Selecione o dispositivo Bluetooth a configurar."
+                },
+                "description": "Escolher um dispositivo para configurar"
+            }
+        }
+    },
+    "entity": {
+        "event": {
+            "button": {
+                "name": "Bot\u00e3o {number}",
+                "state_attributes": {
+                    "event_type": {
+                        "state": {
+                            "button_down": "Premir bot\u00e3o",
+                            "button_up": "Soltar bot\u00e3o"
+                        }
+                    }
+                }
+            }
+        },
+        "sensor": {
+            "battery_voltage": {
+                "name": "Tens\u00e3o da bateria"
+            }
+        }
+    },
+    "exceptions": {
+        "authentication_error": {
+            "message": "A autentica\u00e7\u00e3o falhou. Atualize a chave criptogr\u00e1fica."
+        },
+        "device_not_found": {
+            "message": "N\u00e3o foi poss\u00edvel encontrar o dispositivo Bluetooth com o endere\u00e7o `{address}`. Motivo: {reason}"
+        },
+        "media_download_error": {
+            "message": "Falha na transfer\u00eancia do suporte: {error}"
+        },
+        "setup_connection_error": {
+            "message": "N\u00e3o foi poss\u00edvel estabelecer liga\u00e7\u00e3o ao dispositivo OpenDisplay."
+        },
+        "upload_error": {
+            "message": "Falha ao carregar a imagem para o ecr\u00e3."
+        }
+    },
+    "selector": {
+        "dither_mode": {
+            "options": {
+                "atkinson": "",
+                "burkes": "",
+                "floyd_steinberg": "",
+                "jarvis_judice_ninke": "",
+                "none": "Nenhum",
+                "ordered": "Encomendado",
+                "sierra": "Sierra",
+                "sierra_lite": "",
+                "stucki": ""
+            }
+        },
+        "fit_mode": {
+            "options": {
+                "contain": "Conter",
+                "cover": "Cobertura",
+                "crop": "Cortar",
+                "stretch": "Esticar"
+            }
+        },
+        "refresh_mode": {
+            "options": {
+                "fast": "R\u00e1pido",
+                "full": "Cheio"
+            }
+        }
+    },
+    "services": {
+        "upload_image": {
+            "description": "Carrega uma imagem para um dispositivo OpenDisplay.",
+            "fields": {
+                "device_id": {
+                    "description": "O dispositivo OpenDisplay para onde carregar a imagem.",
+                    "name": "Dispositivo"
+                },
+                "dither_mode": {
+                    "description": "O algoritmo de dithering a utilizar para converter a imagem para a paleta de cores do ecr\u00e3.",
+                    "name": "Modo Dither"
+                },
+                "fit_mode": {
+                    "description": "Como a imagem \u00e9 ajustada \u00e0s dimens\u00f5es do ecr\u00e3.",
+                    "name": "Modo de ajuste"
+                },
+                "image": {
+                    "description": "A imagem a carregar para o ecr\u00e3.",
+                    "name": "Imagem"
+                },
+                "refresh_mode": {
+                    "description": "O modo de atualiza\u00e7\u00e3o do ecr\u00e3. A atualiza\u00e7\u00e3o total elimina o efeito fantasma, mas \u00e9 mais lenta. A atualiza\u00e7\u00e3o r\u00e1pida n\u00e3o \u00e9 suportada em todos os ecr\u00e3s.",
+                    "name": "Modo de atualiza\u00e7\u00e3o"
+                },
+                "rotation": {
+                    "description": "O \u00e2ngulo de rota\u00e7\u00e3o em graus, aplicado no sentido dos ponteiros do rel\u00f3gio.",
+                    "name": "Rota\u00e7\u00e3o"
+                },
+                "tone_compression": {
+                    "description": "For\u00e7a de compress\u00e3o da gama din\u00e2mica. Deixar vazio para autom\u00e1tico.",
+                    "name": "Compress\u00e3o de tons"
+                }
+            },
+            "name": "Carregar imagem",
+            "sections": {
+                "additional_fields": {
+                    "name": "Op\u00e7\u00f5es adicionais"
+                }
+            }
+        }
+    }
+}

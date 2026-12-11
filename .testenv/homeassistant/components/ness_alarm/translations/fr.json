@@ -1,0 +1,110 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "L'appareil est d\u00e9j\u00e0 configur\u00e9",
+            "cannot_connect": "\u00c9chec de la connexion",
+            "unknown": "Erreur inattendue"
+        },
+        "error": {
+            "cannot_connect": "\u00c9chec de la connexion",
+            "unknown": "Erreur inattendue"
+        },
+        "step": {
+            "user": {
+                "data": {
+                    "host": "H\u00f4te",
+                    "infer_arming_state": "D\u00e9duire l'\u00e9tat d'armement",
+                    "port": "Port"
+                },
+                "data_description": {
+                    "host": "L'adresse IP ou le nom d'h\u00f4te de votre centrale d'alarme Ness.",
+                    "infer_arming_state": "Tenter de d\u00e9duire l'\u00e9tat d'armement \u00e0 partir de l'activit\u00e9 des zones.",
+                    "port": "Le port sur lequel la centrale d'alarme Ness est accessible."
+                },
+                "description": "Configurez la connexion \u00e0 votre centrale d'alarme Ness D8X/D16X.",
+                "title": "Configurer Ness Alarm"
+            }
+        }
+    },
+    "config_subentries": {
+        "zone": {
+            "entry_type": "Zone",
+            "error": {
+                "already_configured": "Une zone portant ce num\u00e9ro est d\u00e9j\u00e0 configur\u00e9e"
+            },
+            "initiate_flow": {
+                "user": "Ajouter une zone"
+            },
+            "step": {
+                "reconfigure": {
+                    "data": {
+                        "type": "Type de zone"
+                    },
+                    "data_description": {
+                        "type": "Choisissez la classe d'appareil sous laquelle afficher le capteur"
+                    },
+                    "title": "Reconfigurer la zone {zone_number}"
+                },
+                "user": {
+                    "data": {
+                        "type": "Type de zone",
+                        "zone_number": "Num\u00e9ro de zone"
+                    },
+                    "data_description": {
+                        "type": "Choisissez la classe d'appareil sous laquelle afficher le capteur",
+                        "zone_number": "Saisissez le num\u00e9ro de la zone \u00e0 configurer (1-32)"
+                    },
+                    "title": "Configurer la zone"
+                }
+            }
+        }
+    },
+    "issues": {
+        "deprecated_yaml_import_issue_cannot_connect": {
+            "description": "La configuration de {integration_title} via YAML est obsol\u00e8te et sera supprim\u00e9e dans une future version. Lors de l'importation de votre configuration, une erreur de connexion s'est produite. Veuillez corriger votre configuration YAML et red\u00e9marrer Home Assistant, ou supprimer la cl\u00e9 {domain} de votre configuration et configurer l'int\u00e9gration via l'interface utilisateur.",
+            "title": "La configuration YAML pour {integration_title} sera bient\u00f4t supprim\u00e9e"
+        },
+        "deprecated_yaml_import_issue_unknown": {
+            "description": "La configuration de {integration_title} via YAML est obsol\u00e8te et sera supprim\u00e9e dans une future version. Lors de l'importation de votre configuration, une erreur inconnue s'est produite. Veuillez corriger votre configuration YAML et red\u00e9marrer Home Assistant, ou supprimer la cl\u00e9 {domain} de votre configuration et configurer l'int\u00e9gration via l'interface utilisateur.",
+            "title": "La configuration YAML pour {integration_title} sera bient\u00f4t supprim\u00e9e"
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "show_home_mode": "Afficher le mode armement \u00e0 domicile"
+                },
+                "data_description": {
+                    "show_home_mode": "Activez cette option pour afficher l'option d'armement \u00e0 domicile sur la centrale d'alarme."
+                }
+            }
+        }
+    },
+    "services": {
+        "aux": {
+            "description": "Modifie l'\u00e9tat d'une sortie auxiliaire.",
+            "fields": {
+                "output_id": {
+                    "description": "La sortie auxiliaire que vous souhaitez modifier.",
+                    "name": "ID de sortie"
+                },
+                "state": {
+                    "description": "L'\u00e9tat marche/arr\u00eat de la sortie. Si P14xE 8E est activ\u00e9, l'activation g\u00e9n\u00e8re une impulsion sur la sortie pendant la dur\u00e9e d\u00e9finie dans P14(x+4)E.",
+                    "name": "\u00c9tat"
+                }
+            },
+            "name": "Modifier la sortie auxiliaire"
+        },
+        "panic": {
+            "description": "D\u00e9clenche une alarme de panique.",
+            "fields": {
+                "code": {
+                    "description": "Le code utilisateur \u00e0 employer pour d\u00e9clencher une alarme de panique.",
+                    "name": "Code"
+                }
+            },
+            "name": "D\u00e9clencher une alarme de panique"
+        }
+    }
+}

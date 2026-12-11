@@ -1,0 +1,159 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Enheten \u00e4r redan konfigurerad",
+            "cannot_connect": "Det gick inte att ansluta",
+            "no_devices_found": "Inga enheter hittades i n\u00e4tverket",
+            "not_supported": "Enheten st\u00f6ds inte",
+            "unknown": "Ov\u00e4ntat fel"
+        },
+        "error": {
+            "cannot_connect": "Det gick inte att ansluta",
+            "invalid_auth": "Ogiltig autentisering",
+            "invalid_key_format": "Krypteringsnyckeln m\u00e5ste vara exakt 32 hexadecimala tecken l\u00e5ng (0-9, a-f).",
+            "unknown": "Ov\u00e4ntat fel"
+        },
+        "flow_title": "{name}",
+        "step": {
+            "bluetooth_confirm": {
+                "description": "Vill du konfigurera {name}?"
+            },
+            "encryption_key": {
+                "data": {
+                    "encryption_key": "Krypteringsnyckel"
+                },
+                "data_description": {
+                    "encryption_key": "Ange den 32 tecken l\u00e5nga hexadecimala AES-128-krypteringsnyckeln f\u00f6r den h\u00e4r enheten."
+                },
+                "description": "{name} kr\u00e4ver en krypteringsnyckel f\u00f6r att ansluta.",
+                "title": "Kryptering kr\u00e4vs"
+            },
+            "reauth_confirm": {
+                "data": {
+                    "encryption_key": "Krypteringsnyckel"
+                },
+                "data_description": {
+                    "encryption_key": "Ange den 32 tecken l\u00e5nga hexadecimala AES-128-krypteringsnyckeln f\u00f6r den h\u00e4r enheten."
+                },
+                "description": "Autentiseringen misslyckades f\u00f6r {name}. Ange r\u00e4tt krypteringsnyckel, eller l\u00e4mna f\u00e4ltet tomt om krypteringen har inaktiverats p\u00e5 enheten.",
+                "title": "\u00c5terautentisering kr\u00e4vs"
+            },
+            "user": {
+                "data": {
+                    "address": "Enhet"
+                },
+                "data_description": {
+                    "address": "V\u00e4lj den Bluetooth-enhet som ska konfigureras."
+                },
+                "description": "V\u00e4lj en enhet att konfigurera"
+            }
+        }
+    },
+    "entity": {
+        "event": {
+            "button": {
+                "name": "Knapp {number}",
+                "state_attributes": {
+                    "event_type": {
+                        "state": {
+                            "button_down": "Knapp ned",
+                            "button_up": "Knapp upp"
+                        }
+                    }
+                }
+            }
+        },
+        "sensor": {
+            "battery_voltage": {
+                "name": "Batterisp\u00e4nning"
+            }
+        }
+    },
+    "exceptions": {
+        "authentication_error": {
+            "message": "Autentiseringen misslyckades. Uppdatera krypteringsnyckeln."
+        },
+        "device_not_found": {
+            "message": "Kunde inte hitta Bluetooth-enhet med adressen `{address}`. Anledning: {reason}"
+        },
+        "media_download_error": {
+            "message": "Misslyckades med att ladda ner media: {error}"
+        },
+        "setup_connection_error": {
+            "message": "Det gick inte att ansluta till OpenDisplay-enheten."
+        },
+        "upload_error": {
+            "message": "Misslyckades med att ladda upp bild till displayen."
+        }
+    },
+    "selector": {
+        "dither_mode": {
+            "options": {
+                "atkinson": "Atkinson",
+                "burkes": "Burkes",
+                "floyd_steinberg": "Floyd-Steinberg",
+                "jarvis_judice_ninke": "Jarvis, Judice och Ninke",
+                "none": "Ingen",
+                "ordered": "Sorterad",
+                "sierra": "Sierra",
+                "sierra_lite": "Sierra Lite",
+                "stucki": "Stucki"
+            }
+        },
+        "fit_mode": {
+            "options": {
+                "contain": "Anpassa",
+                "cover": "T\u00e4ck",
+                "crop": "Besk\u00e4r",
+                "stretch": "Stretch"
+            }
+        },
+        "refresh_mode": {
+            "options": {
+                "fast": "Snabb",
+                "full": "Fullst\u00e4ndig"
+            }
+        }
+    },
+    "services": {
+        "upload_image": {
+            "description": "Laddar upp en bild till en OpenDisplay-enhet.",
+            "fields": {
+                "device_id": {
+                    "description": "OpenDisplay-enhet att ladda upp bilden till.",
+                    "name": "Enhet"
+                },
+                "dither_mode": {
+                    "description": "Den dithering-algoritm som ska anv\u00e4ndas f\u00f6r att konvertera bilden till displayens f\u00e4rgpalett.",
+                    "name": "Dither-l\u00e4ge"
+                },
+                "fit_mode": {
+                    "description": "Hur bilden ska anpassas till displayens m\u00e5tt.",
+                    "name": "Anpassningsl\u00e4ge"
+                },
+                "image": {
+                    "description": "Den bild som ska laddas upp till displayen.",
+                    "name": "Bild"
+                },
+                "refresh_mode": {
+                    "description": "Displayens uppdateringsl\u00e4ge. Fullst\u00e4ndig uppdatering eliminerar sp\u00f6kbilder men \u00e4r l\u00e5ngsammare. Snabb uppdatering st\u00f6ds inte av alla displayer.",
+                    "name": "Uppdateringsl\u00e4ge"
+                },
+                "rotation": {
+                    "description": "Rotationsvinkeln i grader, till\u00e4mpad medurs.",
+                    "name": "Rotation"
+                },
+                "tone_compression": {
+                    "description": "Kompressionsstyrka f\u00f6r dynamiskt omf\u00e5ng. L\u00e4mna f\u00e4ltet tomt f\u00f6r automatisk inst\u00e4llning.",
+                    "name": "Tonkomprimering"
+                }
+            },
+            "name": "Ladda upp bild",
+            "sections": {
+                "additional_fields": {
+                    "name": "Ytterligare alternativ"
+                }
+            }
+        }
+    }
+}

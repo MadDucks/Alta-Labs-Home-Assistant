@@ -1,0 +1,1807 @@
+{
+    "config": {
+        "error": {
+            "cannot_connect": "Povezivanje nije uspelo",
+            "invalid_backbone_key": "Neispravan backbone klju\u010d. O\u010dekuju se 32 heksadecimalne cifre.",
+            "invalid_individual_address": "Vrednost ne odgovara obrascu za KNX individualnu adresu.  \n\u201eoblast.linija.ure\u0111aj\u201c",
+            "invalid_ip_address": "Neispravna IPv4 adresa.",
+            "keyfile_invalid_signature": "Lozinka za de\u0161ifrovanje `.knxkeys` datoteke je pogre\u0161na.",
+            "keyfile_no_backbone_key": "`.knxkeys` datoteka ne sadr\u017ei osnovni klju\u010d za bezbedno rutiranje.",
+            "keyfile_no_tunnel_for_host": "Datoteka .knxkeys ne sadr\u017ei pristupne podatke za host {host}.",
+            "keyfile_not_found": "Navedena `.knxkeys` datoteka nije prona\u0111ena u putanji config/.storage/knx/",
+            "no_router_discovered": "Nijedan KNXnet/IP ruter nije otkriven na mre\u017ei.",
+            "no_tunnel_discovered": "Nije prona\u0111en KNX tunel server na va\u0161oj mre\u017ei.",
+            "unsupported_tunnel_type": "Izabrani tip tunelovanja nije podr\u017ean od strane gateway-a."
+        },
+        "step": {
+            "connection_type": {
+                "data": {
+                    "connection_type": "Tip KNX povezivanja"
+                },
+                "data_description": {
+                    "connection_type": "Izaberite tip konekcije koji \u017eelite da koristite za va\u0161u KNX vezu."
+                },
+                "description": "\u201eAutomatski\u201c pokre\u0107e skeniranje gateway-a pri startu kako bi prona\u0161ao KNX IP interfejs. Povezivanje se vr\u0161i putem tunela. (Nije dostupno ako skeniranje gateway-a nije bilo uspe\u0161no.)\n\n\u201eTunelovanje\u201c se povezuje na odre\u0111eni KNX IP interfejs preko tunela.\n\n\u201eRutiranje\u201c koristi multicast za komunikaciju sa KNX IP ruterima.",
+                "title": "KNX veza"
+            },
+            "knxkeys_tunnel_select": {
+                "data": {
+                    "tunnel_endpoint_ia": "Izaberite tunel end\u2011point koji \u0107e se koristiti za povezivanje."
+                },
+                "data_description": {
+                    "tunnel_endpoint_ia": "\u201eAutomatski\u201d bira slobodan tunel end\u2011point prilikom povezivanja. Ako niste sigurni, ovo je najbolja opcija."
+                },
+                "title": "Krajnja ta\u010dka tunela"
+            },
+            "manual_tunnel": {
+                "data": {
+                    "host": "Adresa hosta",
+                    "local_ip": "Lokalni IP interfejs",
+                    "port": "Port",
+                    "route_back": "Povratno rutiranje / NAT re\u017eim",
+                    "tunneling_type": "Tip KNX tunelovanja"
+                },
+                "data_description": {
+                    "host": "IP adresa ili naziv hosta KNX/IP tunel ure\u0111aja.",
+                    "local_ip": "Lokalna IP adresa ili naziv interfejsa koji se koristi za povezivanje iz Home Assistant-a. Ostavite prazno za automatsko otkrivanje.",
+                    "port": "Port koji koristi KNX/IP tuneliraju\u0107i ure\u0111aj.",
+                    "route_back": "Omogu\u0107ite ako se va\u0161 KNXnet/IP tunel server nalazi iza NAT-a. Primjenjuje se samo na UDP veze.",
+                    "tunneling_type": "Izaberite tip tunelovanja za va\u0161 KNX/IP tunel ure\u0111aj. Stariji interfejsi mogu podr\u017eavati samo `UDP`."
+                },
+                "description": "Molimo unesite podatke o vezi za va\u0161 tuneliraju\u0107i ure\u0111aj.",
+                "title": "Pode\u0161avanja tunela"
+            },
+            "reconfigure": {
+                "menu_options": {
+                    "connection_type": "Ponovno konfiguri\u0161i KNX vezu",
+                    "secure_knxkeys": "Uvezi KNX keyring datoteku"
+                },
+                "title": "Pode\u0161avanja KNX veze"
+            },
+            "routing": {
+                "data": {
+                    "individual_address": "Individualna adresa",
+                    "local_ip": "Lokalni IP interfejs",
+                    "multicast_group": "Multicast grupa",
+                    "multicast_port": "Multicast port",
+                    "routing_secure": "KNX IP bezbedno rutiranje"
+                },
+                "data_description": {
+                    "individual_address": "KNX adresa koju koristi Home Assistant, npr. `0.0.4`",
+                    "local_ip": "Lokalna IP adresa ili naziv interfejsa koji se koristi za povezivanje iz Home Assistant-a. Ostavite prazno za automatsko otkrivanje.",
+                    "multicast_group": "Multicast grupa koju koristi va\u0161a instalacija. Podrazumevana vrednost je `224.0.23.12`",
+                    "multicast_port": "Multicast port koji koristi va\u0161a instalacija. Podrazumevana vrednost je `3671`",
+                    "routing_secure": "Izaberite da li va\u0161a instalacija koristi kriptovanu komunikaciju u skladu sa KNX IP Secure standardom. Ova postavka zahteva kompatibilne ure\u0111aje i konfiguraciju. Od vas \u0107e se tra\u017eiti pristupni podaci u slede\u0107em koraku."
+                },
+                "description": "Molimo konfiguri\u0161ite opcije rutiranja.",
+                "title": "Rutiranje"
+            },
+            "secure_key_source_menu_routing": {
+                "description": "Kako \u017eelite da konfiguri\u0161ete KNX/IP Secure?",
+                "menu_options": {
+                    "secure_knxkeys": "Koristite `.knxkeys` datoteku koja obezbe\u0111uje IP Secure klju\u010deve",
+                    "secure_routing_manual": "Ru\u010dno konfiguri\u0161ite IP Secure klju\u010d za backbone"
+                },
+                "title": "KNX IP Bezbedno"
+            },
+            "secure_key_source_menu_tunnel": {
+                "description": "Kako \u017eelite da konfiguri\u0161ete KNX/IP Secure?",
+                "menu_options": {
+                    "secure_knxkeys": "Koristite `.knxkeys` datoteku koja obezbe\u0111uje IP Secure klju\u010deve",
+                    "secure_tunnel_manual": "Ru\u010dno podesi IP Secure pristupne podatke"
+                },
+                "title": "KNX IP Bezbedno"
+            },
+            "secure_knxkeys": {
+                "data": {
+                    "knxkeys_file": "Datoteka klju\u010deva",
+                    "knxkeys_password": "Lozinka za privezak klju\u010deva"
+                },
+                "data_description": {
+                    "knxkeys_file": "Izaberite `.knxkeys` datoteku. Mo\u017ee se izvesti iz ETS-a.",
+                    "knxkeys_password": "Lozinka za otvaranje `.knxkeys` datoteke je postavljena prilikom izvoza."
+                },
+                "description": "Prsten klju\u010deva se koristi za \u0161ifrovanje i de\u0161ifrovanje KNX IP Secure komunikacije. Mo\u017eete uvesti novu datoteku prstena klju\u010deva ili ponovo uvesti da biste a\u017eurirali postoje\u0107e klju\u010deve ako se va\u0161a konfiguracija promenila.",
+                "title": "Uvoz KNX prstena klju\u010deva"
+            },
+            "secure_routing_manual": {
+                "data": {
+                    "backbone_key": "Glavni klju\u010d",
+                    "sync_latency_tolerance": "Tolerancija mre\u017enog ka\u0161njenja"
+                },
+                "data_description": {
+                    "backbone_key": "Mo\u017ee se videti u izve\u0161taju \u201eBezbednost\u201c va\u0161eg ETS projekta. Na primer: `00112233445566778899AABBCCDDEEFF`.",
+                    "sync_latency_tolerance": "Treba da bude jednako konfiguraciji okosnice (backbone) va\u0161eg ETS projekta. Podrazumevana vrednost je `1000`."
+                },
+                "description": "Unesite va\u0161e podatke za IP Secure.",
+                "title": "Bezbedno rutiranje"
+            },
+            "secure_tunnel_manual": {
+                "data": {
+                    "device_authentication": "Lozinka za prijavu ure\u0111aja",
+                    "user_id": "Korisni\u010dki ID",
+                    "user_password": "Korisni\u010dka lozinka"
+                },
+                "data_description": {
+                    "device_authentication": "Ovo se pode\u0161ava u \u201eIP\u201c panelu interfejsa u ETS-u.",
+                    "user_id": "Ovo je obi\u010dno broj tunela +1. Dakle, prvi tunel na listi prikazanoj u ETS ima User-ID `2`.",
+                    "user_password": "Lozinka za konkretnu tunelsku vezu pode\u0161enu u panelu \u201eSvojstva\u201c tunela u ETS\u2011u."
+                },
+                "description": "Unesite va\u0161e podatke za IP Secure.",
+                "title": "Bezbedno tuneliranje"
+            },
+            "tcp_tunnel_endpoint": {
+                "data": {
+                    "tunnel_endpoint_ia": "Izaberite tunel end\u2011point koji \u0107e se koristiti za povezivanje."
+                },
+                "data_description": {
+                    "tunnel_endpoint_ia": "\u201eAutomatski\u201d bira slobodan tunel end\u2011point prilikom povezivanja. Ako niste sigurni, ovo je najbolja opcija."
+                },
+                "title": "Krajnja ta\u010dka tunela"
+            },
+            "tunnel": {
+                "data": {
+                    "gateway": "Izaberite gateway sa liste."
+                },
+                "data_description": {
+                    "gateway": "Izaberite KNX tunel interfejs koji \u017eelite da koristite za povezivanje."
+                },
+                "title": "Tunel"
+            }
+        }
+    },
+    "config_panel": {
+        "common": {
+            "attention": "Pa\u017enja",
+            "create_binary_sensor": "Kreiraj binarni senzor",
+            "create_sensor": "Kreiraj senzor",
+            "description": "Opis",
+            "dpt": "DPT",
+            "exposes_count": "Broj eksponiranih vrednosti: {count}",
+            "filter": {
+                "dpt": {
+                    "sort": {
+                        "options": {
+                            "number": "Broj"
+                        }
+                    },
+                    "title": "DPT"
+                },
+                "no_results": "Nema prona\u0111enih rezultata",
+                "pin_selected": "Zaka\u010di izabrane stavke",
+                "remove_tooltip": "Ukloni filter za: {value}",
+                "scroll_to_selection": "Skroluj do izbora",
+                "set_tooltip": "Filtriraj po: {value}",
+                "title": "Filter"
+            },
+            "group_address": "Grupna adresa",
+            "group_addresses": "Grupna adresa",
+            "monitor_x_group_addresses": "Prati {count} grupnih adresa",
+            "sort": {
+                "ascending": "Rastu\u0107e",
+                "ascending_tooltip": "Sortirano rastu\u0107e",
+                "descending": "Opadaju\u0107e",
+                "descending_tooltip": "Sortirano opadaju\u0107e",
+                "options": {
+                    "badge": "Bed\u017e",
+                    "count": "Broj",
+                    "description": "Opis",
+                    "filtered_count": "Broj filtriranih",
+                    "total_count": "Ukupan broj",
+                    "value": "Vrednost"
+                },
+                "sort_by": "Sortiraj po:",
+                "title": "Sortiranje"
+            },
+            "title": "KNX",
+            "value": "Vrednost"
+        },
+        "dashboard": {
+            "connection_flow": {
+                "description": "Ponovo konfiguri\u0161i KNX vezu ili uvezi novu KNX keyring datoteku",
+                "title": "Pode\u0161avanja veze"
+            },
+            "options_flow": {
+                "description": "Podesi postavke integracije",
+                "title": "Opcije integracije"
+            },
+            "project_upload": {
+                "description": "Uvezi KNX projektnu datoteku da bi pomogao pri konfigurisanju grupnih adresa i tipova podatnih ta\u010daka",
+                "title": "Uvoz ETS projekta"
+            },
+            "send": {
+                "description": "Po\u0161alji proizvoljan telegram na KNX magistralu.",
+                "title": "Slanje KNX telegrama"
+            },
+            "status": {
+                "address": "Adresa: {address}",
+                "connected": "Povezano",
+                "disconnected": "Nepovezano"
+            },
+            "time_server": {
+                "description": "Emitujte trenutno lokalno vreme i datum na KNX magistralu",
+                "title": "Server vremena"
+            }
+        },
+        "dialogs": {
+            "project_upload": {
+                "current_project": {
+                    "ets_version": {
+                        "label": "Verzija ETS"
+                    },
+                    "imported_with": {
+                        "label": "Uvezeno pomo\u0107u"
+                    },
+                    "last_modified": {
+                        "label": "Izmenjeno"
+                    },
+                    "modified": "Izmenjeno {relative_time}",
+                    "short_ets_version": "ETS {version}",
+                    "title": "Trenutno u\u010ditano"
+                },
+                "description": "Detalji kao \u0161to su nazivi grupnih adresa, tipovi podatkovnih ta\u010daka, ure\u0111aji i grupni objekti izdvajaju se iz va\u0161e projektne datoteke. Sama ETS projektna datoteka i njena opciona lozinka se ne \u010duvaju. Podr\u017eane su `.knxproj` datoteke izvo\u017eene iz ETS verzija 4, 5 ili 6.\n\nPodr\u017eane su `.knxproj` datoteke izvo\u017eene iz ETS verzija 4, 5 ili 6.",
+                "file_upload_label": "ETS projektni datoteka",
+                "title": "Uvoz ETS projekta"
+            },
+            "send": {
+                "data": {
+                    "description": "Podaci koji se \u0161alju u telegramu. Format zavisi od izabranog tipa ta\u010dke podataka.",
+                    "label": "Podaci"
+                },
+                "description": "Mo\u017eete koristiti pre\u010dicu na tastaturi s da otvorite ovaj dijalog sa bilo kog mesta u KNX konfiguracionom panelu.",
+                "read_button": "Pro\u010ditaj",
+                "response": {
+                    "description": "Po\u0161alji kao GroupValueResponse telegram.",
+                    "label": "Odgovor"
+                },
+                "title": "Slanje KNX telegrama",
+                "write_button": "Upi\u0161i"
+            },
+            "telegram_info": {
+                "destination": "Odredi\u0161te",
+                "payload": "Payload",
+                "source": "Izvor",
+                "title": "KNX telegram",
+                "type": "Tip",
+                "value": "Vrednost"
+            },
+            "time_server": {
+                "date": {
+                    "label": "Datum"
+                },
+                "datetime": {
+                    "label": "Kombinovani datum i vreme"
+                },
+                "description": "Periodi\u010dno \u0161alje trenutno lokalno vreme i datum na KNX magistralu. Vrednosti se emituju svakog sata na pode\u0161ene grupne adrese.\n\nOstavite polje za adresu prazno da biste onemogu\u0107ili slanje za taj format.",
+                "time": {
+                    "label": "Vreme"
+                },
+                "title": "Server vremena"
+            }
+        },
+        "dpt": {
+            "options": {
+                "1": "Generi\u010dki 1-bitni",
+                "10_001": "Doba dana",
+                "11_001": "Datum",
+                "12": "Generi\u010dki 4-bajtni bezpredzni celobrojni tip",
+                "12_001": "Broja\u010d (0 \u2026 4 294 967 295)",
+                "12_100": "Vremenski period (4 bajta)",
+                "12_101": "Vremenski period (4 bajta)",
+                "12_102": "Vremenski period (4 bajta)",
+                "12_1200": "Zapremina te\u010dnosti",
+                "12_1201": "Zapremina",
+                "13": "Generi\u010dki 4-bajtni bezpredzni celobrojni tip",
+                "13_001": "Broja\u010d (-2 147 483 648 \u2026 2 147 483 647)",
+                "13_002": "Brzina protoka",
+                "13_010": "Aktivna energija",
+                "13_011": "Prividna snaga",
+                "13_012": "Reaktivna energija",
+                "13_013": "Aktivna energija",
+                "13_014": "Prividna snaga",
+                "13_015": "Reaktivna energija",
+                "13_016": "Aktivna energija",
+                "13_100": "Vreme rada",
+                "13_1200": "Promena zapremine te\u010dnosti",
+                "13_1201": "Promena zapremine",
+                "14": "Generi\u010dki 4-bajtni pokretni zarez",
+                "14_000": "Ubrzanje",
+                "14_001": "Ugaono ubrzanje",
+                "14_002": "Energija aktivacije",
+                "14_003": "Radioaktivna aktivnost",
+                "14_004": "Koli\u010dina supstance",
+                "14_005": "Amplituda",
+                "14_006": "Ugao",
+                "14_007": "Ugao",
+                "14_008": "Ugaoni impuls",
+                "14_009": "Ugaona brzina",
+                "14_010": "Povr\u0161ina",
+                "14_011": "Kapacitivnost",
+                "14_012": "Povr\u0161inska gustina naelektrisanja",
+                "14_013": "Zapreminska gustina naelektrisanja",
+                "14_014": "Kompresibilnost",
+                "14_015": "Provodnost",
+                "14_016": "Elektri\u010dna provodljivost",
+                "14_017": "Gustina",
+                "14_018": "Elektri\u010dno naelektrisanje",
+                "14_019": "Elektri\u010dna struja",
+                "14_020": "Gustina elektri\u010dne struje",
+                "14_021": "Elektri\u010dni dipolni moment",
+                "14_022": "Elektri\u010dni pomeraj",
+                "14_023": "Ja\u010dina elektri\u010dnog polja",
+                "14_024": "Elektri\u010dni fluks",
+                "14_025": "Gustina elektri\u010dnog fluksa",
+                "14_026": "Elektri\u010dna polarizacija",
+                "14_027": "Elektri\u010dni potencijal",
+                "14_028": "Razlika potencijala",
+                "14_029": "Elektromagnetni moment",
+                "14_030": "Elektromotorna sila",
+                "14_031": "Energija",
+                "14_032": "Forsiraj",
+                "14_033": "Frekvencija",
+                "14_034": "Ugaona frekvencija",
+                "14_035": "Toplotni kapacitet",
+                "14_036": "Protok toplote",
+                "14_037": "Koli\u010dina toplote",
+                "14_038": "Impedansa",
+                "14_039": "Du\u017eina",
+                "14_040": "Koli\u010dina svetlosti",
+                "14_041": "Osvetljenost",
+                "14_042": "Svetlosni fluks",
+                "14_043": "Svetlosni intenzitet",
+                "14_044": "Ja\u010dina magnetnog polja",
+                "14_045": "Magnetni fluks",
+                "14_046": "Gustina magnetnog fluksa",
+                "14_047": "Magnetni moment",
+                "14_048": "Magnetna polarizacija",
+                "14_049": "Magnetizacija",
+                "14_050": "Magnetopokretna sila",
+                "14_051": "Masa",
+                "14_052": "Protok mase",
+                "14_053": "Impuls",
+                "14_054": "Fazni ugao",
+                "14_055": "Fazni ugao",
+                "14_056": "Snaga (4-bajta)",
+                "14_057": "Faktor snage",
+                "14_058": "Pritisak (4-bajta)",
+                "14_059": "Otpornost",
+                "14_060": "Otpornost",
+                "14_061": "Specifi\u010dna otpornost",
+                "14_062": "Sopstvena induktivnost",
+                "14_063": "Prostorni ugao",
+                "14_064": "Intenzitet zvuka",
+                "14_065": "Brzina",
+                "14_066": "Napon",
+                "14_067": "Povr\u0161inski napon",
+                "14_068": "Uobi\u010dajena temperatura",
+                "14_069": "Apsolutna temperatura",
+                "14_070": "Razlika temperature",
+                "14_071": "Toplotni kapacitet",
+                "14_072": "Toplotna provodljivost",
+                "14_073": "Termoelektri\u010dna snaga",
+                "14_074": "Vreme",
+                "14_075": "Obrtni moment",
+                "14_076": "Zapremina",
+                "14_077": "Zapreminski protok",
+                "14_078": "Te\u017eina",
+                "14_079": "Rad",
+                "14_080": "Prividna snaga",
+                "14_1200": "Protok brojila",
+                "14_1201": "Protok brojila",
+                "16_000": "Tekstualni zapis (ASCII)",
+                "16_001": "Tekstualni zapis (Latin-1)",
+                "17_001": "Broj scene",
+                "18_001": "Kontrola scene",
+                "19_001": "Datum i vreme",
+                "1_001": "Prekida\u010d",
+                "1_002": "Bulova vrednost",
+                "1_003": "Omogu\u0107i",
+                "1_004": "Rampa",
+                "1_005": "Alarm",
+                "1_006": "Binarna vrednost",
+                "1_007": "Korak",
+                "1_008": "Gore / Dole",
+                "1_009": "Otvori / Zatvori",
+                "1_010": "Pokreni",
+                "1_011": "Stanje",
+                "1_012": "Invertuj",
+                "1_013": "Stil slanja prigu\u0161ivanja",
+                "1_014": "Izvor ulaza",
+                "1_015": "Resetuj",
+                "1_016": "Potvrdi",
+                "1_017": "Pokreta\u010d",
+                "1_018": "Prisustvo",
+                "1_019": "Prozor / Vrata",
+                "1_021": "Logi\u010dka funkcija",
+                "1_022": "Scena A/B",
+                "1_023": "Re\u017eim kapaka / roletni",
+                "1_024": "Dan/No\u0107",
+                "1_100": "Grejanje/Hla\u0111enje",
+                "1_1200": "Potro\u0161a\u010d / Proizvo\u0111a\u010d",
+                "1_1201": "Smer energije",
+                "2": "Generi\u010dka 2-bitna Bulova kontrola",
+                "20_102": "HVAC re\u017eim",
+                "20_105": "Re\u017eim HVAC kontrolera",
+                "20_60102": "HVAC status",
+                "232_600": "RGB boja",
+                "235_001": "Aktivna energija tarife",
+                "242_600": "xyY boja",
+                "243_600": "xyY prelaz boje",
+                "249_600": "Prelaz osvetljenosti i temperature boje",
+                "250_600": "Kontrola osvetljenosti i temperature boje",
+                "251_600": "RGBW boja",
+                "252_600": "Relativna RGBW kontrola",
+                "253_600": "Relativna xyY kontrola",
+                "254_600": "Relativna RGB kontrola",
+                "29": "Generi\u010dki 8-bajtni celobrojni tip sa znakom",
+                "29_010": "Aktivna energija (8 bajtova)",
+                "29_011": "Prividna snaga (8-byte)",
+                "29_012": "Reaktivna energija (8-bajtna)",
+                "2_001": "Kontrola prekida\u010da",
+                "2_002": "Bulova kontrola",
+                "2_003": "Kontrola omogu\u0107avanja",
+                "2_004": "Kontrola rampe",
+                "2_005": "Kontrola alarma",
+                "2_006": "Kontrola binarne vrednosti",
+                "2_007": "Korak po korak kontrola",
+                "2_008": "Kontrola smera 1",
+                "2_009": "Kontrola smera 2",
+                "2_010": "Kontrola pokretanja",
+                "2_011": "Kontrola stanja",
+                "2_012": "Kontrola invertovanja",
+                "3_007": "Kontrola prigu\u0161ivanja svetla",
+                "3_008": "Kontrola roletni",
+                "4_001": "Karakter (ASCII)",
+                "4_002": "Karakter (Latin-1)",
+                "5": "Generi\u010dki 1-bajtni bezpredzni ceo broj",
+                "5_001": "Procenat (0 \u2026 100)",
+                "5_003": "Ugao",
+                "5_004": "Procenat (0 \u2026 255)",
+                "5_005": "Decimalni faktor",
+                "5_006": "Tarifa",
+                "5_010": "Broja\u010d (0 \u2026 255)",
+                "6": "Generi\u010dki 1-bajtni celobrojni tip sa znakom",
+                "6_001": "Procenat (-128 \u2026 127)",
+                "6_010": "Broja\u010d (-128 \u2026 127)",
+                "7": "Generi\u010dki 2-bajtni bezpredzni ceo broj",
+                "7_001": "Broja\u010d (0 \u2026 65535)",
+                "7_002": "Vremenski period",
+                "7_003": "Vremenski period (10 ms)",
+                "7_004": "Vremenski period (100 ms)",
+                "7_005": "Vremenski period",
+                "7_006": "Vremenski period",
+                "7_007": "Vremenski period",
+                "7_010": "Svojstvo objekta interfejsa",
+                "7_011": "Du\u017eina",
+                "7_012": "Elektri\u010dna struja",
+                "7_013": "Osvetljenost",
+                "7_600": "Temperatura boje",
+                "8": "Generi\u010dki 2-bajtni bezpredzni celobrojni tip",
+                "8_001": "Broja\u010d (-32 768 \u2026 32 767)",
+                "8_002": "Razlika u vremenu",
+                "8_003": "Vremenska razlika (10 ms)",
+                "8_004": "Vremenska razlika (100 ms)",
+                "8_005": "Razlika u vremenu",
+                "8_006": "Razlika u vremenu",
+                "8_007": "Razlika u vremenu",
+                "8_010": "Procenat (-327,68 \u2026 327,67)",
+                "8_011": "Ugao rotacije",
+                "8_012": "Du\u017eina (nadmorska visina)",
+                "9": "Generi\u010dki 2-bajtni pokretni zarez",
+                "9_001": "Temperatura",
+                "9_002": "Razlika temperature",
+                "9_003": "Promena temperature",
+                "9_004": "Osvetljenost",
+                "9_005": "Brzina vetra",
+                "9_006": "Pritisak (2-bajta)",
+                "9_007": "Vla\u017enost",
+                "9_008": "Kvalitet vazduha",
+                "9_009": "Protok vazduha",
+                "9_010": "Vreme",
+                "9_011": "Vreme",
+                "9_020": "Napon",
+                "9_021": "Struja",
+                "9_022": "Energetska gustina",
+                "9_023": "Osetljivost na temperaturu",
+                "9_024": "Snaga (2-bajta)",
+                "9_025": "Protok zapremine",
+                "9_026": "Koli\u010dina padavina",
+                "9_027": "Temperatura",
+                "9_028": "Brzina vetra",
+                "9_029": "Apsolutna vla\u017enost",
+                "9_030": "Koncentracija",
+                "9_60000": "Toplotni sadr\u017eaj (entalpija)"
+            },
+            "selector": {
+                "label": "Select a datapoint type",
+                "no_selection": "Nije izabran DPT"
+            }
+        },
+        "dpt_reference": {
+            "description": "Pregledajte podr\u017eane tipove KNX ta\u010daka podataka",
+            "search_label": "Pretra\u017ei {count} stavke",
+            "search_label_singular": "Pretra\u017ei {count} stavku",
+            "title": "DPT referenca"
+        },
+        "entities": {
+            "create": {
+                "_": {
+                    "entity": {
+                        "description": "Specifi\u010dna pode\u0161avanja za Home Assistant.",
+                        "device_description": "Ure\u0111aj omogu\u0107ava grupisanje vi\u0161e entiteta. Izaberite ure\u0111aj kojem ovaj entitet pripada ili kreirajte novi.",
+                        "entity_category_description": "Klasifikacija neprimarnog entiteta. Ostavite prazno za standardno pona\u0161anje.",
+                        "entity_category_title": "Kategorija entiteta",
+                        "entity_description": "Opcionalno ako je ure\u0111aj izabran, u suprotnom obavezno. Ako je entitet dodeljen ure\u0111aju, naziv ure\u0111aja se koristi kao prefiks.",
+                        "entity_label": "Naziv entiteta",
+                        "name_description": "Defini\u0161e kako entitet treba da bude imenovan u Home Assistant-u.",
+                        "name_title": "Naziv ure\u0111aja i entiteta",
+                        "title": "Konfiguracija entiteta"
+                    },
+                    "knx": {
+                        "knx_group_address": {
+                            "add_passive_address": "+ Dodajte pasivnu adresu",
+                            "dpt": "Tip podatka",
+                            "dpt_incompatible": "DPT {dpt} nije kompatibilan sa o\u010dekivanim DPT-ovima ovog polja.",
+                            "dpt_no_selection": "Nije izabran DPT",
+                            "dpt_select": "Izaberi DPT",
+                            "group_address_none_for_dpt": "Nema poznatih grupnih adresa za o\u010dekivani DPT",
+                            "group_address_none_for_filter": "Nema poznatih grupnih adresa za trenutni filter",
+                            "group_address_search": "Pretra\u017eite grupnu adresu",
+                            "group_address_unknown": "Nepoznata grupna adresa",
+                            "passive_address": "Pasivna adresa",
+                            "send_address": "Adresa slanja",
+                            "state_address": "Adresa stanja",
+                            "valid_dpts": "Va\u017ee\u0107i DPT-ovi"
+                        },
+                        "respond_to_read": {
+                            "description": "Odgovaraj na GroupValueRead telegrame primljene na pode\u0161enu adresu za slanje.",
+                            "label": "Odgovori na \u010ditanje"
+                        },
+                        "sync_state": {
+                            "description": "Aktivno zahtevaj a\u017euriranja stanja sa KNX magistrale za adrese stanja.",
+                            "options": {
+                                "every": "Zakazano svakih",
+                                "expire": "Istek nakon poslednjeg a\u017euriranja vrednosti",
+                                "false": "Nikad",
+                                "init": "Jednom kada je veza uspostavljena",
+                                "true": "Koristi podrazumevanu integraciju"
+                            },
+                            "strategy": "Strategija",
+                            "title": "A\u017euriranje stanja"
+                        },
+                        "title": "KNX konfiguracija"
+                    }
+                },
+                "binary_sensor": {
+                    "description": "Entitet samo za \u010ditanje za binarne podatke. Stanja prozora ili vrata itd.",
+                    "knx": {
+                        "context_timeout": {
+                            "description": "Vreme u sekundama izme\u0111u vi\u0161e identi\u010dnih telegram payload\u2011ova ra\u010duna se u interni broja\u010d. Ovo se mo\u017ee koristiti za automatizaciju na vi\u0161estruke klikove dugmeta. `0` onemogu\u0107ava ovu funkciju.",
+                            "label": "Istek konteksta"
+                        },
+                        "ga_sensor": {
+                            "description": "Grupna adresa koja predstavlja binarno stanje.",
+                            "label": "Stanje"
+                        },
+                        "ignore_internal_state": {
+                            "description": "Upi\u0161i svako a\u017euriranje u ma\u0161inu stanja, \u010dak i ako su podaci isti.",
+                            "label": "Forsiraj a\u017euriranje"
+                        },
+                        "invert": {
+                            "description": "Pre obrade obrni payload.",
+                            "label": "Invertuj"
+                        },
+                        "reset_after": {
+                            "description": "Resetuj nazad u stanje \u201eisklju\u010deno\u201c nakon odre\u0111enog broja sekundi",
+                            "label": "Reset posle"
+                        },
+                        "section_advanced_options": {
+                            "description": "Osobine binarnog stanja senzora.",
+                            "title": "Osobine stanja"
+                        }
+                    }
+                },
+                "button": {
+                    "description": "Entitet za slanje unapred definisanih vrednosti.",
+                    "knx": {
+                        "data": {
+                            "description": "Vrednost koja se \u0161alje kada se dugme pritisne. Format vrednosti zavisi od DPT-a konfigurisane adrese.",
+                            "label": "Podaci"
+                        },
+                        "ga_send": {
+                            "description": "Grupna adresa na koju se \u0161alje vrednost.",
+                            "label": "Adresa"
+                        }
+                    }
+                },
+                "climate": {
+                    "description": "KNX klimatizaciona platforma se koristi kao interfejs za pokreta\u010de grejanja, mre\u017ene prolaze (gateway) za klimatizaciju itd.",
+                    "knx": {
+                        "default_controller_mode": {
+                            "description": "Re\u017eim klimatizacije koji \u0107e biti postavljen pri inicijalizaciji.",
+                            "label": "Podrazumevani re\u017eim"
+                        },
+                        "fan_max_step": {
+                            "description": "Maksimalan broj koraka brzine ventilatora.",
+                            "label": "Koraci ventilatora"
+                        },
+                        "fan_zero_mode": {
+                            "description": "Postavi re\u017eim koji predstavlja brzinu ventilatora `0`.",
+                            "label": "Re\u017eim zaustavljenog ventilatora",
+                            "options": {
+                                "auto": "Automatski",
+                                "off": "Isklju\u010deno"
+                            }
+                        },
+                        "ga_active": {
+                            "description": "Binarna vrednost koja ukazuje na to da li je ure\u0111aj aktivan ili u stanju mirovanja. Ako je konfigurisano, ovo ima prednost nad polo\u017eajem ventila.",
+                            "label": "Aktivan"
+                        },
+                        "ga_controller_mode": {
+                            "label": "Re\u017eim kontrolera"
+                        },
+                        "ga_controller_status": {
+                            "description": "Re\u017eim kontrolera klimatizacije i status unapred pode\u0161enih vrednosti. Eberle statusni oktet (KNX AN 097/07 rev 3) nestandardizovani DPT.",
+                            "label": "Status kontrolera"
+                        },
+                        "ga_fan_speed": {
+                            "description": "Postavi trenutnu brzinu ventilatora.",
+                            "label": "Brzina ventilatora",
+                            "options": {
+                                "5_001": "Procenat",
+                                "5_010": "Koraci"
+                            }
+                        },
+                        "ga_fan_swing": {
+                            "description": "Promeni (vertikalni) re\u017eim pomeranje ventilatora. Koristite ovo ako je podr\u017ean samo jedan smer.",
+                            "label": "Zakretanje ventilatora"
+                        },
+                        "ga_fan_swing_horizontal": {
+                            "description": "Promeni horizontalno pomeranje ventilatora",
+                            "label": "Horizontalno zakretanje ventilatora"
+                        },
+                        "ga_heat_cool": {
+                            "label": "Hla\u0111enje/Grejanje"
+                        },
+                        "ga_humidity_current": {
+                            "label": "Trenutna vla\u017enost"
+                        },
+                        "ga_on_off": {
+                            "label": "Uklju\u010deno/Isklju\u010deno"
+                        },
+                        "ga_operation_mode": {
+                            "description": "Trenutni re\u017eim rada",
+                            "label": "Re\u017eimi rada"
+                        },
+                        "ga_operation_mode_comfort": {
+                            "label": "Re\u017eim komfora"
+                        },
+                        "ga_operation_mode_economy": {
+                            "label": "Ekonomi\u010dni re\u017eim"
+                        },
+                        "ga_operation_mode_protection": {
+                            "label": "Re\u017eim za\u0161tite zgrade"
+                        },
+                        "ga_operation_mode_standby": {
+                            "label": "Stanje pripravnosti"
+                        },
+                        "ga_temperature_current": {
+                            "label": "Trenutna temperatura"
+                        },
+                        "ga_valve": {
+                            "description": "Trenutna kontrolna vrednost / polo\u017eaj ventila u procentima. 0 postavlja entitet klime u stanje mirovanja.",
+                            "label": "Polo\u017eaj ventila"
+                        },
+                        "ignore_auto_mode": {
+                            "description": "Omogu\u0107ite kada va\u0161 kontroler ne podr\u017eava re\u017eim `auto`. Tada \u0107e biti ignorisano od strane integracije.",
+                            "label": "Zanemari automatski re\u017eim"
+                        },
+                        "on_off_invert": {
+                            "description": "Pre obrade obrni payload.",
+                            "label": "Invertuj"
+                        },
+                        "section_activity": {
+                            "description": "Odredite da li je ure\u0111aj aktivan ili u stanju mirovanja.",
+                            "title": "Aktivnost"
+                        },
+                        "section_controller_mode": {
+                            "description": "Podesite re\u017eim klimatskog ure\u0111aja.",
+                            "title": "Re\u017eim kontrolera"
+                        },
+                        "section_fan": {
+                            "description": "Konfiguracija za upravljanje ventilatorima (klima ure\u0111aji).",
+                            "title": "Ventilator"
+                        },
+                        "section_heat_cool": {
+                            "description": "Podesite da li je ure\u0111aj u re\u017eimu grejanja ili hla\u0111enja.",
+                            "title": "Grejanje/Hla\u0111enje"
+                        },
+                        "section_on_off": {
+                            "description": "Uklju\u010di/isklju\u010di ure\u0111aj.",
+                            "title": "Uklju\u010deno/Isklju\u010deno"
+                        },
+                        "section_operation_mode": {
+                            "description": "Podesite unapred definisani re\u017eim ure\u0111aja.",
+                            "title": "Re\u017eim rada"
+                        },
+                        "section_operation_mode_individual": {
+                            "description": "Postavi unapred definisani re\u017eim rada ure\u0111aja koriste\u0107i pojedina\u010dne grupne adrese.",
+                            "title": "Pojedina\u010dni re\u017eimi rada"
+                        },
+                        "target_temperature": {
+                            "description": "Podesite ciljnu temperaturu.",
+                            "ga_setpoint_shift": {
+                                "description": "Odstupanje ciljne temperature od osnovne zadate vrednosti.",
+                                "label": "Pomeraj zadate vrednosti"
+                            },
+                            "ga_temperature_target": {
+                                "description": "Trenutna apsolutna ciljana temperatura.",
+                                "label": "Ciljna temperatura"
+                            },
+                            "max_temp": {
+                                "description": "Maksimalna temperatura koja se mo\u017ee podesiti.",
+                                "label": "Maksimalna temperatura"
+                            },
+                            "min_temp": {
+                                "description": "Minimalna temperatura koja se mo\u017ee postaviti.",
+                                "label": "Minimalna temperatura"
+                            },
+                            "options": {
+                                "group_direct_temp": {
+                                    "description": "Postavi ciljnu temperaturu kao apsolutnu vrednost.",
+                                    "label": "Apsolutna zadata vrednost"
+                                },
+                                "group_setpoint_shift": {
+                                    "description": "Pomeraj ciljne temperature u odnosu na osnovnu zadatu vrednost.",
+                                    "label": "Promena zadate vrednosti"
+                                }
+                            },
+                            "setpoint_shift_max": {
+                                "description": "Najve\u0107e dozvoljeno odstupanje od osnovne zadate vrednosti.",
+                                "label": "Maksimalna promena zadate vrednosti"
+                            },
+                            "setpoint_shift_min": {
+                                "description": "Najmanje dozvoljeno odstupanje od osnovne zadate vrednosti.",
+                                "label": "Minimalna promena zadate vrednosti"
+                            },
+                            "temperature_step": {
+                                "description": "Najmanja veli\u010dina koraka za promenu temperature. Za konfiguracije pomeranja zadate vrednosti ovo postavlja faktor skaliranja vrednosti pomeranja.",
+                                "label": "Korak temperature"
+                            },
+                            "title": "Ciljna temperatura"
+                        }
+                    }
+                },
+                "cover": {
+                    "description": "KNX platforma za pokriva\u010de koristi se kao interfejs za aktuatora roletni.",
+                    "knx": {
+                        "ga_angle": {
+                            "label": "Ugao nagiba"
+                        },
+                        "ga_position_set": {
+                            "description": "Grupne adrese za postavljanje nove apsolutne pozicije.",
+                            "label": "Postavi poziciju"
+                        },
+                        "ga_position_state": {
+                            "description": "Grupne adrese koje prijavljuju trenutnu poziciju.",
+                            "label": "Trenutna pozicija"
+                        },
+                        "ga_step": {
+                            "description": "Grupne adrese za postupno pomeranje. Koristi se za zaustavljanje pokriva\u010da kada nije dostupna posebna adresa za stop.",
+                            "label": "Pomeranje u koracima"
+                        },
+                        "ga_stop": {
+                            "description": "Grupne adrese za zaustavljanje pokreta.",
+                            "label": "Zaustavi"
+                        },
+                        "ga_up_down": {
+                            "description": "Grupne adrese koje pokre\u0107u potpuno pomeranje.",
+                            "label": "Kontrola otvaranja/zatvaranja"
+                        },
+                        "invert_angle": {
+                            "description": "Invertujte sadr\u017eaj telegrama pre obrade. Omogu\u0107ite ako KNX prijavljuje 0% kao potpuno zatvoreno.",
+                            "label": "Obrni ugao"
+                        },
+                        "invert_position": {
+                            "description": "Invertujte sadr\u017eaj telegrama pre obrade. Omogu\u0107ite ako KNX prijavljuje 0% kao potpuno zatvoreno.",
+                            "label": "Invertuj polo\u017eaj"
+                        },
+                        "invert_updown": {
+                            "description": "Podrazumevano je GORE (0) za otvaranje pokriva\u010da i DOLE (1) za zatvaranje pokriva\u010da. Omogu\u0107ite ovu opciju da biste invertovali komande otvaranja/zatvaranja ka/od va\u0161eg KNX aktuatora.",
+                            "label": "Invertuj otvaranje/zatvaranje"
+                        },
+                        "section_position_control": {
+                            "description": "Kontrola polo\u017eaja pokriva\u010da.",
+                            "title": "Polo\u017eaj"
+                        },
+                        "section_tilt_control": {
+                            "description": "Kontrola ugla nagiba lamela",
+                            "title": "Nagib"
+                        },
+                        "section_travel_time": {
+                            "description": "Koristi se za izra\u010dunavanje me\u0111upolo\u017eaja poklopca tokom kretanja.",
+                            "title": "Vreme putovanja"
+                        },
+                        "travelling_time_down": {
+                            "description": "Vreme u sekundama potrebno da se pokriva\u010d potpuno zatvori.",
+                            "label": "Vreme zatvaranja"
+                        },
+                        "travelling_time_up": {
+                            "description": "Vreme u sekundama potrebno da se pokriva\u010d potpuno otvori.",
+                            "label": "Vreme otvaranja"
+                        }
+                    }
+                },
+                "date": {
+                    "description": "KNX date platforma se koristi kao interfejs za objekte datuma.",
+                    "knx": {
+                        "ga_date": {
+                            "description": "Grupna adresa objekta datuma.",
+                            "label": "Datum"
+                        }
+                    }
+                },
+                "datetime": {
+                    "description": "KNX datetime platforma se koristi kao interfejs za objekte datuma i vremena.",
+                    "knx": {
+                        "ga_datetime": {
+                            "description": "Grupna adresa objekta datuma i vremena.",
+                            "label": "Datum i vreme"
+                        }
+                    }
+                },
+                "fan": {
+                    "description": "KNX platforma za ventilatore koristi se kao interfejs ka aktuatorima ventilatora.",
+                    "knx": {
+                        "ga_oscillation": {
+                            "description": "Uklju\u010di/isklju\u010di okretanje ventilatora.",
+                            "label": "Oscilacija"
+                        },
+                        "ga_switch": {
+                            "description": "Grupna adresa za uklju\u010divanje/isklju\u010divanje ventilatora",
+                            "label": "Prekida\u010d"
+                        },
+                        "speed": {
+                            "description": "Upravljaj brzinom ventilatora.",
+                            "ga_speed": {
+                                "description": "Grupna adresa za upravljanje trenutnom brzinom ventilatora kao procentualnom vredno\u0161\u0107u.",
+                                "label": "Brzina"
+                            },
+                            "ga_step": {
+                                "description": "Grupna adresa za kontrolu trenutnog koraka brzine.",
+                                "label": "Korak"
+                            },
+                            "max_step": {
+                                "description": "Broj diskretnih koraka brzine ventilatora (bez isklju\u010denog stanja).",
+                                "label": "Koraci ventilatora"
+                            },
+                            "options": {
+                                "percentage_mode": {
+                                    "description": "Podesite brzinu ventilatora kao procentualnu vrednost (0\u2013100%).",
+                                    "label": "Procenat"
+                                },
+                                "step_mode": {
+                                    "description": "Podesi brzinu ventilatora u diskretnim koracima.",
+                                    "label": "Koraci"
+                                }
+                            },
+                            "title": "Brzina ventilatora"
+                        }
+                    }
+                },
+                "light": {
+                    "description": "KNX light platforma se koristi kao interfejs za aktuatora za zatamnjivanje, LED kontrolere, DALI gateway\u2011e i sli\u010dne ure\u0111aje.",
+                    "knx": {
+                        "color": {
+                            "description": "Kontroli\u0161e boju svetla.",
+                            "ga_blue_brightness": {
+                                "description": "Grupna adresa za kontrolu osvetljenosti kolor kanala. Obavezno.",
+                                "label": "Plava osvetljenost"
+                            },
+                            "ga_blue_switch": {
+                                "description": "Grupna adresa za uklju\u010divanje/isklju\u010divanje kolor kanala.",
+                                "label": "Plavi prekida\u010d"
+                            },
+                            "ga_color": {
+                                "label": "Adrese boja",
+                                "options": {
+                                    "232_600": "RGB",
+                                    "242_600": "XYY",
+                                    "251_600": "RGBW"
+                                }
+                            },
+                            "ga_green_brightness": {
+                                "description": "Grupna adresa za kontrolu osvetljenosti kolor kanala. Obavezno.",
+                                "label": "Zelena osvetljenost"
+                            },
+                            "ga_green_switch": {
+                                "description": "Grupna adresa za uklju\u010divanje/isklju\u010divanje kolor kanala.",
+                                "label": "Zeleni prekida\u010d"
+                            },
+                            "ga_hue": {
+                                "description": "Kontroli\u0161e nijansu svetla.",
+                                "label": "Nijansa"
+                            },
+                            "ga_red_brightness": {
+                                "description": "Grupna adresa za kontrolu osvetljenosti kolor kanala. Obavezno.",
+                                "label": "Crvena osvetljenost"
+                            },
+                            "ga_red_switch": {
+                                "description": "Grupna adresa za uklju\u010divanje/isklju\u010divanje kolor kanala.",
+                                "label": "Crveni prekida\u010d"
+                            },
+                            "ga_saturation": {
+                                "description": "Kontroli\u0161e zasi\u0107enost svetla.",
+                                "label": "Zasi\u0107enost"
+                            },
+                            "ga_white_brightness": {
+                                "description": "Grupna adresa za kontrolu osvetljenosti kolor kanala.",
+                                "label": "Osvetljenost bele boje"
+                            },
+                            "ga_white_switch": {
+                                "description": "Grupna adresa za uklju\u010divanje/isklju\u010divanje kolor kanala.",
+                                "label": "Beli prekida\u010d"
+                            },
+                            "options": {
+                                "hsv_addresses": {
+                                    "description": "Nijansa, zasi\u0107enost i osvetljenost se kontroli\u0161u pomo\u0107u pojedina\u010dnih grupnih adresa.",
+                                    "label": "HSV"
+                                },
+                                "individual_addresses": {
+                                    "description": "RGB(W) koji koristi pojedina\u010dne grupne adrese za stanje svakog kanala boje i osvetljenost.",
+                                    "label": "Pojedina\u010dne adrese"
+                                },
+                                "single_address": {
+                                    "description": "GB, RGBW ili XYY boja kontrolisana preko jedne grupne adrese.",
+                                    "label": "Jedna adresa"
+                                }
+                            },
+                            "title": "Boja"
+                        },
+                        "color_temp_max": {
+                            "label": "Najhladnija mogu\u0107a boja svetla"
+                        },
+                        "color_temp_min": {
+                            "label": "Najtoplija mogu\u0107a boja svetla"
+                        },
+                        "ga_brightness": {
+                            "description": "Kontroli\u0161ite apsolutnu osvetljenost svetla.",
+                            "label": "Osvetljenost"
+                        },
+                        "ga_color_temp": {
+                            "label": "Adrese temperature boje",
+                            "options": {
+                                "5_001": "Procenat",
+                                "7_600": "Kelvin",
+                                "9": "2-bajtni broj sa pokretnim zarezom"
+                            }
+                        },
+                        "ga_switch": {
+                            "description": "Uklju\u010di/Isklju\u010di svetlo.",
+                            "label": "Prekida\u010d"
+                        },
+                        "section_color_temp": {
+                            "description": "Upravljaj temperaturom boje svetla.",
+                            "title": "Temperatura boje"
+                        }
+                    }
+                },
+                "notify": {
+                    "description": "KNX notify platforma vam omogu\u0107ava slanje tekstualnih poruka na KNX magistralu.",
+                    "knx": {
+                        "ga_send": {
+                            "description": "Grupna adresa na koju se \u0161alju poruke.",
+                            "label": "Adresa"
+                        }
+                    }
+                },
+                "number": {
+                    "description": "Entitet za numeri\u010dke podatke. Temperatura, procenat itd.",
+                    "knx": {
+                        "device_class": {
+                            "description": "Premo\u0161\u0107avanje podrazumevane klase ure\u0111aja za DPT.",
+                            "label": "Klasa ure\u0111aja"
+                        },
+                        "ga_sensor": {
+                            "description": "Grupna adresa koja predstavlja vrednost.",
+                            "label": "Vrednost"
+                        },
+                        "max": {
+                            "description": "Prevazi\u0111i maksimalnu vrednost DPT-a koju je dozvoljeno postaviti.",
+                            "label": "Maksimalna vrednost"
+                        },
+                        "min": {
+                            "description": "Prevazi\u0111i minimalnu vrednost DPT-a koju je dozvoljeno postaviti.",
+                            "label": "Minimalna vrednost"
+                        },
+                        "mode": {
+                            "description": "Izaberi kako \u0107e entitet biti prikazan u Home Assistant\u2011u.",
+                            "label": "Re\u017eim",
+                            "options": {
+                                "auto": "Automatski",
+                                "box": "Polje za unos",
+                                "slider": "Kliza\u010d"
+                            }
+                        },
+                        "section_advanced_options": {
+                            "description": "Zaobi\u0111i podrazumevane atribute entiteta zasnovane na DPT-u.",
+                            "title": "Premo\u0161\u0107avanja"
+                        },
+                        "step": {
+                            "description": "Zaobi\u0111i najmanji korak DPT-a za promenu vrednosti.",
+                            "label": "Veli\u010dina koraka"
+                        },
+                        "unit_of_measurement": {
+                            "description": "Premo\u0161\u0107avanje podrazumevane merne jedinice za DPT.",
+                            "label": "Jedinica mere"
+                        }
+                    }
+                },
+                "scene": {
+                    "description": "KNX entitet mo\u017ee aktivirati KNX scenu i a\u017eurira se kada se primi broj scene.",
+                    "knx": {
+                        "ga_scene": {
+                            "description": "Grupna adresa za aktiviranje scene.",
+                            "label": "Scena"
+                        },
+                        "scene_number": {
+                            "description": "Broj scene sa kojom je ovaj entitet povezan.",
+                            "label": "Broj scene"
+                        }
+                    }
+                },
+                "select": {
+                    "description": "KNX selekt platforma omogu\u0107ava prikazivanje liste imenovanih opcija i mapiranje svake opcije na vrednost koja se \u0161alje na KNX sabirnicu i \u010dita sa nje.",
+                    "knx": {
+                        "options_source": {
+                            "custom_options": {
+                                "description": "Defini\u0161ite opcije za izbor i vrednost koju svaka od njih \u0161alje.",
+                                "label": "Opcije"
+                            },
+                            "description": "Izaberite na\u010din na koji se defini\u0161u opcije za izbor.",
+                            "ga_custom": {
+                                "description": "Grupna adresa na koju se \u0161alje i sa koje se \u010dita izabrana vrednost.",
+                                "label": "Grupna adresa"
+                            },
+                            "ga_enum": {
+                                "description": "Grupna adresa na koju se \u0161alje i sa koje se \u010dita izabrana vrednost.",
+                                "label": "Grupna adresa"
+                            },
+                            "options": {
+                                "custom": {
+                                    "description": "Ru\u010dno defini\u0161ite opcije i vrednost koju svaka od njih \u0161alje.",
+                                    "label": "Prilago\u0111ene opcije"
+                                },
+                                "from_dpt": {
+                                    "description": "Opcije se izvode iz vrednosti tipa ta\u010dke podataka nabrajanja.",
+                                    "label": "Opcije iz tipa ta\u010dke podataka"
+                                }
+                            },
+                            "title": "Opcije"
+                        }
+                    }
+                },
+                "sensor": {
+                    "description": "Entitet samo za \u010ditanje za numeri\u010dke ili tekstualne podatke. Temperatura, procenat itd.",
+                    "knx": {
+                        "always_callback": {
+                            "description": "Upi\u0161ite svako a\u017euriranje u ma\u0161inu stanja, \u010dak i ako su podaci isti.",
+                            "label": "Forsiraj a\u017euriranje"
+                        },
+                        "device_class": {
+                            "description": "Premo\u0161\u0107avanje podrazumevane klase ure\u0111aja za DPT.",
+                            "label": "Klasa ure\u0111aja"
+                        },
+                        "ga_sensor": {
+                            "description": "Grupna adresa koja predstavlja stanje.",
+                            "label": "Stanje"
+                        },
+                        "section_advanced_options": {
+                            "description": "Premostite (poni\u0161tite) podrazumevane atribute senzora zasnovane na DPT-u.",
+                            "title": "Premo\u0161\u0107avanja"
+                        },
+                        "state_class": {
+                            "description": "Premo\u0161\u0107avanje podrazumevane klase stanja za DPT.",
+                            "label": "Klasa stanja"
+                        },
+                        "unit_of_measurement": {
+                            "description": "Premo\u0161\u0107avanje podrazumevane merne jedinice za DPT.",
+                            "label": "Jedinica mere"
+                        }
+                    }
+                },
+                "switch": {
+                    "description": "KNX prekida\u010dka platforma se koristi kao interfejs za prekida\u010dke aktuatore.",
+                    "knx": {
+                        "ga_switch": {
+                            "description": "Grupna adresa za uklju\u010divanje/isklju\u010divanje ure\u0111aja.",
+                            "label": "Prekida\u010d"
+                        },
+                        "invert": {
+                            "description": "Obrni sadr\u017eaje pre obrade ili slanja.",
+                            "label": "Invertuj"
+                        }
+                    }
+                },
+                "text": {
+                    "description": "KNX tekstualna platforma se koristi kao interfejs za tekstualne objekte.",
+                    "knx": {
+                        "ga_text": {
+                            "description": "Grupna adresa tekstualnog objekta.",
+                            "label": "Tekst"
+                        },
+                        "mode": {
+                            "description": "Izaberi kako \u0107e entitet biti prikazan u Home Assistant\u2011u.",
+                            "label": "Re\u017eim",
+                            "options": {
+                                "password": "Lozinka",
+                                "text": "Tekst"
+                            }
+                        }
+                    }
+                },
+                "time": {
+                    "description": "KNX vremenska platforma koristi se kao interfejs ka vremenskim objektima.",
+                    "knx": {
+                        "ga_time": {
+                            "description": "Grupna adresa vremenskog objekta.",
+                            "label": "Vreme"
+                        }
+                    }
+                },
+                "title": "Kreiranje KNX entiteta",
+                "type_selection": {
+                    "header": "Kreirajte KNX entitet"
+                },
+                "weather": {
+                    "description": "KNX weather platforma se koristi kao interfejs za KNX vremenske stanice.",
+                    "knx": {
+                        "ga_air_pressure": {
+                            "description": "Grupna adresa za o\u010ditavanje trenutnog vazdu\u0161nog pritiska.",
+                            "label": "Pritisak vazduha"
+                        },
+                        "ga_brightness_east": {
+                            "description": "Grupna adresa za o\u010ditavanje trenutne osvetljenosti na istoku.",
+                            "label": "Osvetljenost (istok)"
+                        },
+                        "ga_brightness_north": {
+                            "description": "Grupna adresa za o\u010ditavanje trenutne osvetljenosti na severu.",
+                            "label": "Osvetljenost (sever)"
+                        },
+                        "ga_brightness_south": {
+                            "description": "Grupna adresa za o\u010ditavanje trenutne osvetljenosti na jugu.",
+                            "label": "Osvetljenost (jug)"
+                        },
+                        "ga_brightness_west": {
+                            "description": "Grupna adresa za o\u010ditavanje trenutne osvetljenosti na zapadu.",
+                            "label": "Osvetljenost (zapad)"
+                        },
+                        "ga_day_night": {
+                            "description": "Grupna adresa za o\u010ditavanje da li je dan ili no\u0107.",
+                            "label": "Dan/No\u0107"
+                        },
+                        "ga_frost_alarm": {
+                            "description": "Grupna adresa za o\u010ditavanje da li je aktivan alarm za mraz.",
+                            "label": "Alarm za mraz"
+                        },
+                        "ga_humidity": {
+                            "description": "Grupna adresa za o\u010ditavanje trenutne vla\u017enosti vazduha.",
+                            "label": "Vla\u017enost vazduha"
+                        },
+                        "ga_rain_alarm": {
+                            "description": "Grupna adresa za o\u010ditavanje da li je aktivan alarm za ki\u0161u.",
+                            "label": "Alarm za ki\u0161u"
+                        },
+                        "ga_temperature": {
+                            "description": "Grupna adresa za o\u010ditavanje trenutne spoljne temperature.",
+                            "label": "Temperatura"
+                        },
+                        "ga_wind_alarm": {
+                            "description": "Grupna adresa za o\u010ditavanje da li je aktivan alarm za vetar.",
+                            "label": "Alarm za vetar"
+                        },
+                        "ga_wind_bearing": {
+                            "description": "Grupna adresa za o\u010ditavanje trenutnog smera vetra.",
+                            "label": "Pravac vetra"
+                        },
+                        "ga_wind_speed": {
+                            "description": "Grupna adresa za o\u010ditavanje trenutne brzine vetra.",
+                            "label": "Brzina vetra"
+                        },
+                        "invert_day_night": {
+                            "description": "Podrazumevano se \u201e0\u201c tuma\u010di kao dan, a \u201e1\u201c kao no\u0107 (DPT 1.024). Omogu\u0107ite da biste ovo invertovali.",
+                            "label": "Invertuj dan/no\u0107"
+                        },
+                        "section_alarms": {
+                            "description": "Binarna stanja koja se koriste za odre\u0111ivanje vremenskih uslova.",
+                            "title": "Alarmi"
+                        },
+                        "section_brightness": {
+                            "description": "O\u010ditavanja osvetljenosti koja se koriste za odre\u0111ivanje vremenskih uslova.",
+                            "title": "Osvetljenost"
+                        },
+                        "section_day_night": {
+                            "description": "Stanje dana i no\u0107i koje se koristi za odre\u0111ivanje vremenskih uslova.",
+                            "title": "Dan/No\u0107"
+                        }
+                    }
+                },
+                "yaml": {
+                    "mode_hint": "Ovo je interni prikaz konfiguracije entiteta i mo\u017ee se promeniti u budu\u0107im verzijama Home Assistant-a. YAML re\u017eim je namenjen za otklanjanje gre\u0161aka, kao i za deljenje ili kopiranje konfiguracija \u2014 preporu\u010duje se vizuelni ure\u0111iva\u010d za svakodnevnu upotrebu.",
+                    "yaml_error": "Postoje gre\u0161ke u YAML-u i on ne mo\u017ee biti ra\u0161\u010dlanjen. Prelazak na vizuelni ure\u0111iva\u010d mo\u017ee dovesti do gubitka nesme\u0161tenih izmena."
+                }
+            },
+            "description": "Dodajte i upravljaj KNX entitetima",
+            "edit": {
+                "title": "Uredi entitet"
+            },
+            "title": "Entiteti"
+        },
+        "expose": {
+            "create": {
+                "add_expose": "Dodaj eksportovanje",
+                "attribute": {
+                    "description": "\u0160alje promene specifi\u010dnog atributa entiteta umesto njegovog stanja. Opciono. Ako atribut nije pode\u0161en, \u0161alje se stanje entiteta."
+                },
+                "cooldown": {
+                    "description": "Minimalno vreme izme\u0111u uzastopnih slanja. Ovo se mo\u017ee koristiti za spre\u010davanje prevelikog saobra\u0107aja na KNX magistrali kada se vrednosti menjaju veoma \u010desto. Samo najnovija vrednost tokom perioda mirovanja bi\u0107e poslata.",
+                    "label": "Period hla\u0111enja"
+                },
+                "copy_info": "Kopiranje opcija za {entity_name} ({entity_id}).",
+                "default": {
+                    "description": "Vrednost koja se \u0161alje ako je stanje entiteta nedostupno ili nepoznato, ili ako atribut nije pode\u0161en. Ako se podrazumevana vrednost izostavi, u ovim slu\u010dajevima se ni\u0161ta ne \u0161alje, ali poslednja poznata vrednost ostaje dostupna za upite za \u010ditanje.",
+                    "label": "Podrazumevana vrednost"
+                },
+                "entity": {
+                    "description": "Home Assistant entitet \u010dije se promene stanja \u0161alju na KNX magistralu.",
+                    "label": "Entitet"
+                },
+                "ga": {
+                    "label": "Grupna adresa"
+                },
+                "load_error": "Gre\u0161ka pri u\u010ditavanju konfiguracije deljenja.",
+                "loading": "U\u010ditavanje konfiguracije deljenja...",
+                "notes": {
+                    "label": "Bele\u0161ke",
+                    "placeholder": "Ovde dodajte va\u0161e bele\u0161ke..."
+                },
+                "periodic_send": {
+                    "description": "Vremenski interval za automatsko ponovno slanje trenutne vrednosti na KNX magistralu, \u010dak i ako se ona nije promenila.",
+                    "label": "Interval periodi\u010dnog slanja"
+                },
+                "respond_to_read": {
+                    "description": "Odgovaraj na GroupValueRead telegrame primljene na pode\u0161enu adresu za slanje.",
+                    "label": "Odgovori na \u010ditanje"
+                },
+                "section_advanced_options": {
+                    "title": "Napredne opcije"
+                },
+                "send_on_init": {
+                    "description": "Po\u0161alji vrednost na KNX sabirnicu kada se ekspozicija pokrene. Kada je onemogu\u0107eno, promena stanja \u0107e pokrenuti prvi telegram.",
+                    "label": "Po\u0161alji pri pokretanju"
+                },
+                "show_raw_values": "Prika\u017ei sirove vrednosti",
+                "title": "Dodavanje slanja podataka",
+                "validation_error": "Gre\u0161ka pri validaciji",
+                "value_template": {
+                    "description": "Opciono transformi\u0161ite stanje entiteta ili vrednost atributa pre slanja na KNX pomo\u0107u \u0161ablona. \u0160ablon prima stanje entiteta ili vrednost atributa kao promenljivu value.",
+                    "label": "\u0160ablon vrednosti"
+                },
+                "yaml": {
+                    "mode_hint": "Ovo je interni prikaz konfiguracije deljenja i mo\u017ee se promeniti u budu\u0107im verzijama Home Assistant-a. YAML re\u017eim je namenjen za otklanjanje gre\u0161aka, kao i za deljenje ili kopiranje konfiguracija \u2014 preporu\u010duje se vizuelni ure\u0111iva\u010d za svakodnevnu upotrebu.",
+                    "yaml_error": "Postoje gre\u0161ke u YAML-u i on ne mo\u017ee biti ra\u0161\u010dlanjen. Prelazak na vizuelni ure\u0111iva\u010d mo\u017ee dovesti do gubitka nesme\u0161tenih izmena."
+                }
+            },
+            "description": "Slanje stanja entiteta Home Assistant-a na KNX magistralu.",
+            "title": "Slanje na magistralu"
+        },
+        "group_monitor": {
+            "clear_cache": "Obri\u0161i ke\u0161 memoriju",
+            "columns": {
+                "destination": "Odredi\u0161te",
+                "destination_name": "Naziv odredi\u0161ta",
+                "direction": "Smer",
+                "payload": "Payload",
+                "source": "Izvor",
+                "source_name": "Naziv izvora",
+                "time": "Vreme",
+                "time_delta": "Vreme \u0394",
+                "type": "Tip",
+                "value": "Vrednost"
+            },
+            "connection_error": {
+                "retry": "Poku\u0161aj ponovo",
+                "title": "Gre\u0161ka u povezivanju"
+            },
+            "description": "Nadgledaj KNX grupnu komunikaciju",
+            "direction": {
+                "options": {
+                    "incoming": "Dolazni",
+                    "outgoing": "Odlazni"
+                }
+            },
+            "filters": {
+                "destination": {
+                    "sort": {
+                        "options": {
+                            "address": "Odredi\u0161na adresa",
+                            "name": "Naziv odredi\u0161ta"
+                        }
+                    }
+                },
+                "source": {
+                    "sort": {
+                        "options": {
+                            "address": "Izvori\u0161na adresa",
+                            "name": "Naziv izvora"
+                        }
+                    }
+                }
+            },
+            "pause": "Pauziraj",
+            "paused": {
+                "description": "Novi telegrami se ne\u0107e prikazivati sve dok ponovo ne pokrenete pra\u0107enje.",
+                "title": "Pra\u0107enje je pauzirano"
+            },
+            "project_not_loaded": {
+                "description": "Nazivi ure\u0111aja i vrednosti telegrama mogu se prikazati tek nakon \u0161to se u\u010dita ETS projekat.",
+                "title": "ETS projekat nije u\u010ditan"
+            },
+            "reload": "Sinhronizuj",
+            "resume": "Nastavi",
+            "search_label": "Pretra\u017ei {count} telegrame",
+            "search_label_singular": "Pretra\u017ei {count} telegram",
+            "time_delta": {
+                "after": {
+                    "label": "- Posle (ms)"
+                },
+                "before": {
+                    "label": "- Pre (ms)"
+                },
+                "description": "Tako\u0111e prikazuje sve telegrame unutar definisanog vremenskog perioda pre/posle filtriranog telegrama \u2013 bez obzira na primenjene filtere. (0 = isklju\u010deno)",
+                "disabled": "Podesite filter za kori\u0161\u0107enje vremenskog opsega konteksta.",
+                "summary": "Unutar -{before} ms / +{after} ms",
+                "title": "Kontekstualni vremenski period"
+            },
+            "time_range": {
+                "description": "Izbor opsega mo\u017ee u\u010ditati dodatne podatke iz snima\u010da.",
+                "now": "trenutno",
+                "options": {
+                    "30_minutes": "Poslednjih 30 minuta",
+                    "5_minutes": "Poslednjih 5 minuta",
+                    "6_hours": "Poslednjih 6 sati"
+                },
+                "partial": "Opseg je veliki; samo deo je mogao biti u\u010ditan.",
+                "retention_clamped": "Prilago\u0111eno najstarijim dostupnim podacima.",
+                "select": "Izaberite vremenski opseg",
+                "title": "Vremenski opseg"
+            },
+            "title": "Grupni monitor",
+            "waiting_message": "\u010cekanje na telegrame"
+        },
+        "info": {
+            "connected_to_bus": {
+                "label": "Povezano na sabirnicu"
+            },
+            "description": "Informacije o verziji, upravljanje KNX projektom",
+            "individual_address": {
+                "label": "Individualna adresa"
+            },
+            "issue_tracker": {
+                "description": "Ako \u017eelite da prijavite gre\u0161ku ili predlo\u017eite novu funkciju, otvorite problem u na\u0161em GitHub repozitorijumu"
+            },
+            "my_knx": {
+                "description": "Ako \u017eelite da saznate vi\u0161e o KNX sistemu ili ETS-u, posetite"
+            },
+            "project_data": {
+                "delete": "Obri\u0161i podatke projekta",
+                "last_modified": {
+                    "label": "Izmenjeno"
+                },
+                "name": {
+                    "label": "Naziv projekta"
+                },
+                "title": "Podaci ETS projekta",
+                "tool_version": {
+                    "label": "Verzija alata"
+                },
+                "xknxproject_version": {
+                    "label": "Verzija XKNXProject-a"
+                }
+            },
+            "project_file": {
+                "description": "Iz va\u0161e datoteke projekta izdvajamo detalje kao \u0161to su nazivi, grupne adrese, ure\u0111aji, grupni objekti, topologija i struktura objekta. Home Assistant iz bezbednosnih razloga ne \u010duva samu datoteku ETS projekta, niti njenu opcionu lozinku.",
+                "title": "ETS projektni datoteka"
+            },
+            "telegram_storage": {
+                "backend": {
+                    "options": {
+                        "memory": "Memorija",
+                        "postgres": "PostgreSQL",
+                        "sqlite": "SQLite"
+                    }
+                },
+                "label": "Skladi\u0161te telegrama",
+                "limit": {
+                    "label": "Ograni\u010denje"
+                },
+                "retention": {
+                    "day": "1 dan",
+                    "days": "{retention} dana",
+                    "label": "Zadr\u017eavanje"
+                }
+            },
+            "title": "Informacija"
+        },
+        "project": {
+            "description": "Pregledajte uvezeni projekat",
+            "devices": {
+                "channels": "Kanali",
+                "group_objects": "Grupni objekti",
+                "lines": "Linije",
+                "locations": "Lokacije",
+                "not_found": "Nisu prona\u0111eni ure\u0111aji u podacima projekta.",
+                "title": "Ure\u0111aji"
+            },
+            "group_addresses": {
+                "add_switch": "Dodaj prekida\u010d",
+                "columns": {
+                    "address": "Adresa",
+                    "description": "Opis",
+                    "dpt": "DPT",
+                    "last_value": "Poslednja vrednost",
+                    "updated": "A\u017eurirano"
+                },
+                "title": "Grupna adresa",
+                "view_telegrams": "Prika\u017ei telegrame"
+            },
+            "title": "Projekat",
+            "upload_description": "Da biste koristili pregleda\u010d projekta, prvo otpremite KNX projekat!",
+            "version": {
+                "description": "Verzija XKNXProject kori\u0161\u0107ena za ra\u0161\u010dlanjivanje ETS projekta bila je:",
+                "minimum_required": "potrebna je minimalna verzija",
+                "reimport": "Molimo vas da ponovo po\u0161aljete datoteku ETS projekta."
+            }
+        },
+        "selectors": {
+            "knx-payload-selector": {
+                "dpt_missing": "Nije izabran DPT \u2013 tipizirani re\u017eim nije dostupan",
+                "mode": {
+                    "label": "Format podataka",
+                    "raw": "Izvorni podaci",
+                    "typed": "Tipizirana vrednost"
+                },
+                "raw_length": "Du\u017eina podataka",
+                "raw_length_description": "Du\u017eina izvornih podataka u bajtovima. Za DPT 1, 2 i 3 koristite \u201e0\u201c.",
+                "raw_payload": "Izvorni podaci"
+            },
+            "knx-select-options-selector": {
+                "add_option": "Dodaj opciju",
+                "option": "Naziv opcije"
+            }
+        }
+    },
+    "device_automation": {
+        "extra_fields": {
+            "destination": "Grupne adrese",
+            "group_value_read": "\u010citanje vrednosti grupe",
+            "group_value_response": "Odgovor vrednosti grupe",
+            "group_value_write": "Upis vrednosti u grupu",
+            "incoming": "Dolazni",
+            "outgoing": "Odlazni"
+        },
+        "extra_fields_descriptions": {
+            "destination": "Pokreta\u010d \u0107e pratiti telegrame poslato ili primljene na ovim grupnim adresama. Ako nijedna adresa nije izabrana, pokreta\u010d \u0107e se aktivirati za svaku grupnu adresu.",
+            "group_value_read": "Slu\u0161a GroupValueRead telegrame. Oni zahtevaju trenutnu vrednost grupne adrese.",
+            "group_value_response": "Slu\u0161a GroupValueResponse telegrame. Oni odgovaraju na GroupValueRead zahtev.",
+            "group_value_write": "Slu\u0161a GroupValueWrite telegrame. Oni upisuju novu vrednost na grupnu adresu.",
+            "incoming": "Slu\u0161a telegrame primljene sa KNX magistrale.",
+            "outgoing": "lu\u0161a telegrame koje je Home Assistant poslao na KNX magistralu."
+        },
+        "trigger_type": {
+            "telegram": "Telegram"
+        }
+    },
+    "entity": {
+        "climate": {
+            "knx_climate": {
+                "state_attributes": {
+                    "preset_mode": {
+                        "name": "Profil",
+                        "state": {
+                            "auto": "Automatski",
+                            "building_protection": "Za\u0161tita zgrade",
+                            "comfort": "Udobno",
+                            "economy": "Eko",
+                            "standby": "Pripravnost"
+                        }
+                    }
+                }
+            }
+        },
+        "sensor": {
+            "connected_since": {
+                "name": "Veza uspostavljena"
+            },
+            "connection_type": {
+                "name": "Tip povezivanja"
+            },
+            "individual_address": {
+                "name": "Individualna adresa"
+            },
+            "telegram_count": {
+                "name": "Telegrami",
+                "unit_of_measurement": "telegrami"
+            },
+            "telegrams_data_secure_undecodable": {
+                "name": "Ne\u010ditljivi Data Secure telegrami",
+                "unit_of_measurement": "gre\u0161ke"
+            },
+            "telegrams_incoming": {
+                "name": "Dolazni telegrami",
+                "unit_of_measurement": "telegrami"
+            },
+            "telegrams_incoming_error": {
+                "name": "Gre\u0161ke pri prijemu telegrama",
+                "unit_of_measurement": "gre\u0161ke"
+            },
+            "telegrams_outgoing": {
+                "name": "Odlazni telegrami",
+                "unit_of_measurement": "telegrami"
+            },
+            "telegrams_outgoing_error": {
+                "name": "Gre\u0161ke pri slanju telegrama",
+                "unit_of_measurement": "gre\u0161ke"
+            }
+        }
+    },
+    "exceptions": {
+        "device_trigger_invalid_config": {
+            "message": "Neispravna konfiguracija okida\u010da KNX telegrama: {error}"
+        },
+        "integration_not_loaded": {
+            "message": "KNX integracija nije u\u010ditana."
+        },
+        "llm_no_project_loaded": {
+            "message": "Nijedan ETS projekat nije u\u010ditan."
+        },
+        "llm_telegram_store_unavailable": {
+            "message": "Skladi\u0161te KNX telegrama nije pode\u0161eno ili je nedostupno."
+        },
+        "llm_tool_failed": {
+            "message": "Neuspe\u0161an poziv alata KNX: {error}"
+        },
+        "service_event_register_ga_not_found": {
+            "message": "Nije mogu\u0107e prona\u0107i registrovani doga\u0111aj za \u201e{group_addresses}\u201c za uklanjanje."
+        },
+        "service_exposure_remove_not_found": {
+            "message": "Nije prona\u0111ena ekspozicija za `{group_address}` koju treba ukloniti."
+        },
+        "service_send_invalid_payload": {
+            "message": "Neispravan payload za uslugu knx.send. {error}"
+        },
+        "service_send_invalid_type": {
+            "message": "Neispravan tip za knx.send servis: {type}"
+        }
+    },
+    "issues": {
+        "data_secure_group_key_issue": {
+            "fix_flow": {
+                "error": {
+                    "keyfile_invalid_signature": "Lozinka za de\u0161ifrovanje `.knxkeys` datoteke je pogre\u0161na."
+                },
+                "step": {
+                    "secure_knxkeys": {
+                        "data": {
+                            "knxkeys_file": "Datoteka klju\u010deva",
+                            "knxkeys_password": "Lozinka za privezak klju\u010deva"
+                        },
+                        "data_description": {
+                            "knxkeys_file": "Izaberite `.knxkeys` datoteku. Mo\u017ee se izvesti iz ETS-a.",
+                            "knxkeys_password": "Lozinka za otvaranje `.knxkeys` datoteke je postavljena prilikom izvoza."
+                        },
+                        "description": "Telegrami za grupne adrese kori\u0161\u0107ene u Home Assistant-u nisu mogli biti de\u0161ifrovani jer nedostaju ili su neva\u017ee\u0107i Data Secure klju\u010devi: \n\n{addresses}\n\nDa biste re\u0161ili problem, a\u017eurirajte konfiguracije ure\u0111aja koji \u0161alju podatke putem ETS-a i obezbedite a\u017euriranu KNX Keyring datoteku. Uverite se da su grupne adrese kori\u0161\u0107ene u Home Assistant-u povezane sa interfejsom koji koristi Home Assistant (`{interface}` kada je problem poslednji put nastao).",
+                        "title": "A\u017euriranje KNX prstena klju\u010deva"
+                    }
+                }
+            },
+            "title": "KNX Data Secure telegrami se ne mogu de\u0161ifrovati"
+        },
+        "entity_validation_error": {
+            "description": "Sa\u010duvana konfiguracija slede\u0107ih KNX {platform} entiteta je neispravna, pa oni nisu pode\u0161eni:\n\n{entities}\n\nIspravite ih ili ih izbri\u0161ite. Proverite logove za vi\u0161e detalja.",
+            "title": "Neispravna konfiguracija KNX entiteta"
+        },
+        "telegram_storage_error": {
+            "description": "Konfigurisani pozadinski sistem za skladi\u0161tenje KNX telegrama nije uspeo da se pokrene. Zbog toga se KNX telegrami trenutno ne \u010duvaju. Proverite dnevnike  za detalje o gre\u0161ci i uverite se da je va\u0161a baza podataka dostupna.",
+            "title": "Gre\u0161ka u skladi\u0161tenju KNX telegrama"
+        }
+    },
+    "options": {
+        "error": {
+            "cannot_connect": "Povezivanje nije uspelo",
+            "database_missing": "Navedena baza podataka ne postoji.",
+            "host_unreachable": "Nije mogu\u0107e uspostaviti vezu sa hostom baze podataka.",
+            "invalid_auth": "Neva\u017ee\u0107i podaci za prijavu",
+            "missing_dependency": "Neophodan drajver za bazu podataka nije instaliran.",
+            "permission": "Nedovoljne privilegije za pristup bazi podataka.",
+            "timeout": "Vreme za uspostavljanje veze je isteklo."
+        },
+        "step": {
+            "communication_settings": {
+                "data": {
+                    "rate_limit": "Ograni\u010denje brzine",
+                    "state_updater": "A\u017euriranje stanja"
+                },
+                "data_description": {
+                    "rate_limit": "Maksimalan broj odlaznih telegrama u sekundi.  \n`0` za onemogu\u0107avanje ograni\u010denja. Preporu\u010deno: `0` ili izme\u0111u `20` i `40`",
+                    "state_updater": "Pode\u0161ava podrazumevano pona\u0161anje za \u010ditanje adresa stanja sa KNX magistrale.  \nKada je omogu\u0107eno, Home Assistant \u0107e pratiti svaku grupnu adresu i pro\u010ditati je sa magistrale ako vrednost nije primljena du\u017ee od jednog sata.  \nKada je onemogu\u0107eno, adrese stanja \u0107e biti pro\u010ditane samo jednom nakon uspostavljanja veze sa magistralom.  \nOvo pona\u0161anje mo\u017ee biti promenjeno za pojedina\u010dne entitete kori\u0161\u0107enjem opcije `sync_state`."
+                },
+                "sections": {
+                    "telegram_store_section": {
+                        "data": {
+                            "telegram_db_backend": "Sistem za skladi\u0161tenje telegrama",
+                            "telegram_db_load_hours": "Istorija monitora grupa",
+                            "telegram_db_retention_days": "Period zadr\u017eavanja"
+                        },
+                        "data_description": {
+                            "telegram_db_backend": "Izaberite gde \u0107e se \u010duvati istorija KNX telegrama.",
+                            "telegram_db_load_hours": "Broj sati istorije telegrama koje treba u\u010ditati kada se otvori monitor grupa.",
+                            "telegram_db_retention_days": "Broj dana za \u010duvanje istorije telegrama. Stariji telegrami se automatski bri\u0161u svake no\u0107i u 3 sata ujutru. Postavite na 0 da biste izbrisali kompletnu istoriju telegrama prilikom svakog no\u0107nog pokretanja."
+                        },
+                        "name": "Pode\u0161avanja skladi\u0161tenja telegrama"
+                    }
+                },
+                "title": "Pode\u0161avanja komunikacije"
+            },
+            "telegram_store_postgres": {
+                "data": {
+                    "database": "Naziv baze podataka",
+                    "host": "Adresa hosta",
+                    "password": "Lozinka",
+                    "port": "Port",
+                    "tls": "Koristi TLS",
+                    "user": "Korisni\u010dko ime"
+                },
+                "data_description": {
+                    "database": "Naziv baze podataka u kojoj \u0107e se \u010duvati telegrami.",
+                    "host": "Naziv hosta ili IP adresa PostgreSQL servera.",
+                    "password": "Lozinka za PostgreSQL korisnika. Ostavite prazno da biste zadr\u017eali trenutnu lozinku.",
+                    "port": "Port na kojem PostgreSQL server prima saobra\u0107aj.",
+                    "tls": "\u0160ifruje vezu sa PostgreSQL serverom ('sslmode=require'). Imajte na umu da se sertifikat servera ne proverava.",
+                    "user": "Korisni\u010dko ime za prijavu na PostgreSQL serveru."
+                },
+                "title": "PostgreSQL veza"
+            }
+        }
+    },
+    "selector": {
+        "telegram_backend": {
+            "options": {
+                "postgres": "PostgreSQL (eksterni)",
+                "sqlite": "Unutra\u0161nje skladi\u0161te (podrazumevano)"
+            }
+        }
+    },
+    "services": {
+        "event_register": {
+            "description": "Dodaje ili uklanja grupne adrese u knx_event filter za okidanje `knx_event` doga\u0111aja. Samo adrese dodate ovom akcijom mogu biti uklonjene.",
+            "fields": {
+                "address": {
+                    "description": "Grupna adresa(e) koje treba dodati ili ukloniti. Liste su dozvoljene.",
+                    "name": "Grupna adresa"
+                },
+                "remove": {
+                    "description": "Da li \u0107e grupna adresa(e) biti uklonjena.",
+                    "name": "Ukloni registraciju doga\u0111aja"
+                },
+                "type": {
+                    "description": "Ako je postavljeno, teret \u0107e biti dekodiran kao dati DPT u klju\u010du `value` podataka doga\u0111aja. KNX tipovi senzora su va\u017ee\u0107e vrednosti (vidi {sensor_value_types_url}).",
+                    "name": "Tip vrednosti"
+                }
+            },
+            "name": "Registruj knx_event"
+        },
+        "exposure_register": {
+            "description": "Dodaje ili uklanja izlaganja na KNX magistralu. Samo izlaganja dodata ovom akcijom mogu biti uklonjena.",
+            "fields": {
+                "address": {
+                    "description": "A\u017euriranja stanja ili atributa bi\u0107e poslata na grupnu adresu. GroupValueRead zahtevi \u0107e biti odgovoreni. Po jednoj adresi mo\u017ee biti registrovano samo jedno izlaganje.",
+                    "name": "Grupna adresa"
+                },
+                "attribute": {
+                    "description": "Atribut entiteta koji \u0107e biti poslat na KNX magistralu. Ako nije postavljen, bi\u0107e poslato stanje. Na primer, za svetlo stanje je \u201euklju\u010deno\u201c ili \u201eisklju\u010deno\u201c \u2013 pomo\u0107u atributa mo\u017ee\u0161 izlo\u017eiti njegovu \u201eosvetljenost\u201c.",
+                    "name": "Atribut entiteta"
+                },
+                "default": {
+                    "description": "Podrazumevana vrednost koja \u0107e se poslati na magistralu ako stanje ili vrednost atributa nije definisana (None). Na primer, svetlo u stanju \u201eisklju\u010deno\u201c nema atribut osvetljenosti, pa se mo\u017ee koristiti podrazumevana vrednost 0. Ako nije postavljeno (ili je None), vrednost se ne\u0107e slati na magistralu i GroupReadRequest ka adresi \u0107e vratiti poslednju poznatu vrednost.",
+                    "name": "Podrazumevana vrednost"
+                },
+                "entity_id": {
+                    "description": "ID entiteta \u010dije stanje ili atribut treba da bude izlo\u017een.",
+                    "name": "Entitet"
+                },
+                "remove": {
+                    "description": "Da li izlaganje treba da bude uklonjeno. Za uklanjanje je potreban samo polje 'Adresa'.",
+                    "name": "Ukloni izlaganje"
+                },
+                "type": {
+                    "description": "Telegrami \u0107e biti kodirani kao dati DPT. 'binary' i svi KNX tipovi senzora su va\u017ee\u0107e vrednosti (vidi {sensor_value_types_url}).",
+                    "name": "Tip vrednosti"
+                }
+            },
+            "name": "Izlo\u017ei na KNX magistralu"
+        },
+        "read": {
+            "description": "\u0160alje GroupValueRead zahteve na KNX sabirnicu. Odgovor se mo\u017ee koristiti iz 'knx_event' i bi\u0107e obra\u0111en u KNX entitetima. Kada se zatra\u017ee podaci o odgovoru, \u010deka se odgovor za jednu adresu grupe i on se vra\u0107a.",
+            "fields": {
+                "address": {
+                    "description": "Grupna adresa(e) na koje \u0107e se poslati zahtev za \u010ditanje. Liste \u0107e \u010ditati vi\u0161e grupnih adresa.",
+                    "name": "Grupna adresa"
+                }
+            },
+            "name": "\u010citanje sa KNX magistrale"
+        },
+        "reload": {
+            "description": "Ponovo u\u010ditava KNX integraciju.",
+            "name": "Ponovo u\u010ditaj"
+        },
+        "send": {
+            "description": "\u0160alje proizvoljne podatke direktno na KNX magistralu.",
+            "fields": {
+                "address": {
+                    "description": "Grupna adresa(e) za upisivanje. Liste \u0107e slati na vi\u0161e grupnih adresa uzastopno.",
+                    "name": "Grupna adresa"
+                },
+                "payload": {
+                    "description": "Payload koji se \u0161alje na magistralu. Celobrojne vrednosti se tretiraju kao DPT 1/2/3 payload\u2011i. Za DPT\u2011ove ve\u0107e od 6 bita po\u0161aljite listu. Svaka vrednost predstavlja jedan oktet (0\u2013255). Dopunite nulom do du\u017eine DPT bajta.",
+                    "name": "Sadr\u017eaj (payload)"
+                },
+                "response": {
+                    "description": "Da li telegram treba da se po\u0161alje kao `GroupValueResponse` umesto kao `GroupValueWrite`.",
+                    "name": "Po\u0161alji kao odgovor"
+                },
+                "type": {
+                    "description": "Ako je postavljeno, teret se ne\u0107e slati kao sirovi bajtovi, ve\u0107 kodiran kao dati DPT. KNX tipovi senzora su va\u017ee\u0107e vrednosti (vidi {sensor_value_types_url}).",
+                    "name": "Tip vrednosti"
+                }
+            },
+            "name": "Po\u0161alji na KNX magistralu"
+        }
+    },
+    "triggers": {
+        "telegram": {
+            "description": "Pokre\u0107e se kada se KNX telegram primi sa magistrale ili po\u0161alje na nju.",
+            "fields": {
+                "destination": {
+                    "description": "Pokreta\u010d \u0107e pratiti telegrame poslato ili primljene na ovim grupnim adresama. Ako nijedna adresa nije izabrana, pokreta\u010d \u0107e se aktivirati za svaku grupnu adresu.",
+                    "name": "Grupne adrese"
+                },
+                "group_value_read": {
+                    "description": "Slu\u0161a GroupValueRead telegrame. Oni zahtevaju trenutnu vrednost grupne adrese.",
+                    "name": "\u010citanje vrednosti grupe"
+                },
+                "group_value_response": {
+                    "description": "Slu\u0161a GroupValueResponse telegrame. Oni odgovaraju na GroupValueRead zahtev.",
+                    "name": "Odgovor vrednosti grupe"
+                },
+                "group_value_write": {
+                    "description": "Slu\u0161a GroupValueWrite telegrame. Oni upisuju novu vrednost na grupnu adresu.",
+                    "name": "Upis vrednosti u grupu"
+                },
+                "incoming": {
+                    "description": "Slu\u0161a telegrame primljene sa KNX magistrale.",
+                    "name": "Dolazni"
+                },
+                "outgoing": {
+                    "description": "lu\u0161a telegrame koje je Home Assistant poslao na KNX magistralu.",
+                    "name": "Odlazni"
+                },
+                "type": {
+                    "description": "KNX tip ta\u010dke podataka koji se koristi za dekodiranje korisnog tereta telegrama, na primer \u201e9.001\u201c ili \u201etemperature\u201c. Ako se izostavi, koristi se tip ta\u010dke podataka iz ETS projekta, kada je dostupan.",
+                    "name": "Tip ta\u010dke podataka"
+                }
+            },
+            "name": "KNX telegram primljen ili poslat"
+        }
+    }
+}

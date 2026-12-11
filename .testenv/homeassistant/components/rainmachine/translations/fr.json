@@ -1,0 +1,263 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "L'appareil est d\u00e9j\u00e0 configur\u00e9"
+        },
+        "error": {
+            "invalid_auth": "Authentification non valide"
+        },
+        "flow_title": "{ip}",
+        "step": {
+            "user": {
+                "data": {
+                    "ip_address": "Nom d'h\u00f4te ou adresse IP",
+                    "password": "Mot de passe",
+                    "port": "Port"
+                },
+                "title": "Saisir vos informations"
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "flow_sensor": {
+                "name": "Capteur de d\u00e9bit"
+            },
+            "freeze": {
+                "name": "Restrictions de gel"
+            },
+            "hourly": {
+                "name": "Restrictions horaires"
+            },
+            "month": {
+                "name": "Restrictions mensuelles"
+            },
+            "raindelay": {
+                "name": "Restrictions du d\u00e9lai de pluie"
+            },
+            "rainsensor": {
+                "name": "Restrictions du capteur de pluie"
+            },
+            "weekday": {
+                "name": "Restrictions en semaine"
+            }
+        },
+        "select": {
+            "freeze_protection_temperature": {
+                "name": "Temp\u00e9rature de protection contre le gel"
+            }
+        },
+        "sensor": {
+            "flow_sensor_clicks_cubic_meter": {
+                "name": "Impulsions du capteur de d\u00e9bit par m\u00e8tre cube"
+            },
+            "flow_sensor_consumed_liters": {
+                "name": "Litres consomm\u00e9s du capteur de d\u00e9bit"
+            },
+            "flow_sensor_leak_clicks": {
+                "name": "Impulsions de fuite du capteur de d\u00e9bit"
+            },
+            "flow_sensor_leak_volume": {
+                "name": "Volume de fuite du capteur de d\u00e9bit"
+            },
+            "flow_sensor_start_index": {
+                "name": "Indice de d\u00e9marrage du capteur de d\u00e9bit"
+            },
+            "flow_sensor_watering_clicks": {
+                "name": "Impulsions du capteur de d\u00e9bit"
+            },
+            "last_leak_detected": {
+                "name": "Derni\u00e8re fuite d\u00e9tect\u00e9e"
+            },
+            "rain_sensor_rain_start": {
+                "name": "D\u00e9but de pluie du capteur de pluie"
+            }
+        },
+        "switch": {
+            "freeze_protect_enabled": {
+                "name": "Anti-gel"
+            },
+            "hot_days_extra_watering": {
+                "name": "Arrosage suppl\u00e9mentaire les jours de chaleur"
+            }
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "allow_inactive_zones_to_run": "Autoriser le d\u00e9clenchement manuel des zones d\u00e9sactiv\u00e9es",
+                    "use_app_run_times": "Utiliser les dur\u00e9es d'arrosage des zones d\u00e9finies dans l'application RainMachine",
+                    "zone_run_time": "Dur\u00e9e d'ex\u00e9cution de la zone par d\u00e9faut (en secondes)"
+                },
+                "title": "Configurer RainMachine"
+            }
+        }
+    },
+    "services": {
+        "pause_watering": {
+            "description": "Met en pause toutes les activit\u00e9s d'arrosage pendant un certain nombre de secondes.",
+            "fields": {
+                "device_id": {
+                    "description": "Le contr\u00f4leur dont les activit\u00e9s d'arrosage doivent \u00eatre mises en pause.",
+                    "name": "Contr\u00f4leur"
+                },
+                "seconds": {
+                    "description": "La dur\u00e9e (en secondes) pendant laquelle mettre l'arrosage en pause.",
+                    "name": "Dur\u00e9e"
+                }
+            },
+            "name": "Mettre en pause tout l'arrosage"
+        },
+        "push_flow_meter_data": {
+            "description": "Envoie les donn\u00e9es du d\u00e9bitm\u00e8tre depuis Home Assistant vers l'appareil RainMachine.",
+            "fields": {
+                "device_id": {
+                    "description": "Le contr\u00f4leur auquel envoyer les donn\u00e9es du d\u00e9bitm\u00e8tre.",
+                    "name": "Contr\u00f4leur"
+                },
+                "unit_of_measurement": {
+                    "description": "Les unit\u00e9s du d\u00e9bitm\u00e8tre \u00e0 envoyer.",
+                    "name": "Unit\u00e9 de mesure"
+                },
+                "value": {
+                    "description": "La valeur du d\u00e9bitm\u00e8tre \u00e0 envoyer.",
+                    "name": "Valeur"
+                }
+            },
+            "name": "Envoyer les donn\u00e9es du d\u00e9bitm\u00e8tre"
+        },
+        "push_weather_data": {
+            "description": "Envoie les donn\u00e9es m\u00e9t\u00e9o depuis Home Assistant vers l'appareil RainMachine.\nLe service Local Weather Push doit \u00eatre activ\u00e9 depuis Param\u00e8tres > M\u00e9t\u00e9o > onglet D\u00e9veloppeur pour que RainMachine prenne en compte les valeurs envoy\u00e9es. Les unit\u00e9s doivent \u00eatre envoy\u00e9es dans le syst\u00e8me m\u00e9trique\u00a0; aucune conversion n'est effectu\u00e9e par l'int\u00e9gration.\nConsultez les d\u00e9tails de l'API RainMachine ici\u00a0: {api_url}",
+            "fields": {
+                "condition": {
+                    "description": "Code de condition m\u00e9t\u00e9o actuelle (WNUM).",
+                    "name": "Code de condition m\u00e9t\u00e9o"
+                },
+                "device_id": {
+                    "description": "Le contr\u00f4leur auquel envoyer les donn\u00e9es m\u00e9t\u00e9o.",
+                    "name": "Contr\u00f4leur"
+                },
+                "dewpoint": {
+                    "description": "Point de ros\u00e9e actuel (\u00b0C).",
+                    "name": "Point de ros\u00e9e"
+                },
+                "et": {
+                    "description": "\u00c9vapotranspiration (mm).",
+                    "name": "\u00c9vapotranspiration"
+                },
+                "maxrh": {
+                    "description": "Humidit\u00e9 relative maximale pour la p\u00e9riode actuelle (%RH).",
+                    "name": "Humidit\u00e9 relative max."
+                },
+                "maxtemp": {
+                    "description": "Temp\u00e9rature maximale pour la p\u00e9riode actuelle (\u00b0C).",
+                    "name": "Temp\u00e9rature max."
+                },
+                "minrh": {
+                    "description": "Humidit\u00e9 relative minimale pour la p\u00e9riode actuelle (%RH).",
+                    "name": "Humidit\u00e9 relative min."
+                },
+                "mintemp": {
+                    "description": "Temp\u00e9rature minimale pour la p\u00e9riode actuelle (\u00b0C).",
+                    "name": "Temp\u00e9rature min."
+                },
+                "pressure": {
+                    "description": "Pression barom\u00e9trique actuelle (kPa).",
+                    "name": "Pression barom\u00e9trique"
+                },
+                "qpf": {
+                    "description": "Pr\u00e9vision quantitative des pr\u00e9cipitations (mm), ou QPF. Remarque\u00a0: les valeurs QPF ne doivent pas \u00eatre envoy\u00e9es comme des valeurs cumul\u00e9es, mais comme les valeurs mesur\u00e9es/pr\u00e9vues pour chaque heure ou chaque jour. Le Mixer RainMachine additionnera toutes les valeurs QPF de la journ\u00e9e en cours pour obtenir le QPF total de la journ\u00e9e.",
+                    "name": "Pr\u00e9vision quantitative de pr\u00e9cipitations"
+                },
+                "rain": {
+                    "description": "Pr\u00e9cipitations mesur\u00e9es (mm). Remarque\u00a0: les valeurs RAIN ne doivent pas \u00eatre envoy\u00e9es sous forme cumul\u00e9e, mais comme les valeurs mesur\u00e9es/pr\u00e9vues pour chaque heure ou jour. Le Mixer de RainMachine additionnera toutes les valeurs RAIN de la journ\u00e9e en cours pour obtenir le total RAIN du jour.",
+                    "name": "Pluviom\u00e9trie mesur\u00e9e"
+                },
+                "solarrad": {
+                    "description": "Irradiation solaire quotidienne (MJ/m\u00b2/d).",
+                    "name": "Irradiation solaire"
+                },
+                "temperature": {
+                    "description": "Temp\u00e9rature actuelle (\u00b0C).",
+                    "name": "Temp\u00e9rature"
+                },
+                "timestamp": {
+                    "description": "Horodatage UNIX des donn\u00e9es m\u00e9t\u00e9o. En cas d'omission, il sera d\u00e9termin\u00e9 par l'appareil RainMachine au moment de l'appel.",
+                    "name": "Horodatage"
+                },
+                "wind": {
+                    "description": "Vitesse actuelle du vent (m/s).",
+                    "name": "Vitesse du vent"
+                }
+            },
+            "name": "Envoyer les donn\u00e9es m\u00e9t\u00e9o"
+        },
+        "restrict_watering": {
+            "description": "Emp\u00eache le d\u00e9marrage de toutes les activit\u00e9s d'arrosage pendant une p\u00e9riode donn\u00e9e.",
+            "fields": {
+                "device_id": {
+                    "description": "Le contr\u00f4leur dont les activit\u00e9s d'arrosage doivent \u00eatre restreintes.",
+                    "name": "Contr\u00f4leur"
+                },
+                "duration": {
+                    "description": "La p\u00e9riode pendant laquelle emp\u00eacher le d\u00e9marrage des activit\u00e9s d'arrosage.",
+                    "name": "Dur\u00e9e"
+                }
+            },
+            "name": "Restreindre tout l'arrosage"
+        },
+        "start_program": {
+            "description": "D\u00e9marre un programme.",
+            "name": "D\u00e9marrer le programme"
+        },
+        "start_zone": {
+            "description": "D\u00e9marre une zone.",
+            "fields": {
+                "zone_run_time": {
+                    "description": "La dur\u00e9e (en secondes) pendant laquelle faire fonctionner la zone.",
+                    "name": "Temps de fonctionnement"
+                }
+            },
+            "name": "D\u00e9marrer la zone"
+        },
+        "stop_all": {
+            "description": "Arr\u00eate toutes les activit\u00e9s d'arrosage.",
+            "fields": {
+                "device_id": {
+                    "description": "Le contr\u00f4leur dont les activit\u00e9s d'arrosage doivent \u00eatre arr\u00eat\u00e9es.",
+                    "name": "Contr\u00f4leur"
+                }
+            },
+            "name": "Arr\u00eater tout l'arrosage"
+        },
+        "stop_program": {
+            "description": "Arr\u00eate un programme.",
+            "name": "Arr\u00eater le programme"
+        },
+        "stop_zone": {
+            "description": "Arr\u00eate une zone.",
+            "name": "Arr\u00eater la zone"
+        },
+        "unpause_watering": {
+            "description": "Reprend toutes les activit\u00e9s d'arrosage mises en pause.",
+            "fields": {
+                "device_id": {
+                    "description": "Le contr\u00f4leur dont les activit\u00e9s d'arrosage doivent \u00eatre reprises.",
+                    "name": "Contr\u00f4leur"
+                }
+            },
+            "name": "Reprendre tout l'arrosage"
+        },
+        "unrestrict_watering": {
+            "description": "Supprime toutes les restrictions d'arrosage.",
+            "fields": {
+                "device_id": {
+                    "description": "Le contr\u00f4leur dont les restrictions d'arrosage doivent \u00eatre lev\u00e9es.",
+                    "name": "Contr\u00f4leur"
+                }
+            },
+            "name": "Lever toutes les restrictions d'arrosage"
+        }
+    }
+}

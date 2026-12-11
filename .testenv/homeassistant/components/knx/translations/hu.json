@@ -1,0 +1,1807 @@
+{
+    "config": {
+        "error": {
+            "cannot_connect": "Sikertelen csatlakoz\u00e1s",
+            "invalid_backbone_key": "\u00c9rv\u00e9nytelen gerinch\u00e1l\u00f3zati kulcs. 32 hexadecim\u00e1lis sz\u00e1mjegy sz\u00fcks\u00e9ges.",
+            "invalid_individual_address": "Az \u00e9rt\u00e9k nem felel meg a KNX egyedi c\u00edm mint\u00e1j\u00e1nak.\n'area.line.device'",
+            "invalid_ip_address": "\u00c9rv\u00e9nytelen IPv4-c\u00edm.",
+            "keyfile_invalid_signature": "A \".knxkeys\" f\u00e1jl visszafejt\u00e9s\u00e9hez haszn\u00e1lt jelsz\u00f3 helytelen.",
+            "keyfile_no_backbone_key": "A \".knxkeys\" f\u00e1jl nem tartalmaz gerinckulcsot a biztons\u00e1gos \u00fatv\u00e1laszt\u00e1shoz.",
+            "keyfile_no_tunnel_for_host": "A \".knxkeys\" f\u00e1jl nem tartalmazza a \"{host}\" hiteles\u00edt\u0151 adatait.",
+            "keyfile_not_found": "A megadott \".knxkeys\" f\u00e1jl nem tal\u00e1lhat\u00f3 a config/.storage/knx/ el\u00e9r\u00e9si \u00fatvonalon.",
+            "no_router_discovered": "Nem tal\u00e1lhat\u00f3 KNXnet/IP \u00fatv\u00e1laszt\u00f3 a h\u00e1l\u00f3zaton.",
+            "no_tunnel_discovered": "Nem tal\u00e1lhat\u00f3 KNX alag\u00fat-kiszolg\u00e1l\u00f3 a h\u00e1l\u00f3zaton.",
+            "unsupported_tunnel_type": "A kiv\u00e1lasztott alag\u00fatt\u00edpust az \u00e1tj\u00e1r\u00f3 nem t\u00e1mogatja."
+        },
+        "step": {
+            "connection_type": {
+                "data": {
+                    "connection_type": "KNX csatlakoz\u00e1s t\u00edpusa"
+                },
+                "data_description": {
+                    "connection_type": "K\u00e9rj\u00fck, v\u00e1lassza ki a KNX-kapcsolathoz haszn\u00e1lni k\u00edv\u00e1nt kapcsolat t\u00edpus\u00e1t."
+                },
+                "description": "Az 'Automatikus' opci\u00f3 ind\u00edt\u00e1skor egy \u00e1tj\u00e1r\u00f3-keres\u00e9st hajt v\u00e9gre a KNX IP interf\u00e9sz megtal\u00e1l\u00e1s\u00e1hoz. Kapcsol\u00f3d\u00e1s alag\u00faton kereszt\u00fcl t\u00f6rt\u00e9nik. (Nem el\u00e9rhet\u0151, ha az \u00e1tj\u00e1r\u00f3-keres\u00e9s sikertelen volt.)  \n\nAz 'Alag\u00fat' egy meghat\u00e1rozott KNX IP interf\u00e9szhez kapcsol\u00f3dik alag\u00faton kereszt\u00fcl.  \n\nAz '\u00datvonalkezel\u00e9s' Multicast haszn\u00e1lat\u00e1val kommunik\u00e1l a KNX IP routerekkel.",
+                "title": "KNX kapcsolat"
+            },
+            "knxkeys_tunnel_select": {
+                "data": {
+                    "tunnel_endpoint_ia": "V\u00e1lassza ki a kapcsolathoz haszn\u00e1lt alag\u00fatv\u00e9gpontot."
+                },
+                "data_description": {
+                    "tunnel_endpoint_ia": "Az 'Automatikus' lehet\u0151s\u00e9g egy szabad alag\u00fatv\u00e9gpontot v\u00e1laszt ki \u00d6nnek a csatlakoz\u00e1s sor\u00e1n. Ha nem biztos benne, ez a legjobb v\u00e1laszt\u00e1s."
+                },
+                "title": "Alag\u00fat v\u00e9gpontja"
+            },
+            "manual_tunnel": {
+                "data": {
+                    "host": "Hoszt",
+                    "local_ip": "Helyi IP-interf\u00e9sz",
+                    "port": "Port",
+                    "route_back": "Vissza\u00fat / NAT m\u00f3d",
+                    "tunneling_type": "KNX alag\u00fat t\u00edpusa"
+                },
+                "data_description": {
+                    "host": "A KNX/IP alag\u00fatk\u00e9pz\u0151 eszk\u00f6z g\u00e9pneve vagy IP-c\u00edme.",
+                    "local_ip": "A Home Assistant alkalmaz\u00e1sb\u00f3l kimen\u0151 kapcsolathoz haszn\u00e1lt helyi IP-c\u00edm vagy n\u00e9v. Hagyja \u00fcresen az automatikus \u00e9szlel\u00e9shez.",
+                    "port": "A KNX/IP alag\u00fat eszk\u00f6z \u00e1ltal haszn\u00e1lt port.",
+                    "route_back": "Enged\u00e9lyezze, ha a KNXnet/IP alag\u00fatkiszolg\u00e1l\u00f3 NAT m\u00f6g\u00f6tt van. Csak UDP-kapcsolatokra vonatkozik.",
+                    "tunneling_type": "V\u00e1lassza ki KNX/IP alag\u00fat eszk\u00f6z\u00e9nek alag\u00fat t\u00edpus\u00e1t. R\u00e9gebbi interf\u00e9szek esetleg csak az `UDP` protokollt t\u00e1mogatj\u00e1k."
+                },
+                "description": "Adja meg az alag\u00fatk\u00e9pz\u0151 \"tunneling\" eszk\u00f6z csatlakoz\u00e1si adatait.",
+                "title": "Alag\u00fat be\u00e1ll\u00edt\u00e1sok"
+            },
+            "reconfigure": {
+                "menu_options": {
+                    "connection_type": "KNX kapcsolat \u00fajrakonfigur\u00e1l\u00e1sa",
+                    "secure_knxkeys": "KNX kulcstart\u00f3 f\u00e1jl import\u00e1l\u00e1sa"
+                },
+                "title": "KNX kapcsolati be\u00e1ll\u00edt\u00e1sok"
+            },
+            "routing": {
+                "data": {
+                    "individual_address": "Egy\u00e9ni c\u00edm",
+                    "local_ip": "Helyi IP-interf\u00e9sz",
+                    "multicast_group": "Multicast csoport",
+                    "multicast_port": "Multicast port",
+                    "routing_secure": "KNX IP Secure \u00fatvonalkezel\u00e9s"
+                },
+                "data_description": {
+                    "individual_address": "A Home Assistant \u00e1ltal haszn\u00e1land\u00f3 KNX-c\u00edm, pl. \"0.0.4\".",
+                    "local_ip": "A Home Assistant alkalmaz\u00e1sb\u00f3l kimen\u0151 kapcsolathoz haszn\u00e1lt helyi IP-c\u00edm vagy n\u00e9v. Hagyja \u00fcresen az automatikus \u00e9szlel\u00e9shez.",
+                    "multicast_group": "A telep\u00edt\u00e9s \u00e1ltal haszn\u00e1lt multicast csoport. Alap\u00e9rtelmezett \u00e9rt\u00e9k: `224.0.23.12`",
+                    "multicast_port": "A telep\u00edt\u00e9s \u00e1ltal haszn\u00e1lt multicast port. Alap\u00e9rtelmezett \u00e9rt\u00e9k: `3671`",
+                    "routing_secure": "Jel\u00f6lje be, ha a telep\u00edt\u00e9se titkos\u00edtott kommunik\u00e1ci\u00f3t haszn\u00e1l a KNX IP Secure szabv\u00e1ny szerint. Ez a be\u00e1ll\u00edt\u00e1s kompatibilis eszk\u00f6z\u00f6ket \u00e9s konfigur\u00e1ci\u00f3t ig\u00e9nyel. A k\u00f6vetkez\u0151 l\u00e9p\u00e9sben a hiteles\u00edt\u0151 adatok megad\u00e1s\u00e1ra lesz sz\u00fcks\u00e9g."
+                },
+                "description": "K\u00e9rem, konfigur\u00e1lja az \u00fatv\u00e1laszt\u00e1si \"routing\" be\u00e1ll\u00edt\u00e1sokat.",
+                "title": "\u00datv\u00e1laszt\u00e1s"
+            },
+            "secure_key_source_menu_routing": {
+                "description": "Hogyan k\u00edv\u00e1nja konfigur\u00e1lni a KNX/IP Secure be\u00e1ll\u00edt\u00e1sait?",
+                "menu_options": {
+                    "secure_knxkeys": "IP Secure kulcsokat biztos\u00edt\u00f3 \".knxkeys\" f\u00e1jl haszn\u00e1lata",
+                    "secure_routing_manual": "Az IP Secure gerinch\u00e1l\u00f3zati kulcs k\u00e9zi konfigur\u00e1l\u00e1sa"
+                },
+                "title": "KNX IP Secure"
+            },
+            "secure_key_source_menu_tunnel": {
+                "description": "Hogyan k\u00edv\u00e1nja konfigur\u00e1lni a KNX/IP Secure be\u00e1ll\u00edt\u00e1sait?",
+                "menu_options": {
+                    "secure_knxkeys": "IP Secure kulcsokat biztos\u00edt\u00f3 \".knxkeys\" f\u00e1jl haszn\u00e1lata",
+                    "secure_tunnel_manual": "Az IP Secure hiteles\u00edt\u0151 adatok manu\u00e1lis konfigur\u00e1l\u00e1sa"
+                },
+                "title": "KNX IP Secure"
+            },
+            "secure_knxkeys": {
+                "data": {
+                    "knxkeys_file": "Kulcstart\u00f3 f\u00e1jl",
+                    "knxkeys_password": "Kulcstart\u00f3 jelsz\u00f3"
+                },
+                "data_description": {
+                    "knxkeys_file": "V\u00e1lasszon egy `.knxkeys` f\u00e1jlt, amelyet az ETS-b\u0151l export\u00e1lhatott.",
+                    "knxkeys_password": "A `.knxkeys` f\u00e1jl megnyit\u00e1s\u00e1hoz sz\u00fcks\u00e9ges jelsz\u00f3t az export\u00e1l\u00e1skor lett be\u00e1ll\u00edtva."
+                },
+                "description": "A kulcstart\u00f3 a KNX IP Secure kommunik\u00e1ci\u00f3 titkos\u00edt\u00e1s\u00e1ra \u00e9s visszafejt\u00e9s\u00e9re szolg\u00e1l. Import\u00e1lhat \u00faj kulcstart\u00f3 f\u00e1jlt vagy \u00fajraimport\u00e1l\u00e1ssal friss\u00edtheti a megl\u00e9v\u0151 kulcsokat, ha a konfigur\u00e1ci\u00f3ja megv\u00e1ltozott.",
+                "title": "KNX kulcstart\u00f3 import\u00e1l\u00e1sa"
+            },
+            "secure_routing_manual": {
+                "data": {
+                    "backbone_key": "Gerinch\u00e1l\u00f3zati kulcs",
+                    "sync_latency_tolerance": "H\u00e1l\u00f3zatk\u00e9sleltet\u00e9si tolerancia"
+                },
+                "data_description": {
+                    "backbone_key": "Az ETS projekt 'Biztons\u00e1g' jelent\u00e9s\u00e9ben tekinthet\u0151 meg. P\u00e9lda: `00112233445566778899AABBCCDDEEFF`.",
+                    "sync_latency_tolerance": "Az ETS projekt gerinch\u00e1l\u00f3zati konfigur\u00e1ci\u00f3j\u00e1val kell egyeznie. Alap\u00e9rtelmezett \u00e9rt\u00e9k: `1000`"
+                },
+                "description": "K\u00e9rem, adja meg az IP Secure adatokat.",
+                "title": "Biztons\u00e1gos \u00fatv\u00e1laszt\u00e1s"
+            },
+            "secure_tunnel_manual": {
+                "data": {
+                    "device_authentication": "Eszk\u00f6z hiteles\u00edt\u00e9si jelsz\u00f3",
+                    "user_id": "Felhaszn\u00e1l\u00f3i azonos\u00edt\u00f3",
+                    "user_password": "Felhaszn\u00e1l\u00f3i jelsz\u00f3"
+                },
+                "data_description": {
+                    "device_authentication": "Ez az ETS-ben az interf\u00e9sz \"IP\" panelj\u00e9n van be\u00e1ll\u00edtva.",
+                    "user_id": "Ez \u00e1ltal\u00e1ban az alag\u00fat sorsz\u00e1ma +1. Teh\u00e1t az ETS-ben bemutatott lista els\u0151 alag\u00fatj\u00e1nak felhaszn\u00e1l\u00f3i azonos\u00edt\u00f3ja `2`.",
+                    "user_password": "Jelsz\u00f3 az adott tunnelhez, amely a tunnel \u201eProperties\u201d panelj\u00e9n van be\u00e1ll\u00edtva az ETS-ben."
+                },
+                "description": "K\u00e9rem, adja meg az IP Secure adatokat.",
+                "title": "Biztons\u00e1gos alag\u00fatkapcsolat"
+            },
+            "tcp_tunnel_endpoint": {
+                "data": {
+                    "tunnel_endpoint_ia": "V\u00e1lassza ki a kapcsolathoz haszn\u00e1lt alag\u00fatv\u00e9gpontot."
+                },
+                "data_description": {
+                    "tunnel_endpoint_ia": "Az 'Automatikus' lehet\u0151s\u00e9g egy szabad alag\u00fatv\u00e9gpontot v\u00e1laszt ki \u00d6nnek a csatlakoz\u00e1s sor\u00e1n. Ha nem biztos benne, ez a legjobb v\u00e1laszt\u00e1s."
+                },
+                "title": "Alag\u00fat v\u00e9gpontja"
+            },
+            "tunnel": {
+                "data": {
+                    "gateway": "K\u00e9rj\u00fck, v\u00e1lasszon egy \u00e1tj\u00e1r\u00f3t a list\u00e1b\u00f3l."
+                },
+                "data_description": {
+                    "gateway": "V\u00e1lassza ki a haszn\u00e1lni k\u00edv\u00e1nt KNX alag\u00fat interf\u00e9szt a kapcsolathoz."
+                },
+                "title": "Alag\u00fat"
+            }
+        }
+    },
+    "config_panel": {
+        "common": {
+            "attention": "Figyelem",
+            "create_binary_sensor": "Bin\u00e1ris szenzor l\u00e9trehoz\u00e1sa",
+            "create_sensor": "Szenzor l\u00e9trehoz\u00e1sa",
+            "description": "Le\u00edr\u00e1s",
+            "dpt": "DPT",
+            "exposes_count": "Kitetts\u00e9gek: {count}",
+            "filter": {
+                "dpt": {
+                    "sort": {
+                        "options": {
+                            "number": "Sz\u00e1m"
+                        }
+                    },
+                    "title": "DPT"
+                },
+                "no_results": "Nincs tal\u00e1lat",
+                "pin_selected": "Kijel\u00f6lt elemek r\u00f6gz\u00edt\u00e9se",
+                "remove_tooltip": "Sz\u0171r\u0151 elt\u00e1vol\u00edt\u00e1sa: {value}",
+                "scroll_to_selection": "Ugr\u00e1s a kijel\u00f6l\u00e9shez",
+                "set_tooltip": "Sz\u0171r\u00e9s erre: {value}",
+                "title": "Sz\u0171r\u0151"
+            },
+            "group_address": "Csoport c\u00edm",
+            "group_addresses": "Csoport c\u00edmek",
+            "monitor_x_group_addresses": "{count} csoport c\u00edm figyel\u00e9se",
+            "sort": {
+                "ascending": "N\u00f6vekv\u0151",
+                "ascending_tooltip": "N\u00f6vekv\u0151 sorrendbe rendezve",
+                "descending": "Cs\u00f6kken\u0151",
+                "descending_tooltip": "Cs\u00f6kken\u0151 sorrendbe rendezve",
+                "options": {
+                    "badge": "Jelv\u00e9ny",
+                    "count": "Darabsz\u00e1m",
+                    "description": "Le\u00edr\u00e1s",
+                    "filtered_count": "Sz\u0171rt darabsz\u00e1m",
+                    "total_count": "Teljes darabsz\u00e1m",
+                    "value": "\u00c9rt\u00e9k"
+                },
+                "sort_by": "Rendez\u00e9s:",
+                "title": "Rendez\u00e9s"
+            },
+            "title": "KNX",
+            "value": "\u00c9rt\u00e9k"
+        },
+        "dashboard": {
+            "connection_flow": {
+                "description": "KNX kapcsolat \u00fajrakonfigur\u00e1l\u00e1sa vagy \u00faj KNX kulcsgy\u0171r\u0171 f\u00e1jl import\u00e1l\u00e1sa",
+                "title": "Kapcsolat be\u00e1ll\u00edt\u00e1sai"
+            },
+            "options_flow": {
+                "description": "Integr\u00e1ci\u00f3 be\u00e1ll\u00edt\u00e1sainak konfigur\u00e1l\u00e1sa",
+                "title": "Integr\u00e1ci\u00f3 opci\u00f3k"
+            },
+            "project_upload": {
+                "description": "KNX projektf\u00e1jl import\u00e1l\u00e1sa a csoportc\u00edmek \u00e9s adatpont t\u00edpusok konfigur\u00e1l\u00e1s\u00e1nak seg\u00edt\u00e9s\u00e9hez",
+                "title": "ETS projekt import\u00e1l\u00e1sa"
+            },
+            "send": {
+                "description": "Tetsz\u0151leges telegram k\u00fcld\u00e9se a KNX-buszra.",
+                "title": "KNX-telegram k\u00fcld\u00e9se"
+            },
+            "status": {
+                "address": "C\u00edm: {address}",
+                "connected": "Kapcsol\u00f3dva",
+                "disconnected": "Lev\u00e1lasztva"
+            },
+            "time_server": {
+                "description": "Az aktu\u00e1lis helyi id\u0151 \u00e9s d\u00e1tum sug\u00e1rz\u00e1sa a KNX buszra",
+                "title": "Id\u0151szerver"
+            }
+        },
+        "dialogs": {
+            "project_upload": {
+                "current_project": {
+                    "ets_version": {
+                        "label": "ETS-verzi\u00f3"
+                    },
+                    "imported_with": {
+                        "label": "Import\u00e1lva ezzel"
+                    },
+                    "last_modified": {
+                        "label": "Utols\u00f3 m\u00f3dos\u00edt\u00e1s"
+                    },
+                    "modified": "M\u00f3dos\u00edtva: {relative_time}",
+                    "short_ets_version": "ETS {version}",
+                    "title": "Jelenleg bet\u00f6ltve"
+                },
+                "description": "A projektf\u00e1jlb\u00f3l olyan r\u00e9szletek ker\u00fclnek kinyer\u00e9sre, mint a csoportc\u00edmek nevei, adatpont t\u00edpusok, eszk\u00f6z\u00f6k \u00e9s csoportobjektumok. Maga az ETS projektf\u00e1jl \u00e9s az opcion\u00e1lis jelszava nem ker\u00fcl t\u00e1rol\u00e1sra.\n\nAz ETS 4, 5 vagy 6 \u00e1ltal export\u00e1lt `.knxproj` f\u00e1jlok t\u00e1mogatottak.",
+                "file_upload_label": "ETS projektf\u00e1jl",
+                "title": "ETS projekt import\u00e1l\u00e1sa"
+            },
+            "send": {
+                "data": {
+                    "description": "A telegramban elk\u00fcldend\u0151 adat. A form\u00e1tum a kiv\u00e1lasztott adatpont-t\u00edpust\u00f3l f\u00fcgg.",
+                    "label": "Adat"
+                },
+                "description": "Az `s` gyorsbillenty\u0171vel a KNX konfigur\u00e1ci\u00f3s panel b\u00e1rmely pontj\u00e1r\u00f3l megnyithatja ezt a p\u00e1rbesz\u00e9dablakot.",
+                "read_button": "Olvas\u00e1s",
+                "response": {
+                    "description": "K\u00fcld\u00e9s GroupValueResponse telegramk\u00e9nt.",
+                    "label": "V\u00e1lasz"
+                },
+                "title": "KNX-telegram k\u00fcld\u00e9se",
+                "write_button": "\u00cdr\u00e1s"
+            },
+            "telegram_info": {
+                "destination": "C\u00e9l",
+                "payload": "Adatcsomag",
+                "source": "Forr\u00e1s",
+                "title": "KNX-t\u00e1virat",
+                "type": "T\u00edpus",
+                "value": "\u00c9rt\u00e9k"
+            },
+            "time_server": {
+                "date": {
+                    "label": "D\u00e1tum"
+                },
+                "datetime": {
+                    "label": "Kombin\u00e1lt d\u00e1tum \u00e9s id\u0151"
+                },
+                "description": "Rendszeresen elk\u00fcldi az aktu\u00e1lis helyi id\u0151t \u00e9s d\u00e1tumot a KNX buszra. Az \u00e9rt\u00e9kek \u00f3r\u00e1nk\u00e9nt ker\u00fclnek sug\u00e1rz\u00e1sra a be\u00e1ll\u00edtott csoportc\u00edmekre.\n\nHagyja \u00fcresen a c\u00edmmez\u0151t az adott form\u00e1tum k\u00fcld\u00e9s\u00e9nek letilt\u00e1s\u00e1hoz.",
+                "time": {
+                    "label": "Id\u0151"
+                },
+                "title": "Id\u0151szerver"
+            }
+        },
+        "dpt": {
+            "options": {
+                "1": "\u00c1ltal\u00e1nos 1 bites",
+                "10_001": "Napszak",
+                "11_001": "D\u00e1tum",
+                "12": "\u00c1ltal\u00e1nos 4 b\u00e1jtos el\u0151jel n\u00e9lk\u00fcli eg\u00e9sz sz\u00e1m",
+                "12_001": "Sz\u00e1ml\u00e1l\u00f3 (0 \u2026 4 294 967 295)",
+                "12_100": "Id\u0151peri\u00f3dus (4 b\u00e1jt)",
+                "12_101": "Id\u0151peri\u00f3dus (4 b\u00e1jt)",
+                "12_102": "Id\u0151peri\u00f3dus (4 b\u00e1jt)",
+                "12_1200": "Folyad\u00e9k t\u00e9rfogat",
+                "12_1201": "T\u00e9rfogat",
+                "13": "\u00c1ltal\u00e1nos 4 b\u00e1jtos el\u0151jeles eg\u00e9sz sz\u00e1m",
+                "13_001": "Sz\u00e1ml\u00e1l\u00f3 (-2 147 483 648 \u2026 2 147 483 647)",
+                "13_002": "\u00c1raml\u00e1si sebess\u00e9g",
+                "13_010": "Hat\u00e1sos energia",
+                "13_011": "L\u00e1tsz\u00f3lagos energia",
+                "13_012": "Reakt\u00edv energia",
+                "13_013": "Hat\u00e1sos energia",
+                "13_014": "L\u00e1tsz\u00f3lagos energia",
+                "13_015": "Reakt\u00edv energia",
+                "13_016": "Hat\u00e1sos energia",
+                "13_100": "\u00dczem\u00f3r\u00e1k",
+                "13_1200": "Delta folyad\u00e9k t\u00e9rfogat",
+                "13_1201": "Delta t\u00e9rfogat",
+                "14": "\u00c1ltal\u00e1nos 4 b\u00e1jtos lebeg\u0151pontos sz\u00e1m",
+                "14_000": "Gyorsul\u00e1s",
+                "14_001": "Sz\u00f6ggyorsul\u00e1s",
+                "14_002": "Aktiv\u00e1l\u00e1si energia",
+                "14_003": "Aktivit\u00e1s (radioakt\u00edv)",
+                "14_004": "Anyagmennyis\u00e9g",
+                "14_005": "Amplit\u00fad\u00f3",
+                "14_006": "Sz\u00f6g",
+                "14_007": "Sz\u00f6g",
+                "14_008": "Perd\u00fclet",
+                "14_009": "Sz\u00f6gsebess\u00e9g",
+                "14_010": "Ter\u00fclet",
+                "14_011": "Kapacit\u00e1s",
+                "14_012": "T\u00f6lt\u00e9ss\u0171r\u0171s\u00e9g (fel\u00fclet)",
+                "14_013": "T\u00f6lt\u00e9ss\u0171r\u0171s\u00e9g (t\u00e9rfogat)",
+                "14_014": "\u00d6sszenyomhat\u00f3s\u00e1g",
+                "14_015": "Vezet\u0151k\u00e9pess\u00e9g",
+                "14_016": "Elektromos vezet\u0151k\u00e9pess\u00e9g",
+                "14_017": "S\u0171r\u0171s\u00e9g",
+                "14_018": "Elektromos t\u00f6lt\u00e9s",
+                "14_019": "Elektromos \u00e1ram",
+                "14_020": "Elektromos \u00e1rams\u0171r\u0171s\u00e9g",
+                "14_021": "Elektromos dip\u00f3lus momentum",
+                "14_022": "Elektromos eltol\u00e1s",
+                "14_023": "Elektromos t\u00e9rer\u0151ss\u00e9g",
+                "14_024": "Elektromos fluxus",
+                "14_025": "Elektromos fluxuss\u0171r\u0171s\u00e9g",
+                "14_026": "Elektromos polariz\u00e1ci\u00f3",
+                "14_027": "Elektromos potenci\u00e1l",
+                "14_028": "Potenci\u00e1lk\u00fcl\u00f6nbs\u00e9g",
+                "14_029": "Elektrom\u00e1gneses momentum",
+                "14_030": "Elektromotoros er\u0151",
+                "14_031": "Energia",
+                "14_032": "Er\u0151",
+                "14_033": "Frekvencia",
+                "14_034": "K\u00f6rfrekvencia",
+                "14_035": "H\u0151kapacit\u00e1s",
+                "14_036": "H\u0151\u00e1raml\u00e1s sebess\u00e9ge",
+                "14_037": "H\u0151mennyis\u00e9g",
+                "14_038": "Impedancia",
+                "14_039": "Hossz\u00fas\u00e1g",
+                "14_040": "F\u00e9nymennyis\u00e9g",
+                "14_041": "F\u00e9nys\u0171r\u0171s\u00e9g",
+                "14_042": "F\u00e9ny\u00e1ram",
+                "14_043": "F\u00e9nyer\u0151ss\u00e9g",
+                "14_044": "M\u00e1gneses t\u00e9rer\u0151ss\u00e9g",
+                "14_045": "M\u00e1gneses fluxus",
+                "14_046": "M\u00e1gneses fluxuss\u0171r\u0171s\u00e9g",
+                "14_047": "M\u00e1gneses momentum",
+                "14_048": "M\u00e1gneses polariz\u00e1ci\u00f3",
+                "14_049": "M\u00e1gnesezetts\u00e9g",
+                "14_050": "M\u00e1gneses er\u0151",
+                "14_051": "T\u00f6meg",
+                "14_052": "T\u00f6meg\u00e1ram",
+                "14_053": "Lend\u00fclet",
+                "14_054": "F\u00e1zissz\u00f6g",
+                "14_055": "F\u00e1zissz\u00f6g",
+                "14_056": "Teljes\u00edtm\u00e9ny (4-b\u00e1jtos)",
+                "14_057": "Teljes\u00edtm\u00e9nyt\u00e9nyez\u0151",
+                "14_058": "Nyom\u00e1s (4-b\u00e1jtos)",
+                "14_059": "Reaktancia",
+                "14_060": "Ellen\u00e1ll\u00e1s",
+                "14_061": "Fajlagos ellen\u00e1ll\u00e1s",
+                "14_062": "\u00d6ninduktancia",
+                "14_063": "T\u00e9rsz\u00f6g",
+                "14_064": "Hangintenzit\u00e1s",
+                "14_065": "Sebess\u00e9g",
+                "14_066": "Fesz\u00fclts\u00e9g",
+                "14_067": "Fel\u00fcleti fesz\u00fclts\u00e9g",
+                "14_068": "K\u00f6z\u00f6ns\u00e9ges h\u0151m\u00e9rs\u00e9klet",
+                "14_069": "Abszol\u00fat h\u0151m\u00e9rs\u00e9klet",
+                "14_070": "H\u0151m\u00e9rs\u00e9klet-k\u00fcl\u00f6nbs\u00e9g",
+                "14_071": "H\u0151kapacit\u00e1s",
+                "14_072": "H\u0151vezet\u0151k\u00e9pess\u00e9g",
+                "14_073": "Termoelektromos teljes\u00edtm\u00e9ny",
+                "14_074": "Id\u0151",
+                "14_075": "Nyomat\u00e9k",
+                "14_076": "T\u00e9rfogat",
+                "14_077": "T\u00e9rfogat\u00e1ram",
+                "14_078": "S\u00faly",
+                "14_079": "Munka",
+                "14_080": "L\u00e1tsz\u00f3lagos teljes\u00edtm\u00e9ny",
+                "14_1200": "\u00c1raml\u00e1s m\u00e9r\u0151",
+                "14_1201": "\u00c1raml\u00e1s m\u00e9r\u0151",
+                "16_000": "Karakterl\u00e1nc (ASCII)",
+                "16_001": "Karakterl\u00e1nc (Latin-1)",
+                "17_001": "Jelenet sz\u00e1m",
+                "18_001": "Jelenetvez\u00e9rl\u00e9s",
+                "19_001": "D\u00e1tum \u00e9s id\u0151",
+                "1_001": "Kapcsol\u00f3",
+                "1_002": "Logikai \u00e9rt\u00e9k",
+                "1_003": "Enged\u00e9lyez\u00e9s",
+                "1_004": "R\u00e1mpa",
+                "1_005": "Riaszt\u00e1s",
+                "1_006": "Bin\u00e1ris \u00e9rt\u00e9k",
+                "1_007": "L\u00e9p\u00e9s",
+                "1_008": "Fel / Le",
+                "1_009": "Nyit\u00e1s / Z\u00e1r\u00e1s",
+                "1_010": "Ind\u00edt\u00e1s",
+                "1_011": "\u00c1llapot",
+                "1_012": "Invert\u00e1l\u00e1s",
+                "1_013": "F\u00e9nyer\u0151-szab\u00e1lyoz\u00e1s k\u00fcld\u00e9si m\u00f3dja",
+                "1_014": "Bemeneti forr\u00e1s",
+                "1_015": "Vissza\u00e1ll\u00edt\u00e1s",
+                "1_016": "Visszaigazol\u00e1s",
+                "1_017": "Esem\u00e9nyind\u00edt\u00f3",
+                "1_018": "Jelenl\u00e9t",
+                "1_019": "Ablak / Ajt\u00f3",
+                "1_021": "Logikai f\u00fcggv\u00e9ny",
+                "1_022": "Jelenet A/B",
+                "1_023": "Red\u0151ny / Zsalu m\u00f3d",
+                "1_024": "Nappal / \u00c9jszaka",
+                "1_100": "F\u0171t\u00e9s / H\u0171t\u00e9s",
+                "1_1200": "Fogyaszt\u00f3 / Termel\u0151",
+                "1_1201": "Energia ir\u00e1nya",
+                "2": "\u00c1ltal\u00e1nos 2 bites logikai vez\u00e9rl\u00e9s",
+                "20_102": "HVAC m\u00f3d",
+                "20_105": "HVAC vez\u00e9rl\u0151 m\u00f3d",
+                "20_60102": "HVAC \u00e1llapot",
+                "232_600": "RGB sz\u00edn",
+                "235_001": "Tarifa szerinti hat\u00e1sos energia",
+                "242_600": "xyY sz\u00edn",
+                "243_600": "xyY sz\u00edn\u00e1tmenet",
+                "249_600": "F\u00e9nyer\u0151- \u00e9s sz\u00ednh\u0151m\u00e9rs\u00e9klet-\u00e1tmenet",
+                "250_600": "F\u00e9nyer\u0151- \u00e9s sz\u00ednh\u0151m\u00e9rs\u00e9klet-vez\u00e9rl\u00e9s",
+                "251_600": "RGBW sz\u00edn",
+                "252_600": "Relat\u00edv RGBW-vez\u00e9rl\u00e9s",
+                "253_600": "Relat\u00edv xyY-vez\u00e9rl\u00e9s",
+                "254_600": "Relat\u00edv RGB-vez\u00e9rl\u00e9s",
+                "29": "\u00c1ltal\u00e1nos 8 b\u00e1jtos el\u0151jeles eg\u00e9sz sz\u00e1m",
+                "29_010": "Akt\u00edv energia (8 b\u00e1jt)",
+                "29_011": "L\u00e1tsz\u00f3lagos energia (8 b\u00e1jt)",
+                "29_012": "Reakt\u00edv energia (8 b\u00e1jt)",
+                "2_001": "Kapcsol\u00f3vez\u00e9rl\u00e9s",
+                "2_002": "Logikai vez\u00e9rl\u00e9s",
+                "2_003": "Enged\u00e9lyez\u00e9svez\u00e9rl\u00e9s",
+                "2_004": "R\u00e1mpavez\u00e9rl\u00e9s",
+                "2_005": "Riaszt\u00e1svez\u00e9rl\u00e9s",
+                "2_006": "Bin\u00e1ris \u00e9rt\u00e9k vez\u00e9rl\u00e9se",
+                "2_007": "L\u00e9ptet\u00e9svez\u00e9rl\u00e9s",
+                "2_008": "1. ir\u00e1ny vez\u00e9rl\u00e9se",
+                "2_009": "2. ir\u00e1ny vez\u00e9rl\u00e9se",
+                "2_010": "Ind\u00edt\u00e1svez\u00e9rl\u00e9s",
+                "2_011": "\u00c1llapotvez\u00e9rl\u00e9s",
+                "2_012": "Invert\u00e1l\u00e1svez\u00e9rl\u00e9s",
+                "3_007": "F\u00e9nyer\u0151-szab\u00e1lyoz\u00e1s",
+                "3_008": "Red\u0151nyvez\u00e9rl\u00e9s",
+                "4_001": "Karakter (ASCII)",
+                "4_002": "Karakter (Latin-1)",
+                "5": "\u00c1ltal\u00e1nos 1 b\u00e1jtos el\u0151jel n\u00e9lk\u00fcli eg\u00e9sz sz\u00e1m",
+                "5_001": "Sz\u00e1zal\u00e9k (0 \u2026 100)",
+                "5_003": "Sz\u00f6g",
+                "5_004": "Sz\u00e1zal\u00e9k (0 \u2026 255)",
+                "5_005": "Tizedes t\u00e9nyez\u0151",
+                "5_006": "Tarifa",
+                "5_010": "Sz\u00e1ml\u00e1l\u00f3 (0 \u2026 255)",
+                "6": "\u00c1ltal\u00e1nos 1 b\u00e1jtos el\u0151jeles eg\u00e9sz sz\u00e1m",
+                "6_001": "Sz\u00e1zal\u00e9k (-128 \u2026 127)",
+                "6_010": "Sz\u00e1ml\u00e1l\u00f3 (-128 \u2026 127)",
+                "7": "\u00c1ltal\u00e1nos 2 b\u00e1jtos el\u0151jel n\u00e9lk\u00fcli eg\u00e9sz sz\u00e1m",
+                "7_001": "Sz\u00e1ml\u00e1l\u00f3 (0 \u2026 65535)",
+                "7_002": "Id\u0151peri\u00f3dus",
+                "7_003": "Id\u0151peri\u00f3dus (10 ms)",
+                "7_004": "Id\u0151peri\u00f3dus (100 ms)",
+                "7_005": "Id\u0151peri\u00f3dus",
+                "7_006": "Id\u0151peri\u00f3dus",
+                "7_007": "Id\u0151peri\u00f3dus",
+                "7_010": "Interf\u00e9sz objektum tulajdons\u00e1g",
+                "7_011": "Hossz",
+                "7_012": "Elektromos \u00e1ram",
+                "7_013": "F\u00e9nyer\u0151",
+                "7_600": "Sz\u00ednh\u0151m\u00e9rs\u00e9klet",
+                "8": "\u00c1ltal\u00e1nos 2 b\u00e1jtos el\u0151jeles eg\u00e9sz sz\u00e1m",
+                "8_001": "Sz\u00e1ml\u00e1l\u00f3 (-32 768 \u2026 32 767)",
+                "8_002": "Delta id\u0151",
+                "8_003": "Delta id\u0151 (10 ms)",
+                "8_004": "Delta id\u0151 (100 ms)",
+                "8_005": "Delta id\u0151",
+                "8_006": "Delta id\u0151",
+                "8_007": "Delta id\u0151",
+                "8_010": "Sz\u00e1zal\u00e9k (-327,68 \u2026 327,67)",
+                "8_011": "Forgat\u00e1si sz\u00f6g",
+                "8_012": "Hossz\u00fas\u00e1g (magass\u00e1g)",
+                "9": "\u00c1ltal\u00e1nos 2 b\u00e1jtos lebeg\u0151pontos",
+                "9_001": "H\u0151m\u00e9rs\u00e9klet",
+                "9_002": "H\u0151m\u00e9rs\u00e9klet-k\u00fcl\u00f6nbs\u00e9g",
+                "9_003": "H\u0151m\u00e9rs\u00e9klet-v\u00e1ltoz\u00e1s",
+                "9_004": "Megvil\u00e1g\u00edtotts\u00e1g",
+                "9_005": "Sz\u00e9lsebess\u00e9g",
+                "9_006": "Nyom\u00e1s (2 b\u00e1jtos)",
+                "9_007": "P\u00e1ratartalom",
+                "9_008": "Leveg\u0151min\u0151s\u00e9g",
+                "9_009": "L\u00e9g\u00e1raml\u00e1s",
+                "9_010": "Id\u0151",
+                "9_011": "Id\u0151",
+                "9_020": "Fesz\u00fclts\u00e9g",
+                "9_021": "\u00c1ram",
+                "9_022": "Teljes\u00edtm\u00e9nys\u0171r\u0171s\u00e9g",
+                "9_023": "H\u0151m\u00e9rs\u00e9klet-\u00e9rz\u00e9kenys\u00e9g",
+                "9_024": "Teljes\u00edtm\u00e9ny (2 b\u00e1jtos)",
+                "9_025": "T\u00e9rfogat\u00e1ram",
+                "9_026": "Csapad\u00e9kmennyis\u00e9g",
+                "9_027": "H\u0151m\u00e9rs\u00e9klet",
+                "9_028": "Sz\u00e9lsebess\u00e9g",
+                "9_029": "Abszol\u00fat p\u00e1ratartalom",
+                "9_030": "Koncentr\u00e1ci\u00f3",
+                "9_60000": "Entalpia"
+            },
+            "selector": {
+                "label": "Adatpont t\u00edpus kiv\u00e1laszt\u00e1sa",
+                "no_selection": "Nincs DPT kiv\u00e1lasztva"
+            }
+        },
+        "dpt_reference": {
+            "description": "A t\u00e1mogatott KNX-adatpont-t\u00edpusok b\u00f6ng\u00e9sz\u00e9se",
+            "search_label": "Keres\u00e9s {count} elem k\u00f6z\u00f6tt",
+            "search_label_singular": "Keres\u00e9s {count} elem k\u00f6z\u00f6tt",
+            "title": "DPT-referencia"
+        },
+        "entities": {
+            "create": {
+                "_": {
+                    "entity": {
+                        "description": "Kifejezetten Home Assistant be\u00e1ll\u00edt\u00e1sok.",
+                        "device_description": "Egy eszk\u00f6z lehet\u0151v\u00e9 teszi t\u00f6bb entit\u00e1s csoportos\u00edt\u00e1s\u00e1t. V\u00e1lassza ki azt az eszk\u00f6zt, amelyhez ez az entit\u00e1s tartozik vagy hozzon l\u00e9tre egy \u00fajat.",
+                        "entity_category_description": "Nem els\u0151dleges entit\u00e1s oszt\u00e1lyoz\u00e1sa. Hagyja \u00fcresen a standard viselked\u00e9shez.",
+                        "entity_category_title": "Entit\u00e1s kateg\u00f3ria",
+                        "entity_description": "Nem sz\u00fcks\u00e9ges, ha az eszk\u00f6z ki van v\u00e1lasztva, k\u00fcl\u00f6nben k\u00f6telez\u0151. Ha az entit\u00e1s hozz\u00e1 van rendelve egy eszk\u00f6zh\u00f6z, az eszk\u00f6z neve precedensk\u00e9nt haszn\u00e1l\u00f3dik.",
+                        "entity_label": "Entit\u00e1s neve",
+                        "name_description": "Hat\u00e1rozza meg, hogy az entit\u00e1snak hogyan kell megk\u00f6zel\u00edt\u0151leg nevezni a Home Assistantban.",
+                        "name_title": "Eszk\u00f6z \u00e9s entit\u00e1s neve",
+                        "title": "Entit\u00e1s konfigur\u00e1ci\u00f3"
+                    },
+                    "knx": {
+                        "knx_group_address": {
+                            "add_passive_address": "+ Passz\u00edv c\u00edm hozz\u00e1ad\u00e1sa",
+                            "dpt": "Adatpont t\u00edpus",
+                            "dpt_incompatible": "A(z) {dpt} DPT nem kompatibilis a mez\u0151 v\u00e1rt DPT-jeivel.",
+                            "dpt_no_selection": "Nincs DPT kiv\u00e1lasztva",
+                            "dpt_select": "DPT kiv\u00e1laszt\u00e1sa",
+                            "group_address_none_for_dpt": "Nincs ismert csoportc\u00edm a v\u00e1rt DPT-hez",
+                            "group_address_none_for_filter": "Nincs ismert csoportc\u00edm a jelenlegi sz\u0171r\u0151h\u00f6z",
+                            "group_address_search": "Csoportc\u00edm keres\u00e9se",
+                            "group_address_unknown": "Ismeretlen csoportc\u00edm",
+                            "passive_address": "Passz\u00edv c\u00edm",
+                            "send_address": "K\u00fcld\u00e9si c\u00edm",
+                            "state_address": "\u00c1llapotc\u00edm",
+                            "valid_dpts": "\u00c9rv\u00e9nyes DPT-k"
+                        },
+                        "respond_to_read": {
+                            "description": "V\u00e1laszol\u00e1s a be\u00e1ll\u00edtott k\u00fcld\u0151 c\u00edmre \u00e9rkez\u0151 GroupValueRead t\u00e1viratokra.",
+                            "label": "V\u00e1laszol az olvas\u00e1sra"
+                        },
+                        "sync_state": {
+                            "description": "Akt\u00edvan k\u00e9rdezze le a KNX buszon l\u00e9v\u0151 c\u00edmek \u00e1llapotfriss\u00edt\u00e9seit.",
+                            "options": {
+                                "every": "\u00dctemez\u00e9s minden",
+                                "expire": "Lej\u00e1r, miut\u00e1n az utols\u00f3 \u00e9rt\u00e9k friss\u00fclt",
+                                "false": "Sohasem",
+                                "init": "Egyszer, amikor a kapcsolat l\u00e9trej\u00f6n",
+                                "true": "Alap\u00e9rtelmezett integr\u00e1ci\u00f3 haszn\u00e1lata"
+                            },
+                            "strategy": "Strat\u00e9gia",
+                            "title": "\u00c1llapot friss\u00edt\u0151"
+                        },
+                        "title": "KNX konfigur\u00e1ci\u00f3"
+                    }
+                },
+                "binary_sensor": {
+                    "description": "Csak olvashat\u00f3 entit\u00e1s bin\u00e1ris adatpontokhoz. Ablak vagy ajt\u00f3 \u00e1llapotok stb.",
+                    "knx": {
+                        "context_timeout": {
+                            "description": "Az az id\u0151 m\u00e1sodpercben, amelyen bel\u00fcl t\u00f6bb, azonos adatcsomag\u00fa telegram belesz\u00e1m\u00edt egy bels\u0151 sz\u00e1ml\u00e1l\u00f3ba. Ez haszn\u00e1lhat\u00f3 gomb t\u00f6bbsz\u00f6ri kattint\u00e1s\u00e1nak (multi-click) automatizmus\u00e1ra. A `0` kikapcsolja ezt a funkci\u00f3t.",
+                            "label": "Id\u0151t\u00fall\u00e9p\u00e9s"
+                        },
+                        "ga_sensor": {
+                            "description": "Bin\u00e1ris \u00e1llapotot k\u00e9pvisel\u0151 csoportc\u00edm.",
+                            "label": "\u00c1llapot"
+                        },
+                        "ignore_internal_state": {
+                            "description": "Minden friss\u00edt\u00e9st \u00edrjon be az \u00e1llapotg\u00e9pbe akkor is, ha az adat v\u00e1ltozatlan.",
+                            "label": "Friss\u00edt\u00e9s k\u00e9nyszer\u00edt\u00e9se"
+                        },
+                        "invert": {
+                            "description": "Az adatcsomag megford\u00edt\u00e1sa feldolgoz\u00e1s el\u0151tt.",
+                            "label": "Ford\u00edt\u00e1s"
+                        },
+                        "reset_after": {
+                            "description": "Vissza\u00e1ll\u00edt\u00e1s \"kikapcsolva\" \u00e1llapotba a megadott m\u00e1sodpercek ut\u00e1n.",
+                            "label": "Vissza\u00e1ll\u00edt\u00e1s ut\u00e1na"
+                        },
+                        "section_advanced_options": {
+                            "description": "A bin\u00e1ris szenzor \u00e1llapot\u00e1nak tulajdons\u00e1gai.",
+                            "title": "\u00c1llapot tulajdons\u00e1gok"
+                        }
+                    }
+                },
+                "button": {
+                    "description": "El\u0151re meghat\u00e1rozott \u00e9rt\u00e9kek k\u00fcld\u00e9s\u00e9re szolg\u00e1l\u00f3 entit\u00e1s.",
+                    "knx": {
+                        "data": {
+                            "description": "A gomb megnyom\u00e1sakor elk\u00fcld\u00f6tt \u00e9rt\u00e9k. Az \u00e9rt\u00e9k form\u00e1tuma a be\u00e1ll\u00edtott c\u00edm DPT-j\u00e9t\u0151l f\u00fcgg.",
+                            "label": "Adat"
+                        },
+                        "ga_send": {
+                            "description": "Csoportc\u00edm, amelyre az \u00e9rt\u00e9k el lesz k\u00fcldve.",
+                            "label": "C\u00edm"
+                        }
+                    }
+                },
+                "climate": {
+                    "description": "A KNX kl\u00edma platform f\u0171t\u00e9si meghajt\u00f3k, HVAC \u00e1tj\u00e1r\u00f3k stb. fel\u00fcletek\u00e9nt haszn\u00e1latos.",
+                    "knx": {
+                        "default_controller_mode": {
+                            "description": "Az inicializ\u00e1l\u00e1skor be\u00e1ll\u00edtand\u00f3 kl\u00edma m\u00f3d.",
+                            "label": "Alap\u00e9rtelmezett m\u00f3d"
+                        },
+                        "fan_max_step": {
+                            "description": "A ventil\u00e1tor l\u00e9p\u00e9seinek maxim\u00e1lis sz\u00e1ma.",
+                            "label": "Ventil\u00e1tor l\u00e9p\u00e9sek"
+                        },
+                        "fan_zero_mode": {
+                            "description": "\u00c1ll\u00edtsa be a `0` ventil\u00e1torsebess\u00e9get k\u00e9pvisel\u0151 m\u00f3dot.",
+                            "label": "Nulla ventil\u00e1tor sebess\u00e9g m\u00f3d",
+                            "options": {
+                                "auto": "Automatikus",
+                                "off": "Ki"
+                            }
+                        },
+                        "ga_active": {
+                            "description": "Bin\u00e1ris \u00e9rt\u00e9k, amely jelzi, hogy az eszk\u00f6z akt\u00edv vagy t\u00e9tlen. Ha be van \u00e1ll\u00edtva, ez els\u0151bbs\u00e9get \u00e9lvez a szeleppoz\u00edci\u00f3val szemben.",
+                            "label": "Akt\u00edv"
+                        },
+                        "ga_controller_mode": {
+                            "label": "Vez\u00e9rl\u0151 m\u00f3d"
+                        },
+                        "ga_controller_status": {
+                            "description": "HVAC vez\u00e9rl\u0151 \u00fczemm\u00f3d \u00e9s el\u0151be\u00e1ll\u00edt\u00e1s \u00e1llapota. Eberle \u00e1llapot oktet (KNX AN 097/07 rev 3) nem szabv\u00e1nyos\u00edtott DPT.",
+                            "label": "Vez\u00e9rl\u0151 \u00e1llapota"
+                        },
+                        "ga_fan_speed": {
+                            "description": "Az aktu\u00e1lis ventil\u00e1tor sebess\u00e9g be\u00e1ll\u00edt\u00e1sa.",
+                            "label": "Ventil\u00e1tor sebess\u00e9g",
+                            "options": {
+                                "5_001": "Sz\u00e1zal\u00e9k",
+                                "5_010": "L\u00e9p\u00e9sek"
+                            }
+                        },
+                        "ga_fan_swing": {
+                            "description": "Ventil\u00e1tor leng\u00e9si m\u00f3d (f\u00fcgg\u0151leges ir\u00e1ny\u00fa) \u00e1tkapcsol\u00e1sa. Haszn\u00e1lja ezt, ha csak egy ir\u00e1ny t\u00e1mogatott.",
+                            "label": "Ventil\u00e1tor leng\u00e9s"
+                        },
+                        "ga_fan_swing_horizontal": {
+                            "description": "A ventil\u00e1tor v\u00edzszintes leng\u0151 m\u00f3dj\u00e1nak ki- \u00e9s bekapcsol\u00e1sa.",
+                            "label": "Ventil\u00e1tor v\u00edzszintes leng\u00e9s"
+                        },
+                        "ga_heat_cool": {
+                            "label": "F\u0171t\u00e9s/H\u0171t\u00e9s"
+                        },
+                        "ga_humidity_current": {
+                            "label": "Aktu\u00e1lis p\u00e1ratartalom"
+                        },
+                        "ga_on_off": {
+                            "label": "Be/Ki"
+                        },
+                        "ga_operation_mode": {
+                            "description": "Aktu\u00e1lis m\u0171k\u00f6d\u00e9si \u00fczemm\u00f3d.",
+                            "label": "M\u0171k\u00f6d\u00e9si \u00fczemm\u00f3d"
+                        },
+                        "ga_operation_mode_comfort": {
+                            "label": "Komfort \u00fczemm\u00f3d"
+                        },
+                        "ga_operation_mode_economy": {
+                            "label": "Takar\u00e9kos \u00fczemm\u00f3d"
+                        },
+                        "ga_operation_mode_protection": {
+                            "label": "\u00c9p\u00fcletv\u00e9d\u0151 \u00fczemm\u00f3d"
+                        },
+                        "ga_operation_mode_standby": {
+                            "label": "K\u00e9szenl\u00e9t \u00fczemm\u00f3d"
+                        },
+                        "ga_temperature_current": {
+                            "label": "Aktu\u00e1lis h\u0151m\u00e9rs\u00e9klet"
+                        },
+                        "ga_valve": {
+                            "description": "Az aktu\u00e1lis szab\u00e1lyoz\u00e1si \u00e9rt\u00e9k / szelep poz\u00edci\u00f3 sz\u00e1zal\u00e9kban. A `0` \u00e9rt\u00e9kre \u00e1ll\u00edtja a kl\u00edma entit\u00e1st \u00fcresj\u00e1ratba.",
+                            "label": "Szelep poz\u00edci\u00f3"
+                        },
+                        "ignore_auto_mode": {
+                            "description": "Enged\u00e9lyezze, ha a vez\u00e9rl\u0151 nem t\u00e1mogatja az `automatikus` \u00fczemm\u00f3dot. Az integr\u00e1ci\u00f3 ekkor figyelmen k\u00edv\u00fcl hagyja.",
+                            "label": "Automatikus \u00fczemm\u00f3d figyelmen k\u00edv\u00fcl hagy\u00e1sa"
+                        },
+                        "on_off_invert": {
+                            "description": "Az adatcsomag megford\u00edt\u00e1sa feldolgoz\u00e1s el\u0151tt.",
+                            "label": "Ford\u00edt\u00e1s"
+                        },
+                        "section_activity": {
+                            "description": "Annak meghat\u00e1roz\u00e1sa, hogy az eszk\u00f6z akt\u00edv vagy \u00fcresj\u00e1ratban van.",
+                            "title": "Aktivit\u00e1s"
+                        },
+                        "section_controller_mode": {
+                            "description": "A kl\u00edma eszk\u00f6z \u00fczemm\u00f3dj\u00e1nak be\u00e1ll\u00edt\u00e1sa.",
+                            "title": "Vez\u00e9rl\u0151 \u00fczemm\u00f3d"
+                        },
+                        "section_fan": {
+                            "description": "Ventil\u00e1tor vez\u00e9rl\u0151 konfigur\u00e1ci\u00f3 (l\u00e9gkondicion\u00e1l\u00f3 egys\u00e9gek).",
+                            "title": "Ventil\u00e1tor"
+                        },
+                        "section_heat_cool": {
+                            "description": "Annak be\u00e1ll\u00edt\u00e1sa, hogy az eszk\u00f6z f\u0171t\u00e9s vagy h\u0171t\u00e9s \u00fczemm\u00f3dban van.",
+                            "title": "F\u0171t\u00e9s/H\u0171t\u00e9s"
+                        },
+                        "section_on_off": {
+                            "description": "Az eszk\u00f6z be- vagy kikapcsol\u00e1sa.",
+                            "title": "Be/Ki"
+                        },
+                        "section_operation_mode": {
+                            "description": "Az eszk\u00f6z el\u0151re be\u00e1ll\u00edtott \u00fczemm\u00f3dj\u00e1nak megad\u00e1sa.",
+                            "title": "\u00dczemm\u00f3d"
+                        },
+                        "section_operation_mode_individual": {
+                            "description": "Az eszk\u00f6z el\u0151re be\u00e1ll\u00edtott \u00fczemm\u00f3dj\u00e1nak megad\u00e1sa egyedi csoportc\u00edmek haszn\u00e1lat\u00e1val.",
+                            "title": "Egyedi \u00fczemm\u00f3dok"
+                        },
+                        "target_temperature": {
+                            "description": "A c\u00e9lh\u0151m\u00e9rs\u00e9klet be\u00e1ll\u00edt\u00e1sa.",
+                            "ga_setpoint_shift": {
+                                "description": "C\u00e9lh\u0151m\u00e9rs\u00e9klet elt\u00e9r\u00e9se az alap\u00e9rt\u00e9kt\u0151l.",
+                                "label": "C\u00e9l\u00e9rt\u00e9k eltol\u00e1s"
+                            },
+                            "ga_temperature_target": {
+                                "description": "Jelenlegi abszol\u00fat c\u00e9lh\u0151m\u00e9rs\u00e9klet.",
+                                "label": "C\u00e9lh\u0151m\u00e9rs\u00e9klet"
+                            },
+                            "max_temp": {
+                                "description": "Be\u00e1ll\u00edthat\u00f3 maxim\u00e1lis h\u0151m\u00e9rs\u00e9klet.",
+                                "label": "Maxim\u00e1lis h\u0151m\u00e9rs\u00e9klet"
+                            },
+                            "min_temp": {
+                                "description": "Be\u00e1ll\u00edthat\u00f3 minim\u00e1lis h\u0151m\u00e9rs\u00e9klet.",
+                                "label": "Minim\u00e1lis h\u0151m\u00e9rs\u00e9klet"
+                            },
+                            "options": {
+                                "group_direct_temp": {
+                                    "description": "A c\u00e9lh\u0151m\u00e9rs\u00e9klet be\u00e1ll\u00edt\u00e1sa abszol\u00fat \u00e9rt\u00e9kkel.",
+                                    "label": "Abszol\u00fat c\u00e9l\u00e9rt\u00e9k"
+                                },
+                                "group_setpoint_shift": {
+                                    "description": "A c\u00e9lh\u0151m\u00e9rs\u00e9klet eltol\u00e1sa az alap\u00e9rt\u00e9kt\u0151l.",
+                                    "label": "C\u00e9l\u00e9rt\u00e9k eltol\u00e1s"
+                                }
+                            },
+                            "setpoint_shift_max": {
+                                "description": "Legnagyobb megengedett elt\u00e9r\u00e9s az alap\u00e9rt\u00e9kt\u0151l.",
+                                "label": "Maxim\u00e1lis c\u00e9l\u00e9rt\u00e9k eltol\u00e1s"
+                            },
+                            "setpoint_shift_min": {
+                                "description": "Legkisebb megengedett elt\u00e9r\u00e9s az alap\u00e9rt\u00e9kt\u0151l.",
+                                "label": "Minim\u00e1lis c\u00e9l\u00e9rt\u00e9k eltol\u00e1s"
+                            },
+                            "temperature_step": {
+                                "description": "A legkisebb l\u00e9p\u00e9sk\u00f6z a h\u0151m\u00e9rs\u00e9klet v\u00e1ltoztat\u00e1s\u00e1hoz. C\u00e9l\u00e9rt\u00e9k eltol\u00e1s konfigur\u00e1ci\u00f3kn\u00e1l ez az eltol\u00e1s \u00e9rt\u00e9k m\u00e9retez\u00e9si t\u00e9nyez\u0151je.",
+                                "label": "H\u0151m\u00e9rs\u00e9klet l\u00e9p\u00e9sk\u00f6z"
+                            },
+                            "title": "C\u00e9lh\u0151m\u00e9rs\u00e9klet"
+                        }
+                    }
+                },
+                "cover": {
+                    "description": "A KNX red\u0151ny platform red\u0151nyhajt\u00f3m\u0171vek fel\u00fclet\u00e9\u00fcl szolg\u00e1l.",
+                    "knx": {
+                        "ga_angle": {
+                            "label": "D\u0151l\u00e9ssz\u00f6g"
+                        },
+                        "ga_position_set": {
+                            "description": "Csoportc\u00edmek \u00faj abszol\u00fat poz\u00edci\u00f3 be\u00e1ll\u00edt\u00e1s\u00e1hoz.",
+                            "label": "Poz\u00edci\u00f3 be\u00e1ll\u00edt\u00e1sa"
+                        },
+                        "ga_position_state": {
+                            "description": "Az aktu\u00e1lis poz\u00edci\u00f3t jelent\u0151 csoportc\u00edmek.",
+                            "label": "Jelenlegi poz\u00edci\u00f3"
+                        },
+                        "ga_step": {
+                            "description": "Csoportc\u00edmek l\u00e9p\u00e9senk\u00e9nti mozg\u00e1shoz. A red\u0151ny meg\u00e1ll\u00edt\u00e1s\u00e1ra szolg\u00e1l, ha nincs k\u00fcl\u00f6n meg\u00e1ll\u00edt\u00f3 c\u00edm.",
+                            "label": "L\u00e9p\u00e9senk\u00e9nti mozgat\u00e1s"
+                        },
+                        "ga_stop": {
+                            "description": "Csoportc\u00edmek a mozg\u00e1s meg\u00e1ll\u00edt\u00e1s\u00e1hoz.",
+                            "label": "Meg\u00e1ll\u00edt\u00e1s"
+                        },
+                        "ga_up_down": {
+                            "description": "Teljes mozg\u00e1st kiv\u00e1lt\u00f3 csoportc\u00edmek.",
+                            "label": "Nyit\u00e1s/Z\u00e1r\u00e1s vez\u00e9rl\u00e9s"
+                        },
+                        "invert_angle": {
+                            "description": "Ford\u00edtsa meg az adatcsomagot a feldolgoz\u00e1s el\u0151tt. Enged\u00e9lyezze, ha a KNX a 0%-ot teljesen z\u00e1rtk\u00e9nt jelzi.",
+                            "label": "Sz\u00f6gek megford\u00edt\u00e1sa"
+                        },
+                        "invert_position": {
+                            "description": "Ford\u00edtsa meg az adatcsomagot a feldolgoz\u00e1s el\u0151tt. Enged\u00e9lyezze, ha a KNX a 0%-ot teljesen z\u00e1rtk\u00e9nt jelzi.",
+                            "label": "Poz\u00edci\u00f3 megford\u00edt\u00e1sa"
+                        },
+                        "invert_updown": {
+                            "description": "Alap\u00e9rtelmez\u00e9s szerint a FEL (0) parancs nyitja a red\u0151nyt, a LE (1) parancs z\u00e1rja. Enged\u00e9lyezze ezt a be\u00e1ll\u00edt\u00e1st a nyit\u00e1s/z\u00e1r\u00e1s parancsok megford\u00edt\u00e1s\u00e1hoz a KNX v\u00e9grehajt\u00f3 fel\u00e9/fel\u0151l.",
+                            "label": "Nyit\u00e1s/Z\u00e1r\u00e1s megford\u00edt\u00e1sa"
+                        },
+                        "section_position_control": {
+                            "description": "Fed\u00e9l poz\u00edci\u00f3j\u00e1nak vez\u00e9rl\u00e9se.",
+                            "title": "Poz\u00edci\u00f3"
+                        },
+                        "section_tilt_control": {
+                            "description": "A lamell\u00e1k d\u0151l\u00e9ssz\u00f6g\u00e9nek szab\u00e1lyz\u00e1sa.",
+                            "title": "D\u0151l\u00e9s"
+                        },
+                        "section_travel_time": {
+                            "description": "A red\u0151ny k\u00f6ztes helyzet\u00e9nek kisz\u00e1m\u00edt\u00e1s\u00e1hoz haszn\u00e1latos mozg\u00e1s k\u00f6zben.",
+                            "title": "Utaz\u00e1si id\u0151"
+                        },
+                        "travelling_time_down": {
+                            "description": "Az az id\u0151 m\u00e1sodpercben, amennyire a fed\u00e9lnek sz\u00fcks\u00e9ge van a teljes lecsuk\u00f3d\u00e1shoz.",
+                            "label": "Z\u00e1r\u00e1si id\u0151"
+                        },
+                        "travelling_time_up": {
+                            "description": "Az az id\u0151 m\u00e1sodpercben, amennyire a fed\u00e9lnek sz\u00fcks\u00e9ge van a teljes kinyit\u00e1shoz.",
+                            "label": "Nyit\u00e1si id\u0151"
+                        }
+                    }
+                },
+                "date": {
+                    "description": "A KNX d\u00e1tum platform d\u00e1tum objektumok fel\u00fcletek\u00e9nt haszn\u00e1latos.",
+                    "knx": {
+                        "ga_date": {
+                            "description": "A d\u00e1tum objektum csoportc\u00edme.",
+                            "label": "D\u00e1tum"
+                        }
+                    }
+                },
+                "datetime": {
+                    "description": "A KNX d\u00e1tum/id\u0151 platform d\u00e1tum \u00e9s id\u0151 objektumokhoz haszn\u00e1lt fel\u00fcletk\u00e9nt szolg\u00e1l.",
+                    "knx": {
+                        "ga_datetime": {
+                            "description": "A d\u00e1tum \u00e9s id\u0151 objektum csoportc\u00edme.",
+                            "label": "D\u00e1tum \u00e9s id\u0151"
+                        }
+                    }
+                },
+                "fan": {
+                    "description": "A KNX ventil\u00e1tor platform ventil\u00e1tor m\u0171k\u00f6dtet\u0151kh\u00f6z haszn\u00e1lt fel\u00fcletk\u00e9nt szolg\u00e1l.",
+                    "knx": {
+                        "ga_oscillation": {
+                            "description": "A ventil\u00e1tor oszcill\u00e1ci\u00f3j\u00e1nak ki/bekapcsol\u00e1sa.",
+                            "label": "Oszcill\u00e1ci\u00f3"
+                        },
+                        "ga_switch": {
+                            "description": "Csoportc\u00edm a ventil\u00e1tor be/kikapcsol\u00e1s\u00e1hoz.",
+                            "label": "Kapcsol\u00f3"
+                        },
+                        "speed": {
+                            "description": "A ventil\u00e1tor sebess\u00e9g\u00e9nek vez\u00e9rl\u00e9se.",
+                            "ga_speed": {
+                                "description": "Csoportc\u00edm a ventil\u00e1tor aktu\u00e1lis sebess\u00e9g\u00e9nek sz\u00e1zal\u00e9kos \u00e9rt\u00e9kk\u00e9nt t\u00f6rt\u00e9n\u0151 vez\u00e9rl\u00e9s\u00e9hez.",
+                                "label": "Sebess\u00e9g"
+                            },
+                            "ga_step": {
+                                "description": "Csoportc\u00edm az aktu\u00e1lis sebess\u00e9gfokozat vez\u00e9rl\u00e9s\u00e9hez.",
+                                "label": "Fokozat"
+                            },
+                            "max_step": {
+                                "description": "A ventil\u00e1tor sebess\u00e9g l\u00e9p\u00e9seinek sz\u00e1ma (a kikapcsolt \u00e1llapot nem sz\u00e1m\u00edt).",
+                                "label": "Ventil\u00e1tor fokozatok"
+                            },
+                            "options": {
+                                "percentage_mode": {
+                                    "description": "A ventil\u00e1tor sebess\u00e9g\u00e9nek be\u00e1ll\u00edt\u00e1sa sz\u00e1zal\u00e9kos \u00e9rt\u00e9kk\u00e9nt (0-100%).",
+                                    "label": "Sz\u00e1zal\u00e9k"
+                                },
+                                "step_mode": {
+                                    "description": "A ventil\u00e1tor sebess\u00e9g\u00e9nek be\u00e1ll\u00edt\u00e1sa r\u00f6gz\u00edtett l\u00e9p\u00e9sekben.",
+                                    "label": "Fokozatok"
+                                }
+                            },
+                            "title": "Ventil\u00e1tor sebess\u00e9g"
+                        }
+                    }
+                },
+                "light": {
+                    "description": "A KNX vil\u00e1g\u00edt\u00e1s platform interf\u00e9szk\u00e9nt szolg\u00e1l a dimmel\u00e9sre alkalmas m\u0171k\u00f6dtet\u0151k, LED vez\u00e9rl\u0151k, DALI \u00e1tj\u00e1r\u00f3k \u00e9s hasonl\u00f3k sz\u00e1m\u00e1ra.",
+                    "knx": {
+                        "color": {
+                            "description": "A l\u00e1mpa sz\u00edn\u00e9nek szab\u00e1lyz\u00e1sa.",
+                            "ga_blue_brightness": {
+                                "description": "Csoportc\u00edm a sz\u00edncsatorna f\u00e9nyerej\u00e9nek vez\u00e9rl\u00e9s\u00e9hez. K\u00f6telez\u0151.",
+                                "label": "K\u00e9k f\u00e9nyer\u0151"
+                            },
+                            "ga_blue_switch": {
+                                "description": "Csoportc\u00edm a sz\u00edncsatorna be-/kikapcsol\u00e1s\u00e1hoz.",
+                                "label": "K\u00e9k kapcsol\u00f3"
+                            },
+                            "ga_color": {
+                                "label": "Sz\u00edn c\u00edmek",
+                                "options": {
+                                    "232_600": "RGB",
+                                    "242_600": "XYY",
+                                    "251_600": "RGBW"
+                                }
+                            },
+                            "ga_green_brightness": {
+                                "description": "Csoportc\u00edm a sz\u00edncsatorna f\u00e9nyerej\u00e9nek vez\u00e9rl\u00e9s\u00e9hez. K\u00f6telez\u0151.",
+                                "label": "Z\u00f6ld f\u00e9nyer\u0151"
+                            },
+                            "ga_green_switch": {
+                                "description": "Csoportc\u00edm a sz\u00edncsatorna be-/kikapcsol\u00e1s\u00e1hoz.",
+                                "label": "Z\u00f6ld kapcsol\u00f3"
+                            },
+                            "ga_hue": {
+                                "description": "A l\u00e1mpa sz\u00edn\u00e1rnyalat\u00e1nak szab\u00e1lyz\u00e1sa.",
+                                "label": "Sz\u00edn\u00e1rnyalat"
+                            },
+                            "ga_red_brightness": {
+                                "description": "Csoportc\u00edm a sz\u00edncsatorna f\u00e9nyerej\u00e9nek vez\u00e9rl\u00e9s\u00e9hez. K\u00f6telez\u0151.",
+                                "label": "Piros f\u00e9nyer\u0151"
+                            },
+                            "ga_red_switch": {
+                                "description": "Csoportc\u00edm a sz\u00edncsatorna be-/kikapcsol\u00e1s\u00e1hoz.",
+                                "label": "Piros kapcsol\u00f3"
+                            },
+                            "ga_saturation": {
+                                "description": "A l\u00e1mpa tel\u00edtetts\u00e9g\u00e9nek szab\u00e1lyz\u00e1sa.",
+                                "label": "Tel\u00edtetts\u00e9g"
+                            },
+                            "ga_white_brightness": {
+                                "description": "Csoportc\u00edm a sz\u00edncsatorna f\u00e9nyerej\u00e9nek vez\u00e9rl\u00e9s\u00e9hez.",
+                                "label": "Feh\u00e9r f\u00e9nyer\u0151"
+                            },
+                            "ga_white_switch": {
+                                "description": "Csoportc\u00edm a sz\u00edncsatorna be-/kikapcsol\u00e1s\u00e1hoz.",
+                                "label": "Feh\u00e9r kapcsol\u00f3"
+                            },
+                            "options": {
+                                "hsv_addresses": {
+                                    "description": "Sz\u00edn\u00e1rnyalat, tel\u00edtetts\u00e9g \u00e9s f\u00e9nyer\u0151 szab\u00e1lyoz\u00e1sa k\u00fcl\u00f6n \u00e1ll\u00f3 csoportc\u00edmek seg\u00edts\u00e9g\u00e9vel.",
+                                    "label": "HSV"
+                                },
+                                "individual_addresses": {
+                                    "description": "RGB(W) k\u00fcl\u00f6n \u00e1ll\u00f3 csoportc\u00edmek haszn\u00e1lat\u00e1val az egyes sz\u00edncsatorn\u00e1k \u00e1llapota \u00e9s f\u00e9nyereje sz\u00e1m\u00e1ra.",
+                                    "label": "Egyedi c\u00edmek"
+                                },
+                                "single_address": {
+                                    "description": "RGB, RGBW vagy XYY sz\u00ednvez\u00e9rl\u00e9s egyetlen csoportc\u00edmen kereszt\u00fcl.",
+                                    "label": "Egyetlen c\u00edm"
+                                }
+                            },
+                            "title": "Sz\u00edn"
+                        },
+                        "color_temp_max": {
+                            "label": "Leghidegebb sz\u00ednh\u0151m\u00e9rs\u00e9klet"
+                        },
+                        "color_temp_min": {
+                            "label": "Legmelegebb sz\u00ednh\u0151m\u00e9rs\u00e9klet"
+                        },
+                        "ga_brightness": {
+                            "description": "A l\u00e1mpa abszol\u00fat f\u00e9nyerej\u00e9nek vez\u00e9rl\u00e9se.",
+                            "label": "F\u00e9nyer\u0151"
+                        },
+                        "ga_color_temp": {
+                            "label": "Sz\u00ednh\u0151m\u00e9rs\u00e9klet c\u00edmek",
+                            "options": {
+                                "5_001": "Sz\u00e1zal\u00e9k",
+                                "7_600": "Kelvin",
+                                "9": "2 b\u00e1jtos lebeg\u0151pontos"
+                            }
+                        },
+                        "ga_switch": {
+                            "description": "A l\u00e1mpa be-/kikapcsol\u00e1sa.",
+                            "label": "Kapcsol\u00f3"
+                        },
+                        "section_color_temp": {
+                            "description": "A l\u00e1mpa sz\u00ednh\u0151m\u00e9rs\u00e9klet\u00e9nek vez\u00e9rl\u00e9se.",
+                            "title": "Sz\u00ednh\u0151m\u00e9rs\u00e9klet"
+                        }
+                    }
+                },
+                "notify": {
+                    "description": "A KNX \u00e9rtes\u00edt\u00e9si platform lehet\u0151v\u00e9 teszi sz\u00f6veges \u00fczenetek k\u00fcld\u00e9s\u00e9t a KNX-buszra.",
+                    "knx": {
+                        "ga_send": {
+                            "description": "A csoportc\u00edm, amelyre az \u00fczenetek k\u00fcld\u00e9sre ker\u00fclnek.",
+                            "label": "C\u00edm"
+                        }
+                    }
+                },
+                "number": {
+                    "description": "Entit\u00e1s numerikus adatpontokhoz. H\u0151m\u00e9rs\u00e9klet, sz\u00e1zal\u00e9k, stb.",
+                    "knx": {
+                        "device_class": {
+                            "description": "A DPT alap\u00e9rtelmezett eszk\u00f6zoszt\u00e1ly\u00e1nak fel\u00fclb\u00edr\u00e1l\u00e1sa.",
+                            "label": "Eszk\u00f6zoszt\u00e1ly"
+                        },
+                        "ga_sensor": {
+                            "description": "Az \u00e9rt\u00e9ket k\u00e9pvisel\u0151 csoportc\u00edm.",
+                            "label": "\u00c9rt\u00e9k"
+                        },
+                        "max": {
+                            "description": "A DPT maxim\u00e1lisan be\u00e1ll\u00edthat\u00f3 \u00e9rt\u00e9k\u00e9nek fel\u00fclb\u00edr\u00e1l\u00e1sa.",
+                            "label": "Maxim\u00e1lis \u00e9rt\u00e9k"
+                        },
+                        "min": {
+                            "description": "A DPT minim\u00e1lisan be\u00e1ll\u00edthat\u00f3 \u00e9rt\u00e9k\u00e9nek fel\u00fclb\u00edr\u00e1l\u00e1sa.",
+                            "label": "Minim\u00e1lis \u00e9rt\u00e9k"
+                        },
+                        "mode": {
+                            "description": "V\u00e1lassza ki, hogyan jelenjen meg az entit\u00e1s a Home Assistantban.",
+                            "label": "M\u00f3d",
+                            "options": {
+                                "auto": "Automatikus",
+                                "box": "Beviteli mez\u0151",
+                                "slider": "Cs\u00faszka"
+                            }
+                        },
+                        "section_advanced_options": {
+                            "description": "Az alap\u00e9rtelmezett DPT-alap\u00fa entit\u00e1s attrib\u00fatumok fel\u00fclb\u00edr\u00e1l\u00e1sa.",
+                            "title": "Fel\u00fclb\u00edr\u00e1l\u00e1sok"
+                        },
+                        "step": {
+                            "description": "A DPT legkisebb l\u00e9p\u00e9sk\u00f6z\u00e9nek fel\u00fclb\u00edr\u00e1l\u00e1sa az \u00e9rt\u00e9k v\u00e1ltoztat\u00e1s\u00e1hoz.",
+                            "label": "L\u00e9p\u00e9sk\u00f6z"
+                        },
+                        "unit_of_measurement": {
+                            "description": "A DPT alap\u00e9rtelmezett m\u00e9rt\u00e9kegys\u00e9g\u00e9nek fel\u00fclb\u00edr\u00e1l\u00e1sa.",
+                            "label": "M\u00e9rt\u00e9kegys\u00e9g"
+                        }
+                    }
+                },
+                "scene": {
+                    "description": "Egy KNX entit\u00e1s aktiv\u00e1lhat egy KNX jelenetet \u00e9s friss\u00fcl, amikor a jelenet sz\u00e1ma be\u00e9rkezik.",
+                    "knx": {
+                        "ga_scene": {
+                            "description": "Csoportc\u00edm egy jelenet aktiv\u00e1l\u00e1s\u00e1hoz.",
+                            "label": "Jelenet"
+                        },
+                        "scene_number": {
+                            "description": "A jelenet sz\u00e1ma, amelyhez ez az entit\u00e1s tartozik.",
+                            "label": "Jelenet sz\u00e1ma"
+                        }
+                    }
+                },
+                "select": {
+                    "description": "A KNX kiv\u00e1laszt\u00f3 platform lehet\u0151v\u00e9 teszi elnevezett opci\u00f3k list\u00e1j\u00e1nak megjelen\u00edt\u00e9s\u00e9t, amelyek mindegyike egy, a KNX-buszra k\u00fcld\u00f6tt \u00e9s onnan olvasott \u00e9rt\u00e9khez van rendelve.",
+                    "knx": {
+                        "options_source": {
+                            "custom_options": {
+                                "description": "Hat\u00e1rozza meg a kiv\u00e1laszthat\u00f3 opci\u00f3kat \u00e9s az egyes opci\u00f3k \u00e1ltal k\u00fcld\u00f6tt \u00e9rt\u00e9ket.",
+                                "label": "Opci\u00f3k"
+                            },
+                            "description": "V\u00e1lassza ki, hogyan legyenek meghat\u00e1rozva a kiv\u00e1laszthat\u00f3 opci\u00f3k.",
+                            "ga_custom": {
+                                "description": "Csoportc\u00edm, amelyre a kiv\u00e1lasztott \u00e9rt\u00e9k elk\u00fcld\u00e9sre ker\u00fcl, \u00e9s amelyr\u0151l beolvas\u00e1sra ker\u00fcl.",
+                                "label": "Csoport c\u00edm"
+                            },
+                            "ga_enum": {
+                                "description": "Csoportc\u00edm, amelyre a kiv\u00e1lasztott \u00e9rt\u00e9k elk\u00fcld\u00e9sre ker\u00fcl, \u00e9s amelyr\u0151l beolvas\u00e1sra ker\u00fcl.",
+                                "label": "Csoport c\u00edm"
+                            },
+                            "options": {
+                                "custom": {
+                                    "description": "Az opci\u00f3k \u00e9s az egyes opci\u00f3k \u00e1ltal k\u00fcld\u00f6tt \u00e9rt\u00e9k k\u00e9zi megad\u00e1sa.",
+                                    "label": "Egy\u00e9ni opci\u00f3k"
+                                },
+                                "from_dpt": {
+                                    "description": "Az opci\u00f3k egy felsorol\u00e1s t\u00edpus\u00fa adatpont-t\u00edpus \u00e9rt\u00e9keib\u0151l sz\u00e1rmaznak.",
+                                    "label": "Opci\u00f3k adatpont-t\u00edpusb\u00f3l"
+                                }
+                            },
+                            "title": "Opci\u00f3k"
+                        }
+                    }
+                },
+                "sensor": {
+                    "description": "Csak olvashat\u00f3 entit\u00e1s numerikus vagy sz\u00f6veges adatpontokhoz. H\u0151m\u00e9rs\u00e9klet, sz\u00e1zal\u00e9k stb.",
+                    "knx": {
+                        "always_callback": {
+                            "description": "Minden friss\u00edt\u00e9st \u00edrjon az \u00e1llapotg\u00e9pbe, m\u00e9g akkor is, ha az adat ugyanaz.",
+                            "label": "Friss\u00edt\u00e9s k\u00e9nyszer\u00edt\u00e9se"
+                        },
+                        "device_class": {
+                            "description": "A DPT alap\u00e9rtelmezett eszk\u00f6zoszt\u00e1ly\u00e1nak fel\u00fclb\u00edr\u00e1l\u00e1sa.",
+                            "label": "Eszk\u00f6zoszt\u00e1ly"
+                        },
+                        "ga_sensor": {
+                            "description": "Az \u00e1llapotot k\u00e9pvisel\u0151 csoportc\u00edm.",
+                            "label": "\u00c1llapot"
+                        },
+                        "section_advanced_options": {
+                            "description": "Az alap\u00e9rtelmezett DPT alap\u00fa szenzor attrib\u00fatumok fel\u00fclb\u00edr\u00e1l\u00e1sa.",
+                            "title": "Fel\u00fclb\u00edr\u00e1l\u00e1sok"
+                        },
+                        "state_class": {
+                            "description": "A DPT alap\u00e9rtelmezett \u00e1llapotoszt\u00e1ly\u00e1nak fel\u00fclb\u00edr\u00e1l\u00e1sa.",
+                            "label": "\u00c1llapotoszt\u00e1ly"
+                        },
+                        "unit_of_measurement": {
+                            "description": "A DPT alap\u00e9rtelmezett m\u00e9rt\u00e9kegys\u00e9g\u00e9nek fel\u00fclb\u00edr\u00e1l\u00e1sa.",
+                            "label": "M\u00e9rt\u00e9kegys\u00e9g"
+                        }
+                    }
+                },
+                "switch": {
+                    "description": "A KNX kapcsol\u00f3 platform kapcsol\u00f3 m\u0171k\u00f6dtet\u0151k interf\u00e9sz\u00e9\u00fcl szolg\u00e1l.",
+                    "knx": {
+                        "ga_switch": {
+                            "description": "Csoportc\u00edm az eszk\u00f6z be- \u00e9s kikapcsol\u00e1s\u00e1hoz.",
+                            "label": "Kapcsol\u00f3"
+                        },
+                        "invert": {
+                            "description": "Adatcsomagok megford\u00edt\u00e1sa feldolgoz\u00e1s vagy k\u00fcld\u00e9s el\u0151tt.",
+                            "label": "Megford\u00edt\u00e1s"
+                        }
+                    }
+                },
+                "text": {
+                    "description": "A KNX sz\u00f6veg platform sz\u00f6vegobjektumok interf\u00e9szek\u00e9nt szolg\u00e1l.",
+                    "knx": {
+                        "ga_text": {
+                            "description": "A sz\u00f6vegobjektum csoportc\u00edme.",
+                            "label": "Sz\u00f6veg"
+                        },
+                        "mode": {
+                            "description": "V\u00e1lassza ki, hogyan jelenjen meg az entit\u00e1s a Home Assistantban.",
+                            "label": "M\u00f3d",
+                            "options": {
+                                "password": "Jelsz\u00f3",
+                                "text": "Sz\u00f6veg"
+                            }
+                        }
+                    }
+                },
+                "time": {
+                    "description": "A KNX id\u0151 platform id\u0151 objektumokhoz haszn\u00e1lt fel\u00fcletk\u00e9nt szolg\u00e1l.",
+                    "knx": {
+                        "ga_time": {
+                            "description": "Az id\u0151 objektum csoportc\u00edme.",
+                            "label": "Id\u0151"
+                        }
+                    }
+                },
+                "title": "KNX entit\u00e1s l\u00e9trehoz\u00e1sa",
+                "type_selection": {
+                    "header": "Entit\u00e1s t\u00edpus kiv\u00e1laszt\u00e1sa"
+                },
+                "weather": {
+                    "description": "A KNX id\u0151j\u00e1r\u00e1s platform fel\u00fcletk\u00e9nt szolg\u00e1l a KNX id\u0151j\u00e1r\u00e1s\u00e1llom\u00e1sokhoz.",
+                    "knx": {
+                        "ga_air_pressure": {
+                            "description": "Csoportc\u00edm az aktu\u00e1lis l\u00e9gnyom\u00e1s olvas\u00e1s\u00e1hoz.",
+                            "label": "L\u00e9gnyom\u00e1s"
+                        },
+                        "ga_brightness_east": {
+                            "description": "Csoportc\u00edm a keleti ir\u00e1ny\u00fa aktu\u00e1lis f\u00e9nyer\u0151ss\u00e9g olvas\u00e1s\u00e1hoz.",
+                            "label": "F\u00e9nyer\u0151ss\u00e9g (kelet)"
+                        },
+                        "ga_brightness_north": {
+                            "description": "Csoportc\u00edm az \u00e9szaki ir\u00e1ny\u00fa aktu\u00e1lis f\u00e9nyer\u0151ss\u00e9g olvas\u00e1s\u00e1hoz.",
+                            "label": "F\u00e9nyer\u0151ss\u00e9g (\u00e9szak)"
+                        },
+                        "ga_brightness_south": {
+                            "description": "Csoportc\u00edm a d\u00e9li ir\u00e1ny\u00fa aktu\u00e1lis f\u00e9nyer\u0151ss\u00e9g olvas\u00e1s\u00e1hoz.",
+                            "label": "F\u00e9nyer\u0151ss\u00e9g (d\u00e9l)"
+                        },
+                        "ga_brightness_west": {
+                            "description": "Csoportc\u00edm a nyugati ir\u00e1ny\u00fa aktu\u00e1lis f\u00e9nyer\u0151ss\u00e9g olvas\u00e1s\u00e1hoz.",
+                            "label": "F\u00e9nyer\u0151ss\u00e9g (nyugat)"
+                        },
+                        "ga_day_night": {
+                            "description": "Csoportc\u00edm annak olvas\u00e1s\u00e1hoz, hogy nappal vagy \u00e9jszaka van.",
+                            "label": "Nappal/\u00e9jszaka"
+                        },
+                        "ga_frost_alarm": {
+                            "description": "Csoportc\u00edm annak olvas\u00e1s\u00e1hoz, hogy a fagyriaszt\u00e1s akt\u00edv-e.",
+                            "label": "Fagyriaszt\u00e1s"
+                        },
+                        "ga_humidity": {
+                            "description": "Csoportc\u00edm az aktu\u00e1lis p\u00e1ratartalom olvas\u00e1s\u00e1hoz.",
+                            "label": "P\u00e1ratartalom"
+                        },
+                        "ga_rain_alarm": {
+                            "description": "Csoportc\u00edm annak olvas\u00e1s\u00e1hoz, hogy az es\u0151riaszt\u00e1s akt\u00edv-e.",
+                            "label": "Es\u0151riaszt\u00e1s"
+                        },
+                        "ga_temperature": {
+                            "description": "Csoportc\u00edm az aktu\u00e1lis k\u00fcls\u0151 h\u0151m\u00e9rs\u00e9klet olvas\u00e1s\u00e1hoz.",
+                            "label": "H\u0151m\u00e9rs\u00e9klet"
+                        },
+                        "ga_wind_alarm": {
+                            "description": "Csoportc\u00edm annak olvas\u00e1s\u00e1hoz, hogy a sz\u00e9lriaszt\u00e1s akt\u00edv-e.",
+                            "label": "Sz\u00e9lriaszt\u00e1s"
+                        },
+                        "ga_wind_bearing": {
+                            "description": "Csoportc\u00edm az aktu\u00e1lis sz\u00e9lir\u00e1ny olvas\u00e1s\u00e1hoz.",
+                            "label": "Sz\u00e9lir\u00e1ny"
+                        },
+                        "ga_wind_speed": {
+                            "description": "Csoportc\u00edm az aktu\u00e1lis sz\u00e9lsebess\u00e9g olvas\u00e1s\u00e1hoz.",
+                            "label": "Sz\u00e9lsebess\u00e9g"
+                        },
+                        "invert_day_night": {
+                            "description": "Alap\u00e9rtelmez\u00e9s szerint a `0` nappalt, az `1` \u00e9jszak\u00e1t jelent (DPT 1.024). Enged\u00e9lyezze a megford\u00edt\u00e1shoz.",
+                            "label": "Nappal/\u00e9jszaka megford\u00edt\u00e1sa"
+                        },
+                        "section_alarms": {
+                            "description": "Bin\u00e1ris \u00e1llapotok, amelyek az id\u0151j\u00e1r\u00e1si helyzet meghat\u00e1roz\u00e1s\u00e1ra szolg\u00e1lnak.",
+                            "title": "Riaszt\u00e1sok"
+                        },
+                        "section_brightness": {
+                            "description": "Az id\u0151j\u00e1r\u00e1si \u00e1llapot meghat\u00e1roz\u00e1s\u00e1hoz haszn\u00e1lt f\u00e9nyer\u0151ss\u00e9g-\u00e9rt\u00e9kek.",
+                            "title": "F\u00e9nyer\u0151ss\u00e9g"
+                        },
+                        "section_day_night": {
+                            "description": "Az id\u0151j\u00e1r\u00e1si \u00e1llapot meghat\u00e1roz\u00e1s\u00e1hoz haszn\u00e1lt nappal/\u00e9jszaka \u00e1llapot.",
+                            "title": "Nappal/\u00e9jszaka"
+                        }
+                    }
+                },
+                "yaml": {
+                    "mode_hint": "Ez az entit\u00e1s-konfigur\u00e1ci\u00f3 bels\u0151 reprezent\u00e1ci\u00f3ja, amely a Home Assistant k\u00e9s\u0151bbi verzi\u00f3iban v\u00e1ltozhat. A YAML m\u00f3d hibakeres\u00e9sre, valamint konfigur\u00e1ci\u00f3k megoszt\u00e1s\u00e1ra vagy m\u00e1sol\u00e1s\u00e1ra szolg\u00e1l \u2013 mindennapi haszn\u00e1lathoz a vizu\u00e1lis szerkeszt\u0151t javasoljuk.",
+                    "yaml_error": "YAML-hib\u00e1k vannak, ez\u00e9rt nem dolgozhat\u00f3 fel. A vizu\u00e1lis szerkeszt\u0151re v\u00e1lt\u00e1s a f\u00fcgg\u0151ben l\u00e9v\u0151 m\u00f3dos\u00edt\u00e1sok elveszt\u00e9s\u00e9t okozhatja."
+                }
+            },
+            "description": "KNX entit\u00e1sok hozz\u00e1ad\u00e1sa \u00e9s kezel\u00e9se",
+            "edit": {
+                "title": "Entit\u00e1s szerkeszt\u00e9se"
+            },
+            "title": "Entit\u00e1sok"
+        },
+        "expose": {
+            "create": {
+                "add_expose": "Kitetts\u00e9g hozz\u00e1ad\u00e1sa",
+                "attribute": {
+                    "description": "Az entit\u00e1s \u00e1llapota helyett egy adott attrib\u00fatum\u00e1nak v\u00e1ltoz\u00e1sait teszi k\u00f6zz\u00e9. Opcion\u00e1lis. Ha az attrib\u00fatum nincs be\u00e1ll\u00edtva, az entit\u00e1s \u00e1llapota ker\u00fcl k\u00f6zz\u00e9t\u00e9telre."
+                },
+                "cooldown": {
+                    "description": "Minim\u00e1lis id\u0151 az egym\u00e1st k\u00f6vet\u0151 k\u00fcld\u00e9sek k\u00f6z\u00f6tt. Ez haszn\u00e1lhat\u00f3 a KNX buszon a nagy forgalom megel\u0151z\u00e9s\u00e9re, amikor az \u00e9rt\u00e9kek nagyon gyakran v\u00e1ltoznak. Csak a legfrissebb \u00e9rt\u00e9k ker\u00fcl elk\u00fcld\u00e9sre a leh\u0171l\u00e9si id\u0151szak alatt.",
+                    "label": "Leh\u0171l\u00e9si id\u0151"
+                },
+                "copy_info": "A(z) {entity_name} ({entity_id}) be\u00e1ll\u00edt\u00e1sainak m\u00e1sol\u00e1sa.",
+                "default": {
+                    "description": "Az elk\u00fcldend\u0151 \u00e9rt\u00e9k, ha az entit\u00e1s \u00e1llapota `nem el\u00e9rhet\u0151` vagy `ismeretlen`, illetve ha az attrib\u00fatum nincs be\u00e1ll\u00edtva. Ha a `default` nincs megadva, ezekben az esetekben semmi sem ker\u00fcl elk\u00fcld\u00e9sre, de az utolj\u00e1ra ismert \u00e9rt\u00e9k tov\u00e1bbra is el\u00e9rhet\u0151 marad olvas\u00e1si k\u00e9r\u00e9sekhez.",
+                    "label": "Alap\u00e9rtelmezett \u00e9rt\u00e9k"
+                },
+                "entity": {
+                    "description": "Home Assistant entit\u00e1s, amelynek \u00e1llapotv\u00e1ltoz\u00e1sait k\u00f6zz\u00e9teszi a KNX buszon.",
+                    "label": "Entit\u00e1s"
+                },
+                "ga": {
+                    "label": "Csoport c\u00edm"
+                },
+                "load_error": "Hiba t\u00f6rt\u00e9nt a kiaj\u00e1nl\u00e1si konfigur\u00e1ci\u00f3 bet\u00f6lt\u00e9sekor.",
+                "loading": "Kiaj\u00e1nl\u00e1si konfigur\u00e1ci\u00f3 bet\u00f6lt\u00e9se.",
+                "notes": {
+                    "label": "Megjegyz\u00e9sek",
+                    "placeholder": "Itt adhatja hozz\u00e1 megjegyz\u00e9seit..."
+                },
+                "periodic_send": {
+                    "description": "Id\u0151intervallum az aktu\u00e1lis \u00e9rt\u00e9k automatikus \u00fajrak\u00fcld\u00e9s\u00e9hez a KNX buszra, akkor is, ha nem v\u00e1ltozott.",
+                    "label": "Id\u0151szakos k\u00fcld\u00e9s intervalluma"
+                },
+                "respond_to_read": {
+                    "description": "V\u00e1laszol\u00e1s a be\u00e1ll\u00edtott k\u00fcld\u0151 c\u00edmre \u00e9rkez\u0151 GroupValueRead t\u00e1viratokra.",
+                    "label": "V\u00e1laszol az olvas\u00e1sra"
+                },
+                "section_advanced_options": {
+                    "title": "Speci\u00e1lis be\u00e1ll\u00edt\u00e1sok"
+                },
+                "send_on_init": {
+                    "description": "Az \u00e9rt\u00e9k elk\u00fcld\u00e9se a KNX-buszra a kiaj\u00e1nl\u00e1s inicializ\u00e1l\u00e1sakor. Ha le van tiltva, az els\u0151 telegramot egy \u00e1llapotv\u00e1ltoz\u00e1s v\u00e1ltja ki.",
+                    "label": "K\u00fcld\u00e9s inicializ\u00e1l\u00e1skor"
+                },
+                "show_raw_values": "Nyers \u00e9rt\u00e9kek megjelen\u00edt\u00e9se",
+                "title": "Kitetts\u00e9g hozz\u00e1ad\u00e1sa",
+                "validation_error": "\u00c9rv\u00e9nyes\u00edt\u00e9si hiba",
+                "value_template": {
+                    "description": "Opcion\u00e1lisan \u00e1talak\u00edtja az entit\u00e1s \u00e1llapot\u00e1t vagy attrib\u00fatum \u00e9rt\u00e9k\u00e9t sablon seg\u00edts\u00e9g\u00e9vel, miel\u0151tt elk\u00fcldi a KNX-re. A sablon az entit\u00e1s \u00e1llapot\u00e1t vagy attrib\u00fatum \u00e9rt\u00e9k\u00e9t `value` v\u00e1ltoz\u00f3k\u00e9nt kapja meg.",
+                    "label": "\u00c9rt\u00e9k sablon"
+                },
+                "yaml": {
+                    "mode_hint": "Ez a k\u00f6zz\u00e9t\u00e9teli konfigur\u00e1ci\u00f3 bels\u0151 reprezent\u00e1ci\u00f3ja, amely a Home Assistant k\u00e9s\u0151bbi verzi\u00f3iban v\u00e1ltozhat. A YAML m\u00f3d hibakeres\u00e9sre, valamint konfigur\u00e1ci\u00f3k megoszt\u00e1s\u00e1ra vagy m\u00e1sol\u00e1s\u00e1ra szolg\u00e1l \u2013 mindennapi haszn\u00e1lathoz a vizu\u00e1lis szerkeszt\u0151t javasoljuk.",
+                    "yaml_error": "YAML-hib\u00e1k vannak, ez\u00e9rt nem dolgozhat\u00f3 fel. A vizu\u00e1lis szerkeszt\u0151re v\u00e1lt\u00e1s a f\u00fcgg\u0151ben l\u00e9v\u0151 m\u00f3dos\u00edt\u00e1sok elveszt\u00e9s\u00e9t okozhatja."
+                }
+            },
+            "description": "Home Assistant entit\u00e1s \u00e1llapotok k\u00f6zz\u00e9t\u00e9tele a KNX buszon",
+            "title": "Kitetts\u00e9g"
+        },
+        "group_monitor": {
+            "clear_cache": "Gyors\u00edt\u00f3t\u00e1r t\u00f6rl\u00e9se",
+            "columns": {
+                "destination": "C\u00e9l",
+                "destination_name": "C\u00e9l neve",
+                "direction": "Ir\u00e1ny",
+                "payload": "Adatcsomag",
+                "source": "Forr\u00e1s",
+                "source_name": "Forr\u00e1s neve",
+                "time": "Id\u0151",
+                "time_delta": "Id\u0151 \u0394",
+                "type": "T\u00edpus",
+                "value": "\u00c9rt\u00e9k"
+            },
+            "connection_error": {
+                "retry": "\u00dajrapr\u00f3b\u00e1lkoz\u00e1s",
+                "title": "Kapcsol\u00f3d\u00e1si hiba"
+            },
+            "description": "KNX csoportkommunik\u00e1ci\u00f3 figyel\u00e9se",
+            "direction": {
+                "options": {
+                    "incoming": "Bej\u00f6v\u0151",
+                    "outgoing": "Kimen\u0151"
+                }
+            },
+            "filters": {
+                "destination": {
+                    "sort": {
+                        "options": {
+                            "address": "C\u00e9lc\u00edm",
+                            "name": "C\u00e9l neve"
+                        }
+                    }
+                },
+                "source": {
+                    "sort": {
+                        "options": {
+                            "address": "Forr\u00e1sc\u00edm",
+                            "name": "Forr\u00e1s neve"
+                        }
+                    }
+                }
+            },
+            "pause": "Sz\u00fcnet",
+            "paused": {
+                "description": "Az \u00faj t\u00e1viratok nem jelennek meg, am\u00edg nem folytatja a megfigyel\u00e9st.",
+                "title": "Megfigyel\u00e9s sz\u00fcneteltetve"
+            },
+            "project_not_loaded": {
+                "description": "Az eszk\u00f6zneveket \u00e9s a t\u00e1virati \u00e9rt\u00e9keket csak egy ETS-projekt bet\u00f6lt\u00e9se ut\u00e1n lehet megjelen\u00edteni.",
+                "title": "Az ETS-projekt nincs bet\u00f6ltve"
+            },
+            "reload": "Szinkroniz\u00e1l\u00e1s",
+            "resume": "Folytat\u00e1s",
+            "search_label": "{count} telegram keres\u00e9se",
+            "search_label_singular": "{count} telegram keres\u00e9se",
+            "time_delta": {
+                "after": {
+                    "label": "+ Ut\u00e1na (ms)"
+                },
+                "before": {
+                    "label": "- El\u0151tte (ms)"
+                },
+                "description": "A sz\u0171rt telegramok el\u0151tti \u00e9s ut\u00e1ni megadott id\u0151tartamon bel\u00fcli \u00f6sszes telegramot is megjelen\u00edti \u2013 az alkalmazott sz\u0171r\u0151kt\u0151l f\u00fcggetlen\u00fcl. (0 = ki)",
+                "disabled": "A k\u00f6rnyezeti id\u0151tartam haszn\u00e1lat\u00e1hoz \u00e1ll\u00edtson be egy sz\u0171r\u0151t.",
+                "summary": "-{before} ms / +{after} ms id\u0151tartamon bel\u00fcl",
+                "title": "K\u00f6rnyezeti id\u0151tartam"
+            },
+            "time_range": {
+                "description": "Az id\u0151tartom\u00e1ny kiv\u00e1laszt\u00e1sa tov\u00e1bbi adatokat t\u00f6lthet be az el\u0151zm\u00e9nyekb\u0151l.",
+                "now": "most",
+                "options": {
+                    "30_minutes": "Elm\u00falt 30 perc",
+                    "5_minutes": "Elm\u00falt 5 perc",
+                    "6_hours": "Elm\u00falt 6 \u00f3ra"
+                },
+                "partial": "A tartom\u00e1ny nagy, ez\u00e9rt csak egy r\u00e9sze volt bet\u00f6lthet\u0151.",
+                "retention_clamped": "A legr\u00e9gebbi el\u00e9rhet\u0151 adatokhoz igaz\u00edtva.",
+                "select": "V\u00e1lasszon id\u0151tartom\u00e1nyt",
+                "title": "Id\u0151tartom\u00e1ny"
+            },
+            "title": "Csoportfigyel\u0151",
+            "waiting_message": "V\u00e1rakoz\u00e1s telegramokra"
+        },
+        "info": {
+            "connected_to_bus": {
+                "label": "Csatlakozva a buszhoz"
+            },
+            "description": "Verzi\u00f3inform\u00e1ci\u00f3k, KNX projektf\u00e1jl kezel\u00e9se",
+            "individual_address": {
+                "label": "Egy\u00e9ni c\u00edm"
+            },
+            "issue_tracker": {
+                "description": "Ha hib\u00e1t szeretne jelenteni, vagy \u00faj funkci\u00f3t javasolna, hozzon l\u00e9tre egy hibajegyet a GitHub-t\u00e1rol\u00f3nkban"
+            },
+            "my_knx": {
+                "description": "Ha t\u00f6bbet szeretne megtudni a KNX rendszerr\u0151l vagy az ETS-r\u0151l, l\u00e1togasson el ide:"
+            },
+            "project_data": {
+                "delete": "Projektadatok t\u00f6rl\u00e9se",
+                "last_modified": {
+                    "label": "Utols\u00f3 m\u00f3dos\u00edt\u00e1s"
+                },
+                "name": {
+                    "label": "Projekt neve"
+                },
+                "title": "ETS-projektadatok",
+                "tool_version": {
+                    "label": "Eszk\u00f6zverzi\u00f3"
+                },
+                "xknxproject_version": {
+                    "label": "XKNXProject verzi\u00f3ja"
+                }
+            },
+            "project_file": {
+                "description": "A projektf\u00e1jlb\u00f3l kinyerj\u00fck az olyan r\u00e9szleteket, mint a nevek, csoportc\u00edmek, eszk\u00f6z\u00f6k, csoportobjektumok, topol\u00f3gia \u00e9s az \u00e9p\u00fcletszerkezet. A Home Assistant biztons\u00e1gi okokb\u00f3l sem mag\u00e1t az ETS projektf\u00e1jlt, sem annak opcion\u00e1lis jelszav\u00e1t nem t\u00e1rolja.",
+                "title": "ETS projektf\u00e1jl"
+            },
+            "telegram_storage": {
+                "backend": {
+                    "options": {
+                        "memory": "Mem\u00f3ria",
+                        "postgres": "PostgreSQL",
+                        "sqlite": "SQLite"
+                    }
+                },
+                "label": "Telegramok t\u00e1rol\u00e1sa",
+                "limit": {
+                    "label": "Korl\u00e1t"
+                },
+                "retention": {
+                    "day": "1 nap",
+                    "days": "{retention} nap",
+                    "label": "Meg\u0151rz\u00e9s"
+                }
+            },
+            "title": "Inform\u00e1ci\u00f3k"
+        },
+        "project": {
+            "description": "Import\u00e1lt projekt megtekint\u00e9se",
+            "devices": {
+                "channels": "Csatorn\u00e1k",
+                "group_objects": "Csoportobjektumok",
+                "lines": "Vonalak",
+                "locations": "Helysz\u00ednek",
+                "not_found": "Nem tal\u00e1lhat\u00f3 eszk\u00f6z a projektadatokban.",
+                "title": "Eszk\u00f6z\u00f6k"
+            },
+            "group_addresses": {
+                "add_switch": "Kapcsol\u00f3 hozz\u00e1ad\u00e1sa",
+                "columns": {
+                    "address": "C\u00edm",
+                    "description": "Le\u00edr\u00e1s",
+                    "dpt": "DPT",
+                    "last_value": "Utols\u00f3 \u00e9rt\u00e9k",
+                    "updated": "Friss\u00edtve"
+                },
+                "title": "Csoport c\u00edmek",
+                "view_telegrams": "Telegramok megtekint\u00e9se"
+            },
+            "title": "Projekt",
+            "upload_description": "A projektmegjelen\u00edt\u0151 haszn\u00e1lat\u00e1hoz el\u0151sz\u00f6r t\u00f6lts\u00f6n fel egy KNX-projektet!",
+            "version": {
+                "description": "Az ETS-projekt feldolgoz\u00e1s\u00e1hoz haszn\u00e1lt `XKNXProject` verzi\u00f3:",
+                "minimum_required": "minim\u00e1lisan sz\u00fcks\u00e9ges verzi\u00f3",
+                "reimport": "K\u00e9rj\u00fck, k\u00fcldje be \u00fajra az ETS-projektf\u00e1jlt."
+            }
+        },
+        "selectors": {
+            "knx-payload-selector": {
+                "dpt_missing": "Nincs DPT kiv\u00e1lasztva \u2013 a t\u00edpusos m\u00f3d nem \u00e9rhet\u0151 el",
+                "mode": {
+                    "label": "Adatcsomag form\u00e1tuma",
+                    "raw": "Nyers adatcsomag",
+                    "typed": "T\u00edpusos \u00e9rt\u00e9k"
+                },
+                "raw_length": "Adatcsomag hossza",
+                "raw_length_description": "A nyers adatcsomag hossza b\u00e1jtokban. DPT 1, 2 \u00e9s 3 eset\u00e9n haszn\u00e1lja a `0` \u00e9rt\u00e9ket.",
+                "raw_payload": "Nyers adatcsomag"
+            },
+            "knx-select-options-selector": {
+                "add_option": "Opci\u00f3 hozz\u00e1ad\u00e1sa",
+                "option": "Opci\u00f3 neve"
+            }
+        }
+    },
+    "device_automation": {
+        "extra_fields": {
+            "destination": "Csoportc\u00edmek",
+            "group_value_read": "GroupValueRead (Csoport\u00e9rt\u00e9k olvas\u00e1sa)",
+            "group_value_response": "GroupValueResponse (Csoport\u00e9rt\u00e9k v\u00e1lasz)",
+            "group_value_write": "GroupValueWrite (Csoport\u00e9rt\u00e9k \u00edr\u00e1sa)",
+            "incoming": "Bej\u00f6v\u0151",
+            "outgoing": "Kimen\u0151"
+        },
+        "extra_fields_descriptions": {
+            "destination": "Az esem\u00e9nyfigyel\u0151 figyelni fog a megadott csoportc\u00edmekre k\u00fcld\u00f6tt vagy fogadott \u00fczenetekre. Ha nincs c\u00edm kiv\u00e1lasztva, az esem\u00e9ny minden csoportc\u00edmre aktiv\u00e1l\u00f3dik.",
+            "group_value_read": "Figyelje a GroupValueRead \u00fczeneteket. Ezek egy csoportc\u00edm aktu\u00e1lis \u00e9rt\u00e9k\u00e9t k\u00e9rik le.",
+            "group_value_response": "Figyelje a GroupValueResponse \u00fczeneteket. Ezek egy GroupValueRead k\u00e9r\u00e9sre v\u00e1laszolnak.",
+            "group_value_write": "Figyelje a GroupValueWrite \u00fczeneteket. Ezek \u00faj \u00e9rt\u00e9ket \u00edrnak egy csoportc\u00edmre.",
+            "incoming": "Figyelje a KNX buszr\u00f3l \u00e9rkez\u0151 \u00fczeneteket.",
+            "outgoing": "Figyelje a Home Assistant \u00e1ltal a KNX buszra k\u00fcld\u00f6tt \u00fczeneteket."
+        },
+        "trigger_type": {
+            "telegram": "Telegram"
+        }
+    },
+    "entity": {
+        "climate": {
+            "knx_climate": {
+                "state_attributes": {
+                    "preset_mode": {
+                        "name": "Profil",
+                        "state": {
+                            "auto": "Automatikus",
+                            "building_protection": "\u00c9p\u00fcletv\u00e9delem",
+                            "comfort": "Komfort",
+                            "economy": "Takar\u00e9kos",
+                            "standby": "K\u00e9szenl\u00e9tben"
+                        }
+                    }
+                }
+            }
+        },
+        "sensor": {
+            "connected_since": {
+                "name": "Kapcsolat l\u00e9trej\u00f6tt"
+            },
+            "connection_type": {
+                "name": "Kapcsolat t\u00edpusa"
+            },
+            "individual_address": {
+                "name": "Egy\u00e9ni c\u00edm"
+            },
+            "telegram_count": {
+                "name": "\u00dczenetek",
+                "unit_of_measurement": "telegram"
+            },
+            "telegrams_data_secure_undecodable": {
+                "name": "Dek\u00f3dolhatatlan Data Secure t\u00e1viratok",
+                "unit_of_measurement": "hiba"
+            },
+            "telegrams_incoming": {
+                "name": "Be\u00e9rkez\u0151 \u00fczenetek",
+                "unit_of_measurement": "telegram"
+            },
+            "telegrams_incoming_error": {
+                "name": "Be\u00e9rkez\u0151 \u00fczenet hib\u00e1k",
+                "unit_of_measurement": "hiba"
+            },
+            "telegrams_outgoing": {
+                "name": "Kimen\u0151 \u00fczenetek",
+                "unit_of_measurement": "telegram"
+            },
+            "telegrams_outgoing_error": {
+                "name": "Kimen\u0151 \u00fczenet hib\u00e1k",
+                "unit_of_measurement": "hiba"
+            }
+        }
+    },
+    "exceptions": {
+        "device_trigger_invalid_config": {
+            "message": "\u00c9rv\u00e9nytelen KNX-telegram esem\u00e9nyind\u00edt\u00f3 konfigur\u00e1ci\u00f3: {error}"
+        },
+        "integration_not_loaded": {
+            "message": "A KNX integr\u00e1ci\u00f3 nincs bet\u00f6ltve."
+        },
+        "llm_no_project_loaded": {
+            "message": "Nincs bet\u00f6ltve ETS-projekt."
+        },
+        "llm_telegram_store_unavailable": {
+            "message": "A KNX-t\u00e1viratt\u00e1r nincs be\u00e1ll\u00edtva, vagy nem el\u00e9rhet\u0151."
+        },
+        "llm_tool_failed": {
+            "message": "A KNX-eszk\u00f6z h\u00edv\u00e1sa sikertelen: {error}"
+        },
+        "service_event_register_ga_not_found": {
+            "message": "Nem tal\u00e1lhat\u00f3 regisztr\u00e1lt esem\u00e9ny a(z) `{group_addresses}` c\u00edmhez az elt\u00e1vol\u00edt\u00e1shoz."
+        },
+        "service_exposure_remove_not_found": {
+            "message": "Nem tal\u00e1lhat\u00f3 kitetts\u00e9g a(z) `{group_address}` c\u00edmhez, ez\u00e9rt nem lehet elt\u00e1vol\u00edtani."
+        },
+        "service_send_invalid_payload": {
+            "message": "\u00c9rv\u00e9nytelen adat a `knx.send` szolg\u00e1ltat\u00e1shoz. {error}"
+        },
+        "service_send_invalid_type": {
+            "message": "\u00c9rv\u00e9nytelen t\u00edpus a `knx.send` szolg\u00e1ltat\u00e1shoz: {type}"
+        }
+    },
+    "issues": {
+        "data_secure_group_key_issue": {
+            "fix_flow": {
+                "error": {
+                    "keyfile_invalid_signature": "A \".knxkeys\" f\u00e1jl visszafejt\u00e9s\u00e9hez haszn\u00e1lt jelsz\u00f3 helytelen."
+                },
+                "step": {
+                    "secure_knxkeys": {
+                        "data": {
+                            "knxkeys_file": "Kulcstart\u00f3 f\u00e1jl",
+                            "knxkeys_password": "Kulcstart\u00f3 jelsz\u00f3"
+                        },
+                        "data_description": {
+                            "knxkeys_file": "V\u00e1lasszon egy `.knxkeys` f\u00e1jlt, amelyet az ETS-b\u0151l export\u00e1lhatott.",
+                            "knxkeys_password": "A `.knxkeys` f\u00e1jl megnyit\u00e1s\u00e1hoz sz\u00fcks\u00e9ges jelsz\u00f3t az export\u00e1l\u00e1skor lett be\u00e1ll\u00edtva."
+                        },
+                        "description": "A Home Assistant \u00e1ltal haszn\u00e1lt csoportc\u00edmek t\u00e1viratai nem dek\u00f3dolhat\u00f3k, mert hi\u00e1nyoznak vagy \u00e9rv\u00e9nytelenek a Data Secure kulcsok:\n\n{addresses}\n\nA jav\u00edt\u00e1shoz friss\u00edtse a k\u00fcld\u0151 eszk\u00f6z\u00f6k konfigur\u00e1ci\u00f3j\u00e1t az ETS-en kereszt\u00fcl, \u00e9s adjon meg egy friss\u00edtett KNX Keyring f\u00e1jlt. Gy\u0151z\u0151dj\u00f6n meg arr\u00f3l, hogy a Home Assistant \u00e1ltal haszn\u00e1lt csoportc\u00edmek a Home Assistant \u00e1ltal haszn\u00e1lt interf\u00e9szhez vannak t\u00e1rs\u00edtva (`{interface}` amikor a hiba utolj\u00e1ra el\u0151fordult).",
+                        "title": "KNX kulcskarika friss\u00edt\u00e9se"
+                    }
+                }
+            },
+            "title": "A KNX Data Secure t\u00e1viratok nem dek\u00f3dolhat\u00f3k"
+        },
+        "entity_validation_error": {
+            "description": "A k\u00f6vetkez\u0151 KNX {platform} entit\u00e1sok t\u00e1rolt konfigur\u00e1ci\u00f3ja \u00e9rv\u00e9nytelen, ez\u00e9rt nem lettek be\u00e1ll\u00edtva:\n\n{entities}\n\nJav\u00edtsa vagy t\u00f6r\u00f6lje \u0151ket. A r\u00e9szletek\u00e9rt ellen\u0151rizze a napl\u00f3kat.",
+            "title": "\u00c9rv\u00e9nytelen KNX entit\u00e1skonfigur\u00e1ci\u00f3"
+        },
+        "telegram_storage_error": {
+            "description": "A be\u00e1ll\u00edtott KNX telegram-t\u00e1rol\u00e1si h\u00e1tt\u00e9rrendszer inicializ\u00e1l\u00e1sa sikertelen. Ennek k\u00f6vetkezt\u00e9ben a KNX telegramok jelenleg nem ker\u00fclnek t\u00e1rol\u00e1sra. A r\u00e9szletek\u00e9rt ellen\u0151rizze a napl\u00f3kat, \u00e9s gy\u0151z\u0151dj\u00f6n meg arr\u00f3l, hogy az adatb\u00e1zis el\u00e9rhet\u0151.",
+            "title": "KNX telegram-t\u00e1rol\u00e1si hiba"
+        }
+    },
+    "options": {
+        "error": {
+            "cannot_connect": "Sikertelen csatlakoz\u00e1s",
+            "database_missing": "A megadott adatb\u00e1zis nem l\u00e9tezik.",
+            "host_unreachable": "Az adatb\u00e1zis-kiszolg\u00e1l\u00f3 nem \u00e9rhet\u0151 el.",
+            "invalid_auth": "\u00c9rv\u00e9nytelen hiteles\u00edt\u00e9s",
+            "missing_dependency": "A sz\u00fcks\u00e9ges adatb\u00e1zis-illeszt\u0151program nincs telep\u00edtve.",
+            "permission": "Nincs megfelel\u0151 jogosults\u00e1g az adatb\u00e1zis el\u00e9r\u00e9s\u00e9hez.",
+            "timeout": "A kapcsolat id\u0151t\u00fall\u00e9p\u00e9s miatt megszakadt."
+        },
+        "step": {
+            "communication_settings": {
+                "data": {
+                    "rate_limit": "Lek\u00e9r\u00e9si korl\u00e1toz\u00e1s",
+                    "state_updater": "\u00c1llapot friss\u00edt\u0151"
+                },
+                "data_description": {
+                    "rate_limit": "Maxim\u00e1lis kimen\u0151 \u00fczenetek m\u00e1sodpercenk\u00e9nti sz\u00e1ma.  \n`0` az \u00e9rt\u00e9khat\u00e1r letilt\u00e1s\u00e1hoz. Aj\u00e1nlott: `0` vagy `20` \u00e9s `40` k\u00f6z\u00f6tt.",
+                    "state_updater": "Be\u00e1ll\u00edtja az alap\u00e9rtelmezett viselked\u00e9st az \u00e1llapotc\u00edmek KNX Buszr\u00f3l t\u00f6rt\u00e9n\u0151 beolvas\u00e1s\u00e1hoz.  \nHa enged\u00e9lyezve van, a Home Assistant figyeli az egyes csoportc\u00edmeket \u00e9s beolvassa azokat a buszr\u00f3l, ha egy \u00f3r\u00e1n bel\u00fcl nem \u00e9rkezett \u00e9rt\u00e9k.  \nHa le van tiltva, az \u00e1llapotc\u00edmeket csak egyszer olvassa be a rendszer a buszkapcsolat l\u00e9trej\u00f6ttekor.  \nEz a viselked\u00e9s az egyes entit\u00e1sokn\u00e1l fel\u00fcl\u00edrhat\u00f3 a `sync_state` opci\u00f3val."
+                },
+                "sections": {
+                    "telegram_store_section": {
+                        "data": {
+                            "telegram_db_backend": "\u00dczenett\u00e1rol\u00e1s h\u00e1tt\u00e9rrendszere",
+                            "telegram_db_load_hours": "Csoportmonitor el\u0151zm\u00e9nyek",
+                            "telegram_db_retention_days": "Meg\u0151rz\u00e9si id\u0151szak"
+                        },
+                        "data_description": {
+                            "telegram_db_backend": "V\u00e1lassza ki, hol legyen t\u00e1rolva a KNX \u00fczenetel\u0151zm\u00e9ny.",
+                            "telegram_db_load_hours": "A csoportmonitor megnyit\u00e1sakor bet\u00f6ltend\u0151 telegram-el\u0151zm\u00e9nyek id\u0151tartama \u00f3r\u00e1kban.",
+                            "telegram_db_retention_days": "A telegram-el\u0151zm\u00e9nyek meg\u0151rz\u00e9si ideje napokban. A r\u00e9gebbi telegramok minden \u00e9jjel automatikusan t\u00f6rl\u0151dnek, hajnali 3 \u00f3rakor. A `0` \u00e9rt\u00e9k be\u00e1ll\u00edt\u00e1s\u00e1val minden \u00e9jszakai futtat\u00e1skor az \u00f6sszes telegram-el\u0151zm\u00e9ny t\u00f6rl\u0151dik."
+                        },
+                        "name": "Telegram-t\u00e1rol\u00e1s be\u00e1ll\u00edt\u00e1sai"
+                    }
+                },
+                "title": "Kommunik\u00e1ci\u00f3s be\u00e1ll\u00edt\u00e1sok"
+            },
+            "telegram_store_postgres": {
+                "data": {
+                    "database": "Adatb\u00e1zis neve",
+                    "host": "Hoszt",
+                    "password": "Jelsz\u00f3",
+                    "port": "Port",
+                    "tls": "TLS haszn\u00e1lata",
+                    "user": "Felhaszn\u00e1l\u00f3n\u00e9v"
+                },
+                "data_description": {
+                    "database": "Az adatb\u00e1zis neve, amelyben az \u00fczenetek t\u00e1rolva lesznek.",
+                    "host": "A PostgreSQL-kiszolg\u00e1l\u00f3 \u00e1llom\u00e1sneve vagy IP-c\u00edme.",
+                    "password": "A PostgreSQL-felhaszn\u00e1l\u00f3 jelszava. Hagyja \u00fcresen, ha meg szeretn\u00e9 tartani a jelenlegi jelsz\u00f3t.",
+                    "port": "A port, amelyen a PostgreSQL-szerver figyel.",
+                    "tls": "A PostgreSQL-szerverrel l\u00e9tes\u00edtett kapcsolat titkos\u00edt\u00e1sa (`sslmode=require`). Vegye figyelembe, hogy a szerver tan\u00fas\u00edtv\u00e1nya nincs ellen\u0151rizve.",
+                    "user": "A PostgreSQL-szerveren t\u00f6rt\u00e9n\u0151 hiteles\u00edt\u00e9shez haszn\u00e1lt felhaszn\u00e1l\u00f3n\u00e9v."
+                },
+                "title": "PostgreSQL-kapcsolat"
+            }
+        }
+    },
+    "selector": {
+        "telegram_backend": {
+            "options": {
+                "postgres": "PostgreSQL (k\u00fcls\u0151)",
+                "sqlite": "Bels\u0151 t\u00e1rhely (alap\u00e9rtelmezett)"
+            }
+        }
+    },
+    "services": {
+        "event_register": {
+            "description": "Csoportc\u00edmeket ad hozz\u00e1 vagy t\u00e1vol\u00edt el a knx_event sz\u0171r\u0151b\u0151l a `knx_event` esem\u00e9nyek ind\u00edt\u00e1s\u00e1hoz. Csak az ezzel a m\u0171velettel hozz\u00e1adott c\u00edmek t\u00e1vol\u00edthat\u00f3k el.",
+            "fields": {
+                "address": {
+                    "description": "Csoportc\u00edm(ek), amely(ek)et hozz\u00e1 kell adni vagy el kell t\u00e1vol\u00edtani. List\u00e1k enged\u00e9lyezettek.",
+                    "name": "Csoport c\u00edm"
+                },
+                "remove": {
+                    "description": "A csoportc\u00edm(ek) elt\u00e1vol\u00edt\u00e1sra ker\u00fclnek-e",
+                    "name": "Esem\u00e9ny regisztr\u00e1ci\u00f3j\u00e1nak elt\u00e1vol\u00edt\u00e1sa"
+                },
+                "type": {
+                    "description": "Ha be van \u00e1ll\u00edtva, az adatcsomag a megadott DPT szerint lesz dek\u00f3dolva az esem\u00e9nyadatok `value` kulcs\u00e1ban. \u00c9rv\u00e9nyes \u00e9rt\u00e9kek a KNX \u00e9rz\u00e9kel\u0151t\u00edpusok (l\u00e1sd: {sensor_value_types_url}).",
+                    "name": "\u00c9rt\u00e9k t\u00edpus"
+                }
+            },
+            "name": "knx_event regisztr\u00e1l\u00e1sa"
+        },
+        "exposure_register": {
+            "description": "Kitetts\u00e9geket ad hozz\u00e1 vagy t\u00e1vol\u00edt el a KNX buszr\u00f3l. Csak az ezzel a m\u0171velettel hozz\u00e1adott kitetts\u00e9gek t\u00e1vol\u00edthat\u00f3k el.",
+            "fields": {
+                "address": {
+                    "description": "A csoportc\u00edm \u00e1llapot vagy attrib\u00fatum friss\u00edt\u00e9seket fog kapni. A GroupValueRead k\u00e9r\u00e9sekre v\u00e1laszolni fog. C\u00edmenk\u00e9nt csak egy expoz\u00edci\u00f3 regisztr\u00e1lhat\u00f3.",
+                    "name": "Csoport c\u00edm"
+                },
+                "attribute": {
+                    "description": "Az entit\u00e1s olyan attrib\u00fatuma, amelyet a KNX buszra kell k\u00fcldeni. Ha nincs be\u00e1ll\u00edtva, az \u00e1llapotot k\u00fcldik. P\u00e9ld\u00e1ul egy l\u00e1mpa eset\u00e9ben az \u00e1llapot lehet \u201ebe\u201d vagy \u201eki\u201d - az attrib\u00fatummal megjelen\u00edthet\u0151 a \u201ef\u00e9nyer\u0151\u201d.",
+                    "name": "Entit\u00e1s attrib\u00fatum"
+                },
+                "default": {
+                    "description": "Alap\u00e9rtelmezett \u00e9rt\u00e9k, amelyet a buszhoz k\u00fcld\u00fcnk, ha az \u00e1llapot vagy az attrib\u00fatum \u00e9rt\u00e9ke \"None\". Pl. egy \"off\" \u00e1llapot\u00fa l\u00e1mp\u00e1nak nincs f\u00e9nyer\u0151 attrib\u00fatuma, \u00edgy haszn\u00e1lhat\u00f3 lehet a 0 alap\u00e9rtelmezett \u00e9rt\u00e9k. Ha nincs be\u00e1ll\u00edtva (vagy None), akkor nem k\u00fcld \u00e9rt\u00e9ket a busznak \u00e9s egy GroupReadRequest a c\u00edmhez az utolj\u00e1ra ismert \u00e9rt\u00e9ket adja vissza.",
+                    "name": "Alap\u00e9rtelmezett \u00e9rt\u00e9k"
+                },
+                "entity_id": {
+                    "description": "Az entit\u00e1s azonos\u00edt\u00f3, amelynek \u00e1llapot\u00e1t vagy jellemz\u0151it k\u00f6zz\u00e9 kell tenni.",
+                    "name": "Entit\u00e1s"
+                },
+                "remove": {
+                    "description": "Az expoz\u00edci\u00f3 elt\u00e1vol\u00edt\u00e1sra ker\u00fclj\u00f6n-e. Az elt\u00e1vol\u00edt\u00e1shoz csak a 'C\u00edm' mez\u0151 megad\u00e1sa sz\u00fcks\u00e9ges",
+                    "name": "T\u00e1vol\u00edtsa el az expoz\u00edci\u00f3t"
+                },
+                "type": {
+                    "description": "Az \u00fczenetek a megadott DPT szerint lesznek k\u00f3dolva. A \u201ebinary\u201d \u00e9s minden KNX \u00e9rz\u00e9kel\u0151t\u00edpus \u00e9rv\u00e9nyes \u00e9rt\u00e9k (l\u00e1sd: {sensor_value_types_url}).",
+                    "name": "\u00c9rt\u00e9k t\u00edpus"
+                }
+            },
+            "name": "KNX buszon k\u00f6zz\u00e9tesz"
+        },
+        "read": {
+            "description": "GroupValueRead k\u00e9r\u00e9seket k\u00fcld a KNX buszra. A v\u00e1lasz a `knx_event`-b\u0151l haszn\u00e1lhat\u00f3, \u00e9s feldolgoz\u00e1sra ker\u00fcl a KNX entit\u00e1sokban. Ha a v\u00e1laszadatok k\u00e9r\u00e9se be van kapcsolva, megv\u00e1rja a v\u00e1lasz\u00e1t egyetlen csoportc\u00edmr\u0151l, \u00e9s visszaadja azt.",
+            "fields": {
+                "address": {
+                    "description": "Csoportc\u00edm(ek), ahova olvas\u00e1si k\u00e9relmet kell k\u00fcldeni. A list\u00e1k t\u00f6bb csoportc\u00edmet is beolvasnak.",
+                    "name": "Csoport c\u00edm"
+                }
+            },
+            "name": "Olvas\u00e1s a KNX buszr\u00f3l"
+        },
+        "reload": {
+            "description": "\u00dajrat\u00f6lti a KNX integr\u00e1ci\u00f3t.",
+            "name": "\u00dajrat\u00f6lt\u00e9s"
+        },
+        "send": {
+            "description": "K\u00fcldj\u00f6n tetsz\u0151leges adatokat k\u00f6zvetlen\u00fcl a KNX buszra.",
+            "fields": {
+                "address": {
+                    "description": "Csoportc\u00edm(ek), amely(ek)re \u00edrni kell. A list\u00e1k egym\u00e1s ut\u00e1n t\u00f6bb csoportc\u00edmre is k\u00fcldenek.",
+                    "name": "Csoport c\u00edm"
+                },
+                "payload": {
+                    "description": "Az adatcsomag (payload), amelyet a buszra kell k\u00fcldeni. Az eg\u00e9sz sz\u00e1mokat DPT 1/2/3 adatcsomagk\u00e9nt kezeli. A 6 bitn\u00e9l nagyobb DPT-k eset\u00e9n list\u00e1t kell k\u00fcldeni. Minden \u00e9rt\u00e9k 1 oktettet k\u00e9pvisel (0-255). Eg\u00e9sz\u00edtse ki null\u00e1kkal a DPT b\u00e1jthossz\u00e1nak el\u00e9r\u00e9s\u00e9ig.",
+                    "name": "Adatcsomag"
+                },
+                "response": {
+                    "description": "Az \u00fczenet `GroupValueWrite` helyett `GroupValueResponse`k\u00e9nt legyen-e elk\u00fcldve.",
+                    "name": "K\u00fcld\u00e9s v\u00e1laszk\u00e9nt"
+                },
+                "type": {
+                    "description": "Ha be van \u00e1ll\u00edtva, az adatcsomag nem nyers b\u00e1jtokk\u00e9nt ker\u00fcl elk\u00fcld\u00e9sre, hanem a megadott DPT szerint lesz k\u00f3dolva. \u00c9rv\u00e9nyes \u00e9rt\u00e9kek a KNX \u00e9rz\u00e9kel\u0151t\u00edpusok (l\u00e1sd: {sensor_value_types_url}).",
+                    "name": "\u00c9rt\u00e9k t\u00edpus"
+                }
+            },
+            "name": "KNX buszra k\u00fcld\u00e9s"
+        }
+    },
+    "triggers": {
+        "telegram": {
+            "description": "Esem\u00e9nyind\u00edt\u00f3, amikor a rendszer KNX-telegramot fogad a buszr\u00f3l, vagy k\u00fcld a buszra.",
+            "fields": {
+                "destination": {
+                    "description": "Az esem\u00e9nyfigyel\u0151 figyelni fog a megadott csoportc\u00edmekre k\u00fcld\u00f6tt vagy fogadott \u00fczenetekre. Ha nincs c\u00edm kiv\u00e1lasztva, az esem\u00e9ny minden csoportc\u00edmre aktiv\u00e1l\u00f3dik.",
+                    "name": "Csoportc\u00edmek"
+                },
+                "group_value_read": {
+                    "description": "Figyelje a GroupValueRead \u00fczeneteket. Ezek egy csoportc\u00edm aktu\u00e1lis \u00e9rt\u00e9k\u00e9t k\u00e9rik le.",
+                    "name": "GroupValueRead (Csoport\u00e9rt\u00e9k olvas\u00e1sa)"
+                },
+                "group_value_response": {
+                    "description": "Figyelje a GroupValueResponse \u00fczeneteket. Ezek egy GroupValueRead k\u00e9r\u00e9sre v\u00e1laszolnak.",
+                    "name": "GroupValueResponse (Csoport\u00e9rt\u00e9k v\u00e1lasz)"
+                },
+                "group_value_write": {
+                    "description": "Figyelje a GroupValueWrite \u00fczeneteket. Ezek \u00faj \u00e9rt\u00e9ket \u00edrnak egy csoportc\u00edmre.",
+                    "name": "GroupValueWrite (Csoport\u00e9rt\u00e9k \u00edr\u00e1sa)"
+                },
+                "incoming": {
+                    "description": "Figyelje a KNX buszr\u00f3l \u00e9rkez\u0151 \u00fczeneteket.",
+                    "name": "Bej\u00f6v\u0151"
+                },
+                "outgoing": {
+                    "description": "Figyelje a Home Assistant \u00e1ltal a KNX buszra k\u00fcld\u00f6tt \u00fczeneteket.",
+                    "name": "Kimen\u0151"
+                },
+                "type": {
+                    "description": "A telegram adatcsomagj\u00e1nak dek\u00f3dol\u00e1s\u00e1hoz haszn\u00e1lt KNX adatpont-t\u00edpus, p\u00e9ld\u00e1ul \"9.001\" vagy \"temperature\". Ha nincs megadva, az ETS-projektben szerepl\u0151 adatpont-t\u00edpus ker\u00fcl felhaszn\u00e1l\u00e1sra, amennyiben el\u00e9rhet\u0151.",
+                    "name": "Adatpont-t\u00edpus"
+                }
+            },
+            "name": "KNX-telegram fogadva vagy elk\u00fcldve"
+        }
+    }
+}
