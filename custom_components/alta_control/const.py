@@ -22,6 +22,14 @@ CONF_USERNAME = "username"  # same key name homeassistant.const uses
 CONF_MFA_CODE = "mfa_code"
 CONF_MFA_REFRESH_TOKEN = "mfa_refresh_token"
 
+# browser-session sign-in (Google/Apple-only accounts): the entry data
+# carries a session token pasted out of the dashboard itself
+# (DevTools -> copy(localStorage.getItem("refreshToken"))), and
+# browser_session marks entries whose renewals must NOT fall back to a
+# password login - there is no password on the account at all
+CONF_BROWSER_TOKEN = "browser_token"
+CONF_BROWSER_SESSION = "browser_session"
+
 # polling interval for the REST side. presence moves via mqtt push;
 # the poll is the slow stuff (site state, site list, ssids, filters).
 # sites/stats - the only REST call that is actually time sensitive (the

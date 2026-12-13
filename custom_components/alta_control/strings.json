@@ -10,10 +10,11 @@
       },
       "cloud": {
         "title": "Alta Labs cloud",
-        "description": "Sign in with your Alta Labs cloud account (the same one you use at manage.alta.inc).",
+        "description": "Sign in with your Alta Labs cloud account (the same one you use at manage.alta.inc).\n\nGoogle/Apple-only account? Leave the email and password empty and instead sign in at the dashboard first, then paste your session token below: open the dashboard, press F12, choose Console, and enter\n\n  copy(localStorage.getItem(\"refreshToken\"))\n\nThat puts the token on your clipboard. Note: after the first sign-in here, the dashboard may ask you to sign in again once - the two share one session slot.",
         "data": {
           "email": "Email",
-          "password": "Password"
+          "password": "Password",
+          "browser_token": "Session token (for Google/Apple-only accounts, paste from the dashboard)"
         }
       },
       "local": {
@@ -34,10 +35,11 @@
       },
       "reauth_confirm": {
         "title": "Re-authenticate Alta Control",
-        "description": "The sign-in for this site stopped working. Re-enter the credentials as {account} to relink the entry; your devices and client trackers are kept.",
+        "description": "The sign-in for this site stopped working. Re-enter the credentials as {account} to relink the entry; your devices and client trackers are kept.\n\nFor Google/Apple-only accounts: on the dashboard, press F12, open Console, and enter\n\n  copy(localStorage.getItem(\"refreshToken\"))\n\nthen paste the result below.",
         "data": {
           "username": "Username",
-          "password": "Password"
+          "password": "Password",
+          "browser_token": "Fresh session token (for Google/Apple-only accounts)"
         }
       },
       "mfa": {
@@ -52,7 +54,9 @@
       "invalid_auth": "Invalid credentials.",
       "cannot_connect": "Could not reach the controller. For a local controller, check the address (https is assumed) and that the controller is up.",
       "no_sites": "No sites found on this controller.",
-      "unknown": "Unexpected error, check the logs."
+      "unknown": "Unexpected error, check the logs.",
+      "missing_credentials": "Enter your email and password, or paste a session token from the dashboard.",
+      "invalid_session": "That isn't the refreshToken value. In the dashboard's console, copy localStorage.getItem(\"refreshToken\")"
     },
     "abort": {
       "already_configured": "This site is already set up.",

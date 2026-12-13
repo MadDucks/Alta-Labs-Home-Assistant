@@ -11,6 +11,7 @@ cert, local account auth instead of Cognito, its own mqtt broker at /mqtt).
 from __future__ import annotations
 
 import asyncio
+import base64
 import json
 import logging
 import random
@@ -114,14 +115,70 @@ class AltaClient(Protocol):
         """Kick off a firmware install on a device."""
 
 
+def _decode_jwt_payload(jwt: str) -> dict[str, Any]:
+    """Payload dict of a Cognito JWT (id/access), no signature check.
+
+    The tokens are issued by us for us, so the payload's claims (email,
+    cognito:username) are for display and flow labels only."""
+    raw = jwt.split(".")
+    if len(raw) < 2:
+        return {}
+    padded = raw[1] + "=" * (-len(raw[1]) % 4)
+    try:
+        return json.loads(base64.urlsafe_b64decode(padded))
+    except (ValueError, UnicodeDecodeError):
+        return {}
+
+
+def parse_pasted_refresh(value: str) -> str:
+    """Normalize the session token pasted out of the dashboard's browser.
+
+    The dashboard stores the refresh token as a JSON string (so the
+    clipboard carries surrounding double quotes), but accept the bare
+    token too. Anything else - an id token, a whole JSON object - is
+    rejected with ValueError so the flow tells the user what to copy."""
+    text = (value or "").strip()
+    if text.startswith("{"):
+        obj = json.loads(text)  # json junk bubbles up as an error below
+        inner = None
+        if isinstance(obj, dict):
+            inner = obj.get("refreshToken") or obj.get("RefreshToken")
+        if not isinstance(inner, str) or not inner.strip():
+            raise ValueError(
+                "that is not the refreshToken value; copy "
+                'localStorage.getItem("refreshToken")'
+            )
+        text = inner.strip()
+    if text.startswith('"') and text.endswith('"') and len(text) >= 2:
+        try:
+            stripped = json.loads(text)
+            if isinstance(stripped, str):
+                text = stripped.strip()
+        except ValueError:
+            pass
+    if text.count(".") == 2:
+        raise ValueError(
+            "that is an id or access token; copy the refreshToken value instead"
+        )
+    if len(text) < 100:
+        raise ValueError("that does not look like a Cognito refresh token")
+    return text
+
+
 def build_cloud_client(
     hass: HomeAssistant,
     email: str,
     password: str,
     refresh_token: str | None = None,
+    browser_session: bool = False,
 ) -> AltaCloudClient:
-    """Build the cloud controller client (manage.alta.inc)."""
-    client = AltaCloudClient(hass, email, password)
+    """Build the cloud controller client (manage.alta.inc).
+
+    browser_session marks clients whose only credential is a refresh
+    token pasted out of the dashboard's browser storage - there is no
+    password behind them, so a failed renew must surface as an auth
+    error (re-paste via reauth), never fall into the SRP path."""
+    client = AltaCloudClient(hass, email, password, browser_session=browser_session)
     client.auth.set_refresh_token(refresh_token)
     return client
 
@@ -193,13 +250,20 @@ class _CognitoAuth:
        renews skip straight to SRP (no 500ms latency tax per poll cycle).
     """
 
-    def __init__(self, email: str, password: str, refresh_token: str | None = None) -> None:
+    def __init__(self, email: str, password: str, refresh_token: str | None = None,
+                 browser_session: bool = False) -> None:
         self._email = email
         self._password = password
         self._refresh_token = refresh_token
+        # a browser-session client: the refresh token pasted out of the
+        # dashboard is the ONLY credential, so a rejected renew must be an
+        # auth error (re-paste in reauth), never an SRP fallback
+        self.browser_session = browser_session
         self.id_token: str | None = None
         self.access_token: str | None = None
         self.new_refresh_token: str | None = None
+        # claims of the current id token (email, cognito:username)
+        self.id_payload: dict[str, Any] | None = None
         # Set True after NotAuthorizedException on refresh. Prevents
         # re-attempting the same broken refresh every poll.
         self._refresh_token_disabled = False
@@ -338,6 +402,7 @@ class _CognitoAuth:
             )
         self.id_token = id_token
         self.access_token = auth.get("AccessToken") or self.access_token
+        self.id_payload = _decode_jwt_payload(id_token) or {}
         rotated = auth.get("RefreshToken")
         if rotated:
             self._refresh_token = rotated
@@ -372,6 +437,7 @@ class _CognitoAuth:
             raise RuntimeError("refresh grant returned no id token")
         self.id_token = id_token
         self.access_token = auth.get("AccessToken") or self.access_token
+        self.id_payload = _decode_jwt_payload(id_token) or {}
         rotated = auth.get("RefreshToken")
         if rotated and rotated != self._refresh_token:
             self._refresh_token = rotated
@@ -401,6 +467,13 @@ class _CognitoAuth:
         try:
             return await hass.async_add_executor_job(self._renew)
         except Exception as err:
+            if self.browser_session:
+                if self._is_auth_error(err):
+                    raise AltaAuthError(
+                        "browser session no longer valid; sign in to the "
+                        "dashboard and paste a fresh session token"
+                    ) from err
+                raise AltaConnectionError(f"token refresh failed: {err}") from err
             if self._is_auth_error(err):
                 # Refresh token invalid/rotated. Disable future refresh attempts
                 # and fall through to full SRP. The new SRP response will populate
@@ -430,10 +503,12 @@ class AltaCloudClient:
     """Cloud controller client: REST + MQTT, exactly what the dashboard does."""
 
     def __init__(self, hass: HomeAssistant, email: str, password: str,
-                 refresh_token: str | None = None) -> None:
+                 refresh_token: str | None = None,
+                 browser_session: bool = False) -> None:
         self.hass = hass
         self._email = email
-        self._auth = _CognitoAuth(email, password, refresh_token)
+        self._auth = _CognitoAuth(email, password, refresh_token,
+                                  browser_session=browser_session)
         self._token: str | None = None
         self._session: aiohttp.ClientSession | None = None
         # failure backoff: consecutive REST failures cool the client off
@@ -490,8 +565,13 @@ class AltaCloudClient:
 
     @property
     def new_refresh_token(self) -> str | None:
-        """Latest refresh token minted by the SRP fallback, if any."""
+        """Latest refresh token minted by the renew/SRP path, if any."""
         return self._auth.new_refresh_token
+
+    @property
+    def claims(self) -> dict[str, Any]:
+        """Payload of the current id token (email, cognito:username)."""
+        return self._auth.id_payload or {}
 
     @property
     def auth(self) -> _CognitoAuth:

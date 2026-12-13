@@ -26,6 +26,7 @@ from .client import (
 )
 from .parsers import edge_ports_from_stats, extract_clients_from_stats
 from .const import (
+    CONF_BROWSER_SESSION,
     CONF_CLIENT_RETENTION_DAYS,
     CONF_CONTROLLER_TYPE,
     CONF_LED_SELECTS,
@@ -1178,13 +1179,15 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         )
         client = build_cloud_client(
             hass,
-            email=entry.data[CONF_EMAIL],
-            password=entry.data[CONF_PASSWORD],
+            email=entry.data.get(CONF_EMAIL, ""),
+            password=entry.data.get(CONF_PASSWORD, ""),
             refresh_token=refresh_seed,
+            browser_session=bool(entry.data.get(CONF_BROWSER_SESSION)),
         )
         if refresh_seed and not saved_tokens.get(entry.entry_id):
-            # token minted by an MFA login in the config flow: file it for
-            # this entry so renewals never need another code
+            # token minted by an MFA login or pasted from the dashboard's
+            # browser session: file it for this entry so renewals never
+            # need another code (or a fresh paste)
             saved_tokens[entry.entry_id] = refresh_seed
             await token_store.async_save(saved_tokens)
 

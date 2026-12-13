@@ -20,6 +20,8 @@ from homeassistant.helpers.storage import Store
 
 from .client import AltaAuthError, AltaConnectionError, AltaMFARequired
 from .const import (
+    CONF_BROWSER_SESSION,
+    CONF_BROWSER_TOKEN,
     CONF_CLIENT_RETENTION_DAYS,
     CONF_CONTROLLER_TYPE,
     CONF_LED_SELECTS,
@@ -56,11 +58,16 @@ def _user_schema() -> vol.Schema:
 
 
 def _cloud_schema(defaults: dict | None = None) -> vol.Schema:
-    """Schema for the cloud login step."""
+    """Schema for the cloud login step: email+password, or paste a
+    session token out of the dashboard (Google/Apple-only accounts).
+
+    Exactly one of the two is required; the step validates by hand."""
+    d = defaults or {}
     return vol.Schema(
         {
-            vol.Required(CONF_EMAIL, default=(defaults or {}).get(CONF_EMAIL)): str,
-            vol.Required(CONF_PASSWORD, default=(defaults or {}).get(CONF_PASSWORD)): str,
+            vol.Optional(CONF_EMAIL, default=d.get(CONF_EMAIL, "")): str,
+            vol.Optional(CONF_PASSWORD, default=d.get(CONF_PASSWORD, "")): str,
+            vol.Optional(CONF_BROWSER_TOKEN, default=""): str,
         }
     )
 
@@ -98,6 +105,10 @@ def _reauth_schema(entry_data: Mapping[str, Any]) -> vol.Schema:
                 vol.Required(CONF_PASSWORD): str,
             }
         )
+    if entry_data.get(CONF_BROWSER_SESSION):
+        # Google/Apple-only account: instead of a password, paste a fresh
+        # session token from the dashboard (same clipboard move as setup)
+        return vol.Schema({vol.Required(CONF_BROWSER_TOKEN): str})
     return vol.Schema({vol.Required(CONF_PASSWORD): str})
 
 
@@ -123,6 +134,10 @@ class AltaControlConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         self._mfa_refresh_token: str | None = None
         # reauth MFA: the (validated-by-form) credentials waiting on the code
         self._mfa_reauth: tuple[dict[str, Any], bool] | None = None
+        # browser-session sign-in (Google/Apple-only accounts): the pasted
+        # session token replaces the password entirely for this entry
+        self._browser_session: bool = False
+        self._browser_rotates: bool = False
 
     async def async_step_user(self, user_input: dict | None = None) -> FlowResult:
         """Step 1: cloud or local."""
@@ -139,17 +154,28 @@ class AltaControlConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         errors: dict[str, str] = {}
 
         if user_input is not None:
-            self._email = user_input[CONF_EMAIL]
-            self._password = user_input[CONF_PASSWORD]
+            self._email = (user_input.get(CONF_EMAIL) or "").strip()
+            self._password = user_input.get(CONF_PASSWORD) or ""
+            paste_raw = (user_input.get(CONF_BROWSER_TOKEN) or "").strip()
 
+            sites = None
             try:
-                sites = await self._async_fetch_sites()
+                if paste_raw:
+                    sites = await self._async_fetch_sites_paste(paste_raw)
+                elif self._email and self._password:
+                    sites = await self._async_fetch_sites()
+                else:
+                    errors["base"] = "missing_credentials"
             except AltaMFARequired as err:
                 # second factor on the account: keep the challenge session
                 # and ask for the code; the login finishes in async_step_mfa
                 self._mfa_session = err.mfa_tokens
                 self._mfa_challenge_name = err.challenge_name
                 return await self.async_step_mfa()
+            except ValueError as err:
+                # pasted token wasn't the refreshToken value
+                _LOGGER.debug("browser session paste rejected: %s", err)
+                errors["base"] = "invalid_session"
             except AltaAuthError:
                 errors["base"] = "invalid_auth"
             except AltaConnectionError:
@@ -158,10 +184,13 @@ class AltaControlConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 _LOGGER.exception("unexpected error during cloud login")
                 errors["base"] = "unknown"
             else:
-                if not sites:
+                if sites is None:
+                    pass
+                elif not sites:
                     errors["base"] = "no_sites"
                 else:
                     self._sites = sites
+                    self._browser_session = bool(paste_raw)
                     return await self.async_step_site()
 
         return self.async_show_form(
@@ -225,13 +254,18 @@ class AltaControlConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 data.update(
                     {
                         CONF_EMAIL: self._email,
-                        CONF_PASSWORD: self._password,
+                        CONF_PASSWORD: self._password or "",
                     }
                 )
                 if self._mfa_refresh_token:
-                    # an MFA login minted this: setup seeds it into .storage
-                    # so the first renew never asks for a second factor
+                    # an MFA login or a pasted browser session minted this:
+                    # setup seeds it into .storage so renewals never ask
+                    # for a second factor (or a fresh paste)
                     data[CONF_MFA_REFRESH_TOKEN] = self._mfa_refresh_token
+                if self._browser_session:
+                    # no password behind this entry: renewals that fail are
+                    # auth errors (reauth shows the paste prompt again)
+                    data[CONF_BROWSER_SESSION] = True
 
             return self.async_create_entry(title=f"{site_name}", data=data)
 
@@ -358,8 +392,35 @@ class AltaControlConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
         errors: dict[str, str] = {}
         is_local = entry.data.get(CONF_CONTROLLER_TYPE) == CONTROLLER_LOCAL
+        is_paste = not is_local and bool(entry.data.get(CONF_BROWSER_SESSION))
 
         if user_input is not None:
+            if is_paste:
+                try:
+                    updates = await self._async_reauth_paste_refresh(user_input)
+                except ValueError:
+                    errors["base"] = "invalid_session"
+                except AltaAuthError:
+                    errors["base"] = "invalid_session"
+                except AltaConnectionError:
+                    errors["base"] = "cannot_connect"
+                except Exception:  # noqa: BLE001 - flow should never blow up
+                    _LOGGER.exception("unexpected error during reauth paste")
+                    errors["base"] = "unknown"
+                else:
+                    self.hass.config_entries.async_update_entry(
+                        entry, data={**entry.data, **updates}
+                    )
+                    await self.hass.config_entries.async_reload(entry.entry_id)
+                    return self.async_abort(reason="reauth_successful")
+                return self.async_show_form(
+                    step_id="reauth_confirm",
+                    data_schema=_reauth_schema(entry.data),
+                    errors=errors,
+                    description_placeholders={
+                        "account": self._reauth_account(entry, is_local)
+                    },
+                )
             try:
                 await self._async_reauth_login(is_local, user_input)
             except AltaAuthError as err:
@@ -406,6 +467,41 @@ class AltaControlConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             )
         return entry.data.get(CONF_EMAIL) or "your Alta Labs account"
 
+    async def _async_reauth_paste_refresh(self, user_input: dict) -> dict[str, Any]:
+        """Validate a freshly pasted session token during reauth; returns
+        the entry.data updates (new refresh token + claims email)."""
+        from .client import build_cloud_client, parse_pasted_refresh
+
+        entry = self._reauth_entry
+        email = entry.data.get(CONF_EMAIL) or ""
+        refresh = parse_pasted_refresh((user_input.get(CONF_BROWSER_TOKEN) or ""))
+        client = build_cloud_client(
+            self.hass,
+            email=email,
+            password="",
+            refresh_token=refresh,
+            browser_session=True,
+        )
+        try:
+            await client.async_login()
+            new_token = getattr(client, "new_refresh_token", None) or refresh
+            claims = client.claims or {}
+            email = claims.get("email") or email
+        finally:
+            close = getattr(client, "async_close", None)
+            if close is not None:
+                await close()
+        # the .storage copy keyed by entry id (what renew seeds from) plus
+        # the in-entry copy, so a fresh install of this entry keeps working
+        saved = Store(self.hass, 1, DOMAIN).async_load()
+        saved = saved if isinstance(saved, dict) else {}
+        saved[entry.entry_id] = new_token
+        await Store(self.hass, 1, DOMAIN).async_save(saved)
+        updates: dict[str, Any] = {CONF_MFA_REFRESH_TOKEN: new_token}
+        if email and email != entry.data.get(CONF_EMAIL):
+            updates[CONF_EMAIL] = email
+        return updates
+
     async def _async_reauth_login(self, is_local: bool, user_input: dict) -> None:
         """Prove the credentials with a throwaway client (same pattern
         _async_fetch_sites uses), closed when we're done with it."""
@@ -429,6 +525,41 @@ class AltaControlConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
         try:
             await client.async_login()
+        finally:
+            close = getattr(client, "async_close", None)
+            if close is not None:
+                await close()
+
+    async def _async_fetch_sites_paste(self, paste_raw: str) -> list[dict]:
+        """Validate a pasted browser session and pull the site list.
+
+        The token is redeemed through the same refresh grant the renewal
+        path already uses, so the email comes off the id token's claims -
+        never re-asked from the user."""
+        from .client import build_cloud_client, parse_pasted_refresh
+
+        refresh = parse_pasted_refresh(paste_raw)
+        client = build_cloud_client(
+            self.hass,
+            email=self._email or "",
+            password="",
+            refresh_token=refresh,
+            browser_session=True,
+        )
+        try:
+            await client.async_login()
+            claims = client.claims or {}
+            if claims.get("email"):
+                self._email = claims["email"]
+            self._password = None
+            # Cognito rotates this client's refresh tokens on every grant:
+            # keep the newest one so setup seeds it for renewals. The
+            # dashboard's own copy of the old token dies with our first
+            # renewal - the form copy warns the user it may re-auth.
+            self._mfa_refresh_token = getattr(
+                client, "new_refresh_token", None
+            ) or refresh
+            return await client.async_list_sites()
         finally:
             close = getattr(client, "async_close", None)
             if close is not None:

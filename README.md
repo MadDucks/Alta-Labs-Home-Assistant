@@ -86,13 +86,20 @@ Home Assistant. Set a password for it.
 
 Do not reuse your main account. Google sign-in will not work here. The
 integration logs in with a username and password, so the account needs
-a real password. If something goes wrong later, you can remove that one
+a real password. If the account can only sign in with
+Google or Apple, there is a paste path below. If something goes wrong later, you can remove that one
 user without touching your own dashboard login.
 
 1. Settings → Devices & Services → Add Integration → Alta Control
 2. Pick Alta Labs cloud or Local controller.
    - Cloud: the dedicated user's email and password. That is the same
-     login `manage.alta.inc` uses. Google sign-in is not supported.
+     login `manage.alta.inc` uses.
+   - Google or Apple only? Leave the email and password empty. Sign in
+     at `manage.alta.inc` first, then paste your session token: press
+     F12 on the dashboard, open Console, enter
+     `copy(localStorage.getItem("refreshToken"))`, and paste the result
+     in the "Session token" field. The dashboard may ask you to sign in
+     again once - the two share one session slot.
    - Local: the controller address, for example `https://192.168.1.1`.
      The self-signed certificate is accepted by default. Use the local
      account you made during controller setup.
@@ -100,7 +107,9 @@ user without touching your own dashboard login.
 
 Alta rotates its auth tokens. When a token comes back rejected, the
 integration re-runs the full login on its own. You should not have to
-re-auth.
+re-auth. Browser-session
+entries are the exception: there is no password behind them, so a
+rejected token asks you to paste a fresh one instead.
 
 ### Options
 
