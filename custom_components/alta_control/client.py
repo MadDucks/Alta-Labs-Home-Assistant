@@ -298,6 +298,11 @@ class _CognitoAuth:
                 raise AltaConnectionError(f"mfa verification failed: {err}") from err
         try:
             return await hass.async_add_executor_job(self._get_token)
+        except AltaMFARequired:
+            # the challenge IS the answer here: let it fly up to the config
+            # flow, which holds the code step (a generic catch below would
+            # turn it into a connection error and the prompt would vanish)
+            raise
         except Exception as err:
             if self._is_auth_error(err):
                 raise AltaAuthError("authentication failed") from err
@@ -1204,6 +1209,7 @@ class AltaMQTTClient:
         self._authorizer = authorizer
         self._version = version
         self._subprotocol = subprotocol
+        self._hass: HomeAssistant | None = None  # set in async_start, for the executor
         self._keepalive = keepalive
         self._extra_topics = extra_topics
         self._stats_targets = stats_targets
@@ -1274,6 +1280,7 @@ class AltaMQTTClient:
                 await hass.async_add_executor_job(_unverified_ssl_context)
             )
         self._client = client
+        self._hass = hass
 
         try:
             await hass.async_add_executor_job(
@@ -1311,13 +1318,24 @@ class AltaMQTTClient:
             self._stats_task = None
         if self._client is None:
             return
-        try:
-            self._client.loop_stop()
-            self._client.disconnect()
-        except Exception:  # noqa: BLE001
-            pass
+        client = self._client
         self._client = None
         self._connected = False
+        try:
+            # loop_stop joins the paho thread and disconnect() writes over
+            # the socket - both are blocking calls, so off the event loop
+            # (the connect above is wrapped the same way, as async_start).
+            # Without a loop to hand it to (never started), call it inline.
+            def call():
+                client.loop_stop()
+                client.disconnect()
+            hass = self._hass
+            if hass is not None:
+                await hass.async_add_executor_job(call)
+            else:
+                call()
+        except Exception:  # noqa: BLE001
+            pass
 
     async def async_update_token(self, token: str) -> None:
         """Swap in a fresh token and reconnect. paho websockets read the path
@@ -1325,7 +1343,15 @@ class AltaMQTTClient:
         self._token = token
         if self._client is not None:
             self._set_ws_options(self._client)
-            self._client.reconnect()
+            # reconnect() = synchronous connect + TLS + websocket handshake
+            # on every token renewal - keep it off the event loop
+            client = self._client
+            hass = self._hass
+            fn = client.reconnect
+            if hass is not None:
+                await hass.async_add_executor_job(fn)
+            else:
+                fn()
 
     async def async_nudge_reconnect(self) -> None:
         """Force a reconnect with the current token; rate-limited.
