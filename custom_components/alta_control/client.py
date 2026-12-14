@@ -298,6 +298,11 @@ class _CognitoAuth:
                 raise AltaConnectionError(f"mfa verification failed: {err}") from err
         try:
             return await hass.async_add_executor_job(self._get_token)
+        except AltaAuthError:
+            # AltaMFARequired (Cognito paused for a second factor) and a
+            # missing id token are already classified; re-wrapping them here
+            # would hide the MFA prompt behind a connection error
+            raise
         except Exception as err:
             if self._is_auth_error(err):
                 raise AltaAuthError("authentication failed") from err
