@@ -333,8 +333,11 @@ class AltaControlConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         email = self._email
         password = self._password
         if self._mfa_reauth is not None:
+            # reauth skips the cloud step that sets self._email: the account
+            # comes from the entry being re-authenticated
             user_input, _ = self._mfa_reauth
             password = user_input[CONF_PASSWORD]
+            email = self._reauth_entry.data[CONF_EMAIL]
         client = build_cloud_client(self.hass, email=email, password=password)
         await client.async_login_with_mfa(
             code, self._mfa_session or {}, self._mfa_challenge_name or "SOFTWARE_TOKEN_MFA"
