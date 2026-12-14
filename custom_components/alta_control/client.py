@@ -298,10 +298,10 @@ class _CognitoAuth:
                 raise AltaConnectionError(f"mfa verification failed: {err}") from err
         try:
             return await hass.async_add_executor_job(self._get_token)
-        except AltaMFARequired:
-            # the challenge IS the answer here: let it fly up to the config
-            # flow, which holds the code step (a generic catch below would
-            # turn it into a connection error and the prompt would vanish)
+        except AltaAuthError:
+            # AltaMFARequired (Cognito paused for a second factor) and a
+            # missing id token are already classified; re-wrapping them here
+            # would hide the MFA prompt behind a connection error
             raise
         except Exception as err:
             if self._is_auth_error(err):
