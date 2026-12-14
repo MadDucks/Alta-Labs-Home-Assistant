@@ -208,6 +208,12 @@ def _normalize_local_base_url(base_url: str) -> str:
     return url
 
 
+# Separates the device key from the refresh token in the one persisted
+# string. Neither Cognito device keys ("region_uuid") nor refresh tokens
+# (base64url JWE) can contain it, and a value without it is a bare token.
+_DEVICE_KEY_SEP = "|"
+
+
 def _cognito_idp_call(target: str, body: dict[str, Any]) -> dict[str, Any]:
     """One raw JSON call to cognito-idp (urllib; no boto3 in our event loop).
 
@@ -254,7 +260,12 @@ class _CognitoAuth:
                  browser_session: bool = False) -> None:
         self._email = email
         self._password = password
-        self._refresh_token = refresh_token
+        self._refresh_token: str | None = None
+        # the pool tracks devices: a refresh token minted alongside
+        # NewDeviceMetadata only works once that device is confirmed and its
+        # key is sent with every refresh
+        self.device_key: str | None = None
+        self.set_refresh_token(refresh_token)
         # a browser-session client: the refresh token pasted out of the
         # dashboard is the ONLY credential, so a rejected renew must be an
         # auth error (re-paste in reauth), never an SRP fallback
@@ -275,9 +286,44 @@ class _CognitoAuth:
 
     def set_refresh_token(self, token: str | None) -> None:
         """Seed the persisted refresh token from a previous run. Only
-        meaningful before the first renew attempt."""
-        if token:
-            self._refresh_token = token
+        meaningful before the first renew attempt. Accepts the bare token or
+        the device-key-prefixed form _persistable_refresh_token writes."""
+        if not token:
+            return
+        device_key, sep, refresh = token.rpartition(_DEVICE_KEY_SEP)
+        self._refresh_token = refresh
+        if sep:
+            self.device_key = device_key
+
+    def _persistable_refresh_token(self) -> str | None:
+        """The refresh token as it must be stored: prefixed with the device
+        key when the token is bound to a confirmed device."""
+        if self.device_key and self._refresh_token:
+            return f"{self.device_key}{_DEVICE_KEY_SEP}{self._refresh_token}"
+        return self._refresh_token
+
+    def _adopt_new_device(self, auth: dict[str, Any]) -> None:
+        """Confirm the device Cognito registered for this login, so the
+        refresh token it issued can be redeemed. A refused confirmation
+        leaves the login intact; renewals then fall back to SRP."""
+        device = auth.get("NewDeviceMetadata") or {}
+        access_token = auth.get("AccessToken")
+        if not (device.get("DeviceKey") and device.get("DeviceGroupKey") and access_token):
+            return
+        from pycognito.aws_srp import generate_hash_device  # heavy import
+
+        _password, verifier = generate_hash_device(device["DeviceGroupKey"], device["DeviceKey"])
+        try:
+            _cognito_idp_call("ConfirmDevice", {
+                "AccessToken": access_token,
+                "DeviceKey": device["DeviceKey"],
+                "DeviceName": "Home Assistant (alta_control)",
+                "DeviceSecretVerifierConfig": verifier,
+            })
+        except Exception as err:  # noqa: BLE001 - login already succeeded
+            _LOGGER.warning("alta_control: could not confirm device, token refresh will not work: %s", err)
+            return
+        self.device_key = device["DeviceKey"]
 
     async def async_get_token(self, hass: HomeAssistant) -> str:
         """SRP login (or MFA answer, or refresh) and return the id token."""
@@ -349,7 +395,8 @@ class _CognitoAuth:
         self.access_token = auth.get("AccessToken")
         if auth.get("RefreshToken"):
             self._refresh_token = auth["RefreshToken"]
-            self.new_refresh_token = auth["RefreshToken"]
+            self._adopt_new_device(auth)
+            self.new_refresh_token = self._persistable_refresh_token()
         if not self.id_token:
             raise AltaAuthError("no id token in cognito response")
         # a fresh SRP grant is a new lease on the refresh chain: give the
@@ -411,7 +458,8 @@ class _CognitoAuth:
         rotated = auth.get("RefreshToken")
         if rotated:
             self._refresh_token = rotated
-            self.new_refresh_token = rotated
+            self._adopt_new_device(auth)
+            self.new_refresh_token = self._persistable_refresh_token()
         self._refresh_token_disabled = False
         self.mfa_session = None
         self.mfa_challenge_name = None
@@ -429,10 +477,13 @@ class _CognitoAuth:
         talks to cognito-idp directly and keeps the response's RefreshToken
         when one is issued, so the stored token always tracks the server.
         """
+        params = {"REFRESH_TOKEN": self._refresh_token}
+        if self.device_key:
+            params["DEVICE_KEY"] = self.device_key
         result = _cognito_idp_call("InitiateAuth", {
             "AuthFlow": "REFRESH_TOKEN_AUTH",
             "ClientId": CLIENT_ID,
-            "AuthParameters": {"REFRESH_TOKEN": self._refresh_token},
+            "AuthParameters": params,
         })
         auth = result.get("AuthenticationResult") or {}
         id_token = auth.get("IdToken")
@@ -446,7 +497,7 @@ class _CognitoAuth:
         rotated = auth.get("RefreshToken")
         if rotated and rotated != self._refresh_token:
             self._refresh_token = rotated
-            self.new_refresh_token = rotated
+            self.new_refresh_token = self._persistable_refresh_token()
         self._refresh_token_disabled = False
         return self.id_token
 
