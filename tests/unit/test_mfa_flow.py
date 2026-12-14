@@ -222,3 +222,38 @@ async def test_expired_mfa_session_maps_to_auth_error(hass, monkeypatch):
         await auth.async_login_with_mfa(hass, "111111")
     # the stale session is dropped; the next attempt re-runs SRP fresh
     assert auth.mfa_session is None
+
+
+async def test_reauth_mfa_answers_the_challenge_as_the_entry_account(hass, monkeypatch):
+    """Reauth never passes through the cloud step that sets the flow's
+    email, so the code answer must take the account from the entry; an
+    empty USERNAME makes Cognito reject a correct code."""
+    entry = MockConfigEntry(domain=DOMAIN, data={**_CLOUD, "password": "stale"})
+    entry.add_to_hass(hass)
+
+    from custom_components.alta_control.config_flow import AltaControlConfigFlow
+
+    flow = AltaControlConfigFlow()
+    flow.hass = hass
+    flow.context = {"entry_id": entry.entry_id, "source": "reauth"}
+    flow.flow_id = "test"
+    await flow.async_step_reauth(_CLOUD)
+
+    stub = _StubClient([("mfa", "SOFTWARE_TOKEN_MFA", {"Session": "sess3"})])
+    built: list[str] = []
+
+    def build(h_, **kw):
+        built.append(kw.get("email"))
+        return stub
+
+    monkeypatch.setattr("custom_components.alta_control.client.build_cloud_client", build)
+
+    async def fake_reload(entry_id):
+        return None
+
+    monkeypatch.setattr(hass.config_entries, "async_reload", fake_reload)
+
+    await flow.async_step_reauth_confirm({"password": "new-pw"})
+    await flow.async_step_mfa({"mfa_code": "135790"})
+
+    assert built == ["mfa@example.com", "mfa@example.com"]
