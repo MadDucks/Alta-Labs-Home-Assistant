@@ -398,7 +398,7 @@ class AltaSiteConfigSensor(AltaEntity, SensorEntity):
         super().__init__(coordinator)
         self._config_key = config_key
         display, unit, icon = self._DISPLAY[config_key]
-        self._attr_unique_id = f"site-{config_key}"
+        self._attr_unique_id = f"site-{coordinator.site_id}-{config_key}"
         self._attr_name = display
         self._attr_native_unit_of_measurement = None
         self._attr_icon = icon
@@ -452,7 +452,7 @@ class AltaContentFilterSensor(AltaEntity, SensorEntity):
 
     def __init__(self, coordinator) -> None:
         super().__init__(coordinator)
-        self._attr_unique_id = "site-content-filter"
+        self._attr_unique_id = f"site-{coordinator.site_id}-content-filter"
         # diagnostic sensor on the Site Manager card.
         self._attr_device_info = site_device_info(coordinator)
         self._attr_entity_category = EntityCategory.DIAGNOSTIC
@@ -492,6 +492,35 @@ class AltaContentFilterSensor(AltaEntity, SensorEntity):
         return attrs
 
 
+async def migrate_site_sensor_unique_ids(hass, entry) -> list[str]:
+    """Pre-0.4.11 the site sensors were keyed site-<key> with no site id, so a
+    second site could not register them at all (ids are global). Point the
+    rows this entry owns at the site-scoped ids; returns the entity ids moved.
+    """
+    from homeassistant.helpers import entity_registry as er
+
+    data: AltaData = hass.data[DOMAIN][entry.entry_id]
+    site_id = data.coordinator.site_id
+    registry = er.async_get(hass)
+
+    moved: list[str] = []
+    for row in list(registry.entities.values()):
+        if row.config_entry_id != entry.entry_id or row.domain != "sensor":
+            continue
+        old = row.unique_id
+        if old == "site-content-filter":
+            new = f"site-{site_id}-content-filter"
+        elif old.startswith("site-") and old[5:] in ("ssids", "vlans", "vpns"):
+            new = f"site-{site_id}-{old[5:]}"
+        else:
+            continue
+        if registry.async_get_entity_id("sensor", DOMAIN, new) is not None:
+            continue
+        registry.async_update_entity(row.entity_id, new_unique_id=new)
+        moved.append(row.entity_id)
+    return moved
+
+
 async def async_setup_entry(
     hass: HomeAssistant,
     entry: ConfigEntry,
@@ -500,6 +529,10 @@ async def async_setup_entry(
     """Create sensors from the current coordinator snapshot."""
     data: AltaData = hass.data[DOMAIN][entry.entry_id]
     coordinator = data.coordinator
+
+    # rows keyed without the site id would collide for a second site; move
+    # them onto the site-scoped ids before the new sensors are added
+    await migrate_site_sensor_unique_ids(hass, entry)
 
     entities: list[SensorEntity] = [AltaSiteClientsSensor(coordinator)]
 

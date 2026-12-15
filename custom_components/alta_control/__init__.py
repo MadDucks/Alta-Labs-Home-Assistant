@@ -223,8 +223,23 @@ class AltaCoordinator(DataUpdateCoordinator[dict]):
                 (dt_util.utcnow().second + self._schedule_interval) % 60,
             )
             self._phase_offset = offset
-        self._microsecond = base + offset
+        # every scheduling BEFORE the first refresh keeps the shift (so the
+        # first fire lands on the phase); once a refresh has run, later
+        # schedulings are follow-up cycles and use HA's own jitter only.
+        # Re-adding the whole-second offset on every cycle made the real
+        # poll interval interval+offset (a 300 s poll arrives near 600 s).
+        if not getattr(self, "_phase_applied", False):
+            self._microsecond = base + offset
+        else:
+            self._microsecond = base
         super()._schedule_refresh()
+
+    async def _async_refresh(self, *args, **kwargs) -> None:
+        """Mark the phase as spent the moment a refresh actually runs, so
+        the first fire carries the offset and every post-refresh cycle is a
+        plain interval from wherever the first fire landed."""
+        self._phase_applied = True
+        await super()._async_refresh(*args, **kwargs)
 
     # -- mqtt --
 
