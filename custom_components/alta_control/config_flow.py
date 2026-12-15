@@ -14,6 +14,7 @@ import voluptuous as vol
 
 from homeassistant import config_entries
 from homeassistant.const import CONF_EMAIL, CONF_PASSWORD, CONF_USERNAME
+from homeassistant.helpers.selector import TextSelector, TextSelectorType
 from homeassistant.core import callback
 from homeassistant.data_entry_flow import FlowResult
 from homeassistant.helpers.storage import Store
@@ -66,8 +67,8 @@ def _cloud_schema(defaults: dict | None = None) -> vol.Schema:
     return vol.Schema(
         {
             vol.Optional(CONF_EMAIL, default=d.get(CONF_EMAIL, "")): str,
-            vol.Optional(CONF_PASSWORD, default=d.get(CONF_PASSWORD, "")): str,
-            vol.Optional(CONF_BROWSER_TOKEN, default=""): str,
+            vol.Optional(CONF_PASSWORD, default=d.get(CONF_PASSWORD, "")): TextSelector({"type": TextSelectorType.PASSWORD}),
+            vol.Optional(CONF_BROWSER_TOKEN, default=""): TextSelector({"type": TextSelectorType.PASSWORD}),
         }
     )
 
@@ -78,7 +79,7 @@ def _local_schema(defaults: dict | None = None) -> vol.Schema:
         {
             vol.Required(CONF_LOCAL_BASE_URL, default=(defaults or {}).get(CONF_LOCAL_BASE_URL)): str,
             vol.Required(CONF_USERNAME, default=(defaults or {}).get(CONF_USERNAME)): str,
-            vol.Required(CONF_PASSWORD, default=(defaults or {}).get(CONF_PASSWORD)): str,
+            vol.Required(CONF_PASSWORD, default=(defaults or {}).get(CONF_PASSWORD)): TextSelector({"type": TextSelectorType.PASSWORD}),
         }
     )
 
@@ -102,14 +103,14 @@ def _reauth_schema(entry_data: Mapping[str, Any]) -> vol.Schema:
         return vol.Schema(
             {
                 vol.Required(CONF_USERNAME, default=entry_data.get(CONF_USERNAME) or ""): str,
-                vol.Required(CONF_PASSWORD): str,
+                vol.Required(CONF_PASSWORD): TextSelector({"type": TextSelectorType.PASSWORD}),
             }
         )
     if entry_data.get(CONF_BROWSER_SESSION):
         # Google/Apple-only account: instead of a password, paste a fresh
         # session token from the dashboard (same clipboard move as setup)
-        return vol.Schema({vol.Required(CONF_BROWSER_TOKEN): str})
-    return vol.Schema({vol.Required(CONF_PASSWORD): str})
+        return vol.Schema({vol.Required(CONF_BROWSER_TOKEN): TextSelector({"type": TextSelectorType.PASSWORD})})
+    return vol.Schema({vol.Required(CONF_PASSWORD): TextSelector({"type": TextSelectorType.PASSWORD})})
 
 
 class AltaControlConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
@@ -495,11 +496,14 @@ class AltaControlConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             if close is not None:
                 await close()
         # the .storage copy keyed by entry id (what renew seeds from) plus
-        # the in-entry copy, so a fresh install of this entry keeps working
-        saved = Store(self.hass, 1, DOMAIN).async_load()
+        # the in-entry copy, so a fresh install of this entry keeps working.
+        # The load MUST be awaited: un-awaited it is a coroutine, never a
+        # dict, and the save below would erase every other entry's token.
+        store = Store(self.hass, 1, DOMAIN)
+        saved = await store.async_load()
         saved = saved if isinstance(saved, dict) else {}
         saved[entry.entry_id] = new_token
-        await Store(self.hass, 1, DOMAIN).async_save(saved)
+        await store.async_save(saved)
         updates: dict[str, Any] = {CONF_MFA_REFRESH_TOKEN: new_token}
         if email and email != entry.data.get(CONF_EMAIL):
             updates[CONF_EMAIL] = email
